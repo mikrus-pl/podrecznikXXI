@@ -1,0 +1,285 @@
+{
+  "id": "pp2026-lo-2-chemia-rozszerzony",
+  "versionId": "pp2026",
+  "school": "lo",
+  "grade": 2,
+  "subjectId": "chemia",
+  "level": "rozszerzony",
+  "variant": null,
+  "title": "Chemia – poziom rozszerzony",
+  "subtitle": "Klasa II liceum – kinetyka i równowaga, reakcje w roztworach wodnych, systematyka nieorganiczna, redoks i elektrochemia",
+  "version": "0.2.0",
+  "status": "w-budowie",
+  "updated": "2026-12-07",
+  "authors": [
+    "Zespół redakcyjny Podręcznika XXI"
+  ],
+  "description": "Kurs klasy II liceum w zakresie rozszerzonym (działy IV, VI, VII, VIII i IX podstawy programowej): kinetyka, entalpia i równowaga chemiczna, dysocjacja i prawo Ostwalda, teoria Brønsteda-Lowry'ego, pH, hydroliza i iloczyn rozpuszczalności, pełna systematyka związków nieorganicznych z amfoterycznością i hydroksokompleksami, bilans elektronowo-jonowy redoks oraz ogniwa galwaniczne, SEM i korozja.",
+  "chapters": [
+    {
+      "id": "kinetyka-energetyka-i-rownowaga",
+      "title": "Kinetyka, energetyka reakcji i równowaga chemiczna",
+      "summary": "Szybkość reakcji i równanie kinetyczne, wpływ stężenia, temperatury, rozdrobnienia i katalizatora, energia aktywacji i entalpia reakcji, stała równowagi Kc oraz reguła przekory Le Chateliera-Brauna.",
+      "sections": [
+        "IV"
+      ],
+      "lessons": [
+        {
+          "id": "szybkosc-reakcji-czynniki-i-rownanie-kinetyczne",
+          "title": "Szybkość reakcji chemicznej, czynniki kinetyczne i równanie kinetyczne",
+          "summary": "Definicja szybkości średniej reakcji, teoria zderzeń skutecznych, wpływ stężenia, temperatury, ciśnienia, rozdrobnienia i katalizatora oraz obliczenia z użyciem doświadczalnego równania kinetycznego v = k·cA^a·cB^b.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "IV.1",
+            "IV.2",
+            "IV.3"
+          ]
+        },
+        {
+          "id": "energetyka-reakcji-entalpia-i-energia-aktywacji",
+          "title": "Energetyka reakcji: entalpia ΔH, wykres energetyczny i energia aktywacji Ea",
+          "summary": "Reakcje egzoenergetyczne i endoenergetyczne, interpretacja wykresów zmian energii podczas reakcji z katalizatorem i bez niego, pojęcie energii aktywacji oraz projektowanie doświadczeń ilustrujących efekt cieplny procesów.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 45,
+          "requirements": [
+            "IV.4",
+            "IV.5",
+            "IV.9"
+          ]
+        },
+        {
+          "id": "rownowaga-chemiczna-stala-k-i-regula-przekory",
+          "title": "Równowaga chemiczna, stała równowagi Kc i reguła przekory Le Chateliera-Brauna",
+          "summary": "Dynamiczny charakter stanu równowagi, zapis wyrażenia i obliczenia ze stałej równowagi Kc (tabelka ICE, stopień przereagowania) oraz przewidywanie przesunięcia równowagi pod wpływem stężenia, ciśnienia i temperatury.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "IV.6",
+            "IV.7",
+            "IV.8"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reakcje-w-roztworach-wodnych",
+      "title": "Reakcje w roztworach wodnych: dysocjacja, Brønsted, pH i Ks",
+      "summary": "Elektrolity mocne i słabe, dysocjacja stopniowa, stopień i stała dysocjacji, prawo rozcieńczeń Ostwalda, teoria kwasów i zasad Brønsteda-Lowry'ego, hydroliza soli, iloczyn jonowy wody, obliczenia pH oraz iloczyn rozpuszczalności Ks.",
+      "sections": [
+        "VI"
+      ],
+      "lessons": [
+        {
+          "id": "dysocjacja-stopien-dysocjacji-i-prawo-ostwalda",
+          "title": "Dysocjacja elektrolityczna, stopień i stała dysocjacji oraz prawo rozcieńczeń Ostwalda",
+          "summary": "Równania dysocjacji kwasów (w tym stopniowej), zasad i soli, porównywanie mocy elektrolitów na podstawie Ka i Kb, zależność stopnia dysocjacji od stężenia i temperatury oraz pełna i uproszczona postać prawa Ostwalda.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "VI.1",
+            "VI.2",
+            "VI.4",
+            "VI.5"
+          ]
+        },
+        {
+          "id": "teoria-bronsteda-lowryego-i-hydroliza-soli",
+          "title": "Teoria kwasów i zasad Brønsteda-Lowry'ego, sprzężone pary i hydroliza soli",
+          "summary": "Kwasy i zasady jako donory i akceptory protonów, sprzężone pary kwas–zasada, substancje amfiprotyczne (woda, jony wodorosoli) oraz jonowy zapis hydrolizy kationowej, anionowej i kationowo-anionowej soli.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "VI.7",
+            "VI.8",
+            "VI.9"
+          ]
+        },
+        {
+          "id": "skala-ph-iloczyn-jonowy-wody-i-odczyn-po-reakcji",
+          "title": "Iloczyn jonowy wody Kw, skala pH i obliczanie pH po zmieszaniu roztworów",
+          "summary": "Autodysocjacja wody i Kw = 10⁻¹⁴, obliczanie pH i pOH mocnych oraz słabych kwasów i zasad, rozcieńczanie roztworów, wyznaczanie odczynu i pH po reakcji zobojętniania z nadmiarem jednego reagenta oraz wskaźniki kwasowo-zasadowe.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "VI.3",
+            "VI.4",
+            "VI.6"
+          ]
+        },
+        {
+          "id": "iloczyn-rozpuszczalnosci-i-reakcje-stracania",
+          "title": "Reakcje strącania osadów, zapis jonowy skrócony i iloczyn rozpuszczalności Ks",
+          "summary": "Projektowanie doświadczeń strącania osadów i zapis równań jonowych skróconych, definicja iloczynu rozpuszczalności Ks, przeliczanie rozpuszczalności molowej na Ks, efekt wspólnego jonu i warunek wytrącenia osadu.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 45,
+          "requirements": [
+            "VI.3",
+            "VI.4",
+            "VI.9"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "systematyka-zwiazkow-nieorganicznych",
+      "title": "Systematyka związków nieorganicznych: tlenki, wodorki, wodorotlenki, kwasy i sole",
+      "summary": "Klasyfikacja i nazewnictwo systematyczne związków nieorganicznych, charakter kwasowo-zasadowy tlenków i wodorków w układzie okresowym, amfoteryczność i hydroksokompleksy, reakcje otrzymywania kwasów i soli oraz wypieranie słabszych kwasów.",
+      "sections": [
+        "VII"
+      ],
+      "lessons": [
+        {
+          "id": "klasyfikacja-i-nazewnictwo-zwiazkow-nieorganicznych",
+          "title": "Klasyfikacja, wzory i nazewnictwo systematyczne związków nieorganicznych",
+          "summary": "Podział związków nieorganicznych na tlenki, wodorki, wodorotlenki, kwasy i sole (obojętne, wodorosole, hydroksosole, hydraty), nazewnictwo Stocka i stechiometryczne oraz wzory elektronowe wybranych tlenokwasów i soli.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 45,
+          "requirements": [
+            "VII.1",
+            "VII.2"
+          ]
+        },
+        {
+          "id": "tlenki-i-wodorki-charakter-chemiczny-i-doswiadczenia",
+          "title": "Tlenki i wodorki: charakter kwasowy, zasadowy, amfoteryczny i obojętny w układzie okresowym",
+          "summary": "Zmiana charakteru chemicznego tlenków (w tym tlenków chromu i manganu na różnych stopniach utlenienia) i wodorków w okresach i grupach, równania reakcji z wodą, kwasami i zasadami oraz badanie charakteru tlenków w laboratorium.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "VII.3",
+            "VII.4",
+            "VII.5",
+            "VII.6"
+          ]
+        },
+        {
+          "id": "wodorotlenki-amfoterycznosc-i-hydroksokompleksy",
+          "title": "Wodorotlenki zasadowe i amfoteryczne: otrzymywanie i powstawanie hydroksokompleksów",
+          "summary": "Metody otrzymywania wodorotlenków rozpuszczalnych i trudno rozpuszczalnych, doświadczalne potwierdzanie amfoteryczności Al(OH)₃, Zn(OH)₂ i Cr(OH)₃ oraz cząsteczkowy i jonowy zapis reakcji tworzenia hydroksokompleksów.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "VII.7",
+            "VII.8"
+          ]
+        },
+        {
+          "id": "kwasy-sole-i-reakcje-wypierania-kwasow",
+          "title": "Kwasy, sole, ciągi przemian nieorganicznych i reakcje wypierania słabszych kwasów",
+          "summary": "Metody otrzymywania kwasów tlenowych i beztlenowych oraz kilkanaście dróg syntezy soli, rozkład termiczny wybranych soli i wodorotlenków, projektowanie ciągów przemian oraz wypieranie kwasów słabszych lub lotnych z ich soli.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "VII.7",
+            "VII.9",
+            "VII.10",
+            "VII.11"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "redoks-elektrochemia-i-powtorka-lo2",
+      "title": "Reakcje redoks, elektrochemia, ogniwa i powtórka klasy II",
+      "summary": "Wyznaczanie stopni utlenienia, rola utleniacza i reduktora, dysproporcjonowanie i synproporcjonowanie, metoda bilansu elektronowo-jonowego w środowisku kwasowym, obojętnym i zasadowym, szereg elektrochemiczny, ogniwa, SEM, korozja oraz sprawdzian klasy II.",
+      "sections": [
+        "VIII",
+        "IX",
+        "IV",
+        "VI",
+        "VII"
+      ],
+      "lessons": [
+        {
+          "id": "stopnie-utlenienia-utleniacz-i-reduktor",
+          "title": "Stopnie utlenienia, utleniacz i reduktor oraz reakcje dysproporcjonowania",
+          "summary": "Reguły wyznaczania stopni utlenienia w związkach nieorganicznych, jonach złożonych i związkach organicznych, przewidywanie właściwości utleniających i redukujących na podstawie położenia pierwiastka oraz rozpoznawanie redoks i dysproporcjonowania.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 45,
+          "requirements": [
+            "VIII.1",
+            "VIII.2",
+            "VIII.3",
+            "VIII.4"
+          ]
+        },
+        {
+          "id": "bilans-elektronowo-jonowy-i-kierunek-reakcji-redoks",
+          "title": "Bilans elektronowo-jonowy w każdym środowisku oraz przewidywanie kierunku reakcji redoks",
+          "summary": "Dobór współczynników stechiometrycznych metodą bilansu elektronowego i elektronowo-jonowego (w środowisku kwasowym, obojętnym i zasadowym) oraz przewidywanie samorzutności reakcji z wykorzystaniem potencjałów standardowych E°.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 55,
+          "requirements": [
+            "VIII.5",
+            "VIII.6"
+          ]
+        },
+        {
+          "id": "ogniwa-galwaniczne-schemat-i-obliczanie-sem",
+          "title": "Ogniwa galwaniczne: półogniwa, schemat ogniwa, reakcje elektrodowe i obliczanie SEM",
+          "summary": "Budowa i zasada działania ogniwa Daniella oraz ogniw z elektrodami gazowymi i redoks, rola klucza elektrolitycznego, zapis schematu ogniwa (anoda || katoda), kierunek przepływu elektronów i jonów oraz obliczanie SEM z potencjałów standardowych.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "IX.1",
+            "IX.2",
+            "IX.3",
+            "IX.4"
+          ]
+        },
+        {
+          "id": "korozja-elektrochemiczna-i-zrodla-pradu",
+          "title": "Korozja elektrochemiczna metali, ochrona katodowa oraz ogniwa pierwotne, akumulatory i ogniwa paliwowe",
+          "summary": "Mechanizm korozji elektrochemicznej żelaza w środowisku wilgotnym i kwaśnym, działanie powłok ochronnych (cynk vs cyna) i protektorów oraz budowa i działanie ogniw cynkowo-węglowych, akumulatora kwasowo-ołowiowego, ogniw litowo-jonowych i paliwowych.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 45,
+          "requirements": [
+            "IX.5.a",
+            "IX.5.b"
+          ]
+        },
+        {
+          "id": "powtorka-i-sprawdzian-chemia-rozszerzona-lo2",
+          "title": "Powtórka i sprawdzian klasy II: kinetyka, równowaga, pH, nieorganiczna, redoks i ogniwa",
+          "summary": "Przegląd najtrudniejszych zadań rachunkowych i projektowych klasy II (stała Kc, prawo Ostwalda, pH po reakcji, hydroliza, amfoteryczność, bilans elektronowo-jonowy i SEM ogniwa) oraz sprawdzian przekrojowy.",
+          "kind": "powtorka",
+          "status": "recenzja",
+          "minutes": 55,
+          "requirements": [
+            "IV.3",
+            "IV.5",
+            "IV.7",
+            "IV.8",
+            "VI.4",
+            "VI.6",
+            "VI.8",
+            "VII.4",
+            "VII.8",
+            "VII.10",
+            "VIII.5",
+            "VIII.6",
+            "IX.2",
+            "IX.4",
+            "IX.5.a"
+          ]
+        }
+      ]
+    }
+  ]
+}

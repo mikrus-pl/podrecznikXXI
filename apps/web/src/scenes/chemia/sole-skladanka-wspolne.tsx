@@ -154,8 +154,134 @@ export const RESZTY: Record<string, Reszta> = {
   },
 };
 
+/* ── wodorosole (LO, zakres rozszerzony – lekcja „Klasyfikacja i nazewnictwo związków nieorganicznych”) ──
+ * Anion zachowuje część kwasowych atomów wodoru: H przyczepiony do jednego z atomów tlenu (umowne położenia).
+ * Indeksy atomów: 0 – atom centralny, 1… – tlen, dalej wodory. */
+const Hh = (x: number, y: number): AtomModelu => ({ el: "H", x, y, r: 8 });
+
+Object.assign(RESZTY, {
+  hco3: {
+    wz: "HCO3",
+    v: 1,
+    sol: "wodorowęglan",
+    przym: ["wodorowęglanowy", "wodorowęglanowe"],
+    jednoatomowa: false,
+    atomy: [{ el: "C", x: 0, y: 0, r: 14.5 }, O(0, -26), O(22.5, 13), O(-22.5, 13), Hh(-35.5, 20.5)],
+    wiazania: [
+      [0, 1],
+      [0, 2],
+      [0, 3],
+      [3, 4],
+    ],
+    rg: 50,
+  },
+  hso3: {
+    wz: "HSO3",
+    v: 1,
+    sol: "wodorosiarczan(IV)",
+    przym: ["wodorosiarczanowy(IV)", "wodorosiarczanowe(IV)"],
+    jednoatomowa: false,
+    atomy: [{ el: "S", x: 0, y: 0, r: 16 }, O(0, -27), O(23.4, 13.5), O(-23.4, 13.5), Hh(-36.4, 21)],
+    wiazania: [
+      [0, 1],
+      [0, 2],
+      [0, 3],
+      [3, 4],
+    ],
+    rg: 50,
+  },
+  hso4: {
+    wz: "HSO4",
+    v: 1,
+    sol: "wodorosiarczan(VI)",
+    przym: ["wodorosiarczanowy(VI)", "wodorosiarczanowe(VI)"],
+    jednoatomowa: false,
+    atomy: [{ el: "S", x: 0, y: 0, r: 16 }, ...czteryO(27), Hh(-30, 30)],
+    wiazania: [
+      [0, 1],
+      [0, 2],
+      [0, 3],
+      [0, 4],
+      [3, 5],
+    ],
+    rg: 50,
+  },
+  h2po4: {
+    wz: "H2PO4",
+    v: 1,
+    sol: "diwodorofosforan(V)",
+    przym: ["diwodorofosforanowy(V)", "diwodorofosforanowe(V)"],
+    jednoatomowa: false,
+    atomy: [{ el: "P", x: 0, y: 0, r: 16 }, ...czteryO(27), Hh(-30, 30), Hh(30, 30)],
+    wiazania: [
+      [0, 1],
+      [0, 2],
+      [0, 3],
+      [0, 4],
+      [3, 5],
+      [2, 6],
+    ],
+    rg: 50,
+  },
+  hpo4: {
+    wz: "HPO4",
+    v: 2,
+    sol: "wodorofosforan(V)",
+    przym: ["wodorofosforanowy(V)", "wodorofosforanowe(V)"],
+    jednoatomowa: false,
+    atomy: [{ el: "P", x: 0, y: 0, r: 16 }, ...czteryO(27), Hh(-30, 30)],
+    wiazania: [
+      [0, 1],
+      [0, 2],
+      [0, 3],
+      [0, 4],
+      [3, 5],
+    ],
+    rg: 50,
+  },
+} satisfies Record<string, Reszta>);
+
+/** Anion wodorotlenkowy OH⁻ – trzeci rodzaj jonu w hydroksosolach (parametr `oh` sceny). */
+export const RESZTA_OH: Reszta = {
+  wz: "OH",
+  v: 1,
+  sol: "wodorotlenek",
+  przym: ["wodorotlenkowy", "wodorotlenkowe"],
+  jednoatomowa: false,
+  atomy: [
+    { el: "O", x: -6, y: -3, r: 15 },
+    { el: "H", x: 12, y: 10, r: 9 },
+  ],
+  wiazania: [[0, 1]],
+  rg: 30,
+};
+
 /** zapis anionu do `Wzor`/`Zdanie`: „SO4^2-” */
 export const anion = (r: Reszta) => `${r.wz}^${r.v > 1 ? r.v : ""}-`;
+
+/* ───────────────────────── hydroksosole ───────────────────────── */
+
+const MNOZNIK = ["", "", "di", "tri", "tetra"];
+
+/** Wzór hydroksosoli: metal, (OH) zaraz po metalu, potem reszta – „Cu2(OH)2CO3”, „Al(OH)Cl2”, „Mg(OH)NO3”. */
+export function wzorHydroksosoli(m: Metal, r: Reszta, nk: number, noh: number, na: number): string {
+  const M = `${m.sym}${nk > 1 ? nk : ""}`;
+  const OH = `(OH)${noh > 1 ? noh : ""}`;
+  const R = na > 1 ? (r.jednoatomowa ? `${r.wz}${na}` : `(${r.wz})${na}`) : r.wz;
+  return `${M}${OH}${R}`;
+}
+
+/** Nazwa jak w lekcji: „hydroksochlorek magnezu”, „dihydroksowęglan miedzi(II)”, „hydroksodichlorek glinu”. */
+export function nazwaHydroksosoli(m: Metal, r: Reszta, noh: number, na: number): string {
+  return `${MNOZNIK[noh] ?? ""}hydrokso${MNOZNIK[na] ?? ""}${r.sol} ${metalWNazwie(m)}`;
+}
+
+/** Najmniejsze liczby kationów i reszt (1–4), dla których nk·v = noh + na·v_reszty; null – brak takiej pary. */
+export function ulozHydroksosol(m: Metal, r: Reszta, noh: number): { nk: number; na: number } | null {
+  for (let nk = 1; nk <= 4; nk++)
+    for (let na = 1; na + noh <= 4; na++) if (nk * m.v === noh + na * r.v) return { nk, na };
+  return null;
+}
 
 /* ───────────────────────── wzór i nazwa ───────────────────────── */
 

@@ -1,0 +1,287 @@
+{
+  "id": "pp2026-lo-3-chemia-rozszerzony",
+  "versionId": "pp2026",
+  "school": "lo",
+  "grade": 3,
+  "subjectId": "chemia",
+  "level": "rozszerzony",
+  "variant": null,
+  "title": "Chemia – poziom rozszerzony",
+  "subtitle": "Klasa III liceum – metale i niemetale, zastosowania nieorganiczne, wstęp do organicznej, węglowodory, alkohole i fenole",
+  "version": "0.2.0",
+  "status": "w-budowie",
+  "updated": "2026-12-07",
+  "authors": [
+    "Zespół redakcyjny Podręcznika XXI"
+  ],
+  "description": "Kurs klasy III liceum w zakresie rozszerzonym (działy X, XI, XII, XIII i XIV podstawy programowej): chemia pierwiastków bloków s, p i d (w tym kwasy utleniające, MnO4− i Cr2O7²−), skały wapienne, szkło, gips i nawozy, stereoizomeria i mechanizmy reakcji organicznych, węglowodory alifatyczne i aromatyczne oraz alkohole i fenole.",
+  "chapters": [
+    {
+      "id": "metale-niemetale-i-zastosowania-nieorganiczne",
+      "title": "Metale, niemetale i zastosowania wybranych związków nieorganicznych",
+      "summary": "Wiązanie metaliczne i reaktywność metali grup 1, 2 i glinu, pasywacja, reakcje metali z kwasami nieutleniającymi i utleniającymi, redukcja MnO4− i Cr2O7²−, chemia fluorowców i otrzymywanie gazów, krzemionka i szkło, skały wapienne, twardość wody, hydraty gipsowe i nawozy mineralne.",
+      "sections": [
+        "X",
+        "XI"
+      ],
+      "lessons": [
+        {
+          "id": "metale-grup-1-2-glin-pasywacja-i-wiazanie-metaliczne",
+          "title": "Wiązanie metaliczne, reaktywność metali grup 1 i 2, glin oraz zjawisko pasywacji",
+          "summary": "Model wiązania metalicznego a właściwości fizyczne metali, zmiany aktywności w grupach 1 i 2, reakcje z wodą, tlenem i niemetalami, amfoteryczność glinu oraz mechanizm i znaczenie pasywacji Al, Fe i Cr.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 45,
+          "requirements": [
+            "X.1",
+            "X.2",
+            "X.3",
+            "X.4"
+          ]
+        },
+        {
+          "id": "reakcje-metali-z-kwasami-i-redukcja-mno4-cr2o7",
+          "title": "Reakcje metali z kwasami utleniającymi (HNO₃, H₂SO₄) oraz redukcja jonów MnO₄⁻ i Cr₂O₇²⁻",
+          "summary": "Przewidywanie produktów reakcji metali aktywnych i półszlachetnych z kwasami nieutleniającymi oraz z rozcieńczonym i stężonym HNO₃ i gorącym stężonym H₂SO₄, a także barwne przemiany manganianu(VII) i dichromianu(VI) zależne od pH.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "X.5",
+            "X.6"
+          ]
+        },
+        {
+          "id": "niemetale-fluorowce-i-otrzymywanie-gazow",
+          "title": "Niemetale, aktywność fluorowców oraz laboratoryjne otrzymywanie i identyfikacja gazów",
+          "summary": "Trendy reaktywności niemetali (szczególnie grupy 17 i wypieranie halogenków), reakcje niemetali z tlenem, wodorem, zasadami i kwasami utleniającymi oraz projektowanie aparatury do otrzymywania, zbierania i rozpoznawania H₂, O₂, Cl₂, HCl, NH₃, CO₂, SO₂ i H₂S.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "X.7",
+            "X.8",
+            "X.9",
+            "X.10"
+          ]
+        },
+        {
+          "id": "krzemionka-szklo-skaly-wapienne-i-twardosc-wody",
+          "title": "Krzemionka i szkło, skały wapienne, cykl zaprawy murarskiej oraz twardość wody",
+          "summary": "Budowa i właściwości SiO₂ (reakcja z HF i zasadami), rodzaje i produkcja szkła, wypalanie i gaszenie wapna oraz twardnienie zaprawy wapiennej, zjawiska krasowe i metody usuwania twardości przemijającej oraz trwałej wody.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 45,
+          "requirements": [
+            "XI.1",
+            "XI.2",
+            "XI.3",
+            "XI.4"
+          ]
+        },
+        {
+          "id": "hydraty-gipsowe-i-nawozy-mineralne",
+          "title": "Hydraty gipsowe, wiązanie zaprawy gipsowej oraz nawozy mineralne i obliczenia składu",
+          "summary": "Prażenie skały gipsowej do gipsu palonego i równanie twardnienia zaprawy gipsowej, klasyfikacja nawozów azotowych, fosforowych i potasowych, ich wpływ na odczyn gleby oraz obliczenia zawartości pierwiastków i tlenków (N, P₂O₅, K₂O).",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 45,
+          "requirements": [
+            "XI.5",
+            "XI.6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wstep-do-chemii-organicznej-i-stereoizomeria",
+      "title": "Wstęp do chemii organicznej, stereoizomeria i mechanizmy reakcji",
+      "summary": "Klasyfikacja i nazewnictwo IUPAC związków organicznych, izomeria konstytucyjna, stereoizomeria cis-trans (E-Z) i optyczna (centrum stereogeniczne, enancjomery, diastereoizomery, projekcja Fischera), właściwości fizyczne oraz rodzaje i mechanizmy reakcji organicznych.",
+      "sections": [
+        "XII"
+      ],
+      "lessons": [
+        {
+          "id": "klasyfikacja-nazewnictwo-i-izomeria-konstytucyjna",
+          "title": "Klasyfikacja związków organicznych, nazewnictwo IUPAC i izomeria konstytucyjna",
+          "summary": "Grupy funkcyjne i szeregi homologiczne, wzory sumaryczne, półstrukturalne i szkieletowe, zasady nazewnictwa systematycznego z lokantami i pierwszeństwem grup oraz izomeria łańcuchowa, położenia i grup funkcyjnych.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 45,
+          "requirements": [
+            "XII.1",
+            "XII.2",
+            "XII.3"
+          ]
+        },
+        {
+          "id": "izomeria-geometryczna-i-optyczna-projekcja-fischera",
+          "title": "Izomeria geometryczna (cis–trans) i optyczna: chiralność, enancjomery i projekcja Fischera",
+          "summary": "Warunki występowania izomerii cis–trans przy wiązaniu podwójnym i w pierścieniach, identyfikacja asymetrycznych atomów węgla, pary enancjomerów i mieszanina racemiczna, diastereoizomery, związki mezo oraz rysowanie wzorów w projekcji Fischera.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "XII.2",
+            "XII.4",
+            "XII.5"
+          ]
+        },
+        {
+          "id": "wlasciwosci-fizyczne-i-mechanizmy-reakcji-organicznych",
+          "title": "Właściwości fizyczne związków organicznych oraz typy i mechanizmy reakcji (SR, AE, SE, SN)",
+          "summary": "Zależność temperatury wrzenia i rozpuszczalności od długości łańcucha, rozgałęzień i grupy funkcyjnej, klasyfikacja reakcji (substytucja, addycja, eliminacja, polimeryzacja, kondensacja) oraz rozpad homolityczny i heterolityczny z mechanizmami rodnikowymi i jonowymi.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 45,
+          "requirements": [
+            "XII.6",
+            "XII.7"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "weglowodory-i-paliwa",
+      "title": "Węglowodory nasycone, nienasycone, aromatyczne i paliwa kopalne",
+      "summary": "Rzędowość atomów węgla i substytucja rodnikowa alkanów, alkeny z regułą Markownikowa, alkiny, polimeryzacja, budowa i reakcje benzenu oraz toluenu (wpływ kierujący podstawników), doświadczalne odróżnianie węglowodorów oraz przeróbka ropy naftowej i węgla.",
+      "sections": [
+        "XIII"
+      ],
+      "lessons": [
+        {
+          "id": "alkany-rzedowosc-wegla-i-substytucja-rodnikowa",
+          "title": "Alkany i cykloalkany: rzędowość atomów węgla, spalanie i mechanizm substytucji rodnikowej",
+          "summary": "Szereg homologiczny i nazewnictwo rozgałęzionych alkanów, wyznaczanie rzędowości atomów węgla, równania spalania, reakcje z fluorowcami (inicjacja, propagacja, terminacja) oraz selektywność bromowania i chlorowania.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 45,
+          "requirements": [
+            "XIII.1",
+            "XIII.2"
+          ]
+        },
+        {
+          "id": "alkeny-regula-markownikowa-alkiny-i-polimeryzacja",
+          "title": "Alkeny i alkiny: addycja elektrofilowa, reguła Markownikowa, uwodnienie i polimeryzacja",
+          "summary": "Budowa wiązania podwójnego i potrójnego, addycja H₂, X₂, HX (reguła Markownikowa i trwałość karbokationów) oraz H₂O (tautomeria keto-enolowa dla alkinów), utlenianie KMnO₄, trimeryzacja etynu oraz mechanizm i przykłady polimeryzacji addycyjnej (PE, PP, PVC, PS, PTFE, kauczuki).",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 55,
+          "requirements": [
+            "XIII.3",
+            "XIII.4",
+            "XIII.5",
+            "XIII.6",
+            "XIII.7"
+          ]
+        },
+        {
+          "id": "benzen-toluen-wplyw-kierujacy-i-odroznianie-weglowodorow",
+          "title": "Areny (benzen i toluen): delokalizacja elektronów π, wpływ kierujący podstawników i odróżnianie węglowodorów",
+          "summary": "Aromatyczność i zdelokalizowany sekstet elektronów w pierścieniu benzenowym, substytucja elektrofilowa (halogenowanie z FeBr₃, nitrowanie, alkilowanie, sulfonowanie), reakcje łańcucha bocznego toluenu, podstawniki I i II rodzaju oraz doświadczenia odróżniające alkany, alkeny i areny.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "XIII.8",
+            "XIII.9",
+            "XIII.10"
+          ]
+        },
+        {
+          "id": "ropa-naftowa-piroliza-wegla-kraking-i-liczba-oktanowa",
+          "title": "Ropa naftowa, węgiel kamienny, kraking, reforming i liczba oktanowa benzyny",
+          "summary": "Destylacja frakcyjna ropy naftowej i frakcje paliwowe, kraking termiczny i katalityczny, reforming (izomeryzacja i aromatyzacja), pojęcie liczby oktanowej oraz produkty wysokotemperaturowej pirolizy (odgazowania) węgla kamiennego.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 45,
+          "requirements": [
+            "XIII.11",
+            "XIII.12"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "alkohole-fenole-i-powtorka-lo3",
+      "title": "Alkohole, fenole i powtórka klasy III",
+      "summary": "Budowa, rzędowość i reakcje alkoholi monohydroksylowych oraz polihydroksylowych (glikol, glicerol, próba z Cu(OH)₂), łagodne i ostre utlenianie alkoholi, budowa i kwasowość fenoli, reakcje pierścienia fenolowego, odróżnianie alkoholi od fenoli, ciągi przemian oraz sprawdzian klasy III.",
+      "sections": [
+        "XIV",
+        "X",
+        "XI",
+        "XII",
+        "XIII"
+      ],
+      "lessons": [
+        {
+          "id": "alkohole-mono-i-polihydroksylowe-budowa-i-reakcje",
+          "title": "Alkohole mono- i polihydroksylowe: rzędowość, wiązania wodorowe, dehydratacja i próba z Cu(OH)₂",
+          "summary": "Klasyfikacja i nazewnictwo alkoholi I-, II- i III-rzędowych oraz dioli i trioli, wpływ wiązań wodorowych na temperaturę wrzenia i rozpuszczalność, reakcje z metalami aktywnymi, HX i dehydratacja (reguła Zajcewa) oraz odróżnianie polihydroksylowych za pomocą Cu(OH)₂.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "XIV.1",
+            "XIV.2",
+            "XIV.3",
+            "XIV.9"
+          ]
+        },
+        {
+          "id": "utlenianie-alkoholi-rzedowosc-i-reakcje-z-kmno4",
+          "title": "Utlenianie alkoholi I-, II- i III-rzędowych: CuO, zakwaszony KMnO₄ i K₂Cr₂O₇",
+          "summary": "Porównanie podatności na utlenianie alkoholi I-rzędowych (do aldehydów i kwasów), II-rzędowych (do ketonów) i odporności alkoholi III-rzędowych, bilans elektronowo-jonowy reakcji z MnO₄⁻ i Cr₂O₇²⁻ oraz doświadczalna identyfikacja rzędowości alkoholu.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 45,
+          "requirements": [
+            "XIV.4",
+            "XIV.5"
+          ]
+        },
+        {
+          "id": "fenole-kwasowosc-odroznianie-i-ciagi-przemian",
+          "title": "Fenole: budowa, kwasowość, reakcje z NaOH, Br₂ i FeCl₃ oraz ciągi przemian",
+          "summary": "Sprzężenie wolnej pary tlenu z pierścieniem aromatycznym a słabe właściwości kwasowe fenolu (reakcja z NaOH, wypieranie fenolu przez CO₂ + H₂O), bromowanie i nitrowanie w pozycjach orto/para, reakcja barwna z FeCl₃, odróżnianie alkoholi od fenoli i planowanie syntez wieloetapowych.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "XIV.6",
+            "XIV.7",
+            "XIV.8",
+            "XIV.9"
+          ]
+        },
+        {
+          "id": "powtorka-i-sprawdzian-chemia-rozszerzona-lo3",
+          "title": "Powtórka i sprawdzian klasy III: chemia pierwiastków, stereoizomeria, węglowodory, alkohole i fenole",
+          "summary": "Zadania przekrojowe łączące chemię metali i niemetali z chemią organiczną: pasywacja i kwasy utleniające, izomeria optyczna i cis–trans, reguła Markownikowa, wpływ kierujący w arenie, utlenianie alkoholi i ciągi przemian.",
+          "kind": "powtorka",
+          "status": "recenzja",
+          "minutes": 55,
+          "requirements": [
+            "X.4",
+            "X.5",
+            "X.6",
+            "X.10",
+            "XI.4",
+            "XI.5",
+            "XII.3",
+            "XII.5",
+            "XII.7",
+            "XIII.2",
+            "XIII.4",
+            "XIII.8",
+            "XIII.10",
+            "XIV.4",
+            "XIV.6",
+            "XIV.9"
+          ]
+        }
+      ]
+    }
+  ]
+}

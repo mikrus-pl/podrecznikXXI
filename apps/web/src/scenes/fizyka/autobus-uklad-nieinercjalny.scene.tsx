@@ -22,6 +22,8 @@
  *   a – przyspieszenie autobusu w m/s², −8…4; dodatnie = do przodu (rusza), ujemne = hamuje; domyślnie −8
  *   m – masa ładunku w kg (domyślnie 10)
  *   sily – czy rysować strzałki sił (domyślnie true)
+ *   g – przyspieszenie ziemskie w kącie wahadełka, m/s² (domyślnie 9,81; np. 10, gdy lekcja liczy z g = 10 m/s²)
+ *       – dopisał zespół F1b
  */
 import { useId } from "react";
 import { SvgPart, SvgStage, smooth, useScene, useSceneValue } from "../kit";
@@ -93,6 +95,8 @@ export default function AutobusUkladNieinercjalny() {
   const a = clamp(Number.isFinite(aIn) ? aIn : -8, -8, 4);
   const m = Math.max(0.1, Number(useSceneValue("m", 10)) || 10);
   const sily = !!useSceneValue("sily", true);
+  const gIn = Number(useSceneValue("g", G));
+  const g = Number.isFinite(gIn) && gIn > 0 ? gIn : G;
 
   const zn = Math.sign(a); // +1 rusza (a do przodu), −1 hamuje
   const Fb = m * Math.abs(a);
@@ -116,8 +120,8 @@ export default function AutobusUkladNieinercjalny() {
   // ── napisy u góry ──
   const linie: Napis[] = [];
   if (balonik) {
-    const alfa = deg(Math.atan(Math.abs(a) / G));
-    linie.push(a === 0 ? { t: "a = 0: wahadełko i balonik stoją pionowo", c: F.muted } : { t: `tg α = a / g = ${lb(Math.abs(a))} / 9,81  →  α ≈ ${fmt(alfa, 1)}°`, b: true });
+    const alfa = deg(Math.atan(Math.abs(a) / g));
+    linie.push(a === 0 ? { t: "a = 0: wahadełko i balonik stoją pionowo", c: F.muted } : { t: `tg α = a / g = ${lb(Math.abs(a))} / ${lb(g, 2)}  →  α ≈ ${fmt(alfa, 1)}°`, b: true });
     if (a !== 0) linie.push(wnetrze ? { t: "z wnętrza: siły rzeczywiste + F_b = 0 (spoczynek)", c: F.plus } : { t: "z chodnika: siły rzeczywiste dają wypadkową m·a", c: F.hot });
   } else {
     linie.push({ t: `t = ${fmt(t, 2)} s · autobus: v = ${fmt(Math.max(0, vBus), 1)} m/s, a = ${zeZnakiem(a)} m/s²`, c: F.muted });
@@ -201,7 +205,7 @@ export default function AutobusUkladNieinercjalny() {
     const x0 = (W - cw) / 2;
     const yS = 166; // sufit
     const yP = 352; // podłoga
-    const alfa = Math.atan(Math.abs(a) / G) * (motion ? smooth(clamp(run.t / 0.9, 0, 1)) : 1);
+    const alfa = Math.atan(Math.abs(a) / g) * (motion ? smooth(clamp(run.t / 0.9, 0, 1)) : 1);
     // „skuteczny pion” g − a (x w przód = w prawo, y w dół ekranu)
     const gx = -zn * Math.sin(alfa);
     const gy = Math.cos(alfa);

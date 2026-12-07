@@ -28,6 +28,9 @@
  *   tryb     ("wozek")  – "wozek" | "para",
  *   f1       (20)       – siła F₁ w prawo, N,
  *   f2       (0)        – siła F₂, N (znaczenie według `lewa`),
+ *   tk       (= f2)     – tryb "tarcie": opory w ruchu, N (tarcie kinetyczne). Domyślnie równe f2 (dawne działanie);
+ *                         mniejsze niż f2 pokazuje szafę, która rusza dopiero po przekroczeniu f2 (maks. tarcie
+ *                         statyczne), a w ruchu hamuje ją już mniejsze tarcie kinetyczne tk. (dopisał zespół F1b)
  *   f3       (0)        – druga siła w prawo, N (tryby "tarcie" i "lina"),
  *   n1, n2, n3 ("F₁", "F₂", "F₃") – podpisy strzałek (np. n2: "T" dla tarcia),
  *   ksztalt  ("wozek")  – "wozek" | "skrzynia" (skrzynia stoi wprost na podłodze, bez kół),
@@ -71,6 +74,8 @@ interface Pt {
 interface ParamW {
   f1: number;
   f2: number;
+  /** tarcie w ruchu (tryb „tarcie”), N */
+  tk: number;
   f3: number;
   m: number;
   lewa: Lewa;
@@ -105,9 +110,14 @@ function sily(p: ParamW, v: number) {
   const R = p.f1 + p.f3;
   let L = p.f2;
   let fw = R - L;
-  if (p.lewa === "tarcie" && v <= 0 && R <= p.f2) {
-    L = R; // ciało stoi: opory równoważą pchanie
-    fw = 0;
+  if (p.lewa === "tarcie") {
+    if (v <= 0 && R <= p.f2) {
+      L = R; // ciało stoi: opory (tarcie statyczne) równoważą pchanie
+      fw = 0;
+    } else {
+      L = p.tk; // ciało jedzie albo właśnie rusza: tarcie kinetyczne
+      fw = R - L;
+    }
   }
   return { R, L, fw, a: fw / p.m };
 }
@@ -215,6 +225,8 @@ function Wozek({ W, H }: { W: number; H: number }) {
   const motion = scene.motion > 0;
   const f1 = Math.max(0, Number(useSceneValue("f1", 20)) || 0);
   const f2 = Math.max(0, Number(useSceneValue("f2", 0)) || 0);
+  const tkIn = Number(useSceneValue("tk", -1));
+  const tk = Number.isFinite(tkIn) && tkIn >= 0 ? tkIn : f2;
   const lewaRaw = String(useSceneValue("lewa", "tarcie"));
   const lewa: Lewa = lewaRaw === "lina" || lewaRaw === "zgodna" ? lewaRaw : "tarcie";
   const f3In = useSceneValue("f3", 0);
@@ -240,14 +252,14 @@ function Wozek({ W, H }: { W: number; H: number }) {
 
   const cartW = klocek ? 124 : skrzynia ? 92 : 96;
   const luz = (cartW / 2 - 4 - 11) / S;
-  const p: ParamW = { f1, f2, f3, m, lewa, T, klocek, luz };
+  const p: ParamW = { f1, f2, tk, f3, m, lewa, T, klocek, luz };
   const pRef = useRef(p);
   pRef.current = p;
   const start = rozped ? v0 : 0;
   const tag = `${lewa}|${klocek}|${T}`;
 
   const sim = useSim<StanW>({
-    key: `${scene.step}|${rozped}|${v0}|${tag}${motion ? "" : `|${f1}|${f2}|${f3}|${m}`}`,
+    key: `${scene.step}|${rozped}|${v0}|${tag}${motion ? "" : `|${f1}|${f2}|${tk}|${f3}|${m}`}`,
     init: () => ({ t: 0, x: 0, v: start, xk: 0, vk: start, hit: false, pts: [{ t: 0, y: start }], ptsK: [{ t: 0, y: start }], proba: 0, tag }),
     step: (s, dt) => krokW(s, pRef.current, dt),
     done: (s) => s.t >= pRef.current.T - 1e-9 || s.hit,
@@ -258,7 +270,7 @@ function Wozek({ W, H }: { W: number; H: number }) {
   const s = sim.s;
 
   // po zakończonym przebiegu zmiana suwaka ustawia wózek z powrotem na starcie
-  const sig = `${f1}|${f2}|${f3}|${m}`;
+  const sig = `${f1}|${f2}|${tk}|${f3}|${m}`;
   const lastSig = useRef(sig);
   useEffect(() => {
     if (lastSig.current === sig) return;

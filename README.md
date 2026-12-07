@@ -10,10 +10,10 @@ na polskich podstawach programowych **2024–2027** i wersjonowane w Git jak opr
 - **Przeglądarka podstawy programowej** i **macierz wdrażania** reform (która podstawa obowiązuje w której klasie).
 - **Baza wiedzy** (`knowledge/`) — rozporządzenia MEN, teksty, dane strukturalne, notatki o reformie „Kompas Jutra”, ramowe plany, egzaminy CKE.
 
-## Stan (2026-12-05)
+## Stan (2026-12-07)
 
-**56 podręczników, 1535 lekcji, 1444 z nich ze sceną interaktywną** (441 scen w `apps/web/src/scenes/`). Lekcji o różnej
-treści jest 922: 613 występuje w dwóch podręcznikach – do podstawy obowiązującej dziś i do nadchodzącej – z kodami
+**61 podręczników, 1610 lekcji, 1518 z nich ze sceną interaktywną** (486 scen w `apps/web/src/scenes/`). Lekcji o różnej
+treści jest 997: 613 występuje w dwóch podręcznikach – do podstawy obowiązującej dziś i do nadchodzącej – z kodami
 wymagań każdej z nich (opis przenosin: [docs/PRZENIESIENIE_LEKCJI_2026-12.md](docs/PRZENIESIENIE_LEKCJI_2026-12.md)).
 Bez sceny są celowo tylko sprawdziany, próbny egzamin ósmoklasisty i próbne arkusze maturalne.
 
@@ -57,6 +57,11 @@ lekcje obejmują wszystkie wymagania klasy; procent – jaką ich część.
 | Matematyka, LO kl. 2, rozszerzenie (PP 2026) | 12 – komplet | 12 |
 | Matematyka, LO kl. 3, rozszerzenie (PP 2026) | 13 – komplet | 13 |
 | Matematyka, LO kl. 4, rozszerzenie (PP 2026) | 16 – komplet | 15 |
+| Fizyka, LO kl. 1, rozszerzenie (PP 2026) | 15 – komplet | 15 |
+| Chemia, LO kl. 1, rozszerzenie (PP 2026) | 12 – komplet | 12 |
+| Chemia, LO kl. 2, rozszerzenie (PP 2026) | 16 – komplet | 16 |
+| Chemia, LO kl. 3, rozszerzenie (PP 2026) | 16 – komplet | 16 |
+| Chemia, LO kl. 4, rozszerzenie (PP 2026) | 16 – komplet | 15 |
 
 Szkoła podstawowa ma komplet we wszystkich czterech przedmiotach. Czego brakuje w liceum (całe działy, do decyzji):
 [docs/PRZENIESIENIE_LEKCJI_2026-12.md](docs/PRZENIESIENIE_LEKCJI_2026-12.md).

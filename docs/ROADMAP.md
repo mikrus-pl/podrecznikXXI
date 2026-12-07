@@ -169,6 +169,24 @@ Rzeczy, które działają, ale można je dopracować przy recenzji z nauczyciele
   `szescian-sumy-klocki` wynik nad rozsuniętymi blokami bywa ucięty u góry. Sporne w tekstach:
   pytanie 2 quizu w `przeksztalcenia-wykresow-i-zlozenia-funkcji` używa funkcji logarytmicznej (klasa 2), zakładka
   przypomnienia tej lekcji prowadzi do lekcji klasy 2; lekcja o układach deklaruje tylko wymaganie III.6.
+- Fizyka rozszerzona LO kl. 1 i chemia rozszerzona LO kl. 1–4 (2026-12-07; 75 lekcji Neona, 45 nowych scen, 127 osadzeń,
+  dziesięć zespołów na Opusie). Każde osadzenie obejrzano na zrzucie przy 1280 i 375 px. Nie sprawdzano trybu „Odkrywaj”,
+  ograniczenia ruchu, ciemnego motywu, przeciągania ani animacji w trakcie (tylko stany kroków). Napisy w nowych scenach
+  mają na telefonie ok. 10–12 px (cel 13 px) – sceny chemii są gęste; do rozważenia osobny układ wąski.
+  Sporne fakty z przeglądu (do recenzji z nauczycielem): fizyka – wysokość Mars Climate Orbiter, beczka Pascala z 1646 r.,
+  „praca jest miarą energii mechanicznej”, wagony jadące „z połową prędkości” bez założenia, że jeden stał; chemia kl. 1 –
+  przykłady H₃O⁺, PCl₃, H₂S w tabeli VSEPR, „wodorki 1. i 2. grupy są jonowe” (BeH₂, MgH₂), próg ΔE 0,4 (≤ czy <),
+  definicja orbitalu „90%”, granica koloidu 100 nm, próg destylacji 30 °C; kl. 2 – pH FeCl₃ i AlCl₃, „CaO + NaOH(aq):
+  brak objawów”, SiO jako tlenek obojętny, barwa CuCl₂; kl. 3 – chrom w rozcieńczonym HNO₃, barwa roztworu miedzi
+  w stężonych kwasach, Kₐ(H₂O) ≈ 10⁻¹⁴ (to Kw), nazwy „propano-1-amina” i „1-bromo-1-fenyloetan”, benzen z Br₂ na świetle;
+  kl. 4 – zdanie o kluczu CKE dla prób Tollensa i Trommera, Kₐ kwasu dichlorooctowego, hydroliza Mg²⁺, utlenianie kwasu
+  mlekowego dichromianem, „kolanko 120°” w łańcuchu nienasyconym, „pH < pI → kation”, Al₂S₃ przy czyszczeniu srebra,
+  fruktoza jako furanoza. W tekstach Neona zostały personifikacje i nadmiar wykrzykników (do korekty językowej), a 75 ramek
+  `callout` ma niezdefiniowany rodzaj `podsumowanie` (wyświetla się jak „Zapamiętaj”).
+  Propozycje scen na następną rundę: fizyka – linearyzacja wykresu h(t²), pole pod wykresem v(t) w `ruch-wykresy`, U-rurka
+  z dwiema cieczami i wypór z różnicy ciśnień, pęd jako pole pod F(t), wahadło balistyczne; chemia – chromatografia (Rf),
+  typy kryształów, wychwyt K i β⁺ w `fizyka/rozpad-jadra`, wypieranie kwasów (gaz, osad, słaby elektrolit), akumulator
+  ołowiowy, rząd reakcji z tabeli v(c), równowaga estryfikacji, zasadowość amin, poziomy struktury białek, sorpcja glebowa.
 
 ## Co obowiązuje kiedy (macierz wdrażania)
 

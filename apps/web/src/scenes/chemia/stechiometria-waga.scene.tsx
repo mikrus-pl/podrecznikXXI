@@ -6,6 +6,10 @@
  *    i suma. Masy atomowe jak w lekcji (H 1, C 12, N 14, O 16, Na 23, P 31, S 32, Cl 35,5, Ca 40, Cu 63,5, Ag 108).
  *    Klik w wiersz podświetla klocki tego pierwiastka. Nawias: indeks za nawiasem mnoży wszystko w środku;
  *    hydrat: kropka = dodawanie mas wody krystalizacyjnej (udział wody w masie liczony z modelu).
+ *    `procenty` (dodane przez zespół C1b, domyślnie false – dawne zachowanie): przy każdym wierszu udział masowy
+ *    pierwiastka w %, pod linijką kreski na granicach pierwiastków, nad linijką wzór empiryczny i krotność k
+ *    (liczone z modelu: NWD indeksów). Związki o tym samym wzorze empirycznym (CH₂O, C₂H₄O₂, C₃H₆O₃, C₆H₁₂O₆)
+ *    mają granice kolorów w tych samych miejscach linijki – ten sam skład procentowy, inna masa molowa.
  * 2. "reakcja" – waga szalkowa: na lewej szalce substraty, na prawej produkty (klocki o wysokości proporcjonalnej
  *    do masy współczynnik · masa wzoru). Masy równe – belka w poziomie (prawo zachowania masy). `jednostka` "g"
  *    przelicza ten sam stosunek masowy na gramy dla masy produktu z lekcji (4,0 g CuO albo 2,87 g AgCl) i pokazuje
@@ -17,8 +21,10 @@
  *   reakcja: "szalka-substraty", "szalka-produkty", "belka", "rachunek"
  * Stan (`controls` / `state` / `params`):
  *   tryb               ("masa")  – "masa" | "reakcja",
- *   zwiazek            ("NaOH")  – "NaOH" | "CuO" | "CuSO4" | "Ca3(PO4)2" | "CuSO4·5H2O" | "CaSO4·2H2O" | "AgNO3" | "NaCl" | "AgCl" | "H2O",
+ *   zwiazek            ("NaOH")  – "NaOH" | "CuO" | "CuSO4" | "Ca3(PO4)2" | "CuSO4·5H2O" | "CaSO4·2H2O" | "AgNO3" | "NaCl" | "AgCl" | "H2O"
+ *                                  | "CH2O" | "C2H4O2" | "C3H6O3" | "C6H12O6" | "C2H3O2" | "C4H6O4" (C1b),
  *   suma               (true)    – pokaż wynik (false: wiersze bez wyników – „policz sam”),
+ *   procenty           (false)   – [masa] udziały masowe pierwiastków i wzór empiryczny (C1b),
  *   reakcja            ("cuo")   – "cuo" (CuSO₄ + 2NaOH → CuO + Na₂SO₄ + H₂O) | "agcl" (AgNO₃ + NaCl → AgCl + NaNO₃),
  *   jednostka          ("u")     – "u" | "g",
  *   bladWspolczynnika  (false)   – tylko "cuo": NaOH bez współczynnika 2.
@@ -51,7 +57,16 @@ const ZW: Record<string, Zwiazek> = {
   NaCl: { sklad: [["Na", 1], ["Cl", 1]] },
   AgCl: { sklad: [["Ag", 1], ["Cl", 1]] },
   H2O: { sklad: [["H", 2], ["O", 1]] },
+  // wzór empiryczny a rzeczywisty (C1b): ten sam stosunek C : H : O
+  CH2O: { sklad: [["C", 1], ["H", 2], ["O", 1]] },
+  C2H4O2: { sklad: [["C", 2], ["H", 4], ["O", 2]] },
+  C3H6O3: { sklad: [["C", 3], ["H", 6], ["O", 3]] },
+  C6H12O6: { sklad: [["C", 6], ["H", 12], ["O", 6]] },
+  C2H3O2: { sklad: [["C", 2], ["H", 3], ["O", 2]] },
+  C4H6O4: { sklad: [["C", 4], ["H", 6], ["O", 4]] },
 };
+
+const nwd = (a: number, b: number): number => (b ? nwd(b, a % b) : a);
 
 const u = (v: number) => `${fmt(v, Number.isInteger(v) ? 0 : 1)} u`;
 
@@ -66,6 +81,7 @@ function Masa() {
   const id = String(useSceneValue("zwiazek", "NaOH"));
   const z = ZW[id] ?? ZW.NaOH!;
   const suma = useSceneValue<unknown>("suma", true) !== false;
+  const procenty = !!useSceneValue<unknown>("procenty", false) && !z.woda;
   const [hl, setHl] = useState<string | null>(null);
 
   const mSoli = z.sklad.reduce((s, [el, n]) => s + MASY[el]! * n, 0);
@@ -86,6 +102,18 @@ function Masa() {
   const RY = 268;
   const DY = 50;
 
+  // wzór empiryczny i krotność k (NWD indeksów)
+  const k0 = z.sklad.reduce((g, [, n]) => nwd(g, n), 0) || 1;
+  const emp = z.sklad.map(([el, n]) => `${el}${n / k0 > 1 ? n / k0 : ""}`).join("");
+  const granice: number[] = [];
+  {
+    let acc = 0;
+    z.sklad.forEach(([el, n], i) => {
+      acc += MASY[el]! * n;
+      if (i < z.sklad.length - 1) granice.push(X0 + acc * k);
+    });
+  }
+
   const sumaTok = z.woda
     ? ["M", "=", u(mSoli), "+", `${z.woda}`, "·", "18 u", "=", u(M)]
     : ["M", "=", ...wiersze.flatMap((w, i) => (i ? ["+", u(w.n * w.m)] : [u(w.n * w.m)])), "=", u(M)];
@@ -93,6 +121,7 @@ function Masa() {
   return (
     <SvgStage viewBox={VB}>
       <Wzor x={300} y={62} s={id} size={40} anchor="middle" weight={700} />
+      {procenty && <Rownanie x={300} y={100} t={["wzór", "empiryczny:", emp, ...(suma ? ["·", "k", "=", `${k0}`] : [])]} anchor="middle" size={23} weight={500} color={C.muted} />}
 
       <SvgPart id="linijka" anchor={[572, 104]}>
         <Tekst x={X0} y={112} size={FS.small} color={C.muted}>
@@ -119,6 +148,8 @@ function Masa() {
             </g>
           );
         })}
+        {procenty &&
+          granice.map((gx, i) => <line key={`g${i}`} x1={gx} y1={118} x2={gx} y2={198} stroke={C.text} strokeWidth={2} strokeDasharray="5 4" opacity={0.75} />)}
         {mWody > 0 && suma && (
           <g>
             <line x1={X0 + mSoli * k} y1={192} x2={X0 + SZ} y2={192} stroke="#4aa8ff" strokeWidth={2} />
@@ -169,6 +200,11 @@ function Masa() {
                 size={FS.eq}
                 weight={500}
               />
+              {procenty && (
+                <Tekst x={578} y={y + 9} anchor="end" size={FS.eq} weight={700} color={C.accent}>
+                  {suma ? `${fmt(((w.n * w.m) / M) * 100, 1)}%` : "? %"}
+                </Tekst>
+              )}
             </g>
           );
         })}

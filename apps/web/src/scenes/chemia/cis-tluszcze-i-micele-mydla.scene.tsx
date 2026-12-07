@@ -24,7 +24,9 @@
  *    (C₁₇H₃₅COO)₂Ca↓) i opada z nimi jako osad; płaszcz miceli rzednie. Bilans anionów jest liczony.
  *    Liczby drobin umowne (prawdziwa micela mydła ma ich kilkadziesiąt i więcej), proporcje nie w skali.
  *    Elementy: "glowa", "ogon", "tluszcz", "jon-sodu", "jon-wapnia", "osad", "bilans".
- *    Klucze: etap (0), ca (0), jony (true – pokaż Na⁺).
+ *    Klucze: etap (0), ca (0), jony (true – pokaż Na⁺), surfaktant ("mydlo" – domyślnie, dawne działanie;
+ *    "detergent" – dodecylosiarczan(VI) sodu SLS: głowa –OSO₃⁻, krótszy ogon C₁₂, sól wapniowa rozpuszczalna – jony
+ *    Ca²⁺ zostają w roztworze, płaszcz miceli się nie przerzedza; dodane przez zespół C4a).
  */
 import { SvgPart, SvgStage, useScene, useSceneValue } from "../kit";
 import { useTween } from "../matematyka/wspolne-2d";
@@ -241,6 +243,16 @@ const LOS = (() => {
 })();
 
 const paraXY = (j: number): Pkt => (j < 4 ? [84 + 144 * j, 356] : [156 + 144 * (j - 4), 400]);
+/** Jony Ca²⁺ w roztworze detergentu (nie tworzą osadu) – niżej niż kationy Na⁺, z dala od miceli. */
+const CA_WOLNE: Pkt[] = [
+  [90, 372],
+  [300, 376],
+  [510, 372],
+  [195, 404],
+  [405, 404],
+  [40, 410],
+  [560, 410],
+];
 
 function Ogon({ x, y, kat, dl = OGON }: { x: number; y: number; kat: number; dl?: number }) {
   const a = (kat * Math.PI) / 180;
@@ -280,11 +292,13 @@ function Micela() {
   const etap = clamp(Math.round(Number(useSceneValue("etap", 0)) || 0), 0, 2);
   const ca = clamp(Math.round(Number(useSceneValue("ca", 0)) || 0), 0, 7);
   const jony = useSceneValue<unknown>("jony", true) !== false;
+  const det = String(useSceneValue("surfaktant", "mydlo")) === "detergent";
   const KOL_NA = kolorPierwiastka("Na");
   const KOL_CA = kolorPierwiastka("Ca");
 
   const mx = etap === 2 ? 172 : 300;
-  const wOsadzie = (i: number) => RANGA[i]! < 2 * ca;
+  const wOsadzie = (i: number) => !det && RANGA[i]! < 2 * ca;
+  const dlOgona = det ? 36 : OGON;
   const cel: number[] = [];
   for (let i = 0; i < N_AN; i++) {
     if (wOsadzie(i)) {
@@ -307,11 +321,14 @@ function Micela() {
   const dwie = cur[N_AN * 3 + 1]!;
   const an = Array.from({ length: N_AN }, (_, i) => ({ x: cur[3 * i]!, y: cur[3 * i + 1]!, kat: cur[3 * i + 2]! }));
 
-  const osad = 2 * ca;
+  const osad = det ? 0 : 2 * ca;
   const reszta = N_AN - osad;
-  let l1 = "Mydło w wodzie: aniony i kationy Na⁺.";
+  let l1 = det ? "Detergent w wodzie: aniony i kationy Na⁺." : "Mydło w wodzie: aniony i kationy Na⁺.";
   let l2 = "Tłuszcz nie miesza się z wodą.";
-  if (etap === 0 && ca > 0) {
+  if (det && ca > 0) {
+    l1 = etap >= 1 ? "Płaszcz miceli zostaje cały." : "Ca²⁺ nie strąca anionów detergentu.";
+    l2 = etap >= 1 ? "Detergent myje także w twardej wodzie." : "Jego sól wapniowa jest rozpuszczalna.";
+  } else if (etap === 0 && ca > 0) {
     l1 = "Każdy jon Ca²⁺ wiąże dwa aniony mydła.";
     l2 = "Opadają razem jako nierozpuszczalny osad.";
   } else if (etap >= 1) {
@@ -330,14 +347,14 @@ function Micela() {
     }
   }
   const gdzie = etap >= 1 ? "micela" : "wolne";
-  const opis = `Mydło i tłuszcz w wodzie. Anionów mydła: ${N_AN}, w tym ${gdzie} ${reszta}, w osadzie ${osad}. Jonów wapnia: ${ca}.`;
+  const opis = `${det ? "Detergent" : "Mydło"} i tłuszcz w wodzie. Anionów: ${N_AN}, w tym ${gdzie} ${reszta}, w osadzie ${osad}. Jonów wapnia: ${ca}.`;
 
   return (
     <SvgStage viewBox="0 0 600 600" role="img" aria-label={opis}>
       {/* legenda */}
       <g fontFamily={FONT} fontSize={22} fill={C.muted}>
         <Glowa x={20} y={22} r={10} />
-        <text x={36} y={30}>głowa –COO⁻</text>
+        <text x={36} y={30}>{det ? "głowa –OSO₃⁻" : "głowa –COO⁻"}</text>
         <Ogon x={186} y={22} kat={0} dl={38} />
         <text x={246} y={30}>ogon</text>
         {jony && <Plus x={322} y={22} r={10} kolor={KOL_NA} znak="+" />}
@@ -350,7 +367,7 @@ function Micela() {
       <rect x={8} y={44} width={584} height={388} rx={16} fill={C.woda} stroke={C.wodaBrzeg} strokeWidth={1.4} />
 
       {/* osad na dnie */}
-      {ca > 0 && (
+      {ca > 0 && !det && (
         <SvgPart id="osad" anchor={[566, 330]}>
           <rect x={14} y={330} width={572} height={96} rx={12} fill={C.osad} fillOpacity={0.1} stroke={C.osad} strokeOpacity={0.5} strokeWidth={1.2} strokeDasharray="6 6" />
           <text x={24} y={322} fontSize={22} fontWeight={700} fill={C.osad} fontFamily={FONT}>
@@ -375,7 +392,7 @@ function Micela() {
             const [hx, hy] = [428 + (R_TL + R_GL) * Math.cos(a), MY + (R_TL + R_GL) * Math.sin(a)];
             return (
               <g key={i}>
-                <Ogon x={hx} y={hy} kat={th + 180} />
+                <Ogon x={hx} y={hy} kat={th + 180} dl={dlOgona} />
                 <Glowa x={hx} y={hy} />
               </g>
             );
@@ -392,7 +409,7 @@ function Micela() {
       {/* aniony mydła: ogony i głowy osobno, żeby dało się je wskazać */}
       <SvgPart id="ogon" anchor={[an[3]!.x, an[3]!.y + 34]}>
         {an.map((a, i) => (
-          <Ogon key={i} x={a.x} y={a.y} kat={a.kat} dl={wOsadzie(i) ? 34 : OGON} />
+          <Ogon key={i} x={a.x} y={a.y} kat={a.kat} dl={wOsadzie(i) ? 34 : dlOgona} />
         ))}
       </SvgPart>
       <SvgPart id="glowa" anchor={[an[11]!.x, an[11]!.y - 30]}>
@@ -414,9 +431,15 @@ function Micela() {
       )}
       {ca > 0 && (
         <SvgPart id="jon-wapnia" anchor={[paraXY(0)[0], paraXY(0)[1] - 34]}>
-          {Array.from({ length: ca }, (_, j) => (
-            <Plus key={j} x={paraXY(j)[0]} y={paraXY(j)[1]} r={13} kolor={KOL_CA} znak="2+" />
-          ))}
+          {Array.from({ length: ca }, (_, j) => {
+            const [x, y] = det ? CA_WOLNE[j]! : paraXY(j);
+            return <Plus key={j} x={x} y={y} r={13} kolor={KOL_CA} znak="2+" />;
+          })}
+          {det && (
+            <text x={24} y={330} fontSize={22} fontWeight={700} fill={C.text} fontFamily={FONT}>
+              Ca²⁺ zostaje w roztworze – bez osadu
+            </text>
+          )}
         </SvgPart>
       )}
 
@@ -424,9 +447,15 @@ function Micela() {
       <SvgPart id="bilans" anchor={[572, 466]}>
         <rect x={8} y={440} width={584} height={156} rx={12} fill={C.panel} stroke={C.line} strokeWidth={1.2} />
         <text x={22} y={472} fontSize={23} fontWeight={700} fill={C.text} fontFamily={FONT}>
-          {`Aniony mydła: ${N_AN} = ${gdzie} ${reszta} + osad ${osad}`}
+          {`Aniony ${det ? "detergentu" : "mydła"}: ${N_AN} = ${gdzie} ${reszta} + osad ${osad}`}
         </text>
-        <Wzor x={22} y={506} s={ca > 0 ? "2C17H35COO⁻ + Ca²⁺ → (C17H35COO)2Ca↓" : "C17H35COONa → C17H35COO⁻ + Na⁺"} size={22} color={ca > 0 ? C.osad : C.muted} />
+        <Wzor
+          x={22}
+          y={506}
+          s={det ? (ca > 0 ? "C12H25OSO3⁻ i Ca²⁺ – sól rozpuszczalna" : "C12H25OSO3Na → C12H25OSO3⁻ + Na⁺") : ca > 0 ? "2C17H35COO⁻ + Ca²⁺ → (C17H35COO)2Ca↓" : "C17H35COONa → C17H35COO⁻ + Na⁺"}
+          size={22}
+          color={ca > 0 && !det ? C.osad : C.muted}
+        />
         <text x={22} y={546} fontSize={22} fontWeight={650} fill={etap >= 1 && ca === 0 ? C.accent : C.text} fontFamily={FONT}>
           {l1}
         </text>

@@ -1,0 +1,227 @@
+{
+  "id": "pp2026-lo-1-chemia-rozszerzony",
+  "versionId": "pp2026",
+  "school": "lo",
+  "grade": 1,
+  "subjectId": "chemia",
+  "level": "rozszerzony",
+  "variant": null,
+  "title": "Chemia – poziom rozszerzony",
+  "subtitle": "Klasa I liceum – budowa atomu, wiązania i hybrydyzacja, stechiometria z równaniem Clapeyrona oraz roztwory",
+  "version": "0.2.0",
+  "status": "w-budowie",
+  "updated": "2026-12-07",
+  "authors": [
+    "Zespół redakcyjny Podręcznika XXI"
+  ],
+  "description": "Kurs klasy I liceum w zakresie rozszerzonym (działy I, II, III i V podstawy programowej): liczby kwantowe i konfiguracje elektronowe do Z = 38, izotopy i przemiany jądrowe, wiązania chemiczne, hybrydyzacja, VSEPR i kryształy, stechiometria reakcji z niedomiarem, wydajnością i równaniem Clapeyrona oraz mieszaniny, rozpuszczalność i stężenia roztworów.",
+  "chapters": [
+    {
+      "id": "budowa-atomu-i-uklad-okresowy",
+      "title": "Budowa atomu, liczby kwantowe, układ okresowy i przemiany jądrowe",
+      "summary": "Cztery liczby kwantowe, kształt orbitali s i p, zakaz Pauliego i reguła Hunda, konfiguracje elektronowe atomów i jonów do Z = 38, bloki s, p, d, masa atomowa izotopów oraz równania rozpadów α, β− i wychwytu elektronów.",
+      "sections": [
+        "II",
+        "I"
+      ],
+      "lessons": [
+        {
+          "id": "liczby-kwantowe-orbitale-i-konfiguracje",
+          "title": "Liczby kwantowe, orbitale s i p oraz reguły zapełniania podpowłok",
+          "summary": "Sens fizyczny liczb kwantowych n, l, m i ms, pojemność powłok i podpowłok, kształty orbitali s i p oraz stosowanie reguły minimum energii, zakazu Pauliego i reguły Hunda.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "II.1",
+            "II.2"
+          ]
+        },
+        {
+          "id": "konfiguracje-elektronowe-do-z38-i-bloki-spd",
+          "title": "Konfiguracje elektronowe atomów i jonów do Z = 38 oraz bloki s, p, d",
+          "summary": "Pełne, skrócone i klatkowe konfiguracje elektronowe pierwiastków do strontu (w tym promocja Cr i Cu), kolejność odrywania elektronów w jonach d-blokowych oraz okresowość promienia atomowego i energii jonizacji.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "II.3",
+            "II.4"
+          ]
+        },
+        {
+          "id": "izotopy-masa-atomowa-i-przemiany-jadrowe",
+          "title": "Izotopy, średnia masa atomowa i równania przemian jądrowych",
+          "summary": "Obliczanie średniej masy atomowej ze składu izotopowego (i odwrotnie), liczby Z i A w reakcjach jądrowych, rozpady α i β−, wychwyt K oraz obliczanie masy izotopu po zadanym czasie półtrwania.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 45,
+          "requirements": [
+            "I.1",
+            "I.3",
+            "I.4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wiazania-hybrydyzacja-vsepr-i-krysztaly",
+      "title": "Wiązania chemiczne, hybrydyzacja, VSEPR i budowa kryształów",
+      "summary": "Elektroujemność Paulinga i rodzaje wiązań (w tym donorowo-akceptorowe), wzory Lewisa, hybrydyzacja sp, sp2, sp3, wiązania σ i π, przewidywanie kształtu i polarności cząsteczek, wiązania wodorowe oraz kryształy i alotropia.",
+      "sections": [
+        "III"
+      ],
+      "lessons": [
+        {
+          "id": "wiazania-chemiczne-elektroujemnosc-i-wzory-lewisa",
+          "title": "Wiązania chemiczne, elektroujemność Paulinga i wzory elektronowe Lewisa",
+          "summary": "Przewidywanie typu wiązania na podstawie różnicy elektroujemności, wiązanie kowalencyjne spolaryzowane, niespolaryzowane i koordynacyjne (donorowo-akceptorowe) oraz systematyczne rysowanie wzorów Lewisa cząsteczek i jonów.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 45,
+          "requirements": [
+            "III.1",
+            "III.2"
+          ]
+        },
+        {
+          "id": "hybrydyzacja-vsepr-i-wiazania-sigma-pi",
+          "title": "Hybrydyzacja orbitali (sp, sp², sp³), metoda VSEPR, wiązania σ i π oraz polarność",
+          "summary": "Wyznaczanie liczby przestrzennej i hybrydyzacji atomu centralnego, przewidywanie kształtu i kątów wiązań metodą VSEPR, rozróżnianie wiązań σ i π oraz określanie polarności całych cząsteczek.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "III.3",
+            "III.4",
+            "III.5"
+          ]
+        },
+        {
+          "id": "oddzialywania-miedzyczasteczkowe-krysztaly-i-alotropia",
+          "title": "Oddziaływania międzycząsteczkowe, kryształy i odmiany alotropowe",
+          "summary": "Siły van der Waalsa i wiązania wodorowe a temperatury wrzenia i rozpuszczalność, porównanie kryształów jonowych, kowalencyjnych, molekularnych i metalicznych oraz alotropia węgla, tlenu, siarki i fosforu.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 45,
+          "requirements": [
+            "III.6",
+            "III.7",
+            "III.8"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stechiometria-gazy-i-clapeyron",
+      "title": "Stechiometria chemiczna, gazy i równanie Clapeyrona",
+      "summary": "Mol, liczba Avogadra, masa molowa i wyznaczanie wzorów empirycznych oraz rzeczywistych, obliczenia z niedomiarem, nadmiarem i wydajnością reakcji, prawo Avogadra, objętość molowa gazów i równanie stanu gazu doskonałego pV = nRT.",
+      "sections": [
+        "I"
+      ],
+      "lessons": [
+        {
+          "id": "mol-masa-molowa-i-wzory-empiryczne",
+          "title": "Mol, masa molowa, skład procentowy i wyznaczanie wzorów empirycznych i rzeczywistych",
+          "summary": "Sprawne przeliczanie masy, liczby moli i liczby drobin, wyznaczanie składu procentowego ze wzoru oraz ustalanie wzoru elementarnego i rzeczywistego z analizy spalania lub składu masowego.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 45,
+          "requirements": [
+            "I.1",
+            "I.2",
+            "I.5"
+          ]
+        },
+        {
+          "id": "stechiometria-reakcji-niedomiar-nadmiar-i-wydajnosc",
+          "title": "Stechiometria reakcji: substrat w niedomiarze, zanieczyszczenia i wydajność procesu",
+          "summary": "Obliczenia stechiometryczne z bilansu równań reakcji, wyznaczanie substratu limitującego i ilości nieprzereagowanego nadmiaru, uwzględnianie zawartości czystego składnika oraz wydajności reakcji (także wieloetapowych).",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "I.6",
+            "I.7"
+          ]
+        },
+        {
+          "id": "gazy-w-stechiometrii-i-rownanie-clapeyrona",
+          "title": "Gazy w stechiometrii: objętość molowa, gęstość gazu i równanie Clapeyrona pV = nRT",
+          "summary": "Prawo Avogadra i objętość molowa 22,4 dm³/mol w warunkach normalnych, gęstość bezwzględna i względna gazów, mieszaniny gazowe oraz pełne zastosowanie równania Clapeyrona w dowolnych warunkach p i T.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "I.6",
+            "I.7",
+            "I.8"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "roztwory-stezenia-i-powtorka-lo1",
+      "title": "Roztwory, stężenia, koloidy i powtórka klasy I",
+      "summary": "Roztwory właściwe, koloidy (efekt Tyndalla, koagulacja, peptyzacja), zawiesiny i emulsje, projektowanie metod rozdzielania mieszanin, krzywe rozpuszczalności, przeliczanie Cp i Cm, mieszanie roztworów oraz sprawdzian klasy I.",
+      "sections": [
+        "V",
+        "I",
+        "II",
+        "III"
+      ],
+      "lessons": [
+        {
+          "id": "mieszaniny-emulsje-i-rozdzielanie-roztworow",
+          "title": "Roztwory właściwe, koloidy, zawiesiny, emulsje i projektowanie rozdzielania mieszanin",
+          "summary": "Kryterium rozmiaru cząstek, efekt Tyndalla, żel, zol, koagulacja i peptyzacja, rola emulgatorów w tworzeniu emulsji oraz dobór metod rozdzielania mieszanin jednorodnych i niejednorodnych (destylacja, ekstrakcja, krystalizacja, chromatografia).",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 45,
+          "requirements": [
+            "V.1",
+            "V.4",
+            "V.5"
+          ]
+        },
+        {
+          "id": "stezenie-procentowe-molowe-i-rozpuszczalnosc",
+          "title": "Rozpuszczalność, stężenie procentowe i molowe, przeliczanie Cp ↔ Cm i roztwory hydratów",
+          "summary": "Odczyt i obliczenia z krzywych rozpuszczalności (wytrącanie osadu przy chłodzeniu), przeliczanie stężenia procentowego na molowe z użyciem gęstości, rozcieńczanie, zatężanie, mieszanie roztworów oraz roztwory z hydratów.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "V.2",
+            "V.3"
+          ]
+        },
+        {
+          "id": "powtorka-i-sprawdzian-chemia-rozszerzona-lo1",
+          "title": "Powtórka i sprawdzian klasy I: atom, wiązania, stechiometria, gazy i roztwory",
+          "summary": "Mapa najczęstszych pułapek maturalnych z działów I, II, III i V, zadania przekrojowe łączące budowę cząsteczek z obliczeniami gazowymi i roztworami oraz sprawdzian podsumowujący klasę I.",
+          "kind": "powtorka",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "I.2",
+            "I.4",
+            "I.5",
+            "I.6",
+            "I.7",
+            "I.8",
+            "II.2",
+            "II.3",
+            "II.4",
+            "III.2",
+            "III.3",
+            "III.5",
+            "III.7",
+            "V.2",
+            "V.3"
+          ]
+        }
+      ]
+    }
+  ]
+}

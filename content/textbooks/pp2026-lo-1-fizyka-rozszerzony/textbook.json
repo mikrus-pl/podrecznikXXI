@@ -1,0 +1,287 @@
+{
+  "id": "pp2026-lo-1-fizyka-rozszerzony",
+  "versionId": "pp2026",
+  "school": "lo",
+  "grade": 1,
+  "subjectId": "fizyka",
+  "level": "rozszerzony",
+  "variant": null,
+  "title": "Fizyka – poziom rozszerzony",
+  "subtitle": "Klasa I liceum – warsztat pomiarowy, wektory, kinematyka, dynamika, pęd, energia mechaniczna i hydrostatyka, zakres rozszerzony, podstawa programowa 2026",
+  "version": "0.2.0",
+  "status": "w-budowie",
+  "updated": "2026-12-07",
+  "authors": [
+    "Zespół redakcyjny Podręcznika XXI"
+  ],
+  "description": "Pełny kurs działu wymagań przekrojowych oraz mechaniki i hydrostatyki w klasie I liceum (zakres rozszerzony) pisany krok po kroku bez skrótów myślowych, z kontekstowymi zakładkami przypomnienia odsyłającymi do lekcji z podstaw fizyki i matematyki: analiza jednostek SI i niepewności pomiarowe, dopasowanie prostej do wykresu, działania na wektorach z trygonometrią, kinematyka prostoliniowa, rzut poziomy i ruch po okręgu, dynamika Newtona z tarciem i równią pochyłą, układy nieinercjalne, pęd i zderzenia, praca, moc i energia mechaniczna z oporami ruchu oraz hydrostatyka z prawem Archimedesa.",
+  "chapters": [
+    {
+      "id": "warsztat-fizyka-i-wektory",
+      "title": "Warsztat fizyka: jednostki, niepewności, wykresy i wektory",
+      "summary": "Analiza wymiarowa w układzie SI, szacowanie i cyfry znaczące, niepewności pomiarowe, dopasowanie prostej do danych doświadczalnych oraz działania na wektorach i rozkład na składowe.",
+      "sections": [
+        "I",
+        "II"
+      ],
+      "lessons": [
+        {
+          "id": "jednostki-szacowanie-i-niepewnosci-pomiarowe",
+          "title": "Jednostki SI, szacowanie, cyfry znaczące i niepewność pomiarowa",
+          "summary": "Sprowadzanie jednostek pochodnych do jednostek podstawowych SI, korzystanie z tablic i kalkulatora, szacowanie rzędu wielkości, projektowanie bezpiecznych pomiarów, średnia i niepewność pomiarowa.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 45,
+          "requirements": [
+            "I.1",
+            "I.2",
+            "I.3",
+            "I.4",
+            "I.10",
+            "I.11",
+            "I.12",
+            "I.13",
+            "I.14",
+            "I.15"
+          ]
+        },
+        {
+          "id": "wykresy-dopasowanie-prostej-i-modele-fizyczne",
+          "title": "Wykresy pomiarowe, dopasowanie prostej, nachylenie i modele fizyczne",
+          "summary": "Skalowanie osi i słupki niepewności, dopasowanie prostej trendu, fizyczny sens nachylenia i wyrazu wolnego, linearyzacja zależności oraz rola modeli fizycznych i historii odkryć.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 45,
+          "requirements": [
+            "I.6",
+            "I.7",
+            "I.8",
+            "I.9",
+            "I.14",
+            "I.16",
+            "I.17",
+            "I.18",
+            "I.19"
+          ]
+        },
+        {
+          "id": "wektory-i-rozkladanie-na-skladowe",
+          "title": "Wektory w fizyce: dodawanie, odejmowanie i rozkład na składowe z trygonometrią",
+          "summary": "Wielkości skalarne i wektorowe, graficzne dodawanie i odejmowanie wektorów, rozkład wektora siły i prędkości na składowe prostokątne oraz wyznaczanie siły wypadkowej.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 45,
+          "requirements": [
+            "I.5",
+            "II.12"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kinematyka-1d-2d-i-okrag",
+      "title": "Kinematyka: ruch prostoliniowy, rzut poziomy i ruch po okręgu",
+      "summary": "Opis ruchu w układach odniesienia, równania i wykresy ruchu prostoliniowego, ruchy złożone i rzut poziomy oraz kinematyka i dynamika ruchu jednostajnego i niejednostajnego po okręgu.",
+      "sections": [
+        "II"
+      ],
+      "lessons": [
+        {
+          "id": "kinematyka-prostoliniowa-i-wykresy-ruchu",
+          "title": "Kinematyka prostoliniowa: położenie, przemieszczenie, równania ruchu i wykresy",
+          "summary": "Różnica między położeniem, torem, drogą a przemieszczeniem, równania ruchu jednostajnie zmiennego, wzór bez czasu oraz wyznaczanie wielkości z pola i nachylenia wykresów.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "II.1",
+            "II.2",
+            "II.3",
+            "II.4",
+            "II.5",
+            "II.6"
+          ]
+        },
+        {
+          "id": "ruchy-zlozone-wzglednosc-i-rzut-poziomy",
+          "title": "Ruchy złożone, składanie prędkości i rzut poziomy krok po kroku",
+          "summary": "Niezależność ruchów prostopadłych, składanie prędkości i zasada względności Galileusza oraz pełna analiza rzutu poziomego: czas lotu, zasięg, tor paraboliczny i wektor prędkości końcowej.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "II.1",
+            "II.7",
+            "II.19"
+          ]
+        },
+        {
+          "id": "ruch-po-okregu-jednostajny-i-niejednostajny",
+          "title": "Ruch jednostajny i niejednostajny po okręgu: prędkość kątowa i przyspieszenie dośrodkowe",
+          "summary": "Przemieszczenie i prędkość kątowa, związki między r, ω, v i przyspieszeniem dośrodkowym, identyfikacja siły dośrodkowej na zakręcie i w pętli oraz przyspieszenie styczne w ruchu niejednostajnym.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "II.8",
+            "II.9",
+            "II.10",
+            "II.11",
+            "II.26.c"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dynamika-ped-i-zderzenia",
+      "title": "Dynamika Newtona, tarcie, równia, układy nieinercjalne, pęd i zderzenia",
+      "summary": "Zasady dynamiki w układach połączonych ciał, tarcie statyczne i kinetyczne, ruch na równi pochyłej, układy nieinercjalne i siła bezwładności, pęd, popęd oraz zderzenia sprężyste i niesprężyste.",
+      "sections": [
+        "II"
+      ],
+      "lessons": [
+        {
+          "id": "zasady-dynamiki-tarcie-i-uklady-cial",
+          "title": "Zasady dynamiki Newtona, tarcie statyczne i kinetyczne oraz układy połączonych ciał",
+          "summary": "Diagram sił z jasnym źródłem każdego oddziaływania, nierówność tarcia statycznego 0 ≤ Ts ≤ μsN, tarcie kinetyczne i opór ośrodka oraz układy klocków połączonych nicią.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "II.12",
+            "II.13",
+            "II.17"
+          ]
+        },
+        {
+          "id": "ruch-na-rowni-pochylej-i-pomiar-tarcia",
+          "title": "Ruch na równi pochyłej i doświadczalne wyznaczanie współczynnika tarcia statycznego",
+          "summary": "Wybór osi wzdłuż i prostopadle do równi, rozkład ciężaru na mg·sin α i mg·cos α, siła nacisku i zwrot tarcia przy zsuwaniu i wciąganiu oraz wyznaczanie μs z kąta granicznego.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "II.17",
+            "II.23",
+            "II.26.d"
+          ]
+        },
+        {
+          "id": "uklady-inercjalne-nieinercjalne-i-sila-bezwladnosci",
+          "title": "Układy inercjalne i nieinercjalne, siła bezwładności i zasada względności Galileusza",
+          "summary": "Porównanie opisu tego samego zjawiska z zewnątrz i wewnątrz przyspieszającego układu, siła bezwładności Fb = −ma0, wahadło w autobusie, waga w windzie i doświadczenia w układzie przyspieszanym.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 45,
+          "requirements": [
+            "II.18",
+            "II.19",
+            "II.26.a"
+          ]
+        },
+        {
+          "id": "ped-poped-i-zasada-zachowania-pedu",
+          "title": "Pęd, popęd siły i zasada zachowania pędu w układach izolowanych",
+          "summary": "II zasada dynamiki w postaci pędowej, popęd jako pole pod wykresem F(t), wektorowa zmiana pędu przy odbiciu, zasada zachowania pędu, odrzut oraz wyznaczanie masy w doświadczeniu.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "II.14",
+            "II.15",
+            "II.26.b"
+          ]
+        },
+        {
+          "id": "zderzenia-sprezyste-i-niesprezyste",
+          "title": "Zderzenia sprężyste i niesprężyste: kiedy zachowuje się pęd, a kiedy także energia?",
+          "summary": "Zderzenie doskonale niesprężyste i bilans strat energii kinetycznej, wahadło balistyczne oraz wyprowadzenie prędkości po zderzeniu centralnym doskonale sprężystym.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "II.15",
+            "II.16",
+            "II.20",
+            "II.26.b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "praca-energia-hydrostatyka-i-powtorka-lo1",
+      "title": "Praca, moc, energia mechaniczna, hydrostatyka i powtórka klasy I",
+      "summary": "Praca siły stałej i zmiennej, sprawność, twierdzenie o pracy i energii kinetycznej z oporami ruchu, ciśnienie hydrostatyczne, naczynia połączone, prawo Archimedesa oraz sprawdzian klasy I.",
+      "sections": [
+        "I",
+        "II"
+      ],
+      "lessons": [
+        {
+          "id": "praca-moc-i-pole-pod-wykresem",
+          "title": "Praca siły stałej i zmiennej, moc chwilowa i średnia oraz pole pod wykresem",
+          "summary": "Znak pracy W = F·s·cos α, siły niewykonujące pracy, praca siły zmiennej jako pole pod wykresem F(x), praca jako pole pod wykresem P(t), moc chwilowa P = Fv oraz sprawność mechaniczna.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 45,
+          "requirements": [
+            "II.20",
+            "II.21",
+            "II.22"
+          ]
+        },
+        {
+          "id": "energia-mechaniczna-twierdzenie-o-pracy-i-tarcie",
+          "title": "Twierdzenie o pracy i energii kinetycznej oraz zasada zachowania energii z oporami ruchu",
+          "summary": "Wyprowadzenie Wwyp = ΔEk, rozróżnienie sił zachowawczych i oporów ruchu, bilans energii mechanicznej z pracą tarcia oraz zadania łączące zachowanie energii z ruchem po okręgu.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "II.20",
+            "II.21"
+          ]
+        },
+        {
+          "id": "cisnienie-hydrostatyczne-naczynia-polaczone-i-archimedes",
+          "title": "Ciśnienie hydrostatyczne, naczynia połączone, prawo Archimedesa i warunki pływania",
+          "summary": "Ciśnienie całkowite p = p0 + ρgh, paradoks hydrostatyczny, równowaga dwóch niemieszających się cieczy w U-rurce, siła wyporu, stopień zanurzenia oraz pływanie ciał z dodatkowym obciążeniem.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "II.24",
+            "II.25"
+          ]
+        },
+        {
+          "id": "powtorka-i-sprawdzian-fizyka-rozszerzona-lo1",
+          "title": "Powtórka i sprawdzian klasy I: warsztat pomiarowy, kinematyka, dynamika, pęd, energia i hydrostatyka",
+          "summary": "Mapa siedmiu najczęstszych pułapek w mechanice i hydrostatyce rozszerzonej, pięć zadań otwartych krok po kroku w stylu maturalnym oraz sprawdzian z całego materiału klasy I.",
+          "kind": "powtorka",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "I.1",
+            "I.5",
+            "I.9",
+            "I.14",
+            "II.4",
+            "II.7",
+            "II.9",
+            "II.13",
+            "II.15",
+            "II.16",
+            "II.17",
+            "II.18",
+            "II.20",
+            "II.22",
+            "II.23",
+            "II.24",
+            "II.25"
+          ]
+        }
+      ]
+    }
+  ]
+}

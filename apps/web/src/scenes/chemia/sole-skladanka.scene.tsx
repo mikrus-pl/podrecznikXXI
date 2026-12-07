@@ -28,6 +28,12 @@
  *   buduj   true – uczeń sam dobiera liczbę jonów przyciskami              (false)
  *   sol     id soli z widoku „zastosowania”, gdy nic nie jest wybrane      ("nacl")
  *   srodowisko  true – szkody dla środowiska                               (false)
+ *   oh      0 | 1 | 2 – hydroksosól: tyle anionów OH⁻ dochodzi do anionów reszty (LO rozszerzony, zespół c2b) (0)
+ *           – po stronie anionów grupy OH⁻ i reszty, bilans z oboma rodzajami anionów, wzór z (OH) zaraz po metalu
+ *           („Cu2(OH)2CO3”, „Al(OH)Cl2”), nazwa „dihydroksowęglan miedzi(II)”; bez reguły krzyża. W trybie `buduj`
+ *           liczba OH⁻ jest stała, uczeń dobiera kationy i reszty.
+ *   Reszty wodorosoli (LO rozszerzony, zespół c2b): "hco3" "hso3" "hso4" "h2po4" "hpo4" – anion z atomem H,
+ *           nazwa „wodorowęglan sodu”, „diwodorofosforan(V) wapnia”.
  * Uwaga: w pytaniu powtórkowym ustawiaj `etap: 1` w `state` kroku i nie dawaj kontrolki `etap` (nie może zdradzać wzoru).
  */
 import type { ReactElement } from "react";
@@ -41,6 +47,7 @@ import {
   METALE,
   MalyJon,
   RESZTY,
+  RESZTA_OH,
   ROZP_OPIS,
   RZYM,
   SOLE9,
@@ -50,8 +57,11 @@ import {
   podpisAnionow,
   podpisKationow,
   szerokoscWzoru,
+  nazwaHydroksosoli,
   tylkoZapis,
+  ulozHydroksosol,
   ulozSol,
+  wzorHydroksosoli,
   type Metal,
   type Reszta,
   type SolCodzienna,
@@ -91,6 +101,14 @@ function sloty(n: number, d: number): [number, number][] {
 }
 
 const lad = (n: number) => (n > 0 ? `+${n}` : n < 0 ? `−${-n}` : "0");
+
+const DOLNE = "₀₁₂₃₄₅₆₇₈₉";
+const GORNE: Record<string, string> = { "0": "⁰", "1": "¹", "2": "²", "3": "³", "4": "⁴", "+": "⁺", "-": "⁻", "−": "⁻" };
+/** „CO3^2-” → „CO₃²⁻” (do zwykłego napisu, gdzie `Wzor` nie pasuje) */
+function unicodeJonu(s: string): string {
+  const [g, q = ""] = s.split("^");
+  return `${(g ?? "").replace(/(?<=[A-Za-z)])(\d+)/g, (d) => [...d].map((c) => DOLNE[Number(c)]).join(""))}${[...q].map((c) => GORNE[c] ?? c).join("")}`;
+}
 
 function Napis({ x, y, t, size = 21, color = C.muted, weight = 500, anchor = "middle" }: { x: number; y: number; t: string; size?: number; color?: string; weight?: number; anchor?: "start" | "middle" | "end" }) {
   return (
@@ -154,38 +172,48 @@ function Skladanka() {
   const etap = clamp(Math.round(Number(useSceneValue("etap", 5)) || 5), 1, 5);
   const krzyz = useSceneValue<boolean>("krzyz", true) !== false;
   const buduj = !!useSceneValue<boolean>("buduj", false);
+  const noh = clamp(Math.round(Number(useSceneValue("oh", 0)) || 0), 0, 2);
   const sol = ulozSol(m, r);
-  const [licz, setLicz] = useStanKroku(`${scene.step}|${mId}|${rId}|${buduj}`, () => ({ nk: 1, na: 1 }));
+  const hs = noh > 0 ? ulozHydroksosol(m, r, noh) : null;
+  const [licz, setLicz] = useStanKroku(`${scene.step}|${mId}|${rId}|${buduj}|${noh}`, () => ({ nk: 1, na: 1 }));
 
-  const nk = buduj ? licz.nk : etap <= 1 ? 1 : sol.nk;
-  const na = buduj ? licz.na : etap <= 1 ? 1 : sol.na;
+  const nk = buduj ? licz.nk : etap <= 1 ? 1 : noh > 0 ? (hs?.nk ?? 1) : sol.nk;
+  const na = buduj ? licz.na : etap <= 1 ? 1 : noh > 0 ? (hs?.na ?? 1) : sol.na;
   const P = nk * m.v;
-  const Q = na * r.v;
+  const Q = na * r.v + noh;
   const zero = P === Q;
-  const pokazKrzyz = !buduj && krzyz && etap >= 3;
+  const pokazKrzyz = !buduj && krzyz && etap >= 3 && noh === 0;
   const pokazWzor = buduj ? zero : etap >= 4;
   const pokazNazwe = buduj ? zero : etap >= 5;
   const L = buduj || pokazKrzyz ? ZWARTY : DUZY;
-  const k = buduj && zero ? nk / sol.nk : 1; // ile razy więcej jonów niż w najprostszym stosunku
+  const k = buduj && zero && noh === 0 ? nk / sol.nk : 1; // ile razy więcej jonów niż w najprostszym stosunku
 
   const slK = sloty(nk, L.d);
-  const slA = sloty(na, L.d);
+  const slA = sloty(na + noh, L.d);
   const przejscie = anim ? "transform 0.55s ease, opacity 0.4s ease" : "none";
-  const drobiny = (n: number, sl: [number, number][], x0: number, rys: ReactElement) =>
+  const drobiny = (n: number, sl: [number, number][], x0: number, rys: (i: number) => ReactElement) =>
     Array.from({ length: MAX }, (_, i) => {
       const on = i < n;
       const [dx, dy] = on ? sl[i]! : [0, 0];
       return (
         <g key={i} style={{ transform: `translate(${x0 + dx}px, ${L.yG + dy}px) scale(${on ? L.s : L.s * 0.5})`, opacity: on ? 1 : 0, transition: przejscie }}>
-          {rys}
+          {rys(i)}
         </g>
       );
     });
 
-  // wzór i nazwa
-  const wzor = sol.wzor;
+  // wzór i nazwa (hydroksosól: OH⁻ w nawiasie zaraz po metalu)
+  const minimalna = noh === 0 || (hs !== null && hs.nk === nk && hs.na === na);
+  const wzor = noh > 0 ? wzorHydroksosoli(m, r, buduj ? nk : (hs?.nk ?? nk), noh, buduj ? na : (hs?.na ?? na)) : sol.wzor;
+  const nazwaSoli = noh > 0 ? nazwaHydroksosoli(m, r, noh, buduj ? na : (hs?.na ?? na)) : sol.nazwa;
   const uwagaWzoru: (string | { w: string; kolor?: string })[] =
-    buduj && k > 1 ? [`stosunek ${nk} : ${na} skracamy do ${sol.nk} : ${sol.na}`] : buduj ? uwagaDoWzoru(r, sol.nk, sol.na, 1, sol.ik, sol.ia) : uwagaDoWzoru(r, sol.nk, sol.na, sol.dzielnik, sol.ik, sol.ia);
+    noh > 0
+      ? [minimalna ? "grupa OH w nawiasie, zaraz po metalu" : "ładunki się znoszą, ale szukaj mniejszych liczb"]
+      : buduj && k > 1
+        ? [`stosunek ${nk} : ${na} skracamy do ${sol.nk} : ${sol.na}`]
+        : buduj
+          ? uwagaDoWzoru(r, sol.nk, sol.na, 1, sol.ik, sol.ia)
+          : uwagaDoWzoru(r, sol.nk, sol.na, sol.dzielnik, sol.ik, sol.ia);
   const uwagaNazwy = tylkoZapis(mId, rId)
     ? "ćwiczenie zapisu: w wodzie ta sól nie powstaje"
     : m.zmienna
@@ -193,7 +221,10 @@ function Skladanka() {
       : `${m.skad}: stała wartościowość`;
   const skracanie = !buduj && pokazKrzyz && sol.dzielnik > 1;
 
-  const opis = pokazNazwe ? `${sol.nazwa}, ${wzor}` : pokazWzor ? wzor : `${podpisKationow(m, nk)} i ${podpisAnionow(r, na)}, suma ładunków ${lad(P - Q)}`;
+  const pelny = podpisAnionow(r, na);
+  // długie nazwy anionów wodorosoli („2 aniony diwodorofosforanowe(V)”) nie mieszczą się nad grupą – wtedy wzór
+  const podpisA = noh > 0 ? `${na} ${unicodeJonu(anion(r))} + ${noh} OH⁻` : pelny.length > 24 ? `${na} ${na > 1 ? "aniony" : "anion"} ${unicodeJonu(anion(r))}` : pelny;
+  const opis = pokazNazwe ? `${nazwaSoli}, ${wzor}` : pokazWzor ? wzor : `${podpisKationow(m, nk)} i ${podpisA}, suma ładunków ${lad(P - Q)}`;
 
   return (
     <SvgStage viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Sól z jonów: ${opis}.`}>
@@ -203,19 +234,23 @@ function Skladanka() {
       <SvgPart id="kation" anchor={[24, L.yG]}>
         <rect x={10} y={L.yLab - 24} width={280} height={L.ySum - L.yLab - 4} fill="transparent" />
         <Napis x={XK} y={L.yLab} t={podpisKationow(m, nk)} size={23} />
-        {drobiny(nk, slK, XK, <Kation m={m} />)}
+        {drobiny(nk, slK, XK, () => <Kation m={m} />)}
       </SvgPart>
       <SvgPart id="anion" anchor={[576, L.yG]}>
         <rect x={310} y={L.yLab - 24} width={280} height={L.ySum - L.yLab - 4} fill="transparent" />
-        <Napis x={XA} y={L.yLab} t={podpisAnionow(r, na)} size={23} />
-        {drobiny(na, slA, XA, <Anion r={r} />)}
+        <Napis x={XA} y={L.yLab} t={podpisA} size={23} />
+        {drobiny(na + noh, slA, XA, (i) => <Anion r={i < na ? r : RESZTA_OH} />)}
       </SvgPart>
       <Napis x={300} y={L.yG + 9} t="+" size={34} weight={700} color={C.dim} />
 
       {/* ───── bilans ładunków ───── */}
       <SvgPart id="bilans" anchor={[60, L.yTot - 8]}>
         <Napis x={XK} y={L.ySum} t={`${nk} · (+${m.v}) = +${P}`} size={26} weight={700} color={C.plus} />
-        <Napis x={XA} y={L.ySum} t={`${na} · (−${r.v}) = −${Q}`} size={26} weight={700} color={C.minus} />
+        {noh > 0 ? (
+          <Napis x={XA} y={L.ySum} t={`${na}·(−${r.v}) + ${noh}·(−1) = −${Q}`} size={24} weight={700} color={C.minus} />
+        ) : (
+          <Napis x={XA} y={L.ySum} t={`${na} · (−${r.v}) = −${Q}`} size={26} weight={700} color={C.minus} />
+        )}
         <Napis x={300} y={L.yTot} t={`suma ładunków: +${P} − ${Q} = ${lad(P - Q)}${zero ? " ✓" : ""}`} size={26} weight={700} color={zero ? C.accent : P > Q ? C.plus : C.minus} />
       </SvgPart>
 
@@ -238,7 +273,7 @@ function Skladanka() {
           <Guzik x={32} y={300} w={112} h={70} fs={24} label="− kation" opis="Usuń jeden kation" kolor={C.plus} wyl={nk <= 1} onClick={() => nk > 1 && setLicz({ nk: nk - 1, na })} />
           <Guzik x={156} y={300} w={112} h={70} fs={24} label="+ kation" opis="Dodaj jeden kation" kolor={C.plus} wyl={nk >= MAX} onClick={() => nk < MAX && setLicz({ nk: nk + 1, na })} />
           <Guzik x={332} y={300} w={112} h={70} fs={24} label="− anion" opis="Usuń jeden anion" kolor={C.minus} wyl={na <= 1} onClick={() => na > 1 && setLicz({ nk, na: na - 1 })} />
-          <Guzik x={456} y={300} w={112} h={70} fs={24} label="+ anion" opis="Dodaj jeden anion" kolor={C.minus} wyl={na >= MAX} onClick={() => na < MAX && setLicz({ nk, na: na + 1 })} />
+          <Guzik x={456} y={300} w={112} h={70} fs={24} label="+ anion" opis="Dodaj jeden anion" kolor={C.minus} wyl={na + noh >= MAX} onClick={() => na + noh < MAX && setLicz({ nk, na: na + 1 })} />
           <Napis x={300} y={L.yHint} t={zero ? "ładunki się znoszą – oto sól" : "dobieraj jony, aż suma ładunków da zero"} size={23} color={zero ? C.accent : C.muted} weight={zero ? 600 : 500} />
         </g>
       )}
@@ -265,7 +300,7 @@ function Skladanka() {
       {pokazNazwe && (
         <SvgPart id="nazwa" anchor={[44, L.yNaz - 10]}>
           <rect x={80} y={L.yNaz - 32} width={440} height={L.yNazN - L.yNaz + 40} fill="transparent" />
-          <Napis x={300} y={L.yNaz} t={sol.nazwa} size={32} weight={700} color={C.text} />
+          <Napis x={300} y={L.yNaz} t={nazwaSoli} size={nazwaSoli.length > 28 ? 28 : 32} weight={700} color={C.text} />
           <Napis x={300} y={L.yNazN} t={uwagaNazwy} size={23} color={tylkoZapis(mId, rId) ? C.plus : C.muted} />
         </SvgPart>
       )}

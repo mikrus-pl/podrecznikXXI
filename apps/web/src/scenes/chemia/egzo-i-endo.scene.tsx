@@ -9,6 +9,12 @@
  *            po reakcji biała zawiesina (mleko wapienne). Energia płynie ze zlewki do otoczenia.
  *  "soda"  – roztwór sody oczyszczonej + roztwór kwasu cytrynowego (oba wcześniej wyrównane do temperatury pokoju);
  *            temperatura 21 °C → ok. 16 °C, pęcherzyki tlenku węgla(IV). Energia płynie z otoczenia do zlewki.
+ *  Dodane dla LO rozszerzonego (zespół c2a, lekcja `energetyka-reakcji-entalpia-i-energia-aktywacji`, doświadczenia
+ *  z lekcji; przykładowy pomiar):
+ *  "saletra" – rozpuszczanie 5 g azotanu(V) amonu w 50 cm³ wody: 20 °C → ok. 13 °C (ΔH rozpuszczania ≈ +26 kJ/mol);
+ *            kryształki znikają, energia płynie z otoczenia do zlewki.
+ *  "magnez"  – wstążka magnezu (ok. 0,1 g) w 30 cm³ kwasu solnego (1 mol/dm³): 20 °C → ok. 35 °C, pęcherzyki wodoru,
+ *            wstążka znika; energia płynie ze zlewki do otoczenia.
  * Przycisk „Wsyp” / „Zmieszaj” (start / pauza / dalej / od nowa) uruchamia przebieg (6 s); temperatura dąży do
  * wartości końcowej wykładniczo. Przy ograniczeniu ruchu – od razu stan końcowy.
  * Wykres (`wykres`): poziom energii substratów i produktów (umowny, bez liczb) i strzałka energii oddanej / pobranej.
@@ -27,10 +33,24 @@ const H = 560;
 const FS = { big: 26, txt: 23, small: 21 } as const;
 const DUR = 6;
 
-type Reakcja = { tytul: string; schemat: string; t0: number; dt: number; start: string; egzo: boolean };
+type Reakcja = {
+  tytul: string;
+  schemat: string;
+  t0: number;
+  dt: number;
+  start: string;
+  egzo: boolean;
+  /** co widać w zlewce: grudki ciała stałego, pęcherzyki gazu, biała zawiesina, wstążka metalu */
+  grudki?: boolean;
+  babelki?: boolean;
+  zawiesina?: boolean;
+  wstazka?: boolean;
+};
 const REAKCJE: Record<string, Reakcja> = {
-  wapno: { tytul: "Tlenek wapnia i woda", schemat: "CaO + H₂O → Ca(OH)₂", t0: 20, dt: 25, start: "Wsyp", egzo: true },
-  soda: { tytul: "Soda i kwas cytrynowy", schemat: "soda + kwas → sól + woda + CO₂", t0: 21, dt: -5, start: "Zmieszaj", egzo: false },
+  wapno: { tytul: "Tlenek wapnia i woda", schemat: "CaO + H₂O → Ca(OH)₂", t0: 20, dt: 25, start: "Wsyp", egzo: true, grudki: true, zawiesina: true },
+  soda: { tytul: "Soda i kwas cytrynowy", schemat: "soda + kwas → sól + woda + CO₂", t0: 21, dt: -5, start: "Zmieszaj", egzo: false, babelki: true },
+  saletra: { tytul: "Azotan(V) amonu w wodzie", schemat: "NH₄NO₃(s) → NH₄⁺(aq) + NO₃⁻(aq)", t0: 20, dt: -7, start: "Wsyp", egzo: false, grudki: true },
+  magnez: { tytul: "Magnez i kwas solny", schemat: "Mg + 2HCl → MgCl₂ + H₂↑", t0: 20, dt: 15, start: "Wrzuć", egzo: true, babelki: true, wstazka: true },
 };
 
 /* zlewka */
@@ -84,8 +104,8 @@ export default function EgzoIEndo() {
     return Array.from({ length: 9 }, (_, i) => ({ x: ZX + 26 + i * 15 + rnd() * 6, r: 6 + rnd() * 5 }));
   }, []);
 
-  const zawiesina = r.egzo ? postep : 0;
-  const ciecz = r.egzo ? `rgba(${Math.round(74 + 150 * zawiesina)},${Math.round(168 + 60 * zawiesina)},255,${0.16 + 0.34 * zawiesina})` : C.woda;
+  const zawiesina = r.zawiesina ? postep : 0;
+  const ciecz = r.zawiesina ? `rgba(${Math.round(74 + 150 * zawiesina)},${Math.round(168 + 60 * zawiesina)},255,${0.16 + 0.34 * zawiesina})` : C.woda;
   const sila = r.egzo ? Math.min(1, (temp - r.t0) / 6) : Math.min(1, (r.t0 - temp) / 1.5);
   const strzalki = [
     { y: ZY + 120, lewa: true },
@@ -118,11 +138,14 @@ export default function EgzoIEndo() {
 
       <SvgPart id="zlewka" anchor={[ZX - 6, ZY + 40]}>
         <Zlewka x={ZX} y={ZY} w={ZW} h={ZH} poziom={POZIOM} ciecz={ciecz} />
-        {r.egzo &&
+        {r.grudki &&
           grudki.map((g, i) => (
-            <circle key={i} cx={g.x} cy={ZY + ZH - 4 - g.r} r={g.r * (1 - 0.85 * postep)} fill={C.osad} opacity={1 - 0.6 * postep} />
+            <circle key={i} cx={g.x} cy={ZY + ZH - 4 - g.r} r={g.r * (1 - (r.zawiesina ? 0.85 : 1) * postep)} fill={C.osad} opacity={1 - 0.6 * postep} />
           ))}
-        {!r.egzo &&
+        {r.wstazka && postep < 0.999 && (
+          <rect x={ZX + 40} y={ZY + ZH - 12} width={(ZW - 80) * (1 - postep)} height={6} rx={3} fill={C.metal} />
+        )}
+        {r.babelki &&
           trwa &&
           babelki.map((b, i) => {
             const f = (b.f + (p * DUR) / 1.6) % 1;

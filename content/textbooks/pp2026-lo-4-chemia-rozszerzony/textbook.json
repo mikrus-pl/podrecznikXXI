@@ -1,0 +1,298 @@
+{
+  "id": "pp2026-lo-4-chemia-rozszerzony",
+  "versionId": "pp2026",
+  "school": "lo",
+  "grade": 4,
+  "subjectId": "chemia",
+  "level": "rozszerzony",
+  "variant": null,
+  "title": "Chemia – poziom rozszerzony",
+  "subtitle": "Klasa IV liceum – aldehydy i ketony, kwasy karboksylowe, estry i tłuszcze, aminy, aminokwasy, białka, cukry, chemia wokół nas i środowisko",
+  "version": "0.2.0",
+  "status": "w-budowie",
+  "updated": "2026-12-07",
+  "authors": [
+    "Zespół redakcyjny Podręcznika XXI"
+  ],
+  "description": "Kurs klasy IV liceum w zakresie rozszerzonym (działy XV–XXII podstawy programowej): związki karbonylowe, kwasy karboksylowe i hydroksykwasy, estry, tłuszcze i surfaktanty, ciągi przemian organicznych, aminy, aminokwasy i peptydy, białka, monosacharydy, disacharydy i polisacharydy, chemia leków, żywności i środków czystości oraz ochrona środowiska i zielona chemia.",
+  "chapters": [
+    {
+      "id": "zwiazki-karbonylowe-i-kwasy-karboksylowe",
+      "title": "Związki karbonylowe, kwasy karboksylowe i hydroksykwasy",
+      "summary": "Budowa, otrzymywanie, redukcja i utlenianie aldehydów oraz ketonów (próby Tollensa i Trommera), kwasy karboksylowe (moc, efekt indukcyjny, reakcje i sole), kwas szczawiowy, benzoesowy i wyższe kwasy tłuszczowe oraz hydroksykwasy, laktony, laktydy i poliestry.",
+      "sections": [
+        "XV",
+        "XVI"
+      ],
+      "lessons": [
+        {
+          "id": "aldehydy-i-ketony-proby-tollensa-i-trommera",
+          "title": "Aldehydy i ketony: budowa, otrzymywanie, redukcja oraz próby Tollensa i Trommera",
+          "summary": "Grupa karbonylowa, nazewnictwo i izomeria funkcyjna aldehydów i ketonów, otrzymywanie przez utlenianie alkoholi i uwodnienie alkinów, redukcja do alkoholi I- i II-rzędowych oraz pełne równania prób Tollensa i Trommera odróżniających aldehydy od ketonów.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "XV.1",
+            "XV.2",
+            "XV.3"
+          ]
+        },
+        {
+          "id": "kwasy-karboksylowe-budowa-otrzymywanie-i-moc",
+          "title": "Kwasy karboksylowe: budowa, otrzymywanie, dysocjacja i wpływ podstawników na moc kwasu",
+          "summary": "Klasyfikacja kwasów monokarboksylowych, dikarboksylowych, nienasyconych i aromatycznych, metody otrzymywania (w tym utlenianie aldehydów, alkoholi i toluenu), wiązania wodorowe i dimeryzacja oraz porównywanie mocy kwasów (efekt indukcyjny, Ka, kwas mrówkowy jako reduktor).",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "XVI.1",
+            "XVI.2",
+            "XVI.3",
+            "XVI.5",
+            "XVI.6"
+          ]
+        },
+        {
+          "id": "reakcje-kwasow-karboksylowych-sole-i-zastosowania",
+          "title": "Reakcje kwasów karboksylowych z metalami, zasadami i solami oraz właściwości kwasów tłuszczowych",
+          "summary": "Tworzenie soli kwasów karboksylowych, wypieranie słabszych kwasów (np. H₂CO₃, fenolu), hydroliza soli kwasów organicznych, odróżnianie kwasu oleinowego od stearynowego oraz znaczenie kwasów mrówkowego, octowego, benzoesowego i szczawiowego.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 45,
+          "requirements": [
+            "XVI.4",
+            "XVI.7"
+          ]
+        },
+        {
+          "id": "hydroksykwasy-laktony-laktydy-i-poliestry",
+          "title": "Hydroksykwasy (mlekowy, salicylowy): dwufunkcyjność, laktony, laktydy i poliestry",
+          "summary": "Budowa, chiralność i podwójny charakter chemiczny hydroksykwasów (reakcje grupy −OH i −COOH), otrzymywanie aspiryny i estrów kwasu salicylowego, tworzenie laktonów i laktydów oraz polikondensacja prowadząca do biodegradowalnych poliestrów (PLA).",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 45,
+          "requirements": [
+            "XVI.8"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "estry-tluszcze-i-ciagi-przemian",
+      "title": "Estry, tłuszcze, surfaktanty i ciągi przemian organicznych",
+      "summary": "Reakcja estryfikacji, równowaga i stała K estryfikacji, hydroliza kwasowa i zasadowa estrów, budowa i reakcje tłuszczów roślinnych i zwierzęcych, zmydlanie i mechanizm działania mydeł oraz planowanie wieloetapowych ciągów przemian organicznych.",
+      "sections": [
+        "XVII"
+      ],
+      "lessons": [
+        {
+          "id": "estryfikacja-rownowaga-i-hydroliza-estrow",
+          "title": "Estry: estryfikacja Fischera, równowaga chemiczna oraz hydroliza kwasowa i zasadowa",
+          "summary": "Budowa, nazewnictwo i izomeria funkcyjna estrów z kwasami karboksylowymi, rola stężonego H₂SO₄ jako katalizatora i czynnika wiążącego wodę, obliczenia równowagowe ze stałej K estryfikacji, hydroliza odwracalna i nieodwracalna (zmydlanie) oraz projektowanie syntezy estru.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "XVII.1",
+            "XVII.2",
+            "XVII.3",
+            "XVII.4",
+            "XVII.9"
+          ]
+        },
+        {
+          "id": "tluszcze-mydla-surfaktanty-i-proces-mycia",
+          "title": "Tłuszcze, utwardzanie olejów, zmydlanie oraz mydła i inne surfaktanty",
+          "summary": "Triacyloglicerole nasycone i nienasycone, odróżnianie olejów od tłuszczów stałych (woda bromowa, KMnO₄), uwodornienie i hydroliza tłuszczów, budowa amfifilowa mydeł sodowych i potasowych, tworzenie miceli, twardość wody a mydła oraz porównanie z detergentami syntetycznymi.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "XVII.5",
+            "XVII.6",
+            "XVII.7",
+            "XVII.9"
+          ]
+        },
+        {
+          "id": "ciagi-przemian-chemii-organicznej",
+          "title": "Ciągi przemian w chemii organicznej: strategia retrosyntezy i zadania maturalne",
+          "summary": "Łączenie w jeden spójny schemat wszystkich poznanych klas związków (węglowodory → halogenopochodne → alkohole/fenole → aldehydy/ketony → kwasy karboksylowe → estry), dobór reagentów i warunków reakcji oraz rozwiązywanie wieloetapowych maturalnych ciągów przemian.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "XVII.8"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zwiazki-azotowe-aminokwasy-i-bialka",
+      "title": "Związki organiczne zawierające azot, aminokwasy, peptydy i białka",
+      "summary": "Aminy alifatyczne i aromatyczne (zasadowość, sole amoniowe, amidy), budowa i stereoizomeria L-aminokwasów, jony obojnacze i punkt izoelektryczny, wiązanie peptydowe, hydroliza peptydów, próba biuretowa oraz struktura, wysalanie, denaturacja i próba ksantoproteinowa białek.",
+      "sections": [
+        "XVIII",
+        "XIX"
+      ],
+      "lessons": [
+        {
+          "id": "aminy-alifatyczne-i-aromatyczne-zasadowosc-i-reakcje",
+          "title": "Aminy alifatyczne i aromatyczne oraz amidy: rzędowość, zasadowość i reakcje",
+          "summary": "Klasyfikacja i nazewnictwo amin I-, II- i III-rzędowych oraz aniliny, porównanie zasadowości amin alifatycznych, amoniaku i aniliny (delokalizacja wolnej pary azotu), reakcje z wodą i kwasami (sole amoniowe), otrzymywanie amin i amidów (mocznik, poliamidy).",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "XVIII.1",
+            "XVIII.2",
+            "XVIII.3",
+            "XVIII.4",
+            "XVIII.5"
+          ]
+        },
+        {
+          "id": "aminokwasy-szeregu-l-i-jony-obojnacze",
+          "title": "Aminokwasy białkowe szeregu L: jony obojnacze, amfoteryczność i punkt izoelektryczny pI",
+          "summary": "Budowa α-aminokwasów w projekcji Fischera (szereg L i D), tworzenie jonu obojnaczego i jego wpływ na wysokie temperatury topnienia i rozpuszczalność, równowagi jonowe w środowisku kwasowym, obojętnym i zasadowym oraz zachowanie w polu elektrycznym względem punktu izoelektrycznego.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "XVIII.6",
+            "XVIII.7"
+          ]
+        },
+        {
+          "id": "peptydy-wiazanie-peptydowe-hydroliza-i-proba-biuretowa",
+          "title": "Peptydy: wiązanie peptydowe, kolejność reszt (N- i C-koniec), hydroliza i próba biuretowa",
+          "summary": "Kondensacja aminokwasów z utworzeniem płaskiego wiązania peptydowego, zapisywanie izomerycznych di- i tripeptydów od N-końca do C-końca, hydroliza kwasowa i zasadowa peptydów (z uwzględnieniem form jonowych produktów) oraz reakcja biuretowa.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "XVIII.8",
+            "XVIII.9",
+            "XVIII.10",
+            "XVIII.11"
+          ]
+        },
+        {
+          "id": "bialka-struktura-wysalanie-denaturacja-i-proba-ksantoproteinowa",
+          "title": "Białka: struktura I–IV-rzędowa, wysalanie, denaturacja i próba ksantoproteinowa",
+          "summary": "Poziomy organizacji przestrzennej białek i stabilizujące je oddziaływania (wiązania wodorowe, mostki disiarczkowe, oddziaływania jonowe i hydrofobowe), odwracalna koagulacja (wysalanie) a nieodwracalna denaturacja oraz doświadczalne wykrywanie białek (próby biuretowa i ksantoproteinowa).",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 45,
+          "requirements": [
+            "XIX.1",
+            "XIX.2",
+            "XIX.3",
+            "XIX.4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cukry-chemia-wokol-nas-srodowisko-i-matura",
+      "title": "Cukry, chemia wokół nas, ochrona środowiska i powtórka maturalna",
+      "summary": "Monosacharydy w projekcji Fischera i Hawortha (anomery α i β, redukujące właściwości aldoz i ketoz), disacharydy i polisacharydy (wiązanie O-glikozydowe, hydroliza, próba jodowa), leki, używki, fermentacja i środki czystości, sorpcja gleby, zanieczyszczenia i zielona chemia oraz powtórka maturalna.",
+      "sections": [
+        "XX",
+        "XXI",
+        "XXII",
+        "XV",
+        "XVI",
+        "XVII",
+        "XVIII",
+        "XIX"
+      ],
+      "lessons": [
+        {
+          "id": "monosacharydy-fischer-haworth-anomery-i-proby-odrozniania",
+          "title": "Monosacharydy (glukoza, fruktoza, ryboza): projekcje Fischera i Hawortha, anomery α/β i właściwości redukujące",
+          "summary": "Klasyfikacja monosacharydów (aldozy, ketozy, pentozy, heksozy), przejście z łańcuchowej projekcji Fischera do cyklicznych wzorów Hawortha (anomery α i β, mutarotacja), próby z Cu(OH)₂ na zimno i na gorąco oraz reakcja Tollensa dla glukozy i fruktozy (izomeryzacja w środowisku zasadowym).",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 55,
+          "requirements": [
+            "XX.1",
+            "XX.2",
+            "XX.3",
+            "XX.4",
+            "XX.5"
+          ]
+        },
+        {
+          "id": "disacharydy-i-polisacharydy-wiazanie-glikozydowe-skrobia-celuloza",
+          "title": "Disacharydy (sacharoza, maltoza, laktoza) i polisacharydy (skrobia, celuloza): wiązanie glikozydowe i hydroliza",
+          "summary": "Tworzenie wiązań α- i β-O-glikozydowych, różnica między cukrami redukującymi (maltoza, laktoza) a nieredukującą sacharozą, hydroliza enzymatyczna i kwasowa disacharydów i polisacharydów, porównanie budowy i właściwości skrobi oraz celulozy i próba jodowa.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "XX.6",
+            "XX.7",
+            "XX.8"
+          ]
+        },
+        {
+          "id": "chemia-wokol-nas-leki-uzywki-fermentacja-i-srodki-czystosci",
+          "title": "Chemia wokół nas: leki i dawki, używki, fermentacja, konserwacja żywności i środki czystości",
+          "summary": "Zależność działania leków od dawki i drogi podania, mechanizm zobojętniania kwasu żołądkowego, toksyczność i uzależniające działanie alkoholu etylowego, nikotyny i kofeiny, procesy fermentacji (alkoholowej, mlekowej, octowej) i utrwalania żywności oraz bezpieczne stosowanie domowych środków czystości.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 45,
+          "requirements": [
+            "XXI.1",
+            "XXI.2",
+            "XXI.3",
+            "XXI.4",
+            "XXI.5"
+          ]
+        },
+        {
+          "id": "sorpcja-gleby-zanieczyszczenia-i-zielona-chemia",
+          "title": "Ochrona środowiska i zielona chemia: sorpcja gleby, zanieczyszczenia powietrza i wód oraz recykling",
+          "summary": "Rodzaje sorpcji w glebie (mechaniczna, fizyczna, chemiczna, wymienna, biologiczna) i odczyn gleby, przyczyny i skutki kwaśnych opadów, smogu, efektu cieplarnianego i eutrofizacji wód, gospodarka odpadami tworzyw sztucznych oraz zasady zielonej chemii.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 45,
+          "requirements": [
+            "XXII.1",
+            "XXII.2",
+            "XXII.3",
+            "XXII.4"
+          ]
+        },
+        {
+          "id": "powtorka-maturalna-chemia-rozszerzona-lo4",
+          "title": "Powtórka maturalna klasy IV: związki tlenowe i azotowe, biopolimery, cukry i zielona chemia",
+          "summary": "Syntetyczna powtórka maturalna działów XV–XXII: kluczowe reakcje charakterystyczne (Tollens, Trommer, biuret, ksantoproteinowa, próba jodowa, FeCl₃), obliczenia z równowagą estryfikacji i pI aminokwasów, rozpoznawanie stereoizomerów cukrów oraz pełny sprawdzian maturalny.",
+          "kind": "powtorka",
+          "status": "recenzja",
+          "minutes": 60,
+          "requirements": [
+            "XV.2",
+            "XV.3",
+            "XVI.3",
+            "XVI.6",
+            "XVI.8",
+            "XVII.3",
+            "XVII.6",
+            "XVII.8",
+            "XVIII.3",
+            "XVIII.7",
+            "XVIII.9",
+            "XIX.3",
+            "XX.3",
+            "XX.7",
+            "XXI.4",
+            "XXII.4"
+          ]
+        }
+      ]
+    }
+  ]
+}

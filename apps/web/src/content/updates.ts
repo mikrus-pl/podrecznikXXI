@@ -33,6 +33,26 @@ export const UPDATE_KIND_LABEL: Record<UpdateKind, string> = {
 
 export const PROJECT_UPDATES: ProjectUpdate[] = [
   {
+    id: "2026-12-07-chemia-rozszerzona-lo",
+    date: "2026-12-07",
+    dateLabel: "7 gru 2026",
+    kind: "milestone",
+    title: "Chemia rozszerzona w liceum (kl. 1–4)",
+    note: "60 lekcji i 37 nowych scen – od orbitali i VSEPR po równowagę, redoks i cukry",
+    href: "/podreczniki/lo/1",
+    linkLabel: "Klasa 1 →",
+  },
+  {
+    id: "2026-12-05-fizyka-rozszerzona-lo1",
+    date: "2026-12-05",
+    dateLabel: "5 gru 2026",
+    kind: "content",
+    title: "Fizyka rozszerzona w klasie 1 liceum",
+    note: "15 lekcji mechaniki i hydrostatyki, 8 nowych scen – m.in. rzut poziomy, równia, pętla",
+    href: "/podrecznik/pp2026/lo/1/fizyka?level=rozszerzony",
+    linkLabel: "Klasa 1 →",
+  },
+  {
     id: "2026-12-05-matematyka-rozszerzona-lo1",
     date: "2026-12-05",
     dateLabel: "5 gru 2026",

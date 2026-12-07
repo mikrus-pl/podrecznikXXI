@@ -3,7 +3,7 @@
 Sprawy odłożone, które czekają na rozstrzygnięcie. Każda mówi, jak jest teraz i co jest do wyboru.
 Po decyzji punkt znika z listy, a ustalenie trafia tam, gdzie go szukamy przy pracy (kod, `CONTENT_GUIDE`, `ROADMAP`).
 
-Stan na 5 grudnia 2026.
+Stan na 7 grudnia 2026.
 
 ## Treść: czego brakuje w podręcznikach obecnej podstawy
 
@@ -11,17 +11,22 @@ Stan na 5 grudnia 2026.
 
 **Matematyka rozszerzona w liceum (kl. 1–4) jest również kompletna** – 5 grudnia 2026 dopisano pełny podręcznik klasy 1 (12 lekcji w 4 rozdziałach z kursem nierówności krok po kroku oraz kontekstowymi zakładkami przypomnienia odsyłającymi do podstaw w całym cyklu kl. 1–4).
 
+**Chemia rozszerzona w liceum (kl. 1–4) i fizyka rozszerzona w klasie 1 są gotowe** – lekcje Neona (60 lekcji chemii,
+15 fizyki) przeszły 7 grudnia 2026 przegląd merytoryczny i dostały sceny (45 nowych, 127 osadzeń). Sprawy sporne
+z przeglądu, do rozstrzygnięcia przy recenzji z nauczycielem, są w [ROADMAP.md](ROADMAP.md) („Odłożone”).
+
 Do decyzji zostały wyłącznie duże braki w liceum obecnej podstawy (szkice w [PRZENIESIENIE_LEKCJI_2026-12.md](PRZENIESIENIE_LEKCJI_2026-12.md), część „Co jeszcze trzeba dorobić”):
 
 | Nr | Podręcznik | Czego brakuje | Ile pracy | Gotowość dziś |
 |---|---|---|---|---|
 | 1 | Biologia, liceum, zakres podstawowy | mniej więcej połowa podstawy (chemizm życia, genetyka, człowiek, ekologia) | ok. 55 lekcji | 30–59% |
 | 2 | Chemia, liceum, zakres podstawowy | kinetyka, pH, systematyka, duża część chemii organicznej | ok. 40 lekcji | 39–57% |
-| 3 | Biologia, chemia i fizyka, liceum, zakres rozszerzony | podręczników nie ma wcale | kilkadziesiąt lekcji na przedmiot | – |
+| 3 | Fizyka, liceum, zakres rozszerzony (kl. 2–4) | klasa 1 (działy I–II, 15 lekcji) gotowa 5 grudnia 2026; do dopisania klasy 2–4 (działy III–XII) | ok. 47 lekcji | kl. 1 gotowa |
+| 4 | Biologia, liceum, zakres rozszerzony | podręczników nie ma wcale | kilkadziesiąt lekcji | – |
 
-**Do wyboru:** które działy liceum dopisujemy i w jakiej kolejności (każdy punkt 1–3 to praca na skalę kilku rozdziałów lub całych podręczników).
+**Do wyboru:** które działy liceum dopisujemy i w jakiej kolejności (każdy punkt 1–4 to praca na skalę kilku rozdziałów lub całych podręczników).
 
-**4. Wymagania celowo bez własnej lekcji.** Dwa podręczniki mają wpis `withoutLesson`, który wyłącza wymagania
+**5. Wymagania celowo bez własnej lekcji.** Dwa podręczniki mają wpis `withoutLesson`, który wyłącza wymagania
 ze wskaźnika gotowości:
 
 - matematyka SP kl. V – 15 wymagań z materiału klasy IV (podstawa łączy klasy IV–VI, a klasa IV uczy się już z nowej);
