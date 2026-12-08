@@ -180,8 +180,10 @@ function Os({ gora, dol, kolGora, kolDol, pusta = false }: { gora: Para; dol: Pa
       <line x1={AX} y1={YT - 10} x2={AX} y2={YB + 10} stroke={C.muted} strokeWidth={2} />
       {[1.5, 1, 0.5, 0, -0.5, -1, -1.5, -2, -2.5].map((e) => (
         <g key={e} pointerEvents="none">
-          <line x1={AX - 6} y1={yE(e)} x2={AX} y2={yE(e)} stroke={C.muted} strokeWidth={1.4} />
-          <Tekst x={AX - 10} y={yE(e) + 8} size={22} color={e === 0 ? C.text : C.dim} anchor="end">
+          {/* kreska i liczba odsunięte w lewo: wybrane pary mają na osi kropki r = 7, które inaczej zakrywają kreskę
+              i dotykają liczby */}
+          <line x1={AX - 13} y1={yE(e)} x2={AX - 2} y2={yE(e)} stroke={C.muted} strokeWidth={1.4} />
+          <Tekst x={AX - 18} y={yE(e) + 8} size={22} color={e === 0 ? C.text : C.dim} anchor="end">
             {e === 0 ? "0 V" : `${e > 0 ? "+" : "−"}${fmt(Math.abs(e), 1)}`}
           </Tekst>
         </g>

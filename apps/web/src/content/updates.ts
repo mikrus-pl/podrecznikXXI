@@ -33,6 +33,16 @@ export const UPDATE_KIND_LABEL: Record<UpdateKind, string> = {
 
 export const PROJECT_UPDATES: ProjectUpdate[] = [
   {
+    id: "2026-12-08-lo-rozszerzenia-komplet",
+    date: "2026-12-08",
+    dateLabel: "8 gru 2026",
+    kind: "milestone",
+    title: "Liceum: komplet lekcji w zakresie rozszerzonym",
+    note: "Matematyka i chemia w klasach 1–4, fizyka w klasie 1 – każde wymaganie podstawy ma swoją lekcję",
+    href: "/podreczniki/lo/1",
+    linkLabel: "Klasa 1 →",
+  },
+  {
     id: "2026-12-07-chemia-rozszerzona-lo",
     date: "2026-12-07",
     dateLabel: "7 gru 2026",

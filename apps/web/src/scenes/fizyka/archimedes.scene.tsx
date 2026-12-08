@@ -186,6 +186,9 @@ function Lab({ W }: { W: number }) {
   const kSil = 10; // px na 1 N
   const cx = vx;
   const cy = bt + s / 2;
+  // napis siły nici: przy grocie strzałki, ale zawsze nad brzegiem naczynia (inaczej wchodzi na ściankę i dzióbek)
+  // i pod okienkiem odczytu siłomierza
+  const yNici = Math.max(Math.min(bt - odczyt * kSil + 12, vTop - 10), pointerY + 13 + 18);
 
   return (
     <>
@@ -310,9 +313,9 @@ function Lab({ W }: { W: number }) {
               <Napis x={cx - 16} y={cy - Fw * kSil + 12} s={`F_w = ${pl(Fw, 2)} N`} c={K.wypor} w={700} a="end" halo />
             </SvgPart>
           )}
-          <SvgPart id="sila-nici" anchor={[cx + 50, bt - odczyt * kSil + 8]}>
+          <SvgPart id="sila-nici" anchor={[cx + 50, yNici - 4]}>
             <Strzalka x1={cx + 8} y1={bt} x2={cx + 8} y2={bt - odczyt * kSil} c={K.sila} w={3} />
-            <Napis x={cx + 18} y={bt - odczyt * kSil + 12} s={`nić: ${pl(odczyt, 2)} N`} c={K.sila} w={600} halo />
+            <Napis x={cx + 16} y={yNici} s={`nić: ${pl(odczyt, 2)} N`} c={K.sila} w={600} halo />
           </SvgPart>
         </>
       )}
