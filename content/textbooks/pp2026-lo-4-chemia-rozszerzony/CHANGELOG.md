@@ -6,6 +6,11 @@ Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://
 - **MINOR** – nowe lekcje, nowe widżety, nowe rozdziały,
 - **PATCH** – poprawki merytoryczne, językowe i redakcyjne.
 
+## [0.3.0] – 2026-12-16
+
+### Dodano
+- Dwie sceny w lekcji o aminach. Rzędowość na modelach przestrzennych i porównanie zasadowości w wodzie w 25°C.
+
 ## [0.2.0] – 2026-12-07
 
 ### Dodano

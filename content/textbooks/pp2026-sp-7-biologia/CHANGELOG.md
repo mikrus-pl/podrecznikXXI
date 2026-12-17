@@ -6,6 +6,12 @@ Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://
 - **MINOR** – nowe lekcje, nowe widżety, nowe rozdziały,
 - **PATCH** – poprawki merytoryczne, językowe i redakcyjne.
 
+## [0.6.0] – 2026-12-16
+
+### Dodano
+- Wykres pomiarów glukozy z porą posiłku i treningu w sprawdzianie z homeostazy.
+- Cztery pola widzenia mikroskopu w sprawdzianie z tkanek. Nazwy tkanek pojawiają się po odsłonięciu rozwiązania.
+
 ## [0.5.0] – 2026-11-29
 
 ### Dodano

@@ -126,6 +126,19 @@ function checkParts(spec: Record<string, unknown>, prefix: string): string[] {
   return errs;
 }
 
+function checkFigure(value: unknown, where: string): string[] {
+  if (value === undefined) return [];
+  if (!value || typeof value !== "object") return [where + ": oczekiwano rysunku"];
+  const { model, alt } = value as Record<string, unknown>;
+  const errors: string[] = [];
+  if (typeof model !== "string" || !/^[a-z0-9-]+\/[a-z0-9-]+$/.test(model) ||
+      !existsSync(join(SCENES_DIR, model + ".figure.tsx"))) {
+    errors.push(where + ": nieznany model rysunku " + String(model));
+  }
+  if (typeof alt !== "string" || !alt.trim()) errors.push(where + ": brak opisu alternatywnego");
+  return errors;
+}
+
 /** Dodatkowe sprawdzenia widżetów, które odwołują się do kodu (sceny) lub mają wymagane pola. */
 function checkWidget(name: string, spec: Record<string, unknown>): string[] {
   const errs: string[] = [];
@@ -179,7 +192,12 @@ function checkWidget(name: string, spec: Record<string, unknown>): string[] {
     errs.push(...checkParts(spec, "derivation"));
     errs.push(...checkMathFields(spec, ["title", "intro", "result"], "derivation"));
   }
+  if (name === "quiz") {
+    const questions = Array.isArray(spec.questions) ? spec.questions : [spec];
+    questions.forEach((q, i) => errs.push(...checkFigure(q?.figure, "quiz[" + i + "].figure")));
+  }
   if (name === "reveal") {
+    errs.push(...checkFigure(spec.figure, "reveal.figure"), ...checkFigure(spec.solutionFigure, "reveal.solutionFigure"));
     if (typeof spec.prompt !== "string" || !spec.prompt.trim()) {
       errs.push("reveal: brak treści prompt");
     }

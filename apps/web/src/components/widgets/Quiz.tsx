@@ -1,8 +1,10 @@
 import { useState } from "react";
+import { TaskFigure, type FigureSpec } from "./TaskFigure";
 import { MiniMarkdown } from "../MiniMarkdown";
 
 export interface QuizQuestion {
   question: string;
+  figure?: FigureSpec;
   options: { text: string; correct?: boolean; feedback?: string }[];
   explanation?: string;
   multiple?: boolean;
@@ -59,6 +61,7 @@ function Question({
       <div className="quiz-question">
         <MiniMarkdown text={q.question} glossary={false} />
       </div>
+      {q.figure && <TaskFigure spec={q.figure} answered={checked} />}
       {multiple && <p className="dim" style={{ fontSize: 13 }}>Zaznacz wszystkie poprawne odpowiedzi.</p>}
       <div className="quiz-options">
         {q.options.map((o, i) => {

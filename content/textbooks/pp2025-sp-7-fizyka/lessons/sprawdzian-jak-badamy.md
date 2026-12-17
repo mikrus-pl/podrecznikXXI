@@ -39,8 +39,11 @@ answer: |
 
 ```reveal
 title: Zadanie 2 – termometr, paralaksa i niepewność
+figure:
+  model: fizyka/termometr
+  alt: 'Skala termometru od −10°C do 50°C. Powiększenie pokazuje pięć równych odstępów między 20°C a 30°C.'
 prompt: |
-  **Część A.** Termometr zaokienny ma skalę od $-10\ \text{°C}$ do $50\ \text{°C}$. Między kreskami $20\ \text{°C}$ a $30\ \text{°C}$ znajduje się 5 równych odstępów.
+  **Część A.** Przyjrzyj się termometrowi zaokiennemu na rysunku. Obok powiększono fragment skali.
   - Podaj zakres i działkę elementarną tego termometru.
   - Czy można nim zmierzyć temperaturę wrzącej wody ($100\ \text{°C}$)? Dlaczego?
   - Jak ustawić oczy podczas odczytu, żeby uniknąć błędu paralaksy?

@@ -10,12 +10,14 @@ na polskich podstawach programowych **2024–2027** i wersjonowane w Git jak opr
 - **Przeglądarka podstawy programowej** i **macierz wdrażania** reform (która podstawa obowiązuje w której klasie).
 - **Baza wiedzy** (`knowledge/`) — rozporządzenia MEN, teksty, dane strukturalne, notatki o reformie „Kompas Jutra”, ramowe plany, egzaminy CKE.
 
-## Stan (2026-12-07)
+## Stan (2026-12-16)
 
-**61 podręczników, 1610 lekcji, 1518 z nich ze sceną interaktywną** (486 scen w `apps/web/src/scenes/`). Lekcji o różnej
+**61 podręczników, 1610 lekcji, 1521 z nich ze sceną interaktywną** (490 scen w `apps/web/src/scenes/`). Lekcji o różnej
 treści jest 997: 613 występuje w dwóch podręcznikach – do podstawy obowiązującej dziś i do nadchodzącej – z kodami
 wymagań każdej z nich (opis przenosin: [docs/PRZENIESIENIE_LEKCJI_2026-12.md](docs/PRZENIESIENIE_LEKCJI_2026-12.md)).
-Bez sceny są celowo tylko sprawdziany, próbny egzamin ósmoklasisty i próbne arkusze maturalne.
+Każda lekcja tematyczna zawiera scenę. Wśród 89 stron sprawdzianów i arkuszy bez samodzielnej sceny jest
+16 stron ze specjalnymi rysunkami osadzonymi w pytaniach lub rozwiązaniach (10 rysunków, 18 osadzeń).
+Rysunki zadań liczymy osobno, bo pojawiają się w obrębie quizu lub po odsłonięciu rozwiązania.
 
 Uczeń po wyborze klasy dostaje podręczniki do podstawy, która obowiązuje jego klasę w bieżącym roku szkolnym
 (2026/27: klasa IV – nowa podstawa PP 2026, klasy V–VIII – dotychczasowa PP 2025, liceum – PP 2026). Podręczniki do
@@ -32,14 +34,14 @@ lekcje obejmują wszystkie wymagania klasy; procent – jaką ich część.
 | Matematyka, SP kl. VI (PP 2025) | 44 – komplet | 38 |
 | Matematyka, SP kl. VII (PP 2025) | 58 – komplet | 51 |
 | Matematyka, SP kl. VIII (PP 2025) | 34 – komplet | 28 |
-| Fizyka, SP kl. VII (PP 2025) | 48 – komplet | 45 |
+| Fizyka, SP kl. VII (PP 2025) | 48 – komplet | 46 |
 | Fizyka, SP kl. VIII (PP 2025) | 40 – komplet | 39 |
 | Biologia, SP kl. V (PP 2025) | 23 – komplet | 22 |
 | Biologia, SP kl. VI (PP 2025) | 24 – komplet | 22 |
 | Biologia, SP kl. VII (PP 2025) | 49 – komplet | 45 |
 | Biologia, SP kl. VIII (PP 2025) | 23 – komplet | 22 |
 | Chemia, SP kl. VII (PP 2025) | 53 – komplet | 49 |
-| Chemia, SP kl. VIII (PP 2025) | 35 – komplet | 31 |
+| Chemia, SP kl. VIII (PP 2025) | 35 – komplet | 32 |
 | Matematyka, LO kl. 1, podstawa (PP 2026) | 17 – komplet | 17 |
 | Matematyka, LO kl. 2, podstawa (PP 2026) | 16 – komplet | 16 |
 | Matematyka, LO kl. 3, podstawa (PP 2026) | 16 – komplet | 16 |
@@ -61,7 +63,7 @@ lekcje obejmują wszystkie wymagania klasy; procent – jaką ich część.
 | Chemia, LO kl. 1, rozszerzenie (PP 2026) | 12 – komplet | 12 |
 | Chemia, LO kl. 2, rozszerzenie (PP 2026) | 16 – komplet | 16 |
 | Chemia, LO kl. 3, rozszerzenie (PP 2026) | 16 – komplet | 16 |
-| Chemia, LO kl. 4, rozszerzenie (PP 2026) | 16 – komplet | 15 |
+| Chemia, LO kl. 4, rozszerzenie (PP 2026) | 16 – komplet | 16 |
 
 Szkoła podstawowa ma komplet we wszystkich czterech przedmiotach. Czego brakuje w liceum (całe działy, do decyzji):
 [docs/PRZENIESIENIE_LEKCJI_2026-12.md](docs/PRZENIESIENIE_LEKCJI_2026-12.md).

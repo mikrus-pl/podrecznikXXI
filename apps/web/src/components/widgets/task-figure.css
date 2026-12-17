@@ -1,0 +1,118 @@
+.widget .task-figure {
+  color: #eff4ff;
+  background: radial-gradient(ellipse at 45% 0%, #1b2342, #0c1026 78%);
+  margin: 0;
+  padding: clamp(8px, 1.25vw, 16px);
+  border-radius: 16px;
+  display: grid;
+  gap: 12px;
+  justify-items: center;
+  overflow: hidden;
+  container-type: inline-size;
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+}
+.task-figure svg {
+  display: block;
+  width: 100%;
+  max-width: 620px;
+  height: auto;
+  font-weight: 550;
+  fill: currentColor;
+}
+.task-figure .figure-panes {
+  display: grid;
+  grid-template-columns: repeat(var(--columns, 2), minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+  max-width: 760px;
+}
+.task-figure .figure-panes > div {
+  background: #ffffff06;
+  border: 1px solid #ffffff20;
+  border-radius: 12px;
+  padding: 8px;
+  text-align: center;
+}
+.task-figure .figure-panes span {
+  display: block;
+  font-size: 14px;
+  color: #b8efff;
+  font-weight: 650;
+}
+.task-figure .figure-panes.animals { --columns: 3; }
+.task-figure .figure-panes.animals svg { aspect-ratio: 1.35; }
+.task-figure .figure-panes.tissues { --columns: 4; }
+@container (max-width: 600px) {
+  .task-figure .figure-panes.tissues { --columns: 2; }
+}
+@container (max-width: 490px) {
+  .task-figure .figure-panes.animals { --columns: 1; }
+  .task-figure .figure-panes.animals svg { height: 145px; }
+}
+.task-figure .figure-adjust {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.task-figure input[type=range] { accent-color: #69ebff; max-width: 100%; }
+.task-figure .figure-adjust output { min-width: 3ch; }
+@media (prefers-reduced-motion: no-preference) {
+  .task-figure .figure-detail { animation: figure-in .32s ease-out; }
+}
+@keyframes figure-in { from { opacity: 0; } }
+.task-figure .punnett {
+  display: grid;
+  grid-template-columns: 44px 1fr 1fr;
+  gap: 8px;
+  width: min(100%, 390px);
+  align-items: center;
+  text-align: center;
+  font-size: 24px;
+}
+.task-figure .punnett-row { display: contents; }
+.task-figure .punnett strong { color: #e4ebff; }
+.task-figure .punnett strong.chosen { color: #c6ff3d; }
+.task-figure .punnett button {
+  border-radius: 12px;
+  border: 2px solid #8693b7;
+  padding: 10px;
+  background: #223251;
+  color: #fff;
+  font: 700 23px/1.4 var(--font-body);
+  cursor: pointer;
+}
+.task-figure .punnett button[aria-pressed="true"] { border-color: #c6ff3d; background: #304531; }
+.task-figure .punnett small { display: block; font-size: 15px; font-weight: 450; }
+.task-figure .punnett output { grid-column: 1/-1; font-size: 16px; padding: 8px 0; }
+
+/* W rozwiązaniu wykorzystujemy także miejsce zarezerwowane na wcięcie tekstu. */
+.widget .reveal-box.answer > .task-figure {
+  margin: -14px -18px 16px;
+  border-radius: 14px;
+}
+@media (max-width: 560px) {
+  .widget .task-figure {
+    padding: 6px;
+    margin-inline: -8px;
+  }
+  .widget .reveal-box.answer > .task-figure { margin-inline: -18px; }
+  .task-figure .figure-adjust {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    width: 100%;
+    gap: 2px 8px;
+    padding: 4px 10px;
+    align-items: center;
+  }
+  .task-figure .figure-adjust input[type=range] {
+    grid-row: 2;
+    grid-column: 1/-1;
+    width: 100%;
+    height: 28px;
+  }
+  .task-figure .figure-adjust output { text-align: right; }
+}

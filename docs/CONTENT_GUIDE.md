@@ -292,6 +292,23 @@ parts:
     final: '14 \cdot 5 = 70'
 ```
 
+### Rysunek do zadania
+
+W pojedynczym pytaniu `quiz` lub w `reveal` dodaj opcjonalne pole `figure`. W `reveal` pole
+`solutionFigure` umieszcza rysunek wyłącznie w rozwijanym rozwiązaniu. Przykład dla pytania o wykres słupkowy
+
+```yaml
+figure:
+  model: matematyka/skala-slupkow
+  alt: 'Oś pionowa od 48 do 56. Słupek A sięga 50, słupek B sięga 56.'
+```
+
+Każdy rysunek ma osobny moduł `apps/web/src/scenes/<przedmiot>/<nazwa>.figure.tsx` z domyślnym eksportem
+komponentu. Wartość `answered` pozwala dodać objaśnienia po sprawdzeniu pytania lub otwarciu rozwiązania.
+Po ponowieniu próby lub zamknięciu odpowiedzi rysunek pytania powinien wrócić do stanu bez objaśnień.
+Opis `alt` przekazuje dane potrzebne do rozwiązania również osobom używającym czytnika ekranu.
+W pytaniu nie umieszczaj podpowiedzi w tym opisie. Walidator sprawdza obecność modułu i opisu.
+
 ### `derivation` — przekształcenie równania krok po kroku (z przypisami przejść)
 
 Używaj zawsze w przykładach rozwiązanych i wyprowadzeniach wzorów (matematyka, fizyka, chemia), aby nigdy nie zbijać ciągu przekształceń w jedną linijkę tekstu.

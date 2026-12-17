@@ -37,6 +37,38 @@ tabs:
 
 **Aminy** to organiczne pochodne amoniaku ($\text{NH}_3$), w których jeden, dwa lub wszystkie trzy atomy wodoru zostały zastąpione grupami węglowodorowymi (alkilowymi $\text{R}-$ albo arylowymi $\text{Ar}-$).
 
+```scene
+model: chemia/rzedowosc-amin
+title: Ile atomów węgla łączy się bezpośrednio z azotem?
+caption: Obróć model przeciągnięciem. Policz wiązania N–C, potem dotknij niebieskiego atomu N lub włącz podświetlenie.
+height: 444
+controls:
+  - id: zwiazek
+    label: Cząsteczka
+    type: choice
+    value: 1
+    options:
+      - { value: 0, label: NH₃ }
+      - { value: 1, label: CH₃NH₂ }
+      - { value: 2, label: (CH₃)₂NH }
+      - { value: 3, label: (CH₃)₃N }
+      - { value: 4, label: (CH₃)₃C–NH₂ }
+  - { id: sasiedzi, label: Pokaż wiązania N–C, type: toggle, value: false }
+steps:
+  - title: Od amoniaku do aminy
+    text: 'Porównaj **NH₃** z **CH₃NH₂**. W miejscu jednego atomu wodoru przy azocie pojawiła się grupa metylowa. Policz teraz atomy węgla bezpośrednio połączone z N.'
+    state: { zwiazek: 1, sasiedzi: false }
+  - title: Dwa wiązania N–C
+    text: 'W dimetyloaminie dwie grupy metylowe łączą się z azotem. Na modelu znajdź jeszcze jeden atom wodoru połączony bezpośrednio z N.'
+    state: { zwiazek: 2, sasiedzi: true }
+  - title: Trzy grupy przy azocie
+    text: 'W trimetyloaminie wszystkie trzy wiązania azotu prowadzą do atomów węgla. To amina **III-rzędowa**.'
+    state: { zwiazek: 3, sasiedzi: true }
+  - title: Cztery węgle, ale który rząd?
+    text: 'W tert-butyloaminie są cztery atomy C. Ile z nich ma własne wiązanie z azotem? Sprawdź odpowiedź, podświetlając wiązania **N–C**.'
+    state: { zwiazek: 4, sasiedzi: false }
+```
+
 ```callout
 kind: definicja
 title: 'Rzędowość amin – nie myl jej z rzędowością alkoholi!'
@@ -76,6 +108,37 @@ Ta wolna para elektronowa odpowiada za dwa kluczowe fakty:
 ## Zasadowość amin – dlaczego dimetyloamina wygrywa, a anilina przegrywa?
 
 Wszystkie aminy, podobnie jak amoniak, są **zasadami Brønsteda-Lowry'ego** – za pomocą wolnej pary elektronowej na atomie azotu przyłączają proton $\text{H}^+$. Im większa gęstość elektronowa skupiona na atomie azotu, tym łatwiej wiąże on proton i tym **mocniejszą zasadą** jest amina (tym większa stała dysocjacji zasadowej $K_b$).
+
+```scene
+model: chemia/zasadowosc-amin
+title: Kiedy wolna para może związać proton?
+caption: Wybierz zasadę i przyłącz proton. Każda kolejna kreska skali oznacza dziesięciokrotny wzrost stałej zasadowości.
+height: 478
+controls:
+  - id: zasada
+    label: Zasada
+    type: choice
+    value: 3
+    options:
+      - { value: 0, label: NH₃ }
+      - { value: 1, label: CH₃NH₂ }
+      - { value: 2, label: (CH₃)₂NH }
+      - { value: 3, label: C₆H₅NH₂ }
+  - { id: proton, label: Przyłącz proton H⁺, type: toggle, value: false }
+steps:
+  - title: Anilina i pierścień
+    text: 'Dwie kropki oznaczają wolną parę azotu. W anilinie część gęstości elektronowej tej pary jest rozłożona także w pierścieniu. Zielona poświata ilustruje to sprzężenie umownie.'
+    state: { zasada: 3, proton: false }
+  - title: Co zmienia proton?
+    text: 'Para utworzyła nowe wiązanie **N–H**. Po przyłączeniu protonu azot ma ładunek dodatni i traci możliwość sprzężenia wolnej pary z pierścieniem. To jedna z przyczyn słabszej zasadowości aniliny. Skala nadal opisuje wyjściową zasadę.'
+    state: { zasada: 3, proton: true }
+  - title: Zamiast pierścienia
+    text: 'W metyloaminie grupa metylowa zwiększa gęstość elektronową przy azocie. Przełącz na amoniak, a potem wróć do metyloaminy. Jak daleko przesuwa się punkt na skali?'
+    state: { zasada: 1, proton: false }
+  - title: Porównaj wszystkie cztery
+    text: 'Dimetyloamina ma największą stałą zasadowości w tym zestawie. Porównaj ją z metyloaminą i aniliną. W wodzie o sile zasady współdecyduje też oddziaływanie jonów z wodą.'
+    state: { zasada: 2, proton: false }
+```
 
 ```steps
 title: 'Jak zmienia się zasadowość w szeregu: dimetyloamina > metyloamina > amoniak > anilina?'

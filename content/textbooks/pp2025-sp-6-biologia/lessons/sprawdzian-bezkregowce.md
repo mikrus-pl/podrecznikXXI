@@ -152,13 +152,18 @@ answer: |
 
 ```reveal
 title: 'Zadanie 3 – rozpoznaj stawonogi i wyjaśnij sukces owadów na lądzie'
+figure:
+  model: biologia/okazy
+  alt: 'Trzy okazy widziane z góry. A ma głowotułów i odwłok, cztery pary nóg i brak czułków. B ma głowę, tułów i odwłok, trzy pary nóg, parę czułków i dwie pary skrzydeł. C ma głowotułów i odwłok, dwie pary czułków i pięć par odnóży, pierwszą ze szczypcami.'
 prompt: |
-  1. Młody przyrodnik opisał w notatniku trzy zaobserwowane stawonogi – przyporządkuj każdy okaz do odpowiedniej **gromady stawonogów** (skorupiaki, pajęczaki, owady) i krótko uzasadnij wybór:
-     - **Okaz A:** głowotułów i odwłok, 4 pary odnóży krocznych, brak czułków i skrzydeł.
-     - **Okaz B:** głowa, tułów i odwłok, 3 pary odnóży na tułowiu, 1 para czułków i 2 pary skrzydeł.
-     - **Okaz C:** twardy pancerz na głowotułowiu i odwłoku, 2 pary czułków oraz 5 par odnóży krocznych (pierwsza para przekształcona w szczypce).
+  1. Obejrzyj trzy stawonogi na rysunkach (okazy pokazano w różnych skalach) – przyporządkuj każdy okaz do odpowiedniej **gromady stawonogów** (skorupiaki, pajęczaki, owady) i krótko uzasadnij wybór.
   2. Wymień i krótko wyjaśnij **dwa przystosowania owadów**, które pozwoliły im opanować suche środowiska lądowe.
-hint: 'Policz części ciała, pary nóg i pary czułków. Przy owadach pomyśl o ochronie przed utratą wody oraz o oddychaniu albo przemieszczaniu się.'
+hint: |
+  Policz części ciała, pary nóg i pary czułków. Przy owadach pomyśl o ochronie przed utratą wody oraz o oddychaniu albo przemieszczaniu się.
+
+  - **Okaz A:** głowotułów i odwłok, 4 pary odnóży krocznych, brak czułków i skrzydeł.
+  - **Okaz B:** głowa, tułów i odwłok, 3 pary odnóży na tułowiu, 1 para czułków i 2 pary skrzydeł.
+  - **Okaz C:** twardy pancerz na głowotułowiu i odwłoku, 2 pary czułków oraz 5 par odnóży krocznych (pierwsza para przekształcona w szczypce).
 answer: |
   1. **Rozpoznanie stawonogów:**
      - **Okaz A – pajęczak** (wskazują na to 4 pary nóg, czyli 8 odnóży, głowotułów z odwłokiem oraz brak czułków i skrzydeł).

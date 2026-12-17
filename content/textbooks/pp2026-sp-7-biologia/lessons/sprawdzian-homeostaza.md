@@ -143,7 +143,10 @@ answer: '1. **Duże białka** nie przechodzą przez filtr kłębuszka w nefronie
 
 ```reveal
 title: 'Zadanie problemowe 3 – wykres glukozy i profilaktyka cukrzycy typu 2'
-prompt: 'O godzinie 13:00 zdrowy uczeń zjadł obiad – o 13:40 stężenie glukozy w jego krwi wzrosło do 130 mg/dl, a o 15:00 wróciło do 88 mg/dl. O 17:30, po dwugodzinnym treningu koszykówki bez przekąski, stężenie glukozy wyniosło 78 mg/dl i nie spadło niżej. (a) Wyjaśnij, który hormon trzustki zadziałał o 13:40, a który około 17:30, i jak zmieniała się w tych chwilach ilość glikogenu w wątrobie. (b) Wyjaśnij biologicznie, dlaczego regularna gra w koszykówkę zmniejsza ryzyko cukrzycy typu 2.'
+figure:
+  model: biologia/glukoza
+  alt: 'Trzy odczyty glukozy, o 13.40 – 130, o 15.00 – 88 i o 17.30 – 78 mg/dl. Obiad o 13.00, trening od 15.30 do 17.30.'
+prompt: 'O godzinie 13:00 zdrowy uczeń zjadł obiad – o 13:40 stężenie glukozy w jego krwi wzrosło do 130 mg/dl, a o 15:00 wróciło do 88 mg/dl. O 17:30, po dwugodzinnym treningu koszykówki bez przekąski, stężenie glukozy wyniosło 78 mg/dl i nie spadło niżej. Przerywana linia łączy pomiary. Przebieg między nimi jest nieznany. (a) Wyjaśnij, który hormon trzustki zadziałał o 13:40, a który około 17:30, i jak zmieniała się w tych chwilach ilość glikogenu w wątrobie. (b) Wyjaśnij biologicznie, dlaczego regularna gra w koszykówkę zmniejsza ryzyko cukrzycy typu 2.'
 hint: 'W punkcie (b) użyj pojęcia wrażliwości komórek mięśniowych na insulinę (przeciwdziałanie insulinooporności).'
 answer: '(a) O **13:40** pod wpływem wzrostu glukozy trzustka wydzieliła **insulinę** – glukoza wniknęła do komórek, a w wątrobie **zwiększył się zapas glikogenu**, dzięki czemu stężenie cukru spadło do 88 mg/dl. O **17:30**, gdy pracujące mięśnie zużywały dużo glukozy i jej poziom zaczął spadać, trzustka wydzieliła **glukagon** – wątroba **rozkładała glikogen** na glukozę (zapas malał) i uwalniała ją do krwi, chroniąc mózg przed spadkiem cukru. (b) Regularny ruch sprawia, że mięśnie intensywnie zużywają glukozę i zwiększa się wrażliwość ich komórek na insulinę – przeciwdziała to **insulinooporności** oraz pomaga utrzymać prawidłową masę ciała, co skutecznie chroni przed cukrzycą typu 2.'
 ```

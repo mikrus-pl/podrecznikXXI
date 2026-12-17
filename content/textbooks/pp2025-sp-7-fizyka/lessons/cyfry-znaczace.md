@@ -21,7 +21,40 @@ $$
 
 Czy prędkość Mai to $1{,}315789473\ \text{m/s}$? Taki zapis sugeruje, że prędkość znamy z dokładnością do miliardowych części metra na sekundę. A przecież Kuba mógł włączyć albo zatrzymać stoper o kilka dziesiątych sekundy za wcześnie lub za późno.
 
-Większość tych cyfr nic nie znaczy. Fizyk zapisze: $v \approx 1{,}3\ \text{m/s}$. Na tej lekcji zobaczysz, które cyfry warto zostawić i jak poprawnie zaokrąglić wynik.
+```scene
+model: fizyka/cyfry-znaczace
+title: Ile cyfr warto zostawić?
+caption: Przesuń żółtą wskazówkę suwakiem. Porównaj obie próby, a potem dobierz liczbę cyfr dla pierwszej.
+height: 478
+controls:
+  - { id: zmiana, label: Zmiana czasu, type: slider, min: -0.3, max: 0.3, step: 0.1, value: 0.2, unit: s }
+  - id: cyfry
+    label: Cyfry znaczące
+    type: choice
+    value: 2
+    options:
+      - { value: 1, label: "1" }
+      - { value: 2, label: "2" }
+      - { value: 3, label: "3" }
+      - { value: 4, label: "4" }
+  - { id: dokladniej, label: Dokładniejsze przyrządy, type: toggle, value: false }
+  - { id: wozek, label: Wózek na torze, type: toggle, value: false }
+steps:
+  - title: Dwie dziesiąte sekundy
+    text: 'Niebieska kreska to pierwotny odczyt. Żółta wskazówka pokazuje, co by było, gdyby Kuba zatrzymał stoper odrobinę później lub wcześniej. **Które cyfry na kalkulatorze się zmieniają?**'
+    state: { zmiana: 0.2, cyfry: 2, dokladniej: false, wozek: false }
+  - title: Gdzie postawić kreskę?
+    text: 'W zapisie **25 m** i **19 s** mamy po dwie cyfry znaczące. Dla ilorazu przyjmujemy mniejszą z tych liczb. Wybierz dwie cyfry i spójrz na pierwszą odrzucaną, zaznaczoną na żółto. Czy trzeba zaokrąglić w górę?'
+    state: { zmiana: -0.2, cyfry: 4, dokladniej: false, wozek: false }
+  - title: Ta sama wartość, inna precyzja
+    text: 'Nowe przyrządy dają **25,0 m** i **19,0 s**. Kalkulator pokazuje ten sam iloraz. Tym razem obie dane mają po trzy cyfry znaczące. Sprawdź, jak zapisać wynik.'
+    state: { zmiana: 0.1, cyfry: 3, dokladniej: true, wozek: false }
+  - title: Po co zero na końcu?
+    text: 'Wózek pokonuje **12,5 m** w **4,2 s**. Czas ma tylko dwie cyfry znaczące. Zaokrąglając 2,976… do dwóch cyfr, dostajesz **3,0 m/s**. Porównaj z zapisem do jednej cyfry.'
+    state: { zmiana: 0, cyfry: 2, dokladniej: false, wozek: true }
+```
+
+Rozrzut wyników pokazuje, jak wrażliwe są dalsze cyfry na zmianę czasu. O tym, jak zapisać wynik dzielenia, decyduje precyzja danych pomiarowych. Fizyk zapisze: $v \approx 1{,}3\ \text{m/s}$. Na tej lekcji zobaczysz, które cyfry warto zostawić i jak poprawnie zaokrąglić wynik.
 
 ## Które cyfry są znaczące?
 

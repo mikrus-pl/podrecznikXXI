@@ -20,16 +20,20 @@ Weź kartkę i długopis. Zanim odsłonisz rozwiązania w części pierwszej, za
 
 ```reveal
 title: Zadanie 1 – cztery niepodpisane preparaty mikroskopowe
+figure:
+  model: biologia/preparaty
+  alt: 'Preparaty 1–4. Kolejno widać ciasno upakowane komórki z rzęskami, komórki z dużą kroplą i jądrem przy brzegu, drobne bezjądrowe krążki i większe komórki z jądrem w płynie oraz współśrodkowe kręgi z jamkami wokół kanału.'
 prompt: |
-  Podczas zajęć laboratoryjnych ze słoiczków z preparatami odkleiły się etykiety. Oglądasz kolejno cztery tkanki człowieka pod mikroskopem optycznym:
+  Podczas zajęć laboratoryjnych ze słoiczków z preparatami odkleiły się etykiety. Oglądasz kolejno cztery tkanki człowieka pod mikroskopem optycznym.
+
+  Dla każdego preparatu podaj: **(a) nazwę tkanki**, **(b) jedną główną funkcję** oraz **(c) jedno konkretne miejsce występowania** w ciele człowieka.
+hint: |
+  Przyjrzyj się układowi komórek i temu, co znajduje się między nimi.
 
   - **Preparat 1:** Komórki leżą ciasno jedna przy drugiej jak cegły w murze, praktycznie bez substancji międzykomórkowej. Na górnej krawędzi widać drobne rzęski.
   - **Preparat 2:** Duże, pękate, niemal przezroczyste kuliste komórki, w których środek wypełnia wielka kropla magazynująca zapasy, a spłaszczone jądro jest zepchnięte na sam brzeg.
   - **Preparat 3:** W płynnym tle pływają bardzo liczne, drobne, różowawe krążki bez jąder komórkowych oraz pojedyncze większe komórki z wyraźnym fioletowym jądrem.
   - **Preparat 4:** W twardej substancji międzykomórkowej widać współśrodkowe kręgi z drobnymi ciemnymi jamkami (w których siedzą komórki z wypustkami) ułożone wokół środkowego kanału.
-
-  Dla każdego preparatu podaj: **(a) nazwę tkanki**, **(b) jedną główną funkcję** oraz **(c) jedno konkretne miejsce występowania** w ciele człowieka.
-hint: 'Zwróć uwagę na słowa-klucze: brak substancji międzykomórkowej i rzęski; wielka kropla zapasowa; płynne tło z bezjądrowymi krążkami; współśrodkowe kręgi w twardej substancji.'
 answer: |
   - **Preparat 1:** **tkanka nabłonkowa** (nabłonek urzęsiony) – (b) chroni i oczyszcza powierzchnię z pyłów i śluzu, (c) np. drogi oddechowe (tchawica, oskrzela).
   - **Preparat 2:** **tkanka tłuszczowa** – (b) magazynuje energię, chroni przed utratą ciepła (termoizolacja) i amortyzuje urazy, (c) np. warstwa podskórna lub otoczka wokół nerek.

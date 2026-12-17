@@ -1,11 +1,14 @@
 import { useState } from "react";
 import { Collapse } from "../Collapse";
+import { TaskFigure, type FigureSpec } from "./TaskFigure";
 import { MiniMarkdown } from "../MiniMarkdown";
 import { DerivationSteps, WidgetTitle, type DerivationPart, type DerivationStep } from "./Derivation";
 
 export interface RevealSpec {
   title?: string;
   prompt: string;
+  figure?: FigureSpec;
+  solutionFigure?: FigureSpec;
   hint?: string;
   /** opcjonalne wprowadzenie nad krokami rozwiązania */
   intro?: string;
@@ -34,6 +37,7 @@ export function Reveal({ spec }: { spec: RevealSpec }) {
         <span aria-hidden="true">✎</span> <WidgetTitle text={spec.title ?? "Zadanie"} />
       </div>
       <MiniMarkdown text={spec.prompt} />
+      {spec.figure && <TaskFigure spec={spec.figure} answered={open} />}
       <div className="row wrap">
         {spec.hint && (
           <button className="btn btn-sm" onClick={() => setHint((h) => !h)} aria-expanded={hint}>
@@ -53,6 +57,7 @@ export function Reveal({ spec }: { spec: RevealSpec }) {
       )}
       <Collapse open={open} gap={14}>
         <div className="reveal-box answer">
+          {spec.solutionFigure && <TaskFigure spec={spec.solutionFigure} answered />}
           {hasSteps && (
             <DerivationSteps
               intro={spec.intro}

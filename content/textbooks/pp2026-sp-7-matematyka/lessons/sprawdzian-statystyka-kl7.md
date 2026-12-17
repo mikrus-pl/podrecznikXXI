@@ -142,7 +142,10 @@ questions:
       $$
 
       W uporządkowanym ciągu na 5. i 6. miejscu stoi $5000\ \text{zł}$, więc mediana wynosi $5000\ \text{zł}$.
-  - question: 'Zadanie 9. Na wykresie słupkowym z osią pionową zaczynającą się od $48$ słupek dla liczby $50$ ma wysokość $2$ jednostek, a dla liczby $56$ wysokość $8$ jednostek. O ile procent w rzeczywistości druga wartość jest większa od pierwszej, a ile razy większy wydaje się jej słupek?'
+  - question: 'Zadanie 9. O ile procent wartość B jest większa od A? Ile razy wyższy jest jej słupek na tym wykresie?'
+    figure:
+      model: matematyka/skala-slupkow
+      alt: 'Oś pionowa od 48 do 56. Słupek A sięga 50, słupek B sięga 56.'
     options:
       - text: 'Naprawdę jest większa o $12\%$, ale słupek wydaje się $4$ razy wyższy.'
         correct: true
@@ -249,6 +252,9 @@ result: 'a) Przed podwyżką: średnia **$7000\ \text{zł}$**, mediana **$4800\ 
 
 ```reveal
 title: 'Zadanie 13 (3 pkt) – ocena zmanipulowanego piktogramu'
+figure:
+  model: matematyka/kola-stacji
+  alt: 'Dziesięć stacji przedstawiono jako koło o promieniu 1 cm, dwadzieścia jako koło o promieniu 2 cm.'
 prompt: 'Liczba stacji ładowania rowerów elektrycznych w mieście wzrosła z $10$ do $20$ (czyli $2$-krotnie). W broszurze reklamowej dla liczby $10$ narysowano koło o promieniu $1\ \text{cm}$, a dla liczby $20$ koło o promieniu $2\ \text{cm}$. Wskaż błąd wizualny tej grafiki (pamiętając, że pole koła rośnie proporcjonalnie do kwadratu jego promienia) i zaproponuj uczciwy sposób pokazania tych danych.'
 hint: 'Jeśli promień koła wzrasta $2$ razy (tak jak bok kwadratu), to ile razy wzrasta pole figury?'
 parts:

@@ -6,6 +6,12 @@ Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://
 - **MINOR** – nowe lekcje, nowe widżety, nowe rozdziały,
 - **PATCH** – poprawki merytoryczne, językowe i redakcyjne.
 
+## [0.4.0] – 2026-12-16
+
+### Dodano
+- Zadanie 9 z analizy danych pokazuje dwa słupki. Po odpowiedzi można przesunąć początek osi.
+- Piktogramy z zadania 13 o liczbie stacji ładowania z porównaniem pól po odsłonięciu rozwiązania.
+
 ## [0.3.1] – 2026-11-30
 
 ### Zmieniono

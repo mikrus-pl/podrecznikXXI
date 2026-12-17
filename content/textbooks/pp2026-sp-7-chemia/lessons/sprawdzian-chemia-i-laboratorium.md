@@ -56,7 +56,10 @@ questions:
       - text: 'Zasypać dłoń piaskiem z pojemnika przeciwpożarowego.'
         feedback: 'Piasek służy do gaszenia pożarów, nie do pierwszej pomocy przy oparzeniu chemicznym skóry.'
     explanation: 'Natychmiastowe powiadomienie nauczyciela i długie płukanie bieżącą wodą ogranicza skutki oparzenia chemicznego.'
-  - question: 'Zadanie 4. Na opakowaniu wybielacza umieszczono piktogram „płomień nad okręgiem” oraz piktogram „martwa ryba i uschnięte drzewo”. Co oznaczają te znaki?'
+  - question: 'Zadanie 4. Co oznaczają te dwa piktogramy na etykiecie substancji chemicznej?'
+    figure:
+      model: chemia/etykieta
+      alt: 'Znak A przedstawia płomień nad okręgiem. Na znaku B widać martwą rybę i uschnięte drzewo.'
     options:
       - text: 'Substancja ma działanie utleniające (wzmaga ogień) oraz jest toksyczna dla organizmów wodnych.'
         correct: true

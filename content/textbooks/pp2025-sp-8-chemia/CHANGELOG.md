@@ -6,6 +6,11 @@ Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://
 - **MINOR** – nowe lekcje, nowe widżety, nowe rozdziały,
 - **PATCH** – poprawki merytoryczne, językowe i redakcyjne.
 
+## [0.5.0] – 2026-12-16
+
+### Dodano
+- Model czterech kwasów monokarboksylowych z obrotem, wzorami strukturalnymi i numeracją od grupy –COOH.
+
 ## [0.4.0] – 2026-12-04
 
 ### Dodano

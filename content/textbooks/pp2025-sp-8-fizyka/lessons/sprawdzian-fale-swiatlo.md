@@ -112,6 +112,9 @@ result: '**(a)** Długość fali wynosi $\lambda = 0{,}5\ \text{m}$. **(b)** **N
 
 ```reveal
 title: Zadanie 3 – cień, półcień i prawo odbicia
+solutionFigure:
+  model: fizyka/odbicie-od-lustra
+  alt: 'Promień pada pod kątem 28° do lustra. Kąty padania i odbicia względem normalnej mają po 62°.'
 prompt: 'a) Promień światła pada na płaskie lusterko pod kątem $28^\circ$ do **powierzchni lustra**. Oblicz kąt padania $\alpha$, kąt odbicia $\beta$ oraz kąt między promieniem padającym a promieniem odbitym. b) Za nieprzezroczystą kulą na ekranie widać ciemny obszar otoczony jaśniejszą, rozmytą obwódką. Co mówi ta obserwacja o źródle światła? Jak nazywają się oba obszary?'
 hint: W podpunkcie a) pamiętaj, aby najpierw obliczyć kąt od normalnej!
 intro: 'Dane: promień tworzy z powierzchnią lustra kąt $28^\circ$. Szukane: kąty $\alpha$ i $\beta$ oraz kąt między promieniami; w b) – nazwy obu obszarów i wniosek o źródle światła.'

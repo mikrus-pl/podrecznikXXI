@@ -50,21 +50,23 @@ function staticClosure(key: string, seen = new Set<string>()): Set<string> {
 const pullsWebgl = (key: string) => [...staticClosure(key)].some((k) => webgl.has(k));
 
 const problems: string[] = [];
+let figures = 0;
 let svg = 0;
 let threeD = 0;
 for (const [key, chunk] of Object.entries(manifest)) {
   const src = chunk.src ?? "";
   if (src.endsWith(".html") && chunk.isEntry && pullsWebgl(key)) problems.push(`${src}: strona startowa ładuje three.js`);
-  if (!/^src\/scenes\/[^/]+\/[^/]+\.scene\.tsx$/.test(src)) continue;
+  if (!/^src\/scenes\/[^/]+\/[^/]+\.(?:scene|figure)\.tsx$/.test(src)) continue;
   if (readFileSync(join(web, src), "utf8").includes("SceneCanvas")) {
     threeD++;
     continue;
   }
-  svg++;
+  if (src.endsWith(".figure.tsx")) figures++;
+  else svg++;
   if (pullsWebgl(key)) problems.push(`${src}: scena SVG ładuje three.js`);
 }
 
-console.log(`Sceny: ${svg} SVG, ${threeD} 3D; chunki z three.js: ${[...webgl].map((k) => manifest[k]!.file).join(", ")}`);
+console.log(`Sceny: ${svg} SVG, ${threeD} 3D; rysunki zadań: ${figures}; chunki z three.js: ${[...webgl].map((k) => manifest[k]!.file).join(", ")}`);
 if (problems.length > 0) {
   for (const p of problems) console.error(`✗ ${p}`);
   process.exit(1);

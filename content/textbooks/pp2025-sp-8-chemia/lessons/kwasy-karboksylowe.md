@@ -30,6 +30,36 @@ Wszystkie te kwasy mają w cząsteczce tę samą grupę atomów. To ona sprawia,
 
 ## Grupa karboksylowa
 
+```scene
+model: chemia/kwasy-szereg
+title: Co zmienia się w szeregu kwasów?
+caption: Przeciągnij model, żeby go obrócić. Dotknij atomu **C** lub włącz numerację.
+height: 444
+controls:
+  - { id: wegle, label: Atomy węgla, type: slider, min: 1, max: 4, step: 1, value: 2 }
+  - id: widok
+    label: Widok
+    type: choice
+    value: model
+    options:
+      - { value: model, label: Model 3D }
+      - { value: wzor, label: Wzór }
+  - { id: numeracja, label: Numeracja atomów C, type: toggle, value: false }
+steps:
+  - title: Odszukaj dwa atomy tlenu
+    text: 'W kwasie octowym spójrz na czerwone atomy **O**. Jeden łączy się z węglem podwójnym wiązaniem, drugi ma przy sobie wodór. Przełącz na **Wzór** i porównaj kreski.'
+    state: { wegle: 2, widok: model, numeracja: false }
+  - title: Gdzie jest trzeci węgiel?
+    text: 'We wzorze kwasu propanowego łatwo dostrzec dwa atomy C po lewej. A trzeci? Włącz numerację. Zaczynamy od węgla należącego do grupy **–COOH**.'
+    state: { wegle: 3, widok: wzor, numeracja: false }
+  - title: Co zostaje bez zmian?
+    text: 'Skróć łańcuch do jednego atomu węgla. Nawet w najmniejszej cząsteczce, kwasie mrówkowym, znajdziesz całą grupę **–COOH**. Z drugiej strony przyłącza się do niej jeden atom wodoru.'
+    state: { wegle: 1, widok: wzor, numeracja: true }
+  - title: Zbuduj kwas octowy
+    text: 'Zacznij od kwasu butanowego. Zmniejszaj liczbę atomów węgla, aż uzyskasz wzór **CH₃–COOH**. Ile razy trzeba odjąć grupę –CH₂–?'
+    state: { wegle: 4, widok: model, numeracja: false }
+```
+
 ```steps
 title: Jak zbudowany jest kwas karboksylowy
 steps:
@@ -46,13 +76,7 @@ steps:
 done: Zobacz, jak wyglądają najprostsze z nich.
 ```
 
-```text
-         O
-        //
-   R - C
-        \
-         O - H
-```
+Zapis ogólny tej rodziny to **R–C(=O)–OH**. Nawias pokazuje, że oba atomy tlenu są połączone z tym samym atomem węgla.
 
 Litera R oznacza tu atom wodoru albo łańcuch węglowy. Wzór grupy karboksylowej zapisujemy w skrócie jako $-\text{COOH}$.
 
@@ -73,31 +97,7 @@ Nazwę systematyczną tworzymy od nazwy alkanu o tej samej liczbie atomów węgl
 | 3 | kwas propanowy | kwas propionowy | $\text{CH}_3-\text{CH}_2-\text{COOH}$ | $\text{C}_3\text{H}_6\text{O}_2$ |
 | 4 | kwas butanowy | kwas masłowy | $\text{CH}_3-\text{CH}_2-\text{CH}_2-\text{COOH}$ | $\text{C}_4\text{H}_8\text{O}_2$ |
 
-Wzory strukturalne kwasu metanowego i etanowego:
-
-```text
-       O                    H     O
-      //                    |    //
- H - C               H  -  C  - C
-      \                     |    \
-       O - H                H     O - H
-
- kwas metanowy             kwas etanowy
- (mrówkowy)                (octowy)
-```
-
-I dwa kolejne – łańcuch wydłuża się o grupę $-\text{CH}_2-$, tak jak w alkanach:
-
-```text
-    H   H     O               H   H   H     O
-    |   |    //               |   |   |    //
-H - C - C - C             H - C - C - C - C
-    |   |    \                |   |   |    \
-    H   H     O - H           H   H   H     O - H
-
-  kwas propanowy               kwas butanowy
-  (propionowy)                 (masłowy)
-```
+Przy każdym przejściu do następnego kwasu łańcuch wydłuża się o grupę $-\text{CH}_2-$. Wróć do modelu i wybierz **Wzór**, żeby porównać wszystkie cztery struktury.
 
 ```callout
 kind: ciekawostka

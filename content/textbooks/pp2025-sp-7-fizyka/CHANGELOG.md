@@ -6,6 +6,12 @@ Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://
 - **MINOR** – nowe lekcje, nowe widżety, nowe rozdziały,
 - **PATCH** – poprawki merytoryczne, językowe i redakcyjne.
 
+## [0.5.0] – 2026-12-16
+
+### Dodano
+- Termometr z powiększoną podziałką w zadaniu 2. Uzupełnione wartości widać dopiero w rozwiązaniu.
+- Symulacja wpływu czasu pomiaru na wynik dzielenia i ćwiczenie z cyfr znaczących.
+
 ## [0.4.0] – 2026-12-04
 
 ### Dodano

@@ -6,6 +6,11 @@ Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://
 - **MINOR** – nowe lekcje, nowe widżety, nowe rozdziały,
 - **PATCH** – poprawki merytoryczne, językowe i redakcyjne.
 
+## [0.3.0] – 2026-12-16
+
+### Dodano
+- Rozpoznawanie piktogramów z etykiety w zadaniu 4 sprawdzianu z zasad pracy w laboratorium.
+
 ## [0.2.0] – 2026-12-01
 
 ### Dodano

@@ -6,6 +6,11 @@ Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://
 - **MINOR** – nowe lekcje, nowe widżety, nowe rozdziały,
 - **PATCH** – poprawki merytoryczne, językowe i redakcyjne.
 
+## [0.2.0] – 2026-12-16
+
+### Dodano
+- Obracany model z trójkątem prostokątnym w rozwiązaniu zadania 1 o ostrosłupie.
+
 ## [0.1.0] – 2026-12-01
 
 ### Dodano

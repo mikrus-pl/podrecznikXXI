@@ -134,6 +134,9 @@ items:
 
 ```reveal
 title: Zadanie 4 – długość sierści u świnek morskich (3 pkt)
+solutionFigure:
+  model: biologia/dziedziczenie-siersci
+  alt: 'Krzyżówka Dd z Dd. Wybierz pole, aby wyróżnić gamety rodziców.'
 prompt: 'U świnek morskich allel krótkiej sierści ($D$) dominuje nad allelem długiej sierści ($d$). Skrzyżowano dwie heterozygotyczne świnki morskie o krótkiej sierści. Zapisz: a) genotypy rodziców (P) i ich gamety (1 pkt), b) pełną szachownicę Punnetta (1 pkt), c) stosunek genotypów, stosunek fenotypów oraz procentowe prawdopodobieństwo urodzenia świnki o długiej sierści (1 pkt).'
 hint: 'Każdy rodzic jest heterozygotą ($Dd$) i zgodnie z I prawem Mendla tworzy dwa rodzaje gamet: $D$ oraz $d$.'
 answer: |

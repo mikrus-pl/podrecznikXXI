@@ -6,6 +6,12 @@ Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://
 - **MINOR** – nowe lekcje, nowe widżety, nowe rozdziały,
 - **PATCH** – poprawki merytoryczne, językowe i redakcyjne.
 
+## [0.10.0] – 2026-12-16
+
+### Dodano
+- Termometr z powiększoną podziałką w zadaniu 2. Uzupełnione wartości widać dopiero w rozwiązaniu.
+- Regulowany kąt promienia względem powierzchni lustra w rozwiązaniu zadania 3 o świetle.
+
 ## [0.9.1] – 2026-11-30
 
 ### Zmieniono

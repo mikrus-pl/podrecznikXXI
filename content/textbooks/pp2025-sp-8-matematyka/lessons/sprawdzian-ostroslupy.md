@@ -174,6 +174,9 @@ Rozwiąż zadania samodzielnie na kartce, a następnie odsłoń rozwiązania wzo
 
 ```reveal
 title: Zadanie otwarte 1 (3 pkt) – pole całkowite i objętość ostrosłupa czworokątnego
+solutionFigure:
+  model: matematyka/przekroj-ostroslupa
+  alt: 'Przekrój ostrosłupa. Wysokość bryły 8 cm, połowa krawędzi podstawy 6 cm i wysokość ściany bocznej 10 cm tworzą trójkąt prostokątny.'
 prompt: 'Ostrosłup prawidłowy czworokątny ma krawędź podstawy $a = 12\ \text{cm}$ i wysokość ściany bocznej $h_b = 10\ \text{cm}$. Oblicz: (a) pole powierzchni całkowitej $P_c$, (b) wysokość ostrosłupa $H$, (c) objętość $V$ tej bryły.'
 hint: 'Najpierw policz $P_p$ i $P_b$ z danych $a$ i $h_b$, a dopiero do objętości wyznacz wysokość $H$ z Trójkąta 1.'
 idea: 'Pole liczymy z siatki: kwadratowa podstawa i cztery jednakowe trójkąty o podstawie $a$ i wysokości $h_b$. Do objętości potrzebna jest pionowa wysokość $H$ – daje ją Trójkąt 1 wewnątrz bryły, w którym $h_b$ jest przeciwprostokątną.'
