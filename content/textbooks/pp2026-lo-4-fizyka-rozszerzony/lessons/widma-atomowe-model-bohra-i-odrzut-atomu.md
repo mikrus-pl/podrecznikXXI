@@ -97,7 +97,7 @@ Wszystkie przejścia kończące się na tym samym dolnym poziomie $k$ tworzą je
 
 - **Seria Lymana** (przejścia $n \to 1$, dla $n = 2, 3, 4, \dots$): najmniejsza energia fotonu wynosi $10{,}20\ \text{eV}$ ($\lambda \approx 122\ \text{nm}$), a największa (granica serii, $n = \infty \to 1$) to $13{,}60\ \text{eV}$ ($\lambda \approx 91\ \text{nm}$). Cała seria leży w **nadfiolecie (UV)**.
 - **Seria Balmera** (przejścia $n \to 2$, dla $n = 3, 4, 5, \dots$): pierwsze cztery linie ($3 \to 2$, $4 \to 2$, $5 \to 2$, $6 \to 2$) leżą w **świetle widzialnym** (odpowiednio ok. $656\ \text{nm}$ – czerwień $H_\alpha$, $486\ \text{nm}$ – turkus $H_\beta$, $434\ \text{nm}$ – błękit $H_\gamma$ i $410\ \text{nm}$ – fiolet $H_\delta$), a wyższe linie zbiegają ku granicy serii ok. $365\ \text{nm}$ w bliskim UV.
-- **Seria Paschena** (przejścia $n \to 3$, dla $n = 4, 5, 6, \dots$): wszystkie różnice energii są mniejsze od $1{,}51\ \text{eV}$, więc cała seria leży w **podczerwieni (IR)**.
+- **Seria Paschena** (przejścia $n \to 3$, dla $n = 4, 5, 6, \dots$): energia fotonu zbliża się od dołu do $\frac{13{,}60}{3^2}\ \text{eV} \approx 1{,}51\ \text{eV}$. Nawet na granicy serii długość fali wynosi około $820\ \text{nm}$, więc cała seria leży w **podczerwieni (IR)**.
 
 Sprawdź w interaktywnej scenie, gdzie na logarytmicznej taśmie widma fal elektromagnetycznych wypadają fotony z różnych przeskoków w atomie wodoru.
 
@@ -265,34 +265,39 @@ result: 'Zwróć uwagę na kluczowy kontrast fizyczny: gdyby zamiast elektronu n
 ```
 
 ```scene
-experiment: 'Zachowaj poziom końcowy. Jak zmienia się długość fali, gdy rośnie różnica energii poziomów?'
-model: fizyka/poziomy-wodoru
-title: 'Jak z poziomów wodoru odczytać energię fotonu?'
-caption: 'Poziomy energii pokazano w skali liniowej. Foton z wodoru pada na wolfram o pracy wyjścia 4,55 eV (zjawisko fotoelektryczne z poprzedniej lekcji). Gdy energia fotonu przekracza pracę wyjścia, widzisz maksymalną energię kinetyczną wybitego elektronu. Pomijamy odrzut.'
-height: 434
+experiment: 'Zostaw tę samą serię i zmień linię z α na β. Co dzieje się z różnicą energii, liczbą grzbietów fali i położeniem kreski?'
+model: fizyka/linie-wodoru
+title: 'Która kreska widma odpowiada temu przejściu?'
+caption: 'Poziom końcowy wybiera serię. Linie α, β, γ i δ powstają przy skoku odpowiednio o jeden, dwa, trzy i cztery numery poziomów w dół. Drabina ma liniową skalę energii, a rysunek fali zawsze obejmuje 2000 nm. Dolny pasek powiększa inną część widma dla każdej serii. Biel oznacza promieniowanie niewidzialne. Pomijamy odrzut atomu.'
+height: 486
 start: steps
-params: { falaElektronu: false }
 controls:
-  - id: poczatek
-    type: choice
-    label: 'Poziom początkowy'
-    value: 3
-    options: [{ value: 3, label: 'n = 3' }, { value: 4, label: 'n = 4' }]
   - id: koniec
     type: choice
     label: 'Poziom końcowy'
+    value: 2
+    options: [{ value: 1, label: '1 · Lyman' }, { value: 2, label: '2 · Balmer' }, { value: 3, label: '3 · Paschen' }]
+  - id: linia
+    type: choice
+    label: 'Linia w serii'
     value: 1
-    options: [{ value: 1, label: 'n = 1' }, { value: 2, label: 'n = 2' }]
+    options: [{ value: 1, label: 'α' }, { value: 2, label: 'β' }, { value: 3, label: 'γ' }, { value: 4, label: 'δ' }]
 steps:
-  - title: 'Duży skok'
-    text: 'Przy przejściu 3 → 1 od różnicy energii poziomów odejmij pracę wyjścia. Porównaj wynik z energią elektronu przy płytce.'
-    state: { poczatek: 3, koniec: 1 }
-  - title: 'Ta sama energia początkowa'
-    text: 'Przejście 3 → 2 daje czerwony foton. Jego energia jest za mała, żeby wybić elektron z wolframu.'
-    state: { poczatek: 3, koniec: 2 }
-  - title: 'Zmień poziom początkowy'
-    text: 'Porównaj długość fali z przejściem 3 → 1. Czy większa różnica energii wydłuża, czy skraca falę fotonu?'
-    state: { poczatek: 4, koniec: 1 }
+  - title: 'Skąd czerwień?'
+    text: 'Przy skoku $3 \to 2$ atom traci około $(-1{,}51)-(-3{,}40)=1{,}89\ \text{eV}$. Tę energię zabiera foton. Odszukaj czerwoną linię $H_\alpha$ przy około 656 nm.'
+    state: { koniec: 2, linia: 1 }
+  - title: 'Ten sam koniec, wyższy początek'
+    text: 'Teraz startujemy z $n=4$. Większa różnica energii daje krótszą falę, bo $\lambda=hc/\Delta E$. Na tym samym odcinku mieści się więcej grzbietów. Linia $H_\beta$ wypada przy 486 nm.'
+    state: { koniec: 2, linia: 2 }
+  - title: 'Z poziomu 4 aż na 1'
+    text: 'Zostawiamy początek bez zmian. Foton zabiera aż 12,75 eV, więc jego fala ma tylko około 97 nm. To nadfiolet. Sprawdź, jak zmieniła się skala dolnego paska.'
+    state: { koniec: 1, linia: 3 }
+  - title: 'Z poziomu 4 tylko na 3'
+    text: 'Te dwa poziomy są blisko siebie. Foton o energii około 0,66 eV ma falę długości prawie 1,9 μm. Leży w podczerwieni. Obie linie α oznaczają skok o jeden poziom, ale różnice energii są inne.'
+    state: { koniec: 3, linia: 1 }
+  - title: 'Dlaczego kreski się zagęszczają?'
+    text: 'Porównaj odstępy od α do β i od γ do δ. Wyższe poziomy energii zbliżają się do siebie. Przy wspólnym poziomie końcowym coraz mniejsze są też różnice energii fotonów i odległości między ich liniami.'
+    state: { koniec: 2, linia: 4 }
 ```
 
 ## Obserwacja widm liniowych w pracowni fizycznej

@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { bokCyklu, przemiana, toczenie, wirnik } from "../src/scenes/fizyka/rozszerzenie/mechanika";
 import { trafienia } from "../src/scenes/fizyka/rozszerzenie/detektor";
 import { kondensator, pomiarRamki, tor, wiazka, zrodlo } from "../src/scenes/fizyka/rozszerzenie/pola";
-import { emisja, falaElektronu, siatkaDyfrakcyjna } from "../src/scenes/fizyka/rozszerzenie/kwanty";
+import { emisja, falaElektronu, siatkaDyfrakcyjna, widmoPlancka } from "../src/scenes/fizyka/rozszerzenie/kwanty";
 
 describe("Ruch obrotowy", () => {
   it("po dwukrotnym skróceniu promienia przy stałym L rosną szybkość obrotu i energia", () => {
@@ -134,5 +134,59 @@ describe("Porównania na danych z zadań", () => {
     const maksimum = seria.filter(p => Math.abs(p.x) < okres / 10);
     const minimum = seria.filter(p => Math.abs(p.x - okres / 2) < okres / 10);
     expect(maksimum.length).toBeGreaterThan(8 * minimum.length);
+  });
+});
+
+describe("Widmo ciała doskonale czarnego", () => {
+  it.each([[3000, 966, 1, 1], [6000, 483, 32, 16], [9000, 322, 243, 81]])(
+    "dla %i K rozróżnia położenie maksimum, jego wysokość i całkowitą moc",
+    (kelwiny, nm, wysokosc, moc) => {
+      const widmo = widmoPlancka(kelwiny);
+      expect(Math.round(widmo.szczyt)).toBe(nm);
+      expect(widmo.gestosc(widmo.szczyt)).toBeCloseTo(wysokosc, 8);
+      expect(widmo.moc).toBe(moc);
+    },
+  );
+
+  it("całka z obydwu krzywych daje stosunek mocy 16, także z ogonem w podczerwieni", () => {
+    function pole(T: number) {
+      const { gestosc } = widmoPlancka(T);
+      let suma = 0;
+      for (let nm = 5; nm < 200000; nm += 10) suma += 10 * gestosc(nm);
+      return suma;
+    }
+    expect(pole(6000) / pole(3000)).toBeCloseTo(16, 4);
+  });
+
+  it("dla całego zakresu suwaka maksimum jest w oknie wykresu i mieści się w skali", () => {
+    for (let T = 2500; T <= 9000; T += 250) {
+      const { gestosc, wysokosc, szczyt, moc } = widmoPlancka(T);
+      expect(szczyt).toBeLessThan(2000);
+      expect(moc).toBeLessThanOrEqual(81);
+      expect(gestosc(0)).toBe(0);
+      expect(gestosc(szczyt - 1)).toBeLessThan(wysokosc);
+      expect(gestosc(szczyt + 1)).toBeLessThan(wysokosc);
+    }
+  });
+});
+
+describe("Linie emisyjne wodoru", () => {
+  it.each([
+    [1, [121.6, 102.6, 97.3, 95.0]],
+    [2, [656.3, 486.1, 434.0, 410.2]],
+    [3, [1875.1, 1281.8, 1093.8, 1004.9]],
+  ] as const)("dla n = %i odtwarza kolejność i długości czterech pierwszych linii", (koniec, dlugosci) => {
+    // Tablice NIST podają widzialne i podczerwone linie w powietrzu. Tu szkolne 13,6 eV i próżnia.
+    const fale = dlugosci.map((nm, i) => {
+      const { lambda } = emisja(koniec + i + 1, koniec);
+      expect(Math.abs(lambda - nm) / nm).toBeLessThan(0.001);
+      return lambda;
+    });
+    expect(fale[0]! - fale[1]!).toBeGreaterThan(fale[2]! - fale[3]!);
+  });
+
+  it("odrzuca zerową zmianę energii i przejście w górę", () => {
+    expect(() => emisja(3, 3)).toThrow(RangeError);
+    expect(() => emisja(1, 3)).toThrow(RangeError);
   });
 });

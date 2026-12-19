@@ -11,7 +11,34 @@ export function falaElektronu(energia: number) {
 }
 
 /** Przybliżenia szkolnego modelu Bohra, bez odrzutu. */
+export function energiaPoziomu(n: number) {
+  if (!Number.isInteger(n) || n < 1) throw new RangeError("Poziom energii musi mieć dodatni numer całkowity.");
+  return -13.6 / n ** 2;
+}
+
 export function emisja(n: number, koniec: number) {
-  const energia = 13.6 * (1 / koniec ** 2 - 1 / n ** 2);
+  if (n <= koniec) throw new RangeError("Emisja wymaga przejścia na niższy poziom.");
+  const energia = energiaPoziomu(n) - energiaPoziomu(koniec);
   return { energia, lambda: 1239.842 / energia };
+}
+
+/** Porównanie widm Bλ na jednostkę długości fali z ciałem o temperaturze 3000 K. */
+export const temperaturaOdniesienia = 3000;
+const stalaWienaNmK = 2.897772e6;
+const argumentMaksimum = 4.96511423; // dodatni pierwiastek 5(1 − exp(−x)) = x
+
+export function widmoPlancka(temperatura: number) {
+  if (!(temperatura > 0 && Number.isFinite(temperatura))) throw new RangeError("Temperatura musi być dodatnia.");
+  const stosunek = temperatura / temperaturaOdniesienia;
+  const szczyt = stalaWienaNmK / temperatura;
+  const wysokosc = stosunek ** 5;
+  const moc = stosunek ** 4;
+
+  // Wspólna jednostka dla wszystkich krzywych: maksimum Bλ przy 3000 K.
+  function gestosc(lambdaNm: number) {
+    if (lambdaNm === 0) return 0;
+    const q = szczyt / lambdaNm;
+    return wysokosc * q ** 5 * Math.expm1(argumentMaksimum) / Math.expm1(argumentMaksimum * q);
+  }
+  return { szczyt, wysokosc, moc, gestosc };
 }

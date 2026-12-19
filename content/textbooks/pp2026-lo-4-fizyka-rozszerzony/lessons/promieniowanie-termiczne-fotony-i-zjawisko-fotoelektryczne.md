@@ -79,24 +79,28 @@ Te dwa prawa natychmiast tłumaczą znane z życia i astronomii obserwacje:
 - **Barwy gwiazd na nocnym niebie:** czerwone nadolbrzymy (jak Betelgeza, $T \approx 3500\ \text{K}$) są stosunkowo **chłodne**; żółto-białe Słońce ma temperaturę powierzchni $T \approx 5800\ \text{K}$ ($\lambda_{\max} \approx 500\ \text{nm}$, dokładnie środek zakresu widzialnego!); natomiast najgorętsze gwiazdy ($T > 10\,000\ \text{K}$, jak Syriusz czy Rigel) mają maksimum w nadfiolecie i w zakresie widzialnym dominuje u nich światło **błękitnobiałe**.
 
 ```scene
-experiment: 'Podwój temperaturę w kelwinach. Porównaj przesunięcie maksimum $\lambda_{\max}$ ze zmianą odczytu mocy całkowitej $M/M_{3000}$ w prawym dolnym rogu. Czy obie wielkości zmieniają się w tę samą stronę?'
+experiment: 'Przy 6000 K przełącz widok na same kształty i wróć do wspólnej skali. Co zmienia się na wykresie, a co pozostaje takie samo na siatce mocy?'
 model: fizyka/widmo-termiczne
-title: 'W którą stronę przesuwa się maksimum widma?'
-caption: 'Znormalizowane widmo Plancka w funkcji długości fali: każdą krzywą skalujemy do tej samej wysokości 1 (inaczej przy podwojeniu temperatury rzeczywisty szczyt urósłby 32-krotnie i uciekł poza wykres). Barwne pasmo orientacyjnie zaznacza zakres widzialny, a prawy dolny odczyt $M/M_{3000}$ pokazuje rzeczywisty wzrost całkowitej mocy promieniowania z jednostki powierzchni względem 3000 K.'
-height: 434
+title: 'Jak temperatura zmienia widmo i moc promieniowania?'
+caption: 'Linia przerywana pokazuje widmo przy 3000 K. Barwny pas oznacza światło widzialne. Na wspólnej skali porównujesz moc w równych przedziałach długości fali. Siatka poniżej obejmuje wszystkie fale, także te poza wykresem.'
+height: 488
 start: steps
 controls:
-  - { id: 'temperatura', label: 'Temperatura', type: 'slider', min: 2500, max: 9000, step: 250, unit: 'K', value: 3000 }
+  - { id: 'temperatura', label: 'Temperatura', type: 'slider', min: 2500, max: 9000, step: 250, unit: 'K', value: 3000, playbackSeconds: 10 }
+  - { id: 'ksztalty', label: 'Porównaj tylko kształty', type: 'toggle', value: false }
 steps:
-  - title: 'W podczerwieni'
-    text: 'Ciało emituje także światło widzialne, choć maksimum leży po prawej stronie barwnego pasa.'
-    state: { temperatura: 3000 }
-  - title: 'Dwa razy goręcej'
-    text: 'Podwojenie temperatury skraca falę maksimum o połowę. Odczytaj, ile razy wzrosła całkowita moc z jednostki powierzchni.'
-    state: { temperatura: 6000 }
-  - title: 'Ku nadfioletowi'
-    text: 'Szczyt przesuwa się poza zakres widzialny. Czy to znaczy, że promieniowanie widzialne znika?'
-    state: { temperatura: 9000 }
+  - title: 'Ustal punkt odniesienia'
+    text: 'Przy 3000 K krzywe pokrywają się, a maksimum leży w podczerwieni. Moc ze wszystkich fal wypromieniowaną przez 1 m² oznaczamy jedną kratką. Ile kratek zajmie moc po podwojeniu temperatury?'
+    state: { temperatura: 3000, ksztalty: false }
+  - title: 'Dwa razy wyższa temperatura'
+    text: 'Maksimum przesuwa się z około 966 do 483 nm. Jednocześnie z jednego metra kwadratowego wypływa w każdej sekundzie $2^4=16$ razy więcej energii. Policz kratki w żółtym kwadracie.'
+    state: { temperatura: 6000, ksztalty: false }
+  - title: 'Dlaczego szczyt rośnie 32 razy?'
+    text: 'Po wyrównaniu szczytów widać, że zielona krzywa jest dwukrotnie węższa. W rzeczywistości pole pod całą krzywą wzrosło 16 razy. Skoro szerokość zmalała o połowę, wysokość musiała wzrosnąć $16 \div \frac12 = 32$ razy. Wyłącz porównanie kształtów i sprawdź.'
+    state: { temperatura: 6000, ksztalty: true }
+  - title: 'Czy światło widzialne znika?'
+    text: 'Przy 9000 K maksimum wpada w nadfiolet. Krzywa nadal przebiega nad całym barwnym pasem. Moc ze wszystkich fal wzrosła $3^4=81$ razy względem 3000 K.'
+    state: { temperatura: 9000, ksztalty: false }
 ```
 
 ## Hipoteza kwantów Plancka i Einsteina: fotony i dualizm korpuskularno-falowy

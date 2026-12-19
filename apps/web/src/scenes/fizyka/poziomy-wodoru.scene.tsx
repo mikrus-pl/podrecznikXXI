@@ -1,16 +1,14 @@
-import { useScene } from "../kit/context";
 import { F, fmt, krzywa, Pomiar, Punkt, Strzalka, useLiczba } from "./rozszerzenie/pomiar";
 import { emisja, falaElektronu } from "./rozszerzenie/kwanty";
 
 const y = (n: number) => 74 + 246 / n ** 2;
 
 export default function PoziomyWodoru() {
-  const pokazFaleElektronu = useScene().state.falaElektronu !== false;
   const n = useLiczba("poczatek"), k = useLiczba("koniec");
   const { energia, lambda } = emisja(n, k);
   const kinetyczna = energia - 4.55;
   const prawy = kinetyczna > 0
-    ? (pokazFaleElektronu ? `λₑ ≈ ${fmt(falaElektronu(kinetyczna), 0)} pm` : `Eₖ,ₘₐₓ = ${fmt(kinetyczna, 2)} eV`)
+    ? `λₑ ≈ ${fmt(falaElektronu(kinetyczna), 0)} pm`
     : "brak emisji e⁻";
   return (
     <Pomiar opis="Przejście w atomie wodoru i foton padający na wolfram" wzor={`H   ·   n = ${n} → ${k}`}

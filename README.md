@@ -12,7 +12,7 @@ na polskich podstawach programowych **2024–2027** i wersjonowane w Git jak opr
 
 ## Stan (2026-12-19)
 
-**64 podręczniki, 1658 lekcji, 1567 z nich ze sceną interaktywną** (512 scen w `apps/web/src/scenes/`). Lekcji o różnej
+**64 podręczniki, 1658 lekcji, 1567 z nich ze sceną interaktywną** (513 scen w `apps/web/src/scenes/`). Lekcji o różnej
 treści jest 1045: 613 występuje w dwóch podręcznikach – do podstawy obowiązującej dziś i do nadchodzącej – z kodami
 wymagań każdej z nich (opis przenosin: [docs/PRZENIESIENIE_LEKCJI_2026-12.md](docs/PRZENIESIENIE_LEKCJI_2026-12.md)).
 Każda lekcja tematyczna zawiera scenę. Wśród 91 stron sprawdzianów i arkuszy bez samodzielnej sceny jest
