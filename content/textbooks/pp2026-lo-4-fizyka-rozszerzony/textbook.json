@@ -1,0 +1,343 @@
+{
+  "id": "pp2026-lo-4-fizyka-rozszerzony",
+  "versionId": "pp2026",
+  "school": "lo",
+  "grade": 4,
+  "subjectId": "fizyka",
+  "level": "rozszerzony",
+  "variant": null,
+  "title": "Fizyka – poziom rozszerzony",
+  "subtitle": "Klasa IV liceum – fale i optyka, fizyka atomowa, relatywistyka, fizyka jądrowa oraz powtórka i arkusze maturalne, zakres rozszerzony, podstawa programowa 2026",
+  "version": "0.3.0",
+  "status": "w-budowie",
+  "updated": "2026-12-19",
+  "authors": [
+    "Zespół redakcyjny Podręcznika XXI"
+  ],
+  "description": "Pełny kurs działów X–XII fizyki rozszerzonej w klasie IV liceum oraz przekrojowe przygotowanie do matury rozszerzonej pisane krok po kroku bez skrótów myślowych: natężenie fali i efekt Dopplera, optyka geometryczna (Snellius, światłowód, soczewki) i falowa (dyfrakcja, interferencja, siatka dyfrakcyjna, polaryzacja), fotony, zjawisko fotoelektryczne, widma atomu wodoru i fale de Broglie'a, szczególna teoria względności, deficyt masy, rozpady promieniotwórcze, rozszczepienie, synteza gwiazd, kreacja i anihilacja par oraz dwie części powtórki i próbnego arkusza maturalnego.",
+  "chapters": [
+    {
+      "id": "fale-i-optyka",
+      "title": "Fale mechaniczne, akustyka, optyka geometryczna i falowa",
+      "summary": "Powierzchnie falowe, natężenie fali i efekt Dopplera, odbicie, załamanie i światłowód, równanie i konstrukcje soczewek, dyfrakcja, interferencja, cienkie warstwy, siatka dyfrakcyjna i polaryzacja.",
+      "sections": [
+        "X"
+      ],
+      "lessons": [
+        {
+          "id": "fale-natezenie-fali-i-efekt-dopplera",
+          "title": "Rozchodzenie się fal, natężenie fali kulistej i ilościowy efekt Dopplera",
+          "summary": "Powierzchnie falowe, związek natężenia z kwadratem amplitudy i odwrotnością kwadratu odległości oraz obliczenia z efektu Dopplera dla dźwięku i światła.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "X.1",
+            "X.2",
+            "X.3",
+            "X.12"
+          ]
+        },
+        {
+          "id": "odbicie-zalamanie-swiatlowod-i-zjawiska-optyczne",
+          "title": "Prawo odbicia i załamania, całkowite wewnętrzne odbicie, światłowód i zjawiska optyczne",
+          "summary": "Prawo Snelliusa, kąt graniczny i zasada światłowodu, wyznaczanie współczynnika załamania z kąta granicznego, widmo światła białego, rozpraszanie w ośrodku i zjawiska optyczne w przyrodzie.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "X.4",
+            "X.6",
+            "X.7",
+            "X.17",
+            "X.18.d",
+            "X.18.e"
+          ]
+        },
+        {
+          "id": "soczewki-rownanie-soczewki-i-konstrukcje-obrazow",
+          "title": "Soczewki cienkie: zdolność skupiająca, konstrukcje obrazów i równanie soczewki",
+          "summary": "Zależność ogniskowej od krzywizny i ośrodka, zdolność skupiająca w dioptriach, konstrukcje dla soczewek skupiających i rozpraszających, konwencja znaków w równaniu soczewki i doświadczenie.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "X.15",
+            "X.16",
+            "X.18.f"
+          ]
+        },
+        {
+          "id": "dyfrakcja-interferencja-i-cienkie-warstwy",
+          "title": "Superpozycja fal, dyfrakcja, interferencja, laser i barwy cienkich warstw",
+          "summary": "Światło laserowe, warunki wzmocnienia i wygaszenia fal, zależność prążków od długości fali i rozstawu źródeł, dyfrakcja na szczelinie, interferencja w cienkich warstwach i pokazy.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "X.5",
+            "X.8",
+            "X.9",
+            "X.10",
+            "X.11",
+            "X.18.b",
+            "X.18.c"
+          ]
+        },
+        {
+          "id": "siatka-dyfrakcyjna-i-polaryzacja-swiatla",
+          "title": "Siatka dyfrakcyjna i polaryzacja światła jako dowód poprzeczności fal",
+          "summary": "Wyprowadzenie równania siatki dyfrakcyjnej d sin θ = nλ i maksymalnego rzędu widma, fale poprzeczne i podłużne, światło spolaryzowane oraz doświadczenie z dwoma polaryzatorami.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "X.13",
+            "X.14",
+            "X.18.a"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fizyka-atomowa-i-kwantowa",
+      "title": "Fizyka atomowa i kwantowa",
+      "summary": "Promieniowanie termiczne, fotony i zjawisko fotoelektryczne, widma emisyjne i absorpcyjne atomu wodoru, pęd fotonu i odrzut atomu oraz fale de Broglie'a i dyfrakcja elektronów.",
+      "sections": [
+        "XI"
+      ],
+      "lessons": [
+        {
+          "id": "promieniowanie-termiczne-fotony-i-zjawisko-fotoelektryczne",
+          "title": "Promieniowanie termiczne, fotony i ilościowe zjawisko fotoelektryczne",
+          "summary": "Zależność promieniowania termicznego od temperatury, energia fotonu E = hf, równanie Einsteina-Millikana, napięcie hamowania, częstotliwość graniczna i jonizacja.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "XI.1",
+            "XI.2",
+            "XI.6"
+          ]
+        },
+        {
+          "id": "widma-atomowe-model-bohra-i-odrzut-atomu",
+          "title": "Widma atomowe, poziomy energetyczne wodoru, pęd fotonu i odrzut atomu",
+          "summary": "Widma emisyjne i absorpcyjne, serie widmowe atomu wodoru i obliczenia przejść energetycznych, pęd fotonu p = h/λ, odrzut swobodnego atomu oraz obserwacja widm przez siatkę.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "XI.3",
+            "XI.4",
+            "XI.5",
+            "XI.8"
+          ]
+        },
+        {
+          "id": "fale-de-brogliea-i-dualizm-materii",
+          "title": "Dualizm korpuskularno-falowy materii: fale de Broglie'a i dyfrakcja elektronów",
+          "summary": "Wyprowadzenie i obliczenia długości fali de Broglie'a cząstek przyspieszanych napięciem, dyfrakcja i interferencja elektronów oraz granice widoczności falowej natury materii.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 45,
+          "requirements": [
+            "XI.2",
+            "XI.7"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "relatywistyka-i-fizyka-jadrowa",
+      "title": "Elementy fizyki relatywistycznej, fizyka jądrowa i ewolucja gwiazd",
+      "summary": "Stałość prędkości światła, energia spoczynkowa i relatywistyczna, budowa jądra, deficyt masy i energia wiązania, rozpady promieniotwórcze i prawo rozpadu, rozszczepienie, synteza gwiazd oraz kreacja i anihilacja par.",
+      "sections": [
+        "XII"
+      ],
+      "lessons": [
+        {
+          "id": "szczegolna-teoria-wzglednosci-i-energia-relatywistyczna",
+          "title": "Szczególna teoria względności: stałość c, czynnik Lorentza i energia relatywistyczna",
+          "summary": "Niezależność prędkości światła i granica przekazu informacji, zegar świetlny, energia spoczynkowa E0 = mc², równoważność masy i energii oraz energia całkowita i kinetyczna dla dużych prędkości.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "XII.1",
+            "XII.2",
+            "XII.3",
+            "XII.4"
+          ]
+        },
+        {
+          "id": "jadro-atomowe-deficyt-masy-i-energia-wiazania",
+          "title": "Budowa jądra atomowego, reakcje jądrowe, deficyt masy i energia wiązania",
+          "summary": "Skład jądra i izotopy, bilansowanie reakcji jądrowych, obliczanie energii spoczynkowej, deficytu masy, energii wiązania i energii na nukleon oraz bilans energetyczny reakcji.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "XII.5",
+            "XII.6",
+            "XII.7",
+            "XII.8"
+          ]
+        },
+        {
+          "id": "rozpady-promieniotworcze-i-czas-polowicznego-rozpadu",
+          "title": "Rozpady α, β⁻, β⁺ i γ, prawo rozpadu promieniotwórczego i datowanie ¹⁴C",
+          "summary": "Stabilność jąder, równania rozpadów, statystyczny charakter rozpadu, obliczenia liczby jąder po dowolnym czasie z użyciem potęg i logarytmów, datowanie radiowęglowe, wpływ biologiczny i zastosowania.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "XII.9",
+            "XII.10",
+            "XII.11",
+            "XII.12",
+            "XII.13",
+            "XII.14"
+          ]
+        },
+        {
+          "id": "rozszczepienie-synteza-gwiazdy-i-anihilacja-par",
+          "title": "Rozszczepienie uranu, synteza termojądrowa, ewolucja gwiazd oraz kreacja i anihilacja par",
+          "summary": "Reakcja łańcuchowa w reaktorze i energetyka jądrowa, synteza wodoru w hel, supernowe i czarne dziury oraz zachowanie energii, pędu i ładunku w kreacji i anihilacji pary elektron–pozyton.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "XII.15",
+            "XII.16",
+            "XII.17",
+            "XII.18",
+            "XII.19"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "powtorka-i-matura-fizyka-rozszerzona",
+      "title": "Powtórka przed maturą rozszerzoną i próbny arkusz maturalny",
+      "summary": "Warsztat zadań łączących optykę z fizyką współczesną, dwuczęściowa przekrojowa powtórka całego czteroletniego kursu oraz dwuczęściowy próbny arkusz maturalny z pełnymi omówieniami.",
+      "sections": [
+        "I",
+        "II",
+        "III",
+        "IV",
+        "V",
+        "VI",
+        "VII",
+        "VIII",
+        "IX",
+        "X",
+        "XI",
+        "XII"
+      ],
+      "lessons": [
+        {
+          "id": "zadania-przekrojowe-optyka-i-fizyka-wspolczesna",
+          "title": "Warsztat zadań maturalnych: optyka, fotony, relatywistyka i reakcje jądrowe",
+          "summary": "Cztery wieloetapowe zadania maturalne łączące przejścia w atomie wodoru z efektem fotoelektrycznym, siatkę dyfrakcyjną z soczewką, bilans pędu w rozpadzie α oraz anihilację w diagnostyce PET.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "X.6",
+            "X.14",
+            "X.16",
+            "XI.4",
+            "XI.6",
+            "XI.7",
+            "XII.2",
+            "XII.8",
+            "XII.12",
+            "XII.19"
+          ]
+        },
+        {
+          "id": "powtorka-matura-rozszerzona-cz1-mechanika-termo",
+          "title": "Powtórka przed maturą rozszerzoną cz. 1: mechanika, bryła sztywna, grawitacja, drgania i termodynamika",
+          "summary": "Przekrojowa mapa zależności, dziesięć typowych pułapek maturalnych działów I–VI, pięć zadań otwartych krok po kroku oraz sprawdzian diagnostyczny.",
+          "kind": "powtorka",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "I.9",
+            "I.14",
+            "II.16",
+            "II.20",
+            "III.5",
+            "III.7",
+            "IV.5",
+            "IV.7",
+            "V.5",
+            "VI.8",
+            "VI.15"
+          ]
+        },
+        {
+          "id": "powtorka-matura-rozszerzona-cz2-elektromagnetyzm-optyka-kwanty",
+          "title": "Powtórka przed maturą rozszerzoną cz. 2: elektromagnetyzm, optyka, kwanty, relatywistyka i jądro",
+          "summary": "Przekrojowa mapa zależności, dziesięć typowych pułapek maturalnych działów VII–XII, pięć zadań otwartych krok po kroku oraz sprawdzian diagnostyczny.",
+          "kind": "powtorka",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "VII.10",
+            "VIII.12",
+            "IX.4",
+            "IX.11",
+            "X.14",
+            "X.16",
+            "XI.4",
+            "XI.6",
+            "XII.2",
+            "XII.8",
+            "XII.12"
+          ]
+        },
+        {
+          "id": "probny-arkusz-maturalny-fizyka-rozszerzona-cz1",
+          "title": "Próbny arkusz maturalny z fizyki (cz. 1): mechanika, grawitacja, drgania i termodynamika",
+          "summary": "Zestaw sześciu rozbudowanych zadań arkuszowych (w tym opracowanie wykresu i niepewności) z pełnymi rozwiązaniami krok po kroku i kryteriami samooceny.",
+          "kind": "sprawdzian",
+          "status": "recenzja",
+          "minutes": 90,
+          "requirements": [
+            "I.9",
+            "I.14",
+            "II.7",
+            "II.23",
+            "III.4",
+            "IV.4",
+            "V.5",
+            "VI.12",
+            "VI.15"
+          ]
+        },
+        {
+          "id": "probny-arkusz-maturalny-fizyka-rozszerzona-cz2",
+          "title": "Próbny arkusz maturalny z fizyki (cz. 2): elektromagnetyzm, optyka, kwanty i fizyka jądrowa",
+          "summary": "Zestaw sześciu rozbudowanych zadań arkuszowych z działów VII–XII z pełnymi rozwiązaniami krok po kroku oraz dziesięciopytaniowy finałowy test maturalny.",
+          "kind": "sprawdzian",
+          "status": "recenzja",
+          "minutes": 90,
+          "requirements": [
+            "VII.9",
+            "VIII.7",
+            "IX.11",
+            "X.6",
+            "X.14",
+            "X.16",
+            "XI.6",
+            "XII.8",
+            "XII.12",
+            "XII.19"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -823,3 +823,31 @@
   padding: 0 12px;
   font-size: 13px;
 }
+
+.scene-playback {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.scene-playback button { min-height: 38px; }
+.scene-trial {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--w, var(--accent)) 35%, var(--border));
+  background: color-mix(in srgb, var(--w, var(--accent)) 6%, var(--surface));
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+}
+.scene-trial-tag {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--w, var(--accent));
+}
+.scene-trial-text {
+  font-size: 14px;
+  line-height: 1.5;
+}
+.scene-trial-text p { margin: 0; }

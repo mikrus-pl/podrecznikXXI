@@ -1,3 +1,4 @@
+import { Prediction, type PredictionSpec } from "./Prediction";
 import { Collapse } from "../Collapse";
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
@@ -35,6 +36,7 @@ export interface DerivationPart {
 }
 
 export interface DerivationSpec {
+  prediction?: PredictionSpec;
   title?: string;
   intro?: string;
   steps?: DerivationStep[];
@@ -430,6 +432,7 @@ function PartCard({ part, expandedAll }: { part: DerivationPart; expandedAll: bo
 }
 
 export function DerivationSteps({
+  prediction,
   intro,
   steps,
   result,
@@ -440,6 +443,7 @@ export function DerivationSteps({
   idea,
   final,
 }: {
+  prediction?: PredictionSpec;
   intro?: string;
   steps?: DerivationStep[];
   result?: string;
@@ -482,6 +486,7 @@ export function DerivationSteps({
           )}
         </div>
       )}
+      {prediction && <Prediction spec={prediction} />}
       {intro && hasWhy && !expandedAll && (
         <p className="deriv-tip-sub">{TIP}</p>
       )}
@@ -529,6 +534,7 @@ export function Derivation({ spec }: { spec: DerivationSpec }) {
       </div>
       <DerivationSteps
         intro={spec.intro}
+        prediction={spec.prediction}
         steps={spec.steps ?? []}
         result={spec.result}
         showAll={spec.showAll}

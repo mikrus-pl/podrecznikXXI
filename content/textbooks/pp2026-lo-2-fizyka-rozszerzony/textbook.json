@@ -1,0 +1,307 @@
+{
+  "id": "pp2026-lo-2-fizyka-rozszerzony",
+  "versionId": "pp2026",
+  "school": "lo",
+  "grade": 2,
+  "subjectId": "fizyka",
+  "level": "rozszerzony",
+  "variant": null,
+  "title": "Fizyka – poziom rozszerzony",
+  "subtitle": "Klasa II liceum – bryła sztywna, grawitacja i astronomia, drgania harmoniczne oraz termodynamika, zakres rozszerzony, podstawa programowa 2026",
+  "version": "0.3.0",
+  "status": "w-budowie",
+  "updated": "2026-12-19",
+  "authors": [
+    "Zespół redakcyjny Podręcznika XXI"
+  ],
+  "description": "Pełny kurs działów III–VI fizyki rozszerzonej w klasie II liceum pisany krok po kroku bez skrótów myślowych, z kontekstowymi zakładkami przypomnienia z podstaw fizyki i matematyki: środek masy, statyka i dynamika bryły sztywnej, moment pędu, prawo powszechnego ciążenia, orbity, prawa Keplera i prawo Hubble'a, ruch harmoniczny, wahadło, sprężyna i rezonans oraz pełna termodynamika z równaniem Clapeyrona, przemianami gazowymi, cyklami silników i drugą zasadą termodynamiki.",
+  "chapters": [
+    {
+      "id": "mechanika-bryly-sztywnej",
+      "title": "Mechanika bryły sztywnej",
+      "summary": "Środek masy, moment siły i warunki równowagi statycznej, moment bezwładności, dynamika ruchu obrotowego i toczenia oraz zasada zachowania momentu pędu.",
+      "sections": [
+        "III"
+      ],
+      "lessons": [
+        {
+          "id": "srodek-masy-i-statyka-bryly-sztywnej",
+          "title": "Środek masy, moment siły i równowaga bryły sztywnej",
+          "summary": "Wyznaczanie środka masy układu ciał, pojęcie bryły sztywnej, ramię i moment siły ze znakiem oraz dwa warunki równowagi w zadaniach z belkami, drabinami i dźwigami.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "III.1",
+            "III.2",
+            "III.3"
+          ]
+        },
+        {
+          "id": "dynamika-ruchu-obrotowego-i-moment-bezwladnosci",
+          "title": "Dynamika ruchu obrotowego: przyspieszenie kątowe, moment bezwładności i toczenie",
+          "summary": "Kinematyka ruchu obrotowego, moment bezwładności jako miara rozkładu masy, II zasada dynamiki dla obrotu, energia kinetyczna toczenia bez poślizgu i doświadczenie porównawcze brył.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "III.2",
+            "III.4",
+            "III.5",
+            "III.8.b"
+          ]
+        },
+        {
+          "id": "moment-pedu-i-zasada-zachowania-momentu-pedu",
+          "title": "Moment pędu i zasada zachowania momentu pędu: od piruetu łyżwiarza po planety",
+          "summary": "Moment pędu punktu materialnego i bryły, zasada zachowania momentu pędu, analiza zmiany energii przy zmianie momentu bezwładności, zderzenia z obrotem oraz pokaz doświadczalny.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "III.6",
+            "III.7",
+            "III.8.a"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "grawitacja-i-elementy-astronomii",
+      "title": "Grawitacja i elementy astronomii",
+      "summary": "Prawo powszechnego ciążenia, pole grawitacyjne, nieważkość, orbity i prawa Keplera, energia potencjalna grawitacji, prędkości kosmiczne oraz budowa i rozszerzanie się Wszechświata.",
+      "sections": [
+        "IV"
+      ],
+      "lessons": [
+        {
+          "id": "prawo-powszechnego-ciazenia-i-pole-grawitacyjne",
+          "title": "Prawo powszechnego ciążenia, pole grawitacyjne i nieważkość",
+          "summary": "Siła grawitacji między ciałami kulistymi, zależność przyspieszenia grawitacyjnego od masy, promienia i wysokości nad planetą oraz fizyczna przyczyna nieważkości i przeciążenia.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 45,
+          "requirements": [
+            "IV.1",
+            "IV.2",
+            "IV.8"
+          ]
+        },
+        {
+          "id": "orbity-prawa-keplera-i-predkosci-kosmiczne",
+          "title": "Orbity planet i satelitów, prawa Keplera, energia grawitacyjna i prędkości kosmiczne",
+          "summary": "Prędkość orbitalna i pierwsza prędkość kosmiczna, wyprowadzenie II i III prawa Keplera, ujemna energia potencjalna grawitacji, energia na orbicie i prędkość ucieczki.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "IV.3",
+            "IV.4",
+            "IV.5",
+            "IV.6",
+            "IV.7"
+          ]
+        },
+        {
+          "id": "uklad-sloneczny-galaktyki-i-prawo-hubblea",
+          "title": "Od Układu Słonecznego po rozszerzający się Wszechświat i prawo Hubble'a",
+          "summary": "Struktura Układu Słonecznego, Galaktyki i Wszechświata, jednostka astronomiczna i rok świetlny, Wielki Wybuch, wiek Wszechświata i obliczenia z prawa Hubble'a.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 45,
+          "requirements": [
+            "IV.9",
+            "IV.10"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drgania-harmoniczne",
+      "title": "Drgania harmoniczne i rezonans",
+      "summary": "Prawo Hooke'a, równania i wykresy ruchu harmonicznego, przesunięcie fazowe, okres wahadła i sprężyny, wyznaczanie g, bilans energii w drganiach oraz rezonans mechaniczny.",
+      "sections": [
+        "V"
+      ],
+      "lessons": [
+        {
+          "id": "sila-sprezystosci-i-rownania-ruchu-harmonicznego",
+          "title": "Siła sprężystości, kinematyka ruchu harmonicznego i przesunięcie fazowe",
+          "summary": "Prawo Hooke'a i znak siły zwracającej, równania x(t), v(t) i a(t), częstość kołowa, drgania w fazie zgodnej i przeciwnej oraz czytanie wykresów ruchu harmonicznego.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "V.1",
+            "V.2",
+            "V.3",
+            "V.4"
+          ]
+        },
+        {
+          "id": "wahadlo-sprezyna-i-wyznaczanie-g",
+          "title": "Okres drgań ciężarka na sprężynie i wahadła matematycznego oraz wyznaczanie przyspieszenia g",
+          "summary": "Wyprowadzenie okresu drgań oscylatora sprężynowego i wahadła matematycznego, niezależność od amplitudy dla małych wychyleń oraz pełna analiza doświadczeń i linearyzacji T²(l).",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "V.2",
+            "V.5",
+            "V.8.a",
+            "V.8.b",
+            "V.8.c",
+            "V.8.e"
+          ]
+        },
+        {
+          "id": "energia-drgan-tlumienie-i-rezonans",
+          "title": "Energia w ruchu harmonicznym, drgania tłumione i rezonans mechaniczny",
+          "summary": "Energia potencjalna sprężystości i kinetyczna w funkcji czasu i wychylenia, dowód stałości energii całkowitej, drgania tłumione i wymuszone oraz zjawisko rezonansu z pokazem.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 45,
+          "requirements": [
+            "V.6",
+            "V.7",
+            "V.8.d"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "termodynamika-i-powtorka-lo2",
+      "title": "Termodynamika i powtórka klasy II",
+      "summary": "Rozszerzalność cieplna, bilans cieplny i przemiany fazowe, gaz doskonały i równanie Clapeyrona, I zasada termodynamiki i przemiany gazowe, cykle silników, II zasada oraz powtórka klasy II.",
+      "sections": [
+        "III",
+        "IV",
+        "V",
+        "VI"
+      ],
+      "lessons": [
+        {
+          "id": "rozszerzalnosc-cieplna-energia-wewnetrzna-i-bilans-cieplny",
+          "title": "Rozszerzalność cieplna, bilans cieplny, przemiany fazowe i anomalie wody",
+          "summary": "Rozszerzalność liniowa i objętościowa, bilans cieplny z ciepłem właściwym i przemian fazowych, skok energii wewnętrznej przy równowadze faz, własności wody oraz trzy pokazy.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "VI.1",
+            "VI.2",
+            "VI.4",
+            "VI.5",
+            "VI.6",
+            "VI.7",
+            "VI.17.a",
+            "VI.17.b",
+            "VI.17.c"
+          ]
+        },
+        {
+          "id": "gaz-doskonaly-teoria-kinetyczna-i-rownanie-clapeyrona",
+          "title": "Teoria kinetyczno-molekularna gazu doskonałego i równanie Clapeyrona",
+          "summary": "Założenia modelu gazu doskonałego, skala Kelvina a średnia energia kinetyczna cząsteczek, energia wewnętrzna gazu oraz obliczenia z równania stanu pV = nRT.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "VI.9",
+            "VI.10",
+            "VI.12"
+          ]
+        },
+        {
+          "id": "pierwsza-zasada-termodynamiki-i-przemiany-gazowe",
+          "title": "Pierwsza zasada termodynamiki, ciepło molowe i cztery przemiany gazowe",
+          "summary": "Konwencja znaków w I zasadzie termodynamiki, praca jako pole pod wykresem p(V), przemiana izochoryczna, izobaryczna, izotermiczna i adiabatyczna oraz związek Mayera Cp − Cv = R.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "VI.2",
+            "VI.3",
+            "VI.8",
+            "VI.11",
+            "VI.13"
+          ]
+        },
+        {
+          "id": "cykle-termodynamiczne-silniki-pompy-i-druga-zasada",
+          "title": "Cykle termodynamiczne, sprawność silników, pompy ciepła i druga zasada termodynamiki",
+          "summary": "Analiza cykli zamkniętych na wykresie p(V), obliczanie sprawności silnika cieplnego i granicy Carnota, działanie lodówek i pomp ciepła oraz nieodwracalność procesów.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "VI.11",
+            "VI.14",
+            "VI.15",
+            "VI.16"
+          ]
+        },
+        {
+          "id": "zadania-przekrojowe-bryla-grawitacja-drgania",
+          "title": "Warsztat zadań maturalnych: bryła sztywna, grawitacja i drgania harmoniczne",
+          "summary": "Cztery wieloetapowe zadania w stylu matury rozszerzonej łączące toczenie z pętlą, transfer orbitalny, zderzenie z oscylatorem oraz interpretację wykresów drgań.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "III.3",
+            "III.4",
+            "III.5",
+            "III.7",
+            "IV.4",
+            "IV.5",
+            "IV.7",
+            "V.4",
+            "V.5",
+            "V.6"
+          ]
+        },
+        {
+          "id": "zadania-przekrojowe-termodynamika-i-cykle",
+          "title": "Warsztat zadań maturalnych: przemiany gazowe, cykle termodynamiczne i bilans cieplny",
+          "summary": "Cztery wieloetapowe zadania maturalne: przeliczanie wykresów V(T) na p(V), cykl trójkątny i prostokątny, gaz pod ruchomym tłokiem oraz bilans z niecałkowitym topnieniem lodu.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "VI.3",
+            "VI.5",
+            "VI.8",
+            "VI.11",
+            "VI.12",
+            "VI.13",
+            "VI.15"
+          ]
+        },
+        {
+          "id": "powtorka-i-sprawdzian-fizyka-rozszerzona-lo2",
+          "title": "Powtórka i sprawdzian klasy II: bryła sztywna, grawitacja, drgania i termodynamika",
+          "summary": "Mapa siedmiu najczęstszych pułapek klasy II, pięć przekrojowych zadań otwartych krok po kroku oraz ośmiopytaniowy sprawdzian diagnostyczny z działów III–VI.",
+          "kind": "powtorka",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "III.3",
+            "III.5",
+            "III.7",
+            "IV.4",
+            "IV.7",
+            "V.4",
+            "V.5",
+            "V.6",
+            "VI.3",
+            "VI.5",
+            "VI.8",
+            "VI.12",
+            "VI.15"
+          ]
+        }
+      ]
+    }
+  ]
+}

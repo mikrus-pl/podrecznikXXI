@@ -11,6 +11,8 @@ export interface SceneSpec {
   title?: string;
   /** krótka instrukcja pod tytułem */
   caption?: string;
+  /** Pytanie do własnej próby, gdy uczeń zmieni parametry przykładu. */
+  experiment?: string;
   height?: number;
   /** elementy do odkrycia (klikalne) */
   parts?: { id: string; name: string; text?: string }[];
@@ -43,6 +45,8 @@ export interface SceneControl {
   step?: number;
   value?: number | boolean | string;
   unit?: string;
+  /** Czas jednokrotnego odtworzenia zakresu suwaka na życzenie ucznia. */
+  playbackSeconds?: number;
   options?: { value: string | number; label: string }[];
 }
 
@@ -159,6 +163,31 @@ export function Scene({ spec }: { spec: SceneSpec }) {
   const controls = spec.controls ?? [];
   const [values, setValues] = useState<Record<string, unknown>>(() => Object.fromEntries(controls.map((c) => [c.id, initialValue(c)])));
 
+  const [playing, setPlaying] = useState<string | null>(null);
+  const playback = controls.find(c => c.id === playing);
+  const { min, max, step: increment, playbackSeconds } = playback ?? {};
+  useEffect(() => {
+    if (!playing || !playbackSeconds || min === undefined || max === undefined || !increment) return;
+    const start = Number(values[playing]);
+    const from = start === max ? min : start;
+    const duration = playbackSeconds * 1000;
+    const origin = performance.now();
+    let frame: number;
+    let previous = start;
+    const advance = (time: number) => {
+      const position = from + Math.max(0, time - origin) / duration * (max - min);
+      const next = position >= max ? max : Number((min + increment * Math.floor((position - min) / increment)).toFixed(8));
+      if (next !== previous) {
+        setValues(old => ({ ...old, [playing]: next }));
+        previous = next;
+      }
+      if (next < max) frame = requestAnimationFrame(advance);
+      else setPlaying(null);
+    }
+    frame = requestAnimationFrame(advance);
+    return () => cancelAnimationFrame(frame);
+  }, [playing, min, max, increment, playbackSeconds]); // values odczytujemy tylko w chwili uruchomienia
+
   const parts = useMemo(() => {
     const m = new Map<string, ScenePartInfo>();
     partList.forEach((p, i) => m.set(p.id, { ...p, n: i + 1 }));
@@ -178,12 +207,18 @@ export function Scene({ spec }: { spec: SceneSpec }) {
   // Krok przewodnika może ustawić suwaki (np. state: { temperatura: 80 }) – ale tylko w chwili wejścia w krok.
   // Zależność od treści stanu, a nie od obiektu kroku: opis sceny bywa parsowany na nowo przy każdym renderze
   // (np. podczas przewijania strony) i wtedy to, co uczeń sam przestawił, wracałoby do ustawień kroku.
+  const preset = stepInfo?.state;
+  const trialText = preset && controls.some(({ id }) => id in preset && preset[id] !== values[id])
+    ? spec.experiment : undefined;
+  function restorePreset() {
+    setPlaying(null);
+    if (!preset) return;
+    const patch = Object.fromEntries(Object.entries(preset).filter(([k]) => controls.some((c) => c.id === k)));
+    if (Object.keys(patch).length) setValues((v) => ({ ...v, ...patch }));
+  }
   const stepStateKey = stepInfo?.state ? JSON.stringify(stepInfo.state) : "";
   useEffect(() => {
-    const st = stepInfo?.state;
-    if (!st) return;
-    const patch = Object.fromEntries(Object.entries(st).filter(([k]) => controls.some((c) => c.id === k)));
-    if (Object.keys(patch).length) setValues((v) => ({ ...v, ...patch }));
+    restorePreset();
   }, [mode, step, stepStateKey]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const setActive = (id: string | null) => {
@@ -327,7 +362,21 @@ export function Scene({ spec }: { spec: SceneSpec }) {
             )}
             {hoverInfo && <div className="scene-hover-pill">{hoverInfo.name}</div>}
           </div>
-          {controls.length > 0 && <Controls controls={controls} values={values} set={(id, v) => setValues((o) => ({ ...o, [id]: v }))} />}
+          {controls.length > 0 && <Controls controls={controls} values={values} set={(id, v) => {
+            setPlaying(null);
+            setValues((o) => ({ ...o, [id]: v }));
+          }} />}
+          {controls.filter(c => c.playbackSeconds).map(c => (
+            <div key={c.id} className="scene-playback">
+              <button type="button" className="btn btn-sm" onClick={() => setPlaying(playing === c.id ? null : c.id)}>
+                {playing === c.id ? "Pauza" : values[c.id] === c.max ? "Odtwórz ponownie" : "Odtwórz"}
+              </button>
+              <button type="button" className="btn btn-sm" onClick={() => {
+                setPlaying(null);
+                setValues(old => ({ ...old, [c.id]: c.min }));
+              }}>Wróć na start</button>
+            </div>
+          ))}
         </div>
 
         <div className="scene-panel">
@@ -347,6 +396,15 @@ export function Scene({ spec }: { spec: SceneSpec }) {
               <div className="scene-step-text" aria-live="polite">
                 <MiniMarkdown text={stepInfo.text} />
               </div>
+              {trialText && !playing && (
+                <div className="scene-trial" aria-live="polite">
+                  <strong className="scene-trial-tag">Twoja próba</strong>
+                  <div className="scene-trial-text">
+                    <MiniMarkdown text={trialText} />
+                  </div>
+                  <button type="button" className="btn btn-sm" onClick={restorePreset}>Przywróć ustawienia kroku</button>
+                </div>
+              )}
               <div className="scene-step-nav">
                 <button className="btn btn-sm" onClick={() => setStep((s) => Math.max(0, s - 1))} disabled={step === 0}>
                   ← Wstecz

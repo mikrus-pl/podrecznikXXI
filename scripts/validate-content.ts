@@ -143,6 +143,10 @@ function checkFigure(value: unknown, where: string): string[] {
 function checkWidget(name: string, spec: Record<string, unknown>): string[] {
   const errs: string[] = [];
   if (name === "scene") {
+    if (spec.experiment !== undefined) {
+      if (typeof spec.experiment !== "string" || !spec.experiment.trim()) errs.push("experiment: wymagane pytanie");
+      else errs.push(...checkMathFields(spec, ["experiment"], "scene"));
+    }
     const model = spec.model;
     if (typeof model !== "string" || !/^[a-z0-9-]+\/[a-z0-9-]+$/.test(model)) return ["pole model: oczekiwano <przedmiot>/<nazwa>"];
     const file = join(SCENES_DIR, `${model}.scene.tsx`);
@@ -173,11 +177,17 @@ function checkWidget(name: string, spec: Record<string, unknown>): string[] {
         if (typeof st?.focus === "string" && !code.includes(`"${st.focus}"`))
           errs.push(`steps[${i}].focus: scena ${model} nie ma elementu "${st.focus}"`);
       });
-    const controls = (spec.controls ?? []) as { id?: unknown; label?: unknown; type?: unknown }[];
+    const controls = (spec.controls ?? []) as {
+      id?: unknown; label?: unknown; type?: unknown; min?: number; max?: number; step?: number; playbackSeconds?: number;
+    }[];
     if (!Array.isArray(controls)) errs.push("controls: oczekiwano listy");
     else
       for (const c of controls) {
         if (typeof c?.id !== "string" || typeof c?.label !== "string") errs.push("controls: każdy element potrzebuje id i label");
+        if (c?.playbackSeconds !== undefined && (c.type !== "slider" || typeof c.playbackSeconds !== "number" ||
+            !Number.isFinite(c.playbackSeconds) || c.playbackSeconds <= 0 || typeof c.step !== "number" || c.step <= 0 ||
+            typeof c.min !== "number" || typeof c.max !== "number" || c.max <= c.min))
+          errs.push("playbackSeconds: wymagany suwak z dodatnim krokiem, zakresem i czasem odtwarzania");
         if (c?.type !== undefined && !["slider", "toggle", "choice"].includes(c.type as string))
           errs.push(`controls: nieznany typ ${String(c.type)} (slider | toggle | choice)`);
       }
@@ -186,6 +196,26 @@ function checkWidget(name: string, spec: Record<string, unknown>): string[] {
   }
   if (name === "steps") {
     if (!Array.isArray(spec.steps) || spec.steps.length === 0) errs.push("steps: oczekiwano niepustej listy kroków");
+  }
+  if ((name === "derivation" || name === "reveal") && spec.prediction !== undefined) {
+    const p = spec.prediction as Record<string, unknown>;
+    if (!p || typeof p.question !== "string" || !p.question.trim() || !Array.isArray(p.choices)) {
+      errs.push("prediction: wymagane pytanie i lista odpowiedzi");
+    } else {
+      errs.push(...checkMathFields(p, ["question"], "prediction"), ...checkFigure(p.figure, "prediction.figure"));
+      if (p.choices.length < 2 || p.choices.filter(c => c?.correct === true).length !== 1 ||
+          new Set(p.choices.map(c => c?.label)).size !== p.choices.length)
+        errs.push("prediction: wymagane różne odpowiedzi i dokładnie jedna poprawna");
+      p.choices.forEach((c, i) => {
+        if (typeof c?.correct !== "boolean" || typeof c.label !== "string" || !c.label.trim() ||
+            typeof c.feedback !== "string" || !c.feedback.trim()) errs.push("prediction: niepełna odpowiedź " + i);
+        else {
+          errs.push(...checkMathFields(c, ["label", "feedback"], `prediction.choices[${i}]`));
+          if (c.label.includes("$") && (typeof c.spoken !== "string" || !c.spoken.trim()))
+            errs.push("prediction: odpowiedź ze wzorem wymaga opisu słownego dla czytnika ekranu");
+        }
+      });
+    }
   }
   if (name === "derivation") {
     if (spec.parts === undefined || spec.steps !== undefined) errs.push(...checkDerivationSteps(spec.steps, "steps"));

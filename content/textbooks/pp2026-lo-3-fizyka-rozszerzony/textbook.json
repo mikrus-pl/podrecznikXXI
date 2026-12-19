@@ -1,0 +1,272 @@
+{
+  "id": "pp2026-lo-3-fizyka-rozszerzony",
+  "versionId": "pp2026",
+  "school": "lo",
+  "grade": 3,
+  "subjectId": "fizyka",
+  "level": "rozszerzony",
+  "variant": null,
+  "title": "Fizyka – poziom rozszerzony",
+  "subtitle": "Klasa III liceum – elektrostatyka, prąd elektryczny, magnetyzm, indukcja elektromagnetyczna i prąd przemienny, zakres rozszerzony, podstawa programowa 2026",
+  "version": "0.3.0",
+  "status": "w-budowie",
+  "updated": "2026-12-19",
+  "authors": [
+    "Zespół redakcyjny Podręcznika XXI"
+  ],
+  "description": "Pełny kurs działów VII–IX fizyki rozszerzonej w klasie III liceum pisany krok po kroku bez skrótów myślowych, z kontekstowymi zakładkami przypomnienia z podstaw fizyki i matematyki: prawo Coulomba i superpozycja pól, przewodniki, dielektryki i ruch cząstek w polu elektrycznym, potencjał, napięcie i kondensator płaski, przewodnictwo i półprzewodniki, prawo Ohma, SEM i prawa Kirchhoffa w obwodach rozgałęzionych, pole magnetyczne, siła elektrodynamiczna i Lorentza, indukcja Faradaya z regułą Lenza, prąd przemienny, transformator i fale elektromagnetyczne.",
+  "chapters": [
+    {
+      "id": "elektrostatyka-i-kondensatory",
+      "title": "Elektrostatyka, potencjał i kondensatory",
+      "summary": "Prawo Coulomba, wektor natężenia pola i superpozycja, przewodniki i dielektryki, ruch ładunków w polu, energia potencjalna, potencjał, napięcie oraz kondensator płaski.",
+      "sections": [
+        "VII"
+      ],
+      "lessons": [
+        {
+          "id": "prawo-coulomba-i-natezenie-pola-elektrycznego",
+          "title": "Zachowanie ładunku, prawo Coulomba i natężenie pola elektrycznego",
+          "summary": "Zasada zachowania ładunku, obliczenia z prawa Coulomba, wektor natężenia pola centralnego i jednorodnego, superpozycja pól ładunków punktowych i pole na zewnątrz kuli.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "VII.1",
+            "VII.2",
+            "VII.3",
+            "VII.4",
+            "VII.5"
+          ]
+        },
+        {
+          "id": "przewodniki-dielektryki-i-ruch-ladunkow-w-polu",
+          "title": "Przewodniki, klatka Faradaya, dielektryki i ruch cząstek w polu elektrycznym",
+          "summary": "Rozkład ładunków na przewodnikach i ostrzach, ekranowanie elektrostatyczne, polaryzacja dielektryków, ilustracja linii pola oraz ruch cząstek naładowanych w jednorodnym polu E.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "VII.6",
+            "VII.7",
+            "VII.11",
+            "VII.12.a"
+          ]
+        },
+        {
+          "id": "potencjal-napiecie-praca-w-polu-i-elektronowolt",
+          "title": "Energia potencjalna elektrostatyczna, potencjał, napięcie i elektronowolt",
+          "summary": "Zmiana energii potencjalnej ładunku w polu centralnym i jednorodnym, potencjał jako wielkość skalarna, napięcie U = Ed, przyspieszanie cząstek i jednostka elektronowolt.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "VII.8",
+            "VII.9"
+          ]
+        },
+        {
+          "id": "kondensator-plaski-energia-i-dielektryk",
+          "title": "Kondensator płaski: pojemność, pole, energia i wpływ dielektryka",
+          "summary": "Budowa i pojemność kondensatora płaskiego, pole między okładkami, energia zgromadzona, analiza zmian przy stałym Q i stałym U oraz pokaz rozładowania kondensatora.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "VII.10",
+            "VII.11",
+            "VII.12.b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prad-elektryczny-i-obwody",
+      "title": "Prąd elektryczny, prawa Kirchhoffa i półprzewodniki",
+      "summary": "Przewodnictwo w metalach, elektrolitach i gazach, opór właściwy i półprzewodniki, prawo Ohma i charakterystyki I(U), dioda, SEM i opór wewnętrzny, moc, sieć domowa oraz prawa Kirchhoffa.",
+      "sections": [
+        "VIII"
+      ],
+      "lessons": [
+        {
+          "id": "przewodnictwo-opor-wlasciwy-i-zaleznosc-od-temperatury",
+          "title": "Przewodnictwo w metalach, elektrolitach i gazach, opór właściwy oraz półprzewodniki",
+          "summary": "Nośniki prądu w różnych ośrodkach, podstawowe wielkości obwodu, zależność oporu od wymiarów i oporu właściwego oraz porównanie wpływu temperatury na metale i półprzewodniki.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 45,
+          "requirements": [
+            "VIII.1",
+            "VIII.2",
+            "VIII.3",
+            "VIII.4"
+          ]
+        },
+        {
+          "id": "prawo-ohma-charakterystyki-iu-i-dioda",
+          "title": "Prawo Ohma, charakterystyki I(U) elementów nieliniowych oraz dioda półprzewodnikowa",
+          "summary": "Obliczenia z prawa Ohma, odczyt oporu z nieliniowych charakterystyk żarówki i termistora, dioda w prostownikach i LED oraz dwa doświadczenia badawcze.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "VIII.5",
+            "VIII.6",
+            "VIII.14",
+            "VIII.15.c",
+            "VIII.15.d"
+          ]
+        },
+        {
+          "id": "sem-opor-wewnetrzny-i-moc-obwodu",
+          "title": "Siła elektromotoryczna, opór wewnętrzny źródła, moc i sieć domowa",
+          "summary": "Prawo Ohma dla pełnego obwodu, charakterystyka U(I) źródła, szeregowe łączenie ogniw, prawo Joule'a-Lenza, dopasowanie mocy, dane znamionowe i bezpieczeństwo w sieci domowej.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "VIII.7",
+            "VIII.8",
+            "VIII.9",
+            "VIII.11",
+            "VIII.15.b"
+          ]
+        },
+        {
+          "id": "prawa-kirchhoffa-i-obwody-rozgalezione",
+          "title": "Pierwsze i drugie prawo Kirchhoffa, opór zastępczy i analiza obwodów rozgałęzionych",
+          "summary": "I prawo Kirchhoffa jako zachowanie ładunku, II prawo Kirchhoffa z konwencją znaków oczka, opór zastępczy układów mieszanych, analiza obwodów wielooczkowych i pokaz doświadczalny.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "VIII.10",
+            "VIII.12",
+            "VIII.13",
+            "VIII.15.a"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "magnetyzm-indukcja-i-powtorka-lo3",
+      "title": "Magnetyzm, indukcja elektromagnetyczna, prąd przemienny i powtórka klasy III",
+      "summary": "Pole magnetyczne przewodnika i zwojnicy, ferromagnetyki, siła elektrodynamiczna i Lorentza, silnik, strumień i prawo Faradaya, reguła Lenza, prąd przemienny, transformator i fale EM.",
+      "sections": [
+        "VII",
+        "VIII",
+        "IX"
+      ],
+      "lessons": [
+        {
+          "id": "pole-magnetyczne-przewodnika-zwojnicy-i-ferromagnetyki",
+          "title": "Pole magnetyczne magnesów, przewodnika z prądem i zwojnicy oraz ferromagnetyki",
+          "summary": "Linie pola magnetycznego i reguła prawej dłoni, obliczenia indukcji B wokół przewodu i w zwojnicy, właściwości ferromagnetyków, magnetosfera Ziemi oraz ilustracja linii pola.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 45,
+          "requirements": [
+            "IX.1",
+            "IX.3",
+            "IX.6",
+            "IX.8",
+            "IX.15.a"
+          ]
+        },
+        {
+          "id": "sila-elektrodynamiczna-oddzialywanie-przewodnikow-i-silnik",
+          "title": "Siła elektrodynamiczna, oddziaływanie dwóch przewodników z prądem i silnik elektryczny",
+          "summary": "Wzór F = BIl sin α i reguła lewej dłoni, wyprowadzenie siły między dwoma równoległymi przewodami z prądem oraz para sił na ramce i zasada działania silnika elektrycznego.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "IX.2",
+            "IX.5",
+            "IX.7"
+          ]
+        },
+        {
+          "id": "sila-lorentza-i-tor-czastki-w-polu-magnetycznym",
+          "title": "Siła Lorentza i ruch cząstek naładowanych w polu magnetycznym: cyklotron i spektrometr mas",
+          "summary": "Siła Lorentza i jej zerowa praca, wyprowadzenie promienia i okresu obiegu cząstki w polu B, tor śrubowy, selektor prędkości oraz zasada spektrometru masowego.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "IX.2",
+            "IX.4"
+          ]
+        },
+        {
+          "id": "strumien-magnetyczny-indukcja-faradaya-i-regula-lenza",
+          "title": "Strumień magnetyczny, prawo indukcji Faradaya, reguła Lenza i pręt w ruchu",
+          "summary": "Strumień pola magnetycznego Φ = BS cos α, szybkość zmiany strumienia jako SEM indukcji, reguła Lenza i zachowanie energii, pręt przesuwany po szynach oraz doświadczenia indukcji.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "IX.9",
+            "IX.10",
+            "IX.11",
+            "IX.15.b"
+          ]
+        },
+        {
+          "id": "prad-przemienny-transformator-i-fale-em",
+          "title": "Prąd przemienny, wartości skuteczne, transformator i powstanie fal elektromagnetycznych",
+          "summary": "Prądnica i przebieg sinusoidalny, wartości maksymalne i skuteczne napięcia oraz natężenia, model transformatora idealnego i przesył energii oraz sprzężenie zmiennych pól E i B.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "IX.10",
+            "IX.12",
+            "IX.13",
+            "IX.14"
+          ]
+        },
+        {
+          "id": "zadania-przekrojowe-elektromagnetyzm",
+          "title": "Warsztat zadań maturalnych: elektrostatyka, obwody Kirchhoffa i indukcja elektromagnetyczna",
+          "summary": "Cztery wieloetapowe zadania maturalne łączące mechanikę z elektrostatyką, obwody z dwoma źródłami, ruch jonów w polach E i B oraz pręt spadający między szynami w polu magnetycznym.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "VII.4",
+            "VII.7",
+            "VII.10",
+            "VIII.7",
+            "VIII.12",
+            "IX.4",
+            "IX.7",
+            "IX.11",
+            "IX.13"
+          ]
+        },
+        {
+          "id": "powtorka-i-sprawdzian-fizyka-rozszerzona-lo3",
+          "title": "Powtórka i sprawdzian klasy III: elektrostatyka, prąd elektryczny, magnetyzm i indukcja",
+          "summary": "Mapa siedmiu najczęstszych pułapek elektromagnetyzmu, pięć przekrojowych zadań otwartych krok po kroku oraz ośmiopytaniowy sprawdzian diagnostyczny z działów VII–IX.",
+          "kind": "powtorka",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "VII.2",
+            "VII.8",
+            "VII.10",
+            "VIII.5",
+            "VIII.7",
+            "VIII.12",
+            "IX.2",
+            "IX.4",
+            "IX.11",
+            "IX.12",
+            "IX.13"
+          ]
+        }
+      ]
+    }
+  ]
+}

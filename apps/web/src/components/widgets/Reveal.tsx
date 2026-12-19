@@ -1,3 +1,4 @@
+import { Prediction, type PredictionSpec } from "./Prediction";
 import { useState } from "react";
 import { Collapse } from "../Collapse";
 import { TaskFigure, type FigureSpec } from "./TaskFigure";
@@ -5,6 +6,7 @@ import { MiniMarkdown } from "../MiniMarkdown";
 import { DerivationSteps, WidgetTitle, type DerivationPart, type DerivationStep } from "./Derivation";
 
 export interface RevealSpec {
+  prediction?: PredictionSpec;
   title?: string;
   prompt: string;
   figure?: FigureSpec;
@@ -57,6 +59,7 @@ export function Reveal({ spec }: { spec: RevealSpec }) {
       )}
       <Collapse open={open} gap={14}>
         <div className="reveal-box answer">
+          {spec.prediction && <Prediction spec={spec.prediction} heading="Zanim sprawdzisz rachunki" />}
           {spec.solutionFigure && <TaskFigure spec={spec.solutionFigure} answered />}
           {hasSteps && (
             <DerivationSteps

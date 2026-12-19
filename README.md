@@ -10,13 +10,14 @@ na polskich podstawach programowych **2024–2027** i wersjonowane w Git jak opr
 - **Przeglądarka podstawy programowej** i **macierz wdrażania** reform (która podstawa obowiązuje w której klasie).
 - **Baza wiedzy** (`knowledge/`) — rozporządzenia MEN, teksty, dane strukturalne, notatki o reformie „Kompas Jutra”, ramowe plany, egzaminy CKE.
 
-## Stan (2026-12-16)
+## Stan (2026-12-19)
 
-**61 podręczników, 1610 lekcji, 1521 z nich ze sceną interaktywną** (490 scen w `apps/web/src/scenes/`). Lekcji o różnej
-treści jest 997: 613 występuje w dwóch podręcznikach – do podstawy obowiązującej dziś i do nadchodzącej – z kodami
+**64 podręczniki, 1658 lekcji, 1567 z nich ze sceną interaktywną** (512 scen w `apps/web/src/scenes/`). Lekcji o różnej
+treści jest 1045: 613 występuje w dwóch podręcznikach – do podstawy obowiązującej dziś i do nadchodzącej – z kodami
 wymagań każdej z nich (opis przenosin: [docs/PRZENIESIENIE_LEKCJI_2026-12.md](docs/PRZENIESIENIE_LEKCJI_2026-12.md)).
-Każda lekcja tematyczna zawiera scenę. Wśród 89 stron sprawdzianów i arkuszy bez samodzielnej sceny jest
-16 stron ze specjalnymi rysunkami osadzonymi w pytaniach lub rozwiązaniach (10 rysunków, 18 osadzeń).
+Każda lekcja tematyczna zawiera scenę. Wśród 91 stron sprawdzianów i arkuszy bez samodzielnej sceny jest
+18 stron ze specjalnymi rysunkami osadzonymi w pytaniach lub rozwiązaniach (22 rysunki, 30 osadzeń).
+Dodatkowo fizyka rozszerzona w klasach II–IV LO ma 48 pytań o wybór metody i 16 interaktywnych rysunków przy wyprowadzeniach.
 Rysunki zadań liczymy osobno, bo pojawiają się w obrębie quizu lub po odsłonięciu rozwiązania.
 
 Uczeń po wyborze klasy dostaje podręczniki do podstawy, która obowiązuje jego klasę w bieżącym roku szkolnym
@@ -60,6 +61,9 @@ lekcje obejmują wszystkie wymagania klasy; procent – jaką ich część.
 | Matematyka, LO kl. 3, rozszerzenie (PP 2026) | 13 – komplet | 13 |
 | Matematyka, LO kl. 4, rozszerzenie (PP 2026) | 16 – komplet | 15 |
 | Fizyka, LO kl. 1, rozszerzenie (PP 2026) | 15 – komplet | 15 |
+| Fizyka, LO kl. 2, rozszerzenie (PP 2026) | 16 – komplet | 16 |
+| Fizyka, LO kl. 3, rozszerzenie (PP 2026) | 15 – komplet | 15 |
+| Fizyka, LO kl. 4, rozszerzenie (PP 2026) | 17 – komplet | 15 |
 | Chemia, LO kl. 1, rozszerzenie (PP 2026) | 12 – komplet | 12 |
 | Chemia, LO kl. 2, rozszerzenie (PP 2026) | 16 – komplet | 16 |
 | Chemia, LO kl. 3, rozszerzenie (PP 2026) | 16 – komplet | 16 |
