@@ -1,0 +1,133 @@
+.bits-lamps {
+  --lamp-size: clamp(58px, 6vw, 80px);
+  display: flex;
+  position: relative;
+  margin: 0 auto 26px;
+  max-width: 600px;
+  width: 73%;
+  justify-content: space-between;
+}
+.bits-lamps[data-shared=true]::before {
+  content: "";
+  position: absolute;
+  left: calc(var(--lamp-size) / 2);
+  right: calc(var(--lamp-size) / 2);
+  bottom: calc(34px + var(--lamp-size) / 2);
+  background: repeating-linear-gradient(90deg, #8ef4f9 0 9px, transparent 9px 17px);
+  height: 3px;
+  filter: drop-shadow(0 0 6px var(--cyan));
+}
+.bits-lamps > div { display: grid; justify-items: center; gap: 38px; min-width: 0; }
+.bits-lamps strong { font: 600 1.08em var(--font-display); }
+.topic-lab .bits-lamps button {
+  width: var(--lamp-size);
+  height: var(--lamp-size);
+  margin-bottom: 34px;
+  position: relative;
+  background: #171929;
+  color: var(--muted);
+  border: 1px solid var(--topic-line);
+  border-radius: 50%;
+  padding: 0;
+  font: 650 calc(var(--lamp-size) / 2) var(--font-mono);
+}
+.topic-lab .bits-lamps button[aria-pressed=true] {
+  background: radial-gradient(circle, #ecffb3, var(--lime) 65%);
+  color: #0a0c10;
+  box-shadow: 0 0 20px #c8f257b8, 0 0 54px #c8f25757;
+}
+.bits-lamps button::before, .bits-lamps button::after {
+  content: "";
+  position: absolute;
+  border: 1px solid #adcac95c;
+  inset: -13px;
+  border-radius: inherit;
+  box-shadow: 0 0 0 10px #0e101515;
+}
+.bits-lamps button::after { inset: -33px; box-shadow: inset 0 0 0 9px #0e10151a; outline: 1px solid #adcac94c; outline-offset: -11px; }
+.bits-actions, .bits-status {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.bits-status { font-size: .92em; gap: 4px 18px; text-align: center; }
+.bits-status output { color: var(--cyan); font-weight: 600; }
+.bits-status b, .bits-readout { color: var(--lime); }
+.bits-readout { display: block; font-weight: 550; text-align: center; }
+.bits-labels { gap: 6px; }
+.bits-labels span {
+  font: 500 15px var(--font-mono);
+  color: var(--cyan);
+  background: var(--surface-2);
+  border-radius: 6px;
+  padding: 6px 9px;
+}
+.bits-tables { gap: 26px; }
+.bits-tables th { font-weight: 500; padding: 4px; font-size: 14px; }
+.topic-lab .bits-tables button { border-radius: 8px; width: 48px; padding-inline: 0; }
+.bits-wires { max-width: 430px; width: 100%; margin-inline: auto; font: 600 16px var(--font-mono); text-anchor: middle; fill: var(--text); }
+.bits-note { padding-left: 1em; border-left: 4px dotted var(--cyan); }
+.bits-note strong { color: var(--lime); }
+@media (max-width: 480px) {
+  .bits-lamps { width: 90%; }
+  .bits-lamps strong { font-size: 15px; }
+  .bits-lamps button::after { inset: -25px; }
+  .bits-lamps { margin-bottom: 10px; }
+}
+.bits-ops { display: grid; gap: 14px; }
+.bits-ops-stage {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 16px 28px;
+}
+.bits-ops tr[data-redundant=true] { opacity: .62; }
+.bits-ops tr[data-redundant=true] th { font-style: italic; color: var(--muted); }
+.bits-cell {
+  display: inline-grid;
+  place-items: center;
+  min-width: 42px;
+  height: 36px;
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--muted);
+  font: 600 15px var(--font-mono);
+}
+.bits-cell[data-nonzero=true] {
+  background: color-mix(in srgb, var(--cyan) 18%, transparent);
+  color: var(--cyan);
+}
+.bits-rank {
+  border: 1px solid var(--topic-line);
+  border-radius: 10px;
+  padding: 10px 16px;
+  font: 500 15px var(--font-body);
+  background: var(--bg-2);
+}
+.bits-rank strong { color: var(--lime); font-family: var(--font-mono); font-size: 1.15em; }
+.bits-rank[data-rank="1"] strong { color: var(--pink); }
+.bits-cut-table-wrap { overflow-x: auto; display: flex; justify-content: center; }
+.bits-cut-table {
+  border-collapse: separate;
+  border-spacing: 4px;
+  font-size: 14px;
+  text-align: center;
+}
+.bits-cut-table th {
+  font: 500 13px var(--font-mono);
+  color: var(--muted);
+  padding: 4px 6px;
+  white-space: nowrap;
+}
+.bits-cut { display: grid; gap: 10px; }
+.bits-cut .bits-wires { margin-block: 0; }
+.bits-cut output { text-align: center; min-height: 3.3em; }
+.topic-lab .bits-cut button { font-size: 14px; padding-inline: 10px; }
+@media (max-width: 360px) {
+  .bits-cut .bits-actions { gap: 4px; }
+  .topic-lab .bits-cut button { padding-inline: 6px; }
+}
+.bits-source { font-size: .82em; color: var(--muted); }

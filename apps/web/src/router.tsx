@@ -15,6 +15,7 @@ const CurriculumPage = lazy(() => import("./pages/Curriculum").then((m) => ({ de
 const SubjectPage = lazy(() => import("./pages/Subject").then((m) => ({ default: m.SubjectPage })));
 const WorkshopPage = lazy(() => import("./pages/Workshop").then((m) => ({ default: m.WorkshopPage })));
 const MapPage = lazy(() => import("./pages/Map").then((m) => ({ default: m.MapPage })));
+const TopicsPage = lazy(() => import("./topics/Topics"));
 const VersionsPage = lazy(() => import("./pages/Versions").then((m) => ({ default: m.VersionsPage })));
 
 const Fallback = () => (
@@ -44,6 +45,7 @@ export const router = createBrowserRouter([
     element: <Layout />,
     children: [
       { path: "/", element: <HomePage /> },
+      { path: "/tematy/:topicId?/:stepId?", element: withSuspense(TopicsPage) },
       { path: "/nauka", element: <LearnPage /> },
       { path: "/podreczniki", element: <LibraryPage /> },
       { path: "/podreczniki/ikony", element: <IconGalleryPage /> },

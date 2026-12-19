@@ -1,0 +1,82 @@
+.geo-experiment {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.geo-switch {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.geo-plot {
+  width: min(100%, 400px);
+  margin-inline: auto;
+  overflow: visible;
+  font: 600 15px var(--font-mono);
+  fill: var(--text);
+  text-anchor: middle;
+}
+
+.geo-plot text {
+  paint-order: stroke;
+  stroke: var(--bg-2);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.geo-result {
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.geo-result b {
+  font-family: var(--font-mono);
+  color: var(--lime);
+}
+
+.geo-experiment label {
+  display: grid;
+  gap: 0.3rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.geo-experiment input[type=range] {
+  width: 100%;
+}
+
+.geo-join {
+  margin-inline: auto;
+  width: min(100%, 375px);
+  text-align: center;
+  border-collapse: separate;
+  border-spacing: 0 4px;
+  font-size: 0.94rem;
+}
+
+.geo-join td {
+  background: var(--surface-2);
+  padding: 0.28em 0.1em;
+  font: 500 1.05rem var(--font-mono);
+}
+
+.geo-join td:first-child,
+.geo-join td:first-child + td span:first-child {
+  color: var(--cyan);
+}
+
+.geo-join td:last-child,
+.geo-join td span:last-child {
+  color: var(--pink);
+}
+
+.geo-join tr[data-removed] td {
+  background: transparent;
+  color: var(--dim);
+  text-decoration: line-through;
+}
+
+.geo-join tr[data-removed] td span {
+  color: inherit;
+}

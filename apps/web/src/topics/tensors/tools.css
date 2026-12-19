@@ -1,0 +1,109 @@
+.tensor-stack, .tensor-try, .tensor-bars, .tensor-path, .tensor-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.tensor-stack { color: var(--text); }
+.tensor-choices, .tensor-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+.topic-lab .tensor-choices button, .topic-lab .tensor-actions button {
+  padding: 7px 14px;
+  font-size: 15px;
+  border-radius: 12px;
+}
+.tensor-gauge {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  align-items: center;
+  gap: 4px 14px;
+  font-size: 16px;
+}
+.tensor-gauge output { color: var(--lime); font-weight: 650; text-align: right; }
+.tensor-gauge input { grid-column: 1/-1; }
+.tensor-card {
+  border-radius: 16px;
+  border: 1px solid var(--topic-line);
+  padding: clamp(12px, 2vw, 22px);
+  background: linear-gradient(142deg,#1c243b90,#101425b0);
+  gap: 12px;
+}
+.topic-reader .tensor-note {
+  font-size: 16px;
+  line-height: 1.55;
+  border-left: 3px solid var(--lime);
+  padding-left: 14px;
+  color: var(--text);
+}
+.tensor-note[data-correct=false] { border-color: #ffc36e; }
+.tensor-note strong, .tensor-note b { color: var(--lime); }
+.tensor-note[data-correct=false] b { color: #ffc36e; }
+.tensor-try { border-top: 1px solid var(--border-strong); padding-top: 16px; gap: 10px; }
+.tensor-try .tensor-choices { justify-content: start; }
+.tensor-try .tensor-choices [aria-pressed=true] { background: #193e55; color: var(--cyan); border-color: var(--cyan); }
+.tensor-bars { gap: 9px; }
+.tensor-bars > div {
+  display: grid;
+  grid-template-columns: minmax(78px, 24%) minmax(40px, 1fr) minmax(54px, auto);
+  gap: 12px;
+  align-items: center;
+  font-size: 15px;
+  color: var(--text);
+}
+.tensor-bars b { text-align: right; }
+.tensor-bars i { display: block; height: 12px; background: #ffffff17; border-radius: 8px; }
+.tensor-bars i i { background: var(--cyan); }
+.tensor-bars > div:nth-child(even) i i { background: var(--lime); }
+.tensor-split { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; align-items: center; }
+.tensor-kicker { font: 650 13px/1.45 var(--font-mono); letter-spacing: .06em; color: var(--cyan); text-transform: uppercase; }
+.topic-reader .tensor-eq { font: 600 clamp(17px,2.1vw,25px)/1.4 var(--font-mono); color: var(--text); }
+.topic-reader .tensor-eq strong { color: var(--lime); }
+.topic-reader .tensor-caption { font-size: 15px; line-height: 1.5; color: var(--muted); }
+.tensor-path { font-size: 17px; gap: 16px; }
+.tensor-path .tensor-stage { display: flex; flex-wrap: wrap; gap: 6px; }
+.tensor-path .tensor-stage button {
+  border-color: var(--topic-line);
+  flex: 1 1 21%;
+  border-radius: 11px;
+  font-size: 14px;
+  padding: 7px;
+}
+.tensor-path .topic-math-block, .tensor-path .katex-display { margin-block: 0; }
+.tensor-observations { grid-template-columns: minmax(90px, 1.4fr) repeat(3, 1fr); }
+.tensor-observations > div { display: contents; }
+.tensor-observations > div > span { text-align: left; font-size: 15px; }
+.tensor-observations > div > b { color: var(--muted); font: 600 16px var(--font-mono); padding: 9px 0; border-radius: 8px; }
+.tensor-observations > div > b[data-hit=true] { color: var(--lime); }
+.tensor-pairs { width: 100%; table-layout: fixed; border-spacing: 4px; }
+.tensor-pairs th { font-size: 14px; line-height: 1.3; color: var(--muted); }
+.tensor-pairs td { text-align: center; padding: 8px 0; font: 550 15px var(--font-mono); border-radius: 8px; background: #ffffff0a; }
+.tensor-pairs td[data-marked=true] { color: var(--lime); box-shadow: inset 0 0 0 1px #c8f25788; background: #c8f2571a; }
+.tensor-path h3 { font-size: 22px; line-height: 1.3; margin: 0; }
+.tensor-path .tensor-actions { justify-content: space-between; }
+.tensor-path > svg, .tensor-svg { display: block; width: min(100%,510px); margin-inline: auto; text-anchor: middle; fill: var(--text); font: 550 15px var(--font-body); }
+.tensor-grid { display:grid; gap:6px; text-align:center; align-items:center; }
+.tensor-grid > span { font: 550 15px var(--font-mono); color: var(--muted); }
+.tensor-grid > b {
+  padding: 9px 3px;
+  border-radius: 8px;
+  font: 600 17px var(--font-mono);
+  background: var(--surface-2);
+}
+.tensor-grid [data-hit=true] { color: var(--lime); background: #c8f25712; box-shadow: inset 0 0 0 1px #c8f25766; }
+.topic-lab .tensor-grid button { padding: 5px 1px; border-radius: 9px; border-color: var(--topic-line); }
+.topic-lab .tensor-grid button[aria-pressed=true] { color: var(--cyan); border-color: var(--cyan); background: #193e55; }
+.tensor-reader-scope { padding: 12px 16px; background: var(--surface); border-radius: 12px; }
+@media(max-width: 770px) {
+  .tensor-split { grid-template-columns: minmax(0,1fr); }
+  .tensor-path .tensor-stage button { flex-basis: 40%; font-size: 13px; }
+  .tensor-path .tensor-actions button { padding-inline: 10px; }
+  .tensor-grid { gap:4px; }
+  .tensor-grid > span { font-size:13px; }
+  .tensor-bars > div { gap: 7px; }
+}
