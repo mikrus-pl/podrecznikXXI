@@ -33,6 +33,16 @@ export const UPDATE_KIND_LABEL: Record<UpdateKind, string> = {
 
 export const PROJECT_UPDATES: ProjectUpdate[] = [
   {
+    id: "2026-12-20-fizyka-rozszerzona-lo-1-4",
+    date: "2026-12-20",
+    dateLabel: "20 gru 2026",
+    kind: "milestone",
+    title: "Komplet lekcji fizyki rozszerzonej w klasach 1–4 liceum",
+    note: "63 lekcje i 111 interaktywnych scen obejmują wszystkie 195 wymagań podstawy programowej",
+    href: "/podrecznik/pp2026/lo/1/fizyka?level=rozszerzony",
+    linkLabel: "Otwórz klasę 1 →",
+  },
+  {
     id: "2026-12-18-fizyka-rozszerzona-lo-komplet",
     date: "2026-12-18",
     dateLabel: "18 gru 2026",
