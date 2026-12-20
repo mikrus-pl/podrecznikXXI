@@ -549,7 +549,7 @@ parts:
         op: 'Obliczamy współczynnik tarcia statycznego $\mu_s = \tan\alpha_{\text{gr}} = \frac{h_{\text{śr}}}{d_{\text{śr}}}$'
         why: 'Metry w liczniku i mianowniku skracają się, więc $\mu_s$ jest liczbą bezwymiarową.'
       - eq: '\begin{gathered} \mu_s = \frac{0{,}280\ \text{m}}{0{,}960\ \text{m}} \\ \mu_s = \frac{7}{24} \approx 0{,}2917 \end{gathered}'
-        note: 'Uwaga na częsty błąd: podzielenie $h_{\text{śr}}/L$ dałoby błędną wartość $\sin\alpha_{\text{gr}} = 0{,}280$ (zaniżoną o ponad $4\%$).'
+        note: 'Dzieląc wysokość przez długość deski, otrzymasz sinus zamiast tangensa. Iloraz obu wyników wynosi $\frac{h_{\text{śr}}/L}{h_{\text{śr}}/d_{\text{śr}}} = \frac{d_{\text{śr}}}{L} = 0{,}960$. Otrzymasz więc $96\%$ poprawnej wartości, czyli wynik zaniżony dokładnie o $4\%$.'
         op: 'Zaokrąglamy wynik do trzech cyfr znaczących (zgodnie z dokładnością $h_{\text{śr}}$ i $d_{\text{śr}}$)'
     final: '\mu_s \approx 0{,}292'
 result: 'Średnia wysokość graniczna wynosi $(28{,}0 \pm 0{,}4)\ \text{cm}$, rzut poziomy deski to $0{,}960\ \text{m}$, a wyznaczony współczynnik tarcia statycznego wynosi $\mu_s \approx 0{,}292$ (z uwzględnieniem rozrzutu wysokości mieści się w przedziale od $0{,}287$ do $0{,}296$, czyli $\mu_s = 0{,}292 \pm 0{,}005$).'

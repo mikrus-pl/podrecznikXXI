@@ -12,9 +12,9 @@ goals:
 keywords: [zasady dynamiki Newtona, diagram sił, siła wypadkowa, tarcie statyczne, tarcie kinetyczne, opór ośrodka, prędkość graniczna, układy połączonych ciał, siła naciągu nici]
 ---
 
-## Dlaczego szafa ani drgnie, choć pchasz ją z całych sił?
+## Dlaczego łatwiej przesuwać szafę, niż ruszyć ją z miejsca?
 
-Wyobraź sobie ciężką drewnianą szafę stojącą na parkiecie. Przykładasz do jej boku poziomą siłę $15\ \text{N}$ – szafa pozostaje w bezruchu. Zwiększasz siłę pchania do $30\ \text{N}$ – nadal nie przesuwa się ani o milimetr. Dopiero gdy pchniesz ją siłą przekraczającą $40\ \text{N}$, mebel nagle rusza z miejsca, a potem wystarczy już mniejsza siła, aby przesuwać go dalej ruchem jednostajnym.
+Pod nóżkami szafy o masie $40\ \text{kg}$ są gładkie ślizgacze meblowe, które zmniejszają tarcie o parkiet. Przykładasz do jej boku poziomą siłę $15\ \text{N}$ – szafa pozostaje w bezruchu. Zwiększasz siłę pchania do $30\ \text{N}$ – nadal nie przesuwa się ani o milimetr. Dopiero gdy pchniesz ją siłą przekraczającą $40\ \text{N}$, mebel nagle rusza z miejsca, a potem wystarczy już mniejsza siła, aby przesuwać go dalej ruchem jednostajnym.
 
 W tej codziennej sytuacji kryje się najczęstsza pułapka całej dynamiki szkolnej. Skoro maksymalne tarcie statyczne szafy wynosi $40\ \text{N}$, to jaką wartość ma siła tarcia w chwili, gdy pchasz szafę siłą zaledwie $15\ \text{N}$? Wiele osób odruchowo odpowiada: $40\ \text{N}$. Sprawdźmy jednak fizyczną konsekwencję takiej odpowiedzi: gdyby na szafę działała siła $15\ \text{N}$ w prawo i tarcie $40\ \text{N}$ w lewo, to siła wypadkowa wynosiłaby $25\ \text{N}$ w lewo – szafa sama przyspieszałaby w stronę Twoich rąk!
 
@@ -110,7 +110,7 @@ Wróćmy do szafy z początku lekcji, dla której maksymalna siła tarcia statyc
 ```scene
 model: fizyka/wozek-sily
 title: Szafa, która ani drgnie – tarcie statyczne i kinetyczne
-caption: 'Szafa ma w modelu masę 40 kg. Największe tarcie statyczne wynosi 40 N, a tarcie kinetyczne w ruchu – 30 N. Fioletowa strzałka to pchanie $F$, pomarańczowa – tarcie $T$, limonkowa – siła wypadkowa $F_w$. Na wykresie prędkość szafy od czasu.'
+caption: 'Dla szafy na ślizgaczach przyjmujemy $m = 40\ \text{kg}$, $g = 10\ \text{m/s}^2$ i $\mu_s = 0{,}10$. Stąd $T_{s,\max} = \mu_s mg = 40\ \text{N}$. Podczas poślizgu tarcie wynosi 30 N. Fioletowa strzałka to pchanie $F$, pomarańczowa – tarcie $T$, limonkowa – siła wypadkowa $F_w$. Na wykresie prędkość szafy od czasu.'
 height: 480
 params: { tryb: wozek, ksztalt: skrzynia, lewa: tarcie, f2: 40, tk: 30, m: 40, n1: F, n2: T, rachunek: a, skala: 60, czas: 4, vmax: 2, v0: 1, poprzedni: false }
 controls:
@@ -121,7 +121,7 @@ steps:
     text: 'Szafa ani drgnie, więc siła wypadkowa jest równa zeru. Tarcie statyczne ma dokładnie **15 N** – tyle, ile pchanie – a nie 40 N. Gdyby miało 40 N, szafa sama ruszyłaby w stronę rąk.'
     state: { f1: 15, rozped: false, graj: true }
   - title: Mocniej – tarcie rośnie razem z pchaniem
-    text: 'Pchasz siłą 30 N. Szafa nadal stoi, a tarcie statyczne urosło do **30 N**. Mikronierówności podłogi i spodu szafy odkształcają się mocniej i oddają tyle siły, ile trzeba do równowagi.'
+    text: 'Pchasz siłą 30 N. Szafa nadal stoi, a tarcie statyczne urosło do **30 N**. W miejscu styku ślizgaczy z parkietem tarcie nadal równoważy pchanie.'
     state: { f1: 30, rozped: false, graj: true }
   - title: 40 N – granica
     text: 'Przy **40 N** tarcie statyczne osiąga największą możliwą wartość $T_{s,\max} = \mu_s N = 40\ \text{N}$. Szafa jeszcze stoi, ale każda większa siła zerwie zaczepienia nierówności.'
@@ -138,7 +138,7 @@ steps:
 parts:
   - id: wozek
     name: Szafa
-    text: 'Masa 40 kg. Podłoga działa na nią siłą tarcia, której wartość zależy od tego, czy szafa stoi, czy się przesuwa.'
+    text: 'Szafa ma masę 40 kg. Tarcie między ślizgaczami a parkietem zależy od tego, czy szafa stoi, czy się przesuwa.'
   - id: sila-ciagu
     name: Pchanie F
     text: 'Siła, z jaką pchasz szafę w prawo. Długość strzałki pokazuje jej wartość.'

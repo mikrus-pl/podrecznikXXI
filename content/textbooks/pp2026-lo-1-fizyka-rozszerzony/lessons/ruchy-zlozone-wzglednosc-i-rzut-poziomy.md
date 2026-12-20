@@ -522,7 +522,7 @@ parts:
       - text: 'Aby piłka przeleciała nad siatką na odległości $x_{\text{s}}$, jej wysokość musi spełniać warunek $y(x_{\text{s}}) \ge h_{\text{s}}$:'
         eq: 'H - \frac{g x_{\text{s}}^2}{2 v_0^2} \ge h_{\text{s}}'
         op: 'Przenosimy ułamek na prawą stronę, a $h_{\text{s}}$ na lewą stronę'
-        why: 'Różnica $H - h_{\text{s}}$ to maksymalne dopuszczalne opadnięcie piłki na dystansie od linii serwisu do siatki.'
+        why: 'Różnica $H - h_{\text{s}}$ to maksymalne dopuszczalne opadnięcie piłki na drodze od miejsca uderzenia do siatki. W tym zadaniu odległość ta wynosi $12{,}0\ \text{m}$.'
       - eq: 'H - h_{\text{s}} \ge \frac{g x_{\text{s}}^2}{2 v_0^2}'
         op: 'Mnożymy obie strony przez dodatnie $v_0^2$ i dzielimy przez dodatnią różnicę $H - h_{\text{s}}$'
         why: 'Ponieważ $v_0^2 > 0$ oraz $H - h_{\text{s}} = 1{,}25\ \text{m} > 0$, obie operacje zachowują zwrot nierówności.'

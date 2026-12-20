@@ -21,11 +21,11 @@ keywords:
   - warunki pływania
 ---
 
-## Dlaczego cienka rurka z wodą rozsadziła dębową beczkę Pascala?
+## Jak woda w cienkiej rurce może rozsadzić beczkę?
 
-W 1646 roku francuski fizyk i matematyk Blaise Pascal wykonał słynny, z pozoru absurdalny eksperyment. W szczelną, mocną dębową beczkę wypełnioną po brzegi wodą wbił pionowo długą, bardzo wąską rurkę o wysokości ponad $10\ \text{m}$. Następnie wlał do rurki zaledwie kilka szklanek wody – niecałe dwa litry! Chwilę później woda zaczęła tryskać ze szczelin między klepkami, a wzmocniona obręczami beczka pękła.
+Słynne doświadczenie z beczką przypisuje się Blaise’owi Pascalowi. Według przekazu w wieczku dębowej beczki wypełnionej po brzegi wodą zamocował on szczelnie pionową, bardzo wąską rurkę o wysokości ponad $10\ \text{m}$. Następnie wlał do rurki zaledwie kilka szklanek wody – niecałe dwa litry! Chwilę później woda zaczęła tryskać ze szczelin między klepkami, a wzmocniona obręczami beczka pękła.
 
-Jak zaledwie dwa kilogramy wody mogły wytworzyć siłę parcia rozrywającą solidne deski? Odpowiedź leży w samej naturze ciśnienia w cieczy: o nacisku na dno i ścianki decyduje **wysokość słupa cieczy**, a nie jej całkowita objętość ani masa. W tej lekcji wyprowadzimy ilościowe prawa hydrostatyki, pokażemy, jak równoważą się dwie różne ciecze w U-rurce, a następnie wyprowadzimy prawo Archimedesa wprost z różnicy ciśnień hydrostatycznych.
+Jak niecałe dwa kilogramy wody mogły wytworzyć siłę parcia rozrywającą solidne deski? Odpowiedź leży w samej naturze ciśnienia w cieczy: o nacisku na dno i ścianki decyduje **wysokość słupa cieczy**, a nie jej całkowita objętość ani masa. W tej lekcji wyprowadzimy ilościowe prawa hydrostatyki, pokażemy, jak równoważą się dwie różne ciecze w U-rurce, a następnie wyprowadzimy prawo Archimedesa wprost z różnicy ciśnień hydrostatycznych.
 
 ```recap
 title: Zanim zaczniesz – przypomnij sobie podstawy ciśnienia i wyporu
