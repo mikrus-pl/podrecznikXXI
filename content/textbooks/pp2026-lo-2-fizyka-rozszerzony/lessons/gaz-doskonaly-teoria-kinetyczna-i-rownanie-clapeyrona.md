@@ -75,7 +75,7 @@ gdzie $N$ to całkowita liczba cząsteczek gazu w objętości $V$, a $\bar{E}_k$
 Zanim połączymy równanie $pV = \frac{2}{3} N \bar{E}_k$ z temperaturą, przyjrzyj się jeszcze raz skali Kelvina i znaczeniu zera bezwzględnego w poniższej symulacji.
 
 ```scene
-experiment: 'Porównaj ruch cząsteczek dla dwóch temperatur. Przy obliczaniu ilorazu energii przelicz najpierw temperatury na kelwiny.'
+experiment: 'Wyłącz przykład ze stygnącą herbatą. Ustaw kolejno 20 °C i 40 °C. Odczytaj obie temperatury w kelwinach. O ile kelwinów wzrosła temperatura? Czy wzrosła dwukrotnie?'
 model: fizyka/temperatura-i-energia-wewnetrzna
 title: Dwie skale obok siebie
 caption: 'Lewa oś – stopnie Celsjusza, prawa – kelwiny. Znacznik wskazuje na obu osiach tę samą temperaturę.'

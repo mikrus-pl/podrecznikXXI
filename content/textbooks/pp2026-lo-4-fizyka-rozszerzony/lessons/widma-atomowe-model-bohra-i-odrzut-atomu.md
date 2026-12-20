@@ -102,7 +102,7 @@ Wszystkie przejścia kończące się na tym samym dolnym poziomie $k$ tworzą je
 Sprawdź w interaktywnej scenie, gdzie na logarytmicznej taśmie widma fal elektromagnetycznych wypadają fotony z różnych przeskoków w atomie wodoru.
 
 ```scene
-experiment: 'Porównaj widmo emisyjne z absorpcyjnym. W których miejscach pojawiają się ciemne linie, gdy światło przechodzi przez chłodniejszy gaz?'
+experiment: 'Włącz powiększenie pasma widzialnego. Przesuń taśmę od około 656 nm do 486 nm. Jak zmieniły się barwa pod wskaźnikiem i częstotliwość fali?'
 model: fizyka/widmo
 title: 'Gdzie na taśmie widma leżą linie wodoru?'
 caption: 'Taśma to całe widmo fal elektromagnetycznych w skali logarytmicznej; wskaźnik pokazuje długość fali i częstotliwość. Scena nie rysuje samych linii wodoru – ustawiamy wskaźnik w miejscu, w którym leży foton z danego przeskoku. Taśmę można też przeciągać.'

@@ -142,7 +142,7 @@ text: |
 Obejrzyj teraz tę księgowość energii w ruchu – najpierw bez oporów, a potem po włączeniu oporów ruchu, które wprowadzają nas do drgań tłumionych!
 
 ```scene
-experiment: 'Wyłącz wymuszenie i porównaj dwa tłumienia. Jak zmienia się energia, gdy amplituda maleje do połowy?'
+experiment: 'Wyłącz opory ruchu. Zmień wychylenie początkowe z 20 cm na 10 cm. Odczytaj za każdym razem słupek sumy. Czy po zmniejszeniu wychylenia o połowę energia też maleje o połowę?'
 model: fizyka/drgania-i-rezonans
 title: Energia przelewa się tam i z powrotem
 caption: 'Słupki pokazują energię kinetyczną Eₖ, energię potencjalną sprężystości Eₚ i ich sumę. Model: klocek 1 kg, sprężyna 10 N/m, tor bez tarcia; przy włączonych oporach ruchu pojawia się energia rozproszona Q.'

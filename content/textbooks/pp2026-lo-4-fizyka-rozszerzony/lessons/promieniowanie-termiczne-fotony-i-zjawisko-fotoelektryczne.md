@@ -138,7 +138,9 @@ Spójrzmy na skalę energii fotonów w całym widmie elektromagnetycznym:
 - foton światła fioletowego ($\lambda \approx 400\ \text{nm}$) ma energię $E \approx \frac{1240}{400} \approx 3{,}1\ \text{eV}$,
 - foton promieniowania rentgenowskiego ($\lambda \approx 0{,}1\ \text{nm}$) niesie aż ok. $12\,400\ \text{eV} = 12{,}4\ \text{keV}$!
 
-Właśnie dlatego promieniowanie nadfioletowe (daleki UV), rentgenowskie (X) i gamma ($\gamma$) nazywamy **promieniowaniem jonizującym**: pojedynczy foton ma energię wystarczającą do oderwania elektronu z atomu lub zerwania wiązania chemicznego (energia jonizacji atomów to zazwyczaj $4\text{–}25\ \text{eV}$). Fale radiowe, mikrofale czy światło podczerwone mają fotony o energiach tysiące lub miliony razy mniejszych niż energia jonizacji – nawet przy dużej mocy mogą ogrzewać materię, ale pojedynczy foton **nie potrafi zjonizować atomu**!
+Jak sprawdzić, czy jeden foton może zjonizować atom? Porównaj jego energię z energią jonizacji tego atomu. Na przykład do oderwania elektronu od atomu wodoru w stanie podstawowym potrzeba $13{,}6\ \text{eV}$. Foton bliskiej podczerwieni o długości fali $1000\ \text{nm}$ ma energię około $1240/1000 = 1{,}24\ \text{eV}$, czyli około $11$ razy mniejszą od tego progu.
+
+Dla wodoru w tym stanie graniczna długość fali wynosi około $1240/13{,}6 \approx 91\ \text{nm}$. Foton o krótszej fali ma dość energii do jonizacji. Warunek ten spełniają fotony części nadfioletu, promieniowania rentgenowskiego i gamma. Zwiększanie mocy wiązki przy tej samej długości fali zwiększa liczbę fotonów wysyłanych w ciągu sekundy. Energia każdego z nich pozostaje taka sama.
 
 Zobacz w interaktywnej scenie, jak przy bardzo słabym oświetleniu ciągły, „falowy” obraz na matrycy rozpada się na pojedyncze trafienia kwantów światła.
 
@@ -286,7 +288,7 @@ steps:
     text: 'Jasność na maksimum: fotonów leci wielokrotnie więcej, a **żaden** elektron nie wylatuje. Elektron pochłania jeden foton naraz, a zanim trafi w niego następny, zdąży oddać energię sąsiadom w zderzeniach – za małe porcje się nie sumują.'
     state: { barwa: czerwone, jasnosc: 100, ksiegowosc: false }
   - title: '2. i 3. Tuż nad progiem'
-    text: 'Zmieniamy **barwę**, nie jasność. Zielony foton ($530\text{ nm}$) ma ok. $2{,}3\text{ eV}$ – odrobinę więcej niż $W$. Elektrony wylatują, ale powoli: na ruch zostaje im tylko $E_{k\max} \approx 2{,}3\text{ eV} - 2{,}1\text{ eV} = 0{,}2\text{ eV}$. Próg cezu wypada w świetle żółtym, przy $\lambda_0 \approx 590\text{ nm}$.'
+    text: 'Wracamy do jasności 45% z drugiego kroku i wybieramy światło zielone. Foton o długości fali $530\ \text{nm}$ niesie około $2{,}3\ \text{eV}$. To więcej niż praca wyjścia cezu, więc elektrony mogą opuścić metal. Na ich ruch zostaje najwyżej około $2{,}3 - 2{,}1 = 0{,}2\ \text{eV}$.'
     state: { barwa: zielone, jasnosc: 45, ksiegowosc: false }
   - title: '3. Daleko nad progiem'
     text: 'Foton nadfioletu ($300\text{ nm}$) niesie ok. $4{,}1\text{ eV}$. Wskaźnik rozpisuje równanie Einsteina: $2{,}1\text{ eV}$ idzie na wyjście ze studni, a reszta, ok. $2{,}0\text{ eV}$, staje się energią kinetyczną. Elektrony wylatują wyraźnie szybciej niż po świetle zielonym.'
@@ -298,9 +300,12 @@ steps:
   - title: '4. Mocna lampa UV'
     text: 'Ta sama barwa, pełna jasność. Więcej fotonów na sekundę to **więcej elektronów** na sekundę, czyli większy prąd fotoelektryczny. Prędkość pojedynczego elektronu się nie zmieniła, bo $h \cdot f$ i $W$ zostały te same.'
     state: { barwa: nadfiolet, jasnosc: 100, ksiegowosc: false }
-  - title: 'Twoja kolej: a gdyby to był cynk?'
-    text: 'Cynk ma głębszą studnię: $W \approx 4{,}3\text{ eV}$. Porównaj ją z energiami fotonów pięciu lamp ze sceny: ok. $1{,}2$; $1{,}9$; $2{,}3$; $2{,}7$ i $4{,}1\text{ eV}$. Która z nich rozładowałaby płytkę cynkową? Swoją odpowiedź sprawdzisz dokładnie w Zadaniu 2 niżej.'
-    state: { barwa: niebieskie, jasnosc: 60, ksiegowosc: false }
+  - title: 'Czy te same lampy zadziałają na cynk?'
+    text: 'Na ekranie nadal jest **cez**. Wyobraź sobie, że zastępujesz go cynkiem o pracy wyjścia $4{,}30\ \text{eV}$. Spośród pięciu lamp największą energię fotonu daje nadfiolet o długości fali $300\ \text{nm}$, około $4{,}1\ \text{eV}$. Czy choć jedna lampa wybije elektron z cynku?'
+    state: { barwa: nadfiolet, jasnosc: 60, ksiegowosc: true }
+  - title: 'Dwie lampy UV, dwa wyniki'
+    text: '**Żadna z pięciu lamp.** Nawet przy $300\ \text{nm}$ energia fotonu jest mniejsza od $4{,}30\ \text{eV}$. Widzisz emisję z cezu, bo wystarcza mu $2{,}1\ \text{eV}$. W zadaniu 2 użyjemy innej lampy UV. Jej fala ma $250\ \text{nm}$, więc foton niesie około $4{,}97\ \text{eV}$ i wystarcza już także dla cynku.'
+    state: { barwa: nadfiolet, jasnosc: 60, ksiegowosc: true }
 parts:
   - id: lampa
     name: Lampa
@@ -316,7 +321,7 @@ parts:
     text: 'Elektrony swobodne przy powierzchni metalu. Na miejsce wybitego po chwili dopływa następny – w prawdziwej fotokomórce zamyka to obwód prądu.'
   - id: zbieracz
     name: Zbieracz
-    text: 'Druga elektroda łapie wybite elektrony. Liczba elektronów docierających do niej w ciągu sekundy to natężenie prądu fotoelektrycznego.'
+    text: 'Druga elektroda zbiera wybite elektrony. Natężenie fotoprądu to wartość ładunku zebranego w jednostce czasu. Gdy w czasie $\Delta t$ dociera $N$ elektronów, średnie natężenie wynosi $I = Ne/\Delta t$.'
   - id: energia
     name: Energia jednego fotonu
     text: 'Słupek rośnie z częstotliwością światła. Po włączeniu „księgowości” widać podział $h \cdot f = W + E_{k\max}$: część „na wyjście” i część „na ruch”.'
@@ -520,7 +525,7 @@ result: 'Każdy metr kwadratowy powierzchni gwiazdy o temperaturze $11\,600\ \te
 ```
 
 ```reveal
-title: 'Zadanie 2: Płytka cynkowa z symulacji – światło niebieskie kontra nadfiolet'
+title: 'Zadanie 2 – cynk i dwie inne lampy o długościach fali 450 nm i 250 nm'
 prompt: 'Płytkę z cynku o pracy wyjścia $W = 4{,}30\ \text{eV}$ oświetlono kolejno dwiema wiązkami: najpierw światłem niebieskim o długości fali $\lambda_1 = 450\ \text{nm}$, a następnie promieniowaniem nadfioletowym o długości fali $\lambda_2 = 250\ \text{nm}$. Przyjmij $h = 6{,}63 \cdot 10^{-34}\ \text{J}\cdot\text{s}$, $c = 3{,}00 \cdot 10^8\ \text{m/s}$, $e = 1{,}602 \cdot 10^{-19}\ \text{C}$. a) Sprawdź obliczeniowo, dla której wiązki zajdzie zjawisko fotoelektryczne. b) Dla wiązki wywołującej fotoefekt oblicz maksymalną energię kinetyczną fotoelektronów (w elektronowoltach) oraz napięcie hamowania $U_h$.'
 hint: 'Oblicz energię jednego fotonu $E = \frac{hc}{\lambda}$ w elektronowoltach dla obu długości fal i porównaj je z pracą wyjścia $W = 4{,}30\ \text{eV}$.'
 idea: 'Wyznaczamy energie fotonów dla $450\ \text{nm}$ i $250\ \text{nm}$, sprawdzamy warunek progowy $E \ge W$, a dla nadfioletu obliczamy $E_{k,\max} = E_2 - W$ i $U_h = \frac{E_{k,\max}}{e}$.'

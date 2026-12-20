@@ -63,7 +63,7 @@ Zanim zaczniesz rozwiązywać zadania otwarte, sprawdź uważnie poniższą list
 | **8. Mylenie liczby jąder pozostałych $N(t)$ z rozpadłymi $\Delta N$ oraz bilansu reakcji z mas i z energii wiązania** | Wzór $N(t) = N_0\left(\frac{1}{2}\right)^{t/T}$ daje jądra **nierozpadłe**; w bilansie energii reakcji jądrowej znaki są przeciwne dla mas i dla energii wiązania! | Zapamiętaj oba znaki: dla mas $Q = (m_{\text{sub}} - m_{\text{prod}})c^2$, ale dla energii wiązania $Q = E_{w,\text{prod}} - E_{w,\text{sub}}$ (silniej związane produkty mają **mniejszą** masę!). W prawie rozpadu zawsze czytaj dwukrotnie, czy pytanie dotyczy $N(t)$, czy $\Delta N = N_0 - N(t)$. Powtórka: [Rozpady promieniotwórcze i czas połowicznego rozpadu](/lekcja/pp2026-lo-4-fizyka-rozszerzony/rozpady-promieniotworcze-i-czas-polowicznego-rozpadu). |
 
 ```scene
-experiment: 'Porównaj dwie siatki przy tej samej długości fali. Przed obliczeniem kąta sprawdź, czy argument sinusa nie przekracza jedności.'
+experiment: 'Ustaw 500 rys/mm i 450 nm. Zwiększ długość fali do 500 nm. Co stało się z wiązkami czwartego rzędu, gdy kąt osiągnął 90°?'
 model: fizyka/siatka-dyfrakcyjna
 title: 'Sprawdź graniczny rząd widma'
 caption: 'Światło pada prostopadle. Strzałki podają kierunki głównych maksimów po przejściu przez siatkę, bez porównywania jasności. Liczymy wiązki przecinające nieograniczony ekran równoległy do siatki.'
@@ -80,7 +80,7 @@ steps:
     text: 'Dla 500 nm i 500 rys/mm czwarty rząd wymaga kąta 90°. Taka wiązka nie trafi na równoległy ekran. Ile wiązek pozostaje?'
     state: { fala: 500, rysy: 500 }
   - title: 'Dłuższa fala'
-    text: 'Wróć do pierwszej gęstości i porównaj kąt pierwszego rzędu dla obu barw. Następnie zwiększ liczbę rys na milimetr.'
+    text: 'Gęstość nadal wynosi 500 rys/mm. Porównaj kąt pierwszego rzędu dla 650 nm z wynikiem dla 500 nm z poprzedniego kroku. Potem zostaw 650 nm i zwiększ gęstość do 1000 rys/mm. Jak zmieni się kąt?'
     state: { fala: 650, rysy: 500 }
 ```
 
@@ -244,7 +244,7 @@ parts:
         why: 'Dla kontroli sprawdzamy punkt $P_1$: $4{,}15 \cdot 10^{-15} \cdot 6{,}0 \cdot 10^{14} - 0{,}38 = 2{,}49 - 0{,}38 = 2{,}11\ \text{V}$ – identyczny wynik (taka praca wyjścia $2{,}1\ \text{eV}$ odpowiada cezowi!).'
       - eq: '\begin{gathered} \frac{W}{e} = 4{,}15 \cdot 10^{-15}\ \text{V}\cdot\text{s} \cdot 1{,}0 \cdot 10^{15}\ \text{s}^{-1} - 2{,}04\ \text{V} = 2{,}11\ \text{V} \\ f_{\text{gr}} = \frac{2{,}11\ \text{V}}{4{,}15 \cdot 10^{-15}\ \text{V}\cdot\text{s}} \end{gathered}'
         op: 'Odczytujemy pracę wyjścia $W = 2{,}11\ \text{eV}$ i wykonujemy dzielenie na częstotliwość graniczną $f_{\text{gr}}$'
-        why: 'Częstotliwość graniczna $5{,}08 \cdot 10^{14}\ \text{Hz}$ odpowiada światłu żółtozielonemu ($\lambda_{\max} \approx 590\ \text{nm}$), co zgadza się z własnościami fotokatody cezowej.'
+        why: 'Ze wzoru $\lambda_{\max} = c/f_{\text{gr}}$ dla $5{,}08 \cdot 10^{14}\ \text{Hz}$ otrzymujemy około $590\ \text{nm}$. To światło żółte, blisko granicy z pomarańczowym.'
     final: '\begin{gathered} h_{\text{dośw}} \approx 6{,}65 \cdot 10^{-34}\ \text{J}\cdot\text{s} \\ W = 2{,}11\ \text{eV}, \quad f_{\text{gr}} \approx 5{,}08 \cdot 10^{14}\ \text{Hz} \end{gathered}'
   - label: 'b) Test fotoefektu dla linii Balmera n = 4 → 2 atomu wodoru'
     task: 'E_{\text{fot}} \stackrel{?}{>} W, \quad E_{k,\max} = \;?'

@@ -264,7 +264,7 @@ Gdy obszary typu p i typu n stykają się ze sobą w jednym krysztale, powstaje 
 Prześledź ruch nośników i zmianę szerokości warstwy zaporowej w interaktywnym modelu obwodu z diodą LED.
 
 ```scene
-experiment: 'Odwróć polaryzację. Którą część przebiegu przepuszcza dioda i dlaczego zależy to od kierunku włączenia?'
+experiment: 'Wybierz czerwoną diodę. Porównaj wskazanie amperomierza i świecenie diody w kierunku przewodzenia i w kierunku zaporowym. Co zmieniło się po odwróceniu diody, choć bateria jest ta sama?'
 model: fizyka/dioda-i-prostownik
 title: Dioda w obwodzie
 caption: 'Bateria 4,5 V, opornik ochronny 220 Ω, dioda LED i amperomierz. Kliknij diodę, żeby ją odwrócić. Okienko pokazuje złącze p–n w umownym powiększeniu.'

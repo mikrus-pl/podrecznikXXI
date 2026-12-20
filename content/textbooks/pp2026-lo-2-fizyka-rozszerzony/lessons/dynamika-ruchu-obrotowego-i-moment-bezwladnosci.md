@@ -75,7 +75,7 @@ Zwróć szczególną uwagę na rozróżnienie dwóch składowych przyspieszenia 
 Przypomnij sobie geometryczne pochodzenie przyspieszenia dośrodkowego na poniższym modelu interaktywnym.
 
 ```scene
-experiment: 'Porównaj styczną do toru i kierunek do środka okręgu. Która składowa przyspieszenia zmienia szybkość, a która zakrzywia tor?'
+experiment: 'Zmniejsz kąt z 60° do 10°. Porównaj długości obu strzałek prędkości i strzałki ich różnicy Δv. Jak może zmieniać się prędkość, skoro szybkość wciąż wynosi 20 m/s?'
 model: fizyka/ruch-po-okregu-niejednostajny
 title: 'Skąd się bierze przyspieszenie dośrodkowe?'
 caption: 'Widok z góry: pociąg jedzie po łuku o promieniu 500 m ze stałą szybkością 20 m/s. Suwak ustawia kąt Δφ między dwoma położeniami. Obok – trójkąt prędkości: oba wektory przeniesione do wspólnego początku.'
@@ -427,7 +427,7 @@ text: |
   **Bezpieczeństwo (BHP):** Na końcu równi umieść miękką przeszkodę (np. zwinięty ręcznik lub piankę), aby ciężkie bryły nie spadły ze stołu na stopy. Pod spadającym ciężarkiem na nici połóż podkładkę amortyzującą i stój poza linią spadku.
 
   **Część A – Wyścig brył na równi pochyłej:**
-  1. Ustaw niewielki kąt nachylenia równi ($\alpha \approx 10^\circ\text{–}15^\circ$), aby wszystkie bryły toczyły się **bez poślizgu**, a czas zjazdu wynosił kilka sekund (dłuższy czas pomiaru zmniejsza względną niepewność związaną z czasem reakcji przy obsłudze stopera).
+  1. Ustaw kąt nachylenia równi w zakresie $10^\circ\text{–}15^\circ$ i sprawdź, czy bryły toczą się **bez poślizgu**. Na drodze $1{,}50\ \text{m}$ spodziewaj się czasów od około $1{,}3\ \text{s}$ dla kuli przy $15^\circ$ do $1{,}9\ \text{s}$ dla cienkiej obręczy przy $10^\circ$. Czas reakcji przy obsłudze stopera może więc zauważalnie wpłynąć na wynik.
   2. Ustaw jednocześnie za listwą startową parę brył (np. kulę i obręcz, a potem walec i obręcz, w tym celowo o **różnych masach i promieniach**) i unieś listwę jednym ruchem.
   3. Zmierz dla każdej bryły czas zjazdu $t$ co najmniej $5$ razy i oblicz średnią.
   4. **Opracowanie wyników:** Skoro z kinematyki $s = \frac{1}{2}at^2$, a z zasady zachowania energii $a = \frac{g\sin\alpha}{1 + c}$, to stosunek czasów zjazdu dwóch brył na tej samej drodze wynosi $\frac{t_2}{t_1} = \sqrt{\frac{1 + c_2}{1 + c_1}}$. Powinno wyjść: $\frac{t_{\text{obr}}}{t_{\text{kula}}} \approx \sqrt{\frac{2{,}0}{1{,}4}} \approx 1{,}20$ oraz $\frac{t_{\text{obr}}}{t_{\text{walec}}} \approx \sqrt{\frac{2{,}0}{1{,}5}} \approx 1{,}15$ – niezależnie od masy i promienia!

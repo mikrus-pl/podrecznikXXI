@@ -162,7 +162,7 @@ parts:
       - eq: '\lambda_{\text{p}} = \frac{6{,}63 \cdot 10^{-34}\ \text{J}\cdot\text{s}}{1{,}16\ \text{kg}\cdot\text{m/s}}'
         op: 'Wykonujemy dzielenie ($\approx 5{,}716 \cdot 10^{-34}\ \text{m}$) i zaokrąglamy do dwóch cyfr znaczących'
     final: '\lambda_{\text{p}} \approx 5{,}7 \cdot 10^{-34}\ \text{m}'
-result: 'Popatrz na ten niezwykły kontrast! Długość fali elektronu przyspieszonego skromnym napięciem $150\ \text{V}$ wynosi $0{,}10\ \text{nm}$ – dokładnie tyle, ile wynosi odległość między atomami w kryształach! Natomiast długość fali piłki tenisowej ($5{,}7 \cdot 10^{-34}\ \text{m}$) jest blisko $20$ rzędów wielkości mniejsza od średnicy pojedynczego jądra atomowego ($10^{-15}\ \text{m}$) – żadna szczelina we Wszechświecie nie ugnie takiej fali!'
+result: 'Długość fali elektronu przyspieszonego napięciem $150\ \text{V}$ wynosi około $0{,}10\ \text{nm}$. To skala odległości między atomami w krysztale, dlatego można na nim obserwować dyfrakcję elektronów. Dla piłki nawet odcinek długości $10^{-15}\ \text{m}$ mieści około $\frac{10^{-15}}{5{,}7 \cdot 10^{-34}} \approx 1{,}8 \cdot 10^{18}$ długości jej fali. To różnica około 18 rzędów wielkości.'
 ```
 
 ```scene

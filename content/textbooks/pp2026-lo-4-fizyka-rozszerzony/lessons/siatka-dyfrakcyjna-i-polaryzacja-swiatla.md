@@ -143,7 +143,7 @@ text: |
 ```
 
 ```scene
-experiment: 'Zwiększaj długość fali aż zniknie najwyższy rząd. Sprawdź, kiedy $n\lambda/d$ przekroczy 1.'
+experiment: 'Ustaw 500 rys/mm i 450 nm. Zwiększ długość fali do 500 nm. Co stało się z wiązkami czwartego rzędu, gdy kąt osiągnął 90°?'
 model: fizyka/siatka-dyfrakcyjna
 title: 'Które rzędy dotrą do płaskiego ekranu?'
 caption: 'Światło pada prostopadle. Strzałki podają kierunki głównych maksimów po przejściu przez siatkę, bez porównywania jasności. Liczymy wiązki przecinające nieograniczony ekran równoległy do siatki.'
@@ -160,7 +160,7 @@ steps:
     text: 'Dla 500 nm i 500 rys/mm czwarty rząd wymaga kąta 90°. Taka wiązka nie trafi na równoległy ekran. Ile wiązek pozostaje?'
     state: { fala: 500, rysy: 500 }
   - title: 'Dłuższa fala'
-    text: 'Wróć do pierwszej gęstości i porównaj kąt pierwszego rzędu dla obu barw. Następnie zwiększ liczbę rys na milimetr.'
+    text: 'Gęstość nadal wynosi 500 rys/mm. Porównaj kąt pierwszego rzędu dla 650 nm z wynikiem dla 500 nm z poprzedniego kroku. Potem zostaw 650 nm i zwiększ gęstość do 1000 rys/mm. Jak zmieni się kąt?'
     state: { fala: 650, rysy: 500 }
 ```
 

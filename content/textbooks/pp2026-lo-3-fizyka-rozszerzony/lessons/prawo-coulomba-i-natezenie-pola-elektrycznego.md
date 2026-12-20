@@ -11,11 +11,11 @@ goals:
 keywords: [ładunek elektryczny, zasada zachowania ładunku, ładunek elementarny, prawo Coulomba, pole elektryczne, natężenie pola elektrycznego, linie pola, zasada superpozycji, pole jednorodne, pole centralne]
 ---
 
-## Niewidzialna siła silniejsza od grawitacji biliony bilionów razy
+## Co silniej przyciąga elektron do protonu — grawitacja czy siła elektryczna?
 
 Gdy zdejmujesz zimą wełniany sweter, słyszysz ciche trzaski, a włosy stają dęba i unoszą się w powietrzu wbrew przyciąganiu całej planety Ziemi. Zastanów się przez chwilę nad skalą tego zjawiska: niewielka nadwyżka ładunku elektrycznego zebrana na powierzchni swetra z łatwością pokonuje siłę grawitacji wytwarzaną przez kulę skalno-metalową o masie niemal $6 \cdot 10^{24}\ \text{kg}$!
 
-Skąd bierze się tak gigantyczna przewaga oddziaływania elektrycznego nad grawitacyjnym? Dlaczego w skali codziennej na ogół nie odczuwamy siły elektrostatycznej, skoro właśnie ta siła utrzymuje w całości każdy atom, każdą cząsteczkę wody i organizm człowieka? I jak opisać przestrzeń wokół naładowanej kulki, żeby bez zgadywania przewidzieć siłę działającą na dowolny inny ładunek?
+Dla elektronu i protonu siła elektryczna jest około $2{,}27 \cdot 10^{39}$ razy większa od siły grawitacji. W zadaniu 1 sprawdzisz, dlaczego w tym porównaniu skraca się kwadrat odległości. Skoro przewaga jest tak duża, dlaczego na co dzień zwykle łatwiej zauważyć działanie grawitacji?
 
 W tej lekcji przejdziesz od zasady zachowania i kwantowania ładunku, przez precyzyjne obliczenia z prawa Coulomba, aż do wektorowego opisu pola elektrycznego i zasady superpozycji – jednego z najważniejszych narzędzi całej fizyki rozszerzonej.
 

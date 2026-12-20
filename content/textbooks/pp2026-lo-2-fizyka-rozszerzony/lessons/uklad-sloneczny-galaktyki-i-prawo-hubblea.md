@@ -341,7 +341,7 @@ parts:
         op: 'Zapisujemy wniosek astronomiczny'
         why: 'Ponieważ prędkość ucieczki galaktyki stanowi zaledwie $3{,}5\%$ prędkości światła ($v \ll c$), przyrost odległości w trakcie biegu światła jest niewielki i stosujemy przybliżenie $t \approx \frac{d}{c}$.'
     final: 't_{\text{emisji}} \approx 489\ \text{mln lat temu}'
-result: 'Światło, które dziś rejestrujemy z tej galaktyki, wyruszyło w drogę niemal pół miliarda lat temu – w epoce ordowiku, zanim jeszcze na Ziemi pojawiły się pierwsze rośliny lądowe i dinozaury!'
+result: 'Światło podróżowało do nas około pół miliarda lat. Dla porównania, 489 mln lat temu na Ziemi dobiegał końca kambr. To przybliżenie czasu podróży światła jest zbyt zgrubne, by ustalić dokładny okres geologiczny w chwili emisji.'
 ```
 
 ```derivation

@@ -271,7 +271,7 @@ Kluczem jest rozróżnienie dwóch sił działających na ciało stojące na wad
 Prześledź tę różnicę w interaktywnej scenie z wagą łazienkową w kabinie windy. Zwróć uwagę na długość szarej strzałki ciężaru i różowej strzałki reakcji wagi w każdej fazie ruchu!
 
 ```scene
-experiment: 'Wybierz miejsce startu i zmieniaj wyłącznie szybkość. Porównaj, jak grawitacja zakrzywia tor przy małej i przy dużej szybkości.'
+experiment: 'Wyłącz swobodny spadek i ustaw przyspieszenie na zero. Porównaj wskazania wagi, gdy winda stoi i gdy jedzie w górę. Teraz ustaw przyspieszenie +2 m/s². Co zmienia wskazanie wagi?'
 model: fizyka/prawa-keplera-orbita
 title: 'Waga w windzie: ciężar stały, nacisk się zmienia'
 caption: 'Osoba ma masę 60 kg. Szara strzałka to siła ciężkości (zawsze taka sama), różowa – siła, z jaką waga podpiera stopy; to ją pokazuje wyświetlacz. Długości strzałek są proporcjonalne do wartości sił. Kreski przy szybie znaczą piętra co 3 m.'

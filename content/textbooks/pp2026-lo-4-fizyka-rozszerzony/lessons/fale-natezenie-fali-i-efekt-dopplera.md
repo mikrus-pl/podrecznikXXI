@@ -427,7 +427,7 @@ parts:
         why: 'Korzystanie z pełnej dokładności na etapie pośrednim chroni przed narastaniem błędu zaokrąglenia.'
       - eq: 'I_2 = \frac{1{,}2732 \cdot 10^{-3}\ \text{W/m}^2}{16}'
         op: 'Wykonujemy dzielenie i zaokrąglamy do trzech cyfr znaczących'
-        why: 'Spadek o jeden rząd wielkości (z $10^{-3}$ do $10^{-5}\ \text{W/m}^2$) odpowiada podzieleniu przez $16$.'
+        why: 'Czterokrotnie większa odległość oznacza rozłożenie tej samej mocy na $4^2 = 16$ razy większej powierzchni. Po podzieleniu przez 16 dostajemy około $0{,}0796 \cdot 10^{-3} = 7{,}96 \cdot 10^{-5}\ \text{W/m}^2$. Zmienia się zarówno wykładnik, jak i liczba przed potęgą dziesięciu.'
     final: '\frac{I_2}{I_1} = \frac{1}{16}, \qquad I_2 \approx 7{,}96 \cdot 10^{-5}\ \text{W/m}^2'
   - label: 'c) Zmiana amplitudy drgań cząsteczek powietrza'
     task: '\frac{A_2}{A_1} = \;?'

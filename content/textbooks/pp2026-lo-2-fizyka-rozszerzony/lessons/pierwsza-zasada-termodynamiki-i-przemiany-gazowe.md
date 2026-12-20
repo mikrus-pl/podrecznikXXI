@@ -11,11 +11,11 @@ goals:
 keywords: [pierwsza zasada termodynamiki, konwencja znaków, praca gazu, pole pod wykresem p(V), przemiana izochoryczna, przemiana izobaryczna, przemiana izotermiczna, przemiana adiabatyczna, ciepło molowe, związek Mayera]
 ---
 
-## Dlaczego pompka rowerowa parzy dłonie, a dezodorant w aerozolu jest lodowaty?
+## Dlaczego sprężany gaz się ogrzewa, a gaz popychający tłok się ochładza?
 
-Podczas szybkiego pompowania koła rowerowego końcówka pompki robi się gorąca, mimo że w pobliżu nie ma żadnego płomienia ani grzałki. Z kolei gdy naciskasz zawór dezodorantu albo puszki ze sprężonym powietrzem do czyszczenia elektroniki, wylatujący strumień gazu oraz sama puszka stają się zaskakująco zimne – mimo że w pokoju panuje $22\ ^\circ\text{C}$.
+Podczas szybkiego pompowania koła rowerowego pompka się nagrzewa. Skąd powietrze bierze energię, skoro nikt go nie podgrzewa? Żeby to sprawdzić, wyobraź sobie porcję powietrza zamkniętą w cylindrze z ruchomym tłokiem. Ścianki i tłok są izolowane cieplnie.
 
-Oba zjawiska opisuje ta sama uniwersalna zasada zachowania energii w świecie ciepła i gazów – **pierwsza zasada termodynamiki**. Gdy wciskasz tłok pompki, wykonujesz nad powietrzem pracę mechaniczną: poruszający się tłok odbija uderzające cząsteczki jak rakieta tenisowa piłeczkę, zwiększając ich prędkość i energię wewnętrzną gazu. Gdy natomiast gaz w aerozolu gwałtownie się rozpręża, sam wykonuje pracę wypychania otoczenia **kosztem własnej energii wewnętrznej**, dlatego jego temperatura natychmiast spada! W tej lekcji zapiszemy to prawo ze ścisłą konwencją znaków i przeanalizujemy cztery klasyczne przemiany gazowe.
+Gdy wciskasz tłok, wykonujesz pracę nad gazem. Rośnie jego energia wewnętrzna i temperatura. Teraz pozwól, by sprężony gaz wypchnął tłok i podniósł leżący na nim ciężarek. Skąd bierze się energia potrzebna do podniesienia ciężarka? Tym razem to gaz wykonuje pracę. Jego energia wewnętrzna maleje i gaz się ochładza. Obie sytuacje opisuje **pierwsza zasada termodynamiki**.
 
 ```recap
 title: Zanim zaczniesz – odśwież równanie Clapeyrona, energię wewnętrzną i pole pod wykresem
@@ -223,7 +223,7 @@ Każdą z czterech przemian gazowych (dla stałej liczby moli $n = \text{const}$
 
 Porównaj dwa sposoby rozprężania tej samej porcji gazu ze stanu początkowego $(p_1, V_1, T_1)$ do większej objętości $V_2$:
 1. **Rozprężanie izotermiczne ($T = \text{const}$):** gaz jest w kontakcie z ciepłym otoczeniem i na bieżąco pobiera ciepło ($Q = W_{\text{gazu}} > 0$), aby jego temperatura się nie obniżyła. Ciśnienie maleje odwrotnie proporcjonalnie do objętości ($p \propto \frac{1}{V}$).
-2. **Rozprężanie adiabatyczne ($Q = 0$):** cylinder ma izolowane ścianki albo rozprężanie jest tak gwałtowne (jak w aerozolu lub cylindrze silnika!), że ciepło nie zdąży dopłynąć z zewnątrz. Gaz wykonuje pracę $W_{\text{gazu}} > 0$ kosztem własnej energii wewnętrznej ($\Delta U = -W_{\text{gazu}} < 0$), więc jego **temperatura $T$ spada**! Ponieważ $p = \frac{nRT}{V}$, ciśnienie spada teraz z **dwóch powodów jednocześnie**: rośnie mianownik $V$ i maleje licznik $T$! Dlatego na wykresie $p(V)$ adiabata opada w dół **stromiej** niż izoterma (a przy sprężaniu rośnie ku górze stromiej niż izoterma, bo gaz się nagrzewa!).
+2. **Rozprężanie adiabatyczne ($Q = 0$).** Gaz w izolowanym cylindrze przesuwa tłok wbrew sile zewnętrznej. Wykonuje dodatnią pracę $W_{\text{gazu}}$, więc $\Delta U = -W_{\text{gazu}} < 0$. Dla gazu doskonałego oznacza to spadek temperatury. We wzorze $p = nRT/V$ maleje $T$ i rośnie $V$, dlatego ciśnienie spada szybciej niż przy rozprężaniu izotermicznym z tego samego stanu. Sam wzrost objętości nie wystarcza do ochłodzenia gazu doskonałego. Przy swobodnym rozprężaniu do próżni w izolowanym zbiorniku gaz nie wykonuje pracy i jego temperatura się nie zmienia.
 
 ```recap
 title: Wyłączanie czynnika przed nawias i ilorazy w przykładach z przemian

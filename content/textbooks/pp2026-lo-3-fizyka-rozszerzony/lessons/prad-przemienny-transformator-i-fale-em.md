@@ -107,7 +107,7 @@ Prześledź tę ideę na poniższym interaktywnym wykresie – przełącz widok 
 experiment: 'Porównaj napięcie i jego kwadrat w obu połowach okresu. Który wykres odpowiada mocy wydzielanej w grzałce?'
 model: fizyka/pradnica-i-transformator
 title: 'Skąd 230 V, skoro szczyt to 325 V?'
-caption: 'Ten sam wykres napięcia w gniazdku co wcześniej. Przełącznik zamienia go na wykres $u^2$ – od tej wielkości zależy moc grzania.'
+caption: 'Wykres pokazuje napięcie przemienne w gniazdku. Przełącz widok z $u$ na $u^2$. Dla grzałki o stałym oporze $R$ moc chwilowa wynosi $P = u^2/R$. Co dzieje się z mocą, gdy napięcie zmienia znak?'
 height: 460
 markers: false
 params: { tryb: pradnica, kat: 720, poziomy: true }

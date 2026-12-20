@@ -15,7 +15,7 @@ keywords: [przewodnik w polu elektrycznym, równowaga elektrostatyczna, indukcja
 
 Gdy w trakcie gwałtownej burzy piorun uderza w metalowy kadłub lecącego samolotu pasażerskiego albo w dach jadącego samochodu osobowego, prąd wyładowania o natężeniu dziesiątek tysięcy amperów spływa po zewnętrznej blasze – a pasażerowie w środku wychodzą z tego bez szwanku. Przez lata powtarzano błędny mit, że samochód chronią gumowe opony. Tymczasem piorun przebywa najpierw kilka kilometrów przez powietrze, więc kilkanaście centymetrów gumy nie stanowi dla niego żadnej przeszkody!
 
-Prawdziwa tajemnica kryje się w zachowaniu swobodnych elektronów w metalu. Ta sama fizyka wyjaśnia, dlaczego ostrze piorunochronu na dachu budynku ma ostry czubek, dlaczego włożenie szkła między okładki osłabia pole elektryczne oraz w jaki sposób dawne telewizory kineskopowe i dzisiejsze spektrometry sterują wiązką elektronów z dokładnością do ułamka milimetra.
+Dlaczego pole elektryczne jest szczególnie silne przy ostrzu przewodnika? Co zmienia włożenie szkła między naładowane okładki odłączonego kondensatora? Jak za pomocą napięcia między płytkami można odchylić wiązkę elektronów w oscyloskopie analogowym?
 
 ```recap
 title: Zanim zaczniesz – przypomnij sobie pole elektryczne, klatkę Faradaya i rzut poziomy
@@ -112,9 +112,9 @@ Dlaczego ładunek na nieregularnym metalowym przewodniku nie rozkłada się rów
 
 Skutek jest spektakularny: tuż przy ostrzu **gęstość powierzchniowa ładunku i natężenie pola elektrycznego $E$ osiągają ogromne wartości**. Gdy natężenie pola w powietrzu przekroczy wytrzymałość elektryczną suchego powietrza (ok. $E_{\text{przeb}} \approx 3 \cdot 10^6\ \text{V/m}$), swobodne elektrony obecne w powietrzu rozpędzają się między zderzeniami na tyle mocno, że wybijają kolejne elektrony z cząsteczek azotu i tlenu. Powstaje **wyładowanie koronowe** (ulot ładunku z ostrza, zwane dawniej ogniami św. Elma) – powietrze staje się lokalnie przewodzące.
 
-Właśnie tę własność wykorzystuje **piorunochron** (instalacja odgromowa):
-- ostro zakończony zwód umieszczony ponad najwyższymi elementami budynku (połączony grubym przewodem odprowadzającym z uziemieniem głęboko w gruncie) silnie zagęszcza linie pola między naładowaną chmurą burzową a ziemią,
-- dzięki wyładowaniu z ostrza część ładunku może powoli neutralizować się bez gwałtownego uderzenia, a jeśli do wyładowania atmosferycznego już dojdzie, zjonizowany kanał wokół ostrza **przechwytuje piorun** i bezpiecznie odprowadza prąd po zewnętrznej stronie budynku wprost do ziemi, chroniąc dach i instalację wewnętrzną przed pożarem.
+**Jak działa instalacja odgromowa?** Zwód na dachu ma przechwycić wyładowanie. Przewody odprowadzające kierują prąd piorunowy do uziomu, który rozprowadza go w gruncie. Taka droga przepływu prądu ogranicza ryzyko pożaru i uszkodzenia budynku.
+
+Ulot przy ostrzu jest zjawiskiem lokalnym. Nie rozładowuje chmury burzowej na tyle, by zapobiec uderzeniu pioruna.
 
 ## Polaryzacja dielektryków i względna przenikalność elektryczna
 
@@ -364,7 +364,7 @@ parts:
       - eq: '\tan\alpha = \frac{v_y}{v_0} = \frac{2{,}638 \cdot 10^6\ \text{m/s}}{2{,}0 \cdot 10^7\ \text{m/s}} \approx 0{,}1319'
         op: 'Zaokrąglamy wyniki do dwóch cyfr znaczących i odczytujemy przybliżoną miarę kąta $\alpha$'
     final: 'v_y \approx 2{,}6 \cdot 10^6\ \text{m/s}, \qquad \tan\alpha \approx 0{,}13\ (\alpha \approx 7{,}5^\circ)'
-result: 'Zmieniając natężenie pola $E$ między płytami, możemy płynnie i niemal natychmiastowo kierować wiązką elektronów pod zadanym kątem – dokładnie tak działają płyty odchylające w oscyloskopach analogowych i drukarkach atramentowych z odchylaniem kropelek!'
+result: 'W klasycznym oscyloskopie z odchylaniem elektrostatycznym napięcie między płytkami zmienia pole elektryczne, a więc siłę działającą na elektrony i położenie plamki na ekranie. W typowym telewizorze kineskopowym wiązkę odchylało pole magnetyczne cewek.'
 ```
 
 ```scene
@@ -544,7 +544,7 @@ kind: podsumowanie
 title: Podsumowanie lekcji
 text: |
   - **Przewodnik w równowadze elektrostatycznej:** wewnątrz przewodnika (i w pustej wnęce zamkniętej obudowy – klatki Faradaya) $\vec{E}_{\text{wew}} = \vec{0}$, cały nadmiarowy ładunek leży na zewnętrznej powierzchni, a linie pola wychodzą z powierzchni lub do niej wchodzą prostopadle.
-  - **Ostrza i piorunochron:** na silnie zakrzywionych końcówkach gromadzi się największa gęstość ładunku, co wytwarza bardzo silne pole $E$, wywołuje lokalną jonizację powietrza (ulot) i umożliwia przechwytywanie wyładowań przez piorunochron.
+  - **Ostrza i piorunochron.** Silne pole przy ostrzu może wywołać lokalną jonizację powietrza. Zadaniem instalacji odgromowej jest przechwycenie wyładowania i odprowadzenie prądu piorunowego do ziemi.
   - **Polaryzacja dielektryków:** dipole stałe lub indukowane ustawiają się w polu zewnętrznym $\vec{E}_0$, wytwarzając przeciwne pole $\vec{E}_{\text{pol}}$ i osłabiając pole wypadkowe oraz siłę Coulomba dokładnie $\varepsilon_r$ razy: $E = \frac{E_0}{\varepsilon_r}$, $F = \frac{F_0}{\varepsilon_r}$.
   - **Doświadczenie z olejem rycynowym i klatką Faradaya:** spolaryzowane ziarna w cieczy izolującej układają się w łańcuszki wzdłuż linii pola elektrycznego, a metalowa siatka wokół elektroskopu całkowicie ekranuje jego wnętrze.
   - **Ruch cząstki w jednorodnym polu $\vec{E}$:** stała siła $\vec{F} = q\vec{E}$ daje stałe przyspieszenie $a = \frac{|q|E}{m}$ (dla elektronu przeciwnie do $\vec{E}$). Wzdłuż linii pola ruch jest jednostajnie zmienny, a po wstrzeleniu prostopadle do linii pola cząstka porusza się po paraboli (analogia do rzutu poziomego): $t = \frac{l}{v_0}$, $y = \frac{|q| E l^2}{2 m v_0^2}$, $\tan\alpha = \frac{|q| E l}{m v_0^2}$.

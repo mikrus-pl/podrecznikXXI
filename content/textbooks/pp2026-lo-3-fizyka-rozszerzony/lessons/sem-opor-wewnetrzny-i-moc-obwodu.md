@@ -423,7 +423,7 @@ parts:
     text: 'Uszkodzona izolacja: przewód fazowy L dotyka metalowej obudowy. Z zewnątrz niczego nie widać, urządzenie może nawet działać.'
   - id: przewod-pe
     name: Przewód ochronny PE
-    text: 'Łączy obudowę z ziemią. Prąd płynie nim **tylko podczas awarii** – i wtedy wyzwala zabezpieczenie w rozdzielnicy.'
+    text: 'Przewód PE łączy metalową obudowę z układem ochronnym instalacji. W sprawnym urządzeniu może nim płynąć niewielki prąd upływu. Gdy przewód fazowy zetknie się z obudową, PE zapewnia drogę przepływu prądu uszkodzeniowego, co umożliwia zadziałanie zabezpieczenia.'
   - id: uziemienie
     name: Uziemienie
     text: 'Połączenie przewodu PE z ziemią. Względem ziemi przewód L ma $230\ \text{V}$.'

@@ -49,7 +49,7 @@ Dlaczego jedne izotopy (jak węgiel ${}^{12}_{\ 6}\text{C}$) trwają niezmiennie
 Zanim zapiszemy równania rozpadów, porównaj w scenie interaktywnej skład izotopów węgla, wodoru i uranu – zwróć uwagę na to, jak rośnie nadwyżka szarych neutronów w ciężkim jądrze uranu-235.
 
 ```scene
-experiment: 'Porównaj liczbę protonów i nukleonów przed i po rozpadzie. Co musi unieść emitowana cząstka?'
+experiment: 'Wybierz pierwiastek i kliknij kolejno dwa jego izotopy pod rysunkiem jądra. Porównaj liczby protonów Z, neutronów N i nukleonów A. Która liczba decyduje o tym, że to ten sam pierwiastek?'
 model: fizyka/rozpad-jadra
 title: Policz nukleony w jądrze
 caption: 'Nukleony ułożyliśmy płasko, żeby każdy było widać: protony są różowe, neutrony szare. Model nie zachowuje skali – w dużych jądrach kulki są narysowane mniejsze.'
