@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { NavLink, Outlet, ScrollRestoration, useLocation } from "react-router";
+import { TopicsMark, topicsName, topicsPath } from "./TopicsMark";
 import { CosmicBackground } from "./CosmicBackground";
 import { Logo } from "./Logo";
 import { SearchDialog } from "./SearchDialog";
@@ -50,10 +51,10 @@ const ICONS = {
 };
 
 const NAV = [
-  // trzy czyste pozycje – żadna nie musi zmieniać nazwy ani skracać się do „Książek”
   { to: "/podreczniki", label: "Podręczniki", short: "Podręczniki", icon: ICONS.books, also: ["/podrecznik/", "/przedmiot/", "/lekcja/", "/mapa", "/nauka"] },
   { to: "/o-projekcie", label: "Manifest", short: "Manifest", icon: ICONS.manifest, also: [] as string[] },
   { to: "/wersje", label: "Podstawy programowe", short: "Podstawy", icon: ICONS.curricula, also: ["/podstawa/"] },
+  { to: topicsPath, label: topicsName, short: topicsName, icon: <TopicsMark />, also: [] },
 ];
 
 export function Layout() {
@@ -62,8 +63,10 @@ export function Layout() {
   const [ink, setInk] = useState<{ x: number; w: number } | null>(null);
   const navRef = useRef<HTMLElement>(null);
   const location = useLocation();
+  const inTopics = location.pathname === topicsPath || location.pathname.startsWith(`${topicsPath}/`);
 
   useEffect(() => {
+    if (inTopics) return;
     const onKey = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
@@ -76,7 +79,7 @@ export function Layout() {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, []);
+  }, [inTopics]);
 
   // pasek jest przezroczysty na samej górze strony (scena i niebo sięgają pod niego), gęstnieje po przewinięciu
   useEffect(() => {
@@ -106,6 +109,13 @@ export function Layout() {
     else delete document.documentElement.dataset.shell;
   }, [isApp]);
   const shell = useMemo(() => ({ openSearch: () => setSearchOpen(true) }), []);
+
+  if (inTopics) {
+    return <>
+      <Outlet />
+      <ScrollRestoration />
+    </>;
+  }
 
   if (isApp) {
     return (
@@ -148,7 +158,8 @@ export function Layout() {
             onBlur={toActive}
           >
             {NAV.map((n) => (
-              <NavLink key={n.to} to={n.to} className={({ isActive }) => (isActive || inSection(n.also) ? "active" : undefined)}>
+              <NavLink key={n.to} to={n.to} className={({ isActive }) => n.to === topicsPath ? "topics-link" : isActive || inSection(n.also) ? "active" : undefined}>
+                {n.to === topicsPath && n.icon}
                 {n.label === n.short ? (
                   n.label
                 ) : (
@@ -178,7 +189,7 @@ export function Layout() {
       <nav className="mobile-nav" aria-label="Nawigacja mobilna" style={{ "--i": mobileActive, "--n": mobileItems.length } as CSSProperties} data-active={mobileActive >= 0}>
         <span className="mobile-nav-ink" aria-hidden="true" />
         {mobileItems.map((n, i) => (
-          <NavLink key={n.to} to={n.to} end={n.end} className={() => (i === mobileActive ? "active" : undefined)}>
+          <NavLink key={n.to} to={n.to} end={n.end} className={n.to === topicsPath ? "topics-link" : i === mobileActive ? "active" : undefined}>
             {n.icon}
             <span>{n.short}</span>
           </NavLink>
@@ -199,6 +210,7 @@ export function Layout() {
             <NavLink to="/podreczniki">Podręczniki</NavLink>
             <NavLink to="/o-projekcie">Manifest</NavLink>
             <NavLink to="/wersje">Podstawy programowe</NavLink>
+            <NavLink to={topicsPath}>{topicsName}</NavLink>
             <NavLink to="/mapa">Stan prac projektu</NavLink>
           </div>
         </div>

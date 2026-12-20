@@ -15,39 +15,53 @@ export function Lamps() {
       i === Number(shared) ? [...history.filter(v => v !== next), next] : history));
   }
 
+  function hint() {
+    if (shared) {
+      if (list.length === 1) return "Kliknij wskaźnik A. Czy możesz zgasić tylko A, żeby uzyskać 01?";
+      return "Wspólny bit pozwala uzyskać tylko 00 i 11. Wybierz „Osobne bity” i spróbuj zgasić tylko A.";
+    }
+    if (list.length === 4) return "Masz wszystkie cztery pary. Wyniki 01 i 10 wykluczają wspólny bit.";
+    if (firstOn !== secondOn) return "Świeci tylko jeden wskaźnik. Taki wynik wyklucza wspólny bit. Znajdź pozostałe pary.";
+    return "Kliknij jeden wskaźnik i obserwuj drugi. Każdy tryb ma osobną historię.";
+  }
+
   return (
-    <>
+    <div className="bits-demo">
       <div className="bits-lamps" data-shared={shared}>
         {[firstOn, secondOn].map((on, i) => {
           const name = i === 0 ? "A" : "B";
           return (
             <div key={name}>
-              <strong>{name}</strong>
               <button type="button" aria-label={`Wskaźnik ${name}`} aria-pressed={on} onClick={() => switchLamp(i === 0)}>
                 {Number(on)}
               </button>
+              <strong>{name}</strong>
             </div>
           );
         })}
       </div>
-      <div className="bits-actions">
-        <button type="button" aria-pressed={shared} onClick={() => setShared(true)}>Wspólny bit</button>
-        <button type="button" aria-pressed={!shared} onClick={() => setShared(false)}>Osobne bity</button>
+      <div className="bits-controls">
+        <div className="bits-actions">
+          <button type="button" aria-pressed={shared} onClick={() => setShared(true)}>Wspólny bit</button>
+          <button type="button" aria-pressed={!shared} onClick={() => setShared(false)}>Osobne bity</button>
+        </div>
+        <output className="bits-output">
+          <span>Wynik A <b>{Number(firstOn)}</b></span>
+          <span>Wynik B <b>{Number(secondOn)}</b></span>
+          <span>Niezależne sygnały <b>{shared ? 1 : 2}</b></span>
+        </output>
+        <div className="bits-history">
+          <span>Historia (A B)</span>
+          {[0, 1, 2, 3].map(n => (
+            <b key={n} data-seen={list.includes(n)}>
+              {n.toString(2).padStart(2, "0")}
+              <span className="sr-only">{list.includes(n) ? " widziany" : " brak"}</span>
+            </b>
+          ))}
+        </div>
       </div>
-      <div className="bits-status">
-        <span>Kliknij wskaźnik, by zmienić jego stan.</span>
-        <output>A = {Number(firstOn)}, B = {Number(secondOn)}</output>
-        <span>Niezależne sygnały <b>{shared ? 1 : 2}</b></span>
-      </div>
-      <div className="tensor-grid" style={{gridTemplateColumns: "repeat(4, 1fr)"}}>
-        {[0,1,2,3].map(n => <b key={n} data-hit={list.includes(n)}>{n.toString(2).padStart(2,"0")}
-          <small style={{display:"block",fontSize:12,marginTop:6}}>{list.includes(n) ? "widziany" : "brak"}</small>
-        </b>)}
-      </div>
-      <p className="tensor-note" aria-live="polite">Każdy tryb ma osobną historię. {shared ?
-        "Przy wspólnym włączniku oba stany zmieniają się jednocześnie. Jak uzyskać 01?" :
-        list.length === 4 ? "Udało się zaobserwować wszystkie pary." : "Spróbuj zapalić tylko jeden wskaźnik. Brak obserwacji jeszcze nie wyklucza danej pary."}</p>
-    </>
+      <p className="tensor-caption" aria-live="polite">{hint()}</p>
+    </div>
   );
 }
 

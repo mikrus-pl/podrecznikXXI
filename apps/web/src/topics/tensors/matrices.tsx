@@ -114,6 +114,7 @@ export const matrices: Chapter = {
     },
     {
       id: "granica-trojnogu",
+      keywords: ["trójnóg", "8/3", "9/4"],
       title: "Dlaczego płaski trójkąt nie wystarczy?",
       body: (
         <>

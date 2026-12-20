@@ -6,6 +6,7 @@ export interface Step {
   id: string;
   title: string;
   body: ReactNode;
+  keywords?: string[];
   sources?: { label: string; url: string }[];
 }
 
@@ -16,6 +17,7 @@ export interface Chapter {
 }
 
 export interface Topic {
+  field: string;
   id: string;
   title: string;
   description: string;

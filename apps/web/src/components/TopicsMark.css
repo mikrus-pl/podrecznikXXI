@@ -1,0 +1,63 @@
+/* Ten sam kompas na pasku portalu, w menu lekcji i w nagłówku działu. */
+.topics-mark { overflow: visible; flex: none; }
+.topics-needle, .topics-sparks { transform-origin: 16px 16px; }
+.topics-sparks { opacity: 0; }
+.nav a.topics-link, .mobile-nav a.topics-link, .side .topics-link {
+  --compass: #ffab50;
+  position: relative;
+  isolation: isolate;
+  color: #bbb2a8;
+  transition: color .24s, background-color .24s;
+}
+.nav a.topics-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: italic 520 18px/1.25 var(--font-serif);
+  letter-spacing: -.015em;
+}
+.nav .topics-mark, .side .topics-mark { width: 19px; height: 19px; }
+.topics-link .topics-mark { color: color-mix(in srgb, var(--compass) 65%, var(--muted)); }
+:where(html[data-theme="light"]) .side a.topics-link { color: #735745; --compass: #a04400; }
+:is(.nav, .mobile-nav, .side) a.topics-link:is(:hover, :focus-visible, :active) {
+  color: var(--compass);
+  background-color: color-mix(in srgb, var(--compass) 7%, transparent);
+}
+.topics-link:is(:hover, :focus-visible, :active) .topics-mark { color: var(--compass); }
+.nav:has(.topics-link:is(:hover, :focus-visible)) .nav-ink {
+  background: linear-gradient(90deg, transparent, #ffaf53, #ffe4ae, #60d1c5, transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .topics-link:is(:hover, :focus-visible, :active) .topics-needle {
+    animation: compass-flash .82s cubic-bezier(.2,.72,.2,1) both;
+  }
+  .topics-link:is(:hover, :focus-visible, :active) .topics-sparks {
+    animation: compass-sparks .88s ease-out both;
+  }
+  .topics-link:is(:hover, :focus-visible, :active)::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    background: radial-gradient(ellipse 50% 70%, color-mix(in srgb, var(--compass) 34%, transparent), transparent);
+    background-repeat: no-repeat;
+    background-size: 55% 100%;
+    animation: compass-wake .78s var(--ease-out) both;
+  }
+}
+@keyframes compass-flash {
+  0% { transform: rotate(0) scale(1); }
+  44% { transform: rotate(140deg) scale(1.35); filter: drop-shadow(0 0 5px #ff9c33); }
+  100% { transform: rotate(270deg) scale(1.05); }
+}
+@keyframes compass-sparks {
+  0% { opacity: 0; transform: scale(.1); }
+  40% { opacity: 1; }
+  75% { opacity: .2; transform: scale(2.2); }
+  100% { opacity: 1; transform: scale(1.08); }
+}
+@keyframes compass-wake {
+  from { background-position: -120% 50%; }
+  to { background-position: 240% 50%; }
+}

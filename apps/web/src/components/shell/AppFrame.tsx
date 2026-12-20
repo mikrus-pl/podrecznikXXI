@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useState, type MouseEvent, type ReactNode } from "react";
 import { Link, useLocation } from "react-router";
 import { useTheme } from "../../lib/theme";
+import { TopicsMark, topicsName, topicsPath } from "../TopicsMark";
 import { Logo } from "../Logo";
 import { Segmented } from "../Segmented";
 import { SubjectIcon } from "../subject-icons/SubjectIcon";
@@ -9,7 +10,7 @@ import "./shell.css";
 
 /**
  * Rama widoków nauki: pływające menu boczne o stałej, niezmiennej strukturze:
- * – u góry zawsze: Logo, „Strona główna”, „Wszystkie podręczniki”;
+ * – u góry zawsze: Logo, „Strona główna”, „Wszystkie podręczniki”, „Sięgając dalej”;
  * – w środku: kontekst (w katalogu: podstawa programowa i klasy; w przedmiocie: przedmioty klasy i rozdziały; w lekcji: spis i części);
  * – na dole zawsze: „Szukaj”, linki „Manifest” i „O autorze” oraz motyw „Jasny / Ciemny”.
  * Na telefonie i tablecie (< 1024 px) menu chowa się do szuflady, a u góry zostaje pasek powrotu i szukania.
@@ -221,6 +222,10 @@ export function AppFrame({
           <Link to={catalogHref} className="side-nav-item" aria-current={inCatalog ? "page" : undefined} data-tip="Wszystkie podręczniki">
             {ICON.books}
             <span>Wszystkie podręczniki</span>
+          </Link>
+          <Link to={topicsPath} className="side-nav-item topics-link" data-tip={topicsName} aria-label={topicsName}>
+            <TopicsMark />
+            <span>{topicsName}</span>
           </Link>
         </nav>
 

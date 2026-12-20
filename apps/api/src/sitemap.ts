@@ -4,7 +4,7 @@ import type { ContentStore } from "./content/store.js";
 
 // Jeden adres dla wszystkich robotów, także przy zapytaniach przez domenę hostingu.
 const SITE_ORIGIN = "https://www.podrecznik.online";
-const PUBLIC_PAGES = ["/", "/nauka", "/mapa", "/wersje", "/o-projekcie", "/pracownia"];
+const PUBLIC_PAGES = ["/", "/tematy", "/nauka", "/mapa", "/wersje", "/o-projekcie", "/pracownia"];
 
 function buildSitemap(store: ContentStore): string {
   const paths = new Set(PUBLIC_PAGES);

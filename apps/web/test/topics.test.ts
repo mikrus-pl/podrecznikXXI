@@ -4,6 +4,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { tripodBound, slopePair, growthModel, shadowAt } from "../src/topics/tensors/models";
 import { topics } from "../src/topics/catalog";
+import { findTopics, stepUrl, topicSize } from "../src/topics/navigation";
 
 const textbooks = fileURLToPath(new URL("../../../content/textbooks/", import.meta.url));
 
@@ -82,4 +83,24 @@ it("przesunięcie przykładowego progu zmienia miejsce przecięcia, przy β=½ p
   expect(low.crossLog!).toBeLessThan(8);
   expect(high.crossLog!).toBeGreaterThan(8);
   expect(growthModel(50, 1.45).crossLog).toBeNull();
+});
+
+describe("Sięgając dalej", () => {
+  const geometry = topics.find(topic => topic.id === "geometria-tensorow")!;
+
+  it("odsyła do dotychczasowych adresów pierwszego i kolejnych kroków", () => {
+    expect(stepUrl(geometry, geometry.chapters[0].steps[0])).toBe("/tematy/geometria-tensorow");
+    expect(findTopics(topics, "8/3")[0]?.href).toBe("/tematy/geometria-tensorow/granica-trojnogu");
+    expect(findTopics(topics, "  TROJNOG  ")[0]?.href).toBe("/tematy/geometria-tensorow/granica-trojnogu");
+    expect(topicSize(geometry)).toBe("7 rozdziałów / 35 kroków");
+  });
+
+  it("obsługuje wiele tematów, polskie znaki oraz wybór rozdziału", () => {
+    const another = { ...geometry, id: "drugi", title: "Światło gwiazd", field: "Astronomia" };
+    const catalog = [geometry, another];
+    expect(findTopics(catalog, "").map(hit => hit.href)).toEqual(["/tematy/geometria-tensorow", "/tematy/drugi"]);
+    expect(findTopics(catalog, "swiatlo gwiazd")[0]?.href).toBe("/tematy/drugi");
+    expect(findTopics(catalog, "rytM liczb")[1]?.href).toBe("/tematy/drugi/schody");
+    expect(findTopics(catalog, "nieistniejący")).toEqual([]);
+  });
 });

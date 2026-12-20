@@ -9,7 +9,8 @@ export const topics: Topic[] = [
   {
     id: "geometria-tensorow",
     title: "Geometria tensorów",
-    description: "Czy z zasad dzielenia się informacją można odzyskać odległość? Jak wykorzystać ją, żeby wyznaczyć granicę szybkości obliczeń? Od dwóch połączonych wskaźników przejdziemy do mnożenia macierzy i rozmieszczenia liczb pierwszych.",
+    field: "Matematyka",
+    description: "Czy z zasad dzielenia się informacją można odzyskać odległość? Jak wykorzystać ją, żeby wyznaczyć granicę szybkości obliczeń?",
     chapters: [basics, spectrum, geometry, matrices, arithmetic, primes, conclusion],
   },
 ];
