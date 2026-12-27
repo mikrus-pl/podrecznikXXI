@@ -2,7 +2,11 @@
   {
     "id": "atom",
     "term": "Atom",
-    "subjects": ["fizyka", "biologia", "chemia"],
+    "subjects": [
+      "fizyka",
+      "biologia",
+      "chemia"
+    ],
     "forms": [
       "atom",
       "atomu",
@@ -22,7 +26,10 @@
   {
     "id": "jadro-atomowe",
     "term": "Jądro atomowe",
-    "subjects": ["fizyka", "chemia"],
+    "subjects": [
+      "fizyka",
+      "chemia"
+    ],
     "forms": [
       "jądro atomowe",
       "jądra atomowego",
@@ -40,7 +47,10 @@
   {
     "id": "elektron",
     "term": "Elektron",
-    "subjects": ["fizyka", "chemia"],
+    "subjects": [
+      "fizyka",
+      "chemia"
+    ],
     "forms": [
       "elektron",
       "elektronu",
@@ -59,7 +69,10 @@
   {
     "id": "elektrony-swobodne",
     "term": "Elektrony swobodne",
-    "subjects": ["fizyka", "chemia"],
+    "subjects": [
+      "fizyka",
+      "chemia"
+    ],
     "forms": [
       "elektrony swobodne",
       "elektronów swobodnych",
@@ -76,7 +89,10 @@
   {
     "id": "proton",
     "term": "Proton",
-    "subjects": ["fizyka", "chemia"],
+    "subjects": [
+      "fizyka",
+      "chemia"
+    ],
     "forms": [
       "proton",
       "protonu",
@@ -93,7 +109,10 @@
   {
     "id": "neutron",
     "term": "Neutron",
-    "subjects": ["fizyka", "chemia"],
+    "subjects": [
+      "fizyka",
+      "chemia"
+    ],
     "forms": [
       "neutron",
       "neutronu",
@@ -111,7 +130,10 @@
   {
     "id": "ladunek-elektryczny",
     "term": "Ładunek elektryczny",
-    "subjects": ["fizyka", "chemia"],
+    "subjects": [
+      "fizyka",
+      "chemia"
+    ],
     "forms": [
       "ładunek elektryczny",
       "ładunku elektrycznego",
@@ -137,7 +159,9 @@
   {
     "id": "ladunek-probny",
     "term": "Ładunek próbny",
-    "subjects": ["fizyka"],
+    "subjects": [
+      "fizyka"
+    ],
     "forms": [
       "ładunek próbny",
       "ładunku próbnego",
@@ -154,7 +178,9 @@
   {
     "id": "pole-elektryczne",
     "term": "Pole elektryczne",
-    "subjects": ["fizyka"],
+    "subjects": [
+      "fizyka"
+    ],
     "forms": [
       "pole elektryczne",
       "pola elektrycznego",
@@ -170,7 +196,9 @@
   {
     "id": "pole-magnetyczne",
     "term": "Pole magnetyczne",
-    "subjects": ["fizyka"],
+    "subjects": [
+      "fizyka"
+    ],
     "forms": [
       "pole magnetyczne",
       "pola magnetycznego",
@@ -186,7 +214,9 @@
   {
     "id": "pole-elektromagnetyczne",
     "term": "Pole elektromagnetyczne",
-    "subjects": ["fizyka"],
+    "subjects": [
+      "fizyka"
+    ],
     "forms": [
       "pole elektromagnetyczne",
       "pola elektromagnetycznego",
@@ -201,7 +231,9 @@
   {
     "id": "linie-pola",
     "term": "Linie pola",
-    "subjects": ["fizyka"],
+    "subjects": [
+      "fizyka"
+    ],
     "forms": [
       "linie pola",
       "linii pola",
@@ -217,7 +249,9 @@
   {
     "id": "pole-fizyczne",
     "term": "Pole (w fizyce)",
-    "subjects": ["fizyka"],
+    "subjects": [
+      "fizyka"
+    ],
     "forms": [
       "pole",
       "pola",
@@ -232,7 +266,9 @@
   {
     "id": "sila",
     "term": "Siła",
-    "subjects": ["fizyka"],
+    "subjects": [
+      "fizyka"
+    ],
     "forms": [
       "siła elektryczna",
       "siły elektrycznej",
@@ -256,7 +292,9 @@
   {
     "id": "masa",
     "term": "Masa",
-    "subjects": ["fizyka"],
+    "subjects": [
+      "fizyka"
+    ],
     "forms": [
       "masa ciała",
       "masy ciała",
@@ -275,7 +313,9 @@
   {
     "id": "ciezar",
     "term": "Ciężar (siła ciężkości)",
-    "subjects": ["fizyka"],
+    "subjects": [
+      "fizyka"
+    ],
     "forms": [
       "siła ciężkości",
       "siły ciężkości",
@@ -294,7 +334,9 @@
   {
     "id": "grawitacja",
     "term": "Grawitacja",
-    "subjects": ["fizyka"],
+    "subjects": [
+      "fizyka"
+    ],
     "forms": [
       "grawitacja",
       "grawitacji",
@@ -311,7 +353,9 @@
   {
     "id": "bezwladnosc",
     "term": "Bezwładność",
-    "subjects": ["fizyka"],
+    "subjects": [
+      "fizyka"
+    ],
     "forms": [
       "bezwładność",
       "bezwładności",
@@ -326,7 +370,9 @@
   {
     "id": "predkosc",
     "term": "Prędkość",
-    "subjects": ["fizyka"],
+    "subjects": [
+      "fizyka"
+    ],
     "forms": [
       "prędkość",
       "prędkości",
@@ -341,7 +387,9 @@
   {
     "id": "przyspieszenie",
     "term": "Przyspieszenie",
-    "subjects": ["fizyka"],
+    "subjects": [
+      "fizyka"
+    ],
     "forms": [
       "przyspieszenie",
       "przyspieszenia",
@@ -356,7 +404,10 @@
   {
     "id": "cisnienie",
     "term": "Ciśnienie",
-    "subjects": ["fizyka", "chemia"],
+    "subjects": [
+      "fizyka",
+      "chemia"
+    ],
     "forms": [
       "ciśnienie atmosferyczne",
       "ciśnienia atmosferycznego",
@@ -374,7 +425,11 @@
   {
     "id": "energia",
     "term": "Energia",
-    "subjects": ["fizyka", "biologia", "chemia"],
+    "subjects": [
+      "fizyka",
+      "biologia",
+      "chemia"
+    ],
     "forms": [
       "energia kinetyczna",
       "energii kinetycznej",
@@ -398,7 +453,9 @@
   {
     "id": "praca-mechaniczna",
     "term": "Praca mechaniczna",
-    "subjects": ["fizyka"],
+    "subjects": [
+      "fizyka"
+    ],
     "forms": [
       "praca mechaniczna",
       "pracy mechanicznej",
@@ -414,7 +471,9 @@
   {
     "id": "moc-fizyczna",
     "term": "Moc",
-    "subjects": ["fizyka"],
+    "subjects": [
+      "fizyka"
+    ],
     "forms": [
       "moc elektryczna",
       "mocy elektrycznej",
@@ -433,7 +492,11 @@
   {
     "id": "temperatura",
     "term": "Temperatura",
-    "subjects": ["fizyka", "biologia", "chemia"],
+    "subjects": [
+      "fizyka",
+      "biologia",
+      "chemia"
+    ],
     "forms": [
       "temperatura",
       "temperatury",
@@ -450,7 +513,10 @@
   {
     "id": "cieplo",
     "term": "Ciepło",
-    "subjects": ["fizyka", "chemia"],
+    "subjects": [
+      "fizyka",
+      "chemia"
+    ],
     "forms": [
       "ciepło właściwe",
       "ciepła właściwego",
@@ -467,7 +533,9 @@
   {
     "id": "proznia",
     "term": "Próżnia",
-    "subjects": ["fizyka"],
+    "subjects": [
+      "fizyka"
+    ],
     "forms": [
       "próżnia",
       "próżni",
@@ -482,7 +550,9 @@
   {
     "id": "indukcja-elektromagnetyczna",
     "term": "Indukcja elektromagnetyczna",
-    "subjects": ["fizyka"],
+    "subjects": [
+      "fizyka"
+    ],
     "forms": [
       "indukcja elektromagnetyczna",
       "indukcji elektromagnetycznej",
@@ -497,7 +567,9 @@
   {
     "id": "fala-mechaniczna",
     "term": "Fala mechaniczna",
-    "subjects": ["fizyka"],
+    "subjects": [
+      "fizyka"
+    ],
     "forms": [
       "fala mechaniczna",
       "fali mechanicznej",
@@ -518,7 +590,9 @@
   {
     "id": "fala-elektromagnetyczna",
     "term": "Fala elektromagnetyczna",
-    "subjects": ["fizyka"],
+    "subjects": [
+      "fizyka"
+    ],
     "forms": [
       "fala elektromagnetyczna",
       "fali elektromagnetycznej",
@@ -536,7 +610,9 @@
   {
     "id": "dlugosc-fali",
     "term": "Długość fali",
-    "subjects": ["fizyka"],
+    "subjects": [
+      "fizyka"
+    ],
     "forms": [
       "długość fali",
       "długości fali",
@@ -552,7 +628,9 @@
   {
     "id": "czestotliwosc",
     "term": "Częstotliwość",
-    "subjects": ["fizyka"],
+    "subjects": [
+      "fizyka"
+    ],
     "forms": [
       "częstotliwość",
       "częstotliwości",
@@ -567,7 +645,9 @@
   {
     "id": "okres-drgan",
     "term": "Okres drgań",
-    "subjects": ["fizyka"],
+    "subjects": [
+      "fizyka"
+    ],
     "forms": [
       "okres drgań",
       "okresu drgań",
@@ -583,7 +663,9 @@
   {
     "id": "amplituda",
     "term": "Amplituda",
-    "subjects": ["fizyka"],
+    "subjects": [
+      "fizyka"
+    ],
     "forms": [
       "amplituda",
       "amplitudy",
@@ -599,7 +681,9 @@
   {
     "id": "foton",
     "term": "Foton",
-    "subjects": ["fizyka"],
+    "subjects": [
+      "fizyka"
+    ],
     "forms": [
       "foton",
       "fotonu",
@@ -618,7 +702,10 @@
   {
     "id": "prad-elektryczny",
     "term": "Prąd elektryczny",
-    "subjects": ["fizyka", "chemia"],
+    "subjects": [
+      "fizyka",
+      "chemia"
+    ],
     "forms": [
       "prąd elektryczny",
       "prądu elektrycznego",
@@ -632,7 +719,9 @@
   {
     "id": "dryf-elektronow",
     "term": "Dryf elektronów",
-    "subjects": ["fizyka"],
+    "subjects": [
+      "fizyka"
+    ],
     "forms": [
       "dryf elektronów",
       "dryfu elektronów",
@@ -647,7 +736,10 @@
   {
     "id": "napiecie-elektryczne",
     "term": "Napięcie elektryczne",
-    "subjects": ["fizyka", "chemia"],
+    "subjects": [
+      "fizyka",
+      "chemia"
+    ],
     "forms": [
       "napięcie elektryczne",
       "napięcia elektrycznego",
@@ -665,7 +757,9 @@
   {
     "id": "natezenie-pradu",
     "term": "Natężenie prądu",
-    "subjects": ["fizyka"],
+    "subjects": [
+      "fizyka"
+    ],
     "forms": [
       "natężenie prądu",
       "natężenia prądu",
@@ -680,7 +774,9 @@
   {
     "id": "opor-elektryczny",
     "term": "Opór elektryczny",
-    "subjects": ["fizyka"],
+    "subjects": [
+      "fizyka"
+    ],
     "forms": [
       "opór elektryczny",
       "oporu elektrycznego",
@@ -694,7 +790,10 @@
   {
     "id": "promieniowanie-jonizujace",
     "term": "Promieniowanie jonizujące",
-    "subjects": ["fizyka", "chemia"],
+    "subjects": [
+      "fizyka",
+      "chemia"
+    ],
     "forms": [
       "promieniowanie jonizujące",
       "promieniowania jonizującego",
@@ -708,7 +807,11 @@
   {
     "id": "efekt-cieplarniany",
     "term": "Efekt cieplarniany",
-    "subjects": ["fizyka", "biologia", "chemia"],
+    "subjects": [
+      "fizyka",
+      "biologia",
+      "chemia"
+    ],
     "forms": [
       "efekt cieplarniany",
       "efektu cieplarnianego",
@@ -723,7 +826,9 @@
   {
     "id": "kolejnosc-dzialan",
     "term": "Kolejność działań",
-    "subjects": ["matematyka"],
+    "subjects": [
+      "matematyka"
+    ],
     "forms": [
       "kolejność działań",
       "kolejności działań",
@@ -737,7 +842,9 @@
   {
     "id": "nawias",
     "term": "Nawias",
-    "subjects": ["matematyka"],
+    "subjects": [
+      "matematyka"
+    ],
     "forms": [
       "nawias",
       "nawiasu",
@@ -755,7 +862,9 @@
   {
     "id": "ulamek",
     "term": "Ułamek",
-    "subjects": ["matematyka"],
+    "subjects": [
+      "matematyka"
+    ],
     "forms": [
       "ułamek",
       "ułamka",
@@ -773,7 +882,10 @@
   {
     "id": "potega",
     "term": "Potęga",
-    "subjects": ["matematyka", "fizyka"],
+    "subjects": [
+      "matematyka",
+      "fizyka"
+    ],
     "forms": [
       "potęga",
       "potęgi",
@@ -794,7 +906,9 @@
   {
     "id": "wykladnik",
     "term": "Wykładnik potęgi",
-    "subjects": ["matematyka"],
+    "subjects": [
+      "matematyka"
+    ],
     "forms": [
       "wykładnik potęgi",
       "wykładnika potęgi",
@@ -814,7 +928,9 @@
   {
     "id": "pierwiastek",
     "term": "Pierwiastek",
-    "subjects": ["matematyka"],
+    "subjects": [
+      "matematyka"
+    ],
     "forms": [
       "pierwiastek",
       "pierwiastka",
@@ -834,7 +950,11 @@
   {
     "id": "logarytm",
     "term": "Logarytm",
-    "subjects": ["matematyka", "fizyka", "chemia"],
+    "subjects": [
+      "matematyka",
+      "fizyka",
+      "chemia"
+    ],
     "forms": [
       "skala logarytmiczna",
       "skali logarytmicznej",
@@ -856,7 +976,9 @@
   {
     "id": "zmienna-matematyczna",
     "term": "Zmienna i niewiadoma",
-    "subjects": ["matematyka"],
+    "subjects": [
+      "matematyka"
+    ],
     "forms": [
       "zmienna",
       "zmiennej",
@@ -875,7 +997,9 @@
   {
     "id": "parametr",
     "term": "Parametr / współczynnik",
-    "subjects": ["matematyka"],
+    "subjects": [
+      "matematyka"
+    ],
     "forms": [
       "parametr",
       "parametru",
@@ -895,7 +1019,9 @@
   {
     "id": "funkcja",
     "term": "Funkcja",
-    "subjects": ["matematyka"],
+    "subjects": [
+      "matematyka"
+    ],
     "forms": [
       "funkcja liniowa",
       "funkcji liniowej",
@@ -915,7 +1041,9 @@
   {
     "id": "argument-funkcji",
     "term": "Argument funkcji",
-    "subjects": ["matematyka"],
+    "subjects": [
+      "matematyka"
+    ],
     "forms": [
       "argument",
       "argumentu",
@@ -934,7 +1062,9 @@
   {
     "id": "dziedzina",
     "term": "Dziedzina funkcji",
-    "subjects": ["matematyka"],
+    "subjects": [
+      "matematyka"
+    ],
     "forms": [
       "dziedzina",
       "dziedziny",
@@ -951,7 +1081,9 @@
   {
     "id": "zbior-wartosci",
     "term": "Zbiór wartości",
-    "subjects": ["matematyka"],
+    "subjects": [
+      "matematyka"
+    ],
     "forms": [
       "zbiór wartości",
       "zbioru wartości",
@@ -966,7 +1098,9 @@
   {
     "id": "miejsce-zerowe",
     "term": "Miejsce zerowe",
-    "subjects": ["matematyka"],
+    "subjects": [
+      "matematyka"
+    ],
     "forms": [
       "miejsce zerowe",
       "miejsca zerowego",
@@ -982,7 +1116,9 @@
   {
     "id": "monotonicznosc",
     "term": "Monotoniczność",
-    "subjects": ["matematyka"],
+    "subjects": [
+      "matematyka"
+    ],
     "forms": [
       "monotoniczność",
       "monotoniczności"
@@ -995,7 +1131,9 @@
   {
     "id": "wspolczynnik-kierunkowy",
     "term": "Współczynnik kierunkowy",
-    "subjects": ["matematyka"],
+    "subjects": [
+      "matematyka"
+    ],
     "forms": [
       "współczynnik kierunkowy",
       "współczynnika kierunkowego",
@@ -1010,7 +1148,9 @@
   {
     "id": "przedzial-liczbowy",
     "term": "Przedział liczbowy",
-    "subjects": ["matematyka"],
+    "subjects": [
+      "matematyka"
+    ],
     "forms": [
       "przedział domknięty",
       "przedziale domkniętym",
@@ -1032,7 +1172,9 @@
   {
     "id": "wartosc-bezwzgledna",
     "term": "Wartość bezwzględna",
-    "subjects": ["matematyka"],
+    "subjects": [
+      "matematyka"
+    ],
     "forms": [
       "wartość bezwzględna",
       "wartości bezwzględnej",
@@ -1046,7 +1188,10 @@
   {
     "id": "srednia-arytmetyczna",
     "term": "Średnia arytmetyczna",
-    "subjects": ["matematyka", "fizyka"],
+    "subjects": [
+      "matematyka",
+      "fizyka"
+    ],
     "forms": [
       "średnia arytmetyczna",
       "średniej arytmetycznej",
@@ -1061,7 +1206,9 @@
   {
     "id": "mediana",
     "term": "Mediana",
-    "subjects": ["matematyka"],
+    "subjects": [
+      "matematyka"
+    ],
     "forms": [
       "mediana",
       "mediany",
@@ -1077,7 +1224,11 @@
   {
     "id": "hipoteza",
     "term": "Hipoteza",
-    "subjects": ["biologia", "fizyka", "chemia"],
+    "subjects": [
+      "biologia",
+      "fizyka",
+      "chemia"
+    ],
     "forms": [
       "hipoteza",
       "hipotezy",
@@ -1092,7 +1243,11 @@
   {
     "id": "proba-kontrolna",
     "term": "Próba kontrolna",
-    "subjects": ["biologia", "fizyka", "chemia"],
+    "subjects": [
+      "biologia",
+      "fizyka",
+      "chemia"
+    ],
     "forms": [
       "próba kontrolna",
       "próby kontrolnej",
@@ -1107,7 +1262,10 @@
   {
     "id": "zmienna-badawcza",
     "term": "Zmienna w doświadczeniu",
-    "subjects": ["biologia", "fizyka"],
+    "subjects": [
+      "biologia",
+      "fizyka"
+    ],
     "forms": [
       "zmienna niezależna",
       "zmiennej niezależnej",
@@ -1127,7 +1285,9 @@
   {
     "id": "komorka",
     "term": "Komórka",
-    "subjects": ["biologia"],
+    "subjects": [
+      "biologia"
+    ],
     "forms": [
       "komórka",
       "komórki",
@@ -1146,7 +1306,9 @@
   {
     "id": "blona-komorkowa",
     "term": "Błona komórkowa",
-    "subjects": ["biologia"],
+    "subjects": [
+      "biologia"
+    ],
     "forms": [
       "błona komórkowa",
       "błony komórkowej",
@@ -1162,7 +1324,9 @@
   {
     "id": "mitochondrium",
     "term": "Mitochondrium",
-    "subjects": ["biologia"],
+    "subjects": [
+      "biologia"
+    ],
     "forms": [
       "mitochondrium",
       "mitochondria",
@@ -1177,7 +1341,9 @@
   {
     "id": "dna",
     "term": "DNA",
-    "subjects": ["biologia"],
+    "subjects": [
+      "biologia"
+    ],
     "forms": [
       "DNA"
     ],
@@ -1189,7 +1355,9 @@
   {
     "id": "gen",
     "term": "Gen",
-    "subjects": ["biologia"],
+    "subjects": [
+      "biologia"
+    ],
     "forms": [
       "gen",
       "genu",
@@ -1209,7 +1377,9 @@
   {
     "id": "allel",
     "term": "Allel",
-    "subjects": ["biologia"],
+    "subjects": [
+      "biologia"
+    ],
     "forms": [
       "allel",
       "allelu",
@@ -1228,7 +1398,9 @@
   {
     "id": "chromosom",
     "term": "Chromosom",
-    "subjects": ["biologia"],
+    "subjects": [
+      "biologia"
+    ],
     "forms": [
       "chromosom",
       "chromosomu",
@@ -1248,7 +1420,9 @@
   {
     "id": "genotyp-i-fenotyp",
     "term": "Genotyp i fenotyp",
-    "subjects": ["biologia"],
+    "subjects": [
+      "biologia"
+    ],
     "forms": [
       "genotyp",
       "genotypu",
@@ -1272,7 +1446,9 @@
   {
     "id": "poziom-troficzny",
     "term": "Poziom troficzny (producenci, konsumenci, destruenci)",
-    "subjects": ["biologia"],
+    "subjects": [
+      "biologia"
+    ],
     "forms": [
       "poziom troficzny",
       "poziomu troficznego",
@@ -1325,7 +1501,9 @@
   {
     "id": "tkanka",
     "term": "Tkanka",
-    "subjects": ["biologia"],
+    "subjects": [
+      "biologia"
+    ],
     "forms": [
       "tkanka",
       "tkanki",
@@ -1344,7 +1522,10 @@
   {
     "id": "enzym",
     "term": "Enzym",
-    "subjects": ["biologia", "chemia"],
+    "subjects": [
+      "biologia",
+      "chemia"
+    ],
     "forms": [
       "enzym",
       "enzymu",
@@ -1362,7 +1543,9 @@
   {
     "id": "oddychanie-komorkowe",
     "term": "Oddychanie komórkowe",
-    "subjects": ["biologia"],
+    "subjects": [
+      "biologia"
+    ],
     "forms": [
       "oddychanie komórkowe",
       "oddychania komórkowego",
@@ -1377,7 +1560,9 @@
   {
     "id": "homeostaza",
     "term": "Homeostaza",
-    "subjects": ["biologia"],
+    "subjects": [
+      "biologia"
+    ],
     "forms": [
       "homeostaza",
       "homeostazy",
@@ -1393,7 +1578,9 @@
   {
     "id": "hormon",
     "term": "Hormon",
-    "subjects": ["biologia"],
+    "subjects": [
+      "biologia"
+    ],
     "forms": [
       "hormon",
       "hormonu",
@@ -1411,7 +1598,9 @@
   {
     "id": "luk-odruchowy",
     "term": "Łuk odruchowy",
-    "subjects": ["biologia"],
+    "subjects": [
+      "biologia"
+    ],
     "forms": [
       "łuk odruchowy",
       "łuku odruchowego",
@@ -1426,7 +1615,9 @@
   {
     "id": "szczepionka",
     "term": "Szczepionka",
-    "subjects": ["biologia"],
+    "subjects": [
+      "biologia"
+    ],
     "forms": [
       "szczepionka",
       "szczepionki",
@@ -1445,7 +1636,9 @@
   {
     "id": "alergen",
     "term": "Alergen",
-    "subjects": ["biologia"],
+    "subjects": [
+      "biologia"
+    ],
     "forms": [
       "alergen",
       "alergenu",
@@ -1462,7 +1655,9 @@
   {
     "id": "mutacja",
     "term": "Mutacja",
-    "subjects": ["biologia"],
+    "subjects": [
+      "biologia"
+    ],
     "forms": [
       "mutacja",
       "mutacji",
@@ -1479,7 +1674,9 @@
   {
     "id": "dobor-naturalny",
     "term": "Dobór naturalny",
-    "subjects": ["biologia"],
+    "subjects": [
+      "biologia"
+    ],
     "forms": [
       "dobór naturalny",
       "doboru naturalnego",
@@ -1494,7 +1691,9 @@
   {
     "id": "pula-genowa",
     "term": "Pula genowa",
-    "subjects": ["biologia"],
+    "subjects": [
+      "biologia"
+    ],
     "forms": [
       "pula genowa",
       "puli genowej",
@@ -1508,7 +1707,9 @@
   {
     "id": "antybiotyk",
     "term": "Antybiotyk",
-    "subjects": ["biologia"],
+    "subjects": [
+      "biologia"
+    ],
     "forms": [
       "antybiotyk",
       "antybiotyku",
@@ -1525,7 +1726,9 @@
   {
     "id": "lekoopornosc",
     "term": "Lekooporność",
-    "subjects": ["biologia"],
+    "subjects": [
+      "biologia"
+    ],
     "forms": [
       "lekooporność",
       "lekooporności",
@@ -1543,7 +1746,9 @@
   {
     "id": "synapsa",
     "term": "Synapsa",
-    "subjects": ["biologia"],
+    "subjects": [
+      "biologia"
+    ],
     "forms": [
       "szczelina synaptyczna",
       "szczeliny synaptycznej",
@@ -1564,7 +1769,9 @@
   {
     "id": "neuroprzekaznik",
     "term": "Neuroprzekaźnik",
-    "subjects": ["biologia"],
+    "subjects": [
+      "biologia"
+    ],
     "forms": [
       "neuroprzekaźnik",
       "neuroprzekaźnika",
@@ -1581,7 +1788,9 @@
   {
     "id": "sprzezenie-zwrotne-ujemne",
     "term": "Sprzężenie zwrotne ujemne",
-    "subjects": ["biologia"],
+    "subjects": [
+      "biologia"
+    ],
     "forms": [
       "sprzężenie zwrotne ujemne",
       "sprzężenia zwrotnego ujemnego",
@@ -1598,7 +1807,11 @@
   {
     "id": "jon",
     "term": "Jon (kation i anion)",
-    "subjects": ["chemia", "fizyka", "biologia"],
+    "subjects": [
+      "chemia",
+      "fizyka",
+      "biologia"
+    ],
     "forms": [
       "jon",
       "jonu",
@@ -1634,7 +1847,10 @@
   {
     "id": "izotop",
     "term": "Izotop",
-    "subjects": ["chemia", "fizyka"],
+    "subjects": [
+      "chemia",
+      "fizyka"
+    ],
     "forms": [
       "izotop",
       "izotopu",
@@ -1654,7 +1870,11 @@
   {
     "id": "wiazanie-chemiczne",
     "term": "Wiązanie chemiczne (kowalencyjne i jonowe)",
-    "subjects": ["chemia", "biologia", "fizyka"],
+    "subjects": [
+      "chemia",
+      "biologia",
+      "fizyka"
+    ],
     "forms": [
       "wiązanie chemiczne",
       "wiązania chemicznego",
@@ -1690,7 +1910,9 @@
   {
     "id": "krysztal-jonowy",
     "term": "Kryształ jonowy",
-    "subjects": ["chemia"],
+    "subjects": [
+      "chemia"
+    ],
     "forms": [
       "kryształ jonowy",
       "kryształu jonowego",
@@ -1714,7 +1936,9 @@
   {
     "id": "wartosciowosc",
     "term": "Wartościowość",
-    "subjects": ["chemia"],
+    "subjects": [
+      "chemia"
+    ],
     "forms": [
       "zmienna wartościowość",
       "zmiennej wartościowości",
@@ -1738,7 +1962,9 @@
   {
     "id": "elektroujemnosc",
     "term": "Elektroujemność",
-    "subjects": ["chemia"],
+    "subjects": [
+      "chemia"
+    ],
     "forms": [
       "elektroujemność",
       "elektroujemności",
@@ -1753,7 +1979,10 @@
   {
     "id": "dipol",
     "term": "Dipol elektryczny",
-    "subjects": ["chemia", "fizyka"],
+    "subjects": [
+      "chemia",
+      "fizyka"
+    ],
     "forms": [
       "dipol elektryczny",
       "dipolu elektrycznego",
@@ -1777,7 +2006,10 @@
   {
     "id": "stezenie-procentowe",
     "term": "Stężenie procentowe",
-    "subjects": ["chemia", "matematyka"],
+    "subjects": [
+      "chemia",
+      "matematyka"
+    ],
     "forms": [
       "stężenie procentowe",
       "stężenia procentowego",
@@ -1795,7 +2027,10 @@
   {
     "id": "dysocjacja-elektrolityczna",
     "term": "Dysocjacja elektrolityczna (i elektrolit)",
-    "subjects": ["chemia", "fizyka"],
+    "subjects": [
+      "chemia",
+      "fizyka"
+    ],
     "forms": [
       "dysocjacja elektrolityczna",
       "dysocjacji elektrolitycznej",
@@ -1823,7 +2058,10 @@
   {
     "id": "skala-ph",
     "term": "Skala pH (odczyn roztworu)",
-    "subjects": ["chemia", "biologia"],
+    "subjects": [
+      "chemia",
+      "biologia"
+    ],
     "forms": [
       "skala pH",
       "skali pH",
@@ -1844,7 +2082,9 @@
   {
     "id": "ped",
     "term": "Pęd (ang. momentum)",
-    "subjects": ["fizyka"],
+    "subjects": [
+      "fizyka"
+    ],
     "forms": [
       "pęd",
       "pędu",
@@ -1861,7 +2101,9 @@
   {
     "id": "sila-dosrodkowa",
     "term": "Siła dośrodkowa (ang. centripetal force)",
-    "subjects": ["fizyka"],
+    "subjects": [
+      "fizyka"
+    ],
     "forms": [
       "siła dośrodkowa",
       "siły dośrodkowej",
@@ -1878,7 +2120,9 @@
   {
     "id": "niewazkosc",
     "term": "Nieważkość (ang. weightlessness)",
-    "subjects": ["fizyka"],
+    "subjects": [
+      "fizyka"
+    ],
     "forms": [
       "nieważkość",
       "nieważkości",
@@ -1895,7 +2139,9 @@
   {
     "id": "klatka-faradaya",
     "term": "Klatka Faradaya (ang. Faraday cage)",
-    "subjects": ["fizyka"],
+    "subjects": [
+      "fizyka"
+    ],
     "forms": [
       "klatka Faradaya",
       "klatki Faradaya",
@@ -1912,7 +2158,9 @@
   {
     "id": "sila-lorentza",
     "term": "Siła Lorentza (ang. Lorentz force)",
-    "subjects": ["fizyka"],
+    "subjects": [
+      "fizyka"
+    ],
     "forms": [
       "siła Lorentza",
       "siły Lorentza",
@@ -1929,7 +2177,9 @@
   {
     "id": "polaryzacja-swiatla",
     "term": "Polaryzacja światła (ang. polarization)",
-    "subjects": ["fizyka"],
+    "subjects": [
+      "fizyka"
+    ],
     "forms": [
       "polaryzacja",
       "polaryzacji",
@@ -1950,7 +2200,9 @@
   {
     "id": "interferencja",
     "term": "Interferencja i dyfrakcja (ang. interference & diffraction)",
-    "subjects": ["fizyka"],
+    "subjects": [
+      "fizyka"
+    ],
     "forms": [
       "interferencja",
       "interferencji",
@@ -1970,7 +2222,9 @@
   {
     "id": "zjawisko-fotoelektryczne",
     "term": "Zjawisko fotoelektryczne (ang. photoelectric effect)",
-    "subjects": ["fizyka"],
+    "subjects": [
+      "fizyka"
+    ],
     "forms": [
       "zjawisko fotoelektryczne",
       "zjawiska fotoelektrycznego",
@@ -1987,7 +2241,9 @@
   {
     "id": "dylatacja-czasu",
     "term": "Dylatacja czasu (ang. time dilation)",
-    "subjects": ["fizyka"],
+    "subjects": [
+      "fizyka"
+    ],
     "forms": [
       "dylatacja czasu",
       "dylatacji czasu",
@@ -2003,7 +2259,10 @@
   {
     "id": "grupa-funkcyjna",
     "term": "Grupa funkcyjna",
-    "subjects": ["chemia", "biologia"],
+    "subjects": [
+      "chemia",
+      "biologia"
+    ],
     "forms": [
       "grupa funkcyjna",
       "grupy funkcyjnej",
@@ -2012,18 +2271,63 @@
       "grupą funkcyjną",
       "grupy funkcyjne",
       "grup funkcyjnych",
-      "grupami funkcyjnymi"
+      "grupami funkcyjnymi",
+      "grupa aminowa",
+      "grupy aminowej",
+      "grupie aminowej",
+      "grupę aminową",
+      "grupą aminową",
+      "grupy aminowe",
+      "grup aminowych",
+      "grupa karboksylowa",
+      "grupy karboksylowej",
+      "grupie karboksylowej",
+      "grupę karboksylową",
+      "grupą karboksylową",
+      "grupy karboksylowe",
+      "grup karboksylowych",
+      "grupa hydroksylowa",
+      "grupy hydroksylowej",
+      "grupie hydroksylowej",
+      "grupę hydroksylową",
+      "grupą hydroksylową",
+      "grupy hydroksylowe",
+      "grup hydroksylowych",
+      "grupa karbonylowa",
+      "grupy karbonylowej",
+      "grupie karbonylowej",
+      "grupę karbonylową",
+      "grupą karbonylową",
+      "grupy karbonylowe",
+      "grup karbonylowych",
+      "grupa aldehydowa",
+      "grupy aldehydowej",
+      "grupie aldehydowej",
+      "grupę aldehydową",
+      "grupą aldehydową",
+      "grupa ketonowa",
+      "grupy ketonowej",
+      "grupie ketonowej",
+      "grupę ketonową",
+      "grupą ketonową",
+      "grupa estrowa",
+      "grupy estrowej",
+      "grupie estrowej",
+      "grupę estrową",
+      "grupą estrową"
     ],
     "short": "Charakterystyczny atom lub mały zestaw atomów dołączony do szkieletu węglowego, który decyduje o właściwościach chemicznych i przynależności związku organicznego do danej klasy.",
     "deep": "Sam łańcuch atomów węgla i wodoru jest jak gładki, mało reaktywny drut. Dopiero przypięta do niego grupa funkcyjna – na przykład –OH (hydroksylowa w alkoholach) albo –COOH (karboksylowa w kwasach) – działa jak aktywny uchwyt. To ona decyduje, czy cząsteczka rozpuści się w wodzie, jak będzie pachnieć, czy wykaże odczyn kwasowy i w jakie reakcje wejdzie.",
     "example": "Ten sam dwuwęglowy szkielet z grupą –OH daje etanol, a po zamianie końca na grupę –COOH staje się kwasem octowym.",
-    "lessonHref": "/lekcja/pp2027-lo-2-chemia-podstawowy/grupy-funkcyjne-i-klasy-zwiazkow",
+    "lessonHref": "/lekcja/pp2026-lo-2-chemia-podstawowy/grupy-funkcyjne-i-klasy-zwiazkow",
     "lessonTitle": "Grupy funkcyjne i klasy związków: jak rozpoznać charakter cząsteczki na pierwszy rzut oka?"
   },
   {
     "id": "izomer-konstytucyjny",
     "term": "Izomer konstytucyjny",
-    "subjects": ["chemia"],
+    "subjects": [
+      "chemia"
+    ],
     "forms": [
       "izomer",
       "izomeru",
@@ -2046,7 +2350,11 @@
   {
     "id": "wiazanie-wodorowe",
     "term": "Wiązanie wodorowe",
-    "subjects": ["chemia", "biologia", "fizyka"],
+    "subjects": [
+      "chemia",
+      "biologia",
+      "fizyka"
+    ],
     "forms": [
       "wiązanie wodorowe",
       "wiązania wodorowego",
@@ -2065,7 +2373,10 @@
   {
     "id": "polimer-i-monomer",
     "term": "Polimer, monomer i mer",
-    "subjects": ["chemia", "biologia"],
+    "subjects": [
+      "chemia",
+      "biologia"
+    ],
     "forms": [
       "polimer",
       "polimeru",
@@ -2088,7 +2399,10 @@
   {
     "id": "surfaktant-i-micela",
     "term": "Surfaktant (substancja powierzchniowo czynna) i micela",
-    "subjects": ["chemia", "biologia"],
+    "subjects": [
+      "chemia",
+      "biologia"
+    ],
     "forms": [
       "surfaktant",
       "surfaktantu",
@@ -2111,7 +2425,10 @@
   {
     "id": "osmoza-i-plazmoliza",
     "term": "Osmoza i plazmoliza",
-    "subjects": ["biologia", "chemia"],
+    "subjects": [
+      "biologia",
+      "chemia"
+    ],
     "forms": [
       "osmoza",
       "osmozy",
@@ -2135,7 +2452,10 @@
   {
     "id": "atp",
     "term": "ATP (adenozynotrifosforan)",
-    "subjects": ["biologia", "chemia"],
+    "subjects": [
+      "biologia",
+      "chemia"
+    ],
     "forms": [
       "ATP",
       "adenozynotrifosforan",
@@ -2150,7 +2470,9 @@
   {
     "id": "mikrobiota-jelitowa",
     "term": "Mikrobiota jelitowa (i probiotyki / prebiotyki)",
-    "subjects": ["biologia"],
+    "subjects": [
+      "biologia"
+    ],
     "forms": [
       "mikrobiota",
       "mikrobioty",
@@ -2173,7 +2495,9 @@
   {
     "id": "wazopresyna-adh",
     "term": "Wazopresyna (ADH) i aldosteron",
-    "subjects": ["biologia"],
+    "subjects": [
+      "biologia"
+    ],
     "forms": [
       "wazopresyna",
       "wazopresyny",
@@ -2192,7 +2516,10 @@
   {
     "id": "bioremediacja",
     "term": "Bioremediacja",
-    "subjects": ["biologia", "chemia"],
+    "subjects": [
+      "biologia",
+      "chemia"
+    ],
     "forms": [
       "bioremediacja",
       "bioremediacji",
@@ -2208,7 +2535,10 @@
   {
     "id": "parabola-i-wierzcholek",
     "term": "Parabola i wierzchołek funkcji kwadratowej",
-    "subjects": ["matematyka", "fizyka"],
+    "subjects": [
+      "matematyka",
+      "fizyka"
+    ],
     "forms": [
       "parabola",
       "paraboli",
@@ -2228,7 +2558,9 @@
   {
     "id": "ciag-arytmetyczny-i-geometryczny",
     "term": "Ciąg arytmetyczny i ciąg geometryczny",
-    "subjects": ["matematyka"],
+    "subjects": [
+      "matematyka"
+    ],
     "forms": [
       "ciąg arytmetyczny",
       "ciągu arytmetycznego",
@@ -2246,7 +2578,9 @@
   {
     "id": "prawdopodobienstwo-klasyczne",
     "term": "Prawdopodobieństwo klasyczne",
-    "subjects": ["matematyka"],
+    "subjects": [
+      "matematyka"
+    ],
     "forms": [
       "prawdopodobieństwo",
       "prawdopodobieństwa",
@@ -2264,7 +2598,9 @@
   {
     "id": "wzory-vieta",
     "term": "Wzory Viète'a",
-    "subjects": ["matematyka"],
+    "subjects": [
+      "matematyka"
+    ],
     "forms": [
       "wzory Viète'a",
       "wzorów Viète'a",
@@ -2280,7 +2616,9 @@
   {
     "id": "twierdzenie-bezouta",
     "term": "Twierdzenie Bézouta",
-    "subjects": ["matematyka"],
+    "subjects": [
+      "matematyka"
+    ],
     "forms": [
       "twierdzenie Bézouta",
       "twierdzenia Bézouta",
@@ -2295,7 +2633,10 @@
   {
     "id": "radian",
     "term": "Radian (miara łukowa kąta)",
-    "subjects": ["matematyka", "fizyka"],
+    "subjects": [
+      "matematyka",
+      "fizyka"
+    ],
     "forms": [
       "radian",
       "radiana",
@@ -2316,7 +2657,9 @@
   {
     "id": "granica-ciagu-i-funkcji",
     "term": "Granica ciągu i granica funkcji",
-    "subjects": ["matematyka"],
+    "subjects": [
+      "matematyka"
+    ],
     "forms": [
       "granica ciągu",
       "granicy ciągu",
@@ -2336,7 +2679,9 @@
   {
     "id": "szereg-geometryczny",
     "term": "Szereg geometryczny",
-    "subjects": ["matematyka"],
+    "subjects": [
+      "matematyka"
+    ],
     "forms": [
       "szereg geometryczny",
       "szeregu geometrycznego",
@@ -2352,7 +2697,10 @@
   {
     "id": "pochodna-funkcji",
     "term": "Pochodna funkcji",
-    "subjects": ["matematyka", "fizyka"],
+    "subjects": [
+      "matematyka",
+      "fizyka"
+    ],
     "forms": [
       "pochodna funkcji",
       "pochodnej funkcji",
@@ -2372,7 +2720,9 @@
   {
     "id": "prawdopodobienstwo-warunkowe-i-bayes",
     "term": "Prawdopodobieństwo warunkowe i reguła Bayesa",
-    "subjects": ["matematyka"],
+    "subjects": [
+      "matematyka"
+    ],
     "forms": [
       "prawdopodobieństwo warunkowe",
       "prawdopodobieństwa warunkowego",
@@ -2393,7 +2743,9 @@
   {
     "id": "symbol-newtona",
     "term": "Symbol Newtona",
-    "subjects": ["matematyka"],
+    "subjects": [
+      "matematyka"
+    ],
     "forms": [
       "symbol Newtona",
       "symbolu Newtona",
@@ -2404,5 +2756,614 @@
     "example": "Z 5 smaków lodów można wybrać 2 różne smaki na 5! / (2! · 3!) = 10 sposobów.",
     "lessonHref": "/lekcja/pp2027-lo-4-matematyka-rozszerzony/kombinatoryka-strategie-zliczania-i-symbol-newtona",
     "lessonTitle": "Kombinatoryczne strategie zliczania: permutacje, wariacje, kombinacje i symbol Newtona"
+  },
+  {
+    "id": "zwiazek-dwufunkcyjny",
+    "term": "Związek dwufunkcyjny",
+    "subjects": [
+      "chemia",
+      "biologia"
+    ],
+    "forms": [
+      "związek dwufunkcyjny",
+      "związku dwufunkcyjnego",
+      "związki dwufunkcyjne",
+      "związków dwufunkcyjnych",
+      "dwufunkcyjny",
+      "dwufunkcyjna",
+      "dwufunkcyjne",
+      "dwufunkcyjnych"
+    ],
+    "short": "Związek organiczny, który w jednej cząsteczce ma dwie różne grupy funkcyjne – dzięki temu może pełnić dwie różne role chemiczne naraz.",
+    "deep": "Słowo „dwufunkcyjny” oznacza dwie różne grupy atomów przyłączone do tego samego szkieletu węglowego, a nie dwie osobne cząsteczki. Każda z tych grup reaguje na swój sposób. Na przykład w aminokwasie grupa aminowa (–NH₂) zachowuje się jak zasada, a grupa karboksylowa (–COOH) jak kwas.",
+    "example": "Glicyna i inne aminokwasy białkowe są związkami dwufunkcyjnymi, ponieważ w jednej cząsteczce łączą grupę aminową i karboksylową.",
+    "lessonHref": "/lekcja/pp2026-lo-3-chemia-podstawowy/alfa-aminokwasy-i-jony-obojnacze",
+    "lessonTitle": "α-Aminokwasy i jony obojnacze: dlaczego cegiełki białek zachowują się jak sole?"
+  },
+  {
+    "id": "amfoterycznosc",
+    "term": "Amfoteryczność",
+    "subjects": [
+      "chemia",
+      "biologia"
+    ],
+    "forms": [
+      "amfoteryczność",
+      "amfoteryczności",
+      "amfoteryczny",
+      "amfoteryczna",
+      "amfoteryczne",
+      "amfoterycznych",
+      "charakter amfoteryczny"
+    ],
+    "short": "Zdolność jednej substancji do reagowania zarówno z mocnymi kwasami (jak zasada), jak i z mocnymi zasadami (jak kwas).",
+    "deep": "Substancja amfoteryczna nie jest jednocześnie kwaśna i zasadowa w oderwaniu od otoczenia – jej zachowanie zależy od tego, z jakim odczynnikiem reaguje. Wobec mocnego kwasu zachowuje się jak zasada, a wobec mocnej zasady zachowuje się jak kwas.",
+    "example": "Charakter amfoteryczny wykazują m.in. wodorotlenek glinu Al(OH)₃ oraz wszystkie aminokwasy budujące białka.",
+    "lessonHref": "/lekcja/pp2026-lo-3-chemia-podstawowy/alfa-aminokwasy-i-jony-obojnacze",
+    "lessonTitle": "α-Aminokwasy i jony obojnacze: dlaczego cegiełki białek zachowują się jak sole?"
+  },
+  {
+    "id": "hydroliza",
+    "term": "Hydroliza",
+    "subjects": [
+      "chemia",
+      "biologia"
+    ],
+    "forms": [
+      "hydroliza",
+      "hydrolizy",
+      "hydrolizie",
+      "hydrolizę",
+      "hydrolizą",
+      "hydrolizować",
+      "hydrolizuje"
+    ],
+    "short": "Reakcja rozkładu wiązań chemicznych w cząsteczce przy udziale wody, w której cząsteczka rozpada się na mniejsze fragmenty.",
+    "deep": "Nazwa pochodzi z greki: hydro oznacza wodę, a lysis oznacza rozpad lub rozrywanie. W chemii nieorganicznej hydroliza soli wyjaśnia, dlaczego roztwory niektórych soli nie są obojętne. W biologii i chemii organicznej hydroliza pozwala rozkładać białka na aminokwasy, tłuszcze na glicerol i kwasy tłuszczowe oraz wielocukry na cukry proste.",
+    "example": "Podczas trawienia pokarmu enzymy przyspieszają hydrolizę skrobi do glukozy i białek do aminokwasów.",
+    "lessonHref": "/lekcja/pp2026-lo-3-chemia-podstawowy/wiazanie-peptydowe-dipeptydy-i-hydroliza-peptydow",
+    "lessonTitle": "Wiązanie peptydowe, dipeptydy i hydroliza peptydów"
+  },
+  {
+    "id": "kondensacja-chemiczna",
+    "term": "Reakcja kondensacji",
+    "subjects": [
+      "chemia",
+      "biologia"
+    ],
+    "forms": [
+      "kondensacja",
+      "kondensacji",
+      "kondensację",
+      "kondensacją",
+      "reakcja kondensacji",
+      "reakcji kondensacji",
+      "polimeryzacja kondensacyjna",
+      "polimer kondensacyjny",
+      "polimery kondensacyjne"
+    ],
+    "short": "Reakcja łączenia dwóch lub więcej cząsteczek w większą cząsteczkę, której towarzyszy odłączenie małego produktu ubocznego – najczęściej wody.",
+    "deep": "W odróżnieniu od addycji, gdzie z dwóch cząsteczek powstaje tylko jeden produkt bez żadnych strat, w kondensacji obok głównego związku zawsze odpada niewielka drobina, zwykle cząsteczka H₂O. To właśnie w reakcji kondensacji komórki budują białka z aminokwasów, a przemysł wytwarza tworzywa takie jak nylon czy poliester.",
+    "example": "Połączenie dwóch aminokwasów w dipeptyd to reakcja kondensacji, w której odłącza się jedna cząsteczka wody.",
+    "lessonHref": "/lekcja/pp2026-lo-3-chemia-podstawowy/wiazanie-peptydowe-dipeptydy-i-hydroliza-peptydow",
+    "lessonTitle": "Wiązanie peptydowe, dipeptydy i hydroliza peptydów"
+  },
+  {
+    "id": "orbital-atomowy",
+    "term": "Orbital atomowy",
+    "subjects": [
+      "chemia",
+      "fizyka"
+    ],
+    "forms": [
+      "orbital",
+      "orbitalu",
+      "orbitalem",
+      "orbitale",
+      "orbitali",
+      "orbitalach",
+      "podpowłoka",
+      "podpowłoki",
+      "podpowłoce",
+      "podpowłokę"
+    ],
+    "short": "Obszar przestrzeni wokół jądra atomowego, w którym prawdopodobieństwo znalezienia elektronu jest największe (zwykle powyżej 90%).",
+    "deep": "Elektron w atomie nie porusza się po płaskim okręgu jak planeta wokół Słońca. Tworzy wokół jądra trójwymiarowy obszar obecności, nazywany orbitalem. Podpowłoka s składa się z jednego kulistego orbitalu, a podpowłoka p ma trzy orbitale o kształcie wydłużonych ósemek ustawione wzdłuż trzech osi przestrzeni. Każdy orbital mieści maksymalnie dwa elektrony.",
+    "example": "Konfiguracja 1s² 2s² 2p² węgla opisuje rozmieszczenie sześciu elektronów w kolejnych podpowłokach i orbitalach.",
+    "lessonHref": "/lekcja/pp2026-lo-1-chemia-podstawowy/bloki-s-p-wiazania-sigma-pi-i-alotropia",
+    "lessonTitle": "Bloki s i p, wiązania σ i π oraz odmiany alotropowe węgla"
+  },
+  {
+    "id": "katalizator",
+    "term": "Katalizator",
+    "subjects": [
+      "chemia",
+      "biologia"
+    ],
+    "forms": [
+      "katalizator",
+      "katalizatora",
+      "katalizatorem",
+      "katalizatory",
+      "katalizatorów",
+      "kataliza",
+      "katalizy",
+      "katalizie"
+    ],
+    "short": "Substancja, która przyspiesza reakcję chemiczną, obniżając jej energię aktywacji, lecz sama nie zużywa się w całym procesie.",
+    "deep": "Katalizator otwiera dla cząsteczek reagentów inną, łatwiejszą ścieżkę przemiany o niższej barierze energetycznej (energii aktywacji). Nie zmienia przy tym efektu energetycznego całej reakcji (ΔH) ani końcowego stanu równowagi. W organizmach żywych rolę bardzo wyspecjalizowanych katalizatorów pełnią enzymy.",
+    "example": "W katalizatorze samochodowym metale takie jak platyna przyspieszają zamianę szkodliwego tlenku węgla(II) w dwutlenek węgla.",
+    "lessonHref": "/lekcja/pp2026-lo-1-chemia-podstawowy/szybkosc-reakcji-energia-aktywacji-i-katalizator",
+    "lessonTitle": "Szybkość reakcji, energia aktywacji i działanie katalizatora"
+  },
+  {
+    "id": "entalpia",
+    "term": "Entalpia",
+    "subjects": [
+      "chemia",
+      "fizyka"
+    ],
+    "forms": [
+      "entalpia",
+      "entalpii",
+      "entalpię",
+      "entalpią",
+      "zmiana entalpii"
+    ],
+    "short": "Miara energii cieplnej wymienianej przez układ chemiczny z otoczeniem podczas reakcji prowadzonej pod stałym ciśnieniem.",
+    "deep": "W praktyce laboratoryjnej mierzymy zmianę entalpii (ΔH), czyli różnicę energii produktów i substratów. Jeśli reakcja oddaje ciepło do otoczenia (jest egzoenergetyczna), energia układu spada i ΔH < 0. Jeśli reakcja pobiera ciepło z otoczenia (jest endoenergetyczna), energia układu rośnie i ΔH > 0.",
+    "example": "Spalanie węgla i gazu ziemnego uwalnia ciepło, dlatego ich zmiana entalpii ΔH ma wartość ujemną.",
+    "lessonHref": "/lekcja/pp2026-lo-1-chemia-podstawowy/entalpia-i-efekty-energetyczne-reakcji",
+    "lessonTitle": "Entalpia i efekty energetyczne reakcji chemicznych"
+  },
+  {
+    "id": "alotropia",
+    "term": "Alotropia",
+    "subjects": [
+      "chemia",
+      "fizyka"
+    ],
+    "forms": [
+      "alotropia",
+      "alotropii",
+      "alotropię",
+      "alotropią",
+      "alotropowy",
+      "alotropowa",
+      "alotropowe",
+      "odmiana alotropowa",
+      "odmiany alotropowe"
+    ],
+    "short": "Występowanie tego samego pierwiastka chemicznego w tym samym stanie skupienia w kilku postaciach różniących się sposobem połączenia atomów.",
+    "deep": "Różne ułożenie identycznych atomów w przestrzeni lub inna liczba atomów w cząsteczce prowadzą do zupełnie innych właściwości fizycznych, a czasem także chemicznych. Nie należy mylić alotropii z izotopami – izotopy różnią się budową jądra atomowego, a odmiany alotropowe różnią się architekturą wiązań między atomami.",
+    "example": "Diament, grafit, grafen i fullereny są odmianami alotropowymi tego samego pierwiastka: węgla.",
+    "lessonHref": "/lekcja/pp2026-lo-1-chemia-podstawowy/bloki-s-p-wiazania-sigma-pi-i-alotropia",
+    "lessonTitle": "Bloki s i p, wiązania σ i π oraz odmiany alotropowe węgla"
+  },
+  {
+    "id": "addycja-substytucja-eliminacja",
+    "term": "Addycja, substytucja i eliminacja",
+    "subjects": [
+      "chemia"
+    ],
+    "forms": [
+      "addycja",
+      "addycji",
+      "addycję",
+      "addycją",
+      "substytucja",
+      "substytucji",
+      "substytucję",
+      "substytucją",
+      "eliminacja",
+      "eliminacji",
+      "eliminację",
+      "eliminacją"
+    ],
+    "short": "Trzy główne typy reakcji organicznych opisujące, czy do cząsteczki przyłączamy nowe atomy (addycja), podmieniamy je (substytucja), czy usuwamy (eliminacja).",
+    "deep": "W addycji pęka słabsze wiązanie wielokrotne (np. C=C) i do obu węgli dołączają się nowe atomy bez produktów ubocznych. W substytucji jeden atom lub grupa atomów zostaje zastąpiona inną. W eliminacji z cząsteczki usuwamy małe atomy lub grupę atomów (np. H₂O), dzięki czemu powstaje wiązanie wielokrotne.",
+    "example": "Chlorowanie metanu to substytucja, przyłączenie bromu do etenu to addycja, a odłączenie wody od etanolu do etenu to eliminacja.",
+    "lessonHref": "/lekcja/pp2026-lo-2-chemia-podstawowy/typy-reakcji-organicznych-i-substytucja-alkanow",
+    "lessonTitle": "Typy reakcji organicznych i substytucja rodnikowa alkanów"
+  },
+  {
+    "id": "wiazanie-peptydowe",
+    "term": "Wiązanie peptydowe",
+    "subjects": [
+      "chemia",
+      "biologia"
+    ],
+    "forms": [
+      "wiązanie peptydowe",
+      "wiązania peptydowego",
+      "wiązaniu peptydowym",
+      "wiązaniem peptydowym",
+      "wiązania peptydowe",
+      "wiązań peptydowych"
+    ],
+    "short": "Silne wiązanie kowalencyjne (–CO–NH–) łączące dwa kolejne aminokwasy w peptydzie lub łańcuchu białka.",
+    "deep": "Wiązanie peptydowe powstaje podczas kondensacji, gdy grupa karboksylowa (–COOH) jednego aminokwasu łączy się z grupą aminową (–NH₂) drugiego aminokwasu przy odłączeniu cząsteczki wody. Powtarzanie tego samego wiązania pozwala komórkom układać setki aminokwasów w precyzyjną kolejność tworzącą białko.",
+    "example": "W cząsteczce dipeptydu powstałego z dwóch cząsteczek glicyny znajduje się dokładnie jedno wiązanie peptydowe.",
+    "lessonHref": "/lekcja/pp2026-lo-3-chemia-podstawowy/wiazanie-peptydowe-dipeptydy-i-hydroliza-peptydow",
+    "lessonTitle": "Wiązanie peptydowe, dipeptydy i hydroliza peptydów"
+  },
+  {
+    "id": "denaturacja-bialka",
+    "term": "Denaturacja białka",
+    "subjects": [
+      "chemia",
+      "biologia"
+    ],
+    "forms": [
+      "denaturacja",
+      "denaturacji",
+      "denaturację",
+      "denaturacją",
+      "zdenaturowany",
+      "zdenaturowane",
+      "zdenaturowana"
+    ],
+    "short": "Nieodwracalne zniszczenie przestrzennego kształtu białka (struktur II-, III- i IV-rzędowej) przy zachowaniu wiązań peptydowych w samym łańcuchu.",
+    "deep": "Białko działa prawidłowo tylko wtedy, gdy jego łańcuch jest zwinięty w ściśle określony kształt przestrzenny. Wysoka temperatura, mocne kwasy, stężony alkohol lub sole metali ciężkich zrywają słabe oddziaływania utrzymujące to zwinięcie. Łańcuch rozwija się i splątuje, więc białko traci swoją funkcję biologiczną, choć kolejność aminokwasów pozostaje bez zmian.",
+    "example": "Ścięcie białka jaja kurzego podczas smażenia na patelni to codzienny przykład denaturacji termicznej.",
+    "lessonHref": "/lekcja/pp2026-lo-3-chemia-podstawowy/bialka-denaturacja-i-reakcje-charakterystyczne",
+    "lessonTitle": "Białka: budowa, denaturacja i reakcje charakterystyczne"
+  },
+  {
+    "id": "hydrofilowy-i-hydrofobowy",
+    "term": "Hydrofilowy i hydrofobowy",
+    "subjects": [
+      "biologia",
+      "chemia"
+    ],
+    "forms": [
+      "hydrofilowy",
+      "hydrofilowa",
+      "hydrofilowe",
+      "hydrofilowych",
+      "hydrofobowy",
+      "hydrofobowa",
+      "hydrofobowe",
+      "hydrofobowych",
+      "amfipatyczny",
+      "amfipatyczna",
+      "amfipatyczne"
+    ],
+    "short": "Określenia opisujące stosunek cząsteczki do wody: hydrofilowy oznacza dobrze oddziałujący z wodą, a hydrofobowy – odpychający wodę i nierozpuszczalny w niej.",
+    "deep": "Cząsteczki polarne lub obdarzone ładunkiem elektrycznym łatwo tworzą oddziaływania z polarną wodą, dlatego są hydrofilowe. Niepolarne łańcuchy węglowodorowe nie oddziałują dobrze z wodą i skupiają się razem, dlatego są hydrofobowe. Cząsteczki amfipatyczne (np. fosfolipidy w błonach komórkowych i mydła) łączą w sobie oba końce – jedną część hydrofilową i drugą hydrofobową.",
+    "example": "Cukier i sól kuchenna są hydrofilowe, olej roślinny jest hydrofobowy, a fosfolipidy błonowe są amfipatyczne.",
+    "lessonHref": "/lekcja/pp2026-lo-1-biologia-rozszerzony/weglowodany-lipidy-bialka-i-kwasy-nukleinowe",
+    "lessonTitle": "Węglowodany, lipidy, białka oraz kwasy nukleinowe DNA i RNA"
+  },
+  {
+    "id": "monosacharyd-disacharyd-polisacharyd",
+    "term": "Monosacharyd, disacharyd i polisacharyd",
+    "subjects": [
+      "biologia",
+      "chemia"
+    ],
+    "forms": [
+      "monosacharyd",
+      "monosacharydu",
+      "monosacharydy",
+      "monosacharydów",
+      "disacharyd",
+      "disacharydu",
+      "disacharydy",
+      "disacharydów",
+      "polisacharyd",
+      "polisacharydu",
+      "polisacharydy",
+      "polisacharydów"
+    ],
+    "short": "Podział węglowodanów według liczby jednostek cukrowych w cząsteczce: jedna jednostka to monosacharyd, dwie to disacharyd, a setki lub tysiące to polisacharyd.",
+    "deep": "Przedrostki pochodzą z greki: mono znaczy jeden, di znaczy dwa, a poli znaczy wiele. Sacharyd to naukowe określenie cukru. Monosacharydy (np. glukoza) szybko przenikają do komórek jako paliwo, disacharydy (np. sacharoza i laktoza) są prostą formą transportową lub pokarmową, a nierozpuszczalne polisacharydy (np. skrobia, glikogen, celuloza) służą jako materiał zapasowy lub budulcowy.",
+    "example": "Ziemniak zawiera polisacharyd (skrobię), biały cukier stołowy to disacharyd (sacharoza), a miód jest bogaty w monosacharydy (glukozę i fruktozę).",
+    "lessonHref": "/lekcja/pp2026-lo-1-biologia-rozszerzony/weglowodany-lipidy-bialka-i-kwasy-nukleinowe",
+    "lessonTitle": "Węglowodany, lipidy, białka oraz kwasy nukleinowe DNA i RNA"
+  },
+  {
+    "id": "chemiosmoza",
+    "term": "Chemiosmoza",
+    "subjects": [
+      "biologia"
+    ],
+    "forms": [
+      "chemiosmoza",
+      "chemiosmozy",
+      "chemiosmozie",
+      "chemiosmozę",
+      "chemiosmozą"
+    ],
+    "short": "Mechanizm wytwarzania ATP dzięki przepływowi jonów H⁺ (protonów) przez białko zwane syntazą ATP zgodnie z różnicą stężeń po obu stronach błony.",
+    "deep": "Komórka najpierw gromadzi protony po jednej stronie nieprzepuszczalnej błony (wewnętrznej błony mitochondrium lub błony tylakoidu w chloroplaście). Powstaje wtedy różnica stężeń i ładunku, która napędza powrót protonów przez kanał w syntazie ATP – podobnie jak woda płynąca przez turbinę elektrowni wodnej. Wyzwolona energia służy do dołączenia reszty fosforanowej do ADP i powstania ATP.",
+    "example": "Chemiosmoza jest głównym źródłem ATP zarówno w oddychaniu tlenowym (fosforylacja oksydacyjna), jak i w fazie jasnej fotosyntezy.",
+    "lessonHref": "/lekcja/pp2026-lo-1-biologia-rozszerzony/oddychanie-tlenowe-glikoliza-cykl-krebsa-i-chemiosmoza",
+    "lessonTitle": "Oddychanie tlenowe: glikoliza, reakcja pomostowa, cykl Krebsa i łańcuch oddechowy"
+  },
+  {
+    "id": "chromosom-autosomalny",
+    "term": "Autosom i gen autosomalny",
+    "subjects": [
+      "biologia"
+    ],
+    "forms": [
+      "autosom",
+      "autosomu",
+      "autosomy",
+      "autosomów",
+      "autosomalny",
+      "autosomalna",
+      "autosomalne",
+      "autosomalnych"
+    ],
+    "short": "Autosom to każdy chromosom niezwiązany z determinacją płci; gen autosomalny leży na takim chromosomie i dziedziczy się tak samo u kobiet i mężczyzn.",
+    "deep": "Człowiek ma w komórkach ciała 46 chromosomów, czyli 23 pary. Jedna para to chromosomy płci (XX lub XY), a pozostałe 22 pary to właśnie autosomy. Dlatego choroby uwarunkowane genem autosomalnym nie wykazują zależności od płci w rodowodach rodzinnych.",
+    "example": "Mukowiscydoza i fenyloketonuria są chorobami dziedziczonymi autosomalnie recesywnie.",
+    "lessonHref": "/lekcja/pp2026-lo-4-biologia-rozszerzony/prawo-hardyego-weinberga-specjacja-radiacja-i-konwergencja",
+    "lessonTitle": "Prawo Hardy'ego–Weinberga, specjacja, radiacja i konwergencja"
+  },
+  {
+    "id": "crossing-over",
+    "term": "Crossing-over",
+    "subjects": [
+      "biologia"
+    ],
+    "forms": [
+      "crossing-over",
+      "wymiana odcinków chromatyd"
+    ],
+    "short": "Wymiana odpowiadających sobie odcinków DNA między chromatydami niesiostrzanymi pary chromosomów homologicznych podczas profazy I mejozy.",
+    "deep": "Zanim komórka podzieli się mejotycznie, chromosom odziedziczony od matki i chromosom odziedziczony od ojca układają się obok siebie i mogą wymienić fragmenty genów. Dzięki temu powstają nowe kombinacje alleli w obrębie jednego chromosomu, co stanowi jedno z głównych źródeł zmienności genetycznej organizmów rozmnażających się płciowo.",
+    "example": "Im dalej dwa geny leżą od siebie na chromosomie, tym częściej zachodzi między nimi crossing-over.",
+    "lessonHref": "/lekcja/pp2026-lo-1-biologia-rozszerzony/mejoza-crossing-over-i-zmiennosc-genetyczna",
+    "lessonTitle": "Mejoza, crossing-over i źródła zmienności genetycznej"
+  },
+  {
+    "id": "splicing-rna",
+    "term": "Splicing (składanie RNA)",
+    "subjects": [
+      "biologia"
+    ],
+    "forms": [
+      "splicing",
+      "splicingu",
+      "składanie RNA",
+      "składania RNA",
+      "intron",
+      "intronu",
+      "introny",
+      "intronów",
+      "ekson",
+      "eksonu",
+      "eksony",
+      "eksonów"
+    ],
+    "short": "Etap dojrzewania pre-mRNA u eukariontów, w którym wycinane są odcinki niekodujące (introny), a pozostawione odcinki kodujące (eksony) łączą się w ciągły zapis.",
+    "deep": "Geny organizmów eukariotycznych mają budowę mozaikową – na przemian występują w nich introny i eksony. Po transkrypcji komórka musi usunąć introny i skleić eksony w gotowy mRNA. Alternatywne składanie pozwala z jednego genu uzyskać kilka różnych białek, zależnie od tego, które eksony trafią do końcowego mRNA.",
+    "example": "Z jednego ludzkiego genu można dzięki alternatywnemu splicingowi wytworzyć inne warianty białka w mięśniu i inne w mózgu.",
+    "lessonHref": "/lekcja/pp2026-lo-4-biologia-rozszerzony/budowa-genu-transkrypcja-i-obrobka-potranskrypcyjna",
+    "lessonTitle": "Budowa genu, transkrypcja i obróbka potranskrypcyjna RNA"
+  },
+  {
+    "id": "kodominacja",
+    "term": "Kodominacja",
+    "subjects": [
+      "biologia"
+    ],
+    "forms": [
+      "kodominacja",
+      "kodominacji",
+      "kodominację",
+      "kodominacyjny",
+      "kodominujący"
+    ],
+    "short": "Sposób współdziałania dwóch różnych alleli tego samego genu, w którym oba allele ujawniają swoją cechę w pełni i niezależnie od siebie u heterozygoty.",
+    "deep": "W dominacji pełnej jeden allel całkowicie maskuje drugi. W dominacji niepełnej powstaje cecha pośrednia (jak różowy kwiat z krzyżówki czerwonego z białym). W kodominacji nie ma ani maskowania, ani mieszania – na przykład u osoby z grupą krwi AB na powierzchni krwinek czerwonych występują jednocześnie antygeny A i antygeny B.",
+    "example": "Grupa krwi AB (genotyp IᴬIᴮ) jest klasycznym przykładem kodominacji u człowieka.",
+    "lessonHref": "/lekcja/pp2026-lo-4-biologia-rozszerzony/prawa-mendla-wielogenowosc-i-wspoldzialanie-alleli",
+    "lessonTitle": "Prawa Mendla, krzyżówki testowe i współdziałanie alleli oraz genów"
+  },
+  {
+    "id": "dryf-genetyczny",
+    "term": "Dryf genetyczny",
+    "subjects": [
+      "biologia"
+    ],
+    "forms": [
+      "dryf genetyczny",
+      "dryfu genetycznego",
+      "dryfowi genetycznemu",
+      "dryfem genetycznym"
+    ],
+    "short": "Całkowicie losowe zmiany częstości alleli w małej populacji, niezwiązane z tym, czy dana cecha pomaga w przeżyciu.",
+    "deep": "W przeciwieństwie do doboru naturalnego dryf nie wybiera cech korzystnych – działa jak losowe wyciąganie kul z worka. Najbardziej nasila się w bardzo małych populacjach, na przykład po katastrofie naturalnej (efekt wąskiego gardła) lub po zasiedleniu wyspy przez garstkę osobników (efekt założyciela).",
+    "example": "Utrata zmienności genetycznej u żubrów po niemal całkowitym wytępieniu gatunku na początku XX wieku wynikała z silnego dryfu genetycznego.",
+    "lessonHref": "/lekcja/pp2026-lo-4-biologia-rozszerzony/dowody-ewolucji-dobor-naturalny-i-dryf-genetyczny",
+    "lessonTitle": "Dowody ewolucji, dobór naturalny, dryf genetyczny i zmiany częstości alleli"
+  },
+  {
+    "id": "potencjal-wody",
+    "term": "Potencjał wody",
+    "subjects": [
+      "biologia",
+      "fizyka"
+    ],
+    "forms": [
+      "potencjał wody",
+      "potencjału wody",
+      "potencjał osmotyczny",
+      "potencjału osmotycznego"
+    ],
+    "short": "Wielkość określająca zdolność wody do samoczynnego przemieszczania się – woda zawsze przepływa z miejsca o wyższym potencjale wody do miejsca o niższym potencjale wody.",
+    "deep": "Dla czystej wody pod ciśnieniem atmosferycznym przyjmuje się potencjał równy 0. Rozpuszczenie soli lub cukrów obniża potencjał wody do wartości ujemnych (składowa osmotyczna Ψₛ). W komórkach roślinnych sztywna ściana tworzy dodatkowo dodatnie ciśnienie turgorowe (Ψₚ), które równoważy zasysanie wody. Suma obu składowych wyznacza kierunek osmozy: Ψ = Ψₛ + Ψₚ.",
+    "example": "Korzeń pobiera wodę z wilgotnej gleby, ponieważ roztwór w komórkach włośników ma niższy (bardziej ujemny) potencjał wody niż woda w glebie.",
+    "lessonHref": "/lekcja/pp2026-lo-2-biologia-rozszerzony/gospodarka-wodna-potencjal-wody-i-szparki",
+    "lessonTitle": "Gospodarka wodna roślin: potencjał wody, transpiracja i aparaty szparkowe"
+  },
+  {
+    "id": "nefron",
+    "term": "Nefron",
+    "subjects": [
+      "biologia"
+    ],
+    "forms": [
+      "nefron",
+      "nefronu",
+      "nefronie",
+      "nefronem",
+      "nefrony",
+      "nefronów"
+    ],
+    "short": "Podstawowa, mikroskopijna jednostka robocza nerki, która filtruje krew, odzyskuje potrzebne związki i wytwarza mocz.",
+    "deep": "Każda zdrowa nerka człowieka zawiera około miliona pracujących równolegle nefronów. Każdy nefron składa się z ciałka nerkowego (kłębuszka naczyń krwionośnych w torebce Bowmana) oraz długiego kanalika nerkowego (kanalik I rzędu, pętla Henlego i kanalik II rzędu). To dzięki resorpcji zwrotnej w kanalikach z około 180 litrów moczu pierwotnego dziennie powstaje zaledwie ok. 1,5 litra moczu ostatecznego.",
+    "example": "Woda jest odzyskiwana w końcowej części nefronu pod wpływem hormonu wazopresyny (ADH).",
+    "lessonHref": "/lekcja/pp2026-lo-3-biologia-rozszerzony/budowa-nefronu-powstawanie-moczu-i-choroby-nerek",
+    "lessonTitle": "Budowa nefronu, powstawanie moczu i choroby układu wydalniczego"
+  },
+  {
+    "id": "sarkomer",
+    "term": "Sarkomer",
+    "subjects": [
+      "biologia"
+    ],
+    "forms": [
+      "sarkomer",
+      "sarkomeru",
+      "sarkomerze",
+      "sarkomery",
+      "sarkomerów"
+    ],
+    "short": "Najmniejszy powtarzalny odcinek kurczliwy włókna mięśniowego poprzecznie prążkowanego, zawarty między dwiema liniami Z.",
+    "deep": "Sarkomer zawiera ułożone równolegle włókna dwóch białek: cienkiej aktyny i grubszej miozyny. Podczas skurczu żadne z tych białek nie kurczy się samo w sobie – główki miozyny przyczepiają się do aktyny i przy użyciu ATP wsuwają jej włókna głębiej do środka sarkomeru. Dlatego odległość między liniami Z maleje i cały mięsień się skraca.",
+    "example": "Tysiące sarkomerów ułożonych szeregowo w jednej komórce mięśniowej skracają się jednocześnie, gdy zginasz przedramię.",
+    "lessonHref": "/lekcja/pp2026-lo-2-biologia-rozszerzony/mechanizm-skurczu-miesnia-sarkomer-i-higiena-ruchu",
+    "lessonTitle": "Mechanizm skurczu mięśnia, źródła ATP i higiena układu ruchu"
+  },
+  {
+    "id": "efekt-bohra",
+    "term": "Efekt Bohra",
+    "subjects": [
+      "biologia"
+    ],
+    "forms": [
+      "efekt Bohra",
+      "efektu Bohra",
+      "efektem Bohra"
+    ],
+    "short": "Zjawisko polegające na tym, że przy wzroście stężenia CO₂ i spadku pH hemoglobina łatwiej oddaje tlen tkankom.",
+    "deep": "Intensywnie pracujące mięśnie uwalniają dużo dwutlenku węgla i kwasu mlekowego, co lekko zakwasza krew w ich naczyniach włosowatych. Obniżenie pH zmienia kształt przestrzenny hemoglobiny i zmniejsza jej powinowactwo do tlenu (krzywa dysocjacji przesuwa się w prawo). Dzięki temu dokładnie tam, gdzie zapotrzebowanie na tlen jest największe, krew oddaje go najwydajniej.",
+    "example": "Podczas biegu efekt Bohra zwiększa ilość tlenu dostarczanego przez krew do pracujących mięśni nóg.",
+    "lessonHref": "/lekcja/pp2026-lo-3-biologia-rozszerzony/transport-tlenu-i-co2-krzywa-dysocjacji-hemoglobiny",
+    "lessonTitle": "Transport tlenu i dwutlenku węgla oraz krzywa dysocjacji hemoglobiny"
+  },
+  {
+    "id": "kofaktor-i-koenzym",
+    "term": "Kofaktor i koenzym",
+    "subjects": [
+      "biologia"
+    ],
+    "forms": [
+      "kofaktor",
+      "kofaktora",
+      "kofaktory",
+      "kofaktorów",
+      "koenzym",
+      "koenzymu",
+      "koenzymy",
+      "koenzymów",
+      "grupa prostetyczna",
+      "grupy prostetycznej"
+    ],
+    "short": "Niebiałkowy składnik niezbędny do działania wielu enzymów – może to być jon metalu lub mała cząsteczka organiczna (koenzym albo grupa prostetyczna).",
+    "deep": "Część enzymów składa się wyłącznie z białka, lecz wiele innych wymaga pomocnika niebiałkowego (kofaktora). Jeśli kofaktorem jest związek organiczny luźno i odwracalnie łączący się z enzymem (np. NAD⁺), nazywamy go koenzymem. Jeśli jest trwale związany z częścią białkową (np. hem lub FAD), nazywamy go grupą prostetyczną.",
+    "example": "Wiele witamin z grupy B stanowi w komórce substrat do budowy koenzymów potrzebnych w oddychaniu komórkowym.",
+    "lessonHref": "/lekcja/pp2026-lo-1-biologia-rozszerzony/enzymy-kataliza-inhibicja-i-czynniki-fizykochemiczne",
+    "lessonTitle": "Enzymy: budowa, kataliza, inhibicja i wpływ temperatury oraz pH"
+  },
+  {
+    "id": "oddzialywania-miedzyczasteczkowe",
+    "term": "Oddziaływania międzycząsteczkowe",
+    "subjects": [
+      "chemia",
+      "fizyka",
+      "biologia"
+    ],
+    "forms": [
+      "oddziaływania międzycząsteczkowe",
+      "oddziaływań międzycząsteczkowych",
+      "oddziaływaniom międzycząsteczkowym",
+      "oddziaływaniami międzycząsteczkowymi",
+      "oddziaływaniach międzycząsteczkowych",
+      "oddziaływanie międzycząsteczkowe",
+      "oddziaływania międzycząsteczkowego",
+      "siły międzycząsteczkowe",
+      "sił międzycząsteczkowych",
+      "siłami międzycząsteczkowymi"
+    ],
+    "short": "Siły przyciągania elektrycznego działające między osobnymi, sąsiednimi cząsteczkami – a nie wiązania kowalencyjne trzymające atomy wewnątrz jednej cząsteczki.",
+    "deep": "Podczas topnienia i wrzenia substancja pokonuje właśnie oddziaływania międzycząsteczkowe, więc całe cząsteczki pozostają nienaruszone i nie rozpadają się na pojedyncze atomy. Główne rodzaje tych przyciągań to słabe siły van der Waalsa, przyciągania między dipolami oraz silniejsze wiązania wodorowe. Im mocniejsze są oddziaływania między cząsteczkami danej substancji, tym więcej energii cieplnej potrzeba do jej stopienia lub zagotowania.",
+    "example": "Woda wrze w +100°C dzięki silnym wiązaniom wodorowym między cząsteczkami, a propan wrze już w −42°C, bo jego cząsteczki łączą się tylko słabymi siłami van der Waalsa.",
+    "lessonHref": "/lekcja/pp2026-lo-2-chemia-podstawowy/wiazania-wodorowe-i-wlasciwosci-fizyczne",
+    "lessonTitle": "Skąd się biorą temperatury wrzenia, zapach i lepkość związków organicznych?"
+  },
+  {
+    "id": "sily-van-der-waalsa",
+    "term": "Siły van der Waalsa (siły dyspersyjne)",
+    "subjects": [
+      "chemia",
+      "fizyka",
+      "biologia"
+    ],
+    "forms": [
+      "siły van der Waalsa",
+      "sił van der Waalsa",
+      "siłom van der Waalsa",
+      "siłami van der Waalsa",
+      "siłach van der Waalsa",
+      "oddziaływania van der Waalsa",
+      "oddziaływań van der Waalsa",
+      "oddziaływaniami van der Waalsa",
+      "siły dyspersyjne",
+      "sił dyspersyjnych",
+      "siłami dyspersyjnymi"
+    ],
+    "short": "Słabe przyciągania elektryczne działające między każdą parą sąsiednich cząsteczek – nawet całkowicie niepolarnych (np. węglowodorów czy warstw grafitu) – wywołane chwilowym przesunięciem ich chmur elektronowych.",
+    "deep": "Elektrony krążą wokół jąder nieustannie, więc w ułamku sekundy jedna strona obojętnej cząsteczki może mieć nieco więcej ładunku ujemnego niż druga (powstaje chwilowy dipol). Taki chwilowy biegun przesuwa elektrony w stykającej się sąsiedniej cząsteczce i wywołuje słabe przyciąganie. Im większa lub dłuższa jest cząsteczka oraz im większą powierzchnią dotyka sąsiadów, tym silniejsze są siły van der Waalsa i tym wyższa temperatura wrzenia.",
+    "example": "Krótkie cząsteczki propanu (C₃H₈) mają małą powierzchnię styku i wrą już w −42°C, a długie łańcuchy heksadekanu (C₁₆H₃₄) w oleju napędowym wrą dopiero około +287°C.",
+    "lessonHref": "/lekcja/pp2026-lo-2-chemia-podstawowy/wiazania-wodorowe-i-wlasciwosci-fizyczne",
+    "lessonTitle": "Skąd się biorą temperatury wrzenia, zapach i lepkość związków organicznych?"
+  },
+  {
+    "id": "kolumna-rektyfikacyjna",
+    "term": "Kolumna rektyfikacyjna (destylacja frakcyjna)",
+    "subjects": [
+      "chemia"
+    ],
+    "forms": [
+      "kolumna rektyfikacyjna",
+      "kolumny rektyfikacyjnej",
+      "kolumnie rektyfikacyjnej",
+      "kolumnę rektyfikacyjną",
+      "kolumną rektyfikacyjną",
+      "kolumna destylacyjna",
+      "kolumny destylacyjnej",
+      "kolumnie destylacyjnej",
+      "wieża destylacyjna",
+      "wieży destylacyjnej",
+      "destylacja frakcyjna",
+      "destylacji frakcyjnej",
+      "destylację frakcyjną",
+      "destylacją frakcyjną",
+      "rektyfikacja",
+      "rektyfikacji",
+      "rektyfikację",
+      "rektyfikacją"
+    ],
+    "short": "Wysoka wieża przemysłowa z poziomymi półkami w środku, gorąca u dołu i chłodniejsza u góry, która służy do ciągłego rozdzielania mieszanin ciekłych (np. ropy naftowej) według temperatur wrzenia.",
+    "deep": "Podgrzana ropa naftowa wchodzi na dół kolumny, a jej pary unoszą się przez kolejne półki w coraz chłodniejsze strefy. Każda grupa węglowodorów skrapla się tam, gdzie temperatura spada poniżej jej zakresu wrzenia, i spływa osobną rurą jako frakcja. Wielokrotne odparowywanie i skraplanie na kolejnych półkach (rektyfikacja) rozdziela złożone mieszaniny znacznie dokładniej niż zwykłe jednorazowe gotowanie.",
+    "example": "W rafinerii jedna kolumna rektyfikacyjna jednocześnie oddziela z ropy naftowej gaz LPG, benzynę, naftę lotniczą, olej napędowy i ciężką pozostałość (mazut na asfalt).",
+    "lessonHref": "/lekcja/pp2026-lo-3-chemia-podstawowy/paliwa-liczba-oktanowa-i-dystrybutory",
+    "lessonTitle": "LPG, benzyna, olej napędowy i biokomponenty: co kryje się za etykietą E10, B7 i liczbą oktanową?"
   }
 ]

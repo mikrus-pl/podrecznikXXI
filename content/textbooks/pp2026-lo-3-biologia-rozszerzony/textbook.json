@@ -1,0 +1,364 @@
+{
+  "id": "pp2026-lo-3-biologia-rozszerzony",
+  "versionId": "pp2026",
+  "school": "lo",
+  "grade": 3,
+  "subjectId": "biologia",
+  "level": "rozszerzony",
+  "variant": null,
+  "title": "Biologia – poziom rozszerzony",
+  "subtitle": "Klasa III liceum – fizjologia porównawcza zwierząt i człowieka: od trawienia i odporności po układ nerwowy i rozmnażanie",
+  "version": "0.2.1",
+  "status": "w-budowie",
+  "updated": "2026-12-27",
+  "authors": [
+    "Zespół redakcyjny Podręcznika XXI"
+  ],
+  "description": "Pełny kurs fizjologii zwierząt i człowieka (podpunkty XI.2.1–XI.2.6 oraz XI.2.9) biologii rozszerzonej w klasie III liceum (5 rozdziałów, 20 lekcji): odżywianie, odporność, wymiana gazowa, krążenie, wydalanie, regulacja hormonalna, układ nerwowy, narządy zmysłów oraz rozmnażanie i rozwój wraz z powtórką klasy III.",
+  "chapters": [
+    {
+      "id": "odzywianie-i-odpornosc",
+      "title": "Odżywianie się i odporność organizmu",
+      "summary": "Układy pokarmowe zwierząt i człowieka, trawienie enzymatyczne i wchłanianie, zasady racjonalnego żywienia oraz mechanizmy odporności wrodzonej i nabytej, szczepienia, alergie i choroby autoimmunizacyjne.",
+      "sections": [
+        "XI"
+      ],
+      "lessons": [
+        {
+          "id": "uklady-pokarmowe-zwierzat-i-przewod-czlowieka",
+          "title": "Układy pokarmowe zwierząt i budowa przewodu pokarmowego człowieka",
+          "summary": "Porównanie trawienia wewnątrz- i zewnątrzkomórkowego, układów drożnych i niedrożnych, uzębienia ssaków oraz odcinków przewodu pokarmowego człowieka.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "XI.2.1.a",
+            "XI.2.1.b",
+            "XI.2.1.c",
+            "XI.2.1.d",
+            "XI.2.1.e",
+            "XI.2.1.f"
+          ]
+        },
+        {
+          "id": "trawienie-enzymy-wchlanianie-i-racjonalne-zywienie",
+          "title": "Trawienie enzymatyczne, wchłanianie, witaminy i zasady racjonalnego żywienia",
+          "summary": "Rola enzymów trawiennych w kolejnych odcinkach przewodu pokarmowego, wchłanianie produktów trawienia do krwi i limfy, rola mikrobioty jelitowej oraz profilaktyka chorób układu pokarmowego.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "XI.2.1.g",
+            "XI.2.1.h",
+            "XI.2.1.i",
+            "XI.2.1.j",
+            "XI.2.1.k",
+            "XI.2.1.l",
+            "XI.2.1.m",
+            "XI.2.1.n"
+          ]
+        },
+        {
+          "id": "odpornosc-wrodzona-nabyta-limfocyty-i-przeciwciala",
+          "title": "Odporność wrodzona i nabyta: limfocyty, przeciwciała i odpowiedź pierwotna",
+          "summary": "Bariery ochronne i komórki układu odpornościowego, odpowiedź humoralna i komórkowa, budowa i działanie przeciwciał oraz różnica między odpowiedzią pierwotną a wtórną.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "XI.2.2.a",
+            "XI.2.2.b",
+            "XI.2.2.c",
+            "XI.2.2.d"
+          ]
+        },
+        {
+          "id": "szczepienia-konflikt-serologiczny-alergie-i-autoagresja",
+          "title": "Szczepienia, konflikt serologiczny, alergie i choroby autoimmunizacyjne",
+          "summary": "Mechanizm odporności czynnej i biernej, przyczyny i profilaktyka konfliktu serologicznego Rh oraz podłoże alergii, autoagresji i niedoborów odporności.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 45,
+          "requirements": [
+            "XI.2.2.e",
+            "XI.2.2.f",
+            "XI.2.2.g"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wymiana-gazowa-i-krazenie",
+      "title": "Wymiana gazowa i układ krążenia",
+      "summary": "Narządy oddechowe zwierząt, mechanika wentylacji płuc, transport tlenu i CO₂ przez krew, ewolucja układów krążenia, praca serca, skład i krzepnięcie krwi, układ limfatyczny oraz choroby układu krążenia.",
+      "sections": [
+        "XI"
+      ],
+      "lessons": [
+        {
+          "id": "narzady-oddechowe-zwierzat-i-mechanika-wentylacji",
+          "title": "Narządy wymiany gazowej zwierząt i mechanika wentylacji płuc",
+          "summary": "Porównanie skrzeli, tchawek i płuc (w tym worków powietrznych ptaków), budowa dróg oddechowych człowieka oraz mechanizm wdechu, wydechu i regulacji częstości oddechów.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "XI.2.3.a",
+            "XI.2.3.b",
+            "XI.2.3.c",
+            "XI.2.3.d",
+            "XI.2.3.e"
+          ]
+        },
+        {
+          "id": "transport-tlenu-i-co2-krzywa-dysocjacji-hemoglobiny",
+          "title": "Transport tlenu i dwutlenku węgla oraz krzywa dysocjacji hemoglobiny",
+          "summary": "Związanie wymiany gazowej z oddychaniem komórkowym, barwniki oddechowe, krzywa dysocjacji oksyhemoglobiny i efekt Bohra oraz formy transportu CO₂ we krwi.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "XI.2.3.f",
+            "XI.2.3.g",
+            "XI.2.3.h",
+            "XI.2.3.i"
+          ]
+        },
+        {
+          "id": "uklady-krazenia-zwierzat-serce-i-obiegi-krwi",
+          "title": "Układy krążenia zwierząt, budowa serca i obiegi krwi",
+          "summary": "Układy otwarte i zamknięte, ewolucja serca kręgowców, cykl pracy i automatyzm serca człowieka oraz krążenie małe i duże.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "XI.2.3.j",
+            "XI.2.3.k",
+            "XI.2.3.l",
+            "XI.2.3.m",
+            "XI.2.3.n"
+          ]
+        },
+        {
+          "id": "sklad-krwi-krzepniecie-limfa-cisnienie-i-choroby-krazenia",
+          "title": "Skład krwi, krzepnięcie, układ limfatyczny i profilaktyka chorób krążenia",
+          "summary": "Osocze i elementy morfotyczne krwi, kaskada krzepnięcia, budowa naczyń i regulacja ciśnienia krwi, funkcje limfy oraz przyczyny i zapobieganie miażdżycy i nadciśnieniu.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "XI.2.3.o",
+            "XI.2.3.p",
+            "XI.2.3.q",
+            "XI.2.3.r",
+            "XI.2.3.s"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wydalanie-i-regulacja-hormonalna",
+      "title": "Wydalanie, osmoregulacja i regulacja hormonalna",
+      "summary": "Produkty przemiany azotowej, ewolucja narządów wydalniczych, budowa nefronu i powstawanie moczu, gruczoły dokrewne, mechanizm działania hormonów oraz regulacja glikemii, stresu i metabolizmu.",
+      "sections": [
+        "XI"
+      ],
+      "lessons": [
+        {
+          "id": "osmoregulacja-produkty-azotowe-i-narzady-wydalnicze",
+          "title": "Osmoregulacja, produkty azotowe i narządy wydalnicze zwierząt",
+          "summary": "Amoniak, mocznik i kwas moczowy a środowisko życia, protonefrydia, metanefrydia, cewki Malpighiego i nerki oraz przystosowania ryb morskich i słodkowodnych.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 45,
+          "requirements": [
+            "XI.2.4.a",
+            "XI.2.4.b",
+            "XI.2.4.c",
+            "XI.2.4.d"
+          ]
+        },
+        {
+          "id": "budowa-nefronu-powstawanie-moczu-i-choroby-nerek",
+          "title": "Budowa nefronu, powstawanie moczu i choroby układu wydalniczego",
+          "summary": "Filtracja kłębuszkowa, resorpcja zwrotna i sekrecja kanalikowa, rola hormonu antydiuretycznego (ADH) i aldosteronu oraz profilaktyka kamicy i niewydolności nerek.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "XI.2.4.e",
+            "XI.2.4.f",
+            "XI.2.4.g",
+            "XI.2.4.h"
+          ]
+        },
+        {
+          "id": "gruczoly-dokrewne-mechanizm-hormonow-i-os-podwzgorze-przysadka",
+          "title": "Gruczoły dokrewne, receptory hormonów i oś podwzgórze – przysadka",
+          "summary": "Porównanie hormonów steroidowych i nie-steroidowych, mechanizm ujemnego sprzężenia zwrotnego oraz hierarchiczna kontrola gruczołów obwodowych.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "XI.2.5.a",
+            "XI.2.5.b",
+            "XI.2.5.c",
+            "XI.2.5.d",
+            "XI.2.5.e"
+          ]
+        },
+        {
+          "id": "regulacja-glikemii-stres-tarczyca-i-zaburzenia-hormonalne",
+          "title": "Regulacja glikemii, reakcja stresowa, tarczyca i zaburzenia hormonalne",
+          "summary": "Antagonistyczne działanie insuliny i glukagonu, regulacja gospodarki wapniowo-fosforanowej, rola hormonów rdzenia i kory nadnerczy oraz przyczyny cukrzycy i chorób tarczycy.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "XI.2.5.f",
+            "XI.2.5.g",
+            "XI.2.5.h",
+            "XI.2.5.i"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uklad-nerwowy-i-zmysly",
+      "title": "Układ nerwowy i narządy zmysłów",
+      "summary": "Ewolucja układów nerwowych, potencjał spoczynkowy i czynnościowy neuronu, synapsa, mózgowie i rdzeń kręgowy, łuk odruchowy, układ autonomiczny, higiena psychiczna oraz budowa oka, ucha i zmysłów chemicznych.",
+      "sections": [
+        "XI"
+      ],
+      "lessons": [
+        {
+          "id": "ewolucja-ukladow-nerwowych-neuron-i-synapsa",
+          "title": "Ewolucja układów nerwowych, impuls nerwowy i synapsa",
+          "summary": "Układ siateczkowy, drabinkowy i rurkowy, budowa neuronu i gleju, powstawanie i przewodzenie potencjału czynnościowego oraz działanie synapsy chemicznej.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "XI.2.6.a",
+            "XI.2.6.b",
+            "XI.2.6.c",
+            "XI.2.6.d"
+          ]
+        },
+        {
+          "id": "osrodkowy-uklad-nerwowy-rdzen-mozgowie-i-luk-odruchowy",
+          "title": "Ośrodkowy układ nerwowy: rdzeń kręgowy, mózgowie i łuk odruchowy",
+          "summary": "Budowa i funkcje głównych części mózgowia, rola kory mózgowej i ośrodków podkorowych, budowa rdzenia kręgowego oraz porównanie odruchów bezwarunkowych i warunkowych.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "XI.2.6.e",
+            "XI.2.6.f",
+            "XI.2.6.g"
+          ]
+        },
+        {
+          "id": "uklad-autonomiczny-stres-higiena-i-choroby-nerwowe",
+          "title": "Układ autonomiczny, reakcja na stres, sen i choroby układu nerwowego",
+          "summary": "Współczulny i przywspółczulny układ nerwowy, współdziałanie z układem hormonalnym w stresie, rytm dobowy oraz przyczyny i objawy chorób neurologicznych.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 45,
+          "requirements": [
+            "XI.2.6.h",
+            "XI.2.6.i",
+            "XI.2.6.j"
+          ]
+        },
+        {
+          "id": "narzady-zmyslow-oko-ucho-rownowaga-i-czucie",
+          "title": "Narządy zmysłów: wzrok, słuch, równowaga, węch, smak i dotyk",
+          "summary": "Mechanizm odbioru bodźców świetlnych i akomodacji oka, przetwarzanie drgań w uchu wewnętrznym, narząd równowagi oraz chemoreceptory i mechanoreceptory.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "XI.2.6.k",
+            "XI.2.6.l",
+            "XI.2.6.m"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rozmnazanie-rozwoj-i-powtorka-lo3",
+      "title": "Rozmnażanie, rozwój i powtórka klasy III",
+      "summary": "Sposoby rozmnażania zwierząt, gametogeneza, układy rozrodcze człowieka, cykl miesiączkowy, błony płodowe i rozwój zarodkowy, ciąża, poród, dojrzewanie oraz powtórka fizjologii.",
+      "sections": [
+        "XI"
+      ],
+      "lessons": [
+        {
+          "id": "rozmnazanie-zwierzat-gametogeneza-i-uklady-rozrodcze",
+          "title": "Rozmnażanie zwierząt, gametogeneza i układy rozrodcze człowieka",
+          "summary": "Rozmnażanie bezpłciowe i płciowe, jajorodność, żyworodność i jajożyworodność, przebieg spermatogenezy i oogenezy oraz budowa i funkcje żeńskiego i męskiego układu rozrodczego.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "XI.2.9.a",
+            "XI.2.9.b",
+            "XI.2.9.c",
+            "XI.2.9.d",
+            "XI.2.9.e"
+          ]
+        },
+        {
+          "id": "cykl-miesiaczkowy-zaplodnienie-blony-plodowe-i-rozwoj-zarodkowy",
+          "title": "Cykl miesiączkowy, zapłodnienie, błony płodowe i rozwój zarodkowy",
+          "summary": "Hormonalna regulacja cyklu jajnikowego i macicznego, przebieg zapłodnienia, bruzdkowanie, gastrulacja, organogeneza oraz funkcje błon płodowych i łożyska.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "XI.2.9.f",
+            "XI.2.9.g",
+            "XI.2.9.h",
+            "XI.2.9.i",
+            "XI.2.9.j"
+          ]
+        },
+        {
+          "id": "ciaza-porod-dojrzewanie-i-profilaktyka-rozrodczosci",
+          "title": "Ciąża, poród, rozwój pozazarodkowy i profilaktyka chorób rozrodczych",
+          "summary": "Etapy ciąży i wpływ czynników teratogennych, mechanizm porodu, okresy życia człowieka ze szczególnym uwzględnieniem dojrzewania oraz choroby przenoszone drogą płciową.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 45,
+          "requirements": [
+            "XI.2.9.k",
+            "XI.2.9.l",
+            "XI.2.9.m",
+            "XI.2.9.n",
+            "XI.2.9.o"
+          ]
+        },
+        {
+          "id": "powtorka-i-sprawdzian-biologia-rozszerzona-lo3",
+          "title": "Powtórka i sprawdzian: fizjologia zwierząt i człowieka",
+          "summary": "Przekrojowe zadania maturalne z rozwiązaniami krok po kroku łączące wszystkie układy narządów omawiane w klasie III.",
+          "kind": "powtorka",
+          "status": "recenzja",
+          "minutes": 60,
+          "requirements": [
+            "XI.2.1.h",
+            "XI.2.2.d",
+            "XI.2.3.g",
+            "XI.2.3.m",
+            "XI.2.4.f",
+            "XI.2.5.g",
+            "XI.2.6.c",
+            "XI.2.6.l",
+            "XI.2.9.f"
+          ]
+        }
+      ]
+    }
+  ]
+}

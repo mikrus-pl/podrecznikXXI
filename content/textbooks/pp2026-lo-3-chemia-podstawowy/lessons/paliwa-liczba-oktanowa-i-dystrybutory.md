@@ -13,26 +13,52 @@ keywords: [ropa naftowa, destylacja frakcyjna, liczba oktanowa, spalanie stukowe
 
 ## Zagadka ze stacji paliw: czy „98” ma więcej mocy niż „95”?
 
-Podjeżdżasz na stację paliw, a na dystrybutorze świecą rzędy tajemniczych oznaczeń: kółko z napisem **E10** przy benzynie **95**, kółko **E5** przy **98**, kwadrat **B7** przy oleju napędowym i romb **LPG** na osobnym stanowisku. Wokół nich krąży mnóstwo mitów: jedni kierowcy tankują droższą „98”, licząc na to, że silnik zyska dodatkowe konie mechaniczne, inni boją się etykiety **E10**, a jeszcze inni dziwią się, dlaczego wlanie benzyny do samochodu z silnikiem Diesla potrafi unieruchomić auto już po kilku kilometrach.
+Podjeżdżasz na stację paliw, a na dystrybutorze świecą rzędy tajemniczych oznaczeń: kółko **E10** przy benzynie **95**, kółko **E5** przy **98**, kwadrat **B7** przy oleju napędowym i romb **LPG** na osobnym stanowisku.
 
-Żeby zrozumieć, co dokładnie płynie z każdego węża na stacji, musimy cofnąć się o miliony lat pod dno prehistorycznych mórz, a potem zajrzeć do wnętrza wielkiej wieży destylacyjnej w rafinerii i do rozgrzanego cylindra silnika spalinowego.
+Wokół tych oznaczeń krąży mnóstwo mitów. Jedni kierowcy tankują droższą „98”, licząc na dodatkową moc. Inni boją się etykiety **E10**. Jeszcze inni dziwią się, dlaczego benzyna wlana do silnika Diesla potrafi szybko unieruchomić auto.
+
+Żeby zrozumieć, co dokładnie płynie z każdego węża na stacji, musimy cofnąć się o miliony lat pod dno prehistorycznych mórz. Potem zajrzymy do wielkiej wieży destylacyjnej w rafinerii i do rozgrzanego cylindra silnika spalinowego.
 
 ## Skąd bierze się ropa naftowa i dlaczego da się ją „posortować” temperaturą?
 
-**Ropa naftowa** nie jest pojedynczą substancją chemiczną, lecz gęstą, ciemną mieszaniną głównie setek różnych **węglowodorów** (związków zbudowanych z atomów węgla i wodoru) z niewielką domieszką związków siarki, azotu i tlenu. W złożach pod ziemią bardzo często towarzyszy jej **gaz ziemny**, złożony przede wszystkim z najprostszego węglowodoru – metanu ($\text{CH}_4$). Ropa naftowa powstawała przez dziesiątki milionów lat ze szczątków mikroskopijnych organizmów morskich (głównie planktonu i glonów), które opadały na dno oceanów, zostawały przykryte warstwami mułu i bez dostępu tlenu, pod ogromnym ciśnieniem i w wysokiej temperaturze, przekształcały się w ciekłe i gazowe węglowodory.
+**Ropa naftowa** nie jest pojedynczą substancją chemiczną. Jest to gęsta, ciemna mieszanina głównie setek różnych **węglowodorów** (związków węgla i wodoru) z niewielką domieszką związków siarki, azotu i tlenu. W złożach pod ziemią bardzo często towarzyszy jej **gaz ziemny**, złożony przede wszystkim z metanu ($\text{CH}_4$).
+
+Ropa naftowa powstawała przez dziesiątki milionów lat ze szczątków mikroskopijnych organizmów morskich (głównie planktonu i glonów). Opadały one na dno oceanów, zostawały przykryte warstwami mułu i bez dostępu tlenu przekształcały się pod ogromnym ciśnieniem i w wysokiej temperaturze w ciekłe oraz gazowe węglowodory.
 
 Surowa ropa naftowa prosto spod ziemi nie nadaje się do baku – zawiera jednocześnie bardzo lekkie gazy (jak propan), lotną benzynę, ciężki olej napędowy, a nawet lepki, niemal stały asfalt. W rafinerii rozdziela się ją na użyteczne **frakcje** (grupy węglowodorów o zbliżonych temperaturach wrzenia) metodą **destylacji frakcyjnej**.
 
 ### Głębokie „dlaczego?”: dlaczego długi łańcuch wrze dopiero w setkach stopni?
 
-Cząsteczki węglowodorów są **niepolarne** – nie przyciągają się jak magnesy i nie tworzą wiązań wodorowych jak woda. Co więc w ogóle trzyma je razem w cieczy? Słabe oddziaływania międzycząsteczkowe (tzw. **siły van der Waalsa**), które działają wyłącznie tam, gdzie dwie cząsteczki stykają się ze sobą powierzchnią.
+```recap
+title: Przypomnienie – co trzyma cząsteczki razem w cieczy?
+tabs:
+  - label: Oddziaływania międzycząsteczkowe
+    text: |
+      Oddziaływania międzycząsteczkowe to przyciągania elektryczne działające **między osobnymi, sąsiednimi cząsteczkami**. Nie są to wiązania kowalencyjne wewnątrz jednej cząsteczki: podczas wrzenia całe cząsteczki odrywają się od siebie, ale same się nie rozpadają.
+    link: /lekcja/pp2026-lo-2-chemia-podstawowy/wiazania-wodorowe-i-wlasciwosci-fizyczne
+  - label: Siły van der Waalsa
+    text: |
+      Siły van der Waalsa (siły dyspersyjne) to słabe przyciągania elektryczne, które łączą nawet niepolarne cząsteczki, takie jak węglowodory. Rosną wraz z wielkością powierzchni, na której dwie cząsteczki stykają się ze sobą.
+    link: /lekcja/pp2026-lo-2-chemia-podstawowy/wiazania-wodorowe-i-wlasciwosci-fizyczne
+```
+
+Cząsteczki węglowodorów są **niepolarne** – nie mają trwałych biegunów elektrycznych i nie tworzą wiązań wodorowych jak woda. Co zatem w ogóle trzyma je razem w cieczy?
+
+Trzymają je **oddziaływania międzycząsteczkowe**, czyli siły przyciągania działające między osobnymi, sąsiednimi cząsteczkami (nie są to wiązania kowalencyjne łączące atomy wewnątrz jednej cząsteczki). W przypadku węglowodorów są to najsłabsze z takich oddziaływań – **siły van der Waalsa**.
+
+Skąd one się biorą, skoro cząsteczka jest elektrycznie obojętna? Chmura elektronów w każdej cząsteczce nieustannie się porusza, więc na ułamek sekundy po jednej stronie cząsteczki może pojawić się nieco więcej ładunku ujemnego niż po drugiej (chwilowy dipol). Ten chwilowy biegun przesuwa elektrony w stykającej się sąsiedniej cząsteczce i wywołuje słabe przyciąganie – działające dokładnie tam, gdzie dwie cząsteczki dotykają się powierzchnią.
 
 Wyobraź sobie dwa kawałki rzepu:
+
 - **Krótka cząsteczka** (np. propan $\text{C}_3\text{H}_8$) to maleńki rzep – ma znikomą powierzchnię styku z sąsiadami. Wystarczy bardzo mała energia cieplna, by oderwała się i uciekła jako gaz. Propan wrze już w $-42^\circ\text{C}$!
 - **Średnia cząsteczka** (np. oktan $\text{C}_8\text{H}_{18}$ z benzyny) ma większą powierzchnię kontaktu – potrzebuje temperatury $+126^\circ\text{C}$, aby zamienić się w parę.
 - **Długa cząsteczka** (np. heksadekan $\text{C}_{16}\text{H}_{34}$ z oleju napędowego) to długi pasek rzepu: przylega do sąsiadów na dużej powierzchni, więc do jej oderwania potrzeba aż ok. $287^\circ\text{C}$!
 
-Im **dłuższy łańcuch węglowy** (większa masa cząsteczkowa i powierzchnia kontaktu), tym **silniejsze oddziaływania międzycząsteczkowe** i tym **wyższa temperatura wrzenia**. Tę właśnie zależność wykorzystuje wysoka na kilkadziesiąt metrów **kolumna rektyfikacyjna** w rafinerii.
+Im **dłuższy łańcuch węglowy** (większa masa cząsteczkowa i powierzchnia kontaktu), tym **silniejsze oddziaływania międzycząsteczkowe** i tym **wyższa temperatura wrzenia**.
+
+W rafinerii tę zależność wykorzystuje **kolumna rektyfikacyjna**. Jest to wysoka na kilkadziesiąt metrów stalowa wieża przemysłowa, podzielona wewnątrz na dziesiątki poziomych pięter (półek). Służy ona do ciągłego rozdzielania złożonej ciekłej mieszaniny – w tym przypadku surowej ropy naftowej – na osobne grupy składników (frakcje) według ich temperatur wrzenia.
+
+Przy dnie kolumny panuje bardzo wysoka temperatura (ok. $380\text{–}400^\circ\text{C}$), a na każdym wyższym piętrze jest coraz chłodniej (aż do ok. $40^\circ\text{C}$ na szczycie). Słowo **rektyfikacja** oznacza wielokrotne, stopniowe odparowywanie i skraplanie par na kolejnych półkach. Dzięki temu rafineria rozdziela ropę na gaz LPG, benzynę, naftę lotniczą, olej napędowy i ciężki asfalt znacznie dokładniej niż podczas zwykłego, jednorazowego gotowania.
 
 ```text
                       [ Gazy rafineryjne: C1-C4 ]  (< 40 st. C)  --> LPG (propan-butan)
@@ -148,7 +174,7 @@ Aby zmierzyć tę odporność, chemicy stworzyli skalę porównawczą na bazie d
 1. **n-heptan** ($\text{CH}_3-(\text{CH}_2)_5-\text{CH}_3$, długi, nierozgałęziony łańcuch $\text{C}_7\text{H}_{16}$) – bardzo łatwo ulega samozapłonowi. Przypisano mu **$\text{LO} = 0$**.
 2. **izooktan** (2,2,4-trimetylopentan, gęsto rozgałęziony izomer $\text{C}_8\text{H}_{18}$) – świetnie znosi wysokie ciśnienie bez przedwczesnego zapłonu. Przypisano mu **$\text{LO} = 100$**.
 
-Dlaczego kształt cząsteczki ma aż takie znaczenie? Długi, giętki łańcuch *n*-heptanu ma w środku wiele łatwych do rozerwania ogniw $-\text{CH}_2-$ i w gorącym cylindrze potrafi szybko zwijać się na samego siebie, napędzając lawinową reakcję rodnikową z tlenem – co kończy się przedwczesnym samozapłonem. Z kolei **rozgałęziony, zwarty izooktan** ma większość atomów wodoru w stabilniejszych grupach metylowych ($-\text{CH}_3$), a jego „kulista” budowa utrudnia szybkie rozprzestrzenianie się reakcji – mieszanka wytrzymuje sprężanie i spokojnie czeka na iskrę świecy!
+Dlaczego kształt cząsteczki ma aż takie znaczenie? Długi, giętki łańcuch *n*-heptanu ma w środku wiele łatwych do rozerwania ogniw $-\text{CH}_2-$. W gorącym cylindrze potrafi on szybko zwijać się i napędzać lawinową reakcję rodnikową z tlenem (czyli reakcję z udziałem bardzo reaktywnych fragmentów cząsteczek z niesparowanym elektronem, zwanych rodnikami), co kończy się przedwczesnym samozapłonem. Z kolei **rozgałęziony, zwarty izooktan** ma większość atomów wodoru w stabilniejszych grupach metylowych ($-\text{CH}_3$). Jego zwarta budowa spowalnia taką reakcję, dlatego mieszanka wytrzymuje sprężanie i czeka na iskrę świecy.
 
 ```callout
 kind: definicja
@@ -164,7 +190,7 @@ text: |
   - W silniku **Diesla** paliwo wtryskuje się prosto do gorącego, sprężonego powietrza i **musi** zapalić się samo (nie ma tam świec zapłonowych!). Dlatego olej napędowy ma mieć łatwy samozapłon – zamiast liczby oktanowej mierzy się dla niego **liczbę cetanową (LC)** (od wzorcowego cetanu, czyli heksadekanu $\text{C}_{16}\text{H}_{34}$, który zapala się bardzo łatwo i ma $\text{LC} = 100$). Wlanie benzyny (odpornej na samozapłon i słabo smarującej pompę wtryskową) do diesla grozi poważną awarią układu wtryskowego i silnika.
 ```
 
-*(Warto wiedzieć: benzyna 95 nie składa się oczywiście z samego izooktanu i n-heptanu – zawiera setki węglowodorów, a wysoką LO uzyskuje się w rafinerii przez izomeryzację prostych łańcuchów w rozgałęzione oraz dodatek komponentów wysokooktanowych, w tym bioetanolu, którego LO przekracza 100. Dawniej dodawano toksyczny tetraetyloołów – dziś benzyna ołowiowa jest zakazana w transporcie drogowym.)*
+*(Warto wiedzieć: benzyna 95 nie składa się oczywiście z samego izooktanu i n-heptanu, lecz zawiera setki różnych węglowodorów. Wysoką liczbę oktanową uzyskuje się w rafinerii między innymi przez izomeryzację, czyli przekształcanie prostych łańcuchów w rozgałęzione, oraz przez dodatek komponentów wysokooktanowych, na przykład bioetanolu o LO powyżej 100. Dawniej dodawano toksyczny tetraetyloołów – dziś benzyna ołowiowa jest zakazana w transporcie drogowym.)*
 
 ## Biokomponenty i paliwa alternatywne: jak odchodzimy od ropy?
 
@@ -184,7 +210,7 @@ steps:
     text: 'Głównym składnikiem jest **metan** ($\text{CH}_4$) – sprężony pod wysokim ciśnieniem (**CNG**) lub skroplony w bardzo niskiej temperaturze ok. $-162^\circ\text{C}$ (**LNG**). Przy spalaniu metanu powstaje mniej $\text{CO}_2$ na jednostkę energii i mniej pyłów niż przy spalaniu benzyny czy ON. Jeśli pochodzi z biogazowni, nazywamy go **biometanem**.'
   - icon: ⚡
     title: Wodór (H₂) i ogniwa paliwowe
-    text: 'W pojeździe wodorowym wodór reaguje z tlenem w ogniwie paliwowym, wytwarzając prąd elektryczny dla silnika: $2\,\text{H}_2 + \text{O}_2 \to 2\,\text{H}_2\text{O}$. Z rury wydechowej leci wyłącznie para wodna! Prawdziwa ekologiczność wodoru zależy jednak od sposobu jego produkcji: czysty jest **zielony wodór** (z elektrolizy wody zasilanej OZE), a nie wodór wytwarzany dziś głównie z gazu ziemnego.'
+    text: 'W pojeździe wodorowym wodór reaguje z tlenem w ogniwie paliwowym, wytwarzając prąd elektryczny dla silnika: $2\,\text{H}_2 + \text{O}_2 \to 2\,\text{H}_2\text{O}$. Z rury wydechowej leci wyłącznie para wodna! Prawdziwa ekologiczność wodoru zależy jednak od sposobu jego produkcji: czysty jest **zielony wodór** (z elektrolizy wody zasilanej z odnawialnych źródeł energii, czyli OZE), a nie wodór wytwarzany dziś głównie z gazu ziemnego.'
   - icon: ♻️
     title: Paliwa syntetyczne (e-paliwa, XTL)
     text: 'Chemicznie identyczne z benzyną lub olejem napędowym, ale zsyntetyzowane sztucznie – np. z wychwyconego z powietrza $\text{CO}_2$ oraz zielonego wodoru. Pozwalają zasilać istniejące silniki (zwłaszcza w lotnictwie), choć ich produkcja wymaga bardzo dużo energii elektrycznej.'

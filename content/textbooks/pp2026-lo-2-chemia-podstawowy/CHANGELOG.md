@@ -6,6 +6,25 @@ Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://
 - **MINOR** – nowe lekcje, nowe widżety, nowe rozdziały,
 - **PATCH** – poprawki merytoryczne, językowe i redakcyjne.
 
+## [0.3.1] – 2026-12-27
+
+### Zmieniono
+
+- Po przeglądzie pomocy dydaktycznych poprawiono m.in. rozpoznawanie aldehydów, ketonów i fenoli oraz bilans prób utleniania.
+
+## [0.3.0] – 2026-12-26
+
+### Dodano
+
+- Model śledzenia atomów węgla od etenu i propenu do fragmentów łańcuchów polimerowych.
+- 6 kolejnych modeli połączeń atomów i przemian związków organicznych.
+
+## [0.2.0] – 2026-12-26
+
+### Dodano
+- Rozdział 3: *Typy reakcji organicznych i chemia węglowodorów* – 3 nowe lekcje (`typy-reakcji-organicznych-i-substytucja-alkanow`, `alkeny-addycja-i-polimeryzacja`, `alkiny-reakcje-addycji-i-odroznianie-weglowodorow`) obejmujące klasyfikację typów reakcji organicznych oraz właściwości chemiczne alkanów, alkenów i alkinów (w tym regułę Markownikowa, polimeryzację, wodę bromową i uwodnienie etynu do etanalu).
+- Rozdział 4: *Alkohole, fenole, aldehydy i ketony* – 4 nowe lekcje (`alkohole-reakcje-chemiczne-i-eliminacja-wody`, `fenol-charakter-kwasowy-i-odroznianie-od-alkoholi`, `aldehydy-i-ketony-budowa-i-utlenianie-alkoholi`, `laboratorium-proby-tollensa-i-trommera`) obejmujące klasyfikację i reakcje alkoholi, słabokwasowy charakter fenolu, budowę i utlenianie alkoholi do aldehydów i ketonów oraz laboratorium prób Tollensa i Trommera.
+
 ## [0.1.0] – 2026-12-01
 
 ### Dodano

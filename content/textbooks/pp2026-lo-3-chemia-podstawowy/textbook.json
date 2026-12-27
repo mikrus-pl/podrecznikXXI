@@ -8,13 +8,13 @@
   "variant": null,
   "title": "Chemia",
   "subtitle": "Klasa III liceum, zakres podstawowy – chemia organiczna w życiu codziennym, podstawa programowa 2026",
-  "version": "0.1.0",
+  "version": "0.3.1",
   "status": "w-budowie",
-  "updated": "2026-12-01",
+  "updated": "2026-12-27",
   "authors": [
     "Zespół Podręcznik XXI"
   ],
-  "description": "Podręcznik chemii dla klasy III liceum (4 rozdziały): paliwa i polimery addycyjne, alkohole, fermentacja i kwasy karboksylowe, estry, tłuszcze i mydła oraz leki, używki i odpowiedzialność w rozwoju chemii.",
+  "description": "Podręcznik chemii dla klasy III liceum (7 rozdziałów): paliwa i polimery addycyjne, alkohole, fermentacja i kwasy karboksylowe, estry, tłuszcze i mydła, leki, używki i etyka nauki, otrzymywanie, sole, moc kwasów karboksylowych i hydroksykwasy, związki azotowe (aminy, aminokwasy, peptydy i białka) oraz cukry proste i złożone i bezpieczna chemia w domu.",
   "chapters": [
     {
       "id": "paliwa-i-polimery",
@@ -230,6 +230,153 @@
             "XXI.1",
             "XXI.2",
             "XXI.3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reakcje-kwasow-i-hydroksykwasy",
+      "title": "Otrzymywanie, sole, moc kwasów karboksylowych i hydroksykwasy",
+      "summary": "Otrzymywanie kwasów karboksylowych z alkoholi i aldehydów, tworzenie soli i estrów, doświadczalne porównywanie mocy kwasów oraz budowa, występowanie i zastosowania hydroksykwasów.",
+      "sections": [
+        "XVI"
+      ],
+      "lessons": [
+        {
+          "id": "otrzymywanie-i-sole-kwasow-karboksylowych",
+          "title": "Jak powstają kwasy karboksylowe i jak tworzą sole oraz estry?",
+          "summary": "Otrzymywanie kwasów karboksylowych przez utlenianie alkoholi i aldehydów, reakcje z metalami, tlenkami, wodorotlenkami i solami słabszych kwasów oraz estryfikacja.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 45,
+          "requirements": [
+            "XVI.2",
+            "XVI.4"
+          ]
+        },
+        {
+          "id": "moc-kwasow-karboksylowych-i-hydroksykwasy",
+          "title": "Jak porównać moc kwasów i jaką rolę pełnią hydroksykwasy?",
+          "summary": "Doświadczalne porównywanie mocy kwasów (pomiar pH, reakcja z magnezem, wypieranie słabszego kwasu z soli) oraz budowa, występowanie i zastosowania kwasu mlekowego, cytrynowego i salicylowego.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 45,
+          "requirements": [
+            "XVI.5",
+            "XVI.6.b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aminy-aminokwasy-i-bialka",
+      "title": "Związki azotowe: aminy, aminokwasy, peptydy i białka",
+      "summary": "Budowa, klasyfikacja i zasadowość amin, α-aminokwasy i jony obojnacze, kondensacja do dipeptydów i hydroliza peptydów oraz budowa, denaturacja i reakcje charakterystyczne białek.",
+      "sections": [
+        "XVIII",
+        "XIX"
+      ],
+      "lessons": [
+        {
+          "id": "aminy-budowa-klasyfikacja-i-zasadowosc",
+          "title": "Aminy: budowa, klasyfikacja i przyczyna ich zasadowości",
+          "summary": "Porównanie amoniaku, metyloaminy i fenyloaminy (aniliny), wzory elektronowe, wolna para elektronowa azotu oraz równania reakcji amin z wodą i kwasem solnym.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 45,
+          "requirements": [
+            "XVIII.1",
+            "XVIII.2",
+            "XVIII.3",
+            "XVIII.4",
+            "XVIII.5",
+            "XVIII.6"
+          ]
+        },
+        {
+          "id": "alfa-aminokwasy-i-jony-obojnacze",
+          "title": "α-Aminokwasy i jony obojnacze: dlaczego cegiełki białek zachowują się jak sole?",
+          "summary": "Wzór ogólny RCH(NH₂)COOH, mechanizm powstawania jonów obojnaczych oraz właściwości kwasowo-zasadowe aminokwasów wobec HCl i NaOH.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 45,
+          "requirements": [
+            "XVIII.7",
+            "XVIII.8"
+          ]
+        },
+        {
+          "id": "wiazanie-peptydowe-dipeptydy-i-hydroliza-peptydow",
+          "title": "Wiązanie peptydowe, dipeptydy i hydroliza peptydów",
+          "summary": "Kondensacja dwóch aminokwasów, wskazywanie wiązania peptydowego, tworzenie dipeptydów oraz odtwarzanie wzorów aminokwasów z hydrolizy peptydu.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 45,
+          "requirements": [
+            "XVIII.9",
+            "XVIII.10",
+            "XVIII.11"
+          ]
+        },
+        {
+          "id": "bialka-denaturacja-i-reakcje-charakterystyczne",
+          "title": "Białka: polimery kondensacyjne, denaturacja i reakcje charakterystyczne",
+          "summary": "Budowa białek jako polimerów kondensacyjnych, nieodwracalna denaturacja pod wpływem temperatury i soli metali ciężkich (w odróżnieniu od wysalania) oraz reakcje biuretowa i ksantoproteinowa.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 45,
+          "requirements": [
+            "XIX.1",
+            "XIX.2",
+            "XIX.3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cukry-i-chemia-domowa",
+      "title": "Cukry proste i złożone oraz bezpieczna chemia w domu",
+      "summary": "Podział cukrów, fotosynteza, projekcja Fischera i właściwości redukujące glukozy, porównanie sacharozy, skrobi i celulozy oraz skład i bezpieczne stosowanie domowych środków czystości.",
+      "sections": [
+        "XX",
+        "XXI"
+      ],
+      "lessons": [
+        {
+          "id": "cukry-proste-wzory-fischera-i-wlasciwosci-redukujace",
+          "title": "Cukry proste: podział, fotosynteza, projekcja Fischera i próby redukujące",
+          "summary": "Klasyfikacja cukrów prostych i złożonych, pochodzenie cukrów w fotosyntezie, wzory łańcuchowe glukozy i fruktozy w projekcji Fischera oraz próby Trommera i Tollensa.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 45,
+          "requirements": [
+            "XX.1",
+            "XX.2",
+            "XX.3",
+            "XX.4"
+          ]
+        },
+        {
+          "id": "cukry-zlozone-skrobia-i-celuloza",
+          "title": "Cukry złożone: sacharoza oraz różnice między skrobią a celulozą",
+          "summary": "Powstawanie i hydroliza sacharozy, porównanie budowy, właściwości i roli biologicznej skrobi i celulozy oraz wykrywanie skrobi w próbie jodowej.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 45,
+          "requirements": [
+            "XX.1",
+            "XX.5"
+          ]
+        },
+        {
+          "id": "srodki-czystosci-w-domu-i-bezpieczenstwo",
+          "title": "Środki czystości w domu: skład chemiczny, działanie i zasady bezpieczeństwa",
+          "summary": "Skład i działanie środków do mycia szkła, przetykania rur, czyszczenia metali i biżuterii, skala pH, piktogramy GHS oraz zasady BHP w domu.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 45,
+          "requirements": [
+            "XXI.5"
           ]
         }
       ]

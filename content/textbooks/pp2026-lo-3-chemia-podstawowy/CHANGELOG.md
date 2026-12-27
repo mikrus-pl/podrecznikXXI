@@ -6,6 +6,26 @@ Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://
 - **MINOR** – nowe lekcje, nowe widżety, nowe rozdziały,
 - **PATCH** – poprawki merytoryczne, językowe i redakcyjne.
 
+## [0.3.1] – 2026-12-27
+
+### Zmieniono
+
+- Po przeglądzie pomocy dydaktycznych poprawiono m.in. porównanie mocy i stężenia kwasów, bilans ładunków i hydrolizę peptydów.
+
+## [0.3.0] – 2026-12-26
+
+### Dodano
+
+- 9 doświadczeń o związkach organicznych, od ładunku glicyny po kolejność reszt w dipeptydzie.
+
+## [0.2.0] – 2026-12-26
+
+### Dodano
+- Domknięcie zakresu podstawowego dla klasy III LO o 3 nowe rozdziały (9 lekcji w statusie `recenzja`), pokrywające brakujące wymagania działów XVI, XVIII, XIX, XX i XXI:
+  - Rozdział **Otrzymywanie, sole, moc kwasów karboksylowych i hydroksykwasy**: `otrzymywanie-i-sole-kwasow-karboksylowych` (`XVI.2`, `XVI.4`), `moc-kwasow-karboksylowych-i-hydroksykwasy` (`XVI.5`, `XVI.6.b`).
+  - Rozdział **Związki azotowe: aminy, aminokwasy, peptydy i białka**: `aminy-budowa-klasyfikacja-i-zasadowosc` (`XVIII.1`–`XVIII.6`), `alfa-aminokwasy-i-jony-obojnacze` (`XVIII.7`, `XVIII.8`), `wiazanie-peptydowe-dipeptydy-i-hydroliza-peptydow` (`XVIII.9`–`XVIII.11`), `bialka-denaturacja-i-reakcje-charakterystyczne` (`XIX.1`–`XIX.3`).
+  - Rozdział **Cukry proste i złożone oraz bezpieczna chemia w domu**: `cukry-proste-wzory-fischera-i-wlasciwosci-redukujace` (`XX.1`–`XX.4`), `cukry-zlozone-skrobia-i-celuloza` (`XX.1`, `XX.5`), `srodki-czystosci-w-domu-i-bezpieczenstwo` (`XXI.5`).
+
 ## [0.1.0] – 2026-12-01
 
 ### Dodano

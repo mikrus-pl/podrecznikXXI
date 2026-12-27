@@ -8,13 +8,13 @@
   "variant": null,
   "title": "Chemia",
   "subtitle": "Klasa I liceum, zakres podstawowy – atom, wiązania, związki jonowe, metale i ogniwa, podstawa programowa 2026",
-  "version": "0.1.0",
+  "version": "0.3.1",
   "status": "w-budowie",
-  "updated": "2026-12-01",
+  "updated": "2026-12-27",
   "authors": [
     "Zespół Podręcznik XXI"
   ],
-  "description": "Podręcznik chemii dla klasy I liceum (4 rozdziały): modele atomu, skład powietrza, konfiguracje powłokowe i wiązania kowalencyjne, chemia atmosfery, związki jonowe, reakcje strąceniowe, obliczenia stechiometryczne i roztwory oraz metale, stopnie utlenienia, reakcje redoks i ogniwa galwaniczne.",
+  "description": "Podręcznik chemii dla klasy I liceum (7 rozdziałów): modele atomu, powietrze, wiązania i chemia środowiska, związki jonowe i stechiometria, metale i ogniwa, mol, bloki s i p, wiązania σ i π, alotropia i energetyka reakcji, emulsje, dysocjacja, pH i systematyka związków nieorganicznych oraz bilans redoks, SEM, korozja, niemetale, surowce mineralne i gleba.",
   "chapters": [
     {
       "id": "budowa-atomu-modele",
@@ -450,6 +450,197 @@
             "X.1",
             "X.2",
             "X.4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mol-wiazania-i-energetyka",
+      "title": "Mol, bloki s i p, wiązania σ i π, alotropia oraz energetyka reakcji",
+      "summary": "Pojęcie mola, stała Avogadra i ustalanie wzorów empirycznych i rzeczywistych, bloki konfiguracyjne s i p, wiązania σ i π, odmiany alotropowe węgla oraz szybkość reakcji, energia aktywacji, katalizator i entalpia.",
+      "sections": [
+        "I",
+        "II",
+        "III",
+        "IV"
+      ],
+      "lessons": [
+        {
+          "id": "mol-stala-avogadra-i-wzory-empiryczne",
+          "title": "Mol, stała Avogadra i ustalanie wzorów empirycznych",
+          "summary": "Związek mola, masy molowej i stałej Avogadra oraz wyznaczanie wzoru empirycznego i rzeczywistego ze składu procentowego i masy molowej.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 45,
+          "requirements": [
+            "I.1",
+            "I.4"
+          ]
+        },
+        {
+          "id": "bloki-s-p-wiazania-sigma-pi-i-alotropia",
+          "title": "Bloki s i p, wiązania σ i π oraz odmiany alotropowe węgla",
+          "summary": "Podział pierwiastków na bloki s i p, rozróżnianie wiązań σ i π w cząsteczkach oraz porównanie budowy i właściwości diamentu, grafitu, grafenu i fullerenów.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 45,
+          "requirements": [
+            "II.2",
+            "III.3",
+            "III.6"
+          ]
+        },
+        {
+          "id": "szybkosc-reakcji-energia-aktywacji-i-katalizator",
+          "title": "Szybkość reakcji, energia aktywacji i działanie katalizatora",
+          "summary": "Definicja szybkości reakcji jako zmiany stężenia w czasie, pojęcie energii aktywacji na wykresie oraz obniżanie bariery aktywacji przez katalizator.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 45,
+          "requirements": [
+            "IV.1",
+            "IV.3",
+            "IV.4"
+          ]
+        },
+        {
+          "id": "entalpia-i-efekty-energetyczne-reakcji",
+          "title": "Entalpia i efekty energetyczne reakcji chemicznych",
+          "summary": "Przemiany egzoenergetyczne i endoenergetyczne, pojęcie entalpii oraz interpretacja znaków ΔH < 0 i ΔH > 0 na schematach energetycznych.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 45,
+          "requirements": [
+            "IV.3",
+            "IV.5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dysocjacja-ph-i-systematyka",
+      "title": "Emulsje, dysocjacja, pH i systematyka związków nieorganicznych",
+      "summary": "Układy homogeniczne i heterogeniczne, powstawanie emulsji, stopień dysocjacji, ilościowa skala pH i hydroliza soli, systematyka i nazewnictwo związków, tlenki, wodorki, wodorotlenki amfoteryczne oraz klasyfikacja kwasów.",
+      "sections": [
+        "V",
+        "VI",
+        "VII"
+      ],
+      "lessons": [
+        {
+          "id": "mieszaniny-emulsje-i-stopien-dysocjacji",
+          "title": "Układy homogeniczne i heterogeniczne, emulsje i stopień dysocjacji",
+          "summary": "Rozróżnianie roztworów właściwych, koloidów i zawiesin, tworzenie emulsji z emulgatorem oraz ilościowy opis dysocjacji przez stopień α.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 45,
+          "requirements": [
+            "V.1",
+            "VI.2"
+          ]
+        },
+        {
+          "id": "skala-ph-i-odczyn-roztworow-soli",
+          "title": "Skala pH oraz przyczyny odczynu roztworów kwasów, zasad, amoniaku i soli",
+          "summary": "Ilościowa interpretacja skali pH jako związku ze stężeniem jonów H⁺ oraz równania wyjaśniające odczyn kwasów, zasad, amoniaku i wybranych soli.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 45,
+          "requirements": [
+            "VI.3",
+            "VI.4"
+          ]
+        },
+        {
+          "id": "systematyka-nazewnictwo-tlenki-i-wodorki",
+          "title": "Systematyka, nazewnictwo oraz charakter chemiczny tlenków i wodorków",
+          "summary": "Klasyfikacja i nazewnictwo związków nieorganicznych (w tym wodorosoli i hydratów) oraz doświadczalna klasyfikacja tlenków (Z = 1–20) i wybranych wodorków.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 45,
+          "requirements": [
+            "VII.1",
+            "VII.2",
+            "VII.5",
+            "VII.6"
+          ]
+        },
+        {
+          "id": "wodorotlenki-amfoteryczne-i-klasyfikacja-kwasow",
+          "title": "Wodorotlenki zasadowe i amfoteryczne oraz klasyfikacja kwasów",
+          "summary": "Doświadczalne odróżnianie wodorotlenków zasadowych i amfoterycznych wraz z równaniami oraz podział kwasów według składu, mocy i właściwości utleniających.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 45,
+          "requirements": [
+            "VII.8",
+            "VII.10"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bilans-redoks-korozja-i-surowce",
+      "title": "Bilans redoks, SEM, korozja, niemetale, minerały i gleba",
+      "summary": "Bilans elektronowy równań redoks, obliczanie SEM ogniw I rodzaju, korozja elektrochemiczna i metody ochrony, pasywacja glinu i reakcje niemetali, krzemionka, szkło, skały wapienne, twardość wody, hydraty gipsu oraz nawozy i właściwości sorpcyjne gleby.",
+      "sections": [
+        "VIII",
+        "IX",
+        "X",
+        "XI",
+        "XXII"
+      ],
+      "lessons": [
+        {
+          "id": "bilans-elektronowy-redoks-sem-i-korozja",
+          "title": "Bilans elektronowy redoks, obliczanie SEM ogniw i korozja elektrochemiczna",
+          "summary": "Dobieranie współczynników redoks bilansem elektronowym, obliczanie SEM° półogniw I rodzaju oraz przebieg i metody zapobiegania korozji stali.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 45,
+          "requirements": [
+            "VIII.4",
+            "IX.3",
+            "IX.5"
+          ]
+        },
+        {
+          "id": "pasywacja-glinu-i-reakcje-niemetali",
+          "title": "Pasywacja glinu i typowe reakcje niemetali",
+          "summary": "Mechanizm i techniczne znaczenie pasywacji glinu oraz równania reakcji wodoru z niemetalami i reakcji chloru oraz siarki z metalami.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 45,
+          "requirements": [
+            "X.3",
+            "X.5"
+          ]
+        },
+        {
+          "id": "krzemionka-szklo-wapien-gips-i-twardosc-wody",
+          "title": "Krzemionka, szkło, skały wapienne, twardość wody i hydraty gipsu",
+          "summary": "Właściwości i odmiany SiO₂, produkcja i rodzaje szkła, odróżnianie skał wapiennych kwasem, usuwanie twardości przemijającej wody oraz prażenie i wiązanie gipsu.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 45,
+          "requirements": [
+            "XI.1",
+            "XI.2",
+            "XI.3",
+            "XI.4",
+            "XI.5"
+          ]
+        },
+        {
+          "id": "nawozy-mineralne-i-wlasciwosci-sorpcyjne-gleby",
+          "title": "Nawozy mineralne, kwasowość i właściwości sorpcyjne gleby",
+          "summary": "Klasyfikacja nawozów naturalnych i mineralnych, rola właściwości sorpcyjnych gleby oraz planowanie badań kwasowości i sorpcji gleby.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 45,
+          "requirements": [
+            "XI.6",
+            "XXII.1"
           ]
         }
       ]

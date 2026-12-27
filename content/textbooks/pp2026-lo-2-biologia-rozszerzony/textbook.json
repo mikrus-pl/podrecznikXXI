@@ -1,0 +1,303 @@
+{
+  "id": "pp2026-lo-2-biologia-rozszerzony",
+  "versionId": "pp2026",
+  "school": "lo",
+  "grade": 2,
+  "subjectId": "biologia",
+  "level": "rozszerzony",
+  "variant": null,
+  "title": "Biologia – poziom rozszerzony",
+  "subtitle": "Klasa II liceum – różnorodność i fizjologia roślin, przegląd zwierząt, tkanki, skóra i układ ruchu",
+  "version": "0.2.1",
+  "status": "w-budowie",
+  "updated": "2026-12-27",
+  "authors": [
+    "Zespół redakcyjny Podręcznika XXI"
+  ],
+  "description": "Pełny kurs działów IX, X oraz części działu XI (XI.1, XI.2.7, XI.2.8) biologii rozszerzonej w klasie II liceum (4 rozdziały, 17 lekcji): rośliny wodne i lądowe, tkanki i organy roślinne, gospodarka wodna, fotosynteza C3, C4 i CAM, fitohormony, bezkręgowce i kręgowce, tkanki zwierzęce, termoregulacja oraz układ ruchu wraz z powtórką klasy II.",
+  "chapters": [
+    {
+      "id": "roznorodnosc-i-tkanki-roslin",
+      "title": "Różnorodność, tkanki i organy roślin",
+      "summary": "Zielenice i krasnorosty, wyjście roślin na ląd, rodzime grupy roślin lądowych, tkanki roślinne, połączenia międzykomórkowe, budowa pierwotna i wtórna organów oraz modyfikacje adaptacyjne.",
+      "sections": [
+        "IX"
+      ],
+      "lessons": [
+        {
+          "id": "rosliny-wodne-i-wyjscie-na-lad",
+          "title": "Zielenice, krasnorosty i przystosowania roślin do życia na lądzie",
+          "summary": "Porównanie warunków życia w wodzie i na lądzie, rozróżnianie zielenic i krasnorostów, cechy mchów, widłakowych, skrzypowych, paprociowych i nasiennych oraz znaczenie roślin dla człowieka.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "IX.1.1",
+            "IX.1.2",
+            "IX.2.1",
+            "IX.2.2",
+            "IX.2.6",
+            "IX.2.8"
+          ]
+        },
+        {
+          "id": "tkanki-roslinne-i-polaczenia-miedzykomorkowe",
+          "title": "Tkanki roślinne i połączenia międzykomórkowe",
+          "summary": "Rozpoznawanie tkanek twórczych i stałych (okrywających, miękiszowych, wzmacniających i przewodzących) oraz rola plazmodesm w komunikacji i transporcie między komórkami.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "IX.2.3",
+            "IX.2.4"
+          ]
+        },
+        {
+          "id": "budowa-pierwotna-i-wtorna-organow-roslin",
+          "title": "Budowa pierwotna i wtórna korzenia, łodygi i liścia",
+          "summary": "Związek budowy morfologicznej i anatomicznej organów wegetatywnych z pełnionymi funkcjami oraz mechanizm przyrostu na grubość dzięki kambium i fellogenowi.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "IX.2.5"
+          ]
+        },
+        {
+          "id": "modyfikacje-organow-wegetatywnych-roslin",
+          "title": "Modyfikacje korzeni, łodyg i liści jako adaptacje do środowiska",
+          "summary": "Spichrzowe, czepne, oddechowe, pułapkowe i obronne przekształcenia organów wegetatywnych roślin oraz ich związek z warunkami siedliska.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 45,
+          "requirements": [
+            "IX.2.7"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fizjologia-roslin",
+      "title": "Fizjologia roślin: woda, odżywianie, rozmnażanie i wzrost",
+      "summary": "Potencjał wody i aparaty szparkowe, transport w drewnie i łyku, mikoryza i wiązanie azotu, szlaki C3, C4 i CAM, przemiana pokoleń, fitohormony, fotoperiodyzm i ruchy roślin.",
+      "sections": [
+        "IX"
+      ],
+      "lessons": [
+        {
+          "id": "gospodarka-wodna-potencjal-wody-i-szparki",
+          "title": "Gospodarka wodna roślin: potencjał wody, transpiracja i aparaty szparkowe",
+          "summary": "Mechanizmy pobierania i transportu wody (parcie korzeniowe, siła ssąca), obserwacja tkanki przewodzącej wodę, otwieranie i zamykanie szparek oraz wpływ czynników środowiskowych.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "IX.3.1",
+            "IX.3.2",
+            "IX.3.3",
+            "IX.3.4"
+          ]
+        },
+        {
+          "id": "odzywianie-mineralne-mikoryza-i-symbioza-roslin",
+          "title": "Odżywianie mineralne roślin, mikoryza i symbioza z bakteriami",
+          "summary": "Zasady prawidłowego nawożenia roślin, wpływ niedoboru wybranych pierwiastków oraz znaczenie mikoryzy i bakterii brodawkowych w przyswajaniu wody, fosforu i azotu.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 45,
+          "requirements": [
+            "IX.3.5",
+            "IX.3.6",
+            "IX.3.7"
+          ]
+        },
+        {
+          "id": "fotosynteza-c3-c4-cam-i-odzywianie-roslin",
+          "title": "Fotosynteza C₃, C₄ i CAM oraz transport asymilatów w roślinie",
+          "summary": "Wpływ światła, temperatury i stężenia CO₂ na intensywność fotosyntezy, adaptacje fotosyntetyczne C₄ i CAM, załadunek i rozładunek łyka oraz rośliny pasożytnicze i drapieżne.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "IX.4.1",
+            "IX.4.2",
+            "IX.4.3",
+            "IX.4.4",
+            "IX.4.5"
+          ]
+        },
+        {
+          "id": "rozmnazanie-roslin-przemiana-pokolen-kwiat-i-nasiono",
+          "title": "Rozmnażanie roślin: przemiana pokoleń, kwiat, nasiono i owoc",
+          "summary": "Porównanie przemiany pokoleń mszaków, paprotników i nasiennych, podwójne zapłodnienie u okrytonasiennych, sposoby zapylania i rozsiewania oraz warunki kiełkowania nasion.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 55,
+          "requirements": [
+            "IX.5.1",
+            "IX.5.2",
+            "IX.5.3",
+            "IX.5.4",
+            "IX.5.5",
+            "IX.5.6"
+          ]
+        },
+        {
+          "id": "fitohormony-wzrost-fotoperiodyzm-i-ruchy-roslin",
+          "title": "Fitohormony, wzrost, fotoperiodyzm oraz tropizmy i nastie",
+          "summary": "Działanie głównych grup fitohormonów, etapy kiełkowania i wzrostu rośliny, reakcja na długość dnia i nocy oraz porównanie ruchów ukierunkowanych (tropizmy) i niezależnych od kierunku bodźca (nastie).",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "IX.6.1",
+            "IX.6.2",
+            "IX.6.3",
+            "IX.6.4",
+            "IX.7.1",
+            "IX.7.2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "roznorodnosc-zwierzat-i-tkanki",
+      "title": "Różnorodność zwierząt, tkanki i homeostaza",
+      "summary": "Symetria ciała i poziomy organizacji zwierząt, cechy bezkręgowców i kręgowców, tkanki zwierzęce i połączenia międzykomórkowe, homeostaza oraz zależność tempa metabolizmu od masy ciała.",
+      "sections": [
+        "X",
+        "XI"
+      ],
+      "lessons": [
+        {
+          "id": "plan-budowy-symetria-i-przeglad-bezkregowcow",
+          "title": "Plan budowy, symetria ciała i główne typy bezkręgowców",
+          "summary": "Zwierzęta dwuwarstwowe i trójwarstwowe, związek symetrii promienistej i dwubocznej z trybem życia oraz cechy parzydełkowców, płazińców, nicieni, pierścienic, mięczaków i stawonogów.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "X.1",
+            "X.2",
+            "X.3"
+          ]
+        },
+        {
+          "id": "przeglad-kregowcow-ryby-plazy-gady-ptaki-i-ssaki",
+          "title": "Przegląd kręgowców: ryby, płazy, gady, ptaki i ssaki",
+          "summary": "Bezowodniowce i owodniowce, zwierzęta bezłożyskowe i łożyskowe oraz rozpoznawanie gromad kręgowców na podstawie cech budowy i przystosowań do środowiska.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 45,
+          "requirements": [
+            "X.1",
+            "X.4"
+          ]
+        },
+        {
+          "id": "tkanki-zwierzece-i-polaczenia-miedzykomorkowe",
+          "title": "Tkanki zwierzęce i połączenia międzykomórkowe",
+          "summary": "Rozpoznawanie tkanek nabłonkowej, łącznej, mięśniowej i nerwowej oraz znaczenie połączeń ścisłych, desmosomów i połączeń szczelinowych.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "XI.1.1",
+            "XI.1.2"
+          ]
+        },
+        {
+          "id": "narzady-uklady-homeostaza-i-tempo-metabolizmu",
+          "title": "Układy narządów, homeostaza i zależność metabolizmu od wielkości ciała",
+          "summary": "Powiązania funkcjonalne między narządami i układami, mechanizmy termoregulacji i osmoregulacji oraz relacja między stosunkiem powierzchni do objętości, temperaturą ciała i zapotrzebowaniem energetycznym.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 45,
+          "requirements": [
+            "XI.1.3",
+            "XI.1.4",
+            "XI.1.5",
+            "XI.1.6",
+            "XI.1.7"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pokrycie-ciala-i-uklad-ruchu",
+      "title": "Pokrycie ciała, termoregulacja i układ ruchu",
+      "summary": "Budowa powłok ciała zwierząt i skóry człowieka, rodzaje szkieletów, budowa kości i stawów, mechanizm ślizgowy skurczu mięśnia poprzecznie prążkowanego oraz higiena układu ruchu.",
+      "sections": [
+        "XI"
+      ],
+      "lessons": [
+        {
+          "id": "pokrycie-ciala-i-termoregulacja-zwierzat",
+          "title": "Pokrycie ciała zwierząt, skóra człowieka i termoregulacja",
+          "summary": "Porównanie powłok ciała bezkręgowców i kręgowców, warstwy i wytwory skóry człowieka, rola skóry w termoregulacji oraz zasady profilaktyki chorób skóry.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 45,
+          "requirements": [
+            "XI.2.8.a",
+            "XI.2.8.b",
+            "XI.2.8.c",
+            "XI.2.8.d"
+          ]
+        },
+        {
+          "id": "szkielety-zwierzat-budowa-kosci-i-stawy",
+          "title": "Szkielety zwierząt, budowa kości, rodzaje połączeń i stawy",
+          "summary": "Szkielet hydrostatyczny, zewnętrzny i wewnętrzny, plan budowy szkieletu człowieka, właściwości składników kości oraz rodzaje połączeń kości i budowa stawu.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "XI.2.7.a",
+            "XI.2.7.b",
+            "XI.2.7.c",
+            "XI.2.7.d",
+            "XI.2.7.e",
+            "XI.2.7.f"
+          ]
+        },
+        {
+          "id": "mechanizm-skurczu-miesnia-sarkomer-i-higiena-ruchu",
+          "title": "Mechanizm skurczu mięśnia, źródła ATP i higiena układu ruchu",
+          "summary": "Budowa mięśnia szkieletowego i sarkomeru, teoria ślizgowa aktyny i miozyny z udziałem jonów wapnia i ATP, włókna czerwone i białe, dług tlenowy oraz wady postawy i urazy.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 55,
+          "requirements": [
+            "XI.2.7.g",
+            "XI.2.7.h",
+            "XI.2.7.i",
+            "XI.2.7.j",
+            "XI.2.7.k",
+            "XI.2.7.l",
+            "XI.2.7.m"
+          ]
+        },
+        {
+          "id": "powtorka-i-sprawdzian-biologia-rozszerzona-lo2",
+          "title": "Powtórka i sprawdzian: rośliny, przegląd zwierząt, tkanki i układ ruchu",
+          "summary": "Zestaw przekrojowych zadań doświadczalnych i problemowych z rozwiązaniami krok po kroku obejmujący cały materiał klasy II.",
+          "kind": "powtorka",
+          "status": "recenzja",
+          "minutes": 60,
+          "requirements": [
+            "IX.2.5",
+            "IX.3.3",
+            "IX.4.2",
+            "IX.5.1",
+            "IX.7.1",
+            "X.3",
+            "XI.1.7",
+            "XI.2.7.i",
+            "XI.2.8.c"
+          ]
+        }
+      ]
+    }
+  ]
+}

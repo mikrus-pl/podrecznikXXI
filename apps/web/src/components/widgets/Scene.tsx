@@ -13,6 +13,8 @@ export interface SceneSpec {
   caption?: string;
   /** Pytanie do własnej próby, gdy uczeń zmieni parametry przykładu. */
   experiment?: string;
+  /** Pierwsza kontrolka wybiera krok. Pozostałe warunki porównania zachowują wartości. */
+  syncSteps?: boolean;
   height?: number;
   /** elementy do odkrycia (klikalne) */
   parts?: { id: string; name: string; text?: string }[];
@@ -210,6 +212,16 @@ export function Scene({ spec }: { spec: SceneSpec }) {
   const preset = stepInfo?.state;
   const trialText = preset && controls.some(({ id }) => id in preset && preset[id] !== values[id])
     ? spec.experiment : undefined;
+  const ownTrial = spec.syncSteps && !!trialText;
+  const question = spec.syncSteps && step === steps.length - 1 ? spec.experiment : trialText;
+  function changeControl(id: string, value: unknown) {
+    setPlaying(null);
+    if (spec.syncSteps && id === controls[0]?.id) {
+      const match = steps.findIndex((s) => s.state?.[id] === value);
+      if (match >= 0) setStep(match);
+    }
+    setValues((old) => ({ ...old, [id]: value }));
+  }
   function restorePreset() {
     setPlaying(null);
     if (!preset) return;
@@ -283,7 +295,7 @@ export function Scene({ spec }: { spec: SceneSpec }) {
   return (
     <div ref={rootRef} className={`widget scene-widget${fullscreen ? " is-fullscreen" : ""}`}>
       <div className="scene-head">
-        <div className="widget-label">
+        <div className={spec.syncSteps ? "widget-label scene-scientific-title" : "widget-label"}>
           <span>◈</span> {spec.title ?? "Model"}
         </div>
         <div className="row" style={{ gap: 6 }}>
@@ -362,10 +374,7 @@ export function Scene({ spec }: { spec: SceneSpec }) {
             )}
             {hoverInfo && <div className="scene-hover-pill">{hoverInfo.name}</div>}
           </div>
-          {controls.length > 0 && <Controls controls={controls} values={values} set={(id, v) => {
-            setPlaying(null);
-            setValues((o) => ({ ...o, [id]: v }));
-          }} />}
+          {controls.length > 0 && <Controls controls={controls} values={values} set={changeControl} />}
           {controls.filter(c => c.playbackSeconds).map(c => (
             <div key={c.id} className="scene-playback">
               <button type="button" className="btn btn-sm" onClick={() => setPlaying(playing === c.id ? null : c.id)}>
@@ -392,17 +401,19 @@ export function Scene({ spec }: { spec: SceneSpec }) {
                   ))}
                 </div>
               </div>
-              {stepInfo.title && <h4 className="scene-step-title">{stepInfo.title}</h4>}
-              <div className="scene-step-text" aria-live="polite">
-                <MiniMarkdown text={stepInfo.text} />
-              </div>
-              {trialText && !playing && (
+              {!ownTrial && stepInfo.title && <h4 className="scene-step-title">{stepInfo.title}</h4>}
+              {!ownTrial && (
+                <div className="scene-step-text" aria-live="polite">
+                  <MiniMarkdown text={stepInfo.text} />
+                </div>
+              )}
+              {question && !playing && (
                 <div className="scene-trial" aria-live="polite">
                   <strong className="scene-trial-tag">Twoja próba</strong>
                   <div className="scene-trial-text">
-                    <MiniMarkdown text={trialText} />
+                    <MiniMarkdown text={question} />
                   </div>
-                  <button type="button" className="btn btn-sm" onClick={restorePreset}>Przywróć ustawienia kroku</button>
+                  {trialText && <button type="button" className="btn btn-sm" onClick={restorePreset}>Przywróć ustawienia kroku</button>}
                 </div>
               )}
               <div className="scene-step-nav">

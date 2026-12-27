@@ -169,7 +169,7 @@ function checkWidget(name: string, spec: Record<string, unknown>): string[] {
         ids.add(p.id);
         if (!code.includes(`"${p.id}"`)) errs.push(`parts: scena ${model} nie ma elementu "${p.id}"`);
       }
-    const steps = (spec.steps ?? []) as { text?: unknown; focus?: unknown }[];
+    const steps = (spec.steps ?? []) as { text?: unknown; focus?: unknown; state?: Record<string, unknown> }[];
     if (!Array.isArray(steps)) errs.push("steps: oczekiwano listy");
     else
       steps.forEach((st, i) => {
@@ -179,6 +179,7 @@ function checkWidget(name: string, spec: Record<string, unknown>): string[] {
       });
     const controls = (spec.controls ?? []) as {
       id?: unknown; label?: unknown; type?: unknown; min?: number; max?: number; step?: number; playbackSeconds?: number;
+      options?: { value: unknown }[];
     }[];
     if (!Array.isArray(controls)) errs.push("controls: oczekiwano listy");
     else
@@ -191,6 +192,31 @@ function checkWidget(name: string, spec: Record<string, unknown>): string[] {
         if (c?.type !== undefined && !["slider", "toggle", "choice"].includes(c.type as string))
           errs.push(`controls: nieznany typ ${String(c.type)} (slider | toggle | choice)`);
       }
+    if (spec.syncSteps !== undefined && typeof spec.syncSteps !== "boolean")
+      errs.push("syncSteps: wymagana wartość logiczna");
+    if (spec.syncSteps && Array.isArray(steps) && Array.isArray(controls)) {
+      const control = controls[0];
+      if (typeof control?.id !== "string" || !steps.length || control.playbackSeconds || !spec.experiment) {
+        errs.push("syncSteps: potrzebne są kroki, główna kontrolka bez odtwarzania i pytanie experiment");
+      } else {
+        const { id, options } = control;
+        const ids = controls.map(c => c?.id);
+        if (new Set(ids).size !== ids.length)
+          errs.push("syncSteps: powtórzone id kontrolki");
+        for (const extra of controls.slice(1)) {
+          const key = extra?.id;
+          if (typeof key === "string" && steps.some(s => s?.state && key in s.state))
+            errs.push(`syncSteps: krok nie może zmieniać dodatkowej kontrolki ${key}`);
+        }
+        const values = steps.map((step) => step?.state?.[id]);
+        if (values.includes(undefined) || new Set(values).size !== values.length)
+          errs.push("syncSteps: każdy krok musi mieć inną wartość kontrolki");
+        if (control.type === "choice" && (!Array.isArray(options) ||
+            values.some(value => !options.some(option => option?.value === value)) ||
+            options.some(option => !values.includes(option?.value))))
+          errs.push("syncSteps: opcje wyboru i ustawienia kroków muszą się pokrywać");
+      }
+    }
     if (parts.length === 0 && steps.length === 0 && controls.length === 0)
       errs.push("scena bez parts, steps i controls — dodaj elementy do odkrycia, przewodnik albo suwaki");
   }

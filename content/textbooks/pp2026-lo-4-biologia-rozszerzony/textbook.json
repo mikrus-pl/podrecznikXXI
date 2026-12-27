@@ -1,0 +1,355 @@
+{
+  "id": "pp2026-lo-4-biologia-rozszerzony",
+  "versionId": "pp2026",
+  "school": "lo",
+  "grade": 4,
+  "subjectId": "biologia",
+  "level": "rozszerzony",
+  "variant": null,
+  "title": "Biologia – poziom rozszerzony",
+  "subtitle": "Klasa IV liceum – ekspresja genów, genetyka klasyczna, biotechnologia, ewolucja, ekologia i przygotowanie do matury",
+  "version": "0.2.1",
+  "status": "w-budowie",
+  "updated": "2026-12-27",
+  "authors": [
+    "Zespół redakcyjny Podręcznika XXI"
+  ],
+  "description": "Pełny kurs działów XIII–XVIII biologii rozszerzonej w klasie IV liceum wraz z powtórką metodologiczną i próbnym arkuszem maturalnym (5 rozdziałów, 17 lekcji): transkrypcja i translacja, dziedziczenie mendlowskie i chromosomowe, mutacje, inżynieria genetyczna, mechanizmy ewolucji i prawo Hardy'ego – Weinberga, ekologia oraz ochrona bioróżnorodności.",
+  "chapters": [
+    {
+      "id": "ekspresja-genow-i-genetyka-klasyczna",
+      "title": "Ekspresja genów i genetyka klasyczna",
+      "summary": "Struktura genu, transkrypcja i obróbka potranskrypcyjna, kod genetyczny i translacja, regulacja ekspresji genów, dziedziczenie mendlowskie i sprzężone z płcią, mapowanie genów Morgana, mutacje i nowotworzenie.",
+      "sections": [
+        "XIII",
+        "XIV"
+      ],
+      "lessons": [
+        {
+          "id": "budowa-genu-transkrypcja-i-obrobka-potranskrypcyjna",
+          "title": "Budowa genu, transkrypcja i obróbka potranskrypcyjna RNA",
+          "summary": "Porównanie struktury genu prokariotycznego i eukariotycznego, mechanizm działania polimerazy RNA oraz dojrzewanie pre-mRNA (czapeczka, ogon poli-A i składanie intronów).",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "XIII.1",
+            "XIII.2",
+            "XIII.3"
+          ]
+        },
+        {
+          "id": "kod-genetyczny-translacja-i-regulacja-ekspresji-genow",
+          "title": "Kod genetyczny, translacja i regulacja ekspresji genów",
+          "summary": "Cechy kodu genetycznego, przebieg translacji i modyfikacje potranslacyjne białek, porównanie ekspresji u prokariontów i eukariontów oraz poziomy regulacji ekspresji genów.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "XIII.4",
+            "XIII.5",
+            "XIII.6",
+            "XIII.7"
+          ]
+        },
+        {
+          "id": "prawa-mendla-wielogenowosc-i-wspoldzialanie-alleli",
+          "title": "Prawa Mendla, krzyżówki testowe i współdziałanie alleli oraz genów",
+          "summary": "Dominacja pełna i niepełna, kodominacja, allele wielokrotne, dziedziczenie dwugenowe i wielogenowe oraz obliczanie prawdopodobieństwa fenotypów i genotypów.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 55,
+          "requirements": [
+            "XIV.1.1",
+            "XIV.1.2"
+          ]
+        },
+        {
+          "id": "teoria-morgana-sprzezenie-genow-plec-i-rodowody",
+          "title": "Teoria Morgana, sprzężenie genów, dziedziczenie płci i rodowody",
+          "summary": "Mapowanie odległości między genami w centymorganach, dziedziczenie pozajądrowe, determinacja płci, cechy sprzężone z płcią oraz metodyczna analiza rodowodów.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 55,
+          "requirements": [
+            "XIV.1.3",
+            "XIV.1.4",
+            "XIV.1.5",
+            "XIV.1.6",
+            "XIV.1.7",
+            "XIV.1.8"
+          ]
+        },
+        {
+          "id": "zmiennosc-mutacje-aberracje-choroby-genetyczne-i-nowotwory",
+          "title": "Zmienność, mutacje, aberracje chromosomowe i transformacja nowotworowa",
+          "summary": "Zmienność ciągła i nieciągła, rekombinacyjna i mutacyjna, skutki mutacji genowych i aberracji chromosomowych, choroby genetyczne człowieka, mutageny oraz rola protoonkogenów i genów supresorowych.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 55,
+          "requirements": [
+            "XIV.2.1",
+            "XIV.2.2",
+            "XIV.2.3",
+            "XIV.2.4",
+            "XIV.2.5",
+            "XIV.2.6",
+            "XIV.2.7",
+            "XIV.2.8",
+            "XIV.2.9"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "biotechnologia-i-inzynieria-genetyczna",
+      "title": "Biotechnologia i podstawy inżynierii genetycznej",
+      "summary": "Biotechnologia tradycyjna i molekularna, enzymy i techniki inżynierii genetycznej (PCR, elektroforeza, sekwencjonowanie), GMO, klonowanie, komórki macierzyste, terapia genowa i zagadnienia bioetyczne.",
+      "sections": [
+        "XV"
+      ],
+      "lessons": [
+        {
+          "id": "biotechnologia-tradycyjna-i-narzedzia-inzynierii-genetycznej",
+          "title": "Biotechnologia tradycyjna i enzymatyczne narzędzia inżynierii genetycznej",
+          "summary": "Różnice między biotechnologią tradycyjną i molekularną, zastosowania w przemyśle i ochronie środowiska oraz rola polimeraz, ligaz, enzymów restrykcyjnych, wektorów i hybrydyzacji.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "XV.1",
+            "XV.2",
+            "XV.3",
+            "XV.4"
+          ]
+        },
+        {
+          "id": "techniki-dna-pcr-elektroforeza-sekwencjonowanie-i-gmo",
+          "title": "PCR, elektroforeza, sekwencjonowanie DNA oraz organizmy transgeniczne i GMO",
+          "summary": "Zastosowania technik molekularnych w medycynie sądowej i diagnostyce, sposoby tworzenia organizmów transgenicznych oraz ocena korzyści i ryzyk stosowania GMO.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "XV.4",
+            "XV.5",
+            "XV.6",
+            "XV.7"
+          ]
+        },
+        {
+          "id": "klonowanie-komorki-macierzyste-terapia-genowa-i-bioetyka",
+          "title": "Klonowanie, komórki macierzyste, terapia genowa i dylematy bioetyczne",
+          "summary": "Metody klonowania organizmów, rodzaje i zastosowania komórek macierzystych, poradnictwo genetyczne, zasada terapii genowej oraz etyczne aspekty inżynierii genetycznej.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "XV.8",
+            "XV.9",
+            "XV.10",
+            "XV.11",
+            "XV.12",
+            "XV.13"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ewolucja",
+      "title": "Ewolucja i antropogeneza",
+      "summary": "Dowody ewolucji, rodzaje doboru naturalnego, dryf genetyczny, prawo Hardy'ego – Weinberga, specjacja, radiacja adaptacyjna, konwergencja i dywergencja oraz ewolucja człowieka.",
+      "sections": [
+        "XVI"
+      ],
+      "lessons": [
+        {
+          "id": "dowody-ewolucji-dobor-naturalny-i-dryf-genetyczny",
+          "title": "Dowody ewolucji, dobór naturalny, dryf genetyczny i zmiany częstości alleli",
+          "summary": "Źródła wiedzy o ewolucji, odczytywanie drzew filogenetycznych, rola zmienności genetycznej, dobór stabilizujący, kierunkowy i rozrywający oraz warunki zachodzenia dryfu genetycznego.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "XVI.1",
+            "XVI.2",
+            "XVI.3",
+            "XVI.4",
+            "XVI.5",
+            "XVI.6",
+            "XVI.7"
+          ]
+        },
+        {
+          "id": "prawo-hardyego-weinberga-specjacja-radiacja-i-konwergencja",
+          "title": "Prawo Hardy'ego – Weinberga, specjacja, radiacja i konwergencja",
+          "summary": "Założenia i obliczenia równowagi genetycznej populacji, gatunek jako izolowana pula genowa, specjacja allopatryczna i sympatryczna oraz rozróżnianie konwergencji i dywergencji.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 55,
+          "requirements": [
+            "XVI.8",
+            "XVI.9",
+            "XVI.10",
+            "XVI.11",
+            "XVI.12",
+            "XVI.13"
+          ]
+        },
+        {
+          "id": "antropogeneza-drzewo-rodowe-i-pochodzenie-czlowieka",
+          "title": "Antropogeneza: naczelne, formy kopalne i pochodzenie człowieka",
+          "summary": "Chronologiczne zestawienie form kopalnych człowiekowatych, analiza drzewa rodowego oraz porównanie cech wspólnych i odróżniających człowieka od innych naczelnych.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 45,
+          "requirements": [
+            "XVI.14",
+            "XVI.15",
+            "XVI.16"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ekologia-i-ochrona-bioroznorodnosci",
+      "title": "Ekologia i ochrona różnorodności biologicznej",
+      "summary": "Nisza i tolerancja ekologiczna, bioindykacja, struktura populacji i metapopulacje, oddziaływania międzygatunkowe, sieci pokarmowe, obieg węgla i azotu, sukcesja oraz ochrona bioróżnorodności.",
+      "sections": [
+        "XVII",
+        "XVIII"
+      ],
+      "lessons": [
+        {
+          "id": "nisza-tolerancja-ekologiczna-bioindykacja-i-adaptacje-roslin",
+          "title": "Nisza ekologiczna, tolerancja, bioindykacja i adaptacje roślin do siedlisk",
+          "summary": "Czynniki biotyczne i abiotyczne, różnica między niszą a siedliskiem, zakres tolerancji ekologicznej, wykorzystanie bioindykatorów oraz przystosowania hydrofitów, higrofitów, mezofitów i kserofitów.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "XVII.1.1",
+            "XVII.1.2",
+            "XVII.1.3",
+            "XVII.1.4",
+            "XVII.1.5",
+            "XVII.1.6"
+          ]
+        },
+        {
+          "id": "ekologia-populacji-metapopulacje-i-zaleznosci-miedzygatunkowe",
+          "title": "Ekologia populacji, metapopulacje i zależności międzygatunkowe",
+          "summary": "Cechy populacji, rola migracji w metapopulacjach, mutualizm, komensalizm, konkurencja, dynamika drapieżnik – ofiara oraz przystosowania do zdobywania pokarmu i obrony.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "XVII.2.1",
+            "XVII.2.2",
+            "XVII.3.1",
+            "XVII.3.2",
+            "XVII.3.3",
+            "XVII.3.4",
+            "XVII.3.5"
+          ]
+        },
+        {
+          "id": "sieci-pokarmowe-przeplyw-energii-obieg-wegla-azotu-i-sukcesja",
+          "title": "Sieci pokarmowe, przepływ energii, obieg węgla i azotu oraz sukcesja",
+          "summary": "Analiza sieci pokarmowych i piramid ekologicznych, jednokierunkowy przepływ energii i cykliczny obieg materii, rola drobnoustrojów w obiegu azotu oraz sukcesja pierwotna i wtórna.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "XVII.3.6",
+            "XVII.3.7",
+            "XVII.3.8",
+            "XVII.3.9"
+          ]
+        },
+        {
+          "id": "roznorodnosc-biologiczna-zagrozenia-ochrona-i-zrownowazony-rozwoj",
+          "title": "Różnorodność biologiczna, jej zagrożenia, ochrona i zrównoważony rozwój",
+          "summary": "Poziomy różnorodności biologicznej, czynniki geograficzne, wpływ człowieka, restytucja i reintrodukcja, Natura 2000, konwencje międzynarodowe (CITES, CBD) oraz zasady zrównoważonego rozwoju.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "XVIII.1",
+            "XVIII.2",
+            "XVIII.3",
+            "XVIII.4",
+            "XVIII.5",
+            "XVIII.6",
+            "XVIII.7"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "matura-biologia-rozszerzona",
+      "title": "Przygotowanie do matury rozszerzonej",
+      "summary": "Przekrojowa powtórka metodologii badań biologicznych (hipoteza, próba kontrolna, zmienne, wnioskowanie) oraz próbny arkusz maturalny z pełnymi rozwiązaniami krok po kroku.",
+      "sections": [
+        "I",
+        "II",
+        "III",
+        "IV",
+        "IX",
+        "XI",
+        "XIII",
+        "XIV",
+        "XV",
+        "XVI",
+        "XVII",
+        "XVIII"
+      ],
+      "lessons": [
+        {
+          "id": "powtorka-maturalna-metodologia-i-zadania-przekrojowe",
+          "title": "Powtórka maturalna: metodologia badań i zadania przekrojowe",
+          "summary": "Jak formułować problem badawczy, hipotezę, próbę badawczą i kontrolną, unikać błędów we wnioskowaniu oraz łączyć wiedzę z cytologii, metabolizmu, fizjologii, genetyki i ekologii.",
+          "kind": "powtorka",
+          "status": "recenzja",
+          "minutes": 60,
+          "requirements": [
+            "III.3.5",
+            "IX.3.4",
+            "XI.2.3.g",
+            "XIII.4",
+            "XIV.1.4",
+            "XV.4",
+            "XVI.9",
+            "XVII.3.7"
+          ]
+        },
+        {
+          "id": "probny-arkusz-maturalny-biologia-rozszerzona",
+          "title": "Próbny arkusz maturalny z biologii rozszerzonej",
+          "summary": "Zestaw przekrojowych zadań maturalnych obejmujących analizę schematów, obliczenia genetyczne i populacyjne oraz wnioskowanie z doświadczeń z pełnymi wyjaśnieniami.",
+          "kind": "sprawdzian",
+          "status": "recenzja",
+          "minutes": 90,
+          "requirements": [
+            "I.2.4",
+            "II.4",
+            "III.4.3",
+            "III.5.4",
+            "IV.3",
+            "IX.4.2",
+            "XI.2.4.f",
+            "XI.2.5.g",
+            "XI.2.6.c",
+            "XIII.5",
+            "XIV.1.8",
+            "XIV.2.5",
+            "XV.5",
+            "XVI.9",
+            "XVII.1.3",
+            "XVIII.4"
+          ]
+        }
+      ]
+    }
+  ]
+}

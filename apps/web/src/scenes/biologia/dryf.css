@@ -1,0 +1,25 @@
+.dryf {
+  display: grid;
+  height: 100%;
+  grid-template-rows: minmax(0, 1fr) auto;
+  padding-bottom: 10px;
+}
+.dryf-wynik {
+  position: relative;
+}
+.dryf-przyciski {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  position: relative;
+  z-index: 1;
+}
+.dryf-przyciski .btn {
+  min-height: 42px;
+  background: #222638;
+  border-color: #696f89;
+  color: #fff;
+}
+.dryf-przyciski .btn:is(:focus-visible, :hover) {
+  border-color: #c8f257;
+}

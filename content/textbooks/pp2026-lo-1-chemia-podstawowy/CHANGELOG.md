@@ -6,6 +6,27 @@ Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://
 - **MINOR** – nowe lekcje, nowe widżety, nowe rozdziały,
 - **PATCH** – poprawki merytoryczne, językowe i redakcyjne.
 
+## [0.3.1] – 2026-12-27
+
+### Zmieniono
+
+- Po przeglądzie pomocy dydaktycznych poprawiono m.in. dobieranie współczynników redoks, porównanie tlenków i odczyt szybkości reakcji.
+
+## [0.3.0] – 2026-12-26
+
+### Dodano
+
+- Doświadczenie z wymianą kationów i przepływem jonów przez dwie próbki gleby.
+- 11 kolejnych doświadczeń z chemii ogólnej i nieorganicznej, w tym bilans elektronów, skala pH i dysocjacja.
+
+## [0.2.0] – 2026-12-26
+
+### Dodano
+- Domknięcie zakresu chemii nieorganicznej dla klasy I LO (3 nowe rozdziały, 12 lekcji w statusie `recenzja`, pokrywających wszystkie 31 brakujących wymagań z działów I–XI oraz XXII.1):
+  - Rozdział **Mol, bloki s i p, wiązania σ i π, alotropia oraz energetyka reakcji**: `mol-stala-avogadra-i-wzory-empiryczne`, `bloki-s-p-wiazania-sigma-pi-i-alotropia`, `szybkosc-reakcji-energia-aktywacji-i-katalizator`, `entalpia-i-efekty-energetyczne-reakcji`.
+  - Rozdział **Emulsje, dysocjacja, pH i systematyka związków nieorganicznych**: `mieszaniny-emulsje-i-stopien-dysocjacji`, `skala-ph-i-odczyn-roztworow-soli`, `systematyka-nazewnictwo-tlenki-i-wodorki`, `wodorotlenki-amfoteryczne-i-klasyfikacja-kwasow`.
+  - Rozdział **Bilans redoks, SEM, korozja, niemetale, minerały i gleba**: `bilans-elektronowy-redoks-sem-i-korozja`, `pasywacja-glinu-i-reakcje-niemetali`, `krzemionka-szklo-wapien-gips-i-twardosc-wody`, `nawozy-mineralne-i-wlasciwosci-sorpcyjne-gleby`.
+
 ## [0.1.0] – 2026-12-01
 
 ### Dodano

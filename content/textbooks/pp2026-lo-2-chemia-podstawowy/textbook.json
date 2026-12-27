@@ -8,13 +8,13 @@
   "variant": null,
   "title": "Chemia",
   "subtitle": "Klasa II liceum, zakres podstawowy – wstęp do chemii organicznej, podstawa programowa 2026",
-  "version": "0.1.0",
+  "version": "0.3.1",
   "status": "w-budowie",
-  "updated": "2026-12-01",
+  "updated": "2026-12-27",
   "authors": [
     "Zespół Podręcznik XXI"
   ],
-  "description": "Podręcznik chemii dla klasy II liceum (2 rozdziały): wzory związków organicznych, grupy funkcyjne i klasy związków, nazewnictwo systematyczne, izomeria konstytucyjna oraz polarność, wiązania wodorowe i rozpuszczalność związków organicznych.",
+  "description": "Podręcznik chemii dla klasy II liceum (4 rozdziały): wzory i nazewnictwo związków organicznych, izomeria, polarność i rozpuszczalność, typy reakcji organicznych i chemia węglowodorów (alkany, alkeny, alkiny) oraz alkohole, fenole, aldehydy i ketony.",
   "chapters": [
     {
       "id": "architektura-czasteczek-wegla",
@@ -145,6 +145,112 @@
             "XII.2",
             "XII.3",
             "XII.4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "typy-reakcji-i-weglowodory",
+      "title": "Typy reakcji organicznych i chemia węglowodorów",
+      "summary": "Pięć głównych typów reakcji organicznych, spalanie i substytucja rodnikowa alkanów, reakcje addycji, reguła Markownikowa i polimeryzacja alkenów oraz dwustopniowa addycja i uwodnienie alkinów.",
+      "sections": [
+        "XII",
+        "XIII"
+      ],
+      "lessons": [
+        {
+          "id": "typy-reakcji-organicznych-i-substytucja-alkanow",
+          "title": "Typy reakcji organicznych i substytucja w alkanach",
+          "summary": "Rozpoznawanie addycji, eliminacji, substytucji, polimeryzacji i kondensacji oraz równania spalania i chlorowania alkanów pod wpływem światła.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 45,
+          "requirements": [
+            "XII.5",
+            "XIII.1"
+          ]
+        },
+        {
+          "id": "alkeny-addycja-i-polimeryzacja",
+          "title": "Alkeny: reakcje addycji, reguła Markownikowa i polimeryzacja",
+          "summary": "Spalanie alkenów, addycja wodoru, bromu, chloru, chlorowodoru i wody, powstawanie różnych izomerów z niesymetrycznych alkenów oraz polimeryzacja etenu i propenu.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 45,
+          "requirements": [
+            "XII.5",
+            "XIII.2"
+          ]
+        },
+        {
+          "id": "alkiny-reakcje-addycji-i-odroznianie-weglowodorow",
+          "title": "Alkiny: reakcje addycji, uwodnienie etynu i odróżnianie węglowodorów",
+          "summary": "Spalanie etynu, jedno- i dwustopniowa addycja wodoru, bromu, chloru i chlorowodoru, uwodnienie etynu do etanalu oraz próba z wodą bromową.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 45,
+          "requirements": [
+            "XIII.3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "alkohole-fenole-aldehydy-i-ketony",
+      "title": "Alkohole, fenole, aldehydy i ketony",
+      "summary": "Klasyfikacja alkoholi i fenoli, reakcje chemiczne alkoholi i eliminacja wody, słabokwasowy charakter fenolu, budowa grupy karbonylowej, utlenianie alkoholi oraz laboratorium prób Tollensa i Trommera.",
+      "sections": [
+        "XIV",
+        "XV"
+      ],
+      "lessons": [
+        {
+          "id": "alkohole-reakcje-chemiczne-i-eliminacja-wody",
+          "title": "Alkohole: klasyfikacja, reakcje chemiczne i eliminacja wody",
+          "summary": "Odróżnianie alkoholi od fenoli ze wzoru oraz sześć kluczowych reakcji alkoholi: spalanie, z sodem, z HBr, utlenianie, eliminacja wody i estryfikacja.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 45,
+          "requirements": [
+            "XIV.1",
+            "XIV.2"
+          ]
+        },
+        {
+          "id": "fenol-charakter-kwasowy-i-odroznianie-od-alkoholi",
+          "title": "Fenol: charakter kwasowy i odróżnianie fenoli od alkoholi",
+          "summary": "Reakcje fenolu z sodem i wodorotlenkiem sodu, dowód słabokwasowego charakteru fenolu względem kwasu węglowego oraz doświadczalne odróżnianie fenoli od alkoholi.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 45,
+          "requirements": [
+            "XIV.1",
+            "XIV.4"
+          ]
+        },
+        {
+          "id": "aldehydy-i-ketony-budowa-i-utlenianie-alkoholi",
+          "title": "Aldehydy i ketony: budowa grupy karbonylowej, utlenianie alkoholi i zastosowania",
+          "summary": "Położenie grupy karbonylowej w aldehydach i ketonach, równania utleniania metanolu, etanolu, propan-1-olu i propan-2-olu oraz właściwości i zastosowania związków karbonylowych.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 45,
+          "requirements": [
+            "XV.1",
+            "XV.2",
+            "XV.4"
+          ]
+        },
+        {
+          "id": "laboratorium-proby-tollensa-i-trommera",
+          "title": "Laboratorium: próby Tollensa i Trommera – jak odróżnić aldehyd od ketonu?",
+          "summary": "Doświadczalne odróżnianie aldehydów od ketonów, przewidywanie produktów organicznych reakcji z odczynnikiem Tollensa i Trommera oraz praktyczne zastosowania obu prób.",
+          "kind": "laboratorium",
+          "status": "recenzja",
+          "minutes": 45,
+          "requirements": [
+            "XV.3",
+            "XV.4"
           ]
         }
       ]

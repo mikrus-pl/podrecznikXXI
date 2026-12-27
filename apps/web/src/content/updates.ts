@@ -33,6 +33,36 @@ export const UPDATE_KIND_LABEL: Record<UpdateKind, string> = {
 
 export const PROJECT_UPDATES: ProjectUpdate[] = [
   {
+    id: "2026-12-27-lekcje-z-wizualizacjami-lo",
+    date: "2026-12-27",
+    dateLabel: "27 gru 2026",
+    kind: "content",
+    title: "100 nowych lekcji z interaktywnymi wizualizacjami w liceum",
+    note: "dodaliśmy 72 lekcje biologii rozszerzonej (kl. 1–4) i 28 lekcji chemii na poziomie podstawowym (kl. 1–3)",
+    href: "/lekcja/pp2026-lo-4-biologia-rozszerzony/dowody-ewolucji-dobor-naturalny-i-dryf-genetyczny",
+    linkLabel: "Zobacz dryf genetyczny →",
+  },
+  {
+    id: "2026-12-26-biologia-rozszerzona-lo-1-4",
+    date: "2026-12-26",
+    dateLabel: "26 gru 2026",
+    kind: "milestone",
+    title: "Biologia rozszerzona w liceum (kl. 1–4) kompletna",
+    note: "72 nowe lekcje, powtórki klasowe i próbny arkusz maturalny pokrywają wszystkie 300 wymagań – cała czwórka przedmiotów ścisło-przyrodniczych w rozszerzeniu LO gotowa",
+    href: "/podrecznik/pp2026/lo/1/biologia?level=rozszerzony",
+    linkLabel: "Otwórz klasę 1 →",
+  },
+  {
+    id: "2026-12-26-chemia-podstawowa-lo-1-3",
+    date: "2026-12-26",
+    dateLabel: "26 gru 2026",
+    kind: "milestone",
+    title: "Chemia podstawowa w liceum (kl. 1–3) gotowa w 100%",
+    note: "28 nowych lekcji (łącznie 76) domyka wszystkie 123 wymagania – cała chemia w liceum na obu poziomach kompletna",
+    href: "/podrecznik/pp2026/lo/1/chemia?level=podstawowy",
+    linkLabel: "Otwórz klasę 1 →",
+  },
+  {
     id: "2026-12-20-fizyka-rozszerzona-lo-1-4",
     date: "2026-12-20",
     dateLabel: "20 gru 2026",

@@ -174,6 +174,14 @@ controls:                      # suwaki i przełączniki pod modelem — uczeń 
 Wartości `controls` scena czyta tak samo jak `state` (`useSceneValue("temperatura", 20)`). Krok przewodnika może je
 ustawić (`state: { temperatura: 100 }`) — suwak przesunie się sam.
 
+W scenie z osobnym przykładem dla każdego wariantu można włączyć
+`syncSteps: true`. Wybór wariantu pod rysunkiem otwiera odpowiadający mu krok.
+Każdy krok potrzebuje innej wartości pierwszej kontrolki w `state`. Dodatkowe kontrolki
+pozostają niezależne, więc pomiń je w `state`. Na przykład przy zmianie typu przepływu
+można zachować ten sam odcinek obserwacji. Podaj też pytanie `experiment`,
+które pojawi się na końcu oraz przy ustawieniu suwaka pomiędzy przykładami.
+W tym drugim przypadku pytanie zastępuje opis poprzedniego przykładu do czasu powrotu do kroku.
+
 Walidator sprawdza, czy plik sceny istnieje i czy każde `id` z `parts` i `focus` występuje w kodzie sceny.
 Jak napisać nową scenę — [apps/web/src/scenes/README.md](../apps/web/src/scenes/README.md).
 
