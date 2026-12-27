@@ -34,3 +34,18 @@ export function growthModel(hundredths: number, ceiling: number) {
   const crossLog = excess > 0 ? 2 + Math.log10(ceiling) / excess : null;
   return { excess, valueAt, crossLog };
 }
+
+/** Pełny podział do pojedynczych liczb. Każde dodawanie, odejmowanie i mnożenie ma wagę jeden. */
+export function matrixWork(levels: number) {
+  if (!Number.isInteger(levels) || levels < 1 || levels > 12) throw new RangeError("Liczba podziałów od 1 do 12.");
+  const n = 2 ** levels;
+  const ordinary = { products: n ** 3, sums: n ** 2 * (n - 1) };
+  let products = 1;
+  let sums = 0;
+  for (let level = 1; level <= levels; level++) {
+    const cellsPerBlock = 4 ** (level - 1);
+    products *= 7;
+    sums = 7 * sums + 18 * cellsPerBlock;
+  }
+  return { n, ordinary, strassen: { products, sums } };
+}

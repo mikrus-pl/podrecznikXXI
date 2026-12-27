@@ -1,7 +1,9 @@
-import { useState, type ReactNode } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import { MathTex } from "../lesson";
 import "./geometry.css";
 import { Bars, Gauge, Select } from "./tools";
+import { ParticleDiagram } from "./ParticleDiagram";
+import type { Strand, Point } from "./particles";
 import { shadowAt } from "./models";
 
 const number = new Intl.NumberFormat("pl-PL", { maximumFractionDigits: 2 });
@@ -25,11 +27,11 @@ function Choice({ options, second, choose }: {
   );
 }
 
-function Plot({ label, children, height = 190 }: { label: string; children: ReactNode; height?: number }) {
+function Plot({ label, children, strands }: { label: string; children: ReactNode; strands: Strand[] }) {
   return (
-    <svg className="geo-plot" viewBox={"0 0 320 " + height} role="img" aria-label={label}>
+    <ParticleDiagram className="geo-plot" width={320} height={190} label={label} strands={strands}>
       {children}
-    </svg>
+    </ParticleDiagram>
   );
 }
 
@@ -48,9 +50,9 @@ export function JoinWires() {
   const [joined, setJoined] = useState(false);
   return (
     <div className="geo-experiment">
-      <Choice options={["Dwa osobne bity", "Połącz w B"]} second={joined} choose={setJoined} />
-      <table className="geo-join" aria-label="Układy bitów przed połączeniem i po nim">
-        <thead><tr><th>A</th><th>B ma oba końce</th><th>C</th></tr></thead>
+      <Choice options={["Dwa osobne przewody", "Połącz lokalnie w B"]} second={joined} choose={setJoined} />
+      <table className="geo-join" aria-label="Układy bitów przed złączeniem przewodów w B i po nim">
+        <thead><tr><th>A</th><th>W B (z AB │ z BC)</th><th>C</th></tr></thead>
         <tbody>
           {[[0, 0], [0, 1], [1, 0], [1, 1]].map(([left, right]) => {
             const removed = joined && left !== right;
@@ -64,10 +66,15 @@ export function JoinWires() {
           })}
         </tbody>
       </table>
-      <p className="tensor-note">{joined ? "Dla A = 0 i C = 1 para w B to 01. Mnożymy jej wkład przez 0. Dla A = 0 i C = 0 para 00 ma współczynnik 1." : "Wybierz połączenie. Zanim klikniesz, sprawdź w środkowej kolumnie, które wiersze mają dwie różne cyfry."}</p>
+      <p className="tensor-note">
+        {joined
+          ? "Lokalny filtr w B mnoży niezgodne pary (01 oraz 10) przez 0, a zgodne pary (00 oraz 11) przez 1. Na końcach A i C przetrwały wyłącznie zgodne układy."
+          : "Zanim klikniesz połączenie, spójrz na środkową kolumnę. W dwóch wierszach obie końcówki w B pokazują tę samą cyfrę, a w dwóch pozostałych – różne cyfry."}
+      </p>
       <p className="geo-result" aria-live="polite">
-        {joined ? <>Zostają tylko <b>00</b> i <b>11</b> na końcach A i C. Oba końce mają ten sam bit.</>
-          : <>A i B mają wspólny pierwszy bit. B i C mają wspólny drugi bit. Razem są <b>4 układy</b>.</>}
+        {joined
+          ? <>Zostają tylko <b>00</b> i <b>11</b> na końcach A oraz C. Bez dokładania połączeń między A i C powstał jeden przewód A–C.</>
+          : <>Przewód AB daje pierwszy bit, a przewód BC niezależnie drugi bit. Razem mamy <b>4 układy</b>.</>}
       </p>
     </div>
   );
@@ -84,38 +91,37 @@ export function SquareTest() {
   const streets = mode === "streets";
   const tree = mode === "tree";
   const plotLabel = streets
-    ? "Z A do C przez B i z B do D przez A. Obie drogi mają długość 2."
+    ? "Spacer tylko ulicami: z A do C przez B oraz z B do D przez A. Obie przekątne mają długość 2."
     : tree
       ? "Cztery alejki długości ½ zbiegają się w środkowym rozdrożu O. Odległość między każdą parą rogów wynosi 1."
-      : "Kwadrat o boku 1. Obie przekątne mają długość równą pierwiastkowi z 2.";
+      : "Płaski kwadrat o boku 1. Obie przekątne AC i BD mają długość równą pierwiastkowi z 2.";
   return (
     <div className="geo-experiment">
-      <div className="geo-switch" role="group" aria-label="Wybierz układ dróg w parku">
+      <div className="geo-switch" role="group" aria-label="Wybierz układ dróg między czterema rogami parku">
         {squareModes.map(item => (
           <button type="button" key={item.id} aria-pressed={mode === item.id} onClick={() => setMode(item.id)}>
             {item.label}
           </button>
         ))}
       </div>
-      <Plot label={plotLabel}>
+      <Plot label={plotLabel} strands={[
+        { color: "gold", points: tree ? [[95, 30], [160, 95], [225, 160]]
+          : streets ? [[95, 30], [225, 30], [225, 160]] : [[95, 30], [225, 160]] },
+        { color: "rose", points: tree ? [[225, 30], [160, 95], [95, 160]]
+          : streets ? [[225, 30], [95, 30], [95, 160]] : [[225, 30], [95, 160]] },
+      ]}>
         <rect x="95" y="30" width="130" height="130"
           fill="var(--mint)" fillOpacity=".09"
-          stroke="var(--muted)" strokeWidth={tree ? 1.5 : 2} strokeDasharray={tree ? "5 5" : undefined} />
+          stroke="var(--muted)" strokeWidth={tree ? 1.5 : 1} strokeOpacity={streets ? .4 : 1} strokeDasharray={tree ? "5 5" : undefined} />
         {tree ? (
           <>
-            <path d="M95 30 L160 95 M225 30 L160 95" stroke={lime} fill="none" strokeWidth="3" />
-            <path d="M225 160 L160 95 M95 160 L160 95" stroke={pink} fill="none" strokeWidth="3" />
             <circle cx="160" cy="95" r="5" fill="var(--text)" stroke="var(--bg-2)" strokeWidth="2" />
             <text x="160" y="79" fill="var(--text)">O</text>
             <text x="115" y="68" fill={lime}>½</text><text x="205" y="68" fill={lime}>½</text>
             <text x="205" y="132" fill={pink}>½</text><text x="115" y="132" fill={pink}>½</text>
           </>
         ) : (
-          <>
-            <path d={streets ? "M95 30 H225 V160" : "M95 30 L225 160"} stroke={lime} fill="none" strokeWidth="3" />
-            <path d={streets ? "M225 30 H95 V160" : "M225 30 L95 160"} stroke={pink} fill="none" strokeDasharray="6 5" strokeWidth="3" />
-            <text x="160" y="100">{streets ? "2" : "√2"}</text>
-          </>
+          <text x="160" y="100">{streets ? "2" : "√2"}</text>
         )}
         <text x="160" y="18">1</text><text x="241" y="100">1</text>
         <text x="160" y="184">1</text><text x="79" y="100">1</text>
@@ -125,14 +131,16 @@ export function SquareTest() {
         <Site name="D" x={95} y={160} dx={-19} dy={5} />
       </Plot>
       <div className="geo-result" aria-live="polite">
-        <Bars max={8} rows={[{ label:"Przekątne²", n:streets ? 8 : tree ? 2 : 4, text: streets ? "8" : tree ? "2" : "4" },
-          {label:"Boki²", n:4, text:"4"}]}/>
+        <Bars max={8} rows={[
+          { label: "Przekątne²", n: streets ? 8 : tree ? 2 : 4, text: streets ? "8" : tree ? "2" : "4" },
+          { label: "Boki²", n: 4, text: "4" },
+        ]} />
         {streets ? (
-          <>Każda droga na ukos wymaga dwóch boków.<br /><b>2² + 2² = 8</b> przekracza 4.</>
+          <>Przejście na ukos jest zamknięte. Trasa z A do C biegnie przez B, a z B do D przez A. Na górnym boku mijają się oba błyski.<br /><b>2² + 2² = 8</b> przekracza limit 4 – test czterech rogów oblany.</>
         ) : tree ? (
-          <>Każde dwa rogi łączy droga przez środek o długości ½ + ½ = 1.<br /><b>1² + 1² = 2</b> mieści się z zapasem (geometria o niedodatniej krzywiźnie).</>
+          <>Każde dwa rogi łączy droga przez środek O o długości ½ + ½ = 1.<br /><b>1² + 1² = 2</b> mieści się poniżej 4 z dużym zapasem (geometria o niedodatniej krzywiźnie).</>
         ) : (
-          <>Każda przekątna ma długość √2.<br /><b>(√2)² + (√2)² = 4</b> — dokładnie na granicy (prawo równoległoboku na płaskiej kartce).</>
+          <>Każda przekątna na płaskiej kartce ma długość √2.<br /><b>(√2)² + (√2)² = 4</b> – dokładnie na granicy (równość z reguły równoległoboku).</>
         )}
       </div>
     </div>
@@ -148,23 +156,31 @@ const scale = 40;
 const ax = 80;
 const base = 154;
 const cx = ax + scale * bc;
+const b: Point = [ax, base];
+const c: Point = [cx, base];
 
-function RightTriangle({ height = ab, independent = false, children }: {
+function RightTriangle({ height = ab, mode, children }: {
   height?: number;
-  independent?: boolean;
+  mode: "routes" | "shared" | "independent";
   children?: ReactNode;
 }) {
+  const independent = mode === "independent";
   const ay = base - height * scale;
+  const a: Point = [ax, ay];
   const hypotenuse = number.format(Math.hypot(height, bc));
   return (
-    <Plot label={"Trójkąt prostokątny. AB = " + height + ", BC = 4, AC ≈ " + hypotenuse}>
+    <Plot strands={mode === "routes" ? [
+      { points: [a, b, c], color: "gold" },
+      { points: [a, c], color: "mint" },
+    ] : [
+      { points: [a, b], color: independent ? "rose" : "mint" },
+      { points: [b, c], color: independent ? "gold" : "mint" },
+      { points: [a, c], color: "mint" },
+    ]} label={"Trójkąt prostokątny z kątem prostym w B. AB = " + height + ", BC = 4, AC ≈ " + hypotenuse}>
       <polygon points={[ax, ay, ax, base, cx, base].join(" ")} fill={cyan} fillOpacity={independent ? 0 : 0.1} />
       <path d="M80 140 H94 V154" stroke="var(--dim)" fill="none" />
-      <line x1={ax} y1={ay} x2={ax} y2={base} stroke={independent ? pink : cyan} strokeWidth={3} />
-      <line x1={ax} y1={base} x2={cx} y2={base} stroke={independent ? lime : cyan} strokeWidth={3} />
-      <line x1={cx} y1={base} x2={ax} y2={ay} stroke={cyan} strokeWidth={3} />
-      <text x={ax - 18} y={(base + ay) / 2 + 4} fill={independent ? pink : cyan}>{height}</text>
-      <text x={160} y={177} fill={independent ? lime : cyan}>{bc}</text>
+      <text x={ax - 18} y={(base + ay) / 2 + 4} fill={mode === "routes" ? lime : independent ? pink : cyan}>{height}</text>
+      <text x={160} y={177} fill={mode === "shared" ? cyan : lime}>{bc}</text>
       <text x="182" y={(base + ay) / 2 - 10} fill={cyan}>{hypotenuse}</text>
       <Site name="A" x={ax} y={ay} />
       <Site name="B" x={ax} y={base} dx={-17} dy={16} />
@@ -178,17 +194,18 @@ export function EuclideanWire() {
   const [height, setHeight] = useState(ab);
   return (
     <div className="geo-experiment">
-      <RightTriangle height={height} />
+      <RightTriangle mode="routes" height={height} />
+      <p className="tensor-caption">Oba błyski ruszają z A z tą samą prędkością. Turkusowy biegnie prosto do C, a bursztynowy skręca w B. Różnica długości dróg{height < 3 ? " po zaokrągleniu" : ""} wynosi {number.format(height + bc - Math.hypot(height, bc))}.</p>
       <Bars max={7} rows={[
-        {label:"Przez B", n:height+bc, text: String(height+bc)},
-        {label:"Prosto", n: Math.hypot(height,bc), text: number.format(Math.hypot(height,bc))},
-      ]}/>
+        { label: "Prosto AC", n: Math.hypot(height, bc), text: number.format(Math.hypot(height, bc)) },
+        { label: "Przez B", n: height + bc, text: String(height + bc) },
+      ]} />
       <label>
-        Wysokość AB = {height}
+        Długość boku AB = {height} (bok BC = 4 pozostaje stały)
         <input type="range" min="1" max="3" step="1" value={height} onChange={e => setHeight(e.target.valueAsNumber)} />
       </label>
       <p className="geo-result">
-        Cena bitu AC = <MathTex tex={`\\sqrt{${height}^2 + 4^2}`} /> {height === 3 ? "=" : "≈"} <b>{number.format(Math.hypot(height, bc))}</b>
+        Docelowa cena przewodu AC na płaskiej kartce: <MathTex tex={`\\sqrt{${height}^2 + 4^2}`} /> {height === 3 ? "=" : "≈"} <b>{number.format(Math.hypot(height, bc))}</b>
       </p>
     </div>
   );
@@ -198,8 +215,8 @@ export function TriangleLabels() {
   const [independent, setIndependent] = useState(false);
   return (
     <div className="geo-experiment">
-      <Choice options={["Jeden wspólny bit", "Osobny bit na boku"]} second={independent} choose={setIndependent} />
-      <RightTriangle independent={independent}>
+      <Choice options={["Jeden wspólny bit (A, B, C)", "Trzy osobne pary (AB, BC, AC)"]} second={independent} choose={setIndependent} />
+      <RightTriangle mode={independent ? "independent" : "shared"}>
         {independent
           ? <>
               <text x="96" y="95" fill={pink}>i</text>
@@ -208,14 +225,18 @@ export function TriangleLabels() {
             </>
           : <text x="127" y="119" fill={cyan}>i</text>}
       </RightTriangle>
-      <div className="bits-actions bits-labels" aria-label="Wszystkie możliwe wyniki">
-        {(independent ? ["000","001","010","011","100","101","110","111"] : ["000","111"]).map(code => <span key={code}>{code}</span>)}
+      <div className="bits-actions bits-labels" aria-label="Wszystkie dozwolone układy bitów">
+        {(independent ? ["000", "001", "010", "011", "100", "101", "110", "111"] : ["000", "111"]).map(code => <span key={code}>{code}</span>)}
       </div>
-      <p className="tensor-caption">{independent ? "Kolejne cyfry opisują boki AB, BC, AC. Mogą różnić się od siebie." : "Kolejne cyfry opisują odczyty w A, B, C. Muszą być identyczne."}</p>
+      <p className="tensor-caption">
+        {independent
+          ? "Trzy oddzielne pary: kolejne cyfry to wyniki trzech niezależnych monet na bokach AB (i), BC (j) oraz AC (k)."
+          : "Jeden wspólny stan dla trzech miejsc naraz: kolejne cyfry to odczyty w A, B i C – wszystkie trzy muszą być identyczne."}
+      </p>
       <div className="geo-result" aria-live="polite">
         {independent
-          ? <>Trzy bity i, j, k. Każde miejsce widzi dwa bity. Razem 2 × 2 × 2 = 8 układów.<br /><b>3 + 4 + 5 = {perimeter}</b></>
-          : <>Jeden bit i. Wszystkie miejsca widzą 0 albo wszystkie widzą 1. Razem 2 układy.<br /><b>(3 + 4 + 5) / 2 = {perimeter / 2}</b></>}
+          ? <>Trzy niezależne przewody i, j, k. Razem 2 × 2 × 2 = 8 układów.<br />Cena = cały obwód: <b>3 + 4 + 5 = {perimeter}</b></>
+          : <>Jeden wspólny bit i spina A, B i C naraz. Tylko 2 układy (000 albo 111).<br />Cena = połowa obwodu: <b>(3 + 4 + 5) / 2 = {perimeter / 2}</b></>}
       </div>
     </div>
   );
@@ -230,42 +251,52 @@ export function Hull({ double = false }: { double?: boolean }) {
   const dx = ax + bc * t * scale;
   const dy = base - ab * t * scale;
   const outside = t > 0.5;
-  const boundary = outside ? [ax, 34, ax, base, cx, base, dx, dy] : [ax, 34, ax, base, cx, base];
+  const perimeterPath = useMemo<Strand[]>(() => {
+    const a: Point = [ax, 34];
+    return [{ points: outside ? [a, b, c, [dx, dy], a] : [a, b, c, a], color: "gold" }];
+  }, [dx, dy, outside]);
   const ad = Math.hypot(bc * t, ab * (1 - t));
   const dc = Math.hypot(bc * (1 - t), ab * t);
   const length = ab + bc + (outside ? ad + dc : ac);
   const { left, right, width } = shadowAt(angle);
   const theta = angle * Math.PI / 180;
-  const projected = (4*t - 2) * Math.cos(theta) - (1.5 - 3*t) * Math.sin(theta);
+  const projected = (4 * t - 2) * Math.cos(theta) - (1.5 - 3 * t) * Math.sin(theta);
   const extended = Math.max(right, projected) - Math.min(left, projected);
   const unit = double ? 2 : 1;
-  const position = outside ? "za bokiem AC" : t === 0.5 ? "na boku AC" : "w trójkącie";
+  const position = outside ? "poza trójkątem (za bokiem AC)" : t === 0.5 ? "dokładnie na boku AC" : "wewnątrz trójkąta";
   return (
     <div className="geo-experiment">
-      <Plot label={"Punkt D " + position + ". Obwód otoczki ≈ " + number.format(length * unit)}>
+      <Plot strands={perimeterPath} label={"Punkt D " + position + ". Obwód otoczki wypukłej ≈ " + number.format(length * unit)}>
         <path d="M80 154 L240 34 M80 34 L240 154" stroke="var(--dim)" strokeDasharray="4 5" fill="none" />
-        <polygon points={boundary.join(" ")} fill={lime} fillOpacity=".08" stroke={lime} strokeWidth={3} />
+        <polygon points={perimeterPath[0]!.points.flat().join(" ")} fill={lime} fillOpacity=".08" />
         <Site name="A" x={ax} y={34} />
         <Site name="B" x={ax} y={base} dx={-17} dy={16} />
         <Site name="C" x={cx} y={base} dx={17} dy={16} />
         <Site name="D" x={dx} y={dy} color={pink} dx={15} dy={-10} />
       </Plot>
       <label>
-        Położenie D · {position}
+        Położenie punktu D · {position}
         <input type="range" min="10" max="100" step="5" value={percent} onChange={e => setPercent(e.target.valueAsNumber)} />
       </label>
-      <Gauge label="Kąt rzutu" min={0} max={180} value={angle} display={angle+"°"} change={setAngle}/>
+      <Gauge label="Kierunek światła (kąt rzutu)" min={0} max={180} value={angle} display={angle + "°"} change={setAngle} />
       <Bars max={5 * unit} rows={[
-        {label:"Cień ABC", n:width*unit, text:number.format(width*unit)},
-        {label:"Z punktem D", n:extended*unit, text:number.format(extended*unit)},
-      ]}/>
-      <p className="tensor-note">{extended - width > 1e-8 ? "W tym kierunku D jest nowym skrajnym punktem. Cień się wydłużył." : outside ?
-        "D jest na zewnątrz, lecz ten cień nie urósł. Ustaw kąt 53° i porównaj." :
-        "D nie może wydłużyć cienia w żadnym kierunku. Przesuń go za bok AC."}</p>
-      {double && <Select label="Liczba kolorów" names={["2 kolory","4 kolory","8 kolorów"]} index={bits-1} change={i=>setBits(i+1)}/>}
+        { label: "Cień ABC", n: width * unit, text: number.format(width * unit) },
+        { label: "Z punktem D", n: extended * unit, text: number.format(extended * unit) },
+      ]} />
+      <p className="tensor-caption">{outside
+        ? "Napięta gumka biegnie teraz z C przez D do A. Jej obwód wzrósł."
+        : "Gumka wciąż łączy C bezpośrednio z A. Przesuwanie D wewnątrz trójkąta nie zmienia obwodu."}</p>
+      <p className="tensor-note">
+        {extended - width > 1e-8
+          ? "W tym kierunku punkt D wystaje poza trójkąt i staje się nowym skrajnym punktem – cień wyraźnie się wydłużył."
+          : outside
+            ? "Punkt D jest już za bokiem AC, ale akurat przy tym kącie światła chowa się w cieniu trójkąta. Ustaw kąt 53°, żeby zobaczyć, jak wydłuża cień."
+            : "Dopóki D pozostaje wewnątrz trójkąta lub na jego boku, nie wydłuży cienia przy żadnym kącie światła. Przesuń D za bok AC."}
+      </p>
+      {double && <Select label="Liczba kolorów" names={["2 kolory", "4 kolory", "8 kolorów"]} index={bits - 1} change={i => setBits(i + 1)} />}
       <div className="geo-result" aria-live="polite">
-        Obwód {outside ? "ABCD" : "ABC"} ≈ {number.format(length * unit)}<br/>
-        Cena ≈ {number.format(length * unit)} ÷ 2 × {bits} = <b>{number.format(length * unit * bits / 2)}</b>
+        Obwód napiętej gumki ({outside ? "ABCD" : "ABC"}) ≈ {number.format(length * unit)}<br />
+        Cena wspólnej etykiety ≈ {number.format(length * unit)} ÷ 2 × {bits} = <b>{number.format(length * unit * bits / 2)}</b>
       </div>
     </div>
   );
@@ -273,12 +304,19 @@ export function Hull({ double = false }: { double?: boolean }) {
 
 export function MapLimits() {
   const [caseId, setCase] = useState(0);
-  return <div className="tensor-stack">
-    <Select label="Wybierz wniosek" names={["Czy istnieje taka wycena?", "Czy każda jest taka?", "Czy tak działa przyroda?"]} index={caseId} change={setCase}/>
-    <p className="tensor-note" aria-live="polite">{[
-      "Wystarczy skonstruować jeden zgodny przepis, który odtwarza odległości na płaszczyźnie. Takiego wyniku dotyczy ten rozdział.",
-      "Istnienie jednego przepisu nie ustala wszystkich. Wróć do podziału A | BC i C | AB. Już te dwie wyceny inaczej mierzą połączenie AB.",
-      "Potrzebny byłby model wiążący punkty i ceny z mierzalnymi zjawiskami. Dopiero wtedy można zaprojektować test fizyczny.",
-    ][caseId]}</p>
-  </div>;
+  return (
+    <div className="tensor-stack">
+      <Select
+        label="Wybierz pytanie o zakres twierdzenia"
+        names={["Czy istnieje płaska wycena?", "Czy każda wycena jest taka sama?", "Czy to dowód o fizyce?"]}
+        index={caseId}
+        change={setCase}
+      />
+      <p className="tensor-note" aria-live="polite">{[
+        "Tak – właśnie tego dotyczy wynik matematyczny w tym rozdziale. Dla dowolnej skończenie wymiarowej przestrzeni euklidesowej (a nawet przestrzeni Hilberta) można skonstruować spójny system cen, który odtwarza zwykłe odległości.",
+        "Nie – istnienie jednej płaskiej wyceny nie wymusza, żeby wszystkie punkty widma były płaskie. Już w Rozdziale 2 proste podziały A | BC oraz C | AB dawały tej samej parze AB różne ceny.",
+        "Nie – matematyka sama z siebie nie wybiera trzech wymiarów przestrzeni i nie mierzy odległości w kosmosie. Do przejścia w stronę fizyki potrzebny byłby konkretny model zjawisk i sprawdzalne przewidywania doświadczalne.",
+      ][caseId]}</p>
+    </div>
+  );
 }

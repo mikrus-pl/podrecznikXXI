@@ -1,9 +1,12 @@
 import { plural } from "@podrecznik/shared";
 import type { Topic, Step } from "./lesson";
 
+export function topicUrl(topic: Topic) {
+  return `/tematy/${topic.id}`;
+}
+
 export function stepUrl(topic: Topic, step: Step) {
-  const base = `/tematy/${topic.id}`;
-  return step === topic.chapters[0].steps[0] ? base : `${base}/${step.id}`;
+  return `${topicUrl(topic)}/${step.id}`;
 }
 
 export function chapterNumber(index: number) {
@@ -28,8 +31,8 @@ export function findTopics(topics: Topic[], query: string) {
   };
   return topics.flatMap(topic => {
     const hits = [];
-    if (matches(`${topic.title} ${topic.field}`)) {
-      hits.push({ title: topic.title, context: topic.field, href: stepUrl(topic, topic.chapters[0].steps[0]) });
+    if (matches(`${topic.title} ${topic.field} wprowadzenie ${topic.introduction.title}`)) {
+      hits.push({ title: topic.title, context: topic.field, href: topicUrl(topic) });
     }
     if (!query.trim()) return hits;
     for (const chapter of topic.chapters) {

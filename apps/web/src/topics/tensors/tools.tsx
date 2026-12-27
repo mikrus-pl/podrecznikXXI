@@ -1,4 +1,3 @@
-import { useState, type ReactNode } from "react";
 import "./tools.css";
 
 export const number = (n: number, digits = 2) => n.toLocaleString("pl-PL", { maximumFractionDigits: digits });
@@ -19,21 +18,6 @@ export function Gauge({ label, min, max, step = 1, value, change, display }: {
     <input type="range" min={min} max={max} step={step} value={value} aria-label={label}
       aria-valuetext={display ?? number(value)} onChange={e => change(e.currentTarget.valueAsNumber)}/>
   </label>;
-}
-
-/** Odpowiedź uruchamia objaśnienie konkretnego wyboru, bez naliczania punktów. */
-export function Try({ question, answers }: {
-  question: string; answers: { label: string; why: ReactNode; correct?: boolean }[];
-}) {
-  const [picked, setPicked] = useState<number>();
-  const answer = picked === undefined ? undefined : answers[picked];
-  return <div className="tensor-try">
-    <strong>{question}</strong>
-    <Select label={question} names={answers.map(a => a.label)} index={picked ?? -1} change={setPicked}/>
-    <div aria-live="polite">{answer && <p className="tensor-note" data-correct={!!answer.correct}>
-      <b>{answer.correct ? "Tak. " : "Sprawdź jeszcze raz. "}</b>{answer.why}
-    </p>}</div>
-  </div>;
 }
 
 export function Bars({ rows, max }: { rows: { label: string; n: number; text: string }[]; max: number }) {

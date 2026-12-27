@@ -3,7 +3,7 @@ import { Link, useNavigate } from "react-router";
 import { TopicsMark, topicsName, topicsPath } from "../components/TopicsMark";
 import { topics } from "./catalog";
 import { Arrow, Chevron } from "./lesson";
-import { findTopics, stepUrl } from "./navigation";
+import { findTopics, topicUrl } from "./navigation";
 
 function TopicMenu({ current }: { current?: string }) {
   const menu = useRef<HTMLDetailsElement>(null);
@@ -33,7 +33,7 @@ function TopicMenu({ current }: { current?: string }) {
       <nav aria-label="Wybór tematu" onClick={() => { menu.current!.open = false; }}>
         <Link to={topicsPath} aria-current={!current ? "page" : undefined}>Wszystkie tematy <Arrow /></Link>
         {topics.map(topic => (
-          <Link key={topic.id} to={stepUrl(topic, topic.chapters[0].steps[0])}
+          <Link key={topic.id} to={topicUrl(topic)}
             aria-current={current === topic.id ? "true" : undefined}>
             <span>{topic.field}</span>
             {topic.title}

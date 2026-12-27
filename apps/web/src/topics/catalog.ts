@@ -1,3 +1,4 @@
+import { introduction, illustration } from "./tensors/introduction";
 import { conclusion } from "./tensors/conclusion";
 import { geometry } from "./tensors/geometry";
 import { matrices } from "./tensors/matrices";
@@ -10,7 +11,9 @@ export const topics: Topic[] = [
     id: "geometria-tensorow",
     title: "Geometria tensorów",
     field: "Matematyka",
-    description: "Czy z zasad dzielenia się informacją można odzyskać odległość? Jak wykorzystać ją, żeby wyznaczyć granicę szybkości obliczeń?",
+    description: "Tę samą drogę komety na niebie można opisać zupełnie różnymi liczbami. A co pozostaje takie samo, gdy zmieniamy sposób liczenia? Od jednej strzałki na mapie nieba do pytania o granice algorytmów.",
+    introduction,
+    illustration,
     chapters: [basics, spectrum, geometry, matrices, arithmetic, primes, conclusion],
   },
 ];

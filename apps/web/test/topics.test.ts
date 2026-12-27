@@ -2,9 +2,10 @@ import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { tripodBound, slopePair, growthModel, shadowAt } from "../src/topics/tensors/models";
+import { tripodBound, slopePair, growthModel, shadowAt, matrixWork } from "../src/topics/tensors/models";
+import { particleRoute } from "../src/topics/tensors/particles";
 import { topics } from "../src/topics/catalog";
-import { findTopics, stepUrl, topicSize } from "../src/topics/navigation";
+import { findTopics, stepUrl, topicSize, topicUrl } from "../src/topics/navigation";
 
 const textbooks = fileURLToPath(new URL("../../../content/textbooks/", import.meta.url));
 
@@ -29,7 +30,10 @@ for (const topic of topics) {
     it.each(steps)("renderuje $id i odsyła do istniejących lekcji", step => {
       const html = renderToStaticMarkup(step.body);
       expect(html).toContain("<p");
+      expect(html).not.toMatch(/class="(?:topic-check|tensor-try)"/);
+      if (step.questions) expect(renderToStaticMarkup(step.questions)).toContain('class="topic-check"');
       expect(html).not.toContain("katex-error");
+      if (topic.id === "geometria-tensorow") expect(html).not.toMatch(/\bbilet|\bkaw[ayę]\b|\d+\s*zł\b|\b2126\b/i);
       if (topic.id === "geometria-tensorow") expect(html).toContain('class="topic-lab"');
       for (const [, book, lesson] of html.matchAll(/href="\/lekcja\/([^/"]+)\/([^"]+)"/g)) {
         const manifest = JSON.parse(readFileSync(`${textbooks}${book}/textbook.json`, "utf8"));
@@ -41,6 +45,26 @@ for (const topic of topics) {
     });
   });
 }
+
+describe("Trasy cząstek", () => {
+  it("odmierza długość po odcinkach i rozróżnia trasę prostą od drogi przez B", () => {
+    const viaB = particleRoute([[0, 3], [0, 0], [4, 0]]);
+    const direct = particleRoute([[0, 3], [4, 0]]);
+    expect(viaB.total).toBe(7);
+    expect(direct.total).toBe(5);
+    expect(viaB.segmentAt(2.99).dx).toBe(0);
+    expect(viaB.segmentAt(3.01).dy).toBe(0);
+    expect(viaB.segmentAt(viaB.total).start).toBe(3);
+  });
+
+  it("w połowie trójnogu błysk dociera do O, a cała trasa ma długość boku trójkąta", () => {
+    const throughO = particleRoute([[0, -1], [0, 0], [Math.sqrt(3) / 2, .5]]);
+    expect(throughO.total).toBeCloseTo(2);
+    expect(throughO.lines[1]!.start).toBeCloseTo(throughO.total / 2);
+    expect(() => throughO.segmentAt(3)).toThrow(RangeError);
+    expect(() => particleRoute([[1, 1], [1, 1]])).toThrow(RangeError);
+  });
+});
 
 describe("Cena wspólnej etykiety", () => {
   it("oddziela dolne ograniczenie od istnienia wyceny", () => {
@@ -88,8 +112,23 @@ it("przesunięcie przykładowego progu zmienia miejsce przecięcia, przy β=½ p
 describe("Sięgając dalej", () => {
   const geometry = topics.find(topic => topic.id === "geometria-tensorow")!;
 
-  it("odsyła do dotychczasowych adresów pierwszego i kolejnych kroków", () => {
-    expect(stepUrl(geometry, geometry.chapters[0].steps[0])).toBe("/tematy/geometria-tensorow");
+  it("otwiera temat od wprowadzenia i zachowuje adresy kroków", () => {
+    expect(topicUrl(geometry)).toBe("/tematy/geometria-tensorow");
+    expect(stepUrl(geometry, geometry.chapters[0].steps[0])).toBe("/tematy/geometria-tensorow/jak-zmierzyc-bit");
+    expect(findTopics(topics, "wprowadzenie")[0]?.href).toBe(topicUrl(geometry));
+    const intro = renderToStaticMarkup(geometry.introduction.body);
+    expect(intro).toContain("Składowe 4 i 3, długość 5");
+    expect(intro).toContain("Drugi pomiar");
+    expect(intro).toContain("Gaia");
+    expect(intro).toContain("miliard mnożeń");
+    expect(intro).not.toContain("2126");
+    expect(intro).toContain("Według reszt");
+    expect(intro).toContain("1025, odległość od 1 wynosi 1024");
+    expect(intro).toContain("Widma");
+    expect(intro).toContain("połowę obwodu");
+    expect(intro).not.toMatch(/\bkaw[ayę]|bilet|\d+\s*zł/i);
+    expect(intro).not.toMatch(/topic-check|tensor-try|katex-error/);
+    expect(findTopics(topics, "hipoteza Riemanna")[0]?.href).toBe("/tematy/geometria-tensorow/prosta-krytyczna");
     expect(findTopics(topics, "8/3")[0]?.href).toBe("/tematy/geometria-tensorow/granica-trojnogu");
     expect(findTopics(topics, "  TROJNOG  ")[0]?.href).toBe("/tematy/geometria-tensorow/granica-trojnogu");
     expect(topicSize(geometry)).toBe("7 rozdziałów / 35 kroków");
@@ -100,7 +139,25 @@ describe("Sięgając dalej", () => {
     const catalog = [geometry, another];
     expect(findTopics(catalog, "").map(hit => hit.href)).toEqual(["/tematy/geometria-tensorow", "/tematy/drugi"]);
     expect(findTopics(catalog, "swiatlo gwiazd")[0]?.href).toBe("/tematy/drugi");
-    expect(findTopics(catalog, "rytM liczb")[1]?.href).toBe("/tematy/drugi/schody");
+    const matches = findTopics(catalog, "rytM liczb").map(hit => hit.href);
+    expect(matches).toEqual([
+      "/tematy/geometria-tensorow/schody", "/tematy/geometria-tensorow/fale",
+      "/tematy/drugi/schody", "/tematy/drugi/fale",
+    ]);
     expect(findTopics(catalog, "nieistniejący")).toEqual([]);
+  });
+});
+
+describe("Liczba działań przy mnożeniu macierzy", () => {
+  it("odróżnia oszczędność mnożeń od kosztu całego rachunku", () => {
+    expect(matrixWork(1)).toEqual({ n: 2, ordinary: { products: 8, sums: 4 }, strassen: { products: 7, sums: 18 } });
+    expect(matrixWork(2).strassen).toEqual({ products: 49, sums: 198 });
+    for (let k = 1; k <= 12; k++) {
+      const { ordinary, strassen } = matrixWork(k);
+      expect(strassen.products).toBe(7 ** k);
+      expect(strassen.sums).toBe(6 * (7 ** k - 4 ** k));
+      expect(strassen.products + strassen.sums < ordinary.products + ordinary.sums).toBe(k >= 10);
+    }
+    expect(() => matrixWork(0)).toThrow(RangeError);
   });
 });

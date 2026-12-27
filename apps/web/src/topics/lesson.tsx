@@ -2,16 +2,21 @@ import katex from "katex";
 import "katex/dist/katex.min.css";
 import { useId, useState, type ReactNode } from "react";
 
-export interface Step {
-  id: string;
+export interface Reading {
   title: string;
   body: ReactNode;
-  keywords?: string[];
   sources?: { label: string; url: string }[];
+}
+
+export interface Step extends Reading {
+  id: string;
+  keywords?: string[];
+  questions?: ReactNode;
 }
 
 export interface Chapter {
   id: string;
+  opening: string;
   title: string;
   steps: [Step, ...Step[]];
 }
@@ -21,6 +26,8 @@ export interface Topic {
   id: string;
   title: string;
   description: string;
+  introduction: Reading;
+  illustration: ReactNode;
   chapters: [Chapter, ...Chapter[]];
 }
 
@@ -41,6 +48,19 @@ export function Chevron() {
 }
 
 type Titled = { title: string; children: ReactNode };
+
+export function Lead({ children }: { children: ReactNode }) {
+  return <div className="topic-lead">{children}</div>;
+}
+
+export function Takeaway({ title = "Co zabieramy z tego kroku?", children }: { title?: string; children: ReactNode }) {
+  return (
+    <aside className="topic-takeaway" aria-label={title}>
+      <strong>{title}</strong>
+      <div>{children}</div>
+    </aside>
+  );
+}
 
 export function Lab({ title, children }: Titled) {
   return (
@@ -166,6 +186,7 @@ export function Formula({
           <button
             key={part.tex}
             type="button"
+            aria-label={part.label ?? part.tex}
             aria-pressed={active === i}
             onMouseEnter={() => setActive(i)}
             onFocus={() => setActive(i)}
@@ -215,7 +236,7 @@ export function Check({ question, options, correct, explanation }: {
         </button>
       ))}
       <div role="status">
-        {answer !== undefined && <><strong>{answer === correct ? "Tak!" : "Sprawdźmy to."}</strong> {explanation}</>}
+        {answer !== undefined && <><strong>{answer === correct ? "Tak." : "Odpowiedź " + String.fromCharCode(65 + correct) + "."}</strong> {explanation}</>}
       </div>
     </section>
   );

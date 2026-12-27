@@ -14,7 +14,7 @@
 }
 
 .matrix-tables table {
-  font-size: .9rem;
+  font-size: 0.9rem;
   text-align: center;
   font-variant-numeric: tabular-nums;
   border-spacing: 3px;
@@ -30,7 +30,7 @@
   color: var(--muted);
   font-weight: 500;
   padding: 2px;
-  font-size: .8rem;
+  font-size: 0.8rem;
 }
 
 .matrix-tables td {
@@ -50,7 +50,7 @@
   }
 
   .matrix-tables table:not(:last-child) th {
-    font-size: .76rem;
+    font-size: 0.76rem;
     padding: 0;
   }
 }
@@ -84,7 +84,7 @@
 .matrix-sum {
   text-align: center;
   margin-top: 14px;
-  font-size: .95rem;
+  font-size: 0.95rem;
 }
 
 .matrix-result > div,
@@ -93,38 +93,20 @@
   margin-top: 6px;
 }
 
-.matrix-result b,
-.matrix-work b {
+.matrix-result b {
   color: var(--cyan);
 }
 
 .matrix-result strong,
-.matrix-sum strong,
-.matrix-work strong {
+.matrix-sum strong {
   color: var(--lime);
-}
-
-.matrix-work {
-  display: grid;
-  justify-content: center;
-  grid-template-columns: max-content max-content;
-  gap: 8px 14px;
-  margin-top: 18px;
-  font: 500 .95rem/1.5 var(--font-mono);
-}
-
-.matrix-work strong {
-  grid-column: 1 / -1;
-  text-align: center;
-  max-width: 25ch;
-  font: 600 1rem/1.5 var(--font-body);
 }
 
 .matrix-growth {
   margin: 15px auto;
   display: grid;
   gap: 14px;
-  font-size: .9rem;
+  font-size: 0.9rem;
 }
 
 .matrix-growth > div {
@@ -151,24 +133,21 @@
 }
 
 .matrix-diagram {
-  width: min(100%, 380px);
-  margin: 14px auto 0;
-  font: 500 15px var(--font-mono);
+  width: min(100%, 495px);
+  margin: 22px auto 0;
+  font: 520 26px var(--font-mono);
   text-anchor: middle;
   fill: var(--text);
 }
 
-.matrix-diagram path {
-  fill: none;
-  stroke-width: 2;
+.matrix-diagram .matrix-amount {
+  font: 540 34px var(--topic-serif);
 }
-
-.matrix-diagram circle {
-  stroke: var(--text);
-  stroke-width: 1.5;
-  fill: var(--bg-3);
+.matrix-diagram text[data-active="true"] {
+  fill: var(--amber);
+  font-weight: 780;
+  text-decoration: underline;
 }
-
 .topic-lab .matrix-switches button:first-child {
   color: var(--cyan);
 }
@@ -214,4 +193,93 @@
   text-decoration: underline;
 }
 
-.matrix-tables td.matrix-factor { box-shadow: inset 0 0 0 2px var(--lime); border-radius: 8px; }
+.matrix-tables td.matrix-factor {
+  box-shadow: inset 0 0 0 2px var(--lime);
+  border-radius: 8px;
+}
+
+.work-comparison {
+  container-type: inline-size;
+}
+.work-comparison table {
+  width: 100%;
+  margin-block: 20px;
+  font-size: clamp(11px, 3.8cqw, 17px);
+  font-variant-numeric: tabular-nums;
+  border-collapse: collapse;
+}
+.work-comparison caption {
+  margin-bottom: 10px;
+  font-size: 16px;
+}
+.work-comparison :is(th, td) {
+  padding: 10px 2px;
+  border-bottom: 1px solid var(--topic-rule);
+  text-align: end;
+}
+.work-comparison th:first-child {
+  text-align: start;
+  font-weight: 500;
+  max-width: 28cqw;
+}
+.work-comparison td {
+  white-space: nowrap;
+}
+.work-comparison tr:last-child td {
+  color: var(--cyan);
+}
+.work-comparison output {
+  display: block;
+}
+@container (max-width: 410px) {
+  .work-comparison label span {
+    display: block;
+    font-variant-numeric: tabular-nums;
+  }
+  .work-comparison table {
+    font-size: clamp(12px, 5cqw, 16px);
+  }
+  .work-comparison :is(table, thead, tbody, caption) {
+    display: block;
+  }
+  .work-comparison tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 12px;
+  }
+  .work-comparison :is(td, th) {
+    text-align: center;
+    padding: 6px 0;
+  }
+  .work-comparison th:first-child {
+    grid-column: 1 / -1;
+    max-width: none;
+    text-align: center;
+    border: 0;
+    padding: 10px 0 0;
+    color: var(--dim);
+  }
+  .work-comparison thead th:first-child {
+    display: none;
+  }
+}
+
+.matrix-products {
+  font: 500 clamp(13px, 1.1vw, 16px)/1.5 var(--font-mono);
+  color: var(--muted);
+  padding-left: 2em;
+  margin: 0;
+}
+.matrix-products li {
+  border-bottom: 1px solid var(--topic-rule);
+  padding: 6px 0;
+}
+.matrix-products small {
+  float: right;
+  color: var(--amber);
+  font-family: var(--font-body);
+}
+.matrix-products li[data-used="true"] {
+  color: var(--text);
+  background: #ffad5012;
+}

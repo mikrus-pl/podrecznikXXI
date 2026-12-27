@@ -4,8 +4,7 @@ import { useDocumentTitle } from "../lib/hooks";
 import { NotFoundPage } from "../pages/NotFound";
 import { topicsName, topicsPath } from "../components/TopicsMark";
 import { TopicBar } from "./TopicBar";
-import { Knot } from "./Knot";
-import { chapterNumber, stepUrl, topicSize } from "./navigation";
+import { chapterNumber, stepUrl, topicSize, topicUrl } from "./navigation";
 import { Arrow, Chevron, type Step, type Topic } from "./lesson";
 import { topics } from "./catalog";
 import "./shell.css";
@@ -21,6 +20,7 @@ function Contents({ topic, current }: { topic: Topic; current?: Step }) {
             {chapter.title}
             <svg className="topic-plus" viewBox="0 0 20 20" width="18" height="18" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M2 10h16"/><path d="M10 2v16"/></svg>
           </summary>
+          {!current && <p className="topic-chapter-blurb">{chapter.opening}</p>}
           <ol>
             {chapter.steps.map(step => (
               <li key={step.id}>
@@ -38,31 +38,30 @@ function TopicsIndex() {
   useDocumentTitle(topicsName);
   return (
     <div className="topic-index">
-      <div className="topic-intro">
-        <div>
-          <h1>Sięgając <em>dalej</em></h1>
-          <p>Co łączy bity i geometrię? Jak uczą się modele językowe? Co możemy odczytać ze światła gwiazd?</p>
-        </div>
-        <Knot />
-      </div>
+      <header className="topic-intro">
+        <h1>Sięgając <em>dalej</em></h1>
+        <p>Jak komputer uczy się języka? Co zdradza światło odległej gwiazdy? Tu jest miejsce na pytania, które zostają po lekcjach.</p>
+      </header>
       {topics.map(topic => (
         <section key={topic.id} className="topic-entry" aria-labelledby={topic.id}>
           <div>
             <div className="topic-data">{topic.field} / {topicSize(topic)}</div>
-            <h2 id={topic.id}>{topic.title}</h2>
+            <h2 id={topic.id}><Link to={topicUrl(topic)}>{topic.title}</Link></h2>
             <p>{topic.description}</p>
-            <Link className="topic-cta" to={stepUrl(topic, topic.chapters[0].steps[0])}>
-              Zacznij od początku <Arrow />
-            </Link>
+            <Link className="topic-cta" to={topicUrl(topic)}>Czytaj wprowadzenie <Arrow /></Link>
           </div>
-          <Contents topic={topic} />
+          {topic.illustration}
+          <details className="topic-directory">
+            <summary>Spis rozdziałów <Chevron /></summary>
+            <Contents topic={topic} />
+          </details>
         </section>
       ))}
     </div>
   );
 }
 
-function Outline({ topic, step }: { topic: Topic; step: Step }) {
+function Outline({ topic, step }: { topic: Topic; step?: Step }) {
   const [open, setOpen] = useState(false);
   return (
     <div className="topic-outline" data-open={open}>
@@ -70,25 +69,30 @@ function Outline({ topic, step }: { topic: Topic; step: Step }) {
       <button type="button" aria-expanded={open} onClick={() => setOpen(!open)}>
         {topic.title} <span className="sr-only">Spis treści</span><Chevron />
       </button>
-      <Contents topic={topic} current={step} />
+      <div className="topic-outline-list">
+        <Link className="topic-opening" to={topicUrl(topic)} aria-current={step ? undefined : "page"}>Wprowadzenie</Link>
+        <Contents topic={topic} current={step} />
+      </div>
     </div>
   );
 }
 
 function Reader({ topic, steps, index }: { topic: Topic; steps: Step[]; index: number }) {
-  const step = steps[index]!;
-  const chapterIndex = topic.chapters.findIndex(c => c.steps.includes(step));
-  const chapter = topic.chapters[chapterIndex]!;
+  const step = steps[index];
+  const reading = step ?? topic.introduction;
+  const readingId = step?.id ?? topic.id;
+  const chapterIndex = step ? topic.chapters.findIndex(c => c.steps.includes(step)) : -1;
+  const chapter = topic.chapters[chapterIndex];
   const prev = steps[index - 1];
   const next = steps[index + 1];
-  const heading = useRef<HTMLHeadingElement>(null);
+  const article = useRef<HTMLElement>(null);
   const rail = useRef<HTMLElement>(null);
-  useDocumentTitle(`${step.title} · ${topic.title}`);
+  useDocumentTitle(`${reading.title} · ${topic.title}`);
   // Przy wejściu z wyszukiwarki lub linku przesuń tylko spis, bez przewijania artykułu.
   useLayoutEffect(() => {
     const panel = rail.current!;
     if (panel.scrollHeight <= panel.clientHeight) return;
-    const active = panel.querySelector<HTMLElement>('[aria-current="step"]')!;
+    const active = panel.querySelector<HTMLElement>('[aria-current]')!;
     const rect = active.getBoundingClientRect();
     const top = rect.top - panel.getBoundingClientRect().top;
     if (top < 0 || top + rect.height > panel.clientHeight) {
@@ -96,41 +100,50 @@ function Reader({ topic, steps, index }: { topic: Topic; steps: Step[]; index: n
     }
   }, [step]);
   useEffect(() => {
-    heading.current?.focus({ preventScroll: true });
+    article.current!.focus({ preventScroll: true });
   }, [step]);
 
   return (
     <div className="topic-reader">
       <aside className="topic-rail" ref={rail}>
         <Link to={topicsPath}><Arrow back /> Wszystkie tematy</Link>
-        <Outline key={step.id} topic={topic} step={step} />
+        <Outline key={readingId} topic={topic} step={step} />
       </aside>
-      <article className="topic-article" key={step.id}>
-        <div className="topic-position">
+      <article className="topic-article" key={readingId} tabIndex={-1} ref={article} aria-labelledby="topic-heading">
+        {chapter ? <div className="topic-position">
           <div className="topic-position-meta">
             <span><b>Rozdział {chapterNumber(chapterIndex)} /</b> {chapter.title}</span>
             <span><b>Krok</b> {index + 1} z {steps.length}</span>
           </div>
           <div className="topic-progress"><span style={{ width: `${100 * (index + 1) / steps.length}%` }} /></div>
-        </div>
-        <h1 tabIndex={-1} ref={heading}>{step.title}</h1>
-        <div className="topic-flow">{step.body}</div>
-        {step.sources && (
+        </div> : <div className="topic-data topic-prelude">{topic.title} / Wprowadzenie</div>}
+        {chapter && chapter.steps[0] === step && <p className="topic-chapter-blurb">{chapter.opening}</p>}
+        <h1 id="topic-heading">{reading.title}</h1>
+        <div className="topic-flow">{reading.body}</div>
+        {reading.sources && (
           <details className="topic-sources">
-            <summary><Chevron /> Źródła do tego kroku</summary>
+            <summary><Chevron /> Źródła i dalsza lektura</summary>
             <ul>
-              {step.sources.map(source => (
+              {reading.sources.map(source => (
                 <li key={source.url}><a href={source.url} target="_blank" rel="noreferrer">{source.label}</a></li>
               ))}
             </ul>
           </details>
         )}
         <nav className="topic-turn" aria-label="Przejdź do kroku">
-          {prev && <Link to={stepUrl(topic, prev)} className="topic-prev"><Arrow back /> Wstecz</Link>}
+          {step && <Link to={prev ? stepUrl(topic, prev) : topicUrl(topic)} className="topic-prev">
+            <Arrow back /> {prev ? "Wstecz" : "Wprowadzenie"}
+          </Link>}
           <Link className="topic-cta" to={next ? stepUrl(topic, next) : topicsPath}>
-            {next ? "Dalej" : "Wszystkie tematy"} <Arrow />
+            {!step ? "Czytaj pierwszy rozdział" : next ? "Dalej" : "Wszystkie tematy"} <Arrow />
           </Link>
         </nav>
+        {step?.questions && (
+          <details className="topic-extras">
+            <summary><Chevron /> Pytania dla chętnych</summary>
+            {step.questions}
+          </details>
+        )}
       </article>
     </div>
   );
@@ -142,8 +155,8 @@ function TopicContent() {
   const topic = topics.find(t => t.id === topicId);
   if (!topic) return <NotFoundPage />;
   const steps = topic.chapters.flatMap(chapter => chapter.steps);
-  const index = stepId ? steps.findIndex(step => step.id === stepId) : 0;
-  if (index === -1) return <NotFoundPage />;
+  const index = stepId === undefined ? -1 : steps.findIndex(step => step.id === stepId);
+  if (stepId && index === -1) return <NotFoundPage />;
   return <Reader key={topic.id} topic={topic} steps={steps} index={index} />;
 }
 

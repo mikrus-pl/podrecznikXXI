@@ -49,7 +49,7 @@
 }
 
 .arith-factors b {
-  color: var(--lime);
+  color: var(--ok);
 }
 
 .arith-factors s {
@@ -86,8 +86,8 @@
 }
 
 .arith-split-table td[data-size="small"] {
-  background: color-mix(in srgb, var(--lime) 14%, transparent);
-  color: var(--lime);
+  background: color-mix(in srgb, var(--ok) 14%, transparent);
+  color: var(--ok);
   font-family: var(--font-mono);
   font-weight: 600;
 }
@@ -98,3 +98,10 @@
   font-family: var(--font-mono);
   font-weight: 600;
 }
+
+.tensor-grid.arith-residues {
+  grid-template-columns: max-content repeat(6, minmax(0, 1fr));
+  gap: 3px;
+  font-size: clamp(12px, 2vw, 15px);
+}
+.arith-residues > span, .arith-residues b { min-width: 0; padding-inline: 1px; }
