@@ -13,21 +13,36 @@ keywords: [trójkąty podobne, skala podobieństwa, cechy podobieństwa, cecha K
 
 ## Powiększanie zdjęcia na ekranie – intuicja podobieństwa
 
-Kiedy otwierasz zdjęcie na ekranie telefonu i powiększasz je dwoma palcami, obraz rośnie **równomiernie we wszystkich kierunkach**. Twarz na zdjęciu nie staje się nagle spłaszczona ani rozciągnięta jak w krzywym zwierciadle. Dlaczego? Ponieważ:
+Kiedy otwierasz zdjęcie na ekranie telefonu i powiększasz je dwoma palcami, obraz rośnie **równomiernie we wszystkich kierunkach**. Twarz na zdjęciu nie staje się spłaszczona ani rozciągnięta. Dzieje się tak z dwóch powodów:
 1. Wszystkie **kąty** na zdjęciu pozostają dokładnie takie same.
 2. Każda **odległość** (szerokość, wysokość, przekątna) rośnie dokładnie tyle samo razy – na przykład dwukrotnie albo trzykrotnie.
 
-Dokładnie tak samo matematyka rozumie **figury podobne**. Dwa trójkąty są podobne (piszemy $\triangle ABC \sim \triangle A'B'C'$), jeśli jeden jest wiernym powiększeniem lub pomniejszeniem (ewentualnie obróconym lub odbitym lustrzanie) drugiego. Liczbę $k > 0$, która mówi, ile razy boki drugiego trójkąta są większe (lub mniejsze) od odpowiadających boków pierwszego, nazywamy **skalą podobieństwa**.
+Dokładnie tak matematyka rozumie **figury podobne**. Dwa trójkąty są podobne (piszemy $\triangle ABC \sim \triangle A'B'C'$), gdy jeden jest wiernym powiększeniem lub pomniejszeniem drugiego (nawet po obróceniu lub odbiciu lustrzanym). Liczbę $k > 0$, mówiącą ile razy boki drugiego trójkąta są większe lub mniejsze od odpowiadających boków pierwszego, nazywamy **skalą podobieństwa**.
 
-```callout
-kind: wskazowka
-title: Chcesz przypomnieć sobie proporcje, ułamki lub kwadraty liczb?
-text: 'Zadania z podobieństwa polegają głównie na układaniu proporcji ułamkowych i liczeniu kwadratu skali $k^2$. Jeśli chcesz odświeżyć działania na ułamkach i potęgach, zajrzyj na chwilę do lekcji [Nawiasy, kolejność działań i ułamki bez paniki](/lekcja/pp2026-lo-1-matematyka-podstawowy/podstawy-nawiasy-i-kolejnosc) oraz [Potęgi, pierwiastki i łączenie wszystkiego w jednym wzorze](/lekcja/pp2026-lo-1-matematyka-podstawowy/podstawy-potegi-i-pierwiastki).'
+Uwaga: dodanie tej samej liczby do każdego boku **nie** daje figury podobnej – długości muszą się mnożyć przez tę samą skalę $k$! Ta zasada napędza mapy, plany architektoniczne i grafikę 3D, a za chwilę otworzy Ci drogę do twierdzenia Talesa i trygonometrii.
+
+```recap
+title: Zanim zaczniesz – trzy podstawy przydatne w tej lekcji
+tabs:
+  - label: Kąty przy prostych równoległych i w trapezie
+    text: |
+      Kąty wierzchołkowe (naprzeciw siebie przy przecięciu prostych) są równe. Kąty naprzemianległe przy prostych równoległych też są równe – to najczęstszy sposób na wykazanie podobieństwa w trapezie.
+    link: /lekcja/pp2026-lo-1-matematyka-podstawowy/katy-i-przekatne-czworokatow
+  - label: Ułamki i rozwiązywanie proporcji
+    text: |
+      Proporcja to równość dwóch ułamków, np. $\frac{H}{1{,}5} = \frac{12}{2}$. Aby wyznaczyć niewiadomą, mnożymy obie strony przez mianownik albo skracamy ułamki.
+    link: /lekcja/pp2026-lo-1-matematyka-podstawowy/podstawy-nawiasy-i-kolejnosc
+  - label: Kwadraty i pierwiastki (k a k²)
+    text: |
+      Gdy znasz stosunek pól $k^2$, skalę podobieństwa $k$ odzyskujesz przez pierwiastkowanie (np. $k^2 = \frac{25}{9}$, więc $k = \frac{5}{3}$).
+    link: /lekcja/pp2026-lo-1-matematyka-podstawowy/podstawy-potegi-i-pierwiastki
 ```
 
 ## Trzy cechy podobieństwa trójkątów
 
-Żeby sprawdzić, czy dwa trójkąty są podobne, **nie musisz mierzyć wszystkich trzech boków i wszystkich trzech kątów**. Wystarczy spełnić jedną z trzech skróconych reguł – tzw. **cech podobieństwa trójkątów**:
+W zadaniach z podobieństwa porównujemy **stosunki długości** (ilorazy odpowiadających sobie boków, np. $\frac{a'}{a}$) i układamy **proporcje** – czyli równości dwóch takich stosunków, na przykład $\frac{a'}{a} = \frac{b'}{b}$.
+
+Żeby sprawdzić, czy dwa trójkąty są podobne, **nie musisz mierzyć wszystkich trzech boków i wszystkich trzech kątów**. Wystarczy spełnić jedną z trzech skróconych reguł – **cech podobieństwa trójkątów** (przypomnienie: **kąty wierzchołkowe** to kąty leżące naprzeciw siebie przy przecięciu dwóch prostych – są zawsze równe):
 
 | cecha | pełna nazwa | co wystarczy sprawdzić? | kiedy przydaje się najbardziej? |
 |---|---|---|---|
@@ -42,6 +57,38 @@ text: 'Zanim napiszesz ułamek $\frac{a_2}{a_1} = \frac{b_2}{b_1}$, upewnij się
 ```
 
 ## Pułapka z polami: dlaczego pole rośnie k² razy, a nie k razy?
+
+To jeden z ulubionych tematów zadań maturalnych – i jedno z najważniejszych praw geometrii. Pamiętaj różnicę między dwiema wielkościami: **obwód** to suma długości wszystkich boków (czyli długość brzegu figury), natomiast **pole** to wielkość powierzchni w jej wnętrzu.
+
+Wyobraź sobie kwadratowy kafelek o boku $1\ \text{m}$ i polu $1\ \text{m}^2$.
+- Jeśli **podwoisz** bok ($k = 2$), nowy kwadrat ma bok $2\ \text{m}$. Ile małych kafelków zmieści się w środku? Nie dwa, lecz **$2 \cdot 2 = 4$**!
+- Jeśli **potroisz** bok ($k = 3$), w nowym kwadracie zmieści się aż **$3 \cdot 3 = 9$** małych kafelków!
+
+To samo dzieje się w **każdej** figurze płaskiej – w tym w każdym trójkącie. Kiedy wszystkie boki trójkąta pomnożysz przez skalę $k$:
+- podstawa rośnie $k$ razy ($a' = k \cdot a$),
+- wysokość również rośnie $k$ razy ($h' = k \cdot h$),
+- **obwód** (suma boków) rośnie **$k$ razy**: $\text{Obw}' = k \cdot \text{Obw}$,
+- natomiast **pole** rośnie aż **$k^2$ razy**:
+
+```derivation
+title: 'Wyprowadzenie – pole trójkąta podobnego w skali $k$'
+task: 'P'' = k^2 \cdot P'
+idea: 'Zaczynamy od zwykłego wzoru na pole: połowa podstawy razy wysokość. W figurze podobnej w skali $k$ każdy odcinek jest $k$ razy dłuższy – także wysokość – więc w iloczynie czynnik $k$ pojawia się dwa razy.'
+steps:
+  - eq: 'P'' = \frac{1}{2} \cdot a'' \cdot h'''
+    op: 'Wstawiamy $a'' = k \cdot a$ oraz $h'' = k \cdot h$'
+    why: 'W figurze podobnej w skali $k$ każdy odcinek – podstawa, wysokość, każdy bok – jest dokładnie $k$ razy dłuższy niż w oryginale.'
+  - eq: 'P'' = \frac{1}{2} \cdot (k \cdot a) \cdot (k \cdot h)'
+    op: 'Zbieramy oba $k$ razem: $k \cdot k = k^2$'
+    why: 'W iloczynie kolejność czynników i nawiasy nie mają znaczenia (przemienność i łączność mnożenia), więc oba $k$ wolno przestawić na przód.'
+  - eq: 'P'' = k^2 \cdot \left(\frac{1}{2} a h\right)'
+    op: 'W nawiasie rozpoznajemy pole $P$ trójkąta wyjściowego'
+    why: '$\frac{1}{2} a h$ to dokładnie wzór na pole pierwszego trójkąta – zastępujemy go literą $P$.'
+final: 'P'' = k^2 \cdot P'
+result: 'Pole figury podobnej w skali $k$ jest **$k^2$ razy** większe (lub mniejsze) od pola oryginału.'
+```
+
+Sprawdź to teraz na interaktywnym kafelkowaniu dla kwadratu i trójkąta.
 
 ```scene
 model: matematyka/podobienstwo-i-skala
@@ -72,7 +119,7 @@ steps:
     text: 'Trójkąt równoboczny o boku $1\ \text{m}$ w skali $k = 2$ to $4$ takie same trójkąty – jeden z nich jest obrócony „do góry nogami”.'
     state: { figura: trojkat, k: 2 }
   - title: Pole rośnie k² razy
-    text: 'W skali $k = 3$ mieszczą się $9$ trójkąty. Długości rosną $k$ razy, pola – $k^2$ razy. Sprawdź $k = 4$ suwakiem.'
+    text: 'W skali $k = 3$ mieści się $9$ trójkątów. Długości rosną $k$ razy, pola – $k^2$ razy. Sprawdź $k = 4$ suwakiem.'
     focus: pole
     state: { figura: trojkat, k: 3 }
 parts:
@@ -93,34 +140,6 @@ parts:
     text: 'Pole rośnie $k^2$ razy. Pułapka: przy $k = 3$ pole rośnie $9$ razy, a nie $3$.'
 ```
 
-To jeden z ulubionych tematów zadań maturalnych – i zarazem jedno z najważniejszych praw geometrii. Wyobraź sobie kwadratowy kafelek o boku $1\ \text{m}$ i polu $1\ \text{m}^2$.
-- Jeśli **podwoisz** bok ($k = 2$), nowy kwadrat ma bok $2\ \text{m}$. Ile małych kafelków zmieści się w środku? Nie dwa, lecz **$2 \cdot 2 = 4$**!
-- Jeśli **potroisz** bok ($k = 3$), w nowym kwadracie zmieści się aż **$3 \cdot 3 = 9$** małych kafelków!
-
-To samo dzieje się w **każdej** figurze płaskiej – w tym w każdym trójkącie. Kiedy wszystkie boki trójkąta pomnożysz przez skalę $k$:
-- podstawa rośnie $k$ razy ($a' = k \cdot a$),
-- wysokość również rośnie $k$ razy ($h' = k \cdot h$),
-- **obwód** (suma boków) rośnie **$k$ razy**: $\text{Obw}' = k \cdot \text{Obw}$,
-- natomiast **pole** rośnie aż **$k^2$ razy**:
-
-```derivation
-title: 'Wyprowadzenie – pole trójkąta podobnego w skali $k$'
-task: 'P'' = k^2 \cdot P'
-idea: 'Zaczynamy od zwykłego wzoru na pole: połowa podstawy razy wysokość. W figurze podobnej w skali $k$ każdy odcinek jest $k$ razy dłuższy – także wysokość – więc w iloczynie czynnik $k$ pojawia się dwa razy.'
-steps:
-  - eq: 'P'' = \frac{1}{2} \cdot a'' \cdot h'''
-    op: 'Wstawiamy $a'' = k \cdot a$ oraz $h'' = k \cdot h$'
-    why: 'W figurze podobnej w skali $k$ każdy odcinek – podstawa, wysokość, każdy bok – jest dokładnie $k$ razy dłuższy niż w oryginale.'
-  - eq: 'P'' = \frac{1}{2} \cdot (k \cdot a) \cdot (k \cdot h)'
-    op: 'Zbieramy oba $k$ razem: $k \cdot k = k^2$'
-    why: 'W iloczynie kolejność czynników i nawiasy nie mają znaczenia (przemienność i łączność mnożenia), więc oba $k$ wolno przestawić na przód.'
-  - eq: 'P'' = k^2 \cdot \left(\frac{1}{2} a h\right)'
-    op: 'W nawiasie rozpoznajemy pole $P$ trójkąta wyjściowego'
-    why: '$\frac{1}{2} a h$ to dokładnie wzór na pole pierwszego trójkąta – zastępujemy go literą $P$.'
-final: 'P'' = k^2 \cdot P'
-result: 'Pole figury podobnej w skali $k$ jest **$k^2$ razy** większe (lub mniejsze) od pola oryginału.'
-```
-
 ```callout
 kind: ciekawostka
 title: Paradoks pizzerii – jak nie przepłacić za pizzę?
@@ -130,6 +149,11 @@ text: 'Pizzeria sprzedaje pizzę o średnicy $20\ \text{cm}$ za $25\ \text{zł}$
 ## Trzy klasyczne sytuacje z zadań
 
 ### 1. Mierzenie wysokości drzewa lub wieży z cienia (metoda Talesa)
+
+Według przekazu historycznego starożytny grecki matematyk i filozof Tales z Miletu (VI w. p.n.e.) zmierzył wysokość wielkiej piramidy Cheopsa bez wspinania się na nią – wystarczył zwykły kij i słońce!
+
+Ponieważ Słońce znajduje się niezwykle daleko, jego promienie padają na Ziemię równolegle. Dlatego słupek i jego cień tworzą z promieniem słonecznym trójkąt prostokątny **podobny (cecha KK!)** do trójkąta utworzonego przez drzewo i cień drzewa. Zobacz ten pomiar krok po kroku na interaktywnym rysunku.
+
 ```scene
 model: matematyka/podobienstwo-i-skala
 title: Cień Talesa
@@ -188,10 +212,6 @@ parts:
     text: '$\frac{H}{h} = \frac{S}{s} = k$, więc $H = h \cdot k$.'
 ```
 
-Według przekazu historycznego grecki uczony Tales z Miletu zmierzył wysokość wielkiej piramidy Cheopsa bez wspinania się na nią – wystarczył zwykły kij i słońce!
-
-Ponieważ Słońce jest niezwykle daleko, jego promienie padają na Ziemię równolegle. Dlatego słupek i jego cień tworzą z promieniem słonecznym trójkąt prostokątny **podobny (cecha KK!)** do trójkąta utworzonego przez drzewo i cień drzewa.
-
 ```derivation
 title: 'Przykład – wysokość drzewa z długości cienia'
 intro: 'Słupek o wysokości $1{,}5\ \text{m}$ rzuca cień długości $2\ \text{m}$. W tej samej chwili pobliskie drzewo rzuca cień długości $12\ \text{m}$. Obliczmy wysokość $H$ drzewa.'
@@ -238,11 +258,11 @@ result: 'Droga ma w terenie długość **$2\ \text{km}$**, a jezioro – powierz
 ```
 
 ### 3. Trójkąty podobne w trapezie
-Narysuj dowolny trapez o równoległych podstawach $AB$ i $CD$, a następnie poprowadź obie jego przekątne, które przecinają się w punkcie $S$. Powstają dwa trójkąty: dolny $\triangle ABS$ i górny $\triangle CDS$.
-- Kąty przy wierzchołku $S$ są **kątami wierzchołkowymi**, więc są równe.
-- Ponieważ podstawy $AB \parallel CD$, kąty $\angle SAB$ i $\angle SCD$ są **kątami naprzemianległymi**, więc też są równe.
+Narysuj dowolny **trapez** (czworokąt mający parę boków równoległych nazywanych **podstawami**) o podstawach $AB$ i $CD$, a następnie poprowadź obie jego **przekątne** (odcinki łączące przeciwległe wierzchołki), które przecinają się w punkcie $S$. Powstają dwa trójkąty: dolny $\triangle ABS$ i górny $\triangle CDS$.
+- Kąty przy wierzchołku $S$ są **kątami wierzchołkowymi** (leżą naprzeciw siebie przy przecięciu dwóch prostych), więc są równe.
+- Ponieważ podstawy są równoległe (piszemy $AB \parallel CD$), kąty $\angle SAB$ i $\angle SCD$ są **kątami naprzemianległymi** (leżą po przeciwnych stronach przekątnej między prostymi równoległymi), więc też są równe.
 
-Na mocy cechy **KK** trójkąty $\triangle ABS$ i $\triangle CDS$ są **zawsze podobne**! Skala podobieństwa jest od razu równa stosunkowi długości podstaw: $k = \frac{\lvert AB \rvert}{\lvert CD \rvert}$. Dzięki temu błyskawicznie wyznaczasz fragmenty przekątnych oraz stosunek pól tych dwóch trójkątów ($\frac{P_{ABS}}{P_{CDS}} = k^2$).
+Na mocy cechy **KK** trójkąty $\triangle ABS$ i $\triangle CDS$ są **zawsze podobne**! Skala podobieństwa jest od razu równa stosunkowi długości podstaw: $k = \frac{\lvert AB \rvert}{\lvert CD \rvert}$ (pionowe kreski $\lvert AB \rvert$ oznaczają długość odcinka $AB$). Dzięki temu błyskawicznie wyznaczasz fragmenty przekątnych oraz stosunek pól tych dwóch trójkątów ($\frac{P_{ABS}}{P_{CDS}} = k^2$).
 
 ```steps
 title: Plan rozwiązywania każdego zadania z podobieństwa

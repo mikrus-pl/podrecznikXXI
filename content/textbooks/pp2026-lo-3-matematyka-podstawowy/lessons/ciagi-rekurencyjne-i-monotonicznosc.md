@@ -19,12 +19,14 @@ Załóżmy, że zakładasz konto oszczędnościowe i wpłacasz na start $1000\te
 - W miesiącu drugim bank nalicza odsetki od $a_1$, a Ty dopłacasz $200\text{ zł}$: obliczamy $1{,}01 \cdot 1000 + 200$, więc otrzymujemy $a_2 = 1210\text{ zł}$.
 - W miesiącu trzecim ta sama operacja działa na nowym stanie konta $a_2$: obliczamy $1{,}01 \cdot 1210 + 200$, więc otrzymujemy $a_3 = 1422{,}10\text{ zł}$.
 
-Spróbuj teraz od ręki zapisać **wzór ogólny**, który z samego numeru miesiąca $n$ podaje kwotę $a_n$ po 36 miesiącach – wcale nie jest to proste na pierwszy rzut oka! Natomiast **przepis krok po kroku** mieści się w jednym krystalicznie prostym zdaniu: „weź stan z poprzedniego miesiąca, pomnóż przez $1{,}01$ i dodaj $200$”, czyli $a_{n+1} = 1{,}01 \cdot a_n + 200$ wraz z wartością startową $a_1 = 1000$. Taki sposób zadawania ciągu nazywamy **rekurencją**.
+Zapisanie od ręki **wzoru ogólnego**, który z samego numeru miesiąca $n$ poda kwotę $a_n$ po 36 miesiącach, nie jest proste. Natomiast przepis krok po kroku mieści się w jednym zdaniu: „weź stan z poprzedniego miesiąca, pomnóż przez $1{,}01$ i dodaj $200$”, czyli $a_{n+1} = 1{,}01 \cdot a_n + 200$ ze startem $a_1 = 1000$.
 
-Dotąd traktowaliśmy ciągi głównie jako uporządkowane listy liczb (arytmetyczne i geometryczne). Teraz robimy dwa fundamentalne kroki naprzód: po pierwsze, ujmujemy ciąg formalnie jako **funkcję** o dziedzinie naturalnej i uczymy się czytać przepisy rekurencyjne; po drugie, zamiast zgadywać monotoniczność z pierwszych trzech wyrazów, uczymy się **udowadniać** ją algebraicznie dla każdego $n \in \mathbb{N}_+$.
+Taki sposób określania ciągu na podstawie wcześniejszych wyrazów – powszechny w finansach, symulacjach komputerowych i algorytmach – nazywamy **rekurencją** (a przepis nazywamy **wzorem rekurencyjnym**).
+
+W tej lekcji robimy dwa ważne kroki naprzód. Po pierwsze, ujmujemy ciąg formalnie jako **funkcję** o dziedzinie naturalnej i uczymy się czytać przepisy rekurencyjne. Po drugie, zamiast zgadywać monotoniczność z trzech wyrazów, uczymy się **udowadniać** ją algebraicznie dla każdego $n \in \mathbb{N}_+$.
 
 ```recap
-title: Zanim zaczniesz – przypomnij sobie ciągi i funkcje z poziomu podstawowego
+title: Zanim zaczniesz – przypomnij sobie ciągi i funkcje
 prompt: Wybierz kartę, aby odświeżyć podstawowe pojęcia, na których zbudujemy dzisiejszą teorię.
 tabs:
   - label: Ciąg i wzór ogólny
@@ -39,8 +41,6 @@ tabs:
     text: 'Ciąg arytmetyczny o różnicy $r$ jest rosnący dla $r > 0$, malejący dla $r < 0$ i stały dla $r = 0$. Ciąg jest rosnący, gdy każdy kolejny wyraz jest większy od poprzedniego.'
     link: /lekcja/pp2026-lo-3-matematyka-podstawowy/zadania-z-ciagami-i-wlasnosci
     linkLabel: Wróć do własności ciągów
-  - label: Jak to się łączy z dzisiejszym tematem?
-    text: 'Dziś połączymy pojęcie funkcji z pojęciem ciągu, poznamy rekurencję (która uogólnia ciągi arytmetyczne i geometryczne) oraz opanujemy ogólne algebraiczne dowody monotoniczności dla dowolnych wzorów.'
 ```
 
 ## Ciąg jako funkcja o dziedzinie naturalnej
@@ -113,9 +113,9 @@ text: |
 
 ## Ciągi określone rekurencyjnie: warunek początkowy i przepis przejścia
 
-Wróćmy do rekurencji. Słowo *rekurencja* pochodzi od łacińskiego *recurrere* („cofać się”): aby obliczyć nowy wyraz ciągu, cofamy się do jednego lub kilku wyrazów już obliczonych wcześniej.
+Wróćmy do rekurencji. Słowo *rekurencja* pochodzi od łacińskiego *recurrere* („cofać się”): aby obliczyć nowy wyraz ciągu, cofamy się do jednego lub kilku wyrazów już obliczonych wcześniej. W przeciwieństwie do wzoru ogólnego, rekurencja nie pozwala przeskoczyć od razu do setnego wyrazu – wymaga wykonania kolejnych kroków od wartości początkowej.
 
-Przepis $a_{n+1} = f(a_n)$ można zobaczyć na wykresie: prosta $y = f(x)$ zamienia wyraz w następny, a przekątna $y = x$ odkłada wynik z powrotem na oś.
+Przepis $a_{n+1} = f(a_n)$ można zobaczyć na tak zwanym **wykresie pajęczynowym**. Od wyrazu $a_n$ idziemy pionowo do prostej $y = f(x)$, aby odczytać wynik $a_{n+1}$, a potem poziomo do przekątnej $y = x$, aby przenieść go z powrotem na oś startową. Miejsce przecięcia prostej z przekątną to **punkt stały** – start w tym punkcie daje ciąg, którego wyrazy w ogóle się nie zmieniają.
 
 ```scene
 model: matematyka/ciag-rekurencyjny-pajeczyna
@@ -175,11 +175,11 @@ Sprawdźmy na prostym eksperymencie, dlaczego sam wzór przejścia **nie wystarc
 - jeśli wystartujesz od $a_1 = -1$, otrzymasz $2 \cdot (-1) + 1$, czyli ponownie $a_2 = -1$, następnie $a_3 = -1$ i dalej same liczby $-1$ (ciąg stały);
 - jeśli wystartujesz od $a_1 = -2$, otrzymasz ciąg: $-2,\; -3,\; -5,\; -9,\; \dots$ (wyrazy szybko maleją).
 
-Jedna reguła przejścia generuje nieskończenie wiele różnych ciągów! Dlatego poprawna definicja rekurencyjna składa się **zawsze z dwóch obowiązkowych części**:
-1. **warunku początkowego** (jednego wyrazu $a_1$, gdy przepis odwołuje się o jeden krok wstecz, albo dwóch wyrazów $a_1, a_2$, gdy przepis korzysta z dwóch poprzednich wyrazów – jak w słynnym **ciągu Fibonacciego** $F_1 = 1$, $F_2 = 1$, $F_{n+2} = F_{n+1} + F_n$),
+Jedna reguła przejścia generuje nieskończenie wiele różnych ciągów. Dlatego poprawna definicja rekurencyjna składa się **zawsze z dwóch obowiązkowych części**:
+1. **warunku początkowego**, czyli podanej z góry wartości startowej pierwszego wyrazu $a_1$ (albo dwóch wyrazów $a_1, a_2$, gdy przepis korzysta z dwóch poprzednich wyrazów),
 2. **wzoru rekurencyjnego**, który określa kolejny wyraz za pomocą wyrazów poprzednich dla każdego $n \ge 1$.
 
-Zauważ, że znane Ci z poziomu podstawowego ciągi specjalne są najprostszymi przykładami rekurencji: ciąg arytmetyczny o różnicy $r$ spełnia warunek $a_{n+1} = a_n + r$, a ciąg geometryczny o ilorazie $q$ spełnia warunek $a_{n+1} = q \cdot a_n$.
+Klasycznym przykładem rekurencji z dwoma wyrazami początkowymi jest **ciąg Fibonacciego**: zaczynamy od $F_1 = 1$ oraz $F_2 = 1$, a każdy kolejny wyraz jest sumą dwóch poprzednich ($F_{n+2} = F_{n+1} + F_n$). Również znane ciągi specjalne są prostymi przypadkami rekurencji: ciąg arytmetyczny spełnia warunek $a_{n+1} = a_n + r$, a ciąg geometryczny spełnia warunek $a_{n+1} = q \cdot a_n$.
 
 ```callout
 kind: definicja
@@ -282,11 +282,13 @@ text: |
   Jeżeli ciąg nie spełnia żadnego z powyższych warunków (na przykład raz rośnie, a raz maleje), nazywamy go **niemonotonicznym**.
 ```
 
-Do badania monotoniczności używamy dwóch metod algebraicznych:
-1. **Metoda różnicy $a_{n+1} - a_n$** – metoda całkowicie **uniwersalna**, działająca dla każdego ciągu (bez żadnych założeń o znakach wyrazów). Sprawdza się znakomicie dla ciągów wielomianowych, wymiernych i zawierających sumy.
-2. **Metoda ilorazu $\frac{a_{n+1}}{a_n}$** – niezwykle wygodna dla ciągów z potęgami wykładniczymi (typu $3^n$) lub iloczynami, ponieważ przy dzieleniu potęgi pięknie się skracają. **Uwaga:** tę metodę wolno stosować **wyłącznie wtedy, gdy wszystkie wyrazy ciągu są dodatnie** ($a_n > 0$ dla każdego $n \in \mathbb{N}_+$)!
+Do badania **monotoniczności** (kierunku zmian kolejnych wyrazów ciągu) używamy dwóch metod algebraicznych:
+1. **Metoda różnicy $a_{n+1} - a_n$** – metoda całkowicie **uniwersalna**, działająca dla każdego ciągu bez założeń o znakach wyrazów. Sprawdza się znakomicie dla ciągów wielomianowych i **wymiernych** (zapisanych w postaci ułamka z literą $n$ w mianowniku, np. $\frac{2n - 1}{n + 3}$).
+2. **Metoda ilorazu $\frac{a_{n+1}}{a_n}$** – niezwykle wygodna dla ciągów z potęgami (typu $3^n$) lub iloczynami, ponieważ przy dzieleniu potęgi szybko się skracają. Tę metodę wolno jednak stosować **wyłącznie wtedy, gdy wszystkie wyrazy ciągu są dodatnie** ($a_n > 0$ dla każdego $n \in \mathbb{N}_+$).
 
-Dlaczego założenie $a_n > 0$ w metodzie ilorazu jest absolutnie niezbędne? Zobacz kontrprzykład: dla ciągu $d_n = -2^n$ kolejne wyrazy to $-2,\; -4,\; -8,\; -16,\; \dots$. Każda kolejna liczba jest mniejsza od poprzedniej, więc ciąg $(d_n)$ jest ściśle **malejący**. Tymczasem iloraz sąsiednich wyrazów $\frac{-2^{n+1}}{-2^n}$ skraca się do liczby $2$, która jest większa od $1$! Dlaczego wyszło więcej niż $1$ dla ciągu malejącego? Ponieważ przechodząc od nierówności $d_{n+1} < d_n$ do ilorazu, dzielimy obie strony przez **ujemną** liczbę $d_n$, co odwraca zwrot nierówności na $\frac{d_{n+1}}{d_n} > 1$. Dlatego zawsze przed użyciem metody ilorazu zapisuj jawnie: „ponieważ $b_n > 0$ dla każdego $n \in \mathbb{N}_+$...”.
+Dlaczego założenie $a_n > 0$ w metodzie ilorazu jest konieczne? Pokazuje to prosty **kontrprzykład** (czyli jeden konkretny przykład obalający ogólne twierdzenie): rozważ ciąg $d_n = -2^n$, którego kolejne wyrazy to $-2,\; -4,\; -8,\; -16,\; \dots$. Każda kolejna liczba jest mniejsza od poprzedniej, więc ciąg $(d_n)$ jest ściśle **malejący**.
+
+Tymczasem iloraz sąsiednich wyrazów $\frac{-2^{n+1}}{-2^n}$ skraca się do liczby $2$, która jest większa od $1$. Dlaczego wyszło więcej niż $1$ dla ciągu malejącego? Przechodząc od nierówności $d_{n+1} < d_n$ do ilorazu, dzielimy obie strony przez **ujemną** liczbę $d_n$, co odwraca znak nierówności na $\frac{d_{n+1}}{d_n} > 1$. Dlatego przed użyciem metody ilorazu zawsze zapisuj jawnie: „ponieważ $b_n > 0$ dla każdego $n \in \mathbb{N}_+$...”.
 
 ```recap
 title: Narzędzia algebraiczne przydatne w badaniu monotoniczności
@@ -300,8 +302,6 @@ tabs:
     text: 'Dla dowolnej liczby $a \neq 0$ zachodzi własność $a^{n+1} = a^n \cdot a$, skąd iloraz $\frac{a^{n+1}}{a^n}$ skraca się od razu do samej podstawy $a$.'
     link: /lekcja/pp2026-lo-1-matematyka-podstawowy/podstawy-potegi-i-pierwiastki
     linkLabel: Wróć do potęg i pierwiastków
-  - label: Jak to się łączy z metodą różnicy i metodą ilorazu?
-    text: 'W ciągach wymiernych wspólny mianownik ujawnia stały znak licznika i mianownika w różnicy $a_{n+1} - a_n$. W ciągach z potęgą $a^n$ dzielenie w ilorazie $\frac{b_{n+1}}{b_n}$ redukuje wykładnik $n$ w jednym ruchu.'
 ```
 
 Zobacz teraz obie metody w pełnej okazałości na dwóch klasycznych przykładach maturalnych.

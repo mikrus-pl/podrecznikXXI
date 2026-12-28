@@ -13,9 +13,9 @@ keywords: [prosta prostopadła do płaszczyzny, rzut prostokątny, pochyła, twi
 
 ## Maszt i krawężnik
 
-Na płaskim placu stoi pionowy maszt. Przez plac, w pewnej odległości od stopy masztu, biegnie prosty krawężnik. Najkrótsza droga od stopy masztu do krawężnika prowadzi wzdłuż odcinka prostopadłego do krawężnika, który kończy się w punkcie $A$.
+Na płaskim placu stoi pionowy maszt, a obok biegnie prosty krawężnik. Najkrótsza droga od stopy masztu do krawężnika prowadzi wzdłuż odcinka prostopadłego do krawężnika, który kończy się w punkcie $A$. Gdy napniesz linę od szczytu masztu do punktu $A$, czy lina również będzie prostopadła do krawężnika, mimo że biegnie ukośnie w powietrzu?
 
-Teraz napnij linę od szczytu masztu do punktu $A$. Czy lina też jest prostopadła do krawężnika? Wygląda na to, że tak – choć lina nie leży na placu, tylko biegnie ukośnie w powietrzu. Na tej lekcji udowodnisz, że odpowiedź brzmi „tak”, i zobaczysz, jak ta zależność pozwala wyznaczać kąty oraz odległości w bryłach.
+To pytanie pojawia się w architekturze, budowie dachów i masztów, grafice 3D oraz w zadaniach maturalnych ze stereometrii. Na tej lekcji poznasz **twierdzenie o trzech prostopadłych**, które daje na nie pewną, dowodową odpowiedź. Dzięki niemu bez zgadywania z płaskiego rysunku wskażesz kąty nachylenia ścian bocznych w bryłach i obliczysz najkrótsze odległości w przestrzeni.
 
 ```recap
 title: Zanim zaczniesz – odśwież kąty w bryłach i trygonometrię
@@ -37,7 +37,7 @@ tabs:
 
 ## Prosta prostopadła do płaszczyzny
 
-Maszt jest prostopadły do placu. Co to właściwie znaczy? Maszt tworzy kąt prosty z każdą prostą narysowaną na placu – zarówno z tą, która przechodzi przez jego stopę, jak i z każdą inną prostą płaszczyzny (dla prostych skośnych jest to kąt między prostymi równoległymi do nich i przecinającymi się w jednym punkcie).
+Maszt jest prostopadły do placu – tworzy kąt prosty z każdą prostą narysowaną na placu, nawet jeśli nie przechodzi ona przez jego stopę. Dwie proste w przestrzeni nazywamy **prostymi skośnymi**, gdy nie leżą w jednej płaszczyźnie (nie są ani równoległe, ani się nie przecinają). Kąt między prostymi skośnymi mierzymy, przesuwając jedną z nich równolegle tak, aby przecięła drugą.
 
 ```callout
 kind: definicja
@@ -45,7 +45,7 @@ title: Prosta prostopadła do płaszczyzny
 text: |
   Prosta $l$ jest **prostopadła do płaszczyzny** $\pi$ ($l \perp \pi$), gdy jest prostopadła do każdej prostej leżącej w tej płaszczyźnie.
 
-  Punkt $P'$, w którym prosta prostopadła do $\pi$ przechodząca przez $P$ przecina płaszczyznę $\pi$, to **rzut prostokątny** punktu $P$ na $\pi$. Dla punktu $P \notin \pi$ długość $|PP'|$ to odległość punktu $P$ od płaszczyzny $\pi$ (gdy $P \in \pi$, rzutem jest sam punkt $P$, a odległość wynosi $0$).
+  Punkt $P'$, w którym prosta prostopadła do $\pi$ przechodząca przez $P$ przecina płaszczyznę $\pi$, to **rzut prostokątny** punktu $P$ na $\pi$ (jak cień punktu $P$ rzucony pionowo w dół pod kątem prostym do placu). Dla $P \notin \pi$ długość $|PP'|$ jest odległością punktu $P$ od płaszczyzny $\pi$ (gdy $P \in \pi$, rzutem jest $P$, a odległość wynosi $0$).
 ```
 
 Sprawdzanie „każdej prostej” byłoby niewykonalne. Na szczęście wystarczą dwie.
@@ -59,6 +59,10 @@ text: 'Jeżeli prosta jest prostopadła do **dwóch przecinających się** prost
 Tak sprawdza się pion słupka na budowie: przykłada się ekierkę w dwóch różnych, nierównoległych kierunkach. Jedna ekierka nie wystarcza – słupek może być prostopadły do jednej prostej, a mimo to przechylony w bok.
 
 ## Rzut i pochyła
+
+Zanim zapiszemy twierdzenie, nazwijmy precyzyjnie dwa odcinki ze wstępu. **Pochyłą** nazywamy odcinek (lub prostą) łączący punkt $P$ spoza płaszczyzny $\pi$ z punktem $X \in \pi$, który nie jest prostopadły do $\pi$ – jak skośna lina ze szczytu masztu do krawężnika. **Rzutem prostokątnym pochyłej** na płaszczyznę $\pi$ jest odcinek $P'X$ leżący w $\pi$, łączący rzut $P'$ punktu $P$ z końcem $X$ pochyłej.
+
+Gdy przesuwasz punkt $X$ wzdłuż prostej $k$ (krawężnika), dzieje się coś niezwykłego: rzut $P'X$ i pochyła $PX$ stają się prostopadłe do prostej $k$ dokładnie w tym samym momencie. Sprawdź tę zależność w interaktywnej scenie 3D.
 
 ```scene
 model: matematyka/trzy-prostopadle
@@ -155,11 +159,13 @@ steps:
 done: Rozumiem
 ```
 
-Wracamy do masztu. Jeśli maszt ma $12\ \text{m}$, a jego stopa znajduje się $5\ \text{m}$ od krawężnika, to lina napięta do punktu $A$ jest prostopadła do krawężnika i ma długość $\sqrt{12^2 + 5^2} = 13\ \text{m}$, ponieważ trójkąt $PP'A$ jest prostokątny przy wierzchołku $P'$ ($PP' \perp P'A$). Liczba $|PA| = 13\ \text{m}$ jest **odległością szczytu masztu od krawężnika** – odcinek $PA$ jest najkrótszym odcinkiem łączącym punkt $P$ z prostą $k$ w przestrzeni.
+Wracamy do masztu. Jeśli maszt ma $12\ \text{m}$, a jego stopa stoi $5\ \text{m}$ od krawężnika, to lina napięta do punktu $A$ jest prostopadła do krawężnika. Ponieważ trójkąt $PP'A$ jest prostokątny przy $P'$ ($PP' \perp P'A$), długość liny wynosi $\sqrt{12^2 + 5^2} = 13\ \text{m}$. Ta liczba to **odległość szczytu masztu od krawężnika** – najkrótszy odcinek łączący punkt $P$ z prostą $k$ w przestrzeni.
 
 ## Zastosowanie: nachylenie ściany bocznej ostrosłupa
 
-Kąt nachylenia ściany bocznej do podstawy to kąt dwuścienny między dwiema półprostymi, które wychodzą z jednego punktu krawędzi podstawy i są **prostopadłe do tej krawędzi** – jedna półprosta leży w ścianie bocznej, a druga w podstawie. W ostrosłupie prawidłowym czworokątnym wysokość $SO$ jest prostopadła do podstawy i pada na środek $O$ kwadratu $ABCD$. Bierzemy środek $M$ krawędzi $BC$. Ponieważ trójkąt $OBC$ jest równoramienny ($|OB| = |OC|$), odcinek $OM$ łączący $O$ ze środkiem $M$ boku $BC$ jest prostopadły do $BC$ ($OM \perp BC$). Z twierdzenia o trzech prostopadłych wynika wtedy $SM \perp BC$ – a więc kąt $SMO$ jest szukanym kątem nachylenia ściany bocznej do podstawy.
+**Kąt dwuścienny** to kąt między dwiema półpłaszczyznami wychodzącymi ze wspólnej krawędzi – jak kąt rozwarcia otwartej książki. Kąt nachylenia ściany bocznej do podstawy mierzymy między dwiema półprostymi wychodzącymi z jednego punktu krawędzi podstawy i **prostopadłymi do tej krawędzi** (jedna leży w ścianie bocznej, druga w podstawie).
+
+Sprawdźmy to w ostrosłupie prawidłowym czworokątnym. Wysokość $SO$ jest prostopadła do podstawy i spada na środek $O$ kwadratu $ABCD$, a punkt $M$ to środek krawędzi $BC$. Ponieważ trójkąt $OBC$ jest równoramienny ($|OB| = |OC|$), odcinek $OM$ jest prostopadły do $BC$. Z twierdzenia o trzech prostopadłych wynika wtedy $SM \perp BC$, więc kąt $SMO$ jest szukanym kątem nachylenia ściany bocznej do podstawy.
 
 ```scene
 model: matematyka/trzy-prostopadle
@@ -277,7 +283,7 @@ tabs:
 ```reveal
 title: Zadanie 1 – odległość punktu od prostej
 prompt: 'Punkt $P$ leży w odległości $8$ od płaszczyzny $\pi$, a jego rzut prostokątny na $\pi$ to $P''$. Prosta $k$ leży w $\pi$, a odległość punktu $P''$ od prostej $k$ wynosi $6$. Oblicz odległość punktu $P$ od prostej $k$.'
-hint: 'Niech $A$ będzie spodkiem prostopadłej z $P''$ na $k$. Co wiesz o odcinku $PA$?'
+hint: 'Niech $A$ będzie spodkiem prostopadłej z $P''$ na $k$ (czyli punktem przecięcia prostopadłej z prostą $k$). Co wiesz o odcinku $PA$?'
 idea: 'Z twierdzenia o trzech prostopadłych $PA \perp k$, więc długość $|PA|$ jest odległością punktu $P$ od prostej $k$. Trójkąt $PP''A$ jest prostokątny z kątem prostym przy $P''$.'
 steps:
   - eq: 'P''A \perp k \implies PA \perp k'

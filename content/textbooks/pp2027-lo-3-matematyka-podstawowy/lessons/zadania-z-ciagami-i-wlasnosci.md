@@ -13,23 +13,44 @@ keywords: [trzy kolejne wyrazy, równanie z parametrem, ciąg arytmetyczny, cią
 
 ## Jak rozpoznać ciąg ukryty w treści zadania?
 
-W prawdziwych problemach i zadaniach egzaminacyjnych rzadko pojawia się gotowa tabliczka z napisem „oto $a_1 = 5$ oraz $r = 3$, oblicz $S_{10}$”. Znacznie częściej dostajesz zagadkę słowną albo układ z parametrem: „Samochód wart $80\,000\text{ zł}$ co roku traci $15\%$ wartości” albo „Liczby $x - 1$, $x + 2$, $3x$ tworzą rosnący ciąg geometryczny – znajdź $x$”.
+W finansach, planowaniu przestrzeni i analizie danych ciągi niemal nigdy nie pojawiają się jako gotowa tabela z napisem „$a_1 = 5$, $r = 3$, oblicz $S_{10}$”. Zamiast tego spotykasz konkretny problem: jak zaplanować miejsca na widowni, obliczyć raty pożyczki, oszacować utratę wartości samochodu albo wyznaczyć niewiadomą z warunków na trzy kolejne liczby.
 
-Żeby rozwiązywać takie zadania szybko i bezbłędnie, wystarczy opanować **trzy sprawdzone strategie** i znać cztery klasyczne pułapki, w które najłatwiej wpaść w pośpiechu.
+Na tej lekcji nauczysz się rozpoznawać rodzaj ciągu z treści zadania i przekładać opis słowny na poprawne równania. Opanujesz trzy uniwersalne strategie oraz cztery pułapki, których ominięcie chroni przed najczęstszymi błędami na sprawdzianach.
+
+```recap
+title: Zanim zaczniesz – przypomnij sobie definicje i wzory ciągów
+prompt: Wybierz kartę, aby odświeżyć podstawy ciągów, z których skorzystamy w zadaniach.
+tabs:
+  - label: Ciąg, wzór ogólny i rekurencyjny
+    text: 'Ciąg liczbowy to ponumerowana lista liczb (wyrazów ciągu). Wzór ogólny daje $n$-ty wyraz wprost z numeru $n$, a wzór rekurencyjny podaje przepis na kolejny wyraz z poprzedniego.'
+    link: /lekcja/pp2027-lo-3-matematyka-podstawowy/ciag-liczbowy-i-wzor-ogolny
+    linkLabel: Wróć do ciągów i wzoru ogólnego
+  - label: Ciąg arytmetyczny
+    text: 'Powstaje przez dodawanie stałej **różnicy ciągu** $r$: $a_n = a_1 + (n - 1)r$. Suma $n$ wyrazów to $S_n = \frac{a_1 + a_n}{2} \cdot n$, a dla trzech kolejnych wyrazów zachodzi $2b = a + c$.'
+    link: /lekcja/pp2027-lo-3-matematyka-podstawowy/ciag-arytmetyczny
+    linkLabel: Wróć do ciągu arytmetycznego
+  - label: Ciąg geometryczny
+    text: 'Powstaje przez mnożenie przez stały **iloraz ciągu** $q$: $a_n = a_1 \cdot q^{n-1}$. Dla trzech kolejnych niezerowych wyrazów zachodzi $b^2 = a \cdot c$.'
+    link: /lekcja/pp2027-lo-3-matematyka-podstawowy/ciag-geometryczny
+    linkLabel: Wróć do ciągu geometrycznego
+```
 
 ## Strategia 1: trzy kolejne wyrazy z parametrem (i pułapka weryfikacji!)
 
-Gdy w zadaniu pojawiają się trzy kolejne wyrazy $(a, b, c)$ zapisane za pomocą niewiadomej $x$, niemal zawsze zaczynasz od jednego z dwóch równań:
+W wielu zadaniach trzy kolejne **wyrazy ciągu** $(a, b, c)$ zależą od **parametru** – czyli nieznanej liczby oznaczonej literą (najczęściej $x$ albo $k$), której wartość trzeba wyznaczyć. Zaczynamy wtedy od jednego z dwóch warunków:
 
-- jeśli ciąg jest **arytmetyczny**: $2b = a + c$ (czyli $b = \frac{a + c}{2}$),
-- jeśli ciąg jest **geometryczny** (o wyrazach niezerowych): $b^2 = a \cdot c$.
+- dla **ciągu arytmetycznego** (stała różnica $r$ między sąsiadami): $2b = a + c$, czyli $b = \frac{a + c}{2}$,
+- dla **ciągu geometrycznego** (stały iloraz $q$, wyrazy niezerowe): $b^2 = a \cdot c$.
 
-Brzmi jak bułka z masłem? Uwaga – równanie $b^2 = a \cdot c$ bywa podstępne i potrafi wyprodukować **fałszywe lub niepasujące rozwiązania**!
+Samo ułożenie równania jest krótkie, ale warunek $b^2 = a \cdot c$ wymaga ostrożności. Może on bowiem wyprodukować rozwiązania z zerem albo niespełniające warunku **monotoniczności** (czyli kierunku zmian wyrazów: czy ciąg jest rosnący, malejący, stały, czy **niemonotoniczny** – gdy kierunek się zmienia, np. w ciągu **naprzemiennym** ze zmianą znaków).
 
 ```callout
 kind: uwaga
 title: Dwie krytyczne pułapki w warunku b² = a · c
-text: 'Po pierwsze, warunek $b^2 = a \cdot c$ jest równoważny istnieniu ciągu geometrycznego o wyrazach niezerowych dopiero wtedy, gdy **wszystkie trzy wyrazy są różne od zera** ($a \neq 0$, $b \neq 0$, $c \neq 0$)! Na przykład liczby $0, 0, 5$ spełniają równanie $0^2 = 0 \cdot 5$, ale nie tworzą ciągu geometrycznego, bo żaden mnożnik $q$ nie zamieni zera w piątkę (a układ $5, 0, 0$ ma zera, więc w zadaniach o ciągach o wyrazach niezerowych też odpada). Po drugie, równanie kwadratowe daje zazwyczaj dwa rozwiązania $x_1$ i $x_2$: jedno może dać ciąg rosnący, a drugie malejący albo naprzemienny. **Zawsze podstaw wszystkie znalezione wartości $x$ z powrotem do wszystkich trzech wyrazów!**'
+text: |
+  **Pułapka 1 (zera w ciągu):** warunek $b^2 = a \cdot c$ gwarantuje ciąg geometryczny o wyrazach niezerowych dopiero wtedy, gdy wszystkie trzy wyrazy są różne od zera ($a \neq 0$, $b \neq 0$, $c \neq 0$). Liczby $0, 0, 5$ spełniają równość $0^2 = 0 \cdot 5$, lecz żaden mnożnik $q$ nie zamieni zera w piątkę.
+
+  **Pułapka 2 (monotoniczność):** równanie kwadratowe daje zwykle dwa rozwiązania $x_1$ i $x_2$. Jedno może tworzyć ciąg rosnący, a drugie malejący albo naprzemienny. **Zawsze podstaw wszystkie znalezione wartości $x$ z powrotem do wszystkich trzech wyrazów.**
 ```
 
 ```derivation
@@ -125,7 +146,9 @@ result: 'Sprawdzamy obie wartości. Dla $r = 2$: ciąg arytmetyczny to $3, 5, 7$
 
 ## Strategia 3: słownik tłumaczący zadania tekstowe na język ciągów
 
-Skąd wiadomo, czy historia z życia kryje w sobie ciąg arytmetyczny, czy geometryczny? Wystarczy wyłapać słowa-klucze opisujące zmianę między kolejnymi etapami:
+Skąd wiadomo, czy zadanie z życia opisuje ciąg arytmetyczny, czy geometryczny? Wystarczy sprawdzić rodzaj zmiany między kolejnymi etapami. Stała zmiana o konkretną liczbę (np. o $4$ fotele albo o $50\text{ zł}$ w **ratach malejących**, gdzie każda kolejna rata jest niższa o stałą kwotę) daje **ciąg arytmetyczny**, a łączna wartość to **suma $n$ początkowych wyrazów $S_n$**.
+
+Stała zmiana o pewien procent daje **ciąg geometryczny**: wzrost o $p\%$ to mnożenie przez $q = 1 + \frac{p}{100}$, a spadek o $p\%$ to mnożenie przez $q = 1 - \frac{p}{100}$ (zostaje $100\% - p\%$ wartości). Wartość początkową w chwili zakupu wygodnie oznaczać jako $V_0$ – wtedy po $k$ latach mamy po prostu $V_k = V_0 \cdot q^k$.
 
 | Sytuacja w zadaniu | Słowo-klucz | Ukryty model matematyczny |
 |---|---|---|
@@ -133,6 +156,8 @@ Skąd wiadomo, czy historia z życia kryje w sobie ciąg arytmetyczny, czy geome
 | Spłata długu w malejących ratach | „każda kolejna rata jest o $50\text{ zł}$ mniejsza” | **Ciąg arytmetyczny** ($r = -50$); całkowity dług to suma $S_n$. |
 | Wzrost populacji, podwyżki procentowe | „rośnie każdego roku o $12\%$” | **Ciąg geometryczny** o ilorazie $q = 1{,}12$ (czyli $1 + 0{,}12$). |
 | Spadek wartości samochodu, rozpad | „traci każdego roku $15\%$ wartości” | **Ciąg geometryczny** o ilorazie $q = 0{,}85$ (czyli $1 - 0{,}15$). |
+
+Porównaj oba modele na żywo w scenie poniżej – zwróć uwagę na numerację lat przy samochodzie (start w roku $0$).
 
 ```scene
 model: matematyka/wykladnicza-hiperbola-i-ciagi
@@ -204,7 +229,10 @@ Nowy samochód kosztuje $80\,000\text{ zł}$. Zakładamy, że każdego roku trac
 ```callout
 kind: uwaga
 title: 'Dwie pułapki naraz: mnożnik 0,85 i numerowanie wyrazów (a₄ zamiast a₃!)'
-text: 'Po pierwsze, jeśli coś traci $15\%$ wartości, to **zostaje** $100\% - 15\% = 85\%$ tej wartości! Dlatego iloraz ciągu geometrycznego wynosi $q = 0{,}85$ (czyli $1 - 0{,}15$), a nie $0{,}15$ (pomnożenie przez $0{,}15$ oznaczałoby stratę aż $85\%$ ceny w jeden rok!). Po drugie, uważaj na indeksowanie w ciągu $a_n = a_1 \cdot q^{n-1}$: jeśli za $a_1$ przyjmiesz cenę zakupu ($80\,000\text{ zł}$ w dniu zero), to po $1.$ roku auto ma wartość $a_2$, po $2.$ roku $a_3$, a **po $3$ latach jest to już czwarty wyraz $a_4 = a_1 \cdot q^3$**, a nie $a_3$! Aby uniknąć pomyłki o jeden rok, najlepiej oznaczyć cenę początkową w chwili $t = 0$ symbolem $V_0$ (wtedy po $k$ latach mamy $V_k = V_0 \cdot q^k$) albo przyjąć za $a_1$ wartość dopiero po pierwszym roku (wtedy $a_1 = 68\,000\text{ zł}$, a po $3$ latach $a_3 = a_1 \cdot q^2$, co również daje $49\,130\text{ zł}$).'
+text: |
+  **Pułapka 1 (mnożnik):** jeśli coś traci $15\%$ wartości, to zostaje $100\% - 15\% = 85\%$ tej wartości. Iloraz ciągu wynosi więc $q = 0{,}85$, a nie $0{,}15$ (mnożenie przez $0{,}15$ oznaczałoby stratę aż $85\%$ w jeden rok).
+
+  **Pułapka 2 (indeksowanie):** jeśli $a_1 = 80\,000\text{ zł}$ to cena w dniu zakupu, to po $1.$ roku mamy $a_2$, po $2.$ roku $a_3$, a po $3$ latach dopiero czwarty wyraz $a_4 = a_1 \cdot q^3$. Aby uniknąć pomyłki o rok, oznacz cenę startową symbolem $V_0$ – wtedy po $k$ latach jest $V_k = V_0 \cdot q^k$.
 ```
 
 ```derivation

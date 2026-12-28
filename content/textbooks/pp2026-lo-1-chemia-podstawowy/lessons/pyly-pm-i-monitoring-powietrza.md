@@ -12,9 +12,23 @@ keywords: [pył zawieszony, PM10, PM2.5, niska emisja, smog, inwersja termiczna,
 
 ## Czerwony alarm na ekranie telefonu w mroźny wieczór
 
-Jest mroźny, bezwietrzny styczniowy wieczór. Powietrze pachnie dymem z kominów, wokół ulicznych latarni widać gęstą, mleczną poświatę, a aplikacja pogodowa w telefonie wyświetla ostrzeżenie: **„$\text{PM}_{2{,}5}$: $130\ \mu\text{g/m}^3$ – unikaj aktywności na zewnątrz!”**.
+Jest mroźny, bezwietrzny styczniowy wieczór. Powietrze pachnie dymem z domowych kominów, wokół ulicznych latarni widać gęstą, mleczną poświatę, a aplikacja pogodowa w telefonie ostrzega przed bardzo wysokim zapyleniem i radzi unikać wysiłku na zewnątrz. Na ekranie pojawiają się komunikaty z tajemniczymi skrótami $\text{PM}_{10}$ oraz $\text{PM}_{2{,}5}$ i wartościami w mikrogramach na metr sześcienny ($\mu\text{g/m}^3$).
 
-Co właściwie oznaczają tajemnicze symbole **$\text{PM}_{10}$** i **$\text{PM}_{2{,}5}$**? Dlaczego w tym samym mieście w ciepły, wietrzny wtorek czujniki pokazują zielone światło, a w bezwietrzną, mroźną sobotę biją na alarm? W tej lekcji najpierw poznasz chemię i fizykę pyłów zawieszonych, a potem przejdziesz do **dwóch praktycznych projektów badawczych**, w których samodzielnie przeanalizujesz prawdziwe dane ze swojej okolicy i ze światowych obserwatoriów klimatycznych!
+Zrozumienie, czym są drobne pyły zawieszone i dlaczego pogoda potrafi gwałtownie zmieniać ich stężenie, pozwala chronić zdrowie płuc i układu krążenia oraz świadomie oceniać raporty środowiskowe. Wiedza z tej lekcji przygotuje Cię do dwóch praktycznych projektów: lokalnego monitoringu jakości powietrza oraz krytycznej analizy danych klimatycznych.
+
+```recap
+title: 'Zanim zaczniesz – przypomnij sobie podstawy'
+prompt: 'Ta lekcja rozwija wiedzę o składzie atmosfery i emisjach zanieczyszczeń. Otwórz wybraną kartę, jeśli chcesz przypomnieć sobie wcześniejsze zagadnienia.'
+tabs:
+  - label: 'Składniki powietrza i źródła zanieczyszczeń'
+    text: 'Powietrze to mieszanina gazów głównych ($\text{N}_2$, $\text{O}_2$, $\text{Ar}$, $\text{CO}_2$) oraz zmiennych domieszek. Źródła zanieczyszczeń dzielimy na naturalne oraz antropogeniczne (wywołane przez człowieka).'
+    link: /lekcja/pp2026-lo-1-chemia-podstawowy/sklad-powietrza-i-konfiguracje
+    linkLabel: 'Wróć do lekcji o składzie powietrza'
+  - label: 'Emisja CO₂, SO₂ i NOₓ w środowisku'
+    text: 'Spalanie paliw kopalnych i transport uwalniają tlenki kwasowe ($\text{CO}_2$, $\text{SO}_2$, $\text{NO}_x$), które wywołują kwaśne opady i zakwaszanie oceanów.'
+    link: /lekcja/pp2026-lo-1-chemia-podstawowy/kwasne-opady-i-zakwaszanie-oceanow
+    linkLabel: 'Wróć do lekcji o kwaśnych opadach'
+```
 
 ## Pyły zawieszone: źródła naturalne kontra antropogeniczne
 
@@ -40,6 +54,15 @@ text: 'Określenie **niska emisja** pochodzi od **niskiej wysokości kominów** 
 ```
 
 ## PM10 i PM2,5: dlaczego rozmiar cząstki decyduje o naszym zdrowiu?
+
+Do mierzenia niezwykle małych drobin pyłu milimetr jest jednostką zbyt dużą. Naukowcy używają więc **mikrometra ($\mu\text{m}$)**, czyli jednej tysięcznej milimetra ($1\ \mu\text{m} = 10^{-6}\ \text{m}$). Dla porównania ludzki włos ma grubość około $50$–$70\ \mu\text{m}$.
+
+Liczby w zapisach **$\text{PM}_{10}$** i **$\text{PM}_{2{,}5}$** **nie oznaczają** składu chemicznego ani stężenia pyłu w powietrzu. Informują one wyłącznie o **maksymalnej średnicy aerodynamicznej** (czyli skutecznym rozmiarze w locie) cząstek wyrażonym w mikrometrach:
+
+- **$\text{PM}_{10}$** – pył zawieszony złożony z cząstek o średnicy **nie większej niż $10\ \mu\text{m}$** ($\le 10\ \mu\text{m}$). Grubsze z nich zatrzymują się w nosie, gardle i oskrzelach, wywołując kaszel, podrażnienie oraz zaostrzenie astmy.
+- **$\text{PM}_{2{,}5}$** – najdrobniejsza frakcja pyłu o średnicy **nie większej niż $2{,}5\ \mu\text{m}$** ($\le 2{,}5\ \mu\text{m}$). Każda cząstka $\text{PM}_{2{,}5}$ należy więc również do kategorii $\text{PM}_{10}$.
+
+Cząstki $\text{PM}_{2{,}5}$ omijają naturalne filtry w nosie i oskrzelach, docierają głęboko do **pęcherzyków płucnych**, a stamtąd mogą przenikać do **krwiobiegu**. Zwiększają ryzyko chorób płuc, zawałów serca i udarów, a na swojej powierzchni przenoszą toksyczne metale ciężkie i związki rakotwórcze. Zobacz te różnice skali w poniższym modelu:
 
 ```scene
 model: chemia/pyly-pm
@@ -87,14 +110,7 @@ parts:
     text: 'Uproszczony obraz: im mniejsza cząstka, tym głębiej wnika. Najdrobniejsze docierają aż do pęcherzyków płucnych, a stamtąd mogą trafić do krwi.'
 ```
 
-Liczby w zapisach **$\text{PM}_{10}$** oraz **$\text{PM}_{2{,}5}$** nie mówią o składzie chemicznym ani o stężeniu pyłu – informują o jego **maksymalnej wielkości**, mierzonej w **mikrometrach ($\mu\text{m}$)**, gdzie $1\ \mu\text{m} = 10^{-6}\ \text{m}$ (jedna tysięczna milimetra):
-
-- **$\text{PM}_{10}$** – pył zawieszony złożony z cząstek o średnicy aerodynamicznej **nie większej niż $10\ \mu\text{m}$** ($\le 10\ \mu\text{m}$).
-  - Większość grubszych cząstek tej frakcji zatrzymuje się w nosie, gardle i górnych drogach oddechowych oraz oskrzelach. Wywołuje podrażnienie gardła, kaszel, stany zapalne oskrzeli i nasila objawy astmy.
-- **$\text{PM}_{2{,}5}$** – drobna frakcja pyłu zawieszonego o średnicy aerodynamicznej **nie większej niż $2{,}5\ \mu\text{m}$** ($\le 2{,}5\ \mu\text{m}$).
-  - Uwaga: wszystkie cząstki $\text{PM}_{2{,}5}$ mieszczą się także w kategorii $\text{PM}_{10}$! Są tak niewyobrażalnie drobne, że omijają naturalne filtry w nosie i oskrzelach, docierają głęboko do **pęcherzyków płucnych**, a stamtąd mogą przenikać wprost do **krwiobiegu**. Zwiększają ryzyko chorób płuc, zawałów serca, udarów oraz przenoszą na swojej powierzchni toksyczne metale ciężkie i związki rakotwórcze.
-
-Aby wyobrazić sobie tę skalę, porównaj cząstki pyłów z grubością ludzkiego włosa (50–70 μm):
+Aby jeszcze lepiej utrwalić tę skalę, porównaj grubość cząstek pyłów z ludzkim włosem na prostym schemacie:
 
 ```text
   Ludzki wlos (ok. 60 um):      [============================================================]
@@ -105,17 +121,19 @@ Aby wyobrazić sobie tę skalę, porównaj cząstki pyłów z grubością ludzki
 
 ### Jak skutecznie ograniczać emisję pyłów antropogenicznych?
 
-Walka ze smogiem pyłowym nie wymaga magii, lecz konsekwentnego łączenia działań w trzech skalach:
+Walka ze smogiem pyłowym wymaga konsekwentnego łączenia działań w trzech skalach:
 
-- **W skali domu i szkoły:** wymiana starych pieców bezklasowych („kopciuchów”) na pompy ciepła, ciepło sieciowe lub nowoczesne niskoemisyjne źródła, **termomodernizacja** budynków (dobrze ocieplony dom spala znacznie mniej paliwa!), bezwzględny zakaz spalania odpadów, plastiku i wilgotnego drewna.
-- **W skali miasta i transportu:** rozwój szybkiego transportu zbiorowego i tras rowerowych, strefy czystego transportu, regularne czyszczenie ulic na mokro (ogranicza ponowne wzbijanie pyłu przez koła aut), sadzenie pasów zieleni miejskiej.
-- **W skali przemysłu:** montaż i rygorystyczny nadzór nad **elektrofiltrami**, filtrami workowymi i odpylaczami cyklonowymi w elektrowniach oraz fabrykach, a także zraszanie hałd i placów budowy.
+- **W skali domu i szkoły:** wymiana starych pieców bezklasowych („kopciuchów”) na pompy ciepła, ciepło sieciowe lub nowoczesne niskoemisyjne źródła. Równie ważna jest **termomodernizacja** (ocieplenie budynku zmniejszające zużycie paliwa) oraz bezwzględny zakaz spalania odpadów, plastiku i mokrego drewna.
+- **W skali miasta i transportu:** rozwój sprawnego transportu zbiorowego i tras rowerowych, strefy czystego transportu, regularne czyszczenie ulic na mokro (ogranicza wtórne wzbijanie kurzu przez koła aut) oraz sadzenie pasów zieleni miejskiej.
+- **W skali przemysłu:** stosowanie i kontrola **elektrofiltrów** (urządzeń wyłapujących cząstki pyłu ze spalin za pomocą pola elektrycznego), filtrów workowych i odpylaczy cyklonowych, a także zraszanie hałd i placów budowy.
 
 ---
 
 ## Projekt badawczy 1: Lokalny monitoring jakości powietrza
 
-Czas zamienić teorię w prawdziwe badanie terenowe! W pierwszym projekcie badawczym zbadasz jakość powietrza w swojej miejscowości lub regionie przez wybrany okres (najlepiej **7–14 dni**) i sprawdzisz, jak stężenie pyłów koreluje z pogodą oraz porą dnia.
+Czas zamienić teorię w badanie terenowe. W pierwszym projekcie zbadasz jakość powietrza w swojej miejscowości przez wybrany okres (najlepiej **7–14 dni**) i sprawdzisz **korelację** między zapyleniem a pogodą. **Korelacja** oznacza współwystępowanie zmian dwóch wielkości (np. spadek prędkości wiatru i wzrost stężenia pyłu), choć sama w sobie nie dowodzi jeszcze, że jedna wielkość bezpośrednio powoduje drugą.
+
+Jednym z kluczowych zjawisk pogodowych wzmacniających smog jest **inwersja termiczna**. Zazwyczaj powietrze przy ziemi jest cieplejsze niż wyżej, więc swobodnie unosi się i rozprasza dym. Podczas inwersji ten układ się odwraca: ciężkie, zimne powietrze zalega w dolinie przy ziemi, a leżąca nad nim cieplejsza warstwa działa jak pokrywka blokująca pionowe mieszanie i więzi dym tuż nad dachami.
 
 ```steps
 title: Plan realizacji projektu 1 krok po kroku
@@ -241,7 +259,7 @@ Twoim zadaniem jest wyszukanie, przetworzenie i zinterpretowanie danych historyc
 1. jak zmieniała się antropogeniczna emisja i stężenie **$\text{CO}_2$** w atmosferze (wyrażane w **ppm** – liczbie cząsteczek $\text{CO}_2$ na milion cząsteczek powietrza),
 2. jak zmieniały się wybrane **wskaźniki klimatu**: średnia temperatura powierzchni Ziemi, temperatura wód oceanicznych albo zasięg i grubość pokrywy lodowej (lodowców górskich i lodu morskiego w Arktyce).
 
-Zanim sięgniesz po dane, przypomnij sobie na modelu z fizyki, dlaczego więcej $\text{CO}_2$ oznacza cieplejszy klimat.
+Zanim sięgniesz po dane, przypomnij sobie mechanizm **efektu cieplarnianego**. Powierzchnia Ziemi nagrzewa się od Słońca i oddaje energię w postaci niewidzialnego promieniowania podczerwonego. Gazy cieplarniane (takie jak para wodna i $\text{CO}_2$) pochłaniają część tej podczerwieni i odsyłają ją z powrotem ku Ziemi – im więcej $\text{CO}_2$ w atmosferze, tym cieplejsza ustala się równowaga klimatyczna.
 
 ```scene
 model: fizyka/efekt-cieplarniany
@@ -301,9 +319,9 @@ parts:
     text: 'Różnica między energią przychodzącą od Słońca a uciekającą w kosmos. Dodatni bilans – planeta się ogrzewa.'
 ```
 
-Skąd naukowcy znają stężenie $\text{CO}_2$ sprzed stu, a nawet kilkuset tysięcy lat? Z dwóch uzupełniających się metod:
-- **Od 1958 roku – bezpośrednie pomiary instrumentalne (krzywa Keelinga):** amerykański chemik Charles David Keeling rozpoczął precyzyjne pomiary $\text{CO}_2$ w obserwatorium na wulkanie **Mauna Loa na Hawajach**, z dala od fabryk i wielkich miast. Wykres pokazuje zarówno nieprzerwany trend wzrostowy (z ok. $315\ \text{ppm}$ w 1958 r. do ponad $420\ \text{ppm}$ obecnie), jak i regularne coroczne „ząbki piły” (latem na półkuli północnej rośliny intensywnie pochłaniają $\text{CO}_2$ w fotosyntezie, a zimą oddychanie i rozkład materii podnoszą jego stężenie!).
-- **Wcześniejsze tysiąclecia – rdzenie lodowe z Antarktydy i Grenlandii:** kiedy pada śnieg i zamienia się w gruby lądolód, w lodzie zamykają się maleńkie pęcherzyki powietrza z danej epoki. Wiercąc kilkukilometrowe rdzenie lodowe, chemicy mierzą skład powietrza aż **$800\ 000$ lat wstecz**! Przed rewolucją przemysłową stężenie $\text{CO}_2$ przez tysiące lat utrzymywało się na stabilnym poziomie około **$280\ \text{ppm}$**.
+Skąd naukowcy znają stężenie $\text{CO}_2$ sprzed stu, a nawet kilkuset tysięcy lat? Korzystają z dwóch uzupełniających się metod. **Krzywa Keelinga** to wykres ciągłych, bezpośrednich pomiarów stężenia $\text{CO}_2$ prowadzonych od 1958 roku w obserwatorium na wulkanie **Mauna Loa na Hawajach** (z dala od fabryk i wielkich miast). Wykres pokazuje długofalowy wzrost (z ok. $315\ \text{ppm}$ w 1958 r. do ponad $420\ \text{ppm}$ obecnie) oraz coroczne wahania sezonowe wywołane fotosyntezą roślin na półkuli północnej.
+
+Starsze epoki badamy dzięki **rdzeniom lodowym** – długim walcom lodu wywierconym z lądolodów Antarktydy i Grenlandii. Zamarzający śnieg zamyka w sobie maleńkie pęcherzyki dawnego powietrza, więc analiza takiego lodu pozwala odtworzyć skład atmosfery aż **$800\ 000$ lat wstecz**. Przed rewolucją przemysłową stężenie $\text{CO}_2$ utrzymywało się przez tysiące lat w okolicach **$280\ \text{ppm}$**.
 
 ```timeline
 title: Kluczowe punkty w historii danych o CO₂ i klimacie

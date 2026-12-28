@@ -12,23 +12,63 @@ keywords: [funkcja, argument, wartość funkcji, dziedzina, zbiór wartości, mi
 
 ## Funkcja to nie tajemniczy wzór, lecz zależność
 
-```callout
-kind: wskazowka
-title: Dziwny zapis $f(x)$, przedziały albo znak $\in$? Zajrzyj do podstaw!
-text: 'W lekcjach o funkcjach regularnie pojawiają się zapisy typu $f(x)$, $\langle 0; 8 \rangle$ i $x \in (3; +\infty)$. Jeśli nie masz pewności, co znaczą te symbole, albo chcesz szybko odświeżyć kolejność działań, kliknij dowolne podkreślone kropkami pojęcie albo otwórz na chwilę [Dziwne znaki i litery we wzorach](/lekcja/pp2026-lo-1-matematyka-podstawowy/podstawy-znaki-i-wzory).'
+Spójrz na wykres temperatury powietrza w ciągu doby w aplikacji pogodowej. Każdej godzinie w ciągu dnia odpowiada dokładnie jedna temperatura. Podobnie każdemu zużytemu gigabajtowi danych odpowiada konkretna kwota na rachunku, a każdej sekundzie lotu rakiety – określona wysokość nad ziemią.
+
+Takie jednoznaczne zależności pozwalają przewidywać koszty, analizować trendy w nauce i finansach oraz opisywać niemal każde zjawisko w fizyce. Matematycy nazywają je **funkcjami**. **Funkcja** jest regułą, która każdemu dozwolonemu wejściu (**argumentowi** $x$) przyporządkowuje **dokładnie jeden** wynik (**wartość funkcji** $f(x)$ albo $y$). Nie musi być zapisana wzorem – bywa tabelą albo wykresem – ale jednemu argumentowi nie wolno przypisać dwóch różnych wyników.
+
+```recap
+title: Zanim zaczniesz – trzy rzeczy przydatne przy funkcjach
+prompt: W lekcjach o funkcjach regularnie pojawiają się zapisy $f(x)$, przedziały typu $\langle 0; 8 \rangle$ oraz podstawianie liczb. Otwórz kartę, jeśli chcesz je odświeżyć.
+tabs:
+  - label: Zapis f(x) i symbole
+    text: 'Zapis $f(x)$ to **nie** mnożenie $f$ razy $x$, lecz „wartość funkcji $f$ dla argumentu $x$”. Symbol $\in$ oznacza „należy do”, a $\neq$ – „jest różne od”.'
+    link: /lekcja/pp2026-lo-1-matematyka-podstawowy/podstawy-znaki-i-wzory
+    linkLabel: Otwórz słownik znaków matematycznych
+  - label: Przedziały liczbowe
+    text: 'Przedział domknięty $\langle a; b \rangle$ zawiera oba krańce ($a \le x \le b$), a otwarty $(a; b)$ – nie zawiera krańców ($a < x < b$). Przy nieskończoności ($+\infty, -\infty$) nawias jest zawsze okrągły.'
+    link: /lekcja/pp2026-lo-1-matematyka-podstawowy/t-i-5
+    linkLabel: Wróć do przedziałów liczbowych
+  - label: Kolejność działań i podstawianie
+    text: 'Gdy obliczasz wartość funkcji ze wzoru, podstawiasz liczbę w miejsce $x$ i liczysz zgodnie z kolejnością działań: nawiasy, potęgi, mnożenie i dzielenie, na końcu dodawanie i odejmowanie.'
+    link: /lekcja/pp2026-lo-1-matematyka-podstawowy/podstawy-nawiasy-i-kolejnosc
+    linkLabel: Wróć do nawiasów i kolejności działań
 ```
 
-Spójrz na wykres temperatury powietrza w ciągu doby w aplikacji pogodowej. Każdej godzinie w ciągu dnia odpowiada dokładnie jedna temperatura. Podobnie każdemu zużytemu gigabajtowi danych odpowiada konkretna kwota na rachunku, a każdej sekundzie lotu rakiety odpowiada określona wysokość nad ziemią.
+Zależności najczęściej rysujemy w **układzie współrzędnych**, czyli na dwóch prostopadłych osiach liczbowych: poziomej osi $x$ i pionowej osi $y$. Położenie każdego punktu zapisujemy parą liczb – jego **współrzędnymi** $(x, y)$, gdzie pierwsza liczba to położenie w poziomie, a druga to wysokość.
 
-Właśnie takie jednoznaczne zależności matematycy nazywają **funkcjami**. Funkcja jest regułą, która każdemu dozwolonemu wejściu (nazywanemu **argumentem** $x$) przyporządkowuje **dokładnie jeden** wynik (nazywany **wartością funkcji** $f(x)$ albo $y$).
-
-Zauważ, jak łatwo sprawdzić, czy dana krzywa w układzie współrzędnych jest wykresem funkcji: każda pionowa prosta może przeciąć wykres funkcji co najwyżej w **jednym** punkcie. Okrąg nie jest wykresem funkcji, ponieważ jednemu argumentowi $x$ odpowiadałyby na nim dwa różne punkty (u góry i u dołu).
+Łatwo sprawdzić, czy narysowana krzywa jest wykresem funkcji: każda pionowa prosta może ją przeciąć co najwyżej w **jednym** punkcie. Okrąg nie jest wykresem funkcji, ponieważ jednemu argumentowi $x$ odpowiadałyby na nim dwa różne punkty (u góry i u dołu).
 
 ## Jak czytać wykres funkcji jak mapę?
 
 Gdy patrzysz na wykres funkcji, nie zgaduj. Każdy z sześciu podstawowych elementów czyta się zawsze z konkretnej osi: albo z **poziomej osi $x$** (oś argumentów), albo z **pionowej osi $y$** (oś wartości).
 
-Najpierw zobacz wszystkie sześć odczytów na jednym wykresie temperatury z początku lekcji – potem te same zasady przeczytasz słowami.
+Najpierw poznaj znaczenie wszystkich sześciu pojęć, a zaraz potem sprawdź je na żywym wykresie temperatury z początku lekcji.
+
+```steps
+title: Sześć rzeczy, które odczytasz z każdego wykresu
+steps:
+  - icon: ↔️
+    title: Dziedzina ($D$) – czytamy z osi $x$
+    text: To zbiór wszystkich argumentów $x$, dla których funkcja istnieje. Wyobraź sobie, że z góry i z dołu świecą lampy rzucające cień wykresu na poziomą oś $x$ – ten cień to **dziedzina**.
+  - icon: ↕️
+    title: Zbiór wartości ($ZW$) – czytamy z osi $y$
+    text: To zbiór wszystkich wysokości $y$, jakie osiąga wykres. Tym razem rzucamy cień wykresu w bok, na pionową oś $y$ – ten cień to **zbiór wartości**.
+  - icon: 🎯
+    title: Miejsca zerowe – punkty przecięcia z osią $x$
+    text: 'To argumenty $x$, dla których wartość funkcji wynosi zero: $f(x) = 0$. Ważny szczegół: **miejscem zerowym jest sama liczba $x$** (np. $x = 3$), a **nie** cały punkt $(3, 0)$.'
+  - icon: 📈
+    title: Monotoniczność – czytamy zawsze od lewej do prawej
+    text: '**Monotoniczność** mówi, czy wykres idzie w górę, w dół, czy poziomo, gdy przesuwasz wzrok z lewej na prawo (wraz ze wzrostem $x$). W górę to funkcja **rosnąca**, w dół – **malejąca**, poziomo – **stała**. Przedziały podajemy z osi $x$.'
+  - icon: ➕
+    title: Znak funkcji ($f(x) > 0$ lub $f(x) < 0$)
+    text: Funkcja ma wartości dodatnie ($f(x) > 0$) dla tych argumentów $x$, dla których wykres leży **nad osią $x$**. Wartości ujemne ($f(x) < 0$) ma tam, gdzie wykres leży **pod osią $x$**.
+  - icon: 🏔️
+    title: Wartość największa i najmniejsza
+    text: 'Na **przedziale domkniętym** (czyli razem z jego krańcami, np. $\langle 0; 24 \rangle$) szukasz najwyższego szczytu i najniższej doliny. Sama wartość to współrzędna $y$, a pytanie „dla jakiego argumentu?” dotyczy współrzędnej $x$.'
+done: Mapa wykresu jest jasna!
+```
+
+Sprawdź teraz wszystkie sześć odczytów na jednym wykresie temperatury w ciągu doby:
 
 ```scene
 model: matematyka/wykres-funkcji
@@ -112,30 +152,6 @@ parts:
     text: 'Najwyższy szczyt i najniższa dolina. Wartości ($8$ i $-2$) czytamy z osi $y$, a argumenty ($15$ i $6$) – z osi $x$.'
 ```
 
-```steps
-title: Sześć rzeczy, które odczytasz z każdego wykresu
-steps:
-  - icon: ↔️
-    title: Dziedzina ($D$) – czytamy z osi $x$
-    text: To zbiór wszystkich argumentów $x$, dla których funkcja w ogóle istnieje. Wyobraź sobie, że z góry i z dołu świecą lampy rzucające cień całego wykresu na poziomą oś $x$. Ten cień to właśnie dziedzina.
-  - icon: ↕️
-    title: Zbiór wartości ($ZW$) – czytamy z osi $y$
-    text: To zbiór wszystkich wysokości $y$, jakie osiąga wykres. Tym razem rzucamy cień wykresu w bok, na pionową oś $y$.
-  - icon: 🎯
-    title: Miejsca zerowe – punkty przecięcia z osią $x$
-    text: 'To takie argumenty $x$, dla których wartość funkcji wynosi zero: $f(x) = 0$. Zwróć uwagę na bardzo ważny szczegół: **miejscem zerowym jest sama liczba $x$** (na przykład $x = 3$), a nie cały punkt $(3, 0)$.'
-  - icon: 📈
-    title: Monotoniczność – czytamy zawsze od lewej do prawej
-    text: Idziesz po wykresie z lewej strony na prawo (tak jak rośnie $x$). Jeśli wykres wznosi się w górę, funkcja jest **rosnąca**; jeśli opada w dół, funkcja jest **malejąca**; jeśli biegnie poziomo, funkcja jest **stała**. Przedziały monotoniczności podajemy zawsze jako przedziały na osi $x$.
-  - icon: ➕
-    title: Znak funkcji ($f(x) > 0$ lub $f(x) < 0$)
-    text: Funkcja przyjmuje wartości dodatnie ($f(x) > 0$) dla tych argumentów $x$, dla których wykres leży **nad osią $x$**. Wartości ujemne ($f(x) < 0$) przyjmuje tam, gdzie wykres leży **pod osią $x$**.
-  - icon: 🏔️
-    title: Wartość największa i najmniejsza
-    text: Na przedziale domkniętym szukasz najwyższego szczytu i najniższej doliny wykresu. Sama wartość największa to współrzędna $y$ tego szczytu, a pytanie „dla jakiego argumentu jest przyjmowana?” dotyczy jego współrzędnej $x$.
-done: Mapa wykresu jest jasna!
-```
-
 ```callout
 kind: zapamietaj
 title: Złota zasada dwóch osi
@@ -150,13 +166,11 @@ $$
 f(x) = ax + b
 $$
 
-Wykresem każdej funkcji liniowej jest **linia prosta**, a obie liczby we wzorze ($a$ oraz $b$) mają konkretne, namacalne znaczenie:
+Wykresem każdej funkcji liniowej jest **linia prosta**. Stałe liczby we wzorze nazywamy **współczynnikami** – obie liczby ($a$ oraz $b$) mają konkretne znaczenie:
 
-- **Współczynnik kierunkowy $a$** mówi, **o ile zmienia się wartość funkcji, gdy argument $x$ wzrośnie o $1$**. To po prostu tempo zmiany i nachylenie prostej:
-  - gdy $a > 0$, prosta wznosi się w górę (funkcja jest **rosnąca**),
-  - gdy $a < 0$, prosta opada w dół (funkcja jest **malejąca**),
-  - gdy $a = 0$, prosta jest pozioma (funkcja jest **stała**, $f(x) = b$).
-- **Wyraz wolny $b$** to wartość początkowa dla $x = 0$, ponieważ po podstawieniu $x = 0$ składnik $a \cdot 0$ znika i zostaje $f(0) = b$. Na wykresie jest to dokładnie punkt przecięcia prostej z pionową osią $y$: punkt $(0, b)$.
+- **Współczynnik kierunkowy $a$** (liczba przy $x$) mówi, **o ile zmienia się wartość funkcji, gdy argument $x$ wzrośnie o $1$**. Określa tempo zmiany i nachylenie prostej: gdy $a > 0$, funkcja jest **rosnąca**; gdy $a < 0$, jest **malejąca**; gdy $a = 0$, jest **stała** ($f(x) = b$).
+
+- **Wyraz wolny $b$** (liczba bez $x$) to wartość początkowa dla $x = 0$, bo $f(0) = a \cdot 0 + b = b$. Na wykresie wskazuje punkt przecięcia prostej z pionową osią $y$: punkt $(0, b)$.
 
 ```scene
 model: matematyka/wykres-funkcji
@@ -223,7 +237,7 @@ $$
 K(x) = 0{,}8x + 4
 $$
 
-Od razu widać bez rysowania, co znaczą obie liczby: $b = 4$ to koszt na samym starcie (w minucie $x = 0$), a $a = 0{,}8$ oznacza, że każda kolejna minuta podnosi rachunek o $0{,}80\text{ zł}$.
+Od razu widać znaczenie obu liczb bez rysowania. Wyraz wolny $b = 4$ to koszt na starcie (w minucie $x = 0$), a współczynnik $a = 0{,}8$ mówi, że każda minuta podnosi rachunek o $0{,}80\text{ zł}$.
 
 ```callout
 kind: wskazowka
@@ -388,6 +402,7 @@ questions:
 ## Podsumowanie
 
 - **Funkcja** przyporządkowuje każdemu argumentowi $x$ z dziedziny **dokładnie jedną** wartość $f(x)$.
-- Z poziomej osi $x$ odczytujemy dziedzinę, miejsca zerowe oraz przedziały monotoniczności i znaków; z pionowej osi $y$ odczytujemy zbiór wartości oraz wartości największą i najmniejszą.
-- **Funkcja liniowa** $f(x) = ax + b$ opisuje zależność o stałym tempie zmiany: współczynnik $a$ wyznacza nachylenie i monotoniczność prostej, a wyraz wolny $b$ wskazuje punkt przecięcia z osią $y$.
+- Z poziomej osi $x$ odczytujemy dziedzinę, miejsca zerowe, monotoniczność i znak funkcji; z pionowej osi $y$ – zbiór wartości oraz wartość największą i najmniejszą.
+
+- **Funkcja liniowa** $f(x) = ax + b$ opisuje stałe tempo zmiany: współczynnik $a$ wyznacza nachylenie i monotoniczność prostej, a wyraz wolny $b$ – punkt przecięcia z osią $y$.
 - Wykres funkcji liniowej przecina oś $x$ w miejscu zerowym $x_0 = -\frac{b}{a}$ (dla $a \neq 0$).

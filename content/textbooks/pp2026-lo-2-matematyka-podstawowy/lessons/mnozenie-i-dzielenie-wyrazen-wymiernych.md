@@ -13,20 +13,36 @@ keywords: [wyrażenie wymierne, dziedzina, skracanie, rozkład na czynniki, mno�
 
 ## Ile razy dłużej?
 
-Ola i Kuba pokonują tę samą trasę $12\ \text{km}$. Ola jedzie rowerem ze średnią prędkością $v\ \text{km/h}$, a Kuba hulajnogą – o $5\ \text{km/h}$ wolniej. Czas to droga podzielona przez prędkość, więc Ola jedzie $\frac{12}{v}$ godziny, a Kuba $\frac{12}{v - 5}$ godziny.
+Ola i Kuba pokonują tę samą trasę o długości $12\ \text{km}$. Ola jedzie rowerem ze średnią prędkością $v\ \text{km/h}$, a Kuba hulajnogą – o $5\ \text{km/h}$ wolniej. Czas jazdy to droga podzielona przez prędkość, więc Ola jedzie $\frac{12}{v}$ godziny, a Kuba $\frac{12}{v - 5}$ godziny.
 
-Ile razy dłużej jedzie Kuba? Trzeba podzielić jeden czas przez drugi:
+Aby obliczyć, ile razy dłużej jedzie Kuba, trzeba podzielić jeden czas przez drugi:
 
 $$
 \frac{12}{v - 5} : \frac{12}{v}
 $$
 
-To dzielenie ułamków, w których zamiast samych liczb są wyrażenia z literą. Na tej lekcji nauczysz się je mnożyć i dzielić – tak samo jak zwykłe ułamki, z jedną dodatkową ostrożnością.
+Podobne ułamki ze zmienną w mianowniku pojawiają się w fizyce i technice przy porównywaniu czasów przejazdu, stężeń roztworów albo oporu w obwodach elektrycznych. Na tej lekcji nauczysz się skracać, mnożyć i dzielić takie wyrażenia – według tych samych zasad co zwykłe ułamki, ale z pełną kontrolą nad zakazem dzielenia przez zero.
 
-```callout
-kind: wskazowka
-title: Na czym się opieramy
-text: 'Kluczem jest rozkład na czynniki: wyłączanie wspólnego czynnika przed nawias i wzory skróconego mnożenia. Przypomnisz je sobie w lekcjach [Wzory skróconego mnożenia](/lekcja/pp2026-lo-1-matematyka-podstawowy/t-ii-4) i [Równania wielomianowe w postaci iloczynowej](/lekcja/pp2026-lo-2-matematyka-podstawowy/rownania-wielomianowe-w-postaci-iloczynowej).'
+```recap
+title: Zanim zaczniesz – szybkie przypomnienie
+prompt: Skracanie i działania na wyrażeniach wymiernych opierają się na rozkładzie wielomianów na czynniki. Jeśli potrzebujesz odświeżyć te techniki, otwórz wybraną zakładkę.
+tabs:
+  - label: Wzory skróconego mnożenia
+    text: 'Najczęściej przydają się różnica kwadratów $a^2 - b^2 = (a - b)(a + b)$ oraz kwadrat sumy i różnicy: $(a \pm b)^2 = a^2 \pm 2ab + b^2$.'
+    link: /lekcja/pp2026-lo-1-matematyka-podstawowy/t-ii-4
+    linkLabel: Wróć do wzorów skróconego mnożenia (klasa I)
+  - label: Wyłączanie przed nawias
+    text: 'Gdy wszystkie wyrazy sumy mają wspólny czynnik, można go wyłączyć przed nawias, np. $x^2 + 3x = x(x + 3)$.'
+    link: /lekcja/pp2026-lo-1-matematyka-podstawowy/t-ii-1
+    linkLabel: Wróć do wyrażeń algebraicznych (klasa I)
+  - label: Działania na wielomianach
+    text: 'Wielomian to skończona suma jednomianów o wykładnikach naturalnych. Znajomość ich dodawania i mnożenia ułatwia sprawne przekształcanie liczników i mianowników.'
+    link: /lekcja/pp2026-lo-2-matematyka-podstawowy/dzialania-na-wielomianach
+    linkLabel: Wróć do działań na wielomianach
+  - label: Równania w postaci iloczynowej
+    text: 'Iloczyn czynników jest równy zeru dokładnie wtedy, gdy co najmniej jeden czynnik jest równy zeru. Ta zasada służy do szybkiego wyznaczania liczb wykluczonych z dziedziny.'
+    link: /lekcja/pp2026-lo-2-matematyka-podstawowy/rownania-wielomianowe-w-postaci-iloczynowej
+    linkLabel: Wróć do równań wielomianowych
 ```
 
 ## Najpierw zwykłe ułamki
@@ -45,26 +61,28 @@ Skracanie działa, bo licznik i mianownik dzielimy przez tę samą liczbę róż
 kind: definicja
 title: Wyrażenie wymierne
 text: |
-  **Wyrażenie wymierne** to iloraz dwóch wielomianów $\frac{P(x)}{Q(x)}$, w którym mianownik $Q(x)$ nie jest wielomianem zerowym.
+  **Wyrażenie wymierne** to **iloraz** (wynik dzielenia) dwóch wielomianów $\frac{P(x)}{Q(x)}$, gdzie **licznik** $P(x)$ stoi nad kreską ułamkową, a **mianownik** $Q(x)$ pod kreską i nie jest **wielomianem zerowym** (czyli nie jest stale równy $0$).
 
-  **Dziedzina** wyrażenia wymiernego to zbiór tych liczb rzeczywistych $x$, dla których mianownik jest różny od zera: $Q(x) \neq 0$.
+  **Dziedzina** wyrażenia wymiernego to zbiór wszystkich liczb rzeczywistych $x$, dla których mianownik jest różny od zera: $Q(x) \neq 0$. Licznik może być równy zeru – zakaz dotyczy wyłącznie mianownika.
 ```
 
-Na przykład w wyrażeniu $\frac{x + 3}{x^2 - 9}$ mianownik to $x^2 - 9 = (x - 3)(x + 3)$. Zeruje się dla $x = 3$ i $x = -3$, więc dziedzina to $D = \mathbb{R} \setminus \{-3, 3\}$. Dla tych dwóch liczb wyrażenie nie ma wartości – nie wolno dzielić przez zero.
+Na przykład w wyrażeniu $\frac{x + 3}{x^2 - 9}$ mianownik rozkładamy na iloczyn: $x^2 - 9 = (x - 3)(x + 3)$. Mianownik zeruje się dla $x = 3$ oraz $x = -3$, więc dziedzina to $D = \mathbb{R} \setminus \{-3, 3\}$. Dla tych dwóch liczb wyrażenie nie ma wartości, ponieważ nie wolno dzielić przez zero.
 
 Dziedzinę wyznaczamy **zawsze z wyrażenia wyjściowego**, przed jakimkolwiek skracaniem. Za chwilę zobaczysz dlaczego.
 
 ## Skracamy tylko czynniki
 
+W algebrze kluczowe jest rozróżnienie dwóch pojęć: **składniki** to elementy połączone dodawaniem lub odejmowaniem (np. $x$ i $3$ w sumie $x + 3$), natomiast **czynniki** to elementy połączone mnożeniem (np. $(x - 2)$ i $(x + 2)$ w iloczynie $(x - 2)(x + 2)$). **Rozkład na czynniki** polega na zamianie sumy lub różnicy na iloczyn prostszych wyrażeń.
+
 ```steps
 title: Co wolno skrócić?
 steps:
-  - text: 'Czy w $\frac{x + 3}{x + 5}$ można „skreślić” $x$ i dostać $\frac{3}{5}$? Sprawdź dla $x = 1$: wyrażenie ma wartość $\frac{4}{6} = \frac{2}{3}$, a nie $\frac{3}{5}$.'
+  - text: 'Czy w $\frac{x + 3}{x + 5}$ można skreślić $x$ i dostać $\frac{3}{5}$? Sprawdź dla $x = 1$: wyrażenie ma wartość $\frac{4}{6} = \frac{2}{3}$, a nie $\frac{3}{5}$.'
   - text: 'Skracać wolno tylko wtedy, gdy licznik i mianownik są **iloczynami** ze wspólnym czynnikiem: $\frac{A \cdot C}{B \cdot C} = \frac{A}{B}$ dla $C \neq 0$.'
-  - text: 'W $x + 3$ litera $x$ jest **składnikiem** sumy, a nie czynnikiem. Takiego $x$ skrócić nie można.'
-  - text: 'Dlatego najpierw rozkładamy licznik i mianownik na czynniki: $\frac{x^2 - 4}{x - 2} = \frac{(x - 2)(x + 2)}{x - 2}$. Teraz $(x - 2)$ jest czynnikiem na górze i na dole.'
+  - text: 'W sumie $x + 3$ litera $x$ jest **składnikiem**, a nie czynnikiem. Takiego $x$ skrócić nie można.'
+  - text: 'Dlatego najpierw rozkładamy licznik i mianownik na czynniki: $\frac{x^2 - 4}{x - 2} = \frac{(x - 2)(x + 2)}{x - 2}$. Teraz $(x - 2)$ jest wspólnym czynnikiem w liczniku i w mianowniku.'
   - title: Wniosek
-    text: 'Po skróceniu zostaje $x + 2$ – ale tylko dla $x \neq 2$. Dla $x = 2$ wyrażenie wyjściowe nie istnieje.'
+    text: 'Po skróceniu zostaje $x + 2$ – ale tylko dla $x \neq 2$. Dla $x = 2$ wyrażenie wyjściowe nie istnieje, ponieważ jego mianownik wynosi zero.'
 done: Jasne
 ```
 
@@ -146,17 +164,19 @@ parts:
 result: 'Sprawdzenie dla $x = 2$: wyjściowo $\frac{3}{6} \cdot \frac{24}{3} = 4$, a $2 \cdot 2 \cdot 1 = 4$.'
 ```
 
-Wynik $2x(x - 1)$ zeruje się dla $x = 0$ i $x = 1$. Ale $0$ nie należy do dziedziny – dla $x = 0$ wyrażenie wyjściowe nie istnieje. Zobaczysz to w scenie poniżej: w punkcie $(0, 0)$ wykres ma dziurkę, a nie miejsce zerowe.
+Wynik $2x(x - 1)$ przyjmuje wartość zero dla $x = 0$ oraz $x = 1$ (taką liczbę nazywamy **miejscem zerowym**). Jednak $0$ nie należy do dziedziny – dla $x = 0$ wyrażenie wyjściowe nie istnieje. W scenie poniżej zobaczysz, że w punkcie $(0, 0)$ wykres ma pojedynczy brakujący punkt („dziurkę”), a nie miejsce zerowe.
 
 ## Dzielenie wyrażeń wymiernych
 
-Dzielenie przez ułamek to mnożenie przez jego odwrotność – tak jak $\frac{1}{2} : \frac{3}{4} = \frac{1}{2} \cdot \frac{4}{3}$:
+W ilorazie dwóch ułamków pierwszy z nich to **dzielna**, a drugi to **dzielnik**. Dzielenie przez ułamek zastępujemy mnożeniem przez jego **odwrotność** (czyli ułamek powstały po zamianie licznika z mianownikiem), tak jak w $\frac{1}{2} : \frac{3}{4} = \frac{1}{2} \cdot \frac{4}{3}$:
 
 $$
 \frac{A}{B} : \frac{C}{D} = \frac{A}{B} \cdot \frac{D}{C}
 $$
 
-Tu kryje się pułapka. Po odwróceniu dzielnika jego licznik $C$ trafia do mianownika. Dlatego w dziedzinie muszą być spełnione **trzy** warunki: $B \neq 0$, $D \neq 0$ oraz $C \neq 0$. Ostatni warunek ma też prosty sens: gdy $C = 0$, cały dzielnik $\frac{C}{D}$ jest zerem, a przez zero dzielić nie wolno.
+Tu kryje się ważna pułapka. Po odwróceniu dzielnika jego licznik $C$ trafia do mianownika, więc w dziedzinie muszą być spełnione **trzy** warunki: $B \neq 0$, $D \neq 0$ oraz $C \neq 0$. Trzeci warunek wynika także ze zwykłego zakazu dzielenia przez zero: gdy $C = 0$, cały dzielnik $\frac{C}{D}$ wynosi zero.
+
+Zwróć uwagę na dwa różne zachowania wykresu w liczbach wykluczonych z dziedziny. Gdy czynnik zerujący mianownik skrócił się z licznikiem, na wykresie powstaje pojedyncza **dziurka** (brakujący punkt). Gdy jednak czynnik zostaje w mianowniku również po skróceniu (jak $x$ w wyniku $\frac{x + 2}{x}$), powstaje **asymptota pionowa**. Jest to pionowa prosta, do której wykres zbliża się dowolnie blisko, lecz nigdy jej nie przecina, ponieważ wartości wyrażenia rosną bez ograniczenia.
 
 ```scene
 model: matematyka/fala-wielomianu-krotnosc

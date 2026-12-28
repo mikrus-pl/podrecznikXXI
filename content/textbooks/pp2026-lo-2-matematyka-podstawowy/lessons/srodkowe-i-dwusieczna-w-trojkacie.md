@@ -20,11 +20,13 @@ keywords:
 
 ## Jak wyważyć trójkątną płytę na czubku ołówka?
 
-Wyobraź sobie, że wycinasz z jednakowo grubego kartonu dowolny trójkąt $ABC$ i chcesz utrzymać kartonową płytkę idealnie poziomo na jednym punkcie podparcia – na przykład na czubku pionowego ołówka. Gdzie dokładnie musisz przyłożyć czubek ołówka, aby trójkąt nie przechylił się na żadną ze stron?
+W mechanice, budownictwie, projektowaniu modeli 3D oraz geodezji często trzeba znaleźć punkt podparcia trójkątnego elementu albo dokładnie podzielić kąt i bok działki. W tej lekcji poznasz dwie własności, które pozwalają wyznaczać długości odcinków i pola w dowolnym trójkącie bez mierzenia kątów.
 
-Zacznijmy od prostszego pytania: wzdłuż jakiej prostej linii trzeba oprzeć kartonowy trójkąt na krawędzi linijki, aby lewa i prawa część miały tę samą masę? Skoro karton ma jednakową grubość, dwie części trójkąta mają równą masę wtedy, gdy mają **równe pola**. Połącz wierzchołek $C$ ze środkiem $F$ przeciwległego boku $AB$. Odcinek $CF$ dzieli trójkąt $ABC$ na dwa mniejsze trójkąty: $\triangle AFC$ oraz $\triangle BFC$.
+Wyobraź sobie, że wycinasz z jednakowo grubego kartonu dowolny trójkąt $ABC$ i chcesz utrzymać tę płytkę poziomo na jednym punkcie podparcia – na czubku pionowego ołówka. Gdzie dokładnie trzeba przyłożyć czubek, aby trójkąt nie przechylił się w żadną stronę?
 
-Sprawdź pola obu tych trójkątów: podstawy $AF$ i $BF$ mają równą długość (bo punkt $F$ jest środkiem boku $AB$), a wysokość $h_C$ opuszczona z wierzchołka $C$ na prostą $AB$ jest dokładnie ta sama dla obu trójkątów. Stąd ich pola są równe:
+Zacznijmy od prostszego pytania: wzdłuż jakiej prostej trzeba oprzeć karton na krawędzi linijki, aby lewa i prawa część miały tę samą masę? Skoro karton ma stałą grubość, dwie części mają równą masę wtedy, gdy mają **równe pola**. Połącz wierzchołek $C$ ze środkiem $F$ przeciwległego boku $AB$ – taki odcinek nazywamy **środkową trójkąta** (to **nie** jest wysokość ani dwusieczna, bo w dowolnym trójkącie nie musi być prostopadły do boku ani dzielić kąta na pół).
+
+Odcinek $CF$ dzieli trójkąt $ABC$ na dwa mniejsze trójkąty: $\triangle AFC$ oraz $\triangle BFC$. Podstawy $AF$ i $BF$ mają równą długość, bo punkt $F$ jest środkiem boku $AB$. Wysokość $h_C$ opuszczona z wierzchołka $C$ na prostą $AB$ jest wspólna dla obu trójkątów, więc ich pola są równe:
 
 $$
 P_{\triangle AFC} = \frac{1}{2} \lvert AF \rvert \cdot h_C
@@ -34,7 +36,7 @@ $$
 P_{\triangle BFC} = \frac{1}{2} \lvert BF \rvert \cdot h_C
 $$
 
-Punkt równowagi całego trójkąta musi więc leżeć na odcinku $CF$. Dokładnie to samo rozumowanie dla boków $BC$ i $AC$ pokazuje, że punkt równowagi musi leżeć jednocześnie na wszystkich trzech odcinkach łączących wierzchołki ze środkami przeciwległych boków. Skoro fizyczna płyta ma jeden środek masy, wszystkie trzy takie odcinki muszą przecinać się w jednym wspólnym punkcie!
+Punkt równowagi całego trójkąta musi więc leżeć na środkowej $CF$. To samo rozumowanie dla boków $BC$ i $AC$ pokazuje, że leży on jednocześnie na wszystkich trzech środkowych. Ponieważ jednorodna płyta ma jeden **środek ciężkości** (punkt fizycznej równowagi), wszystkie trzy środkowe przecinają się dokładnie w tym jednym punkcie!
 
 ```scene
 model: matematyka/srodkowe-i-dwusieczna-trojkata
@@ -85,22 +87,28 @@ parts:
     text: 'Długości i pola liczone z bieżącego rysunku.'
 ```
 
-A teraz zmieńmy eksperyment. Wyobraź sobie trójkątny plac $ABC$, którego dwa boki przy narożniku $C$ mają długości $\lvert AC \rvert = 60\ \text{m}$ oraz $\lvert BC \rvert = 90\ \text{m}$, a naprzeciwległy bok ma długość $\lvert AB \rvert = 100\ \text{m}$. Z narożnika $C$ wytyczasz prostą ścieżkę $CD$, która dzieli kąt $\sphericalangle ACB$ dokładnie na pół. Czy ścieżka $CD$ trafi w środek boku $AB$ (czyli po $50\ \text{m}$ od obu narożników)? Nie! Ponieważ bok $BC$ jest dłuższy niż bok $AC$, ścieżka trafia bliżej narożnika $A$ niż narożnika $B$: wyznacza odcinki $\lvert AD \rvert = 40\ \text{m}$ oraz $\lvert BD \rvert = 60\ \text{m}$. Zwróć uwagę na ich stosunek: $40 : 60 = 2 : 3$ – dokładnie taki sam jak stosunek sąsiednich boków $60 : 90 = 2 : 3$. W tej lekcji udowodnimy obie te zadziwiające własności dla każdego trójkąta.
+A teraz zmieńmy eksperyment. Wyobraź sobie trójkątny plac $ABC$, którego dwa boki przy narożniku $C$ mają długości $\lvert AC \rvert = 60\ \text{m}$ oraz $\lvert BC \rvert = 90\ \text{m}$, a naprzeciwległy bok ma długość $\lvert AB \rvert = 100\ \text{m}$. Z narożnika $C$ prowadzisz prostą ścieżkę $CD$, która dzieli kąt $\sphericalangle ACB$ dokładnie na pół – taki odcinek nazywamy **dwusieczną kąta wewnętrznego**.
+
+Czy ścieżka $CD$ trafi w środek boku $AB$ (po $50\ \text{m}$ od obu narożników)? Nie! Ponieważ bok $BC$ jest dłuższy niż bok $AC$, ścieżka trafia bliżej narożnika $A$: wyznacza odcinki $\lvert AD \rvert = 40\ \text{m}$ oraz $\lvert BD \rvert = 60\ \text{m}$.
+
+Zwróć uwagę na ich stosunek: $40 : 60 = 2 : 3$. Jest on dokładnie taki sam jak stosunek sąsiednich boków $60 : 90 = 2 : 3$. W tej lekcji udowodnimy obie te własności dla każdego trójkąta.
 
 ```recap
 title: 'Zanim zaczniesz – przypomnij sobie narzędzia z planimetrii'
-prompt: 'Dzisiejsze dowody opierają się na podobieństwie trójkątów, rachunku kątów i twierdzeniu Talesa. Otwórz wybraną kartę, jeśli chcesz odświeżyć podstawy.'
+prompt: 'Dzisiejsze dowody opierają się na podobieństwie trójkątów, twierdzeniu Talesa oraz rachunku kątów. Otwórz wybraną kartę, jeśli chcesz odświeżyć podstawy.'
 tabs:
   - label: 'Trójkąty podobne (cecha KK)'
     text: 'Dwa trójkąty są podobne, gdy mają dwie pary równych kątów (cecha **kąt–kąt**). W trójkątach podobnych stosunki długości odpowiednich boków leżących naprzeciwko równych kątów są sobie równe.'
     link: /lekcja/pp2026-lo-1-matematyka-podstawowy/t-iv-1
     linkLabel: 'Otwórz lekcję o trójkątach podobnych'
+  - label: 'Twierdzenie Talesa i proste równoległe'
+    text: 'Proste równoległe przecinające ramiona kąta wycinają na nich odcinki proporcjonalne. I odwrotnie: równe stosunki odcinków na ramionach kąta wymuszają równoległość prostych. Prosta przecinająca dwie równoległe tworzy równe **kąty odpowiadające** oraz równe **kąty naprzemianległe wewnętrzne**.'
+    link: /lekcja/pp2026-lo-1-matematyka-podstawowy/twierdzenie-talesa
+    linkLabel: 'Otwórz lekcję o twierdzeniu Talesa'
   - label: 'Jak budować dowód geometryczny?'
-    text: 'Gdy chcesz udowodnić proporcję lub równość iloczynów odcinków, szukaj równych kątów przy prostych równoległych (kąty odpowiadające i naprzemianległe wewnętrzne), aby wskazać parę trójkątów podobnych.'
+    text: 'Gdy chcesz udowodnić proporcję lub równość iloczynów odcinków, szukaj równych kątów przy prostych równoległych, aby wskazać parę trójkątów podobnych albo zastosować twierdzenie Talesa.'
     link: /lekcja/pp2026-lo-4-matematyka-podstawowy/jak-pisac-uzasadnienia-i-dowody
     linkLabel: 'Otwórz lekcję o uzasadnianiu i dowodach'
-  - label: 'Jak to się łączy z dzisiejszym tematem?'
-    text: 'Dotąd podobieństwo trójkątów służyło głównie do obliczania brakującego boku z gotowej figury. Dzisiaj użyjesz podobieństwa oraz twierdzenia Talesa jako narzędzia dowodowego: samodzielnie wyprowadzisz dwie klasyczne proporcje dla środkowych i dla dwusiecznej kąta wewnętrznego.'
 ```
 
 ## Środkowe w trójkącie – skąd bierze się stosunek dwa do jednego?
@@ -175,7 +183,7 @@ title: 'Sześć małych trójkątów o równych polach'
 text: |
   Trzy środkowe $AD$, $BE$ i $CF$ dzielą dowolny trójkąt $ABC$ na **sześć** mniejszych trójkątów (spotykających się w środku ciężkości $S$), które mają **dokładnie równe pola** – każdy z nich ma pole równe $\frac{1}{6} P_{\triangle ABC}$.
 
-  Skąd bierze się ten fakt? Środkowa $AD$ dzieli cały trójkąt $ABC$ na dwa trójkąty $\triangle ABD$ i $\triangle ACD$ o polach po $\frac{1}{2} P_{\triangle ABC}$. W trójkącie $\triangle ABD$ odcinek $BS$ dzieli bok $AD$ w stosunku $\lvert AS \rvert : \lvert SD \rvert = 2 : 1$, więc oba podtrójkąty (mające tę samą wysokość z wierzchołka $B$) dzielą pole $\triangle ABD$ w stosunku $2 : 1$: trójkąt $\triangle SBD$ otrzymuje $\frac{1}{3} \cdot \frac{1}{2} P_{\triangle ABC} = \frac{1}{6} P_{\triangle ABC}$, a trójkąt $\triangle SAB$ otrzymuje $\frac{2}{3} \cdot \frac{1}{2} P_{\triangle ABC} = \frac{1}{3} P_{\triangle ABC}$. Odcinek $SF$ łączy wierzchołek $S$ ze środkiem $F$ boku $AB$, więc dzieli trójkąt $\triangle SAB$ po równo na dwa trójkąty po $\frac{1}{6} P_{\triangle ABC}$. Analogicznie rozkładają się pozostałe trzy trójkąty.
+  Skąd bierze się ten fakt? Środkowa $AD$ dzieli cały trójkąt $ABC$ na dwa trójkąty $\triangle ABD$ i $\triangle ACD$ o polach po $\frac{1}{2} P_{\triangle ABC}$. W trójkącie $\triangle ABD$ odcinek $BS$ dzieli bok $AD$ w stosunku $\lvert AS \rvert : \lvert SD \rvert = 2 : 1$, więc oba podtrójkąty (o wspólnej wysokości z wierzchołka $B$) dzielą pole $\triangle ABD$ w stosunku $2 : 1$. Trójkąt $\triangle SBD$ otrzymuje $\frac{1}{3} \cdot \frac{1}{2} P_{\triangle ABC} = \frac{1}{6} P_{\triangle ABC}$, a trójkąt $\triangle SAB$ otrzymuje $\frac{2}{3} \cdot \frac{1}{2} P_{\triangle ABC} = \frac{1}{3} P_{\triangle ABC}$. Odcinek $SF$ łączy wierzchołek $S$ ze środkiem $F$ boku $AB$, więc dzieli trójkąt $\triangle SAB$ po równo na dwa trójkąty po $\frac{1}{6} P_{\triangle ABC}$. Analogicznie rozkładają się pozostałe trzy trójkąty.
 ```
 
 Zobaczmy, jak twierdzenie o środkowych i podział pola współpracują w typowym zadaniu.
@@ -253,7 +261,24 @@ Zwróć uwagę na niezależne sprawdzenie wyniku dla pola: w trójkącie $\trian
 
 ## Twierdzenie o dwusiecznej kąta wewnętrznego w trójkącie
 
-Środkowa pomaga wtedy, gdy w zadaniu mamy środek boku. Często jednak warunek w zadaniu nie dotyczy równego podziału boku, lecz równego podziału **kąta** – pojawia się **dwusieczna kąta wewnętrznego**. Bez specjalnego twierdzenia musielibyśmy znać miarę tego kąta w stopniach i sięgać po trygonometrię. Twierdzenie o dwusiecznej usuwa to ograniczenie: zamienia warunek równości kątów bezpośrednio na czystą proporcję długości boków.
+Środkowa pomaga wtedy, gdy w zadaniu mamy środek boku. Często jednak warunek w zadaniu dotyczy równego podziału **kąta** – pojawia się **dwusieczna kąta wewnętrznego**, czyli odcinek wychodzący z wierzchołka i dzielący kąt przy tym wierzchołku dokładnie na dwie równe połowy. Uwaga: w trójkącie o nierównych bokach dwusieczna **nie** trafia w środek przeciwległego boku – to zupełnie inny odcinek niż środkowa.
+
+Bez osobnego twierdzenia musielibyśmy znać miarę dzielonego kąta i korzystać z trygonometrii. Twierdzenie o dwusiecznej usuwa to ograniczenie: zamienia równość kątów bezpośrednio w czystą proporcję długości boków.
+
+```callout
+kind: definicja
+title: 'Twierdzenie o dwusiecznej kąta wewnętrznego w trójkącie'
+text: |
+  Dwusieczna kąta wewnętrznego w trójkącie dzieli przeciwległy bok na dwa odcinki, których stosunek długości jest równy stosunkowi długości pozostałych dwóch boków trójkąta.
+
+  Jeśli w trójkącie $ABC$ dwusieczna kąta $\sphericalangle ACB$ przecina bok $AB$ w punkcie $D$, to zachodzi proporcja:
+
+  $$
+  \frac{\lvert AD \rvert}{\lvert BD \rvert} = \frac{\lvert AC \rvert}{\lvert BC \rvert}
+  $$
+```
+
+Przetestuj tę proporcję na interaktywnym trójkącie, zmieniając długości boków przy wierzchołku $C$.
 
 ```scene
 model: matematyka/srodkowe-i-dwusieczna-trojkata
@@ -308,19 +333,6 @@ parts:
   - id: obliczenia
     name: Proporcja
     text: 'Stosunek kawałków boku $AB$ i długości liczone z boków trójkąta.'
-```
-
-```callout
-kind: definicja
-title: 'Twierdzenie o dwusiecznej kąta wewnętrznego w trójkącie'
-text: |
-  Dwusieczna kąta wewnętrznego w trójkącie dzieli przeciwległy bok na dwa odcinki, których stosunek długości jest równy stosunkowi długości pozostałych dwóch boków trójkąta.
-
-  Jeśli w trójkącie $ABC$ dwusieczna kąta $\sphericalangle ACB$ przecina bok $AB$ w punkcie $D$, to zachodzi proporcja:
-
-  $$
-  \frac{\lvert AD \rvert}{\lvert BD \rvert} = \frac{\lvert AC \rvert}{\lvert BC \rvert}
-  $$
 ```
 
 ```callout
@@ -506,8 +518,8 @@ parts:
 ```
 
 ```reveal
-title: 'Zadanie 3: Odległość między spodkiem dwusiecznej a środkiem boku'
-prompt: 'W trójkącie $ABC$ boki mają długości $\lvert AC \rvert = 8\ \text{cm}$, $\lvert BC \rvert = 12\ \text{cm}$ oraz $\lvert AB \rvert = 15\ \text{cm}$. Punkt $M$ jest środkiem boku $AB$, a punkt $D$ jest punktem przecięcia dwusiecznej kąta $\sphericalangle ACB$ z bokiem $AB$. Oblicz długość odcinka $MD$.'
+title: 'Zadanie 3: Odległość między punktem przecięcia dwusiecznej a środkiem boku'
+prompt: 'W trójkącie $ABC$ boki mają długości $\lvert AC \rvert = 8\ \text{cm}$, $\lvert BC \rvert = 12\ \text{cm}$ oraz $\lvert AB \rvert = 15\ \text{cm}$. Punkt $M$ jest środkiem boku $AB$, a punkt $D$ to spodek dwusiecznej kąta $\sphericalangle ACB$ (czyli punkt jej przecięcia z bokiem $AB$). Oblicz długość odcinka $MD$.'
 hint: 'Wyznacz osobno odległość punktu $M$ od wierzchołka $A$ oraz odległość punktu $D$ od wierzchołka $A$, a potem odejmij mniejszą liczbę od większej.'
 idea: 'Oba punkty leżą na boku $AB$, więc wystarczy znać ich odległości od wierzchołka $A$: dla $M$ – z definicji środka, dla $D$ – z twierdzenia o dwusiecznej $\frac{\lvert AD \rvert}{\lvert BD \rvert} = \frac{\lvert AC \rvert}{\lvert BC \rvert}$. Odcinek $MD$ to różnica tych odległości.'
 parts:
@@ -636,8 +648,8 @@ questions:
 
 ## Podsumowanie
 
-- **Środkowe i środek ciężkości:** trzy środkowe każdego trójkąta przecinają się w jednym punkcie $S$, który dzieli każdą środkową w stosunku $2 : 1$, licząc od wierzchołka (odcinek przy wierzchołku stanowi $\frac{2}{3}$, a odcinek przy boku $\frac{1}{3}$ długości środkowej).
-- **Podział pola przez środkowe:** jedna środkowa dzieli pole trójkąta na dwie równe połowy, a wszystkie trzy środkowe dzielą cały trójkąt na sześć mniejszych trójkątów o równych polach (po $\frac{1}{6} P_{\triangle ABC}$), co daje także podział na trzy trójkąty $\triangle ABS$, $\triangle BCS$, $\triangle CAS$ o polach po $\frac{1}{3} P_{\triangle ABC}$.
+- **Środkowe i środek ciężkości:** trzy środkowe każdego trójkąta przecinają się w jednym punkcie $S$, który dzieli każdą środkową w stosunku $2 : 1$, licząc od wierzchołka. Odcinek przy wierzchołku stanowi $\frac{2}{3}$, a odcinek przy boku $\frac{1}{3}$ długości środkowej.
+- **Podział pola przez środkowe:** jedna środkowa dzieli pole trójkąta na dwie równe połowy, a trzy środkowe dzielą go na sześć trójkątów o równych polach po $\frac{1}{6} P_{\triangle ABC}$. Trzy trójkąty $\triangle ABS$, $\triangle BCS$, $\triangle CAS$ mają więc pola po $\frac{1}{3} P_{\triangle ABC}$.
 - **Twierdzenie o dwusiecznej kąta wewnętrznego:** dwusieczna $CD$ kąta $\sphericalangle ACB$ dzieli bok $AB$ proporcjonalnie do sąsiednich boków trójkąta: $\frac{\lvert AD \rvert}{\lvert BD \rvert} = \frac{\lvert AC \rvert}{\lvert BC \rvert}$.
 - **Zasada sąsiedztwa:** zawsze paruj odcinek na dzielonym boku z przylegającym do niego bokiem trójkąta (wspólny wierzchołek), aby uniknąć odwrócenia ułamka.
 - **Wspólna idea dowodowa:** zarówno twierdzenie o środkowych, jak i twierdzenie o dwusiecznej wynikają z połączenia prostych równoległych, równości kątów naprzemianległych lub odpowiadających oraz twierdzenia Talesa i podobieństwa trójkątów.

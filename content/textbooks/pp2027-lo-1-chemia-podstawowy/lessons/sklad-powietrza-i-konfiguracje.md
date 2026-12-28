@@ -16,11 +16,29 @@ Rozejrzyj się po sali lekcyjnej. Przestrzeń między ławkami wydaje się pusta
 
 Zauważ też ciekawą zagadkę z codziennego życia: kiedy otwierasz szczelną paczkę chrupek albo orzeszków, producent wypełnia ją nie zwykłym powietrzem, lecz czystym **azotem** ($\text{N}_2$). Azot stanowi niemal cztery piąte powietrza wokół nas, a mimo to nie podtrzymuje ognia i chroni jedzenie przed zepsuciem. Tymczasem **tlen** ($\text{O}_2$), którego jest prawie cztery razy mniej, podtrzymuje każde spalanie i pozwala oddychać wszystkim zwierzętom.
 
-Dlaczego dwa bezbarwne gazy z tej samej mieszaniny zachowują się tak skrajnie różnie? Aby odpowiedzieć na to pytanie, połączymy w tej lekcji dwa spojrzenia: **makroskopowe** (czym właściwie jest powietrze i skąd biorą się jego składniki) oraz **submikroskopowe** (jak zbudowane są powłoki elektronowe atomów, które to powietrze tworzą).
+Dlaczego dwa bezbarwne gazy z tej samej mieszaniny zachowują się tak skrajnie różnie? Zrozumienie składu powietrza oraz budowy powłok elektronowych jego pierwiastków pozwala przewidywać reaktywność gazów i oceniać źródła zanieczyszczeń atmosfery. Ta wiedza otwiera drogę do kolejnego kroku: wyjaśnienia, jak atomy tworzą wiązania chemiczne i całe cząsteczki.
+
+```recap
+title: 'Zanim zaczniesz – przypomnij sobie podstawy'
+prompt: 'Ta lekcja łączy obserwacje powietrza z budową atomu i układem okresowym. Otwórz wybraną kartę, jeśli chcesz odświeżyć wcześniejsze pojęcia.'
+tabs:
+  - label: 'Budowa atomu i modele powłokowe'
+    text: 'Atom tworzy dodatnie jądro z protonów i neutronów oraz krążące wokół niego ujemne elektrony. W modelu powłokowym elektrony zajmują kolejne poziomy energii.'
+    link: /lekcja/pp2027-lo-1-chemia-podstawowy/ewolucja-modeli-atomu
+    linkLabel: 'Wróć do lekcji o modelach atomu'
+  - label: 'Układ okresowy pierwiastków'
+    text: 'Pierwiastki w układzie okresowym są uporządkowane według rosnącej liczby atomowej $Z$. Poziome wiersze to okresy, a pionowe kolumny to grupy.'
+    link: /lekcja/pp2026-sp-7-chemia/uklad-okresowy-mapa-pierwiastkow
+    linkLabel: 'Wróć do lekcji o układzie okresowym'
+```
 
 ## Skład powietrza: mieszanina głównych graczy i śladowych gości
 
-Powietrze nie jest pojedynczym związkiem chemicznym – nie ma jednego wzoru sumarycznego. Jest **mieszaniną jednorodną** wielu gazów, które mieszają się ze sobą całkowicie i nie widać między nimi granic.
+Powietrze nie jest pojedynczym związkiem chemicznym – nie ma jednego wzoru sumarycznego ani stałych proporcji wiązań między atomami. Jest **mieszaniną jednorodną** wielu gazów, czyli takim układem kilku substancji, w którym składniki mieszają się całkowicie i nie widać między nimi granic.
+
+Zanim obejrzysz model cząsteczkowy powietrza, warto odróżnić trzy rodzaje jego składników. **Składniki główne** tworzą niemal całą objętość powietrza, **składniki śladowe** występują w ułamkach procenta, a **zanieczyszczenia** to substancje pojawiające się dodatkowo i szkodzące zdrowiu lub środowisku. Źródła gazów dzielimy ponadto na **naturalne** (niezależne od człowieka) oraz **antropogeniczne**, czyli powstające wskutek działalności człowieka, takiej jak spalanie paliw czy transport.
+
+Zawartość gazów podaje się jako **udział objętościowy** – oznacza on, jaką część ze $100$ jednakowych objętości (lub ze $100$ drobin gazu) zajmuje dany składnik.
 
 ```scene
 model: chemia/powloki-elektronowe
@@ -82,7 +100,7 @@ title: Składniki stałe i zmienne powietrza
 text: 'Udział najważniejszych gazów (azotu, tlenu i argonu) w czystym, suchym powietrzu przy powierzchni Ziemi jest praktycznie jednakowy na całej planecie – to **składniki stałe**. Natomiast zawartość pary wodnej ($\text{H}_2\text{O}_{(\text{g})}$), dwutlenku węgla oraz zanieczyszczeń zmienia się w zależności od pogody, pory roku i działalności człowieka – to **składniki zmienne**.'
 ```
 
-Ponieważ ilość pary wodnej w powietrzu może wynosić od niespełna $0{,}1\%$ (na mroźnej Antarktydzie lub suchej pustyni) aż do około $4\%$ objętościowych (w parnym lesie równikowym), standardowy skład atmosfery podaje się zazwyczaj dla **powietrza suchego** w procentach objętościowych:
+Ilość pary wodnej w powietrzu silnie zależy od klimatu: od niespełna $0{,}1\%$ nad suchą pustynią aż do około $4\%$ objętościowych w parnym lesie równikowym. Dlatego standardowy skład atmosfery podaje się zazwyczaj dla **powietrza suchego** w procentach objętościowych:
 
 | Kategoria | Składnik | Przybliżony udział (powietrze suche) | Najważniejsze źródła naturalne | Najważniejsze źródła antropogeniczne (człowiek) |
 | :--- | :--- | :--- | :--- | :--- |
@@ -101,23 +119,24 @@ Ponieważ ilość pary wodnej w powietrzu może wynosić od niespełna $0{,}1\%$
 ```callout
 kind: ciekawostka
 title: Ten sam ozon, ale dwie zupełnie różne role
-text: 'Ozon ($\text{O}_3$) jest świetnym przykładem tego, że w chemii środowiska liczy się nie tylko „co”, ale też „gdzie”. Wysoko w **stratosferze** (15–35 km nad ziemią) tworzy warstwę ozonową, która pochłania szkodliwe promieniowanie ultrafioletowe Słońca. Ten sam gaz przy samej ziemi (w **troposferze**) powstaje ze spalin w upalne, słoneczne dni jako składnik smogu fotochemicznego i silnie drażni drogi oddechowe.'
+text: 'Ozon ($\text{O}_3$) pokazuje, że w chemii środowiska liczy się nie tylko rodzaj gazu, ale też wysokość, na której występuje. Wysoko w **stratosferze** (warstwie atmosfery $15$–$35\ \text{km}$ nad ziemią) tworzy warstwę ozonową chroniącą nas przed promieniowaniem ultrafioletowym Słońca. W **troposferze** (najniższej warstwie przy powierzchni Ziemi, w której oddychamy) powstaje ze spalin w słoneczne dni i silnie drażni drogi oddechowe.'
 ```
 
-Zwróć uwagę na pierwiastki, które tworzą niemal wszystkie wymienione wyżej gazy: wodór ($\text{H}$), hel ($\text{He}$), węgiel ($\text{C}$), azot ($\text{N}$), tlen ($\text{O}$), neon ($\text{Ne}$), siarka ($\text{S}$) i argon ($\text{Ar}$). Czas zajrzeć do wnętrza ich atomów!
+Niemal wszystkie wymienione wyżej gazy buduje zaledwie osiem pierwiastków: wodór ($\text{H}$), hel ($\text{He}$), węgiel ($\text{C}$), azot ($\text{N}$) oraz tlen ($\text{O}$). Dołączają do nich jeszcze neon ($\text{Ne}$), siarka ($\text{S}$) i argon ($\text{Ar}$). Czas zajrzeć do wnętrza ich atomów!
 
 ## Powłoki elektronowe: piętra wokół jądra atomowego
 
-Z pierwszego rozdziału pamiętasz, że atom składa się z maleńkiego, dodatnio naładowanego **jądra atomowego** (protony i neutrony) oraz otaczających je ujemnych **elektronów**. Liczba protonów w jądrze – czyli **liczba atomowa $Z$**, którą odczytujesz z układu okresowego – jest w elektrycznie obojętnym atomie dokładnie równa liczbie elektronów.
+Atom składa się z maleńkiego, dodatnio naładowanego **jądra atomowego** (zawierającego protony i neutrony) oraz otaczających je ujemnych **elektronów**. **Liczba atomowa $Z$**, odczytywana z układu okresowego, to liczba protonów w jądrze. W elektrycznie obojętnym atomie jest ona dokładnie równa liczbie elektronów.
 
-Elektrony nie krążą jednak chaotycznie w jednej chmurze o dowolnej energii. Układają się na ściśle określonych poziomach energetycznych, które w szkolnym modelu nazywamy **powłokami elektronowymi**. Najłatwiej wyobrazić je sobie jako kolejne rzędy miejsc na stadionie otaczającym boisko (jądro):
+Elektrony nie krążą chaotycznie z dowolną energią. Zajmują ściśle określone poziomy energetyczne, które w modelu szkolnym nazywamy **powłokami elektronowymi**. Powłoka elektronowa **nie jest** sztywnym fizycznym pierścieniem ani orbitą planety – to umowny obszar odpowiadający zbliżonej energii elektronów wokół jądra.
 
-- Im bliżej jądra leży powłoka, tym niższą energię mają jej elektrony i tym mniej miejsc pomieści.
+- Im bliżej jądra leży powłoka, tym niższą energię mają jej elektrony i tym mniej miejsc mieści.
 - Powłoki oznaczamy kolejnymi numerami $n = 1, 2, 3, 4, \dots$ oraz wielkimi literami alfabetu: **$\text{K}, \text{L}, \text{M}, \text{N}, \dots$**
-- Maksymalną liczbę elektronów na powłoce o numerze $n$ opisuje prosty wzór $2n^2$:
-  - powłoka **$\text{K}$** ($n = 1$): maksymalnie $2 \cdot 1^2 = 2$ elektrony,
-  - powłoka **$\text{L}$** ($n = 2$): maksymalnie $2 \cdot 2^2 = 8$ elektronów,
-  - powłoka **$\text{M}$** ($n = 3$): maksymalnie $2 \cdot 3^2 = 18$ elektronów (uwaga: dla pierwszych 18 pierwiastków, kończących się na argonie, na powłoce $\text{M}$ umieszcza się najpierw maksymalnie $8$ elektronów).
+- Maksymalną liczbę elektronów na powłoce o numerze $n$ opisuje wzór $2n^2$.
+- Powłoka **$\text{K}$** ($n = 1$) mieści maksymalnie $2 \cdot 1^2 = 2$ elektrony, a powłoka **$\text{L}$** ($n = 2$) maksymalnie $2 \cdot 2^2 = 8$ elektronów.
+- Powłoka **$\text{M}$** ($n = 3$) ma całkowitą pojemność $2 \cdot 3^2 = 18$ elektronów, lecz dla pierwszych $18$ pierwiastków (aż do argonu) zapełnia się na niej najpierw maksymalnie $8$ elektronów.
+
+Zapis pokazujący, ile elektronów znajduje się na kolejnych powłokach atomu od jądra na zewnątrz (np. $\text{K}^2\text{L}^6$), nazywamy **powłokową konfiguracją elektronową**. Układ $8$ elektronów na zewnętrznej powłoce (jak u neonu i argonu) nosi nazwę **oktetu elektronowego** i zapewnia atomowi wyjątkową trwałość.
 
 ```callout
 kind: definicja
@@ -223,9 +242,9 @@ Poniżej znajduje się kompletne zestawienie konfiguracji powłokowych **wszystk
 
 ## Elektrony walencyjne: dlaczego układ okresowy działa jak mapa?
 
-Wyobraź sobie dwie osoby w grubych zimowych kurtkach, które zderzają się na szkolnym korytarzu. Nie stykają się warstwami podkoszulków pod spodem – stykają się wyłącznie zewnętrznymi warstwami swoich kurtek. Dokładnie tak samo zachowują się atomy w reakcjach chemicznych!
+Gdy dwa atomy zbliżają się do siebie podczas reakcji chemicznej, stykają się przede wszystkim ich najbardziej zewnętrzne obszary. Wewnętrzne powłoki elektronowe leżą głęboko przy jądrze i są przez nie mocno przyciągane, więc niemal nie uczestniczą w przemianach.
 
-Wewnętrzne powłoki elektronowe są schowane głęboko przy jądrze i mocno przez nie trzymane. W kontakcie z innymi atomami biorą udział niemal wyłącznie **elektrony walencyjne** z ostatniej powłoki. To one decydują o tym, czy atom chętnie tworzy wiązania, ile wiązań potrafi utworzyć i jakie właściwości chemiczne ma pierwiastek.
+W kontakcie z innymi atomami biorą udział głównie **elektrony walencyjne** z ostatniej powłoki. To one decydują o tym, czy atom chętnie tworzy wiązania, ile wiązań potrafi utworzyć i jakie właściwości chemiczne ma pierwiastek.
 
 Zauważ w tabeli powyżej coś niesamowitego: tlen ($\text{O}: \text{K}^2\text{L}^6$) i siarka ($\text{S}: \text{K}^2\text{L}^8\text{M}^6$) leżą w tej samej **16. grupie** i oba mają po **$6$ elektronów walencyjnych**. Nic dziwnego, że oba pierwiastki wykazują podobne zachowanie chemiczne i oba potrafią tworzyć cząsteczki z wodorem o zbliżonym wzorze ($\text{H}_2\text{O}$ oraz $\text{H}_2\text{S}$).
 
@@ -347,6 +366,6 @@ questions:
 
 - Powietrze to **mieszanina jednorodna** gazów: główne składniki suchego powietrza to $\text{N}_2$ (ok. $78\%$), $\text{O}_2$ (ok. $21\%$), $\text{Ar}$ (ok. $0{,}93\%$) i $\text{CO}_2$ (ok. $0{,}04\%$), a dodatkowo występuje zmienna ilość pary wodnej $\text{H}_2\text{O}_{(\text{g})}$.
 - Składniki śladowe ($\text{He, Ne, Kr, Xe, CH}_4, \text{H}_2, \text{O}_3$) oraz zanieczyszczenia ($\text{SO}_2, \text{NO}_x$, przyziemny $\text{O}_3$) pochodzą zarówno ze źródeł naturalnych, jak i antropogenicznych (spalanie paliw, transport, rolnictwo, przemysł).
-- Elektrony w atomie rozmieszczone są na **powłokach elektronowych** ($\text{K}, \text{L}, \text{M}, \dots$) o maksymalnej pojemności $2n^2$ dla podstawowych powłok ($\text{K}$: $2$, $\text{L}$: $8$, $\text{M}$: $18$, przy czym u argonu zapełnia się do $8$).
+- Elektrony w atomie zajmują **powłoki elektronowe** ($\text{K}, \text{L}, \text{M}, \dots$) o maksymalnej pojemności $2n^2$ ($\text{K}$: $2$, $\text{L}$: $8$, $\text{M}$: $18$). U pierwiastków do argonu powłoka $\text{M}$ przyjmuje najpierw najwyżej $8$ elektronów.
 - Numer **okresu** odpowiada liczbie zajętych powłok elektronowych atomu. Konfiguracje ośmiu kluczowych pierwiastków powietrza to: $\text{H}: \text{K}^1$, $\text{He}: \text{K}^2$, $\text{C}: \text{K}^2\text{L}^4$, $\text{N}: \text{K}^2\text{L}^5$, $\text{O}: \text{K}^2\text{L}^6$, $\text{Ne}: \text{K}^2\text{L}^8$, $\text{S}: \text{K}^2\text{L}^8\text{M}^6$, $\text{Ar}: \text{K}^2\text{L}^8\text{M}^8$.
 - Liczbę **elektronów walencyjnych** w grupach 1 i 2 odczytujemy wprost z numeru grupy ($1$ i $2$), a w grupach 13–17 jako numer grupy minus $10$ ($3, 4, 5, 6, 7$).

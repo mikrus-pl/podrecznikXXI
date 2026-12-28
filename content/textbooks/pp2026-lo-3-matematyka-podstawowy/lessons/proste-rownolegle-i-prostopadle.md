@@ -11,25 +11,81 @@ goals:
 keywords: [proste równoległe, proste prostopadłe, współczynnik kierunkowy, obrót o 90 stopni, symetralna odcinka, wysokość trójkąta, geometria analityczna]
 ---
 
-## Równoległość widać od razu – ale skąd w prostopadłości bierze się tajemnicze −1?
+## Równoległe tory i kąty proste – skąd w prostopadłości bierze się −1?
 
-Gdy patrzysz na dwie proste niepionowe $k\colon y = a_1 x + b_1$ oraz $l\colon y = a_2 x + b_2$, warunek ich **równoległości** jest zupełnie intuicyjny: dwie proste biegną równolegle (jak szyny kolejowe), kiedy wspinają się albo opadają w **dokładnie takim samym tempie**, czyli gdy ich współczynniki kierunkowe są równe:
+Architekci projektujący siatkę ulic pod kątem prostym, inżynierowie wytyczający równoległe tory kolejowe oraz programiści gier 2D stale opisują proste za pomocą równań w układzie współrzędnych. Dzięki temu komputer nie potrzebuje ekierki – wystarczy krótki rachunek na współczynnikach.
+
+Na tej lekcji zobaczysz, jak bez rysowania rozpoznać proste równoległe i prostopadłe. Nauczysz się też wyznaczać równania prostych przez zadany punkt, w tym symetralne odcinków i wysokości trójkątów.
+
+```recap
+title: Zanim zaczniesz – przypomnij sobie podstawy prostych i punktów
+prompt: Wybierz kartę, aby odświeżyć pojęcia, z których skorzystamy na tej lekcji.
+tabs:
+  - label: Równanie prostej
+    text: 'Każdą prostą niepionową opisuje równanie $y = ax + b$, gdzie $a$ to współczynnik kierunkowy (nachylenie), a $b$ to wyraz wolny (punkt przecięcia z osią $OY$). Prosta pionowa ma postać $x = d$.'
+    link: /lekcja/pp2026-lo-3-matematyka-podstawowy/rownanie-prostej-i-wspolczynnik-kierunkowy
+    linkLabel: Wróć do równania prostej
+  - label: Odległość i środek odcinka
+    text: 'Odległość punktów $A$ i $B$ liczymy z twierdzenia Pitagorasa: $\lvert AB \rvert = \sqrt{(x_B - x_A)^2 + (y_B - y_A)^2}$. Środek odcinka $AB$ to średnia współrzędnych jego końców.'
+    link: /lekcja/pp2026-lo-3-matematyka-podstawowy/symetrie-odleglosc-i-srodek-odcinka
+    linkLabel: Wróć do odległości i środka odcinka
+  - label: Równania liniowe
+    text: 'Przy wyznaczaniu wyrazu wolnego $b$ lub parametru $m$ rozwiązujemy równania liniowe z jedną niewiadomą.'
+    link: /lekcja/pp2026-lo-1-matematyka-podstawowy/t-ii-5
+    linkLabel: Wróć do równań liniowych
+```
+
+Zacznijmy od precyzyjnego nazwania pojęć. **Prosta niepionowa** to każda prosta, która nie biegnie pionowo wzdłuż osi $OY$ i daje się zapisać w postaci kierunkowej $y = ax + b$. Liczba $a$ to **współczynnik kierunkowy** – określa tempo wzrostu lub spadku $y$ przy kroku o $1$ w prawo. Liczba $b$ to **wyraz wolny** – wyznacza wysokość przecięcia z osią $OY$.
+
+Dwie proste na płaszczyźnie nazywamy **równoległymi** ($k \parallel l$), gdy mają identyczny kierunek nachylenia – nie przecinają się albo całkowicie się pokrywają. Dwie proste niepionowe $k\colon y = a_1 x + b_1$ oraz $l\colon y = a_2 x + b_2$ biegną w tym samym tempie dokładnie wtedy, gdy ich współczynniki kierunkowe są równe:
 
 $$
 k \parallel l \iff a_1 = a_2
 $$
 
-(Jeżeli dodatkowo $b_1 = b_2$, proste pokrywają się; jeżeli $b_1 \neq b_2$, są równoległe i nie mają punktów wspólnych).
+Jeżeli dodatkowo $b_1 = b_2$, proste pokrywają się. Jeżeli $b_1 \neq b_2$, są równoległe i rozłączne – nie mają żadnego punktu wspólnego.
 
-Ale potem pojawia się warunek **prostopadłości** prostych:
+Dwie proste nazywamy **prostopadłymi** ($k \perp l$), gdy przecinają się pod kątem prostym ($90^\circ$). Dla dwóch prostych niepionowych zachodzi warunek:
 
 $$
 k \perp l \iff a_1 \cdot a_2 = -1
 $$
 
-I tu niemal każdemu nasuwa się naturalne pytanie: **dlaczego iloczyn? dlaczego odwrotność? i skąd ten znak minus?!** Zamiast wykuwać ten wzór na ślepo, zobacz jeden z najbardziej eleganckich dowodów w całej szkolnej matematyce – wystarczy obrócić jeden trójkąt o ćwierć obrotu!
+Tu od razu rodzi się naturalne pytanie: **dlaczego iloczyn, dlaczego odwrotność i skąd bierze się znak minus?** Zamiast zapamiętywać ten wzór bez zrozumienia, zobacz prosty dowód geometryczny – wystarczy obrócić jeden trójkąt o ćwierć obrotu.
 
 ## Obrót trójkąta o 90° i pełny dowód warunku a₁ · a₂ = −1
+
+Rozważmy dwie proste pochyłe (niepionowe i niepoziome), które przecinają się pod kątem prostym. Przesunięcie równoległe obu prostych tak, aby ich punkt przecięcia trafił do początku układu $O = (0, 0)$, nie zmienia ani kątów, ani współczynników kierunkowych $a_1, a_2$ (zmieniają się tylko wyrazy wolne $b_1, b_2$). Wystarczy więc zbadać dwie proste przechodzące przez $(0, 0)$.
+
+Niech pierwsza prosta $k$ wznosi się w górę ($a_1 > 0$). Wybierzmy na niej „schodek”, czyli trójkąt prostokątny o szerokości **$p$ kroków w prawo** ($\Delta x = p > 0$) i wysokości **$q$ kroków w górę** ($\Delta y = q > 0$), na przykład $p = 3$ i $q = 2$. Współczynnik kierunkowy prostej $k$ wynosi:
+
+$$
+a_1 = \frac{\Delta y}{\Delta x} = \frac{q}{p}
+$$
+
+W naszym przykładzie daje to $a_1 = \frac{2}{3}$. Teraz przyklej ten trójkąt prostokątny do prostej $k$ i **obróć go wokół punktu $O = (0, 0)$ dokładnie o $90^\circ$ w lewo** (przeciwnie do ruchu wskazówek zegara).
+
+```text
+                               ^ y
+                      B'(-2,3) |
+                       *       |
+                       |\      |
+             dy' = +p  | \     |
+            (3 w gore) |  \    |         * B(3, 2)
+                       |   \   |      .-"|
+                       |    \  |   .-"   | dy = q = 2
+                       |     \ |.-"      | (w gore)
+      -----------------+-------O---------+-----------> x
+                   (-2,0)    O(0,0)    dx = p = 3
+                      <--dx'=-q        (w prawo)
+                      (2 w lewo)
+```
+
+Zobacz, co dzieje się z każdym bokiem trójkąta po obrocie o $90^\circ$ w lewo:
+- Kierunek **„w prawo”** ($+p$ poziomo) obraca się o ćwierć obrotu w kierunek **„w górę”**, więc nowa zmiana pionowa wynosi $\Delta y' = +p$.
+- Kierunek **„w górę”** ($+q$ pionowo) obraca się o ćwierć obrotu w kierunek **„w lewo”**, więc nowa zmiana pozioma wynosi $\Delta x' = -q$.
+
+Ponieważ obrócona przeciwprostokątna tworzy z prostą $k$ kąt dokładnie $90^\circ$, wyznacza ona prostą prostopadłą $l$. Zobacz ten obrót na żywo w scenie poniżej, a potem prześledź rachunek krok po kroku.
 
 ```scene
 model: matematyka/prostopadlosc-obrot-o-90
@@ -92,39 +148,7 @@ parts:
     text: 'Obraca schodek o $90^\circ$ albo cofa obrót.'
 ```
 
-Rozważmy dwie proste pochyłe (niepionowe i niepoziome), które przecinają się pod kątem prostym. Przesunięcie równoległe obu prostych tak, aby ich punkt przecięcia znalazł się w początku układu $O = (0, 0)$, nie zmienia ani ich kątów, ani współczynników kierunkowych $a_1, a_2$ (zmieniają się tylko wyrazy wolne $b_1, b_2$). Wystarczy więc zbadać dwie proste przechodzące przez $(0, 0)$!
-
-Niech pierwsza prosta $k$ wznosi się w górę ($a_1 > 0$), a jej „schodek” ma szerokość **$p$ kroków w prawo** ($\Delta x = p > 0$) i wysokość **$q$ kroków w górę** ($\Delta y = q > 0$), np. $p = 3$ i $q = 2$. Współczynnik kierunkowy prostej $k$ wynosi:
-
-$$
-a_1 = \frac{\Delta y}{\Delta x} = \frac{q}{p}
-$$
-
-(w naszym przykładzie $a_1 = \frac{2}{3}$).
-
-Teraz przyklej ten trójkąt prostokątny do prostej $k$ i **obróć go wokół początku układu $O = (0, 0)$ dokładnie o $90^\circ$ w lewo** (przeciwnie do ruchu wskazówek zegara)!
-
-```text
-                               ^ y
-                      B'(-2,3) |
-                       *       |
-                       |\      |
-             dy' = +p  | \     |
-            (3 w gore) |  \    |         * B(3, 2)
-                       |   \   |      .-"|
-                       |    \  |   .-"   | dy = q = 2
-                       |     \ |.-"      | (w gore)
-      -----------------+-------O---------+-----------> x
-                   (-2,0)    O(0,0)    dx = p = 3
-                      <--dx'=-q        (w prawo)
-                      (2 w lewo)
-```
-
-Zobacz, co stało się z każdym z boków trójkąta po obrocie o dokładnie $90^\circ$ w lewo:
-- Kierunek **„w prawo”** ($+p$ poziomo) obrócił się o ćwierć obrotu i stał się kierunkiem **„w górę”**: nowa zmiana pionowa wynosi $\Delta y' = +p$!
-- Kierunek **„w górę”** ($+q$ pionowo) obrócił się o ćwierć obrotu i stał się kierunkiem **„w lewo”**: nowa zmiana pozioma wynosi $\Delta x' = -q$!
-
-Ponieważ obrócona przeciwprostokątna tworzy z prostą $k$ kąt dokładnie $90^\circ$ (a przez punkt $O$ przechodzi tylko jedna prosta prostopadła do $k$), jest to właśnie prosta prostopadła $l$. Wyznaczmy jej współczynnik kierunkowy krok po kroku:
+Wyznaczmy teraz współczynnik kierunkowy obróconej prostej $l$ krok po kroku:
 
 ```derivation
 title: 'Wyprowadzenie: warunek prostopadłości z obrotu o 90°'
@@ -146,7 +170,7 @@ final: 'a_1 \cdot a_2 = -1'
 result: 'Dla prostej prostopadłej do $k$ współczynnik kierunkowy jest przeciwną odwrotnością $a_1$, co daje warunek **$a_1 \cdot a_2 = -1$**.'
 ```
 
-**A jak udowodnić tę zależność w obie strony ($\iff$) – dla dowolnych prostych niepionowych?** Z pomocą przychodzi twierdzenie Pitagorasa oraz twierdzenie odwrotne do niego! Przesuńmy proste równolegle do początku układu: $y = a_1 x$ oraz $y = a_2 x$, i wybierzmy na nich punkty dla $x = 1$: $A = (1, a_1)$ i $B = (1, a_2)$.
+**A jak udowodnić tę zależność w obie strony ($\iff$) – dla dowolnych prostych niepionowych?** Pomaga **twierdzenie Pitagorasa** oraz **twierdzenie do niego odwrotne** (trójkąt ma kąt prosty dokładnie wtedy, gdy suma kwadratów dwóch boków równa się kwadratowi trzeciego). Przesuńmy proste równolegle do początku układu: $y = a_1 x$ oraz $y = a_2 x$, i wybierzmy na nich punkty dla $x = 1$: $A = (1, a_1)$ i $B = (1, a_2)$.
 
 ```derivation
 title: 'Dowód w obie strony (⟺) z twierdzenia Pitagorasa'
@@ -172,13 +196,16 @@ final: 'a_1 \cdot a_2 = -1'
 result: 'Wszystkie przejścia są równoważne: jeśli proste niepionowe są prostopadłe, musi zachodzić **$a_1 \cdot a_2 = -1$**, i na odwrót – gdy $a_1 \cdot a_2 = -1$, kąt między nimi wynosi dokładnie $90^\circ$!'
 ```
 
-Spójrz, jak od razu nabiera to sensu na chłopski rozum:
-1. **Dlaczego znak minus?** Bo jeśli jedna prosta pnie się w górę ($a_1 > 0$), to prosta do niej prostopadła musi opadać w dół ($a_2 < 0$) – nie da się przeciąć pod kątem prostym dwóch rosnących prostych!
-2. **Dlaczego odwrotność?** Bo jeśli pierwsza prosta jest bardzo stroma (np. $a_1 = 4$: $1$ w prawo, $4$ w górę), to po obrocie o $90^\circ$ zamieniają się role poziom–pion i prostopadła musi być bardzo łagodna ($a_2 = -\frac{1}{4}$: $4$ w prawo, $1$ w dół)!
+Zobacz, dlaczego oba elementy tego warunku mają prosty sens geometryczny:
+
+1. **Dlaczego znak minus?** Jeśli jedna prosta pnie się w górę ($a_1 > 0$), to prosta do niej prostopadła musi opadać ($a_2 < 0$). Dwie rosnące proste nie mogą przeciąć się pod kątem prostym.
+2. **Dlaczego odwrotność?** Jeśli pierwsza prosta jest stroma (np. $a_1 = 4$: krok $1$ w prawo, $4$ w górę), to po obrocie o $90^\circ$ pion i poziom zamieniają się rolami. Prostopadła staje się wtedy łagodna ($a_2 = -\frac{1}{4}$: $4$ w prawo, $1$ w dół).
 
 ## A co z prostą poziomą i pionową?
 
-Spróbuj zastosować warunek $a_1 \cdot a_2 = -1$ do prostej poziomej $y = 4$ (gdzie $a_1 = 0$): dostaniesz $0 \cdot a_2 = -1$, co nie ma żadnego rozwiązania! Czy to znaczy, że prosta pozioma nie ma prostej prostopadłej? Ależ oczywiście, że ma – to każda **prosta pionowa** $x = d$! Podobnie dwie proste pionowe $x = d_1$ i $x = d_2$ są do siebie **równoległe** (pokrywają się dla $d_1 = d_2$, a są rozłączne dla $d_1 \neq d_2$). Ponieważ proste pionowe nie mają współczynnika kierunkowego, ten szczególny przypadek zawsze traktujemy osobno.
+**Prosta pozioma** ma równanie $y = c$ (wszystkie jej punkty leżą na stałej wysokości $c$, a współczynnik kierunkowy wynosi $a_1 = 0$). **Prosta pionowa** ma równanie $x = d$ (wszystkie jej punkty mają tę samą pierwszą współrzędną $d$ i nie ma ona współczynnika kierunkowego).
+
+Spróbuj podstawić $a_1 = 0$ do warunku $a_1 \cdot a_2 = -1$: dostajesz $0 \cdot a_2 = -1$, czyli równanie bez rozwiązania. Prosta pozioma $y = 4$ ma jednak prostą prostopadłą – jest nią każda **prosta pionowa** $x = d$. Podobnie każde dwie proste pionowe $x = d_1$ i $x = d_2$ są do siebie **równoległe** (pokrywają się dla $d_1 = d_2$, a nie przecinają się dla $d_1 \neq d_2$). Ten szczególny przypadek zawsze sprawdzamy osobno.
 
 ```callout
 kind: definicja
@@ -194,7 +221,7 @@ text: 'Aby szybko znaleźć $a_2$ prostopadłej prostej, zapisz $a_1$ jako ułam
 
 ## Cztery klasyczne konstrukcje w układzie współrzędnych
 
-Znając warunki $a_1 = a_2$ oraz $a_1 \cdot a_2 = -1$, potrafisz za pomocą samych rachunków rozwiązać cztery podstawowe zadania geometryczne z płaszczyzny:
+Znając warunki $a_1 = a_2$ oraz $a_1 \cdot a_2 = -1$, rozwiążesz rachunkiem cztery podstawowe zadania geometryczne. Dwa z nich używają ważnych pojęć: **symetralna odcinka** to jedyna prosta prostopadła do odcinka i przechodząca dokładnie przez jego środek (nie jest to dowolna prosta przez środek). **Wysokość trójkąta** to odcinek poprowadzony z wierzchołka prostopadle do przeciwległego boku (lub jego przedłużenia).
 
 ```steps
 title: Cztery najczęstsze zadania z prostymi równoległymi i prostopadłymi
@@ -215,6 +242,8 @@ done: Zauważ, jak pięknie wszystkie cztery sprowadzają się do tej samej idei
 ```
 
 ## Przykłady rozwiązane krok po kroku
+
+Zacznijmy od pary prostych przechodzących przez punkt $P = (2, 1)$: jednej równoległej i jednej prostopadłej do prostej $k\colon y = -\frac{2}{3}x + 4$. W scenie poniżej prosta $k$ jest zapisana w równoważnej postaci bez ułamków ($2x + 3y = 12$ po pomnożeniu przez $3$). Sprawdź na wykresie oba położenia, a potem prześledź rachunek.
 
 ```scene
 model: matematyka/dwie-proste

@@ -3,6 +3,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, 
 import { Link, useLocation, useNavigate, useParams } from "react-router";
 import { gradeLabel, levelLabel, plural, type Level, type SchoolId } from "@podrecznik/shared";
 import { LessonScope, Prose, splitLesson, type LessonPart } from "../components/LessonMarkdown";
+import { LessonPeekProvider } from "../components/LessonPeekDrawer";
 import { MiniMarkdown } from "../components/MiniMarkdown";
 import { Disclosure } from "../components/Collapse";
 import { AppFrame, BookCard, ICON } from "../components/shell/AppFrame";
@@ -185,9 +186,11 @@ export function LessonPage() {
   );
   const lessonCatalogHref = bookVersion && !bookVersion.inForce ? "/podreczniki?podstawa=nowa" : "/podreczniki";
   const frame = (side: ReactNode, bar: { where: string; now: string }, children: ReactNode) => (
-    <AppFrame color={color} side={side} bar={bar} catalogHref={lessonCatalogHref} back={{ to: backHref, label: `Wróć do spisu tematów: ${subject?.name ?? "Podręcznik"}` }}>
-      {children}
-    </AppFrame>
+    <LessonPeekProvider>
+      <AppFrame color={color} side={side} bar={bar} catalogHref={lessonCatalogHref} back={{ to: backHref, label: `Wróć do spisu tematów: ${subject?.name ?? "Podręcznik"}` }}>
+        {children}
+      </AppFrame>
+    </LessonPeekProvider>
   );
 
   if (lesson.isLoading) {

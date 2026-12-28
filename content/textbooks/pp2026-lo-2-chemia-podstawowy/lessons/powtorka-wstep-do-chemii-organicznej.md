@@ -13,7 +13,31 @@ keywords: [powtórka, wzór szkieletowy, grupy funkcyjne, nazwy zwyczajowe, izom
 
 ## Mapa całej chemii organicznej na jednym ekranie
 
-Zanim zmierzysz się z zadaniami sprawdzającymi, zbierz w jednym miejscu całą architekturę cząsteczek węgla. W tej powtórce wszystko łączy się w jedną logiczną całość: od **czterowartościowości węgla** (zawsze dokładnie $4$ wiązania przy $\text{C}$, $2$ przy $\text{O}$, $1$ przy $\text{H}$ i halogenach), przez **cztery rodzaje wzorów** (sumaryczny, strukturalny, półstrukturalny, szkieletowy) i **izomerię konstytucyjną**, aż po **polarność, wiązania wodorowe i rozpuszczalność**.
+Wszystkie paliwa, tworzywa, aromaty owocowe, witaminy i leki z apteczki podlegają tym samym kilku zasadom budowy cząsteczek węgla. Zrozumienie tych podstaw pozwala czytać dowolny wzór organiczny bez uczenia się go na pamięć oraz od razu przewidywać, czy substancja rozpuści się w wodzie, czy w tłuszczu i jak łatwo wyparuje.
+
+W tej powtórce połączysz w jedną całość **czterowartościowość węgla**, **cztery rodzaje wzorów**, **grupy funkcyjne**, **nazewnictwo IUPAC**, **izomerię konstytucyjną** oraz **wiązania wodorowe**. Opanowanie tego działu przygotuje Cię pewnie zarówno do sprawdzianu, jak i do kolejnego rozdziału o reakcjach związków organicznych.
+
+```recap
+title: Szybki powrót do kluczowych lekcji działu
+prompt: Jeśli w trakcie powtórki któryś temat wymaga dokładniejszego wyjaśnienia, otwórz odpowiednią lekcję.
+tabs:
+  - label: Teoria strukturalna i cztery wzory
+    text: 'Węgiel tworzy $4$ wiązania, tlen $2$, a wodór i halogeny po $1$. Wzór szkieletowy ukrywa litery $\text{C}$ oraz wodory przy węglach, ale zawsze pokazuje heteroatomy.'
+    link: /lekcja/pp2026-lo-2-chemia-podstawowy/teoria-strukturalna-i-wzory-organiczne
+    linkLabel: Wróć do teorii strukturalnej i wzorów
+  - label: Nazewnictwo IUPAC i 11 nazw zwyczajowych
+    text: 'Nazwa systematyczna składa się z podstawników, rdzenia ($1\text{–}8$ atomów $\text{C}$), typu wiązania i końcówki grupy funkcyjnej. Warto też znać $11$ nazw zwyczajowych.'
+    link: /lekcja/pp2026-lo-2-chemia-podstawowy/nazewnictwo-systematyczne-i-zwyczajowe
+    linkLabel: Wróć do nazewnictwa IUPAC
+  - label: Izomeria konstytucyjna
+    text: 'Izomery konstytucyjne mają ten sam wzór sumaryczny, ale inną kolejność połączenia atomów (izomeria szkieletowa, położenia i grup funkcyjnych).'
+    link: /lekcja/pp2026-lo-2-chemia-podstawowy/izomeria-konstytucyjna
+    linkLabel: Wróć do izomerii konstytucyjnej
+  - label: Wiązania wodorowe i właściwości fizyczne
+    text: 'Mostki wodorowe podnoszą temperaturę wrzenia i lepkość (etanol, kwasy, glicerol), a siły van der Waalsa rosną z długością łańcucha (metan – heksan – parafina).'
+    link: /lekcja/pp2026-lo-2-chemia-podstawowy/wiazania-wodorowe-i-wlasciwosci-fizyczne
+    linkLabel: Wróć do wiązań wodorowych i właściwości
+```
 
 ### Syntetyczna mapa klas związków i grup funkcyjnych
 
@@ -24,8 +48,8 @@ Zanim zmierzysz się z zadaniami sprawdzającymi, zbierz w jednym miejscu całą
 | **Alkiny** | wiązanie potrójne $\text{C}\equiv\text{C}$ | końcówka **-yn / -in** | $\text{CH}\equiv\text{CH}$ (etyn / acetylen) | Niepolarne |
 | **Węglowodory aromatyczne** | pierścień benzenowy ($6\text{ C}$, zdelokalizowana chmura $6$ elektronów; w zapisie Kekulégo $3$ naprzemienne wiązania podwójne) | pochodne benzenu | $\text{C}_6\text{H}_4(\text{CH}_3)_2$ (ksylen) | Niepolarne (mieszają się z benzyną) |
 | **Halogenopochodne** | podstawniki $-\text{F}, -\text{Cl}, -\text{Br}, -\text{I}$ | przedrostki **fluoro-, chloro-, bromo-, jodo-** | $\text{CH}_3-\text{CHCl}-\text{CH}_3$ (2-chloropropan) | Zwykle bardzo słabo rozpuszczalne w wodzie (brak wiązań wodorowych) |
-| **Alkohole** | grupa hydroksylowa **$-\text{OH}$** | końcówka **-ol** | $\text{CH}_3\text{CH}_2\text{OH}$ (etanol) | Polarna główka + niepolarny ogon; krótkie i poliole (glicerol) mieszają się z wodą, długie (heksan-1-ol, mentol) nie |
-| **Kwasy karboksylowe** | grupa karboksylowa **$-\text{COOH}$** | **kwas …-owy** | $\text{CH}_3\text{COOH}$ (kwas etanowy / octowy) | Bardzo silna polarna główka (dimery wodorowe); do $4\text{ C}$ mieszają się z wodą, wyższe (stearynowy) nie |
+| **Alkohole** | grupa hydroksylowa **$-\text{OH}$** | końcówka **-ol** | $\text{CH}_3\text{CH}_2\text{OH}$ (etanol) | Polarna główka + niepolarny ogon; krótkie i alkohole z kilkoma $-\text{OH}$ (poliole, np. glicerol) mieszają się z wodą, długie (heksan-1-ol, mentol) nie |
+| **Kwasy karboksylowe** | grupa karboksylowa **$-\text{COOH}$** | **kwas …-owy** | $\text{CH}_3\text{COOH}$ (kwas etanowy / octowy) | Bardzo silna polarna główka (pary cząsteczek – dimery wodorowe); do $4\text{ C}$ mieszają się z wodą, wyższe (stearynowy) nie |
 | **Estry** | grupa estrowa **$-\text{COO}-$** | **…-ian (…-an) …-ylu** | $\text{CH}_3\text{COOCH}_2\text{CH}_3$ (etanian / octan etylu) | Brak wiązań wodorowych między własnymi cząsteczkami → lotne, pachnące, na ogół słabo rozpuszczalne w wodzie |
 
 ```callout
@@ -121,7 +145,7 @@ parts:
 
 - **Izomeria szkieletowa:** różny kształt łańcucha węglowego (np. prosty **butan** kontra rozgałęziony **2-metylopropan**, oba $\text{C}_4\text{H}_{10}$).
 - **Izomeria położenia** (wiązania wielokrotnego, podstawnika lub grupy funkcyjnej): ten sam szkielet, inne miejsce grupy (np. **butan-1-ol** kontra **butan-2-ol**, albo **but-1-en** kontra **but-2-en**).
-- **Izomeria grup funkcyjnych:** te same atomy tworzą różne klasy związków (np. alkohol **etanol** $\text{C}_2\text{H}_5\text{OH}$, $T_{\text{wrz}} = +78^\circ\text{C}$, kontra **eter dimetylowy** $\text{CH}_3-\text{O}-\text{CH}_3$, $T_{\text{wrz}} = -24^\circ\text{C}$; albo **kwas butanowy** kontra ester **octan etylu**, oba $\text{C}_4\text{H}_8\text{O}_2$!).
+- **Izomeria grup funkcyjnych:** te same atomy tworzą różne klasy związków, na przykład **etanol** ($\text{C}_2\text{H}_5\text{OH}$, $+78^\circ\text{C}$) kontra **eter dimetylowy** ($\text{CH}_3-\text{O}-\text{CH}_3$, $-24^\circ\text{C}$), albo **kwas butanowy** kontra **octan etylu** ($\text{C}_4\text{H}_8\text{O}_2$).
 
 Przypomnij sobie w obrazie, skąd biorą się te różnice temperatur wrzenia.
 
@@ -188,14 +212,14 @@ title: '11 nazw zwyczajowych, które warto znać na pamięć'
 cards:
   - { front: 'etylen', back: 'Nazwa systematyczna: **eten** | Wzór: $\text{CH}_2=\text{CH}_2$ ($\text{C}_2\text{H}_4$) | Najprostszy alken; surowiec do produkcji polietylenu (PE) i naturalny hormon dojrzewania owoców.' }
   - { front: 'acetylen', back: 'Nazwa systematyczna: **etyn** | Wzór: $\text{CH}\equiv\text{CH}$ ($\text{C}_2\text{H}_2$) | Najprostszy alkin; bezbarwny gaz stosowany w palnikach acetylenowo-tlenowych do cięcia i spawania metali.' }
-  - { front: 'glicerol', back: 'Nazwa systematyczna: **propano-1,2,3-triol** | Wzór: $\text{HOCH}_2-\text{CH(OH)}-\text{CH}_2\text{OH}$ ($\text{C}_3\text{H}_8\text{O}_3$) | Alkohol z $3$ grupami $-\text{OH}$; gęsta, lepka, higroskopijna ciecz wrząca w $+290^\circ\text{C}$, składnik tłuszczów i kremów.' }
+  - { front: 'glicerol', back: 'Nazwa systematyczna: **propano-1,2,3-triol** | Wzór: $\text{HOCH}_2-\text{CH(OH)}-\text{CH}_2\text{OH}$ ($\text{C}_3\text{H}_8\text{O}_3$) | Alkohol z $3$ grupami $-\text{OH}$; gęsta, lepka, higroskopijna (chłonąca wilgoć) ciecz wrząca w $+290^\circ\text{C}$, składnik tłuszczów i kremów.' }
   - { front: 'kwas mrówkowy', back: 'Nazwa systematyczna: **kwas metanowy** | Wzór: $\text{HCOOH}$ | Najprostszy kwas karboksylowy ($1$ atom $\text{C}$); występuje w jadzie mrówek i włoskach parzących pokrzywy; miesza się z wodą.' }
   - { front: 'kwas octowy', back: 'Nazwa systematyczna: **kwas etanowy** | Wzór: $\text{CH}_3\text{COOH}$ | $2$ atomy $\text{C}$; główny składnik octu spożywczego ($6$–$10\%$); miesza się z wodą bez ograniczeń, wrze w $+118^\circ\text{C}$.' }
-  - { front: 'kwas szczawiowy', back: 'Nazwa systematyczna: **kwas etanodiowy** | Wzór: $\text{HOOC}-\text{COOH}$ ($\text{C}_2\text{H}_2\text{O}_4$) | Kwas dikarboksylowy ($2$ grupy $-\text{COOH}$); występuje m.in. w liściach szczawiu i rabarbaru; ciało stałe dobrze rozpuszczalne w wodzie.' }
-  - { front: 'kwas palmitynowy', back: 'Nazwa systematyczna: **kwas heksadekanowy** | Wzór: $\text{C}_{15}\text{H}_{31}\text{COOH}$ ($16$ atomów $\text{C}$) | Nasycony wyższy kwas tłuszczowy; białe ciało stałe nierozpuszczalne w wodzie, składnik tłuszczów i mydeł.' }
+  - { front: 'kwas szczawiowy', back: 'Nazwa systematyczna: **kwas etanodiowy** | Wzór: $\text{HOOC}-\text{COOH}$ ($\text{C}_2\text{H}_2\text{O}_4$) | Kwas dikarboksylowy (ma $2$ grupy $-\text{COOH}$); występuje w szczawiu i rabarbarze; ciało stałe dobrze rozpuszczalne w wodzie.' }
+  - { front: 'kwas palmitynowy', back: 'Nazwa systematyczna: **kwas heksadekanowy** | Wzór: $\text{C}_{15}\text{H}_{31}\text{COOH}$ ($16$ atomów $\text{C}$) | Nasycony wyższy kwas tłuszczowy (długi łańcuch z samymi wiązaniami $\text{C}-\text{C}$); białe ciało stałe nierozpuszczalne w wodzie, składnik tłuszczów i mydeł.' }
   - { front: 'kwas stearynowy', back: 'Nazwa systematyczna: **kwas oktadekanowy** | Wzór: $\text{C}_{17}\text{H}_{35}\text{COOH}$ ($18$ atomów $\text{C}$) | Nasycony wyższy kwas tłuszczowy; białe woskowate ciało stałe nierozpuszczalne w wodzie (świece, mydła, kremy).' }
   - { front: 'kwas oleinowy', back: 'Nazwa systematyczna: **kwas oktadek-9-enowy** | Wzór: $\text{C}_{17}\text{H}_{33}\text{COOH}$ ($18$ atomów $\text{C}$) | Nienasycony wyższy kwas tłuszczowy ($1$ wiązanie $\text{C}=\text{C}$); oleista ciecz nierozpuszczalna w wodzie, główny składnik oliwy z oliwek.' }
-  - { front: 'kwas mlekowy', back: 'Nazwa systematyczna: **kwas 2-hydroksypropanowy** | Wzór: $\text{CH}_3-\text{CH(OH)}-\text{COOH}$ | Hydroksykwas (grupa $-\text{OH}$ i $-\text{COOH}$); powstaje w fermentacji mlekowej (jogurty, kiszonki) oraz w mięśniach; dobrze rozpuszcza się w wodzie.' }
+  - { front: 'kwas mlekowy', back: 'Nazwa systematyczna: **kwas 2-hydroksypropanowy** | Wzór: $\text{CH}_3-\text{CH(OH)}-\text{COOH}$ | Hydroksykwas (ma jednocześnie grupę $-\text{OH}$ i $-\text{COOH}$); powstaje w fermentacji mlekowej (jogurty, kiszonki) oraz w mięśniach; dobrze rozpuszcza się w wodzie.' }
   - { front: 'kwas salicylowy', back: 'Nazwa systematyczna: **kwas 2-hydroksybenzoesowy** | Wzór: $\text{C}_6\text{H}_4(\text{OH})\text{COOH}$ ($\text{C}_7\text{H}_6\text{O}_3$) | Pierścień benzenowy + grupa $-\text{COOH}$ + grupa $-\text{OH}$; związek z kory wierzby, z którego otrzymuje się aspirynę.' }
 ```
 

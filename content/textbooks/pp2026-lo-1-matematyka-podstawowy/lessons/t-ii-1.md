@@ -18,12 +18,23 @@ $$
 35n + 14
 $$
 
-To właśnie **wyrażenie algebraiczne** – połączenie liczb, liter (zmiennych) i znaków działań. Dopóki nie podasz, ile wynosi $n$, wyrażenie jest jak przepis kulinarny przed wybraniem liczby porcji. Kiedy jednak wstawisz konkretną liczbę (np. $n = 3$), otrzymujesz **wartość liczbową wyrażenia**: $35 \cdot 3 + 14 = 119\ \text{zł}$.
+To właśnie **wyrażenie algebraiczne** – zapis łączący liczby, litery (czyli **zmienne**, zastępujące dowolną wybraną liczbę) oraz znaki działań. Z takich wyrażeń korzystają arkusze kalkulacyjne, wzory w fizyce i programy komputerowe. Kiedy w miejsce zmiennej wstawisz konkretną liczbę (np. $n = 3$), otrzymujesz **wartość liczbową wyrażenia**: $35 \cdot 3 + 14 = 119\ \text{zł}$. W tej lekcji opanujesz bezbłędne podstawianie liczb ujemnych, sprawdzanie rozwiązań bez rozwiązywania równań oraz wyłączanie wspólnego czynnika przed nawias – umiejętność kluczową dla równań kwadratowych.
 
-```callout
-kind: wskazowka
-title: Nie pamiętasz kolejności działań albo ukrytego znaku mnożenia?
-text: 'Jeśli zastanawiasz się, dlaczego $3x$ to mnożenie, albo jak działają potęgi przy liczbach ujemnych, zajrzyj bez żadnego skrępowania do lekcji [Nawiasy, kolejność działań i ułamki bez paniki](/lekcja/pp2026-lo-1-matematyka-podstawowy/podstawy-nawiasy-i-kolejnosc) oraz [Dziwne znaki i litery we wzorach: słownik języka matematyki](/lekcja/pp2026-lo-1-matematyka-podstawowy/podstawy-znaki-i-wzory).'
+```recap
+title: Zanim zaczniesz – trzy rzeczy, na których opiera się ta lekcja
+tabs:
+  - label: Kolejność działań i ukryte mnożenie
+    text: |
+      Zapis $3x$ oznacza $3 \cdot x$, a $2xy$ oznacza $2 \cdot x \cdot y$. Najpierw obliczamy potęgi, potem mnożenia i dzielenia, a na końcu dodawanie i odejmowanie.
+    link: /lekcja/pp2026-lo-1-matematyka-podstawowy/podstawy-nawiasy-i-kolejnosc
+  - label: Potęgi liczb ujemnych
+    text: |
+      W zapisie $(-3)^2$ do kwadratu idzie minus razem z trójką, co daje $9$. W zapisie $-3^2$ potęgujemy tylko trójkę i dopisujemy minus, co daje $-9$.
+    link: /lekcja/pp2026-lo-1-matematyka-podstawowy/podstawy-potegi-i-pierwiastki
+  - label: Zmienne i symbole we wzorach
+    text: |
+      Zmienna (np. $x$, $y$, $n$) reprezentuje liczbę, którą możemy podstawić. Klamra łącząca dwa równania oznacza, że oba warunki muszą być spełnione jednocześnie.
+    link: /lekcja/pp2026-lo-1-matematyka-podstawowy/podstawy-znaki-i-wzory
 ```
 
 ## Pułapka numer jeden: podstawianie liczby ujemnej
@@ -82,7 +93,12 @@ text: 'Gdy podstawiasz **liczbę ujemną** (albo ułamek) w miejsce litery, **za
 
 ## Sprawdzanie rozwiązań bez rozwiązywania równania
 
-W zadaniach z liceum (i na maturze!) często nie musisz w ogóle rozwiązywać skomplikowanego równania, nierówności ani układu równań. Zamiast tego pada pytanie: *„Sprawdź, czy liczba $x = -2$ jest rozwiązaniem równania”* albo *„Sprawdź, czy para $(3, -1)$ spełnia układ równań”*.
+Przypomnijmy krótko trzy pojęcia, które za chwilę pojawią się w przykładach:
+- **Równanie** to zapis ze znakiem równości ($=$), dla którego szukamy liczb zamieniających obie strony w tę samą wartość.
+- **Nierówność** to zapis ze znakiem $<, >, \le$ lub $\ge$, określający warunek bycia mniejszym albo większym.
+- **Układ równań** to dwa (lub więcej) równania spięte klamrą – rozwiązaniem jest **para liczb** $(x, y)$, która spełnia wszystkie równania jednocześnie.
+
+W zadaniach z liceum (i na maturze!) często nie musisz w ogóle rozwiązywać skomplikowanego równania, nierówności ani układu. Zamiast tego pada pytanie: *„Sprawdź, czy liczba $x = -2$ jest rozwiązaniem równania”* albo *„Sprawdź, czy para $(3, -1)$ spełnia układ równań”*.
 
 Jak to zrobić błyskawicznie? Policz osobno **lewą stronę ($L$)** i **prawą stronę ($P$)**, podstawiając podane liczby, a potem porównaj wyniki.
 
@@ -159,7 +175,12 @@ result: 'Para $(2, -3)$ **nie jest** rozwiązaniem tego układu, mimo że spełn
 
 ## Wyłączanie jednomianu poza nawias – czyli mnożenie „do tyłu”
 
-Pamiętasz prawo rozdzielności mnożenia względem dodawania? Kiedy mnożysz jednomian przez sumę w nawiasie, mnożysz go przez każdy składnik po kolei:
+Zanim zaczniemy, ustalmy trzy nazwy, które porządkują całą algebrę:
+- **Jednomian** to pojedyncza liczba, pojedyncza litera albo ich **iloczyn** (wynik mnożenia), na przykład $7$, $x$, $-3x^2$ czy $5ab$. Jednomian nie zawiera dodawania ani odejmowania między wyrazami – wyrażenie $3x + 2$ nie jest jednomianem, lecz sumą dwóch jednomianów.
+- **Współczynnik liczbowy** to liczba stojąca na początku jednomianu (np. w $6x^3$ współczynnikiem jest $6$, a **wykładnikiem** potęgi jest $3$).
+- **Prawo rozdzielności mnożenia względem dodawania** mówi, że mnożenie liczby przez sumę w nawiasie daje ten sam wynik co pomnożenie każdego składnika osobno: $a(b + c) = ab + ac$.
+
+Zobaczmy to na przykładzie. Kiedy mnożysz jednomian $3x^2$ przez wyrażenie w nawiasie $(2x - 3)$, mnożysz go przez każdy składnik (wyraz sumy) po kolei:
 
 $$
 3x^2(2x - 3) = 3x^2 \cdot 2x - 3x^2 \cdot 3
@@ -171,9 +192,9 @@ $$
 3x^2(2x - 3) = 6x^3 - 9x^2
 $$
 
-**Wyłączanie jednomianu poza nawias** to dokładnie ta sama operacja, tylko wykonana **w odwrotną stronę**: widzisz sumę $6x^3 - 9x^2$ i pytasz: *„Co wspólnego siedzi w obu wyrazach, żeby dało się to wyciągnąć przed nawias?”* (czyli zapisać wyrażenie jako iloczyn!).
+**Wyłączanie jednomianu poza nawias** to dokładnie ta sama operacja, tylko wykonana w odwrotną stronę. Widzisz sumę $6x^3 - 9x^2$ i szukasz największego wspólnego **czynnika** (wyrażenia, przez które dzielą się oba składniki), aby zapisać sumę jako iloczyn: $3x^2(2x - 3)$.
 
-Po co nam ta umiejętność? Już za dwie lekcje zobaczysz, że dzięki wyłączaniu przed nawias rozwiązujesz równania kwadratowe (np. $6x^3 - 9x^2 = 0$) w 5 sekund i błyskawicznie skracasz ułamki algebraiczne.
+W tym procesie korzystamy z **NWD** (**największego wspólnego dzielnika**) – czyli największej liczby całkowitej dodatniej, przez którą bez reszty dzielą się wszystkie dane współczynniki (np. dla $6$ i $9$ jest to $3$). Po co nam ta umiejętność? Już za dwie lekcje wyłączanie przed nawias pozwoli rozwiązywać niepełne równania kwadratowe (np. $6x^3 - 9x^2 = 0$) w 5 sekund oraz skracać **ułamki algebraiczne** (ułamki zawierające litery w liczniku lub mianowniku).
 
 ```scene
 model: matematyka/wylaczanie-przed-nawias

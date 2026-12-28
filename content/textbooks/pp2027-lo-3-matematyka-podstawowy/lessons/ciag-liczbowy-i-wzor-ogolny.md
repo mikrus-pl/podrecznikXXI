@@ -13,22 +13,42 @@ keywords: [ciąg liczbowy, wyraz ciągu, wzór ogólny, dziedzina ciągu, monoto
 
 ## Jak opisać nieskończoną listę jednym zdaniem?
 
-Pomyśl o szkolnych szafkach ponumerowanych kolejno od $1$, o miejscach w rzędzie w kinie albo o liście utworów na playliście. W każdym z tych miejsc obowiązuje porządek: jest element nr $1$, element nr $2$, element nr $3$ i tak dalej.
+Z uporządkowanymi listami spotykasz się codziennie: to szkolne szafki ponumerowane od $1$, kolejne utwory na playliście, godzinowe pomiary temperatury w stacji pogodowej albo tablice danych w programowaniu. W każdym z tych miejsc liczy się kolejność – istnieje element pierwszy, drugi, trzeci i kolejne.
 
-Teraz wyobraź sobie nieskończoną listę wszystkich dodatnich liczb nieparzystych:
+W tej lekcji nauczysz się opisywać takie listy liczb jednym krótkim przepisem matematycznym. Ta umiejętność odblokowuje szybkie wyznaczanie dowolnie dalekiego elementu listy, sprawdzanie, czy konkretna liczba w ogóle na niej występuje, oraz pewne badanie kierunku zmian całego ciągu – co stanowi fundament dla finansów, informatyki i fizyki.
+
+```recap
+title: Zanim zaczniesz – przypomnij sobie funkcje, równania i ułamki
+prompt: Wybierz kartę, aby odświeżyć wiadomości potrzebne przy badaniu ciągów.
+tabs:
+  - label: Funkcja, dziedzina i wykres
+    text: 'Funkcja przyporządkowuje każdemu argumentowi z dziedziny dokładnie jedną wartość. Ciąg okaże się szczególnym przypadkiem funkcji.'
+    link: /lekcja/pp2027-lo-1-matematyka-podstawowy/funkcja-i-jej-wykres
+    linkLabel: Wróć do funkcji i jej wykresu
+  - label: Równania i nierówności
+    text: 'Aby sprawdzić, czy zadana liczba występuje w ciągu albo ile ciąg ma wyrazów ujemnych, będziemy rozwiązywać równania kwadratowe i nierówności liniowe.'
+    link: /lekcja/pp2027-lo-1-matematyka-podstawowy/t-ii-5
+    linkLabel: Wróć do równań i nierówności
+  - label: Ułamki z literą w mianowniku
+    text: 'Przy badaniu ciągów ułamkowych sprowadzamy wyrażenia do wspólnego mianownika, pamiętając o poprawnym odejmowaniu liczników.'
+    link: /lekcja/pp2026-lo-2-matematyka-podstawowy/mnozenie-i-dzielenie-wyrazen-wymiernych
+    linkLabel: Wróć do wyrażeń wymiernych
+```
+
+Wyobraź sobie nieskończoną listę wszystkich dodatnich liczb nieparzystych:
 
 $$
 1,\quad 3,\quad 5,\quad 7,\quad 9,\quad 11,\quad \dots
 $$
 
-Gdyby ktoś zapytał o **tysięczną** liczbę na tej liście, czy trzeba by wypisywać najpierw $999$ poprzednich liczb? Na szczęście nie! Wystarczy zauważyć prostą regułę łączącą numer miejsca $n$ z liczbą stojącą na tym miejscu:
+Każdą kolejną liczbę na takiej liście nazywamy **wyrazem ciągu**, a jej pozycję na liście – **numerem (indeksem)** wyrazu, zapisywanym małą cyfrą u dołu (np. $a_1 = 1$, $a_2 = 3$, $a_3 = 5$). Gdyby ktoś zapytał o **tysięczny** wyraz tej listy, nie trzeba wypisywać $999$ poprzednich liczb. Wystarczy zapisać prostą regułę łączącą numer miejsca $n$ z wartością stojącą na tym miejscu:
 
 - miejsce nr $1$: $2 \cdot 1 - 1 = 1$,
 - miejsce nr $2$: $2 \cdot 2 - 1 = 3$,
 - miejsce nr $3$: $2 \cdot 3 - 1 = 5$,
 - miejsce nr $n$: $a_n = 2n - 1$.
 
-Jedno krótkie wyrażenie $a_n = 2n - 1$ zamyka w sobie całą nieskończoną listę! Dla $n = 1000$ natychmiast dostajemy tysięczny wyraz ($2 \cdot 1000 - 1 = 1999$), czyli $a_{1000} = 1999$. Taki przepis to właśnie **wzór ogólny ciągu**.
+Jedno krótkie wyrażenie $a_n = 2n - 1$ zamyka w sobie całą nieskończoną listę. Dla $n = 1000$ natychmiast dostajemy tysięczny wyraz ($2 \cdot 1000 - 1 = 1999$), czyli $a_{1000} = 1999$. Taki przepis, który pozwala obliczyć dowolny wyraz bezpośrednio z jego numeru $n$ (bez liczenia wszystkich wcześniejszych wyrazów), nazywamy **wzorem ogólnym ciągu**.
 
 ## Głębokie dlaczego: ciąg to funkcja z dziurawą dziedziną
 
@@ -101,7 +121,7 @@ text: 'Kiedy w zadaniu pytają: „Który wyraz ciągu $a_n$ jest równy $k$?”
 Najwygodniej jest podać ciąg wzorem ogólnym (np. $a_n = n^2 - 3n$), ale ciągi można też opisywać na inne sposoby:
 
 - **Opisem słownym**, na przykład „kolejne liczby pierwsze”: $2, 3, 5, 7, 11, 13, 17, \dots$ (do dziś nie istnieje prosty wzór algebraiczny na $n$-tą liczbę pierwszą!).
-- **Rekurencyjnie**, czyli podając pierwsze wyrazy i przepis, jak z poprzednich wyrazów zbudować następny. Najsłynniejszy przykład to **ciąg Fibonacciego**: zaczynamy od $F_1 = 1$ i $F_2 = 1$, a każdy kolejny wyraz jest sumą dwóch poprzednich ($F_{n+2} = F_n + F_{n+1}$). Otrzymujemy:
+- **Rekurencyjnie (wzorem rekurencyjnym)** – podajemy pierwsze wyrazy oraz przepis, jak z poprzednich wyrazów zbudować następny. W przeciwieństwie do wzoru ogólnego, wzór rekurencyjny nie daje od razu tysięcznego wyrazu – wymaga przejścia krok po kroku od początku. Najsłynniejszy przykład to **ciąg Fibonacciego**: zaczynamy od $F_1 = 1$ i $F_2 = 1$, a każdy kolejny wyraz jest sumą dwóch poprzednich ($F_{n+2} = F_n + F_{n+1}$). Otrzymujemy:
 
 $$
 1,\quad 1,\quad 2,\quad 3,\quad 5,\quad 8,\quad 13,\quad 21,\quad 34,\quad \dots
@@ -111,7 +131,9 @@ Liczby Fibonacciego zadziwiająco często pojawiają się w przyrodzie – międ
 
 ## Monotoniczność ciągu: dlaczego nie wystarczy sprawdzić trzech wyrazów?
 
-Intuicyjnie ciąg jest **rosnący**, gdy idąc wzdłuż listy, w każdym kroku trafiamy na liczbę większą niż poprzednia ($a_1 < a_2 < a_3 < \dots$), czyli gdy dla **każdego** $n \in \mathbb{N}_+$ zachodzi $a_{n+1} > a_n$. Przenosząc $a_n$ na lewą stronę, dostajemy uniwersalny test na monotoniczność – badanie znaku różnicy $a_{n+1} - a_n$:
+**Monotoniczność ciągu** to informacja o kierunku zmian jego kolejnych wyrazów – mówi, czy liczby na liście stale rosną, stale maleją, utrzymują tę samą wartość, czy zmieniają kierunek. Ciąg jest **rosnący**, gdy w każdym kroku trafiamy na liczbę ściśle większą od poprzedniej ($a_{n+1} > a_n$), a **niemalejący**, gdy dopuszczamy też sąsiednie wyrazy równe ($a_{n+1} \ge a_n$, jak na początku ciągu Fibonacciego: $1, 1, 2, 3, \dots$).
+
+Przenosząc $a_n$ na lewą stronę nierówności $a_{n+1} > a_n$, dostajemy uniwersalny test na monotoniczność – badanie znaku różnicy $a_{n+1} - a_n$ dla każdego $n \in \mathbb{N}_+$:
 
 | Znak różnicy $a_{n+1} - a_n$ (dla każdego $n \in \mathbb{N}_+$) | Rodzaj ciągu | Przykład |
 |---|---|---|

@@ -13,19 +13,21 @@ keywords: [metoda podstawiania, równanie dwukwadratowe, zmienna pomocnicza, ró
 
 ## Ukryty trójmian kwadratowy – po co wprowadzamy zmienną pomocniczą?
 
-Spójrz na równanie czwartego stopnia:
+W inżynierii, geometrii i analizie danych często spotykamy równania wyższych stopni albo układy opisujące przecięcie prostoliniowej trasy z okręgiem czy parabolą. Zamiast uczyć się dziesiątek osobnych wzorów, matematycy sprowadzają je do jednego dobrze znanego narzędzia – równania kwadratowego. Ta umiejętność otwiera też drogę do rozwiązywania równań wykładniczych, logarytmicznych i trygonometrycznych w dalszych klasach.
+
+Spójrz na przykład równania czwartego stopnia:
 
 $$
 x^4 - 5x^2 + 4 = 0
 $$
 
-Na pierwszy rzut oka to równanie wygląda groźnie, ponieważ w szkole nie uczymy się wzoru na wyróżnik dla równań stopnia czwartego. Zauważ jednak powtarzającą się budowę jego składników: potęga $x^4$ jest równa $(x^2)^2$. Możemy więc przepisać całe równanie tak, aby wyeksponować powtarzający się blok $x^2$:
+Tego typu równanie – zawierające wyłącznie parzyste potęgi $x^4$ i $x^2$ oraz wyraz wolny (bez $x^3$ i $x$) – nazywamy **równaniem dwukwadratowym**. Zauważ jego powtarzającą się budowę: potęga $x^4$ jest równa $(x^2)^2$. Możemy więc wyeksponować powtarzający się blok $x^2$:
 
 $$
 (x^2)^2 - 5 \cdot (x^2) + 4 = 0
 $$
 
-Jeśli cały blok $x^2$ oznaczymy chwilowo jedną literą $t$ (zapisujemy $t = x^2$), to równanie czwartego stopnia natychmiast zamieni się w dobrze znane równanie kwadratowe:
+Jeśli cały blok $x^2$ oznaczymy jedną literą $t$ (zapisujemy $t = x^2$), czyli wprowadzimy **zmienną pomocniczą** (tymczasową literę zastępującą powtarzające się wyrażenie), równanie czwartego stopnia natychmiast zamienia się w zwykłe równanie kwadratowe:
 
 $$
 t^2 - 5t + 4 = 0
@@ -37,7 +39,7 @@ Sprawdźmy na konkretnych liczbach, jak działa powrót do niewiadomej $x$. Rów
 
 Podstawienie na przykład $x = 2$ do wyjściowego równania potwierdza wynik: lewa strona przyjmuje wartość $16 - 20 + 4$, czyli dokładnie $0$.
 
-Siła **metody podstawiania** polega na tym, że ten sam szkielet $a \cdot (\text{blok})^2 + b \cdot (\text{blok}) + c = 0$ ($a \neq 0$) ukrywa się nie tylko w równaniach czwartego stopnia, lecz także w równaniach z pierwiastkiem $\sqrt{x}$, z wartością bezwzględną $\lvert x \rvert$, z ułamkami czy z powtarzającym się wyrażeniem algebraicznym. W drugiej części lekcji zobaczymy ponadto, jak do równania kwadratowego prowadzą układy dwóch równań z dwiema niewiadomymi.
+Na tym właśnie polega **metoda podstawiania**: zastępujemy powtarzający się blok jedną zmienną $t$, rozwiązujemy równanie kwadratowe dla $t$, a potem wracamy do $x$. Ten sam szkielet $a \cdot (\text{blok})^2 + b \cdot (\text{blok}) + c = 0$ ($a \neq 0$) ukrywa się w równaniach z pierwiastkiem $\sqrt{x}$, z wartością bezwzględną $\lvert x \rvert$ i z ułamkami. W drugiej części lekcji zobaczymy też, jak do równania kwadratowego prowadzą układy dwóch równań z dwiema niewiadomymi.
 
 ```recap
 title: Zanim zaczniesz – przypomnij sobie równania kwadratowe i dziedzinę
@@ -78,7 +80,55 @@ text: |
   2. **Wyznaczenie wartości $t$ to dopiero połowa rozwiązania.** Odpowiedzią do zadania są zawsze wartości pierwotnej niewiadomej $x$, a nie zmiennej pomocniczej $t$.
 ```
 
-Prześledźmy dwa przykłady, w których jedno z rozwiązań równania pomocniczego $t$ trzeba świadomie odrzucić. Najpierw zobacz, skąd się bierze to odrzucanie.
+Prześledźmy dwa przykłady, w których jedno z rozwiązań równania pomocniczego $t$ trzeba świadomie odrzucić, a następnie zobaczmy geometryczną przyczynę tego odrzucania na wykresie.
+
+```derivation
+title: 'Przykład 1: Równanie dwukwadratowe z ujemnym pierwiastkiem pomocniczym'
+task: 'x^4 - 7x^2 - 18 = 0'
+idea: 'Równanie zawiera tylko $x^4 = (x^2)^2$ i $x^2$, więc oznaczamy $t = x^2$ i dostajemy zwykłe równanie kwadratowe. Kwadrat liczby rzeczywistej nigdy nie jest ujemny – dlatego od razu zapisujemy warunek $t \ge 0$, a ujemne $t$ odrzucamy. Na końcu wracamy od $t$ do $x$.'
+steps:
+  - eq: 'x^4 - 7x^2 - 18 = 0'
+    op: 'Podstawiamy $t = x^2$, gdzie $t \ge 0$'
+    why: '$x^4 = x^2 \cdot x^2 = (x^2)^2 = t^2$. Warunek $t \ge 0$ zapisujemy od razu, bo $t$ jest kwadratem liczby rzeczywistej.'
+  - eq: 't^2 - 7t - 18 = 0 \qquad (t \ge 0)'
+    op: 'Liczymy wyróżnik dla $a = 1$, $b = -7$, $c = -18$'
+  - eq: '\Delta = (-7)^2 - 4 \cdot 1 \cdot (-18) = 49 + 72 = 121'
+    op: 'Liczymy pierwiastki, $\sqrt{\Delta} = 11$'
+    why: 'Ze wzoru $t = \frac{-b \pm \sqrt{\Delta}}{2a}$: skoro $\Delta > 0$, są dwa różne pierwiastki – jeden z odjętym, drugi z dodanym $\sqrt{\Delta}$.'
+  - eq: 't_1 = \frac{7 - 11}{2} = -2 \qquad \text{oraz} \qquad t_2 = \frac{7 + 11}{2} = 9'
+    op: 'Odrzucamy $t_1 = -2$ i wracamy do $x$ przez $x^2 = 9$'
+    why: '$t_1 = -2$ nie spełnia warunku $t \ge 0$ – kwadrat żadnej liczby rzeczywistej nie jest równy $-2$. Zostaje $t_2 = 9$.'
+  - eq: 'x^2 = 9'
+    op: 'Szukamy liczb, których kwadrat wynosi $9$'
+    why: 'Są dwie: $3$ i $-3$, bo $(-3)^2 = 3^2 = 9$ – minus razy minus daje plus.'
+final: 'x = -3 \qquad \text{lub} \qquad x = 3'
+result: 'Sprawdzenie dla $x = -3$: $(-3)^4 - 7 \cdot (-3)^2 - 18 = 81 - 63 - 18 = 0$; dla $x = 3$ rachunek jest identyczny. Równanie ma dwa rozwiązania rzeczywiste: $x \in \{-3,\, 3\}$.'
+```
+
+W równaniach z pierwiastkiem warunek $t \ge 0$ jest jeszcze bardziej podstępny, ponieważ pierwiastek kwadratowy $\sqrt{x}$ jest z definicji liczbą nieujemną. Jeśli ktoś zapomni o warunku $t \ge 0$ i podniesie równość $\sqrt{x} = -3$ do kwadratu, otrzyma **fałszywe rozwiązanie** $x = 9$ (liczbę, która po podstawieniu nie spełnia wyjściowego równania). Zobacz w kolejnym przykładzie, jak warunek $t \ge 0$ przed tym chroni.
+
+```derivation
+title: 'Przykład 2: Równanie z pierwiastkiem i ochrona przed fałszywym rozwiązaniem'
+task: 'x - 2\sqrt{x} - 15 = 0'
+idea: 'Pierwiastek istnieje tylko dla $x \ge 0$, a wtedy $x = (\sqrt{x})^2$. Oznaczamy $t = \sqrt{x}$ i dostajemy równanie kwadratowe. Pierwiastek kwadratowy nigdy nie jest ujemny, więc obowiązuje $t \ge 0$ – ujemne $t$ odrzucamy, zanim wrócimy do $x$.'
+steps:
+  - text: 'Dziedzina: $x \ge 0$, czyli $D = [0;\, +\infty)$.'
+    eq: 'x - 2\sqrt{x} - 15 = 0'
+    op: 'Podstawiamy $t = \sqrt{x}$, gdzie $t \ge 0$, oraz $x = t^2$'
+    why: '$\sqrt{x}$ to liczba nieujemna, której kwadrat daje $x$ – stąd $x = (\sqrt{x})^2 = t^2$.'
+  - eq: 't^2 - 2t - 15 = 0 \qquad (t \ge 0)'
+    op: 'Liczymy wyróżnik dla $a = 1$, $b = -2$, $c = -15$'
+  - eq: '\Delta = (-2)^2 - 4 \cdot 1 \cdot (-15) = 4 + 60 = 64'
+    op: 'Liczymy pierwiastki, $\sqrt{\Delta} = 8$'
+  - eq: 't_1 = \frac{2 - 8}{2} = -3 \qquad \text{oraz} \qquad t_2 = \frac{2 + 8}{2} = 5'
+    op: 'Odrzucamy $t_1 = -3$ i wracamy do $x$ przez $\sqrt{x} = 5$'
+    why: 'Równość $\sqrt{x} = -3$ jest niemożliwa, bo pierwiastek nie bywa ujemny. Gdyby ją podnieść do kwadratu, wyszłoby fałszywe $x = 9$, które NIE spełnia równania: $9 - 2\sqrt{9} - 15 = 9 - 6 - 15 = -12 \neq 0$.'
+  - eq: '\sqrt{x} = 5'
+    op: 'Podnosimy obie strony do kwadratu'
+    why: 'Obie strony są nieujemne, a dla liczb nieujemnych $a = b$ wtedy i tylko wtedy, gdy $a^2 = b^2$. Fałszywe rozwiązania pojawiają się dopiero wtedy, gdy jedna strona może być ujemna – bo $(-3)^2 = 3^2$.'
+final: 'x = 25'
+result: 'Liczba $25$ należy do dziedziny $D = [0;\, +\infty)$. Sprawdzenie: $25 - 2\sqrt{25} - 15 = 25 - 10 - 15 = 0$. Jedynym rozwiązaniem równania jest $x = 25$.'
+```
 
 ```scene
 model: matematyka/uklad-paraboli-i-prostej
@@ -131,54 +181,6 @@ parts:
     text: 'Podstawienie z warunkiem, równanie pomocnicze, wartości $t$ i powrót do $x$.'
 ```
 
-```derivation
-title: 'Przykład 1: Równanie dwukwadratowe z ujemnym pierwiastkiem pomocniczym'
-task: 'x^4 - 7x^2 - 18 = 0'
-idea: 'Równanie zawiera tylko $x^4 = (x^2)^2$ i $x^2$, więc oznaczamy $t = x^2$ i dostajemy zwykłe równanie kwadratowe. Kwadrat liczby rzeczywistej nigdy nie jest ujemny – dlatego od razu zapisujemy warunek $t \ge 0$, a ujemne $t$ odrzucamy. Na końcu wracamy od $t$ do $x$.'
-steps:
-  - eq: 'x^4 - 7x^2 - 18 = 0'
-    op: 'Podstawiamy $t = x^2$, gdzie $t \ge 0$'
-    why: '$x^4 = x^2 \cdot x^2 = (x^2)^2 = t^2$. Warunek $t \ge 0$ zapisujemy od razu, bo $t$ jest kwadratem liczby rzeczywistej.'
-  - eq: 't^2 - 7t - 18 = 0 \qquad (t \ge 0)'
-    op: 'Liczymy wyróżnik dla $a = 1$, $b = -7$, $c = -18$'
-  - eq: '\Delta = (-7)^2 - 4 \cdot 1 \cdot (-18) = 49 + 72 = 121'
-    op: 'Liczymy pierwiastki, $\sqrt{\Delta} = 11$'
-    why: 'Ze wzoru $t = \frac{-b \pm \sqrt{\Delta}}{2a}$: skoro $\Delta > 0$, są dwa różne pierwiastki – jeden z odjętym, drugi z dodanym $\sqrt{\Delta}$.'
-  - eq: 't_1 = \frac{7 - 11}{2} = -2 \qquad \text{oraz} \qquad t_2 = \frac{7 + 11}{2} = 9'
-    op: 'Odrzucamy $t_1 = -2$ i wracamy do $x$ przez $x^2 = 9$'
-    why: '$t_1 = -2$ nie spełnia warunku $t \ge 0$ – kwadrat żadnej liczby rzeczywistej nie jest równy $-2$. Zostaje $t_2 = 9$.'
-  - eq: 'x^2 = 9'
-    op: 'Szukamy liczb, których kwadrat wynosi $9$'
-    why: 'Są dwie: $3$ i $-3$, bo $(-3)^2 = 3^2 = 9$ – minus razy minus daje plus.'
-final: 'x = -3 \qquad \text{lub} \qquad x = 3'
-result: 'Sprawdzenie dla $x = -3$: $(-3)^4 - 7 \cdot (-3)^2 - 18 = 81 - 63 - 18 = 0$; dla $x = 3$ rachunek jest identyczny. Równanie ma dwa rozwiązania rzeczywiste: $x \in \{-3,\, 3\}$.'
-```
-
-W równaniach z pierwiastkiem warunek $t \ge 0$ jest jeszcze bardziej podstępny. Jeśli ktoś zapomni zapisać warunek $t \ge 0$ i bezmyślnie podniesie równość $\sqrt{x} = -3$ obustronnie do kwadratu, otrzyma fałszywy wynik $x = 9$! Zobacz w kolejnym przykładzie, dlaczego kontrola warunku $t \ge 0$ chroni przed fałszywym pierwiastkiem.
-
-```derivation
-title: 'Przykład 2: Równanie z pierwiastkiem i ochrona przed fałszywym rozwiązaniem'
-task: 'x - 2\sqrt{x} - 15 = 0'
-idea: 'Pierwiastek istnieje tylko dla $x \ge 0$, a wtedy $x = (\sqrt{x})^2$. Oznaczamy $t = \sqrt{x}$ i dostajemy równanie kwadratowe. Pierwiastek kwadratowy nigdy nie jest ujemny, więc obowiązuje $t \ge 0$ – ujemne $t$ odrzucamy, zanim wrócimy do $x$.'
-steps:
-  - text: 'Dziedzina: $x \ge 0$, czyli $D = [0;\, +\infty)$.'
-    eq: 'x - 2\sqrt{x} - 15 = 0'
-    op: 'Podstawiamy $t = \sqrt{x}$, gdzie $t \ge 0$, oraz $x = t^2$'
-    why: '$\sqrt{x}$ to liczba nieujemna, której kwadrat daje $x$ – stąd $x = (\sqrt{x})^2 = t^2$.'
-  - eq: 't^2 - 2t - 15 = 0 \qquad (t \ge 0)'
-    op: 'Liczymy wyróżnik dla $a = 1$, $b = -2$, $c = -15$'
-  - eq: '\Delta = (-2)^2 - 4 \cdot 1 \cdot (-15) = 4 + 60 = 64'
-    op: 'Liczymy pierwiastki, $\sqrt{\Delta} = 8$'
-  - eq: 't_1 = \frac{2 - 8}{2} = -3 \qquad \text{oraz} \qquad t_2 = \frac{2 + 8}{2} = 5'
-    op: 'Odrzucamy $t_1 = -3$ i wracamy do $x$ przez $\sqrt{x} = 5$'
-    why: 'Równość $\sqrt{x} = -3$ jest niemożliwa, bo pierwiastek nie bywa ujemny. Gdyby ją podnieść do kwadratu, wyszłoby fałszywe $x = 9$, które NIE spełnia równania: $9 - 2\sqrt{9} - 15 = 9 - 6 - 15 = -12 \neq 0$.'
-  - eq: '\sqrt{x} = 5'
-    op: 'Podnosimy obie strony do kwadratu'
-    why: 'Obie strony są nieujemne, a dla liczb nieujemnych $a = b$ wtedy i tylko wtedy, gdy $a^2 = b^2$. Fałszywe rozwiązania pojawiają się dopiero wtedy, gdy jedna strona może być ujemna – bo $(-3)^2 = 3^2$.'
-final: 'x = 25'
-result: 'Liczba $25$ należy do dziedziny $D = [0;\, +\infty)$. Sprawdzenie: $25 - 2\sqrt{25} - 15 = 25 - 10 - 15 = 0$. Jedynym rozwiązaniem równania jest $x = 25$.'
-```
-
 ## Podwójne równanie kwadratowe: powtarzający się blok algebraiczny
 
 Czasami powtarzającym się elementem nie jest samo $x^2$, lecz całe wyrażenie kwadratowe, na przykład $x^2 - 3x$. Spójrz na równanie:
@@ -188,6 +190,47 @@ $$
 $$
 
 Gdyby spróbować najpierw podnieść nawias $(x^2 - 3x)^2$ do kwadratu, powstałoby równanie czwartego stopnia $x^4 - 6x^3 + 7x^2 + 6x - 8 = 0$ z wyrazami trzeciego i pierwszego stopnia, którego nie da się rozwiązać podstawieniem $t = x^2$. Zamiast rozbijać gotową strukturę, oznaczamy cały powtarzający się nawias jedną literą $t = x^2 - 3x$.
+
+```callout
+kind: uwaga
+title: Czy przy podstawieniu t = x² − 3x obowiązuje warunek t ≥ 0?
+text: 'Nie! Wyrażenie $x^2 - 3x$ może przyjmować także wartości ujemne (na przykład dla $x = 1$ otrzymujemy $1^2 - 3 \cdot 1 = -2$; najmniejsza wartość tego wyrażenia wynosi $-\frac{9}{4}$). Dlatego przy podstawieniu $t = x^2 - 3x$ **nie nakładamy warunku $t \ge 0$** – każdą otrzymaną wartość $t \in \mathbb{R}$ podstawiamy z powrotem do równania $x^2 - 3x = t$ i sprawdzamy, czy ma ono rozwiązania rzeczywiste.'
+```
+
+```derivation
+title: 'Przykład 3: Równanie z powtarzającym się wyrażeniem kwadratowym'
+intro: 'Rozwiązujemy równanie $(x^2 - 3x)^2 - 2(x^2 - 3x) - 8 = 0$.'
+idea: 'Cały nawias $x^2 - 3x$ powtarza się, więc oznaczamy go jedną literą: $t = x^2 - 3x$. Tym razem bez warunku $t \ge 0$ – to wyrażenie bywa ujemne (np. $-2$ dla $x = 1$). Najpierw rozwiązujemy równanie dla $t$, potem każdą wartość $t$ zamieniamy w osobne równanie $x^2 - 3x = t$.'
+parts:
+  - label: 'Równanie dla $t$'
+    task: 't^2 - 2t - 8 = 0'
+    steps:
+      - eq: 't^2 - 2t - 8 = 0'
+        op: 'Liczymy wyróżnik dla $a = 1$, $b = -2$, $c = -8$'
+      - eq: '\Delta_t = (-2)^2 - 4 \cdot 1 \cdot (-8) = 4 + 32 = 36'
+        op: 'Liczymy pierwiastki, $\sqrt{\Delta_t} = 6$'
+    final: 't_1 = \frac{2 - 6}{2} = -2 \qquad \text{oraz} \qquad t_2 = \frac{2 + 6}{2} = 4'
+  - label: 'Gałąź $t = -2$'
+    task: 'x^2 - 3x = -2'
+    steps:
+      - eq: 'x^2 - 3x = -2'
+        op: 'Dodajemy $2$ do obu stron'
+      - eq: 'x^2 - 3x + 2 = 0'
+        op: 'Liczymy $\Delta_1 = (-3)^2 - 4 \cdot 1 \cdot 2 = 1$, więc $\sqrt{\Delta_1} = 1$'
+        why: 'Gałąź mogłaby nie dać rozwiązań: gdyby $\Delta_1 < 0$, wyrażenie $x^2 - 3x$ nigdy nie przyjmowałoby wartości $-2$. Tu $\Delta_1 > 0$, więc są dwa pierwiastki.'
+    final: 'x_1 = \frac{3 - 1}{2} = 1 \qquad \text{oraz} \qquad x_2 = \frac{3 + 1}{2} = 2'
+  - label: 'Gałąź $t = 4$'
+    task: 'x^2 - 3x = 4'
+    steps:
+      - eq: 'x^2 - 3x = 4'
+        op: 'Odejmujemy $4$ od obu stron'
+      - eq: 'x^2 - 3x - 4 = 0'
+        op: 'Liczymy $\Delta_2 = (-3)^2 - 4 \cdot 1 \cdot (-4) = 25$, więc $\sqrt{\Delta_2} = 5$'
+    final: 'x_3 = \frac{3 - 5}{2} = -1 \qquad \text{oraz} \qquad x_4 = \frac{3 + 5}{2} = 4'
+result: 'Sprawdzenie dla $x = -1$: $\bigl((-1)^2 - 3(-1)\bigr)^2 - 2\bigl((-1)^2 - 3(-1)\bigr) - 8 = 4^2 - 2 \cdot 4 - 8 = 0$; pozostałe trzy liczby także zerują lewą stronę. Równanie $(x^2 - 3x)^2 - 2(x^2 - 3x) - 8 = 0$ ma cztery rozwiązania: $x \in \{-1,\, 1,\, 2,\, 4\}$.'
+```
+
+Zobacz na wykresie, dlaczego dla tego bloku ujemna wartość $t_1 = -2$ była całkowicie dopuszczalna – parabola $t = x^2 - 3x$ schodzi aż do $-\frac{9}{4}$.
 
 ```scene
 model: matematyka/uklad-paraboli-i-prostej
@@ -236,45 +279,6 @@ parts:
     text: 'Podstawienie, równanie pomocnicze i powrót do $x$.'
 ```
 
-```callout
-kind: uwaga
-title: Czy przy podstawieniu t = x² − 3x obowiązuje warunek t ≥ 0?
-text: 'Nie! Wyrażenie $x^2 - 3x$ może przyjmować także wartości ujemne (na przykład dla $x = 1$ otrzymujemy $1^2 - 3 \cdot 1 = -2$; najmniejsza wartość tego wyrażenia wynosi $-\frac{9}{4}$). Dlatego przy podstawieniu $t = x^2 - 3x$ **nie nakładamy warunku $t \ge 0$** – każdą otrzymaną wartość $t \in \mathbb{R}$ podstawiamy z powrotem do równania $x^2 - 3x = t$ i sprawdzamy, czy ma ono rozwiązania rzeczywiste.'
-```
-
-```derivation
-title: 'Przykład 3: Równanie z powtarzającym się wyrażeniem kwadratowym'
-intro: 'Rozwiązujemy równanie $(x^2 - 3x)^2 - 2(x^2 - 3x) - 8 = 0$.'
-idea: 'Cały nawias $x^2 - 3x$ powtarza się, więc oznaczamy go jedną literą: $t = x^2 - 3x$. Tym razem bez warunku $t \ge 0$ – to wyrażenie bywa ujemne (np. $-2$ dla $x = 1$). Najpierw rozwiązujemy równanie dla $t$, potem każdą wartość $t$ zamieniamy w osobne równanie $x^2 - 3x = t$.'
-parts:
-  - label: 'Równanie dla $t$'
-    task: 't^2 - 2t - 8 = 0'
-    steps:
-      - eq: 't^2 - 2t - 8 = 0'
-        op: 'Liczymy wyróżnik dla $a = 1$, $b = -2$, $c = -8$'
-      - eq: '\Delta_t = (-2)^2 - 4 \cdot 1 \cdot (-8) = 4 + 32 = 36'
-        op: 'Liczymy pierwiastki, $\sqrt{\Delta_t} = 6$'
-    final: 't_1 = \frac{2 - 6}{2} = -2 \qquad \text{oraz} \qquad t_2 = \frac{2 + 6}{2} = 4'
-  - label: 'Gałąź $t = -2$'
-    task: 'x^2 - 3x = -2'
-    steps:
-      - eq: 'x^2 - 3x = -2'
-        op: 'Dodajemy $2$ do obu stron'
-      - eq: 'x^2 - 3x + 2 = 0'
-        op: 'Liczymy $\Delta_1 = (-3)^2 - 4 \cdot 1 \cdot 2 = 1$, więc $\sqrt{\Delta_1} = 1$'
-        why: 'Gałąź mogłaby nie dać rozwiązań: gdyby $\Delta_1 < 0$, wyrażenie $x^2 - 3x$ nigdy nie przyjmowałoby wartości $-2$. Tu $\Delta_1 > 0$, więc są dwa pierwiastki.'
-    final: 'x_1 = \frac{3 - 1}{2} = 1 \qquad \text{oraz} \qquad x_2 = \frac{3 + 1}{2} = 2'
-  - label: 'Gałąź $t = 4$'
-    task: 'x^2 - 3x = 4'
-    steps:
-      - eq: 'x^2 - 3x = 4'
-        op: 'Odejmujemy $4$ od obu stron'
-      - eq: 'x^2 - 3x - 4 = 0'
-        op: 'Liczymy $\Delta_2 = (-3)^2 - 4 \cdot 1 \cdot (-4) = 25$, więc $\sqrt{\Delta_2} = 5$'
-    final: 'x_3 = \frac{3 - 5}{2} = -1 \qquad \text{oraz} \qquad x_4 = \frac{3 + 5}{2} = 4'
-result: 'Sprawdzenie dla $x = -1$: $\bigl((-1)^2 - 3(-1)\bigr)^2 - 2\bigl((-1)^2 - 3(-1)\bigr) - 8 = 4^2 - 2 \cdot 4 - 8 = 0$; pozostałe trzy liczby także zerują lewą stronę. Równanie $(x^2 - 3x)^2 - 2(x^2 - 3x) - 8 = 0$ ma cztery rozwiązania: $x \in \{-1,\, 1,\, 2,\, 4\}$.'
-```
-
 ## Układy równań prowadzące do równania kwadratowego
 
 Wyobraź sobie prostokątny ogród, na którego ogrodzenie zużyto $22\text{ m}$ siatki, a pole tego ogrodu wynosi $28\text{ m}^2$. Jeśli boki ogrodu oznaczymy literami $x$ i $y$, otrzymamy układ dwóch równań:
@@ -286,7 +290,7 @@ xy = 28
 \end{cases}
 $$
 
-Pierwsze równanie jest **liniowe** (po podzieleniu przez $2$ daje $x + y = 11$), natomiast drugie równanie ma **stopień drugi** (występuje w nim iloczyn $xy$). W klasie pierwszej układ dwóch równań liniowych odpowiadał przecięciu dwóch prostych i dawał zazwyczaj jedną parę liczb $(x,\, y)$. Tutaj jedno z równań opisuje linię krzywą (parabolę, okrąg albo hiperbolę), a prosta może przeciąć taką krzywą w **dwóch punktach**, być do niej styczna w **jednym punkcie** lub w ogóle się z nią **nie przeciąć**.
+Pierwsze równanie jest **liniowe** (po podzieleniu przez $2$ daje $x + y = 11$), natomiast drugie ma **stopień drugi** (zawiera iloczyn $xy$). W klasie pierwszej układ dwóch równań liniowych odpowiadał przecięciu dwóch prostych i dawał zazwyczaj jedną parę liczb $(x,\, y)$. Tutaj jedno z równań opisuje krzywą (parabolę, okrąg lub hiperbolę). Prosta może ją przeciąć w **dwóch punktach**, być do niej **styczna** (mieć dokładnie jeden punkt wspólny) lub w ogóle jej nie dotykać.
 
 ```recap
 title: Układy równań a wykresy – powiązanie z geometrią
@@ -308,7 +312,45 @@ Jak wybrać najlepszą drogę w układzie równań prowadzącym do równania kwa
 - **Zasada wygody rachunkowej:** z równania liniowego wyznaczaj zawsze tę niewiadomą, przy której stoi współczynnik $1$ lub $-1$. Unikniesz w ten sposób ułamków przy podstawianiu do potęgi drugiej.
 - **Zasada parowania wyników:** dla każdego otrzymanego $x_1$ i $x_2$ osobno oblicz przypisaną mu wartość $y_1$ i $y_2$ ze wzoru z pierwszego kroku.
 
-Zobaczmy pełne rozwiązanie układu opisującego przecięcie prostej z okręgiem o promieniu $5$.
+Zobaczmy pełne rozwiązanie układu opisującego przecięcie prostej z okręgiem o promieniu $5$, a potem zobaczmy geometryczną interpretację na wykresie.
+
+```derivation
+title: 'Przykład 4: Układ równania liniowego i równania drugiego stopnia'
+intro: 'Rozwiązujemy układ równań $\begin{cases} y - x = 1 \\ x^2 + y^2 = 25 \end{cases}$.'
+idea: 'Metoda podstawiania: z równania liniowego wyznaczamy $y$ (stoi przy nim $1$, więc bez ułamków) i wstawiamy do drugiego równania – zostaje równanie kwadratowe z samym $x$. Każde jego rozwiązanie to punkt wspólny prostej i okręgu; drugą współrzędną liczymy ze wzoru na $y$, osobno dla każdego $x$.'
+steps:
+  - label: 'Podstawienie'
+    eq: 'y - x = 1'
+    op: 'Dodajemy $x$ do obu stron'
+  - eq: 'y = x + 1'
+    op: 'Wstawiamy $x + 1$ w miejsce $y$ do równania $x^2 + y^2 = 25$'
+    why: 'Oba równania układu mówią o tych samych liczbach $x$ i $y$, więc $y$ możemy zastąpić równym mu wyrażeniem. Znika druga niewiadoma.'
+  - label: 'Równanie kwadratowe'
+    eq: 'x^2 + (x + 1)^2 = 25'
+    op: 'Rozwijamy $(x + 1)^2 = x^2 + 2x + 1$'
+    why: 'Kwadrat sumy ma środkowy wyraz: $(x + 1)(x + 1) = x^2 + x + x + 1$. Częsty błąd to zapisanie samego $x^2 + 1$.'
+  - eq: 'x^2 + x^2 + 2x + 1 = 25'
+    op: 'Łączymy wyrazy podobne i odejmujemy $25$ od obu stron'
+    why: 'Wzór na pierwiastki stosujemy do postaci $ax^2 + bx + c = 0$ – z zerem po prawej stronie.'
+  - eq: '2x^2 + 2x - 24 = 0'
+    op: 'Dzielimy obie strony przez $2$'
+    why: 'Wszystkie współczynniki są parzyste. Podzielenie obu stron przez $2$ nie zmienia rozwiązań, a zmniejsza liczby w rachunku wyróżnika.'
+  - eq: 'x^2 + x - 12 = 0'
+    op: 'Liczymy $\Delta = 1^2 - 4 \cdot 1 \cdot (-12) = 49$, więc $\sqrt{\Delta} = 7$'
+  - eq: 'x_1 = \frac{-1 - 7}{2} = -4 \qquad \text{oraz} \qquad x_2 = \frac{-1 + 7}{2} = 3'
+    op: 'Każdemu $x$ dobieramy $y$ ze wzoru $y = x + 1$'
+    why: 'Rozwiązaniem układu jest para $(x, y)$ – punkt wspólny prostej i okręgu. Drugą współrzędną liczymy osobno dla każdego $x$, żeby nie pomieszać par.'
+  - label: 'Pary rozwiązań'
+    eq: '\begin{cases} x_1 = -4 \\ y_1 = -4 + 1 = -3 \end{cases} \qquad \text{lub} \qquad \begin{cases} x_2 = 3 \\ y_2 = 3 + 1 = 4 \end{cases}'
+    note: 'Sprawdzenie obu par w równaniu $x^2 + y^2 = 25$: dla $(-4,\, -3)$ mamy $(-4)^2 + (-3)^2 = 16 + 9 = 25$; dla $(3,\, 4)$ mamy $3^2 + 4^2 = 9 + 16 = 25$.'
+final: '(x,\, y) = (-4,\, -3) \quad \text{lub} \quad (x,\, y) = (3,\, 4)'
+```
+
+```callout
+kind: uwaga
+title: Nie mieszaj współrzędnych z różnych par!
+text: 'Rozwiązaniem układu z dwiema niewiadomymi są **uporządkowane pary** $(x_1,\, y_1)$ oraz $(x_2,\, y_2)$ (o ustalonej kolejności: najpierw $x$, potem $y$), a nie dowolne kombinacje wyliczonych liczb. W przykładzie 4 para $(-4,\, 4)$ NIE jest rozwiązaniem układu, ponieważ dla $x = -4$ i $y = 4$ pierwsze równanie daje $4 - (-4) = 8 \neq 1$.'
+```
 
 ```scene
 model: matematyka/uklad-paraboli-i-prostej
@@ -354,44 +396,6 @@ parts:
   - id: rachunek
     name: Równanie po podstawieniu
     text: 'Równanie kwadratowe z jedną niewiadomą $x$. Liczba jego pierwiastków to liczba par.'
-```
-
-```derivation
-title: 'Przykład 4: Układ równania liniowego i równania drugiego stopnia'
-intro: 'Rozwiązujemy układ równań $\begin{cases} y - x = 1 \\ x^2 + y^2 = 25 \end{cases}$.'
-idea: 'Metoda podstawiania: z równania liniowego wyznaczamy $y$ (stoi przy nim $1$, więc bez ułamków) i wstawiamy do drugiego równania – zostaje równanie kwadratowe z samym $x$. Każde jego rozwiązanie to punkt wspólny prostej i okręgu; drugą współrzędną liczymy ze wzoru na $y$, osobno dla każdego $x$.'
-steps:
-  - label: 'Podstawienie'
-    eq: 'y - x = 1'
-    op: 'Dodajemy $x$ do obu stron'
-  - eq: 'y = x + 1'
-    op: 'Wstawiamy $x + 1$ w miejsce $y$ do równania $x^2 + y^2 = 25$'
-    why: 'Oba równania układu mówią o tych samych liczbach $x$ i $y$, więc $y$ możemy zastąpić równym mu wyrażeniem. Znika druga niewiadoma.'
-  - label: 'Równanie kwadratowe'
-    eq: 'x^2 + (x + 1)^2 = 25'
-    op: 'Rozwijamy $(x + 1)^2 = x^2 + 2x + 1$'
-    why: 'Kwadrat sumy ma środkowy wyraz: $(x + 1)(x + 1) = x^2 + x + x + 1$. Częsty błąd to zapisanie samego $x^2 + 1$.'
-  - eq: 'x^2 + x^2 + 2x + 1 = 25'
-    op: 'Łączymy wyrazy podobne i odejmujemy $25$ od obu stron'
-    why: 'Wzór na pierwiastki stosujemy do postaci $ax^2 + bx + c = 0$ – z zerem po prawej stronie.'
-  - eq: '2x^2 + 2x - 24 = 0'
-    op: 'Dzielimy obie strony przez $2$'
-    why: 'Wszystkie współczynniki są parzyste. Podzielenie obu stron przez $2$ nie zmienia rozwiązań, a zmniejsza liczby w rachunku wyróżnika.'
-  - eq: 'x^2 + x - 12 = 0'
-    op: 'Liczymy $\Delta = 1^2 - 4 \cdot 1 \cdot (-12) = 49$, więc $\sqrt{\Delta} = 7$'
-  - eq: 'x_1 = \frac{-1 - 7}{2} = -4 \qquad \text{oraz} \qquad x_2 = \frac{-1 + 7}{2} = 3'
-    op: 'Każdemu $x$ dobieramy $y$ ze wzoru $y = x + 1$'
-    why: 'Rozwiązaniem układu jest para $(x, y)$ – punkt wspólny prostej i okręgu. Drugą współrzędną liczymy osobno dla każdego $x$, żeby nie pomieszać par.'
-  - label: 'Pary rozwiązań'
-    eq: '\begin{cases} x_1 = -4 \\ y_1 = -4 + 1 = -3 \end{cases} \qquad \text{lub} \qquad \begin{cases} x_2 = 3 \\ y_2 = 3 + 1 = 4 \end{cases}'
-    note: 'Sprawdzenie obu par w równaniu $x^2 + y^2 = 25$: dla $(-4,\, -3)$ mamy $(-4)^2 + (-3)^2 = 16 + 9 = 25$; dla $(3,\, 4)$ mamy $3^2 + 4^2 = 9 + 16 = 25$.'
-final: '(x,\, y) = (-4,\, -3) \quad \text{lub} \quad (x,\, y) = (3,\, 4)'
-```
-
-```callout
-kind: uwaga
-title: Nie mieszaj współrzędnych z różnych par!
-text: 'Rozwiązaniem układu z dwiema niewiadomymi są **uporządkowane pary** $(x_1,\, y_1)$ oraz $(x_2,\, y_2)$, a nie dowolne kombinacje wyliczonych liczb. W przykładzie 4 para $(-4,\, 4)$ NIE jest rozwiązaniem układu, ponieważ dla $x = -4$ i $y = 4$ pierwsze równanie daje $4 - (-4) = 8 \neq 1$.'
 ```
 
 ## Zadania do samodzielnego rozwiązania

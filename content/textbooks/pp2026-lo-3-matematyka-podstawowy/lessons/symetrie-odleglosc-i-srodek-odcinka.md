@@ -13,13 +13,37 @@ keywords: [geometria analityczna, układ współrzędnych, symetria osiowa, syme
 
 ## Jak Kartezjusz zamienił cyrkiel i linijkę w liczenie na parach liczb?
 
-Wyobraź sobie, że tworzysz grę komputerową 2D albo aplikację z mapą miasta. Gracz stoi w punkcie $A = (-2, 1)$, cel misji znajduje się w punkcie $B = (4, 9)$, a punkt kontrolny ma stanąć dokładnie w połowie drogi między nimi. Komputer nie ma ani linijki, ani cyrkla – widzi wyłącznie pary liczb $(x, y)$. Jak ma błyskawicznie policzyć dokładną odległość i położenie punktu kontrolnego?
+Wyobraź sobie, że tworzysz grę komputerową 2D albo aplikację z mapą miasta. Gracz stoi w punkcie $A = (-2, 1)$, cel misji znajduje się w punkcie $B = (4, 9)$, a punkt kontrolny ma stanąć dokładnie w połowie drogi między nimi. Komputer nie ma linijki ani cyrkla – widzi wyłącznie pary liczb $(x, y)$.
 
-W XVII wieku francuski matematyk i filozof René Descartes (Kartezjusz) wpadł na przełomowy pomysł, od którego pochodzi **geometria analityczna**: każdemu punktowi na płaszczyźnie przypisujemy jego adres $(x, y)$ w układzie współrzędnych, dzięki czemu rysowanie i mierzenie zamienia się w precyzyjne rachunki! Co najlepsze, żaden z trzech fundamentów tej lekcji – symetrie, odległość i środek odcinka – nie wymaga bezmyślnego wkuwania na pamięć. Wszystkie wynikają ze zdrowego rozsądku i rzeczy, które już świetnie znasz!
+W XVII wieku francuski matematyk René Descartes (Kartezjusz) zaproponował **układ współrzędnych** – płaszczyznę z dwiema prostopadłymi osiami (poziomą $OX$ i pionową $OY$), przecinającymi się w punkcie $O = (0, 0)$. Tak powstała **geometria analityczna**, czyli dział matematyki zamieniający rysowanie figur w rachunki na parach liczb. Na tej lekcji opanujesz trzy jej fundamenty: odbicia symetryczne, odległość punktów oraz środek odcinka.
+
+```recap
+title: Zanim zaczniesz – przypomnij sobie Pitagorasa, średnią i rachunki ze znakami
+prompt: Wybierz kartę, aby odświeżyć podstawy, na których opierają się wszystkie trzy narzędzia tej lekcji.
+tabs:
+  - label: Twierdzenie Pitagorasa
+    text: 'W trójkącie prostokątnym suma kwadratów długości przyprostokątnych jest równa kwadratowi długości przeciwprostokątnej: $a^2 + b^2 = c^2$. To źródło wzoru na odległość punktów.'
+    link: /lekcja/pp2026-sp-8-matematyka/pitagoras-skad-ten-wzor
+    linkLabel: Wróć do twierdzenia Pitagorasa
+  - label: Średnia arytmetyczna
+    text: 'Średnia arytmetyczna dwóch liczb to połowa ich sumy: $\frac{a + b}{2}$. Na osi liczbowej wskazuje punkt dokładnie w połowie drogi między nimi.'
+    link: /lekcja/pp2026-lo-1-matematyka-podstawowy/t-i-11
+    linkLabel: Wróć do średniej arytmetycznej
+  - label: Nawiasy i znaki
+    text: 'Odjęcie liczby ujemnej to dodanie liczby przeciwnej: $4 - (-2) = 4 + 2 = 6$. Kwadrat liczby ujemnej zapisujemy z nawiasem i jest zawsze dodatni: $(-4)^2 = 16$.'
+    link: /lekcja/pp2026-lo-1-matematyka-podstawowy/podstawy-nawiasy-i-kolejnosc
+    linkLabel: Wróć do nawiasów i znaków
+```
 
 ## Symetrie punktu P(x, y): skąd wiadomo, która współrzędna zmienia znak?
 
-Jedną z najczęstszych pomyłek szkolnych jest mylenie symetrii względem osi $OX$ z symetrią względem osi $OY$. Zamiast zgadywać, wyobraź sobie, że dana oś jest **lustrem**, przez które punkt przeskakuje na drugą stronę!
+W układzie współrzędnych spotkasz dwa rodzaje symetrii. **Symetria osiowa** to lustrzane odbicie punktu po drugiej stronie wybranej prostej (osi symetrii), w takiej samej odległości od niej. **Symetria środkowa** względem punktu $O = (0, 0)$ przenosi punkt prosto przez środek na drugą stronę, co odpowiada obrotowi rysunku o $180^\circ$.
+
+Aby nigdy nie mylić symetrii względem osi $OX$ i $OY$, wyobraź sobie wybraną oś jako **lustro**, przez które punkt przeskakuje na drugą stronę:
+
+- **Symetria względem osi $OX$ (poziome lustro)**: punkt przeskakuje w pionie nad poziomą osią $OX$. Położenie lewo–prawo ($x$) zostaje bez zmian, a odwraca się wyłącznie wysokość ($y \to -y$).
+- **Symetria względem osi $OY$ (pionowe lustro)**: punkt przeskakuje w poziomie przez pionową oś $OY$. Wysokość ($y$) zostaje taka sama, a odwraca się wyłącznie położenie poziome ($x \to -x$).
+- **Symetria względem początku układu $O = (0, 0)$**: punkt przechodzi przez środek układu na przeciwną stronę (jak po obrocie o $180^\circ$). Zmieniają się **obie** współrzędne naraz: $x \to -x$ oraz $y \to -y$.
 
 ```text
                        y ^
@@ -33,6 +57,8 @@ Jedną z najczęstszych pomyłek szkolnych jest mylenie symetrii względem osi $
          P_O(-3, -2) *   |   * P_OX(3, -2)
                          |
 ```
+
+Sprawdź teraz wszystkie trzy przekształcenia w interaktywnej scenie poniżej – przełączaj rodzaj symetrii i obserwuj współrzędne obrazu.
 
 ```scene
 model: matematyka/symetralna-i-dwusieczna
@@ -72,12 +98,6 @@ parts:
     text: 'Po odbiciu w osi albo po obrocie o $180^\circ$ wokół $(0, 0)$.'
 ```
 
-Sprawdź każdy z trzech skoków na chłopski rozum:
-
-- **Symetria względem osi $OX$ (poziome lustro)**: przeskakujesz w pionie nad poziomą osią $OX$ (z góry na dół albo z dołu na górę). Twoje położenie lewo–prawo ($x$) **wcale się nie zmienia**, zmienia się wyłącznie wysokość ($y \to -y$)!
-- **Symetria względem osi $OY$ (pionowe lustro)**: przeskakujesz w poziomie przez pionową oś $OY$ (z prawej na lewo albo z lewej na prawo). Twoja wysokość ($y$) **zostaje taka sama**, odwraca się wyłącznie położenie poziome ($x \to -x$)!
-- **Symetria względem początku układu $O = (0, 0)$**: przechodzisz prosto przez środek układu na drugą stronę (to tak, jakby obrócić rysunek o $180^\circ$, albo odbić punkt najpierw względem osi $OX$, a potem względem osi $OY$). Zmieniają się **obie** współrzędne naraz!
-
 ```callout
 kind: definicja
 title: 'Symetrie punktu $P = (x, y)$ w układzie współrzędnych'
@@ -96,7 +116,36 @@ Zobacz, jak działają te reguły dla punktu z ujemną współrzędną, np. $P =
 
 ## Odległość dwóch punktów – to nie nowy wzór, tylko ukryty Pitagoras!
 
-Wróćmy do gracza w punkcie $A = (-2, 1)$ i skarbu w $B = (4, 9)$. Jak daleko jest z $A$ do $B$ w linii prostej?
+Wróćmy do gracza w punkcie $A = (-2, 1)$ i celu w $B = (4, 9)$. Jak daleko jest z $A$ do $B$ w linii prostej?
+
+Wyobraź sobie, że najpierw idziesz wyłącznie wzdłuż linii siatki. Od $x_A = -2$ przesuwasz się w prawo do $x_B = 4$, pokonując w poziomie $\Delta x = 4 - (-2) = 6$ jednostek. Potem od $y_A = 1$ idziesz w górę do $y_B = 9$, pokonując w pionie $\Delta y = 9 - 1 = 8$ jednostek. Krok poziomy i krok pionowy są prostopadłe, więc razem z odcinkiem $AB$ tworzą **trójkąt prostokątny**.
+
+```text
+                                 B(4, 9)
+                                   *|
+                                 /  |
+                               /    |
+                       |AB|  /      | dy = 9 - 1 = 8
+                           /        |
+                         /          |
+                       /            |
+             A(-2, 1) *-------------+ C(4, 1)
+                        dx = 4 - (-2) = 6
+```
+
+W ogólnym przypadku przyprostokątne mają długości $\lvert x_B - x_A \rvert$ oraz $\lvert y_B - y_A \rvert$. Ponieważ kwadrat kasuje znak ($\lvert d \rvert^2 = d^2$), z **twierdzenia Pitagorasa** (suma kwadratów przyprostokątnych równa się kwadratowi przeciwprostokątnej) otrzymujemy:
+
+$$
+\lvert AB \rvert^2 = (x_B - x_A)^2 + (y_B - y_A)^2
+$$
+
+Długość odcinka jest zawsze nieujemna, więc po wyciągnięciu pierwiastka dostajemy **wzór na odległość dwóch punktów**:
+
+$$
+\lvert AB \rvert = \sqrt{(x_B - x_A)^2 + (y_B - y_A)^2}
+$$
+
+Ten sam wzór działa również dla odcinka poziomego ($y_A = y_B$) i pionowego ($x_A = x_B$). Jedna z różnic wynosi wtedy $0$, a druga daje po prostu $\sqrt{d^2} = \lvert d \rvert$. Zobacz tę konstrukcję w interaktywnej scenie poniżej.
 
 ```scene
 model: matematyka/pitagoras-ukladanka
@@ -140,35 +189,6 @@ parts:
     name: Rachunek
     text: 'Twierdzenie Pitagorasa zapisane we współrzędnych.'
 ```
-
-Wyobraź sobie, że najpierw idziesz tylko wzdłuż linii siatki: od $x_A = -2$ w prawo do $x_B = 4$ (pokonujesz w poziomie $\Delta x = 4 - (-2)$, czyli $6$ jednostek), a potem od $y_A = 1$ w górę do $y_B = 9$ (pokonujesz w pionie $\Delta y = 9 - 1$, czyli $8$ jednostek). Ten poziomy krok i pionowy krok są do siebie **prostopadłe** – razem z odcinkiem $AB$ tworzą **trójkąt prostokątny**!
-
-```text
-                                 B(4, 9)
-                                   *|
-                                 /  |
-                               /    |
-                       |AB|  /      | dy = 9 - 1 = 8
-                           /        |
-                         /          |
-                       /            |
-             A(-2, 1) *-------------+ C(4, 1)
-                        dx = 4 - (-2) = 6
-```
-
-W ogólnym przypadku przyprostokątne mają długości $\lvert x_B - x_A \rvert$ oraz $\lvert y_B - y_A \rvert$, a ponieważ podniesienie do kwadratu kasuje znak ($\lvert d \rvert^2 = d^2$), z twierdzenia Pitagorasa dla tego trójkąta prostokątnego otrzymujemy natychmiast:
-
-$$
-\lvert AB \rvert^2 = (x_B - x_A)^2 + (y_B - y_A)^2
-$$
-
-Ponieważ długość odcinka jest zawsze nieujemna, wyciągamy pierwiastek z obu stron:
-
-$$
-\lvert AB \rvert = \sqrt{(x_B - x_A)^2 + (y_B - y_A)^2}
-$$
-
-Co więcej, ten sam wzór działa bez zarzutu również wtedy, gdy odcinek jest całkowicie **poziomy** ($y_A = y_B$) lub **pionowy** ($x_A = x_B$) i nie powstaje żaden trójkąt: jedna z różnic wynosi wtedy $0$, a druga daje po prostu $\sqrt{d^2} = \lvert d \rvert$!
 
 ```derivation
 title: 'Sprawdźmy to na liczbach: odległość gracza od skarbu'
@@ -243,9 +263,10 @@ final: 'S = (1, 5)'
 result: 'Punkt kontrolny należy ustawić w punkcie **$S = (1, 5)$**.'
 ```
 
-Zwróć uwagę na bardzo ważną różnicę między dwoma wzorami z dzisiejszej lekcji:
-- w **odległości** współrzędne **odejmujesz** (bo mierzysz różnicę położeń: jak daleko jeden punkt jest od drugiego),
-- w **środku odcinka** współrzędne **dodajesz i dzielisz przez 2** (bo liczysz średnią arytmetyczną!).
+Zwróć uwagę na bardzo ważną różnicę między dwoma wzorami z tej lekcji:
+
+- w **odległości** współrzędne **odejmujesz**, bo mierzysz różnicę położeń między punktami,
+- w **środku odcinka** współrzędne **dodajesz i dzielisz przez 2**, bo obliczasz średnią arytmetyczną.
 
 ## Zadania odwrotne i przykłady rozwiązane krok po kroku
 

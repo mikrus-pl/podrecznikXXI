@@ -11,26 +11,44 @@ goals:
 keywords: [funkcja wykładnicza, wzrost wykładniczy, zanik wykładniczy, asymptota pozioma, monotoniczność, czas połowicznego rozpadu, równanie wykładnicze]
 ---
 
-## Ziarna ryżu, kartka papieru i droga na Księżyc
+## Gdy wielkość mnoży się w każdym kroku – od bakterii po kartkę do Księżyca
 
-Stara indyjska legenda opowiada o wynalazcy szachów, którego władca chciał wynagrodzić za wspaniałą grę. Mędrzec poprosił o pozornie skromną zapłatę: na pierwsze pole szachownicy jedno ziarnko ryżu, na drugie – dwa, na trzecie – cztery, na czwarte – osiem, i tak dalej, podwajając liczbę ziarenek na każdym z $64$ pól.
+W przyrodzie, medycynie, technice i finansach wiele zjawisk nie zmienia się o stałą liczbę, lecz rośnie lub maleje **tyle samo razy** w każdym równym odcinku czasu. Tak dzielą się bakterie w hodowli, tak narastają oszczędności na oprocentowanej lokacie, tak organizm usuwa dawkę leku i tak zanikają substancje promieniotwórcze w laboratoriach.
 
-Władca roześmiał się, myśląc, że wystarczy worek zboża. Szybko okazało się jednak, że na samym ostatnim, $64.$ polu trzeba by położyć $2^{63}$ ziarenek, czyli ponad $9$ trylionów ($9{,}22 \cdot 10^{18}$), a na całej szachownicy niemal dwa razy tyle – tyle ryżu, ile cała ludzkość produkuje przez kilkaset lat!
+W tej lekcji poznasz **funkcję wykładniczą** – matematyczne narzędzie opisujące właśnie taki wzrost lawinowy oraz stopniowy zanik. Jej opanowanie pozwala przewidywać tempo zmian w naukach przyrodniczych i ekonomii, czytać charakterystyczny kształt wykresu oraz rozwiązywać równania z niewiadomą stojącą w wykładniku.
 
-Podobny szok daje prosty eksperyment myślowy ze zwykłą kartką papieru o grubości $0{,}1\text{ mm}$ ($10^{-7}\text{ km}$). Gdyby dało się ją składać na pół dowolnie wiele razy, grubość pliku podwajałaby się przy każdym zgięciu:
+```recap
+title: Zanim zaczniesz – przypomnij sobie potęgi i podstawy funkcji
+prompt: Wybierz kartę, aby odświeżyć wiadomości potrzebne do zrozumienia funkcji wykładniczej.
+tabs:
+  - label: Potęgi o wykładniku całkowitym i ułamkowym
+    text: 'Ujemny wykładnik oznacza odwrotność ($a^{-n} = \frac{1}{a^n}$), wykładnik zerowy daje $a^0 = 1$ (dla $a \neq 0$), a wykładnik ułamkowy $\frac{1}{2}$ oznacza pierwiastek kwadratowy ($a^{\frac{1}{2}} = \sqrt{a}$).'
+    link: /lekcja/pp2026-lo-1-matematyka-podstawowy/potegi-i-pierwiastki
+    linkLabel: Wróć do potęg i pierwiastków
+  - label: Dziedzina, zbiór wartości i monotoniczność
+    text: 'Dziedzina to zbiór dozwolonych argumentów $x$, a zbiór wartości to wszystkie wyniki $f(x)$. Funkcja rosnąca idzie w górę w miarę przesuwania się w prawo na osi $OX$, a malejąca – w dół.'
+    link: /lekcja/pp2026-lo-1-matematyka-podstawowy/funkcja-i-jej-wykres
+    linkLabel: Wróć do funkcji i jej wykresu
+  - label: Równanie sprzeczne
+    text: 'Równanie nazywamy sprzecznym, gdy nie istnieje żadna liczba rzeczywista, która je spełnia – jego zbiór rozwiązań jest pusty ($x \in \emptyset$).'
+    link: /lekcja/pp2026-lo-1-matematyka-podstawowy/rownania-sprzeczne-i-tozsamosciowe
+    linkLabel: Wróć do równań sprzecznych
+```
+
+Jak szybko działa wielokrotne podwajanie? Pokazuje to prosty eksperyment myślowy ze zwykłą kartką papieru o grubości $0{,}1\text{ mm}$ ($10^{-7}\text{ km}$). Gdyby dało się ją składać na pół dowolnie wiele razy, grubość pliku podwajałaby się przy każdym zgięciu:
 
 - po $10$ złożeniach: $0{,}1 \cdot 2^{10}\text{ mm} = 102{,}4\text{ mm}$ (około $10\text{ cm}$ – grubość grubej książki),
 - po $20$ złożeniach: $0{,}1 \cdot 2^{20}\text{ mm} \approx 105\text{ m}$ (wysokość sporego wieżowca),
-- po $42$ złożeniach: $0{,}1 \cdot 2^{42}\text{ mm} \approx 440\,000\text{ km}$ – taki stos sięgnąłby **Księżyca**, który krąży średnio $384\,400\text{ km}$ od Ziemi!
+- po $42$ złożeniach: $0{,}1 \cdot 2^{42}\text{ mm} \approx 440\,000\text{ km}$ – taki stos sięgnąłby **Księżyca**, który krąży średnio $384\,400\text{ km}$ od Ziemi.
 
-Zaledwie $42$ kroki wystarczą, by z ułamka milimetra dolecieć w kosmos. Tak właśnie działa **funkcja wykładnicza** – matematyczny opis wzrostu lawinowego i nagłego zaniku.
+Zaledwie $42$ kroki wystarczą, by z ułamka milimetra przekroczyć odległość Ziemia–Księżyc. Zobaczmy teraz, jak zapisać tę regułę za pomocą wzoru i czym różni się ona od zwykłych potęg typu $x^2$.
 
 ## Głębokie dlaczego: co zmienia przeniesienie x do wykładnika?
 
-Na pierwszy rzut oka wzory $g(x) = x^2$ i $f(x) = 2^x$ wyglądają podobnie – w obu występuje dwójka, zmienna $x$ i potęgowanie. W rzeczywistości należą do dwóch zupełnie różnych światów:
+Przypomnijmy najpierw role dwóch liczb w zapisie potęgi, na przykład $2^5$: dolna liczba $2$ to **podstawa** (liczba, którą mnożymy), a górna liczba $5$ to **wykładnik** (informacja, ile razy ją mnożymy). Na pierwszy rzut oka wzory $g(x) = x^2$ i $f(x) = 2^x$ wyglądają podobnie, ale należą do dwóch zupełnie różnych światów:
 
-- W funkcji potęgowej $g(x) = x^2$ zmienna $x$ stoi w **podstawie**, a wykładnik jest zamrożony na liczbie $2$.
-- W funkcji wykładniczej $f(x) = 2^x$ podstawa jest stała, a zmienna $x$ siedzi w **wykładniku**.
+- W **funkcji potęgowej** $g(x) = x^2$ zmienna $x$ stoi w **podstawie**, a wykładnik jest stały i wynosi $2$.
+- W **funkcji wykładniczej** $f(x) = 2^x$ podstawa jest stała ($2$), a zmienna $x$ stoi w **wykładniku**.
 
 Zobacz, jak dramatycznie rozjeżdżają się ich wartości, gdy $x$ rośnie:
 
@@ -179,7 +197,7 @@ Niezależnie od tego, czy wybierzesz $a = 2$, $a = 10$, czy $a = 0{,}01$, każdy
 
 1. **Zawsze przechodzi przez punkt $(0, 1)$.** Skąd wiadomo, że $a^0 = 1$? Skoro przesunięcie o $1$ w prawo mnoży wynik przez $a$, to cofnięcie o $1$ w lewo **dzieli** wynik przez $a$. Cofając się z $x = 1$ do $x = 0$, dzielimy $a^1$ przez $a$ (co wolno zrobić, bo $a > 0$), czyli dostajemy $\frac{a}{a} = 1$, a więc $a^0 = 1$.
 2. **Przyjmuje wyłącznie wartości dodatnie: $Z_f = (0, +\infty)$.** Wielokrotne mnożenie lub dzielenie liczby dodatniej $a$ nigdy nie da zera ani liczby ujemnej! Dla $f(x) = 2^x$ i $x = -10$ dostajemy $2^{-10} = \frac{1}{1024}$ (około $0{,}00098$) – liczbę mikroskopijną, ale wciąż ściśle większą od zera. Dlatego wykres leży w całości **nad osią $OX$** i funkcja nie ma miejsc zerowych.
-3. **Oś $OX$ (prosta $y = 0$) jest asymptotą poziomą.** Oznacza to, że jedno z ramion wykresu zbliża się do osi $OX$ dowolnie blisko, lecz nigdy jej nie dotyka ani nie przecina. Dla $a > 1$ wykres „przykleja się” do osi $OX$ po lewej stronie (gdy $x \to -\infty$), a dla $0 < a < 1$ – po prawej stronie (gdy $x \to +\infty$).
+3. **Oś $OX$ (prosta $y = 0$) jest asymptotą poziomą.** **Asymptota pozioma** to pozioma prosta graniczna, do której wykres zbliża się dowolnie blisko, lecz nigdy jej nie dotyka ani nie przecina (sama prosta nie jest częścią wykresu). Dla $a > 1$ wykres zbliża się do osi $OX$ po lewej stronie (gdy $x \to -\infty$), a dla $0 < a < 1$ – po prawej stronie (gdy $x \to +\infty$).
 
 | Własność | Przypadek $a > 1$ (np. $y = 2^x$) | Przypadek $0 < a < 1$ (np. $y = 0{,}5^x$) |
 |---|---|---|
@@ -193,12 +211,12 @@ Niezależnie od tego, czy wybierzesz $a = 2$, $a = 10$, czy $a = 0{,}01$, każdy
 ```callout
 kind: zapamietaj
 title: Różnowartościowość – klucz do równań wykładniczych
-text: 'Skoro funkcja $f(x) = a^x$ jest ściśle rosnąca (dla $a > 1$) albo ściśle malejąca (dla $0 < a < 1$), to żadna wartość nie powtarza się dla dwóch różnych argumentów. Dlaczego wykres nigdy nie zawraca? Bo dla $a > 1$ każde przesunięcie w prawo o $\Delta x > 0$ mnoży wynik przez $a^{\Delta x} > 1$ (zawsze go powiększa), a dla $0 < a < 1$ – przez $a^{\Delta x} < 1$ (zawsze go pomniejsza). Wynika z tego potężna reguła: dla ustalonej podstawy $a > 0$, $a \neq 1$ zachodzi równoważność $a^{x_1} = a^{x_2} \iff x_1 = x_2$. Dwie potęgi o tej samej podstawie są równe wtedy i tylko wtedy, gdy mają równe wykładniki!'
+text: 'Funkcję nazywamy **różnowartościową**, gdy żadna jej wartość nie powtarza się dla dwóch różnych argumentów (w przeciwieństwie np. do paraboli $y = x^2$, gdzie zarówno $-3$, jak i $3$ dają wynik $9$). Ponieważ $f(x) = a^x$ jest ściśle rosnąca (dla $a > 1$) albo ściśle malejąca (dla $0 < a < 1$), jej wykres nigdy nie zawraca. Wynika stąd kluczowa reguła dla podstawy $a > 0$, $a \neq 1$: zachodzi $a^{x_1} = a^{x_2} \iff x_1 = x_2$, czyli dwie równe potęgi o tej samej podstawie muszą mieć równe wykładniki.'
 ```
 
 ## Proste równania wykładnicze krok po kroku
 
-Dzięki własności różnowartościowości potrafimy rozwiązywać równania, w których niewiadoma $x$ kryje się w wykładniku. Najważniejszy pomysł polega na tym, aby obie strony równania zapisać jako potęgi **tej samej podstawy**.
+**Równanie wykładnicze** to równanie, w którym niewiadoma $x$ występuje w wykładniku potęgi (np. $4^{x - 1} = \frac{1}{8}$). Dzięki własności różnowartościowości najprostsze równania wykładnicze rozwiązujemy w jeden sposób: zapisujemy obie strony jako potęgi **tej samej podstawy**, a następnie porównujemy same wykładniki.
 
 ```derivation
 title: 'Przykład – Równanie wykładnicze przez wspólną podstawę'
@@ -225,14 +243,14 @@ result: 'Sprawdzenie: dla $x = -\frac{1}{2}$ wykładnik wynosi $-\frac{3}{2}$, a
 ```callout
 kind: uwaga
 title: 'Najczęstsza pułapka: równanie bez rozwiązań'
-text: 'Jeśli natrafisz na równanie typu $3^x = -9$ albo $5^{x + 2} = 0$, nie próbuj na siłę szukać wspólnej podstawy! Ponieważ zbiór wartości funkcji wykładniczej to $(0, +\infty)$, jej wartość nigdy nie może być ujemna ani równa zeru. Takie równanie jest po prostu **sprzeczne** ($x \in \emptyset$).'
+text: 'Jeśli natrafisz na równanie typu $3^x = -9$ albo $5^{x + 2} = 0$, nie szukaj na siłę wspólnej podstawy. Zbiór wartości funkcji wykładniczej to $(0, +\infty)$, więc jej wartość nigdy nie jest ujemna ani równa zeru. Takie równanie jest **sprzeczne**, czyli nie spełnia go żadna liczba rzeczywista ($x \in \emptyset$).'
 ```
 
 ## Wzrost i zanik wykładniczy w przyrodzie
 
-Funkcja wykładnicza rządzi wszędzie tam, gdzie tempo zmiany jest proporcjonalne do aktualnej wielkości:
+Funkcja wykładnicza pojawia się wszędzie tam, gdzie zmiana w każdej jednostce czasu stanowi stały ułamek aktualnej wielkości:
 
-1. **Rozpad promieniotwórczy i datowanie węglowe $^{14}\text{C}$.** Atomy izotopu promieniotwórczego rozpadają się niezależnie od siebie. Dla węgla $^{14}\text{C}$ **czas połowicznego rozpadu** wynosi $T_{1/2} \approx 5730\text{ lat}$ – po każdych $5730$ latach zostaje dokładnie połowa początkowej masy:
+1. **Rozpad promieniotwórczy i datowanie węglowe $^{14}\text{C}$.** **Rozpad promieniotwórczy** to samorzutny rozpad niestabilnych jąder atomowych na inne jądra. Jego tempo opisuje **czas połowicznego rozpadu** ($T_{1/2}$), czyli czas, po którym z próbki pozostaje dokładnie połowa początkowej masy substancji. Uwaga: w kolejnym takim samym czasie substancja nie znika do zera, lecz ponownie zmniejsza się o połowę (do jednej czwartej). Dla izotopu węgla $^{14}\text{C}$ wynosi on $T_{1/2} \approx 5730\text{ lat}$, co pozwala archeologom wyznaczać wiek znalezisk ze wzoru:
 
 $$
 m(t) = m_0 \cdot \left(\frac{1}{2}\right)^{\frac{t}{T_{1/2}}}
@@ -256,7 +274,7 @@ final: 'm = 10\text{ mg}'
 result: 'Po $17\,190\text{ latach}$ w próbce pozostanie dokładnie **$10\text{ mg}$** izotopu $^{14}\text{C}$. Okres po okresie: $80 \to 40 \to 20 \to 10\text{ mg}$.'
 ```
 
-2. **Stygnięcie gorącej kawy (prawo stygnięcia Newtona).** Różnica temperatur między filiżanką a powietrzem w pokoju maleje wykładniczo. Jeśli nadwyżka temperatury spada co $10\text{ minut}$ o $20\%$, oznacza to, że co $10\text{ minut}$ mnoży się przez $0{,}8$. Kawa stygnie najszybciej na samym początku, a potem powoli zbliża się do temperatury otoczenia – czyli nadwyżka temperatury ponad temperaturę pokoju dąży asymptotycznie do zera (im kawa jest bliżej temperatury pokoju, tym wolniej traci kolejne ułamki stopnia).
+2. **Stygnięcie gorącej kawy (prawo stygnięcia Newtona).** Różnica temperatur między napojem a powietrzem w pokoju maleje wykładniczo. Jeśli nadwyżka temperatury spada co $10\text{ minut}$ o $20\%$, to w każdym takim okresie mnoży się przez $0{,}8$. Kawa stygnie najszybciej na samym początku, a im bliżej jest temperatury otoczenia, tym wolniej traci kolejne ułamki stopnia – różnica temperatur zbliża się do zera jak wykres do asymptoty poziomej.
 
 ```callout
 kind: ciekawostka

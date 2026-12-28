@@ -13,9 +13,27 @@ keywords: [powtórka maturalna, dziedzina równania, logarytmy, nierówność kw
 
 ## Dlaczego na maturze traci się punkty na zadaniach, które „się umie”?
 
-Wyobraź sobie dwie osoby piszące ten sam arkusz maturalny. Obie znają wzór na deltę, potrafią policzyć logarytm z potęgi i pamiętają wzór na $n$-ty wyraz ciągu. Mimo to jedna kończy z wynikiem $92\%$, a druga z $64\%$. Różnica rzadko wynika z braku znajomości „tajemnych wzorów” – większość wzorów leży przecież na ławce w tablicach matematycznych.
+Wyobraź sobie dwie osoby piszące ten sam arkusz maturalny. Obie znają wzór na deltę, potrafią policzyć logarytm i pamiętają wzór na $n$-ty wyraz ciągu. Mimo to jedna kończy z wynikiem $92\%$, a druga z $64\%$ – choć niemal wszystkie wzory leżą na ławce w tablicach matematycznych.
 
-Punkty uciekają niemal zawsze w tych samych kilku miejscach: przy pominiętej dziedzinie w równaniu z ułamkiem, przy odruchowym podzieleniu równania przez $x$, przy pomyleniu kierunku przesunięcia wykresu $f(x - 3)$ albo przy błędnym odjęciu podatku od całej lokaty zamiast od samych odsetek. Ta lekcja to Twoja **mapa pola minowego** dla całej algebraiczno-funkcyjnej połowy matury. Zamiast powtarzać na ślepo wszystko od zera, rozbroimy dokładnie te 7 pułapek i przećwiczymy je na przekrojowych zadaniach egzaminacyjnych.
+Punkty uciekają niemal zawsze w tych samych miejscach: przy pominiętej **dziedzinie** równania, przy dzieleniu równania przez $x$, przy błędnym przesunięciu wykresu albo przy źle policzonym podatku od lokaty. Ta powtórka rozbraja dokładnie te **7 pułapek** i odblokowuje pewne zdobywanie punktów w całej algebraiczno-funkcyjnej połowie egzaminu.
+
+```recap
+title: Zanim zaczniesz – lekcje źródłowe z klas II i III
+prompt: Jeśli któryś z czterech filarów tej powtórki wymaga dłuższego odświeżenia, możesz w dowolnej chwili wrócić do jego pełnej lekcji.
+tabs:
+  - label: Logarytmy i prawa działań
+    text: 'Logarytm $\log_a b$ pyta o wykładnik potęgi. Suma logarytmów o tej samej podstawie daje logarytm iloczynu, a różnica – logarytm ilorazu (przy $a > 0$, $a \neq 1$, $b > 0$).'
+    link: /lekcja/pp2026-lo-2-matematyka-podstawowy/prawa-dzialan-na-logarytmach
+  - label: Równania wymierne i dziedzina
+    text: 'W równaniu z niewiadomą w mianowniku najpierw wykluczamy wartości zerujące mianownik, a na końcu sprawdzamy, czy otrzymane wyniki należą do dziedziny.'
+    link: /lekcja/pp2026-lo-2-matematyka-podstawowy/rownania-wymierne-i-dziedzina
+  - label: Przesuwanie wykresu funkcji
+    text: 'Zapis $f(x - a)$ dla $a > 0$ przesuwa wykres w prawo, a $f(x) + b$ przesuwa go w górę. Przy nierówności kwadratowej zawsze szkicujemy parabolę.'
+    link: /lekcja/pp2026-lo-2-matematyka-podstawowy/przesuwanie-wykresu-funkcji
+  - label: Lokaty i procent składany
+    text: 'W procencie składanym kapitał co okres mnożymy przez stały mnożnik $q = 1 + \frac{p_{\text{netto}}}{100}$, a $19\%$ podatku pobierane jest wyłącznie z wypracowanych odsetek.'
+    link: /lekcja/pp2026-lo-3-matematyka-podstawowy/matematyka-finansowa-lokaty-i-kredyty
+```
 
 ## Mapa strategiczna: algebra, funkcje i ciągi w jednym obrazie
 
@@ -34,7 +52,7 @@ Cała pierwsza połowa matury podstawowej kręci się wokół czterech powiązan
 +-------------------------------------------------------------------------+
 ```
 
-Zauważ wspólny mianownik: niemal każde zadanie z tej części wymaga **dwóch nawyków**. Po pierwsze – zanim cokolwiek przekształcisz, sprawdź, jakie liczby w ogóle wolno wstawić do wzoru. Po drugie – gdy dostaniesz wynik liczbowy, zapytaj: „czy ten wynik ma sens w kontekście zadania i w dziedzinie?”.
+Zauważ wspólny mianownik: niemal każde zadanie z tej części wymaga **dwóch nawyków**. Po pierwsze – zanim cokolwiek przekształcisz, wyznacz **dziedzinę** (zbiór wszystkich liczb, które wolno wstawić za $x$, aby każde działanie miało sens – np. bez dzielenia przez zero w **równaniu wymiernym**, czyli równaniu z niewiadomą w mianowniku). Po drugie – na końcu sprawdź, czy wynik pasuje do dziedziny i treści zadania.
 
 ```steps
 title: Algorytm 4 kroków dla każdego zadania z algebry, funkcji i ciągów
@@ -69,6 +87,12 @@ Zestawienie poniżej gromadzi siedem błędów, które powtarzają się co roku 
 | 7 | Podatek od odsetek ($19\%$) | Pomnożenie całej kwoty na lokacie przez $0{,}81$ | Podatek zabiera $19\%$ wyłącznie z **odsetek**, więc zysk netto w okresie to $0{,}81 \cdot p\%$ |
 
 ### Głębokie „dlaczego?” dla czterech najbardziej podstępnych pułapek
+
+**1. Dlaczego w $\log_a b + \log_a c = \log_a(bc)$ musimy sprawdzać dziedzinę przed użyciem wzoru?**
+
+**Logarytm** $\log_a b$ to pytanie: **„do jakiej potęgi muszę podnieść $a$, żeby dostać $b$?”**. Wzór na sumę logarytmów to lustrzane odbicie prawa potęg $a^m \cdot a^n = a^{m + n}$: gdy mnożysz potęgi o tej samej podstawie, dodajesz wykładniki.
+
+Dodatnia podstawa $a > 0$ podniesiona do dowolnej potęgi zawsze daje wynik **dodatni**, więc zapis $\log_2(-4)$ nie ma sensu liczbowego. Jeśli bez sprawdzenia dziedziny połączysz $\log_2(-4) + \log_2(-4)$ w $\log_2 16 = 4$, to z dwóch nieistniejących obiektów wyczarujesz liczbę $4$. Zobacz związek mnożenia potęg i dodawania logarytmów na modelu:
 
 ```scene
 model: matematyka/prawa-dzialan-na-potegach
@@ -106,9 +130,11 @@ parts:
     text: '$2^m \cdot 2^n = 2^{m + n}$, a więc $\log_2(xy) = \log_2 x + \log_2 y$.'
 ```
 
-**1. Dlaczego w $\log_a b + \log_a c = \log_a(bc)$ musimy sprawdzać dziedzinę przed użyciem wzoru?**
+**2. Dlaczego minus w $g(x) = f(x - 3)$ przesuwa wykres w PRAWO, a nie w lewo?**
 
-Logarytm $\log_a b$ to po prostu pytanie: **„do jakiej potęgi muszę podnieść $a$, żeby dostać $b$?”**. Wzór na sumę logarytmów to lustrzane odbicie prawa działań na potęgach $a^m \cdot a^n = a^{m + n}$ (gdy mnożysz potęgi, dodajesz wykładniki). Ale uwaga: w zbiorze liczb rzeczywistych dodatnia podstawa $a > 0$ podniesiona do dowolnej potęgi zawsze daje wynik **dodatni**. Dlatego zapis $\log_2(-4)$ nie ma żadnego sensu liczbowego! Jeśli bez sprawdzenia dziedziny połączysz $\log_2(-4) + \log_2(-4)$ w $\log_2\big((-4) \cdot (-4)\big)$, czyli $\log_2 16 = 4$, to z dwóch nieistniejących obiektów wyczarujesz liczbę $4$ – klasyczny błąd utraty punktów przy równaniach logarytmicznych.
+Sprawdź, co robi wzór $g(x) = f(x - 3)$: od wstawianego argumentu $x$ najpierw **odejmuje $3$**, a dopiero wynik przekazuje do starej funkcji $f$. Stara parabola $f(x) = x^2$ osiąga swój wierzchołek (wartość $0$) dla argumentu $0$.
+
+Kiedy nowa funkcja $g(x) = (x - 3)^2$ dostanie dokładnie to samo zero w nawiasie? Dopiero wtedy, gdy $x - 3 = 0$, czyli dla **$x = 3$**! Nowy wykres musi więc poczekać trzy jednostki dalej **w prawo**, natomiast plus w $f(x + 3)$ przyspiesza go i przesuwa **w lewo**. Przetestuj przesunięcie oraz ujemny współczynnik $a$ na paraboli:
 
 ```scene
 model: matematyka/parabola-i-delta
@@ -154,21 +180,33 @@ parts:
     text: '$\Delta = b^2 - 4ac$ – mówi, ile jest miejsc zerowych.'
 ```
 
-**2. Dlaczego minus w $g(x) = f(x - 3)$ przesuwa wykres w PRAWO, a nie w lewo?**
-
-Na pierwszy rzut oka wygląda to na złośliwość matematyki: przecież ujemne liczby są po lewej stronie osi! Zobacz jednak, co robi maszyna o nazwie $g(x) = f(x - 3)$. Kiedy wrzucasz do niej argument $x$, ona najpierw **odejmuje $3$**, a dopiero wynik przekazuje do starej funkcji $f$.
-
-Załóżmy, że stara parabola $f(x) = x^2$ ma wierzchołek (wartość $0$) dla argumentu $0$. Kiedy nowa funkcja $g(x) = (x - 3)^2$ dostanie dokładnie to samo „zero w środku” i powtórzy wierzchołek? Wtedy, gdy $x - 3 = 0$, czyli dopiero dla **$x = 3$**! Nowa funkcja musi poczekać aż do $x = 3$ (o trzy jednostki dalej w prawo), żeby odtworzyć to, co stara funkcja robiła już w zerze. Dlatego minus przy $x$ zawsze opóźnia wykres, czyli przesuwa go **w prawo**, natomiast plus w $f(x + 3)$ przyspiesza wykres, czyli przesuwa go **w lewo**.
-
 **3. Dlaczego nie wolno dzielić równania przez $x$?**
 
-Dzielenie przez liczbę różną od zera (na przykład przez $2$) jest bezpieczne, bo $2$ nigdy nie zamieni się w zero. Ale litera $x$ jest **niewiadomą** – kryje w sobie również możliwość $x = 0$. Jeśli równanie $2x^2 = 12x$ podzielisz przez $x$, to milcząco zakładasz, że $x \neq 0$, a przecież po wstawieniu $x = 0$ lewa strona daje $0$ i prawa strona też daje $0$! Dzieląc przez zmienną, własnoręcznie wyrzucasz poprawne rozwiązanie do kosza.
+Dzielenie przez liczbę różną od zera (np. przez $2$) jest bezpieczne, bo $2$ nigdy nie zamieni się w zero. Ale litera $x$ jest **niewiadomą** i kryje również możliwość $x = 0$. Jeśli równanie $2x^2 = 12x$ podzielisz przez $x$, milcząco odrzucasz poprawne rozwiązanie $x = 0$ (dla którego $0 = 0$).
 
 ```callout
 kind: uwaga
 title: Złota zasada dzielenia w równaniach
 text: 'Możesz bezpiecznie dzielić obie strony równania wyłącznie przez wyrażenie, o którym **na pewno wiesz**, że nigdy nie jest równe zeru (np. przez $3$, przez $-2$, przez $x^2 + 1$). Jeśli w wyrażeniu stoi samo $x$ albo nawias typu $(x - 2)$, przenieś wszystko na jedną stronę i wyłącz wspólny czynnik przed nawias.'
 ```
+
+**4. Dlaczego podatek Belki ($19\%$) mnoży stopę procentową przez $0{,}81$, a nie cały kapitał?**
+
+W bankach działa **procent składany**: w każdym kolejnym okresie odsetki naliczają się od kapitału powiększonego o wcześniejsze odsetki. **Podatek Belki** to podatek od zysków kapitałowych – zabiera $19\%$ wyłącznie z wypracowanych **odsetek**, a nie z Twoich wpłaconych pieniędzy.
+
+Wpłacasz $10\,000\text{ zł}$ na rok przy oprocentowaniu $5\%$, więc bank nalicza $500\text{ zł}$ odsetek brutto. Z tych $500\text{ zł}$ państwo pobiera $19\%$, a dla Ciebie zostaje $81\%$ odsetek ($0{,}81 \cdot 500 = 405\text{ zł}$), czyli na koncie masz $10\,405\text{ zł}$. Efektywna stopa netto wynosi $5\% \cdot 0{,}81 = 4{,}05\%$, a roczny mnożnik kapitału to:
+
+$$
+q = 1 + 0{,}81 \cdot \frac{p}{100}
+$$
+
+Dla oprocentowania $p = 5$ daje to:
+
+$$
+q = 1 + 0{,}0405 = 1{,}0405
+$$
+
+Sprawdź ten podział kapitału, odsetek i podatku na wizualizacji poniżej:
 
 ```scene
 model: matematyka/lokata-i-podatek
@@ -209,20 +247,6 @@ parts:
     name: Rachunek
     text: 'Kapitał plus odsetki netto.'
 ```
-
-**4. Dlaczego podatek Belki ($19\%$) mnoży stopę procentową przez $0{,}81$, a nie cały kapitał?**
-
-Wyobraź sobie, że wpłacasz do banku $10\,000\text{ zł}$ na rok przy oprocentowaniu $5\%$. Po roku bank dopisuje odsetki brutto: $5\%$ z $10\,000\text{ zł}$, czyli $500\text{ zł}$. Państwo nie zabiera $19\%$ z Twoich własnych $10\,000\text{ zł}$ (gdyby tak było, po roku na koncie zostałoby $0{,}81 \cdot 10\,500 = 8\,505\text{ zł}$ – stracony majątek!). Podatek dotyczy wyłącznie wypracowanego **zysku**, czyli tych $500\text{ zł}$. Z każdych $100\%$ odsetek państwo bierze $19\%$, więc dla Ciebie zostaje $100\% - 19\% = 81\%$ odsetek, czyli $0{,}81 \cdot 500 = 405\text{ zł}$. Na koncie masz $10\,405\text{ zł}$. Zauważ, że efektywna stopa netto wynosi więc $5\% \cdot 0{,}81 = 4{,}05\%$, a roczny mnożnik kapitału to:
-
-$$
-q = 1 + 0{,}81 \cdot \frac{p}{100}
-$$
-
-Dla oprocentowania $p = 5$ daje to:
-
-$$
-q = 1 + 0{,}0405 = 1{,}0405
-$$
 
 ```callout
 kind: definicja

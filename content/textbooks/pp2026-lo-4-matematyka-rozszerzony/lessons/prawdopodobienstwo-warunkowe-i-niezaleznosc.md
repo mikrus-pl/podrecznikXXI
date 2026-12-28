@@ -13,9 +13,19 @@ keywords: [prawdopodobieństwo warunkowe, przestrzeń zredukowana, iloczyn zdarz
 
 ## Jak jedna wskazówka zawęża świat możliwości?
 
-Wyobraź sobie, że ktoś rzuca uczciwą sześcienną kostką do gry pod nieprzezroczystym kubkiem. Interesuje nas zdarzenie $A$: „wypadła szóstka”, czyli $A = \{6\}$. Dopóki kubek jest zakryty, każda z sześciu ścianek w przestrzeni $\Omega = \{1, 2, 3, 4, 5, 6\}$ ma taką samą szansę, więc prawdopodobieństwo zdarzenia $A$ wynosi $P(A) = \frac{1}{6}$.
+W medycynie, prognozowaniu pogody, sporcie czy kontroli jakości rzadko oceniamy szanse zdarzeń w próżni. Niemal zawsze dysponujemy dodatkową informacją: wynikiem badania laboratoryjnego, mapą zachmurzenia albo raportem z poprzednich testów. Klasyczny wzór $P(A) = \frac{\lvert A \rvert}{\lvert \Omega \rvert}$ zakłada pełną niewiedzę, więc przestaje wystarczać, gdy pojawiają się nowe fakty.
 
-Teraz znajoma osoba zagląda pod kubek i podaje Ci jedną prawdziwą informację – zaszło zdarzenie $B$: „wypadła liczba parzysta”, czyli $B = \{2, 4, 6\}$. Jak ta nowa wiedza zmienia szanse na to, że pod kubkiem leży szóstka?
+**Prawdopodobieństwo warunkowe** daje prosty, precyzyjny sposób aktualizowania szans w świetle nowej wiedzy. Otwiera drogę do badania zależności między zjawiskami, analizy tabel wyników badań oraz rozwiązywania zadań maturalnych z rachunku prawdopodobieństwa.
+
+Wyobraź sobie rzut uczciwą sześcienną kostką pod zakrytym kubkiem. Zbiór wszystkich możliwych wyników (przestrzeń zdarzeń elementarnych) to $\Omega = \{1, 2, 3, 4, 5, 6\}$, a zdarzenie $A = \{6\}$ oznacza „wypadła szóstka”. Dopóki kubek jest zakryty, wszystkie sześć ścianek ma równą szansę, więc $P(A) = \frac{1}{6}$.
+
+Teraz znajoma osoba zagląda pod kubek i daje Ci jedną prawdziwą wskazówkę – zaszło zdarzenie $B = \{2, 4, 6\}$ („wypadła liczba parzysta”). Zobacz, co ta informacja robi ze światem możliwych wyników:
+
+1. Wyniki nieparzyste $1, 3, 5$ przestały być możliwe – zostają **wykreślone** z rozważań.
+2. Nowym, zawężonym światem możliwości staje się zbiór $B = \{2, 4, 6\}$, który liczy już tylko $3$ jednakowo prawdopodobne wyniki.
+3. Wewnątrz świata $B$ zdarzeniu $A$ sprzyjają wyłącznie wyniki należące jednocześnie do $A$ **oraz** do $B$. Ten zbiór to **część wspólna** (iloczyn zdarzeń) $A \cap B = \{6\}$, licząca jeden wynik.
+
+Po otrzymaniu wskazówki $B$ szansa na szóstkę rośnie więc dwukrotnie – z $\frac{1}{6}$ do $\frac{1}{3}$. Gdyby wskazówką było zdarzenie $C = \{1, 3, 5\}$ („wypadła liczba nieparzysta”), część wspólna $A \cap C$ byłaby pusta i szansa na szóstkę spadłaby do $0$. Sprawdź to zawężanie przestrzeni w poniższej scenie.
 
 ```scene
 model: matematyka/bayes-siatka-1000-pacjentow
@@ -60,14 +70,6 @@ parts:
     text: 'Przełącza między całą przestrzenią $\Omega$ a światem zawężonym do wskazówki.'
 ```
 
-1. Wyniki nieparzyste $1, 3, 5$ przestały być możliwe – zostały całkowicie **wykreślone** z gry.
-2. Naszym nowym, zawężonym światem możliwości stał się zbiór $B = \{2, 4, 6\}$, liczący już tylko $3$ jednakowo prawdopodobne wyniki.
-3. Wewnątrz tego nowego świata $B$ zdarzeniu $A$ sprzyjają wyłącznie te wyniki, które należą jednocześnie do $A$ **oraz** do $B$, czyli część wspólna $A \cap B = \{6\}$ (jeden wynik).
-
-Zatem przy założeniu, że zaszło zdarzenie $B$, prawdopodobieństwo zdarzenia $A$ wzrosło dwukrotnie – z $\frac{1}{6}$ do $\frac{1}{3}$! Gdyby natomiast podana wskazówka brzmiała $C = \{1, 3, 5\}$ („wypadła liczba nieparzysta”), to część wspólna $A \cap C$ byłaby zbiorem pustym i prawdopodobieństwo szóstki spadłoby natychmiast do $0$.
-
-Dlaczego klasyczne prawdopodobieństwo $P(A) = \frac{\lvert A \rvert}{\lvert \Omega \rvert}$ nie wystarcza w prawdziwym życiu? Bo w medycynie, pogodzie, sporcie czy kryminalistyce niemal nigdy nie oceniamy szans w próżni – zawsze dysponujemy dodatkową informacją (wynikiem badania, zachmurzeniem, składem drużyny). **Prawdopodobieństwo warunkowe** daje precyzyjny sposób aktualizowania szans w świetle nowych faktów.
-
 ```recap
 title: Zanim zaczniesz – przypomnij sobie prawdopodobieństwo klasyczne i działania na zbiorach
 prompt: Wybierz kartę, aby odświeżyć pojęcia, z których bezpośrednio wyrasta wzór na prawdopodobieństwo warunkowe.
@@ -102,7 +104,7 @@ Taka postać jest znacznie ogólniejsza niż zliczanie kulek czy ścianek kostki
 kind: definicja
 title: Prawdopodobieństwo warunkowe i wzór na iloczyn zdarzeń
 text: |
-  Niech $A$ i $B$ będą zdarzeniami w przestrzeni probabilistycznej, przy czym **$P(B) > 0$**. **Prawdopodobieństwem warunkowym zdarzenia $A$ pod warunkiem zajścia zdarzenia $B$** nazywamy liczbę:
+  Niech $A$ i $B$ będą zdarzeniami w tej samej przestrzeni probabilistycznej (czyli w zbiorze wszystkich wyników doświadczenia wraz z ich szansami), przy czym **$P(B) > 0$**. **Prawdopodobieństwem warunkowym zdarzenia $A$ pod warunkiem zajścia zdarzenia $B$** nazywamy liczbę:
 
   $$
   P(A \mid B) = \frac{P(A \cap B)}{P(B)}
@@ -133,6 +135,8 @@ text: |
 
   Prawdopodobieństwo $P(A \mid B)$ (że kierowca autobusu ma prawo jazdy) wynosi niemal $100\%$, podczas gdy prawdopodobieństwo $P(B \mid A)$ (że posiadacz prawa jazdy jest kierowcą autobusu) stanowi zaledwie ułamek procenta! Te dwie liczby opisują zupełnie różne pytania.
 ```
+
+Zobacz tę różnicę w doświadczeniu z rzutem dwiema kostkami, w którym porównasz $P(A \mid B)$ z $P(B \mid A)$ na siatce wszystkich $36$ par wyników.
 
 ```scene
 model: matematyka/bayes-siatka-1000-pacjentow
@@ -253,6 +257,10 @@ $$
 P(A \mid B) = \frac{P(A \cap B)}{P(B)} = \frac{\frac{1}{6}}{\frac{1}{2}} = \frac{1}{3} = P(A)
 $$
 
+Informacja, że wynik jest parzysty, **w ogóle nie zmieniła** prawdopodobieństwa zdarzenia $A$. Wśród wszystkich sześciu liczb dokładnie jedna trzecia ($2$ z $6$) jest większa od $4$. Wśród trzech liczb parzystych $\{2, 4, 6\}$ również dokładnie jedna trzecia ($1$ z $3$, czyli $6$) jest większa od $4$. Proporcja pozostała taka sama!
+
+Właśnie na tym polega **niezależność zdarzeń**: wiedza o zajściu zdarzenia $B$ nie zwiększa ani nie zmniejsza szans zajścia zdarzenia $A$. Nie myl tego ze **zdarzeniami rozłącznymi**, czyli takimi, które nie mogą zajść jednocześnie ($A \cap B = \emptyset$). Sprawdź oba przypadki w poniższej scenie.
+
 ```scene
 model: matematyka/bayes-siatka-1000-pacjentow
 title: Kiedy wskazówka niczego nie zmienia
@@ -296,9 +304,7 @@ parts:
     text: 'Czy wskazówka zmieniła szansę: równość oznacza niezależność, nierówność – zależność dodatnią albo ujemną.'
 ```
 
-Zdarzyło się coś niezwykłego: informacja, że wynik jest parzysty, **w ogóle nie zmieniła** prawdopodobieństwa tego, że wynik jest większy od $4$! Dlaczego? Ponieważ wśród wszystkich sześciu liczb dokładnie jedna trzecia ($2$ z $6$) jest większa od $4$, i wśród trzech liczb parzystych $\{2, 4, 6\}$ **również** dokładnie jedna trzecia ($1$ z $3$, mianowicie $6$) jest większa od $4$. Proporcja pozostała nienaruszona!
-
-Jeżeli równość $P(A \mid B) = P(A)$ pomnożymy obustronnie przez $P(B)$, otrzymamy elegancką, w pełni symetryczną równość, która nie wymaga nawet dzielenia przez $P(B)$ i dlatego stanowi oficjalną definicję niezależności zdarzeń:
+Jeżeli równość $P(A \mid B) = P(A)$ pomnożymy obustronnie przez $P(B)$, otrzymamy elegancką, symetryczną równość. Nie wymaga ona dzielenia przez $P(B)$ i stanowi oficjalną definicję niezależności zdarzeń.
 
 ```callout
 kind: definicja
@@ -318,7 +324,7 @@ text: |
 
 ## Największa pułapka: zdarzenia niezależne a zdarzenia rozłączne
 
-Wiele osób utożsamia w języku potocznym słowa „niezależne” i „rozłączne”, myśląc: *„skoro dwa zbiory na diagramie Venna w ogóle się nie stykają, to pewnie nie mają ze sobą nic wspólnego, więc są niezależne”*. To **jeden z najpoważniejszych błędów pojęciowych** w całym rachunku prawdopodobieństwa!
+Wiele osób utożsamia w języku potocznym słowa „niezależne” i „rozłączne”. Można pomyśleć: *„skoro dwa zbiory na diagramie Venna (schematycznym rysunku zbiorów jako kół) w ogóle się nie stykają, to pewnie są niezależne”*. To **jeden z najpoważniejszych błędów pojęciowych** w całym rachunku prawdopodobieństwa!
 
 Sprawdźmy to natychmiast za pomocą definicji. Niech $A$ i $B$ będą zdarzeniami o **dodatnich** prawdopodobieństwach ($P(A) > 0$ oraz $P(B) > 0$), które są **rozłączne** ($A \cap B = \emptyset$, na przykład „wypadła jedynka” i „wypadła szóstka” w jednym rzucie kostką):
 - Ponieważ zdarzenia $A$ i $B$ nie mogą zajść jednocześnie, zachodzi $P(A \cap B) = P(\emptyset) = 0$.
@@ -333,7 +339,7 @@ title: Złota reguła – rozłączność to NIE niezależność!
 text: 'Dwa zdarzenia o dodatnich prawdopodobieństwach ($P(A) > 0$ i $P(B) > 0$) **nigdy nie mogą być jednocześnie rozłączne i niezależne**. Aby zdarzenia o dodatnich szansach były niezależne, ich część wspólna $A \cap B$ musi być niepusta i mieć dokładnie taką miarę, jak iloczyn $P(A) \cdot P(B)$.'
 ```
 
-Zobacz teraz, jak test niezależności i interpretacja zależności działają w analizie rzeczywistych danych statystycznych zapisanych w **tabeli kontyngencji** dla ankiety wśród $200$ licealistów ($S$ – uczeń regularnie uprawia sport, $W$ – uczeń śpi co najmniej $7$ godzin na dobę):
+Zobacz teraz, jak test niezależności działa w analizie prawdziwych danych statystycznych. Zestawienie liczebności wyników według dwóch cech jednocześnie nazywamy **tabelą kontyngencji** (tabelą krzyżową). Poniższa tabela podsumowuje ankietę wśród $200$ licealistów ($S$ – uczeń regularnie uprawia sport, $W$ – uczeń śpi co najmniej $7$ godzin na dobę):
 
 | Cecha | Śpi $\ge 7\text{ h}$ ($W$) | Śpi $< 7\text{ h}$ ($W'$) | Razem |
 |---|---|---|---|
@@ -606,5 +612,5 @@ questions:
 - **Sens prawdopodobieństwa warunkowego:** zapis $P(A \mid B) = \frac{P(A \cap B)}{P(B)}$ (dla $P(B) > 0$) mierzy szansę zajścia zdarzenia $A$ w świecie zawężonym wyłącznie do wyników należących do zdarzenia $B$.
 - **Asymetria warunku:** zawsze odróżniaj $P(A \mid B)$ od $P(B \mid A)$ – warunek stoi po prawej stronie kreski pionowej i trafia do mianownika wzoru.
 - **Wzór na iloczyn zdarzeń:** równość $P(A \cap B) = P(A \mid B) \cdot P(B)$ pozwala obliczać prawdopodobieństwo kolejnych etapów doświadczenia nawet wtedy, gdy wyniki zmieniają szanse następnych kroków (np. w losowaniu bez zwracania).
-- **Test niezależności i interpretacja zależności:** zdarzenia $A$ i $B$ są niezależne wtedy i tylko wtedy, gdy $P(A \cap B) = P(A) \cdot P(B)$ (dla $P(B) > 0$ równoważnie $P(A \mid B) = P(A)$). Gdy $P(A \mid B) > P(A)$, zależność jest dodatnia (sprzyjanie); gdy $P(A \mid B) < P(A)$, zależność jest ujemna (utrudnianie).
+- **Test niezależności i kierunek zależności:** zdarzenia $A$ i $B$ są niezależne, gdy $P(A \cap B) = P(A) \cdot P(B)$ (dla $P(B) > 0$ równoważnie $P(A \mid B) = P(A)$). Gdy $P(A \mid B) > P(A)$, zależność jest dodatnia; gdy $P(A \mid B) < P(A)$, zależność jest ujemna.
 - **Rozłączność kontra niezależność:** dwa zdarzenia o dodatnich prawdopodobieństwach nigdy nie mogą być jednocześnie rozłączne ($A \cap B = \emptyset$) i niezależne – zdarzenia rozłączne wzajemnie się wykluczają, a więc są silnie zależne.

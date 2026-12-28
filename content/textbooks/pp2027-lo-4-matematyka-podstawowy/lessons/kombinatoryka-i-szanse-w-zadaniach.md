@@ -13,7 +13,24 @@ keywords: [tabelka dwóch kostek, losowanie ze zwracaniem, losowanie bez zwracan
 
 ## Zakład o iloczyn oczek – czy naprawdę jest pół na pół?
 
-Wyobraź sobie taką grę na przerwie. Rzucacie dwiema uczciwymi sześciennymi kostkami i **mnożycie** dwie wyrzucone liczby oczek. Ktoś proponuje zakład: „Jeżeli iloczyn będzie **parzysty**, wygrywasz Ty. Jeśli **nieparzysty**, wygrywam ja. Uczciwy zakład – pół na pół, zgoda?”.
+Zliczanie możliwości (**kombinatoryka**) i obliczanie szans (**prawdopodobieństwo**) działają razem wszędzie tam, gdzie trzeba ocenić ryzyko: w kontroli jakości w fabrykach, grach losowych, analizie danych oraz w zadaniach maturalnych. W tej lekcji połączysz oba narzędzia w czterech klasycznych warsztatach: z kostkami, kulami, losowymi liczbami i talią kart.
+
+```recap
+title: Zanim zaczniesz – dwie podstawy, które tu łączymy
+prompt: W zadaniach z kostkami, kulami i kartami korzystamy z reguły mnożenia i dodawania, definicji klasycznej oraz skracania ułamków. Otwórz wybraną zakładkę, jeśli chcesz odświeżyć te zasady.
+tabs:
+  - label: Reguła mnożenia i dodawania
+    text: 'Kolejne etapy wyboru (spójnik „i”) łączymy przez mnożenie, a rozłączne przypadki (spójnik „albo”) – przez dodawanie.'
+    link: /lekcja/pp2027-lo-4-matematyka-podstawowy/regula-mnozenia-i-regula-dodawania
+  - label: Prawdopodobieństwo klasyczne i dopełnienie
+    text: 'Gdy wszystkie wyniki w przestrzeni $\Omega$ są jednakowo prawdopodobne, liczymy $P(A) = \frac{\lvert A \rvert}{\lvert \Omega \rvert}$. Dla zdarzenia przeciwnego $A''$ zachodzi $P(A) = 1 - P(A'')$.'
+    link: /lekcja/pp2027-lo-4-matematyka-podstawowy/prawdopodobienstwo-klasyczne
+  - label: Skracanie i mnożenie ułamków
+    text: 'Przed pomnożeniem ułamków na gałęziach drzewka warto skrócić liczniki z mianownikami, aby pracować na małych liczbach.'
+    link: /lekcja/pp2027-lo-1-matematyka-podstawowy/podstawy-nawiasy-i-kolejnosc
+```
+
+Sprawdź swoją intuicję na prostej grze. Rzucacie dwiema uczciwymi sześciennymi kostkami i **mnożycie** dwie wyrzucone liczby oczek. Ktoś proponuje zakład: „Jeżeli iloczyn będzie **parzysty**, wygrywasz Ty. Jeśli **nieparzysty**, wygrywam ja. Uczciwy zakład – pół na pół, zgoda?”.
 
 Brzmi sprawiedliwie? Zanim podasz rękę, sprawdź liczby! Okazuje się, że iloczyn parzysty wypada aż w **$75\%$ rzutów**, a nieparzysty zaledwie w **$25\%$**! Kto obstawia parzysty iloczyn, wygrywa średnio trzy razy częściej!
 
@@ -42,7 +59,9 @@ W tej lekcji połączysz kombinatorykę z rachunkiem prawdopodobieństwa w czter
 
 ## Warsztat 1: Tabelka 6 × 6 – niezawodna mapa dla dwóch kostek
 
-Gdy w zadaniu pojawia się dwukrotny rzut kostką (albo jednoczesny rzut dwiema kostkami), przestrzeń $\Omega$ liczy $\lvert \Omega \rvert = 6 \cdot 6 = 36$ równoprawnych par $(a, b)$. W kilkanaście sekund możesz naszkicować na brudno tabelkę $6 \times 6$ i **zobaczyć** rozwiązanie zamiast zgadywać.
+Gdy rzucasz kostką dwa razy (albo dwiema rozróżnialnymi kostkami naraz), **przestrzeń zdarzeń elementarnych** $\Omega$ tworzy zbiór $\lvert \Omega \rvert = 6 \cdot 6 = 36$ równoprawnych **par uporządkowanych** $(a, b)$. Pierwsza liczba $a$ oznacza wynik z pierwszej kostki, a $b$ – z drugiej, dlatego para $(2, 5)$ i para $(5, 2)$ to dwa różne wyniki.
+
+Wszystkie $36$ par wygodnie zapisać w **tabelce $6 \times 6$**, gdzie wiersz wyznacza pierwszą kostkę, a kolumna drugą. Zobacz, jak działa to na żywo:
 
 ```scene
 model: matematyka/drzewko-i-tabelka-losowania
@@ -122,12 +141,12 @@ Zobacz, jak błyskawicznie odczytasz z tej siatki trzy popularne zadania:
 
 ## Warsztat 2: Ze zwracaniem czy bez zwracania? I czy kolejność ma znaczenie?
 
-To jedno z najważniejszych pytań w całym rachunku prawdopodobieństwa. Sprawdź je na konkretnym pudełku, w którym leży **$5$ ponumerowanych kul**:
+To jedno z najważniejszych pytań w rachunku prawdopodobieństwa. Najpierw rozróżnij dwa tryby losowania:
 
-- **$3$ kule białe** (numery $1, 2, 3$),
-- **$2$ kule czarne** (numery $4, 5$).
+- **Losowanie ze zwracaniem:** po wyjęciu pierwszej kuli zapisujesz wynik i **wrzucasz ją z powrotem** do pudełka, więc w drugim kroku pula jest taka sama i ta sama kula może wypaść ponownie.
+- **Losowanie bez zwracania:** wyjęta kula zostaje na stole, więc w drugim kroku pula maleje o $1$ i tej samej kuli nie wylosujesz drugi raz.
 
-Szukamy prawdopodobieństwa zdarzenia $A$: **wylosowano dwie kule białe**.
+Sprawdź tę różnicę na pudełku z **$5$ ponumerowanymi kulami**: **$3$ białymi** (numery $1, 2, 3$) oraz **$2$ czarnymi** (numery $4, 5$). Szukamy prawdopodobieństwa zdarzenia $A$: **wylosowano dwie kule białe**.
 
 ```scene
 model: matematyka/drzewko-i-tabelka-losowania
@@ -212,8 +231,9 @@ result: 'Spójny wybór modelu zawsze prowadzi do tego samego wyniku $P(A) = \fr
 ```
 
 Sprawdź dla pewności drugie zdarzenie z tego samego pudełka – **kule różnych kolorów**:
-- W Modelu I (z kolejnością): najpierw biała, potem czarna ($3 \cdot 2 = 6$) **albo** najpierw czarna, potem biała ($2 \cdot 3 = 6$). Razem $12$ par na $20$, czyli $P(\text{różne kolory}) = \frac{12}{20}$, po skróceniu $\frac{3}{5}$.
-- W Modelu II (bez kolejności): wybieramy $1$ z $3$ białych **i** $1$ z $2$ czarnych, czyli $3 \cdot 2 = 6$ par (tu nie mnożymy razy $2$, bo para $\{\text{biała}, \text{czarna}\}$ nie ma kolejności!). Na $10$ wszystkich par daje to $P(\text{różne kolory}) = \frac{6}{10}$, czyli również $\frac{3}{5}$.
+
+- **W Modelu I (z kolejnością):** najpierw biała, potem czarna ($3 \cdot 2 = 6$) **albo** najpierw czarna, potem biała ($2 \cdot 3 = 6$). Razem daje to $12$ par na $20$, czyli $P(\text{różne kolory}) = \frac{12}{20} = \frac{3}{5}$.
+- **W Modelu II (bez kolejności):** wybieramy $1$ z $3$ białych **i** $1$ z $2$ czarnych, czyli $3 \cdot 2 = 6$ par (para $\{\text{biała}, \text{czarna}\}$ nie ma kolejności). Na $10$ wszystkich par daje to $P(\text{różne kolory}) = \frac{6}{10} = \frac{3}{5}$.
 
 ```callout
 kind: zapamietaj

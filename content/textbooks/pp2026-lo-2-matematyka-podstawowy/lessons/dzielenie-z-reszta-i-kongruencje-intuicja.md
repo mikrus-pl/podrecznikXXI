@@ -11,13 +11,15 @@ goals:
 keywords: [dzielenie z resztą, iloraz całkowity, reszta z dzielenia, liczby całkowite ujemne, podzielność, klasy reszt, przystawanie modulo, dowód podzielności]
 ---
 
-## Zegar, kalendarz i ukryty porządek nieskończonego zbioru liczb
+## Zegar, kalendarz i ukryty porządek w liczbach całkowitych
 
-Załóżmy, że dzisiaj jest środa. Jaki dzień tygodnia wypadnie dokładnie za $100$ dni? Nikt nie liczy stu kolejnych dni palcem na kalendarzu. Zamiast tego dzielimy liczbę $100$ przez liczbę dni w tygodniu, czyli przez $7$:
+Załóżmy, że dzisiaj jest środa. Jaki dzień tygodnia wypadnie dokładnie za $100$ dni? Nikt nie odlicza stu kolejnych dni palcem na kalendarzu. Zamiast tego dzielimy liczbę $100$ przez liczbę dni w tygodniu, czyli przez $7$:
 
 $$
 100 = 14 \cdot 7 + 2
 $$
+
+Taka sama zasada działa na tarczy zegara, przy sprawdzaniu **cyfr kontrolnych** (dodatkowej cyfry w numerze PESEL lub numerze konta bankowego, obliczanej z reszty z dzielenia w celu wykrywania pomyłek przy wpisywaniu) oraz w szyfrowaniu danych. W każdej z tych sytuacji pełne cykle wracają na początek, a o wyniku decyduje wyłącznie reszta.
 
 ```scene
 model: matematyka/kolo-tygodnia
@@ -61,16 +63,18 @@ parts:
     text: 'Dzień, na którym kończy się droga.'
 ```
 
-Czternaście pełnych tygodni prowadzi dokładnie z powrotem do środy, więc o dniu tygodnia decyduje wyłącznie **reszta $2$**. Dwa dni po środzie wypada piątek.
+Czternaście pełnych tygodni prowadzi z powrotem do środy, więc o dniu tygodnia decyduje wyłącznie **reszta $2$**. Dwa dni po środzie wypada piątek.
 
-W szkole podstawowej dzielenie z resztą kojarzyło się głównie z „niedokończonym dzieleniem” liczb dodatnich. W liceum to samo pojęcie rozwiązuje znacznie głębszy problem, przed którym zwykłe sprawdzanie przykładów jest bezradne. Jeśli masz udowodnić, że dla **każdej** liczby całkowitej $n$ wyrażenie $n(n^2 + 2)$ dzieli się przez $3$, nie możesz przetestować nieskończenie wielu liczb po kolei. Dzielenie z resztą przez $3$ porządkuje **nieskończony** zbiór liczb całkowitych $\mathbb{Z}$ w zaledwie **trzy** rozłączne klasy reszt ($0$, $1$ oraz $2$). Wystarczy zbadać trzy wzory ogólne, aby udowodnić twierdzenie dla wszystkich liczb całkowitych naraz.
+W szkole podstawowej dzielenie z resztą służyło głównie do zapisu dzielenia liczb dodatnich. W liceum to samo narzędzie rozwiązuje trudniejszy problem: pozwala dowodzić twierdzenia dla **wszystkich** liczb całkowitych naraz.
+
+Jeśli masz udowodnić, że dla każdej liczby całkowitej $n$ wyrażenie $n(n^2 + 2)$ dzieli się przez $3$, sprawdzanie kolejnych przykładów nigdy się nie skończy. Dzielenie z resztą przez $3$ porządkuje cały nieskończony zbiór liczb całkowitych $\mathbb{Z}$ w zaledwie **trzy** grupy (według reszty $0$, $1$ lub $2$). Wystarczy zbadać trzy wzory ogólne, aby dowód objął wszystkie liczby całkowite bez wyjątku.
 
 ```recap
 title: Zanim zaczniesz – przypomnij sobie narzędzia z podstawy
-prompt: Jeśli potrzebujesz odświeżyć przekształcenia algebraiczne lub strukturę dowodu matematycznego, otwórz odpowiednią kartę.
+prompt: Dzisiaj rozbijesz dowolną liczbę całkowitą na skończoną liczbę przypadków, rozwiniesz wyrażenia wzorami skróconego mnożenia i wyłączysz dzielnik przed nawias. Jeśli potrzebujesz odświeżyć te umiejętności, otwórz wybraną zakładkę.
 tabs:
   - label: Wyłączanie przed nawias
-    text: 'Liczba całkowita $A$ jest podzielna przez dodatnią liczbę całkowitą $d$ dokładnie wtedy, gdy można zapisać liczbę $A$ w postaci $A = d \cdot m$ dla pewnej liczby całkowitej $m \in \mathbb{Z}$. Kluczową techniką w dowodach jest wyłączanie wspólnego czynnika $d$ przed nawias, na przykład $6k^2 + 12k = 6(k^2 + 2k)$.'
+    text: 'Liczba całkowita $A$ jest podzielna przez dodatnią liczbę całkowitą $d$ dokładnie wtedy, gdy można zapisać $A = d \cdot m$ dla pewnej liczby całkowitej $m \in \mathbb{Z}$. Kluczową techniką w dowodach jest wyłączanie wspólnego czynnika $d$ przed nawias, np. $6k^2 + 12k = 6(k^2 + 2k)$.'
     link: /lekcja/pp2026-lo-1-matematyka-podstawowy/t-ii-1
     linkLabel: Wróć do wyrażeń algebraicznych (klasa I)
   - label: Wzory skróconego mnożenia
@@ -78,11 +82,9 @@ tabs:
     link: /lekcja/pp2026-lo-1-matematyka-podstawowy/t-ii-4
     linkLabel: Wróć do wzorów skróconego mnożenia (klasa I)
   - label: Jak budować dowód?
-    text: 'Nawet sto sprawdzonych przykładów liczbowych nie dowodzi twierdzenia dla wszystkich liczb całkowitych. Dowód wymaga zapisu ogólnego z literą oznaczającą dowolną liczbę całkowitą oraz wyraźnego wskazania, dlaczego otrzymany czynnik jest liczbą całkowitą.'
+    text: 'Nawet sto przykładów liczbowych nie dowodzi twierdzenia dla wszystkich liczb całkowitych. Dowód wymaga zapisu ogólnego z literą oznaczającą dowolną liczbę całkowitą oraz wskazania, dlaczego otrzymany czynnik jest liczbą całkowitą.'
     link: /lekcja/pp2026-lo-4-matematyka-podstawowy/jak-pisac-uzasadnienia-i-dowody
     linkLabel: Wróć do lekcji o uzasadnieniach i dowodach
-  - label: Jak to się łączy z dzisiejszym tematem?
-    text: 'Dzisiaj połączysz wszystkie trzy umiejętności: najpierw rozbijesz dowolną liczbę całkowitą $n$ na skończoną liczbę przypadków postaci $dq + r$, potem rozwiniesz wyrażenie wzorami skróconego mnożenia, a na końcu wyłączysz dzielnik $d$ przed nawias i zamkniesz dowód wnioskiem.'
 ```
 
 ## Twierdzenie o dzieleniu z resztą i pułapka liczb ujemnych
@@ -158,33 +160,35 @@ parts:
 
 Tu kryje się najczęstsza pułapka. Intuicja podpowiada równość $-17 = (-3) \cdot 5 + (-2)$. Równość ta jest arytmetycznie prawdziwa, ale **nie jest** dzieleniem z resztą, ponieważ liczba $-2$ jest ujemna.
 
-Wyobraź sobie oś liczbową, na której wielokrotności piątki są przystankami: $\dots, -25, -20, -15, -10, \dots$. Aby wyznaczyć resztę z dzielenia dowolnej liczby całkowitej $a$ przez $5$, zawsze cofasz się w lewo do najbliższego przystanku **mniejszego lub równego** liczbie $a$, a potem robisz nieujemny krok w prawo (krótszy niż $5$). Dla liczby $-17$ przystanek $-15$ leży na prawo, więc szukamy dalej w lewo i trafiamy na $-20 = (-4) \cdot 5$. Stąd do $-17$ brakuje dokładnie $3$ jednostek w prawo:
+Wyobraź sobie oś liczbową, na której wielokrotności piątki wyznaczają równe odstępy: $\dots, -25, -20, -15, -10, \dots$. Aby wyznaczyć resztę z dzielenia dowolnej liczby całkowitej $a$ przez $5$, zawsze cofasz się w lewo do najbliższej wielokrotności **mniejszej lub równej** $a$.
+
+Następnie sprawdzasz, ile jednostek w prawo brakuje do liczby $a$ (ten krok jest zawsze nieujemny i mniejszy niż $5$). Dla liczby $-17$ wielokrotność $-15$ leży na prawo, więc szukamy w lewo i trafiamy na $-20 = (-4) \cdot 5$. Stąd do $-17$ brakuje dokładnie $3$ jednostek w prawo:
 
 $$
 -17 = (-4) \cdot 5 + 3
 $$
 
-Iloraz całkowity wynosi więc $q = -4$, a reszta z dzielenia liczby $-17$ przez $5$ wynosi $r = 3$.
+**Iloraz całkowity** (liczba pełnych piątek) wynosi więc $q = -4$, a **reszta z dzielenia** liczby $-17$ przez $5$ wynosi $r = 3$.
 
 ```callout
 kind: definicja
 title: Twierdzenie o dzieleniu z resztą w zbiorze liczb całkowitych
 text: |
-  Dla każdej liczby całkowitej $a \in \mathbb{Z}$ (zwanej **dzielną**) oraz każdej dodatniej liczby całkowitej $d \in \mathbb{Z}_+$ (zwanej **dzielnikiem**) istnieje **dokładnie jedna** para liczb całkowitych $q, r \in \mathbb{Z}$ taka, że:
+  Dla każdej liczby całkowitej $a \in \mathbb{Z}$ (zwanej **dzielną** – liczbą, którą dzielimy) oraz każdej dodatniej liczby całkowitej $d \in \mathbb{Z}_+$ (zwanej **dzielnikiem** – liczbą, przez którą dzielimy) istnieje **dokładnie jedna** para liczb całkowitych $q, r \in \mathbb{Z}$ taka, że:
 
   $$
   a = d \cdot q + r \qquad \text{oraz} \qquad 0 \le r < d
   $$
 
-  Liczbę $q$ nazywamy **ilorazem całkowitym**, a liczbę $r$ – **resztą z dzielenia** liczby $a$ przez liczbę $d$. Liczba $a$ jest podzielna przez $d$ (zapisujemy $d \mid a$) wtedy i tylko wtedy, gdy reszta $r$ wynosi $0$.
+  Liczbę $q$ nazywamy **ilorazem całkowitym**, a liczbę $r$ – **resztą z dzielenia** liczby $a$ przez liczbę $d$. Mówimy, że liczba $a$ jest **podzielna** przez $d$ (zapisujemy $d \mid a$) wtedy i tylko wtedy, gdy reszta $r$ wynosi $0$.
 ```
 
-Warunek $0 \le r < d$ jest niezbędny, aby para $(q, r)$ (zarówno iloraz całkowity $q$, jak i reszta $r$) była **jednoznaczna**. Bez niego liczbę $23$ można byłoby zapisać jako $4 \cdot 5 + 3$, jako $3 \cdot 5 + 8$ albo jako $5 \cdot 5 + (-2)$. Ograniczenie reszty do zbioru $\{0, 1, \dots, d - 1\}$ sprawia, że każda liczba całkowita dostaje dokładnie jedną resztę.
+Warunek $0 \le r < d$ jest niezbędny, aby para $(q, r)$ była **jednoznaczna**. Bez niego liczbę $23$ można byłoby zapisać jako $4 \cdot 5 + 3$, jako $3 \cdot 5 + 8$ albo jako $5 \cdot 5 + (-2)$. Ograniczenie reszty do zbioru $\{0, 1, \dots, d - 1\}$ sprawia, że każda liczba całkowita dostaje dokładnie jedną resztę.
 
 ```callout
 kind: uwaga
 title: Matematyka a operator modulo w językach programowania
-text: 'W językach C++, Java i JavaScript zapis `-17 % 5` zwraca wynik `-2`, ponieważ w tych językach operator `%` przyjmuje znak dzielnej. W Pythonie `-17 % 5` zwraca `3`, zgodnie z matematycznym twierdzeniem o dzieleniu z resztą. W matematyce reszta **zawsze** spełnia warunek $0 \le r < d$.'
+text: '**Operator modulo** (zapisywany zwykle jako `%`) to symbol używany w językach programowania do obliczania reszty z dzielenia. W C++, Javie i JavaScripcie zapis `-17 % 5` zwraca `-2`, ponieważ przyjmuje znak dzielnej. W Pythonie `-17 % 5` zwraca `3`, zgodnie z matematyczną definicją, w której reszta zawsze spełnia $0 \le r < d$.'
 ```
 
 Prześledź krok po kroku wyznaczanie ilorazu całkowitego i reszty dla ujemnej dzielnej $-53$ oraz dzielnika $7$.
@@ -287,7 +291,7 @@ Udowodnijmy tę własność w pełnej ogólności dla dowolnego dodatniego dziel
 ```derivation
 title: Dowód zasad dodawania i mnożenia reszt
 intro: 'Niech $d \in \mathbb{Z}_+$ będzie ustalonym dzielnikiem, a $a, b \in \mathbb{Z}$ liczbami dającymi przy dzieleniu przez $d$ odpowiednio reszty $r_1$ oraz $r_2$. Istnieją więc liczby całkowite $q_1, q_2$, dla których $a = d q_1 + r_1$ i $b = d q_2 + r_2$, gdzie $0 \le r_1 < d$ i $0 \le r_2 < d$.'
-idea: 'Każdą liczbę rozbijamy na pełne paczki po $d$ i resztę. Paczki po $d$ nie zmieniają reszty z dzielenia przez $d$. Pokażemy, że po dodaniu i po pomnożeniu wszystko, co zawiera $q_1$ lub $q_2$, układa się w pełne paczki – a resztę wyznacza to, co powstało z samych $r_1$ i $r_2$.'
+idea: 'Każdą liczbę rozbijamy na pełne wielokrotności $d$ i resztę. Wielokrotności $d$ nie zmieniają reszty z dzielenia przez $d$. Pokażemy, że po dodaniu i pomnożeniu wszystko, co zawiera $q_1$ lub $q_2$, jest podzielne przez $d$ – o reszcie decydują same $r_1$ i $r_2$.'
 parts:
   - label: 'Suma'
     task: 'a + b = (d q_1 + r_1) + (d q_2 + r_2)'
@@ -297,34 +301,34 @@ parts:
         why: 'Składniki sumy wolno przestawiać, więc łączymy $dq_1$ z $dq_2$, a $r_1$ z $r_2$. Z rozdzielności mnożenia $dq_1 + dq_2 = d(q_1 + q_2)$.'
       - eq: 'a + b = d(q_1 + q_2) + (r_1 + r_2)'
         op: 'Dzielimy $r_1 + r_2$ z resztą przez $d$: $r_1 + r_2 = d q_3 + r$, gdzie $0 \le r < d$'
-        why: 'Suma reszt może przekroczyć $d$ (np. $2 + 4 = 6$ przy $d = 5$), więc i z niej wydzielamy pełne paczki po $d$.'
+        why: 'Suma reszt może przekroczyć $d$ (np. $2 + 4 = 6$ przy $d = 5$), więc i z niej wydzielamy pełne wielokrotności $d$.'
       - eq: 'a + b = d(q_1 + q_2) + d q_3 + r'
         op: 'Wyłączamy $d$ przed nawias'
-        why: 'Liczba $q_1 + q_2 + q_3$ jest całkowita, a $0 \le r < d$ – to dokładnie postać z twierdzenia o dzieleniu z resztą. Dzielenie z resztą jest jednoznaczne, więc $r$ jest resztą z $a + b$ – tą samą co reszta z $r_1 + r_2$.'
+        why: 'Liczba $q_1 + q_2 + q_3$ jest całkowita, a $0 \le r < d$ – to postać z twierdzenia o dzieleniu z resztą. Ponieważ reszta jest jednoznaczna, reszta z $a + b$ jest równa reszcie $r$ z $r_1 + r_2$.'
     final: 'a + b = d(q_1 + q_2 + q_3) + r'
   - label: 'Iloczyn'
     task: 'a \cdot b = (d q_1 + r_1)(d q_2 + r_2)'
     steps:
       - eq: 'a \cdot b = (d q_1 + r_1)(d q_2 + r_2)'
         op: 'Mnożymy każdy wyraz przez każdy'
-        why: 'Rozdzielność mnożenia: $(x + y)(z + t) = xz + xt + yz + yt$. Wyjdą cztery składniki, z których trzy mają czynnik $d$.'
+        why: 'Rozdzielność mnożenia: $(x + y)(z + t) = xz + xt + yz + yt$. Powstają cztery składniki, z których trzy zawierają czynnik $d$.'
       - eq: 'a \cdot b = d^2 q_1 q_2 + d q_1 r_2 + d q_2 r_1 + r_1 r_2'
         op: 'Z trzech pierwszych składników wyłączamy $d$ przed nawias'
-        why: 'W nawiasie zostaje suma iloczynów liczb całkowitych, czyli liczba całkowita. Te trzy składniki to pełne paczki po $d$ – nie wpływają na resztę.'
+        why: 'W nawiasie zostaje liczba całkowita. Te trzy składniki są podzielne przez $d$, więc nie wpływają na resztę.'
       - eq: 'a \cdot b = d(d q_1 q_2 + q_1 r_2 + q_2 r_1) + r_1 r_2'
         op: 'Dzielimy $r_1 r_2$ z resztą przez $d$: $r_1 r_2 = d q_3 + r$, gdzie $0 \le r < d$'
-        why: 'Jak przy sumie: iloczyn reszt może przekroczyć $d$ (np. $2 \cdot 4 = 8$ przy $d = 5$). Po wydzieleniu z niego pełnych paczek i wyłączeniu $d$ przed nawias resztą $a \cdot b$ okazuje się reszta $r$ z iloczynu $r_1 r_2$.'
+        why: 'Iloczyn reszt może przekroczyć $d$ (np. $2 \cdot 4 = 8$ przy $d = 5$). Po wydzieleniu wielokrotności $d$ i wyłączeniu $d$ przed nawias resztą z $a \cdot b$ okazuje się reszta $r$ z iloczynu $r_1 r_2$.'
     final: 'a \cdot b = d(d q_1 q_2 + q_1 r_2 + q_2 r_1 + q_3) + r'
 result: 'Przy dzieleniu przez $d$ suma $a + b$ ma taką samą resztę jak suma reszt $r_1 + r_2$, a iloczyn $a \cdot b$ ma taką samą resztę jak iloczyn reszt $r_1 \cdot r_2$. Analogicznie działa odejmowanie ($r_1 - r_2$) oraz wielokrotne mnożenie, czyli potęgowanie o wykładniku naturalnym dodatnim ($a^n$ dla $n \ge 1$ daje tę samą resztę co $r_1^n$).'
 ```
 
-Na początku XIX wieku Carl Friedrich Gauss wprowadził zwięzły zapis zwany **przystawaniem modulo $d$** (lub **kongruencją**):
+Taki sposób liczenia na samych resztach (jak na tarczy zegara o $d$ godzinach) nazywamy **arytmetyką modularną** lub **arytmetyką zegarową**. Na początku XIX wieku matematyk Carl Friedrich Gauss wprowadził dla niej zwięzły zapis zwany **przystawaniem modulo $d$** lub **kongruencją**:
 
 $$
 a \equiv b \pmod{d}
 $$
 
-Czytamy to zdanie: „liczba $a$ przystaje do liczby $b$ modulo $d$”. Oznacza ono dwa równoważne fakty: liczby $a$ i $b$ dają **tę samą resztę** przy dzieleniu przez $d$, a ich różnica $a - b$ jest **podzielna przez $d$** (na przykład $17 \equiv 2 \pmod{5}$, ponieważ $17 - 2 = 15$ dzieli się przez $5$).
+Czytamy to zdanie: „liczba $a$ przystaje do liczby $b$ modulo $d$”. Kongruencja **nie oznacza**, że liczby $a$ i $b$ są sobie równe – oznacza wyłącznie, że dają **tę samą resztę** przy dzieleniu przez $d$. Równoważnie: ich różnica $a - b$ jest **podzielna przez $d$** (na przykład $17 \equiv 2 \pmod{5}$, ponieważ $17 - 2 = 15$ dzieli się przez $5$).
 
 ```callout
 kind: zapamietaj
@@ -396,7 +400,9 @@ final: '3^{100} \equiv 1 \pmod{8}'
 result: 'Reszta z dzielenia liczby $3^{100}$ przez $8$ wynosi $1$ – bez liczenia liczby mającej $48$ cyfr.'
 ```
 
-## Podział liczb całkowitych na klasy reszt – supermoc w dowodach podzielności
+## Podział liczb całkowitych na klasy reszt – narzędzie do dowodów podzielności
+
+Wszystkie liczby całkowite, które przy dzieleniu przez ustalony dzielnik $d$ dają tę samą resztę $r$, tworzą jedną **klasę reszt** modulo $d$. Dzięki temu nieskończony zbiór liczb całkowitych rozpada się na dokładnie $d$ rozłącznych grup.
 
 Rozważmy twierdzenie: *„Dla każdej liczby całkowitej $n$ liczba $n(n^2 + 2)$ jest podzielna przez $3$”*. Sprawdźmy najpierw kilka konkretnych wartości w tabeli, aby dostrzec mechanizm stojący za tym faktem:
 
@@ -507,9 +513,9 @@ result: 'Wszystkie trzy rozłączne klasy reszt modulo $3$ wyczerpują zbiór $\
 kind: wskazowka
 title: Cztery kroki niezawodnego dowodu metodą klas reszt
 text: |
-  1. **Wybierz dzielnik podziału.** Najczęściej jest nim dzielnik z tezy (np. $3$ lub $4$). Jeśli teza dotyczy podzielności przez liczbę złożoną będącą iloczynem dwóch liczb względnie pierwszych (np. $6 = 2 \cdot 3$), możesz udowodnić osobno podzielność przez $2$ oraz przez $3$.
+  1. **Wybierz dzielnik podziału.** Najczęściej jest nim dzielnik z tezy (np. $3$ lub $4$). Jeśli teza dotyczy liczby będącej iloczynem dwóch **liczb względnie pierwszych** (czyli takich, których jedynym wspólnym dodatnim dzielnikiem jest $1$, np. $6 = 2 \cdot 3$), możesz osobno udowodnić podzielność przez $2$ oraz przez $3$.
   2. **Wypisz wszystkie klasy reszt z założeniem $k \in \mathbb{Z}$.** Na przykład dla dzielnika $3$ są to $3k$, $3k + 1$ oraz $3k + 2$.
-  3. **W każdym przypadku przekształć wyrażenie i wyłącz dzielnik przed nawias.** Zawsze zaznacz, dlaczego liczba stojąca w nawiasie jest całkowita.
+  3. **W każdym przypadku przekształć wyrażenie i wyłącz dzielnik przed nawias.** Zawsze uzasadnij, dlaczego liczba stojąca w nawiasie jest całkowita.
   4. **Zamknij dowód wnioskiem o wyczerpaniu wszystkich przypadków.**
 ```
 
@@ -532,7 +538,7 @@ Rozwiąż poniższe zadania samodzielnie na kartce, a potem odsłoń rozwiązani
 title: Zadanie 1 – Reszta z dzielenia wyrażenia algebraicznego
 prompt: 'Liczba całkowita $a$ przy dzieleniu przez $5$ daje resztę $3$, a liczba całkowita $b$ przy dzieleniu przez $5$ daje resztę $4$. Wyznacz resztę z dzielenia liczby $a^2 + 3b$ przez $5$, uzasadniając wynik algebraicznie.'
 hint: 'Zapisz $a = 5k + 3$ oraz $b = 5m + 4$ dla pewnych liczb całkowitych $k, m \in \mathbb{Z}$. Użyj dwóch różnych liter $k$ i $m$, ponieważ ilorazy całkowite liczb $a$ i $b$ nie muszą być równe.'
-idea: 'Zapisujemy $a$ i $b$ jako pełne paczki po $5$ plus reszta – dwiema różnymi literami, bo ilorazy $a$ i $b$ nie muszą być równe. Po podstawieniu wszystko, co zawiera $k$ lub $m$, okaże się wielokrotnością $5$, a resztę wyznaczą same wyrazy wolne.'
+idea: 'Zapisujemy $a$ i $b$ jako wielokrotność piątki plus reszta – dwiema różnymi literami, bo ilorazy $a$ i $b$ nie muszą być równe. Po podstawieniu wszystkie wyrazy z $k$ lub $m$ są podzielne przez $5$, a resztę wyznaczają same wyrazy wolne.'
 steps:
   - text: 'Z treści zadania istnieją liczby całkowite $k, m \in \mathbb{Z}$ takie, że:'
     eq: 'a = 5k + 3 \qquad \text{oraz} \qquad b = 5m + 4'

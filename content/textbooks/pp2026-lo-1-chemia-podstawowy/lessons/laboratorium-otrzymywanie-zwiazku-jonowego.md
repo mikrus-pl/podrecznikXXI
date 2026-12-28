@@ -13,9 +13,27 @@ keywords: [synteza związku jonowego, tlenek miedzi(II), wodorotlenek miedzi(II)
 
 ## Wyzwanie technologa: otrzymaj 2,00 g czarnego tlenku miedzi(II)
 
-W tej lekcji łączysz w jednym eksperymencie niemal całą wiedzę z rozdziału o związkach jonowych: od równań jonowych i mas cząsteczkowych hydratów, przez przygotowanie roztworów o zadanym stężeniu procentowym, aż po wybór metody rozdziału i obliczenie wydajności procesu.
+W przemyśle farmaceutycznym, produkcji pigmentów i nowoczesnych materiałów chemik nie miesza odczynników „na oko”. Musi wcześniej policzyć masy surowców, uwzględnić wodę uwięzioną w kryształach i na końcu zmierzyć **wydajność syntezy ($W$)** – czyli sprawdzić, jaki procent teoretycznie możliwej masy produktu naprawdę udało się otrzymać.
 
-Twoje zadanie badawcze (w 2–3-osobowym zespole) brzmi bardzo konkretnie: **otrzymać teoretycznie $2{,}00\ \text{g}$ czystego, czarnego tlenku miedzi(II) $\text{CuO}$**, zaczynając od niebieskich kryształów uwodnionego siarczanu(VI) miedzi(II) $\text{CuSO}_4 \cdot 5\text{H}_2\text{O}$ oraz $10\%$ roztworu wodorotlenku sodu $\text{NaOH}$. Na koniec wyznaczysz rzeczywistą wydajność $W$ i sporządzisz profesjonalny raport laboratoryjny.
+W tym doświadczeniu (w 2–3-osobowym zespole) połączysz całą wiedzę z tego rozdziału w jednej procedurze. Twój cel brzmi konkretnie: **otrzymać teoretycznie $2{,}00\ \text{g}$ czystego, czarnego tlenku miedzi(II) $\text{CuO}$**, zaczynając od niebieskich kryształów **hydratu** (soli uwodnionej, zawierającej w krysztale wodę krystalizacyjną) $\text{CuSO}_4 \cdot 5\text{H}_2\text{O}$ oraz $10\%$ roztworu $\text{NaOH}$. Na koniec wyznaczysz wydajność $W$ i opracujesz raport laboratoryjny.
+
+```recap
+title: 'Zanim zaczniesz – szybkie przypomnienie'
+prompt: 'Ta synteza wykorzystuje obliczenia mas wzorów, stężeń procentowych oraz techniki oddzielania osadów z poprzednich lekcji. Otwórz wybraną zakładkę, jeśli chcesz odświeżyć podstawy.'
+tabs:
+  - label: 'Masy wzorów, hydraty i stechiometria'
+    text: 'We wzorze hydratu kropka oznacza dodawanie masy wody krystalizacyjnej. Stosunek masowy reagentów w unitach przenosi się wprost na gramy.'
+    link: /lekcja/pp2026-lo-1-chemia-podstawowy/masa-atomowa-czasteczkowa-i-stechiometria
+    linkLabel: 'Wróć do lekcji o stechiometrii i hydratach'
+  - label: 'Stężenie procentowe i wydajność'
+    text: 'Stężenie $c_p = \frac{m_s}{m_r} \cdot 100\%$ pozwala przygotować roztwór, a wydajność $W = \frac{m_{\text{rzecz}}}{m_{\text{teor}}} \cdot 100\%$ ocenia straty procesu.'
+    link: /lekcja/pp2026-lo-1-chemia-podstawowy/stezenie-procentowe-i-wydajnosc
+    linkLabel: 'Wróć do lekcji o stężeniu i wydajności'
+  - label: 'Planowanie syntezy i rozdział mieszanin'
+    text: 'Ciężki osad oddzielamy przez dekantację i sączenie na zważonym sączku, a dobrze rozpuszczalne sole przez odparowanie i krystalizację.'
+    link: /lekcja/pp2026-lo-1-chemia-podstawowy/planowanie-syntezy-i-rozdzial-mieszanin
+    linkLabel: 'Wróć do lekcji o planowaniu syntezy'
+```
 
 ```callout
 kind: uwaga
@@ -25,7 +43,7 @@ text: 'Obowiązkowo załóż **okulary ochronne, fartuch i rękawice nitrylowe**
 
 ## Chemia dwuetapowej syntezy CuO
 
-Dlaczego nie można strącić $\text{CuO}$ od razu w temperaturze pokojowej? Po zmieszaniu roztworów soli miedzi(II) i wodorotlenku sodu w wodzie powstaje najpierw nietrwały termicznie wodorotlenek miedzi(II), który dopiero po ogrzaniu traci wodę i przekształca się w czarny tlenek miedzi(II).
+Dlaczego nie można strącić $\text{CuO}$ od razu w temperaturze pokojowej? Po zmieszaniu roztworów soli miedzi(II) i wodorotlenku sodu zachodzi najpierw **reakcja strąceniowa** (wytrąca się nierozpuszczalny osad wodorotlenku miedzi(II)). Dopiero ogrzanie tej **zawiesiny** (cieczy z nierozpuszczonymi drobinami ciała stałego) wywołuje **rozkład termiczny** – pod wpływem ciepła wodorotlenek oddaje wodę i zamienia się w czarny $\text{CuO}$.
 
 1. **Etap 1 – reakcja strąceniowa w temperaturze pokojowej:**
 
@@ -47,9 +65,9 @@ Dlaczego nie można strącić $\text{CuO}$ od razu w temperaturze pokojowej? Po 
    \text{Cu(OH)}_2 \xrightarrow{T} \text{CuO}\downarrow + \text{H}_2\text{O}
    $$
 
-   **Obserwacja:** podczas ostrożnego ogrzewania zawiesiny w temperaturze ok. 70–90 °C (bez gwałtownego wrzenia!) niebieski galaretowaty osad stopniowo ciemnieje i zamienia się w ciężki, **czarny, drobnoziarnisty osad** $\text{CuO}$. Dodatkowa korzyść praktyczna: czarny $\text{CuO}$ opada na dno znacznie szybciej i sączy się dużo sprawniej niż galaretowaty $\text{Cu(OH)}_2$!
+   **Obserwacja:** podczas ostrożnego ogrzewania zawiesiny w temperaturze ok. 70–90 °C (bez gwałtownego wrzenia) niebieski osad ciemnieje i zamienia się w ciężki, **czarny, drobnoziarnisty osad** $\text{CuO}$. Dodatkowa korzyść praktyczna: czarny $\text{CuO}$ szybko opada na dno i sączy się znacznie sprawniej niż galaretowaty $\text{Cu(OH)}_2$.
 
-Łącząc oba etapy i pamiętając, że w słoiku odczynnikowym mamy niebieskie kryształy pentahydratu (soli pięciowodnej) $\text{CuSO}_4 \cdot 5\text{H}_2\text{O}$, zapisujemy **sumaryczny bilans syntezy**:
+Łącząc oba etapy i pamiętając, że w słoiku mamy niebieskie kryształy **pentahydratu** (soli pięciowodnej – przedrostek *penta-* oznacza pięć) $\text{CuSO}_4 \cdot 5\text{H}_2\text{O}$, zapisujemy **sumaryczny bilans syntezy**:
 
 $$
 \text{CuSO}_4 \cdot 5\text{H}_2\text{O} + 2\text{NaOH} \xrightarrow{T} \text{CuO}\downarrow + \text{Na}_2\text{SO}_4 + 6\text{H}_2\text{O}
@@ -145,7 +163,7 @@ text: 'Woda krystalizacyjna w niebieskich kryształach $\text{CuSO}_4 \cdot 5\te
 
 ## Procedura wykonania syntezy krok po kroku
 
-**Potrzebny sprzęt:** waga laboratoryjna (dokładność $0{,}01\ \text{g}$), dwie zlewki ($100\ \text{cm}^3$ i $250\ \text{cm}^3$), cylinder miarowy ($50\ \text{cm}^3$), bagietka szklana, płyta grzewcza lub palnik z siatką, termometr (opcjonalnie), lejek szklany, statyw z pierścieniem, sączek bibułowy (średnia porowatość), tryskawka z wodą destylowaną, pipeta Pasteura, uniwersalne papierki wskaźnikowe, szkiełko zegarkowe, suszarka laboratoryjna.
+**Potrzebny sprzęt:** waga laboratoryjna (dokładność $0{,}01\ \text{g}$), dwie zlewki ($100\ \text{cm}^3$ i $250\ \text{cm}^3$), cylinder miarowy ($50\ \text{cm}^3$), bagietka szklana, płyta grzewcza lub palnik z siatką oraz termometr (opcjonalnie). Do izolacji i kontroli produktu przygotuj lejek, statyw z pierścieniem, sączek bibułowy, tryskawkę z wodą destylowaną, pipetę, papierki wskaźnikowe, szkiełko zegarkowe i suszarkę.
 
 ```scene
 model: chemia/synteza-i-wydajnosc
@@ -284,15 +302,17 @@ Tę samą zasadę otrzymywania związku jonowego można przećwiczyć także na 
 
 ### Karta alternatywna B: Cytrynian sodu przez zobojętnienie i krystalizację
 
+W tym wariancie przeprowadzamy **zobojętnianie**, czyli reakcję kwasu z zasadą prowadzącą do powstania soli i wody:
+
 - **Równanie reakcji:**
 
   $$
   \text{H}_3\text{C}_6\text{H}_5\text{O}_7 + 3\text{NaOH} \to \text{Na}_3\text{C}_6\text{H}_5\text{O}_7 + 3\text{H}_2\text{O}
   $$
 
-  (w łagodniejszym wariancie można użyć wodorowęglanu sodu $\text{NaHCO}_3$ – wtedy obserwuje się dodatkowo burzliwe wydzielanie $\text{CO}_2$).
-- **Masy cząsteczkowe:** $M(\text{H}_3\text{C}_6\text{H}_5\text{O}_7) = 192\ \text{u}$, $3 \cdot M(\text{NaOH}) = 120\ \text{u}$, $M(\text{Na}_3\text{C}_6\text{H}_5\text{O}_7) = 258\ \text{u}$ (w praktyce z wody często krystalizuje jako hydrat dwuwodny $\text{Na}_3\text{C}_6\text{H}_5\text{O}_7 \cdot 2\text{H}_2\text{O}$ o masie $294\ \text{u}$).
-- **Obserwacja i metoda izolacji:** cytrynian sodu jest **bardzo dobrze rozpuszczalny w wodzie**, więc po zmieszaniu roztworów nie powstaje żaden osad! Tutaj **nie wolno dodawać dużego nadmiaru $\text{NaOH}$**, ponieważ zanieczyściłby kryształy – zobojętnienie prowadzi się dokładnie do odczynu lekko zasadowego/obojętnego pod kontrolą papierka wskaźnikowego lub pH-metru. Następnie produkt wydziela się przez **odparowanie części wody i krystalizację** podczas studzenia.
+  *(W łagodniejszym wariancie można użyć wodorowęglanu sodu $\text{NaHCO}_3$ – wtedy obserwuje się burzliwe wydzielanie $\text{CO}_2$.)*
+- **Masy cząsteczkowe:** $M(\text{H}_3\text{C}_6\text{H}_5\text{O}_7) = 192\ \text{u}$, $3 \cdot M(\text{NaOH}) = 120\ \text{u}$, $M(\text{Na}_3\text{C}_6\text{H}_5\text{O}_7) = 258\ \text{u}$. Z roztworu wodnego sól często krystalizuje jako hydrat dwuwodny $\text{Na}_3\text{C}_6\text{H}_5\text{O}_7 \cdot 2\text{H}_2\text{O}$ ($294\ \text{u}$).
+- **Obserwacja i metoda izolacji:** cytrynian sodu jest **bardzo dobrze rozpuszczalny w wodzie**, więc po reakcji nie powstaje osad. Nie wolno dodawać dużego nadmiaru $\text{NaOH}$, bo zanieczyściłby kryształy – odczyn kontroluje się papierkiem wskaźnikowym lub pH-metrem. Produkt wydziela się przez **odparowanie części wody i krystalizację** podczas studzenia.
 
 ## Szablon profesjonalnego raportu laboratoryjnego
 

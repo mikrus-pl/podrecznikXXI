@@ -15,7 +15,29 @@ keywords: [powtórka, wiązanie jonowe, dysocjacja elektrolityczna, dipol wody, 
 
 W całym rozdziale o związkach jonowych uczymy się łączyć trzy perspektywy. Kiedy wlewasz do zlewki bezbarwny roztwór wodorotlenku sodu do błękitnego roztworu soli miedzi(II), na **poziomie makroskopowym** widzisz niebieski galaretowaty osad. Na **poziomie submikroskopowym** wiesz, że uwodnione kationy $\text{Cu}^{2+}$ zderzają się z anionami $\text{OH}^-$ i tworzą nierozpuszczalną sieć. Na **poziomie symbolicznym** zapisujesz równanie $\text{Cu}^{2+} + 2\text{OH}^- \to \text{Cu(OH)}_2\downarrow$ i wyliczasz dokładną masę produktu z proporcji masowej.
 
-Ta powtórka zbiera wszystkie kluczowe narzędzia rozdziału w jednej przejrzystej mapie i pozwala przetestować je przed sprawdzianem.
+Ta powtórka zbiera wszystkie kluczowe narzędzia rozdziału w jednej przejrzystej mapie. Pomaga połączyć budowę związków jonowych z obliczeniami laboratoryjnymi, wyeliminować najczęstsze pomyłki przed sprawdzianem oraz przygotować się do kolejnego rozdziału o metalach i ogniwach.
+
+```recap
+title: 'Szybki powrót do lekcji z tego rozdziału'
+prompt: 'Jeśli któreś zagadnienie wymaga dokładniejszego przypomnienia, otwórz kartę z właściwą lekcją.'
+tabs:
+  - label: 'Wiązanie jonowe i dysocjacja'
+    text: 'Sieć krystaliczna z kationów i anionów, rozrywanie sieci przez dipole wody, otoczki hydratacyjne oraz bilans ładunków w równaniach dysocjacji.'
+    link: /lekcja/pp2026-lo-1-chemia-podstawowy/wiazanie-jonowe-i-dysocjacja-dipolowa
+    linkLabel: 'Wróć do lekcji o dysocjacji dipolowej'
+  - label: 'Tabela rozpuszczalności i osady'
+    text: 'Przewidywanie wytrącania osadów (N, T, R), charakterystyczne barwy jonów i osadów oraz zapis równań jonowych skróconych bez jonów widzów.'
+    link: /lekcja/pp2026-lo-1-chemia-podstawowy/tabela-rozpuszczalnosci-i-stracanie
+    linkLabel: 'Wróć do lekcji o reakcjach strąceniowych'
+  - label: 'Masy cząsteczkowe i stechiometria'
+    text: 'Obliczanie mas cząsteczkowych (w tym soli z nawiasami i hydratów) oraz proporcje masowe odczytywane z uzgodnionych równań reakcji.'
+    link: /lekcja/pp2026-lo-1-chemia-podstawowy/masa-atomowa-czasteczkowa-i-stechiometria
+    linkLabel: 'Wróć do lekcji o stechiometrii'
+  - label: 'Stężenie procentowe i wydajność'
+    text: 'Przeliczanie mas na roztwory o zadanym $c_p$, obliczanie wydajności $W$ oraz rozpoznawanie źródeł strat i błędów laboratoryjnych.'
+    link: /lekcja/pp2026-lo-1-chemia-podstawowy/stezenie-procentowe-i-wydajnosc
+    linkLabel: 'Wróć do lekcji o stężeniu i wydajności'
+```
 
 ## Sześć filarów rozdziału 3 – szybka ściągawka
 
@@ -38,6 +60,10 @@ Ta powtórka zbiera wszystkie kluczowe narzędzia rozdziału w jednej przejrzyst
   Zgadza się!
 
 ### 2. Tabela rozpuszczalności, barwy i zapis jonowy skrócony
+
+Aby przewidzieć, czy po zmieszaniu dwóch roztworów soli lub wodorotlenków wytrąci się osad, krzyżujesz jony w tabeli rozpuszczalności. Jeśli jeden z możliwych produktów jest **nierozpuszczalny (N)** lub **trudno rozpuszczalny (T)**, zachodzi **reakcja strąceniowa**. Jeśli oba potencjalne produkty są dobrze rozpuszczalne (R), reakcja strąceniowa **nie zachodzi** – w zlewce pływają same swobodne jony.
+
+Przetestuj to rozumowanie na trzech parach roztworów w poniższym modelu:
 
 ```scene
 model: chemia/stracanie-osadow
@@ -98,8 +124,6 @@ parts:
     text: 'Dwie nowe pary jonów w ramkach; wystarczy jedna para N (lub T), żeby powstał osad.'
 ```
 
-Aby przewidzieć, czy po zmieszaniu dwóch roztworów soli lub wodorotlenków wytrąci się osad, krzyżujesz jony w tabeli rozpuszczalności. Jeśli jeden z możliwych produktów jest **nierozpuszczalny (N)** lub **trudno rozpuszczalny (T)**, zachodzi **reakcja strąceniowa**. Jeśli oba potencjalne produkty są dobrze rozpuszczalne (R), reakcja strąceniowa **nie zachodzi** – w zlewce pływają same swobodne jony.
-
 | Substancja lub jon | Barwa i charakterystyczny wygląd | Przykładowe równanie jonowe skrócone |
 | --- | --- | --- |
 | Jon $\text{Cu}^{2+}$ w roztworze | Błękitny (jasnoniebieski) | – |
@@ -157,7 +181,7 @@ $$
 ### 6. Dobór metody izolacji i wydajność syntezy W
 
 - **Dekantacja**: szybkie zlewanie cieczy znad ciężkiego osadu (np. $\text{CuO}$), często jako etap wstępny przed sączeniem.
-- **Sączenie (filtracja)**: oddzielenie osadu drobnego lub galaretowatego na **zważonym wcześniej sączku** + **przemywanie małymi porcjami wody destylowanej** (usunięcie jonów widzów z roztworu macierzystego) + **suszenie do stałej masy**.
+- **Sączenie (filtracja)**: oddzielenie osadu na **zważonym wcześniej sączku** oraz **przemywanie małymi porcjami wody destylowanej** (usunięcie jonów widzów). Na końcu stosujemy **suszenie do stałej masy** (aż dwa kolejne ważenia dadzą identyczny wynik, co potwierdza brak wody).
 - **Odparowanie i krystalizacja**: wydzielenie produktu **dobrze rozpuszczalnego w wodzie** (np. cytrynianu sodu).
 - **Wydajność procesu:**
 
@@ -165,7 +189,7 @@ $$
   W = \frac{m_{\text{rzecz}}}{m_{\text{teor}}} \cdot 100\%
   $$
 
-  Masę teoretyczną $m_{\text{teor}}$ liczymy zawsze z masy **substratu ograniczającego**. Rzeczywista wydajność czystego, suchego produktu nie przekracza $100\%$.
+  Masę teoretyczną $m_{\text{teor}}$ liczymy zawsze z masy **substratu ograniczającego** – czyli reagenta, który kończy się w reakcji jako pierwszy i wyznacza maksymalną ilość produktu. Rzeczywista wydajność czystego, suchego produktu nie przekracza $100\%$.
 
 ```callout
 kind: uwaga

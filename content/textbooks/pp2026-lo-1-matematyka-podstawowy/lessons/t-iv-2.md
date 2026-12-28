@@ -13,19 +13,61 @@ keywords: [sinus, cosinus, tangens, trygonometria, trójkąt prostokątny, jedyn
 
 ## Skąd się wzięły te „dziwne nazwy” i co mają wspólnego z rampą?
 
-Wyobraź sobie budowę pochylni (rampy) dla wózków inwalidzkich nachylonej pod kątem $\alpha$ do podłoża. Jeden architekt rysuje tę rampę w skali na kartce w zeszycie (długość $5\ \text{cm}$), a budowlańcy wylewają ją z betonu przed szkołą (długość $10\ \text{m}$).
+Wyobraź sobie budowę pochylni (rampy) dla wózków inwalidzkich nachylonej pod **kątem ostrym** $\alpha$ (czyli kątem między $0^\circ$ a $90^\circ$) do poziomego podłoża. Architekt rysuje tę rampę w zeszycie (długość $5\ \text{cm}$), a budowlańcy wylewają ją z betonu przed szkołą (długość $10\ \text{m}$).
 
-Oba te trójkąty prostokątne – malutki z zeszytu i ogromny przed szkołą – mają kąt prosty $90^\circ$ oraz ten sam kąt nachylenia $\alpha$. Z poprzedniej lekcji wiesz już natychmiast, co to oznacza: na mocy cechy **KK** oba trójkąty są **podobne**!
+Oba **trójkąty prostokątne** (trójkąty zawierające jeden kąt prosty $90^\circ$) – mały z zeszytu i wielki przed szkołą – mają kąt $90^\circ$ oraz ten sam kąt nachylenia $\alpha$. Na mocy cechy **KK** są więc **podobne**! Dlatego każdy **iloraz** (wynik dzielenia) długości dwóch boków, na przykład wysokości rampy przez jej długość, jest identyczny w obu trójkątach i zależy **wyłącznie od kąta $\alpha$**.
 
-A skoro są podobne, to iloraz wysokości rampy przez jej długość (i każdy inny iloraz dwóch jej boków) jest **identyczny** zarówno na rysunku w zeszycie, jak i w betonowej rampie przed szkołą! Nie zależy od rozmiaru trójkąta – zależy **wyłącznie od samego kąta $\alpha$**.
+Te trzy stałe ilorazy boków matematycy nazwali **funkcjami trygonometrycznymi** kąta ostrego: **sinus** ($\sin\alpha$), **cosinus** ($\cos\alpha$) oraz **tangens** ($\operatorname{tg}\alpha$). To nie żadna magia, lecz wygodne nazwy trzech proporcji boków, na których opiera się budownictwo, nawigacja GPS, grafika 3D oraz fizyka sił i fal. Dzięki nim obliczysz niedostępną wysokość, odległość albo kąt nachylenia z dwóch pomiarów.
 
-Właśnie te trzy stałe ilorazy boków w trójkącie prostokątnym matematycy nazwali: **sinus** ($\sin\alpha$), **cosinus** ($\cos\alpha$) oraz **tangens** ($\operatorname{tg}\alpha$). Nie ma w nich żadnej magii – to po prostu poręczne nazwy dla trzech proporcji boków.
+```recap
+title: Zanim zaczniesz – trzy narzędzia, na których opiera się trygonometria
+tabs:
+  - label: Trójkąty podobne (cecha KK)
+    text: |
+      Dwa trójkąty prostokątne o tym samym kącie ostrym $\alpha$ są podobne, więc stosunki odpowiadających sobie boków nie zależą od rozmiaru trójkąta.
+    link: /lekcja/pp2026-lo-1-matematyka-podstawowy/t-iv-1
+  - label: Twierdzenie Pitagorasa
+    text: |
+      W trójkącie prostokątnym o przyprostokątnych $a, b$ i przeciwprostokątnej $c$ zachodzi $a^2 + b^2 = c^2$. Z tej równości wyprowadzimy jedynkę trygonometryczną.
+    link: /lekcja/pp2026-sp-8-matematyka/pitagoras-skad-ten-wzor
+  - label: Pierwiastki i potęgowanie ułamków
+    text: |
+      W trygonometrii często potęgujemy ułamki, np. $\left(\frac{3}{5}\right)^2 = \frac{9}{25}$, oraz usuwamy pierwiastki $\sqrt{2}$ i $\sqrt{3}$ z mianownika.
+    link: /lekcja/pp2026-lo-1-matematyka-podstawowy/podstawy-potegi-i-pierwiastki
+```
+
+## Najpierw dobrze nazwij trzy boki trójkąta!
+
+Większość błędów w trygonometrii bierze się z pomylenia dwóch przyprostokątnych (boków tworzących kąt prosty). Zanim policzysz jakikolwiek sinus czy tangens, wybierz konkretny kąt ostry $\alpha$ i wskaż trzy boki względem **tego właśnie kąta**:
+1. **Przeciwprostokątna ($c$)** – najdłuższy bok trójkąta, leżący zawsze naprzeciw kąta prostego $90^\circ$ (nigdy nie tworzy kąta prostego!). Ona nigdy nie zmienia nazwy.
+2. **Przyprostokątna naprzeciw kąta $\alpha$ ($a$)** – bok, którego w ogóle nie dotyka kąt $\alpha$ (gdy patrzysz z wierzchołka kąta $\alpha$ w głąb trójkąta, widzisz dokładnie ten bok).
+3. **Przyprostokątna przy kącie $\alpha$ ($b$)** – ta przyprostokątna, która razem z przeciwprostokątną tworzy ramiona kąta $\alpha$.
 
 ```callout
-kind: wskazowka
-title: Chcesz przypomnieć sobie działania na pierwiastkach lub znaczenie symbolu sin² α?
-text: 'W trygonometrii na każdym kroku pojawiają się ułamki z $\sqrt{2}$ i $\sqrt{3}$ oraz zapis $\sin^2\alpha$ (który oznacza po prostu $(\sin\alpha)^2$, a nie mnożenie!). W razie wątpliwości zajrzyj bez wstydu do lekcji [Potęgi, pierwiastki i łączenie wszystkiego w jednym wzorze](/lekcja/pp2026-lo-1-matematyka-podstawowy/podstawy-potegi-i-pierwiastki) albo [Dziwne znaki i litery we wzorach: słownik języka matematyki](/lekcja/pp2026-lo-1-matematyka-podstawowy/podstawy-znaki-i-wzory).'
+kind: definicja
+title: Sinus, cosinus i tangens kąta ostrego α
+text: |
+  W trójkącie prostokątnym, w którym $c$ to przeciwprostokątna, $a$ to przyprostokątna **naprzeciw** kąta ostrego $\alpha$, a $b$ to przyprostokątna **przy** kącie $\alpha$:
+
+  $$
+  \sin\alpha = \frac{a}{c} = \frac{\text{naprzeciw }\alpha}{\text{przeciwprostokątna}}
+  $$
+
+  $$
+  \cos\alpha = \frac{b}{c} = \frac{\text{przy }\alpha}{\text{przeciwprostokątna}}
+  $$
+
+  $$
+  \operatorname{tg}\alpha = \frac{a}{b} = \frac{\text{naprzeciw }\alpha}{\text{przy }\alpha}
+  $$
 ```
+
+Zauważ trzy ważne własności wynikające z tych definicji:
+- Ponieważ w trójkącie prostokątnym każda przyprostokątna jest **krótsza** od przeciwprostokątnej ($a < c$ oraz $b < c$), dla każdego kąta ostrego $\alpha$ zarówno $\sin\alpha$, jak i $\cos\alpha$ są **zawsze mniejsze od $1$** ($0 < \sin\alpha < 1$ i $0 < \cos\alpha < 1$). Jeśli w zadaniu wyjdzie Ci $\sin\alpha = 1{,}4$, wiesz od razu, że w rachunku jest błąd!
+- **Tangens** jest ilorazem dwóch przyprostokątnych, więc może być mniejszy od $1$, równy $1$ (gdy $a = b$, czyli dla kąta $45^\circ$), a nawet dowolnie duży (np. $\operatorname{tg} 80^\circ \approx 5{,}67$).
+- Dla drugiego kąta ostrego $\beta = 90^\circ - \alpha$ przyprostokątne zamieniają się rolami, więc $\sin\beta = \cos\alpha$ oraz $\cos\beta = \sin\alpha$ (np. $\sin 30^\circ = \cos 60^\circ$).
+
+Sprawdź teraz w interaktywnej scenie, że powiększanie trójkąta nie zmienia ilorazów, a zmiana kąta albo przejście do kąta $\beta$ od razu je modyfikuje.
 
 ```scene
 model: matematyka/trygonometria-trojkata
@@ -96,40 +138,11 @@ parts:
     text: 'Trzy kąty, których wartości warto znać dokładnie: $30^\circ$, $45^\circ$ i $60^\circ$.'
 ```
 
-## Najpierw dobrze nazwij trzy boki trójkąta!
-
-Większość błędów w trygonometrii bierze się z pomylenia dwóch przyprostokątnych. Zanim policzysz jakikolwiek sinus czy tangens, wybierz konkretny kąt ostry $\alpha$ i wskaż trzy boki względem **tego właśnie kąta**:
-1. **Przeciwprostokątna ($c$)** – najdłuższy bok trójkąta, leżący zawsze naprzeciw kąta prostego $90^\circ$. Ona nigdy nie zmienia nazwy.
-2. **Przyprostokątna naprzeciw kąta $\alpha$ ($a$)** – bok, którego w ogóle nie dotyka kąt $\alpha$ (gdy „patrzysz” z wierzchołka kąta $\alpha$ w głąb trójkąta, widzisz dokładnie ten bok).
-3. **Przyprostokątna przy kącie $\alpha$ ($b$)** – ta przyprostokątna, która razem z przeciwprostokątną tworzy ramiona kąta $\alpha$.
-
-```callout
-kind: definicja
-title: Sinus, cosinus i tangens kąta ostrego α
-text: |
-  W trójkącie prostokątnym, w którym $c$ to przeciwprostokątna, $a$ to przyprostokątna **naprzeciw** kąta ostrego $\alpha$, a $b$ to przyprostokątna **przy** kącie $\alpha$:
-
-  $$
-  \sin\alpha = \frac{a}{c} = \frac{\text{naprzeciw }\alpha}{\text{przeciwprostokątna}}
-  $$
-
-  $$
-  \cos\alpha = \frac{b}{c} = \frac{\text{przy }\alpha}{\text{przeciwprostokątna}}
-  $$
-
-  $$
-  \operatorname{tg}\alpha = \frac{a}{b} = \frac{\text{naprzeciw }\alpha}{\text{przy }\alpha}
-  $$
-```
-
-Zauważ dwie ważne własności, które natychmiast wynikają z tych definicji:
-- Ponieważ w trójkącie prostokątnym każda przyprostokątna jest **krótsza** od przeciwprostokątnej ($a < c$ oraz $b < c$), to dla każdego kąta ostrego $\alpha$ zarówno $\sin\alpha$, jak i $\cos\alpha$ są **zawsze mniejsze od $1$** (dokładniej: $0 < \sin\alpha < 1$ i $0 < \cos\alpha < 1$). Jeśli w zadaniu wyjdzie Ci $\sin\alpha = 1{,}4$, od razu wiesz, że w rachunku jest błąd!
-- **Tangens** jest ilorazem dwóch przyprostokątnych, więc może być mniejszy od $1$, równy $1$ (gdy $a = b$, czyli dla kąta $45^\circ$), a nawet dowolnie duży (np. $\operatorname{tg} 80^\circ \approx 5{,}67$).
-- Dla drugiego kąta ostrego $\beta = 90^\circ - \alpha$ przyprostokątne zamieniają się rolami, więc $\sin\beta = \cos\alpha$ oraz $\cos\beta = \sin\alpha$ (np. $\sin 30^\circ = \cos 60^\circ$).
-
 ## Dwa fundamentalne związki i ich proste dowody
 
-Skoro boki $a, b, c$ tworzą trójkąt prostokątny, spełniają **twierdzenie Pitagorasa**: $a^2 + b^2 = c^2$. Z tego jednego równania wynikają dwa najważniejsze wzory trygonometrii:
+Skoro boki $a, b, c$ tworzą trójkąt prostokątny, spełniają **twierdzenie Pitagorasa** (suma kwadratów przyprostokątnych równa się kwadratowi przeciwprostokątnej): $a^2 + b^2 = c^2$. Zwróć też uwagę na skrócony zapis **$\sin^2\alpha$** – oznacza on kwadrat wartości sinusa, czyli $(\sin\alpha)^2$, a nie sinus kąta $\alpha^2$!
+
+Z twierdzenia Pitagorasa i definicji wynikają dwa kluczowe wzory: **jedynka trygonometryczna** ($\sin^2\alpha + \cos^2\alpha = 1$, gdzie sumują się *kwadraty*, a nie same wartości $\sin\alpha + \cos\alpha$!) oraz wzór na tangens ($\operatorname{tg}\alpha = \frac{\sin\alpha}{\cos\alpha}$):
 
 ```derivation
 title: 'Dowód jedynki trygonometrycznej'
@@ -212,49 +225,7 @@ parts:
 
 ## Kąty 30°, 45° i 60° – nie wkuwaj na ślepo, zobacz skąd się biorą!
 
-```scene
-model: matematyka/trygonometria-trojkata
-title: Skąd się biorą wartości dla 30°, 45° i 60°
-caption: 'Ten sam trójkąt prostokątny, ale tym razem przy $k = 1$ przeciwprostokątna ma długość $2$ (połowa trójkąta równobocznego) albo $\sqrt{2}$ (połowa kwadratu).'
-height: 480
-params: { c0: 2, kmax: 1.5 }
-controls:
-  - { id: alfa, label: 'Kąt α', type: slider, min: 15, max: 75, step: 1, value: 30, unit: '°' }
-  - { id: k, label: Skala k, type: slider, min: 0.5, max: 1.5, step: 0.1, value: 1 }
-  - id: kat
-    label: Nazywam boki od kąta
-    type: choice
-    value: alfa
-    options:
-      - { value: alfa, label: α }
-      - { value: beta, label: β }
-steps:
-  - title: Połowa trójkąta równobocznego
-    text: 'Przeciwprostokątna $2$, bok naprzeciw $30^\circ$ ma długość $1$, a trzeci bok $\sqrt{3} \approx 1{,}73$. Stąd $\sin 30^\circ = \frac{1}{2}$.'
-    state: { alfa: 30, k: 1, kat: alfa }
-  - title: Ten sam trójkąt, kąt 60°
-    text: 'Spójrz z drugiego kąta ostrego. Teraz bok $\sqrt{3}$ leży naprzeciw, więc $\sin 60^\circ = \frac{\sqrt{3}}{2}$ i $\operatorname{tg} 60^\circ = \sqrt{3}$.'
-    focus: kat
-    state: { alfa: 30, k: 1, kat: beta }
-  - title: Połowa kwadratu
-    text: 'Kąt $45^\circ$: przyprostokątne są równe ($1$ i $1$), przeciwprostokątna to przekątna kwadratu, $\sqrt{2}$. Sinus i cosinus są równe, a tangens wynosi $1$.'
-    state: { alfa: 45, k: 1, kat: alfa, c0: 1.41421356 }
-  - title: Inny rozmiar, te same wartości
-    text: 'Zmień skalę suwakiem $k$ – długości boków się zmieniają, ale ilorazy i ich wartości dokładne zostają.'
-    state: { alfa: 45, k: 1.5, kat: alfa, c0: 1.41421356 }
-parts:
-  - id: kat
-    name: Wybrany kąt
-    text: 'Od niego zależą nazwy przyprostokątnych.'
-  - id: ilorazy
-    name: Wartości dokładne
-    text: 'W nawiasie: $\frac{1}{2}$, $\frac{\sqrt{2}}{2}$, $\frac{\sqrt{3}}{2}$, $\frac{\sqrt{3}}{3}$, $1$, $\sqrt{3}$ – odczytane z boków $1, \sqrt{3}, 2$ oraz $1, 1, \sqrt{2}$.'
-  - id: gotowe
-    name: Gotowe kąty
-    text: 'Przyciski ustawiają $30^\circ$, $45^\circ$ i $60^\circ$.'
-```
-
-Dla trzech najważniejszych kątów ostrych dokładne wartości funkcji trygonometrycznych wyprowadzamy w 10 sekund z dwóch znanych figur:
+Dla trzech najważniejszych kątów ostrych dokładne wartości funkcji trygonometrycznych wyprowadzamy w 10 sekund z dwóch znanych figur: z połowy **kwadratu** oraz z połowy **trójkąta równobocznego** (trójkąta o trzech równych bokach i trzech kątach po $60^\circ$). Pamiętaj też, że **usuwanie niewymierności z mianownika** polega na pomnożeniu licznika i mianownika ułamka przez ten sam pierwiastek, aby zniknął on z dołu ułamka bez zmiany wartości.
 
 ```derivation
 title: 'Wyprowadzenie wartości dla $45^\circ$ (połowa kwadratu)'
@@ -315,6 +286,50 @@ result: 'Wszystkie wartości z poniższej tabeli można w każdej chwili odtworz
 | $\sin\alpha$ | $\frac{1}{2}$ | $\frac{\sqrt{2}}{2}$ | $\frac{\sqrt{3}}{2}$ |
 | $\cos\alpha$ | $\frac{\sqrt{3}}{2}$ | $\frac{\sqrt{2}}{2}$ | $\frac{1}{2}$ |
 | $\operatorname{tg}\alpha$ | $\frac{\sqrt{3}}{3}$ | $1$ | $\sqrt{3}$ |
+
+Przełączaj w poniższej scenie między kątami $30^\circ$, $45^\circ$ i $60^\circ$, aby utrwalić wygląd obu trójkątów wzorcowych.
+
+```scene
+model: matematyka/trygonometria-trojkata
+title: Skąd się biorą wartości dla 30°, 45° i 60°
+caption: 'Ten sam trójkąt prostokątny, ale tym razem przy $k = 1$ przeciwprostokątna ma długość $2$ (połowa trójkąta równobocznego) albo $\sqrt{2}$ (połowa kwadratu).'
+height: 480
+params: { c0: 2, kmax: 1.5 }
+controls:
+  - { id: alfa, label: 'Kąt α', type: slider, min: 15, max: 75, step: 1, value: 30, unit: '°' }
+  - { id: k, label: Skala k, type: slider, min: 0.5, max: 1.5, step: 0.1, value: 1 }
+  - id: kat
+    label: Nazywam boki od kąta
+    type: choice
+    value: alfa
+    options:
+      - { value: alfa, label: α }
+      - { value: beta, label: β }
+steps:
+  - title: Połowa trójkąta równobocznego
+    text: 'Przeciwprostokątna $2$, bok naprzeciw $30^\circ$ ma długość $1$, a trzeci bok $\sqrt{3} \approx 1{,}73$. Stąd $\sin 30^\circ = \frac{1}{2}$.'
+    state: { alfa: 30, k: 1, kat: alfa }
+  - title: Ten sam trójkąt, kąt 60°
+    text: 'Spójrz z drugiego kąta ostrego. Teraz bok $\sqrt{3}$ leży naprzeciw, więc $\sin 60^\circ = \frac{\sqrt{3}}{2}$ i $\operatorname{tg} 60^\circ = \sqrt{3}$.'
+    focus: kat
+    state: { alfa: 30, k: 1, kat: beta }
+  - title: Połowa kwadratu
+    text: 'Kąt $45^\circ$: przyprostokątne są równe ($1$ i $1$), przeciwprostokątna to przekątna kwadratu, $\sqrt{2}$. Sinus i cosinus są równe, a tangens wynosi $1$.'
+    state: { alfa: 45, k: 1, kat: alfa, c0: 1.41421356 }
+  - title: Inny rozmiar, te same wartości
+    text: 'Zmień skalę suwakiem $k$ – długości boków się zmieniają, ale ilorazy i ich wartości dokładne zostają.'
+    state: { alfa: 45, k: 1.5, kat: alfa, c0: 1.41421356 }
+parts:
+  - id: kat
+    name: Wybrany kąt
+    text: 'Od niego zależą nazwy przyprostokątnych.'
+  - id: ilorazy
+    name: Wartości dokładne
+    text: 'W nawiasie: $\frac{1}{2}$, $\frac{\sqrt{2}}{2}$, $\frac{\sqrt{3}}{2}$, $\frac{\sqrt{3}}{3}$, $1$, $\sqrt{3}$ – odczytane z boków $1, \sqrt{3}, 2$ oraz $1, 1, \sqrt{2}$.'
+  - id: gotowe
+    name: Gotowe kąty
+    text: 'Przyciski ustawiają $30^\circ$, $45^\circ$ i $60^\circ$.'
+```
 
 ```callout
 kind: zapamietaj

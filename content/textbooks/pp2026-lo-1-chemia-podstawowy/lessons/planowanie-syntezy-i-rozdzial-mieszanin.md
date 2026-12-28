@@ -13,13 +13,39 @@ keywords: [synteza chemiczna, procedura laboratoryjna, substrat ograniczający, 
 
 ## Przepis z książki kucharskiej a procedura chemiczna
 
-Kiedy pieczesz ciasto w domu, możesz dodać „szczyptę soli” albo „pół szklanki cukru” i deser wciąż wyjdzie smaczny. W laboratorium chemicznym takie podejście kończy się klęską. Jeśli do zlewki wsypiesz substraty „na oko”, nie przemyjesz otrzymanego osadu albo zważysz wilgotny produkt od razu po sączeniu, otrzymasz zanieczyszczoną mieszaninę – a w obliczeniach może wyjść absurdalna wydajność $112\%$, czyli więcej produktu, niż w ogóle mogło powstać!
+Kiedy pieczesz ciasto w domu, możesz dodać „szczyptę soli” albo „pół szklanki cukru” i deser wciąż wyjdzie smaczny. W laboratorium chemicznym oraz w produkcji leków lub czystych materiałów takie podejście kończy się klęską. Jeśli wsypiesz substraty „na oko”, nie przemyjesz osadu albo zważysz wilgotny produkt, otrzymasz zanieczyszczoną mieszaninę – a rachunek może pokazać absurdalną wydajność $112\%$.
 
-Profesjonalna **procedura syntezy** nie jest listą przypadkowych poleceń do wyuczenia na pamięć. Każdy jej krok odpowiada na konkretne pytanie fizykochemiczne: jak doprowadzić reakcję do końca, jak oddzielić pożądany związek od produktów ubocznych i jak mieć pewność, że na wadze leży wyłącznie czysty, suchy związek jonowy.
+Profesjonalna **procedura syntezy** nie jest listą poleceń do wykucia na pamięć. Każdy jej etap odpowiada na jedno konkretne pytanie: jak doprowadzić reakcję do końca, jak oddzielić pożądany związek od produktów ubocznych i jak upewnić się, że ważysz wyłącznie czysty, suchy produkt.
+
+```recap
+title: 'Zanim zaczniesz – szybkie przypomnienie'
+prompt: 'Planowanie syntezy łączy obliczenia mas i stężeń z przewidywaną rozpuszczalnością produktów. Otwórz wybraną zakładkę, jeśli chcesz odświeżyć wcześniejsze pojęcia.'
+tabs:
+  - label: 'Stechiometria i masy wzorów'
+    text: 'Z zbilansowanego równania reakcji wyliczasz dokładne masy substratów potrzebne do otrzymania założonej masy produktu.'
+    link: /lekcja/pp2026-lo-1-chemia-podstawowy/masa-atomowa-czasteczkowa-i-stechiometria
+    linkLabel: 'Wróć do lekcji o stechiometrii'
+  - label: 'Stężenie procentowe i wydajność'
+    text: 'Wydajność reakcji $W = \frac{m_{\text{rzecz}}}{m_{\text{teor}}} \cdot 100\%$ porównuje masę naprawdę zebranego produktu z wynikiem obliczeń stechiometrycznych.'
+    link: /lekcja/pp2026-lo-1-chemia-podstawowy/stezenie-procentowe-i-wydajnosc
+    linkLabel: 'Wróć do lekcji o stężeniu i wydajności'
+  - label: 'Reakcje strąceniowe i tabela rozpuszczalności'
+    text: 'Tabela rozpuszczalności podpowiada, czy produkt syntezy wytrąci się jako stały osad, czy pozostanie rozpuszczony w wodzie.'
+    link: /lekcja/pp2026-lo-1-chemia-podstawowy/tabela-rozpuszczalnosci-i-stracanie
+    linkLabel: 'Wróć do lekcji o tabeli rozpuszczalności'
+```
 
 ## Siedem etapów wieloetapowej syntezy – po co jest każdy z nich?
 
-Prześledź drogę substancji od kartki z obliczeniami aż po gotowy, zważony produkt w naczynku wagowym. Zobacz, dlaczego żaden z siedmiu etapów nie pojawia się w instrukcji przypadkowo.
+Każdą syntezę laboratoryjną można ułożyć w siedem logicznych kroków. Zanim przejdziesz przez animację, poznaj pojęcie **tary** – wyzerowania wagi z pustym naczynkiem, aby zważyć wyłącznie samą substancję. Poniższa ramka wyjaśnia również, czym są **substrat ograniczający** oraz **roztwór macierzysty**.
+
+```callout
+kind: definicja
+title: 'Substrat ograniczający i roztwór macierzysty'
+text: '**Substrat ograniczający (główny)** to reagent użyty w mniejszej ilości stechiometrycznej – wyczerpuje się jako pierwszy i **z jego masy zawsze oblicza się masę teoretyczną produktu**, nigdy z masy odczynnika w nadmiarze. **Roztwór macierzysty** to ciecz pozostająca po wytrąceniu osadu lub wykrystalizowaniu produktu; zawiera rozpuszczalne produkty uboczne (jony widzowie) i ewentualny nadmiar odczynnika.'
+```
+
+Prześledź teraz w interaktywnym modelu drogę substancji od kartki z obliczeniami aż po gotowy, zważony produkt, a poniżej sprawdź dokładny opis każdego z siedmiu etapów.
 
 ```scene
 model: chemia/synteza-i-wydajnosc
@@ -105,14 +131,8 @@ steps:
     text: 'Świeżo odsączony osad działa jak gąbka nasączona **roztworem macierzystym**, pełnym rozpuszczalnych produktów ubocznych i nadmiaru odczynnika – czyli tzw. **jonów widzów** (np. $\text{Na}^+$, $\text{SO}_4^{2-}$, $\text{Cl}^-$). Przemywanie kilkoma małymi porcjami wody destylowanej z tryskawki wypłukuje te sole znacznie skuteczniej niż jednorazowe zalanie dużą objętością wody, a jednocześnie ogranicza ryzyko rozpuszczenia samego produktu.'
   - icon: ⚖️
     title: '7. Suszenie (lub prażenie) i ważenie do stałej masy'
-    text: 'Mokry osad trzeba całkowicie pozbawić wody w suszarce laboratoryjnej (lub na powietrzu w odpowiedniej temperaturze), a niektóre osady wyprażyć w tyglu. Po wystudzeniu ważysz produkt, ponownie suszysz go przez 10–15 minut, znów studzisz i ważysz. Gdy dwa kolejne pomiary dają **tę samą masę** (w granicach dokładności wagi), osiągasz **stałą masę** – produkt jest całkowicie suchy i gotowy do obliczenia wydajności.'
+    text: 'Mokry osad trzeba całkowicie pozbawić wody w suszarce laboratoryjnej (lub na powietrzu), a niektóre osady poddać **prażeniu** (silnemu ogrzewaniu w wysokiej temperaturze w tyglu). Po ostudzeniu ważysz produkt, dosuszasz przez 10–15 minut i ważysz ponownie. Dwa identyczne wyniki oznaczają **stałą masę** – produkt jest całkowicie suchy.'
 done: Rozumiem cel wszystkich siedmiu etapów syntezy!
-```
-
-```callout
-kind: definicja
-title: 'Substrat ograniczający i roztwór macierzysty'
-text: '**Substrat ograniczający (główny)** to reagent użyty w mniejszej ilości stechiometrycznej – to on wyczerpuje się jako pierwszy i to **z jego masy zawsze oblicza się masę teoretyczną produktu**, nigdy z masy odczynnika wziętego w nadmiarze. **Roztwór macierzysty** to ciecz pozostająca po wytrąceniu osadu lub wykrystalizowaniu produktu; zawiera rozpuszczalne produkty uboczne, nadmiar odczynnika oraz nieznaczne ilości samego produktu.'
 ```
 
 ```callout
@@ -132,7 +152,13 @@ Skąd chemik wie, że przemywanie można już zakończyć? Sprawdza kilka kropel
 
 ## Świadomy dobór metody rozdziału mieszaniny poreakcyjnej
 
-Gdy reakcja w zlewce już zaszła, musisz odpowiedzieć na jedno kluczowe pytanie: **czy nasz pożądany produkt jest ciałem stałym (osadem), czy nadal pływa rozpuszczony w wodzie?** Od tej odpowiedzi – oraz od wielkości i ciężaru ziaren osadu – zależy wybór techniki rozdziału.
+Gdy reakcja w zlewce już zaszła, musisz zadać jedno kluczowe pytanie: **czy pożądany produkt jest stałym osadem, czy nadal pływa rozpuszczony w wodzie**? Od tej odpowiedzi – i od wielkości ziaren osadu – zależy wybór jednej z trzech metod rozdziału:
+
+- **Dekantacja** to ostrożne zlanie klarownej cieczy znad ciężkiego osadu, który zdążył opaść na dno (proces ten nazywamy **sedymentacją**).
+- **Sączenie (filtracja)** polega na przelaniu mieszaniny przez lejek z bibułą – osad zostaje na sączku, a klarowna ciecz (**przesącz**) spływa niżej.
+- **Odparowanie i krystalizacja** służą do wydzielania soli rozpuszczalnych: odparowujemy część wody aż do **roztworu nasyconego** (takiego, w którym więcej substancji już się nie rozpuści), a potem podczas studzenia z roztworu wyrastają kryształy.
+
+Porównaj teraz wszystkie trzy techniki w interaktywnym schemacie oraz w tabeli poniżej.
 
 ```scene
 model: chemia/synteza-i-wydajnosc
@@ -297,5 +323,5 @@ questions:
 - **Każdy etap syntezy ma sens fizykochemiczny**: obliczenia i lekki nadmiar tańszego odczynnika zapewniają pełne zużycie substratu ograniczającego, woda destylowana chroni przed obcymi jonami, a test kroplą w klarownej cieczy nad osadem potwierdza koniec strącania.
 - **Przemywanie małymi porcjami wody destylowanej** wypłukuje z osadu roztwór macierzysty (jony widzowie) znacznie skuteczniej niż jednorazowe przelanie dużą ilością wody.
 - **Suszenie do stałej masy** gwarantuje, że ważysz sam suchy produkt, a nie wodę – chroni to przed błędem pozornie zawyżonej wydajności ($W > 100\%$).
-- **Dobór metody rozdziału zależy od właściwości produktu**: ciężki, szybko opadający osad pozwala zacząć od **dekantacji**, drobny lub galaretowaty osad wymaga **sączenia** przez zważony sączek, a produkt dobrze rozpuszczalny w wodzie wydziela się przez **odparowanie i krystalizację**.
+- **Dobór metody rozdziału zależy od właściwości produktu**: ciężki, szybko opadający osad pozwala zacząć od **dekantacji**, a drobny lub galaretowaty wymaga **sączenia** przez zważony sączek. Produkt dobrze rozpuszczalny w wodzie wydziela się przez **odparowanie i krystalizację**.
 - **Masę teoretyczną produktu** zawsze wylicza się z masy **substratu ograniczającego**, nigdy z masy odczynnika dodanego w nadmiarze.

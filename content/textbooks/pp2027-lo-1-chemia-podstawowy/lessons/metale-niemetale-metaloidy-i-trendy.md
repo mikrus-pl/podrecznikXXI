@@ -13,11 +13,44 @@ keywords: [metal, niemetal, metaloid, półmetal, układ okresowy, promień atom
 
 ## Co łączy smartfon z układem okresowym?
 
-Wyobraź sobie przekrój zwykłego smartfona. Sygnały elektryczne pędzą miedzianymi ścieżkami, energię magazynuje akumulator z udziałem litu, obudowę wzmacnia lekkie aluminium, ekran chroni szkło zawierające krzem i tlen, a w samym sercu urządzenia miliardy mikroskopijnych tranzystorów krzemowych włączają i wyłączają przepływ prądu miliardy razy na sekundę.
+Wyobraź sobie przekrój zwykłego smartfona. Sygnały elektryczne pędzą miedzianymi ścieżkami, energię magazynuje akumulator z udziałem litu, a obudowę wzmacnia lekkie aluminium. Ekran chroni szkło z krzemem i tlenem, a w procesorze miliardy mikroskopijnych tranzystorów krzemowych włączają i wyłączają prąd miliardy razy na sekundę.
 
-Dlaczego miedź ($\text{Cu}$) i aluminium ($\text{Al}$) przewodzą prąd niemal bez oporu, tlen ($\text{O}$) i chlor ($\text{Cl}$) tworzą izolatory, a krzem ($\text{Si}$) zachowuje się jak „inteligentny przełącznik”, który raz przewodzi prąd, a raz go blokuje? Odpowiedź kryje się na jednej mapie – w **układzie okresowym pierwiastków**. Położenie pierwiastka w konkretnej grupie i okresie nie jest przypadkowym adresem: to zwięzła instrukcja, jak zbudowany jest jego atom i jak zachowa się w świecie makroskopowym.
+Dlaczego miedź ($\text{Cu}$) i aluminium ($\text{Al}$) świetnie przewodzą prąd, tlen ($\text{O}$) i chlor ($\text{Cl}$) tworzą **izolatory** (materiały nieprzewodzące prądu), a krzem ($\text{Si}$) działa jak sterowany przełącznik? Odpowiedź kryje się na jednej mapie – w **układzie okresowym pierwiastków**. W tej lekcji nauczysz się odczytywać z położenia pierwiastka jego właściwości fizyczne, rozmiar atomu oraz reaktywność chemiczną.
+
+```recap
+title: 'Zanim zaczniesz – szybkie przypomnienie'
+prompt: 'Ta lekcja wiąże budowę powłok elektronowych i elektroujemność z trendami w całym układzie okresowym. Otwórz wybraną zakładkę, jeśli chcesz odświeżyć podstawy.'
+tabs:
+  - label: 'Powłoki i elektrony walencyjne'
+    text: 'Numer okresu informuje o liczbie powłok elektronowych w atomie, a numer grupy głównej pozwala odczytać liczbę elektronów walencyjnych.'
+    link: /lekcja/pp2027-lo-1-chemia-podstawowy/sklad-powietrza-i-konfiguracje
+    linkLabel: 'Wróć do lekcji o konfiguracjach elektronowych'
+  - label: 'Elektroujemność w skali Paulinga'
+    text: 'Elektroujemność mierzy siłę, z jaką atom przyciąga wspólne elektrony w wiązaniu. Najwyższą wartość w układzie okresowym ma fluor ($E \approx 4{,}0$).'
+    link: /lekcja/pp2027-lo-1-chemia-podstawowy/elektroujemnosc-polaryzacja-i-dipol
+    linkLabel: 'Wróć do lekcji o elektroujemności'
+  - label: 'Układ okresowy jako mapa (SP)'
+    text: 'Układ okresowy porządkuje pierwiastki według rosnącej liczby atomowej $Z$ (liczby protonów w jądrze) w poziome okresy i pionowe grupy.'
+    link: /lekcja/pp2026-sp-7-chemia/uklad-okresowy-mapa-pierwiastkow
+    linkLabel: 'Wróć do mapy układu okresowego (SP)'
+```
 
 ## Trzy wielkie rodziny pierwiastków: metale, niemetale i metaloidy
+
+Spośród 118 znanych pierwiastków około **80%** to **metale**. Zajmują całą lewą stronę i środek układu okresowego (łącznie z metalami przejściowymi, lantanowcami i aktynowcami). **Niemetale** skupiają się w prawym górnym rogu, z jednym wyjątkiem – wodorem ($\text{H}$), który stoi w grupie 1 ze względu na pojedynczy elektron walencyjny, ale ma charakter niemetalu.
+
+Między tymi dwiema rodzinami biegnie **linia schodkowa**, wzdłuż której leży sześć **metaloidów** (zwanych też **półmetalami**): bor ($\text{B}$), krzem ($\text{Si}$), german ($\text{Ge}$), arsen ($\text{As}$), antymon ($\text{Sb}$) i tellur ($\text{Te}$).
+
+```callout
+kind: definicja
+title: Metale, niemetale i metaloidy
+text: |
+  - **Metale** to pierwiastki o małej liczbie elektronów walencyjnych (zwykle 1–3) i niskiej elektroujemności, które łatwo oddają elektrony. Są **kowalne** (dają się rozklepać na cienką blachę), **ciągliwe** (dają się wyciągnąć w drut), mają metaliczny połysk i świetnie przewodzą prąd oraz ciepło (jedynym ciekłym metalem w $20\ ^\circ\text{C}$ jest rtęć $\text{Hg}$).
+  - **Niemetale** to pierwiastki o większej liczbie elektronów walencyjnych (zwykle 4–8) i wysokiej elektroujemności, które przyjmują lub uwspólniają elektrony. Bywają gazami ($\text{H}_2, \text{N}_2, \text{O}_2, \text{F}_2, \text{Cl}_2$, gazy szlachetne), cieczą ($\text{Br}_2$) lub kruchymi ciałami stałymi ($\text{C}, \text{S}, \text{P}, \text{I}_2$). Zwykle są izolatorami (wyjątek: grafit).
+  - **Metaloidy (półmetale)** leżą na granicy metali i niemetali i łączą ich cechy: często mają metaliczny połysk, lecz są kruche. Najważniejsze jest ich **półprzewodnictwo** – przewodzą prąd słabiej niż metale, ale ich przewodnictwo rośnie z temperaturą i można nim precyzyjnie sterować.
+```
+
+Obejrzyj teraz rozmieszczenie wszystkich trzech rodzin na interaktywnym układzie okresowym i klikaj wybrane pierwiastki, aby sprawdzić ich karty.
 
 ```scene
 model: chemia/uklad-okresowy
@@ -72,19 +105,6 @@ parts:
     text: 'Symbol, nazwa, $Z$, masa atomowa, adres, charakter i liczba elektronów walencyjnych; w widokach trendów – także elektroujemność albo promień atomowy.'
 ```
 
-Spośród 118 znanych pierwiastków zdecydowana większość – około **80%** – to **metale**. Zajmują całą lewą stronę i środek układu okresowego (łącznie z blokiem metali przejściowych oraz lantanowcami i aktynowcami). **Niemetale** skupiają się w prawym górnym rogu układu, z jednym słynnym wyjątkiem – wodorem ($\text{H}$), który ze względu na pojedynczy elektron walencyjny stoi w grupie 1, choć ma wyraźnie niemetaliczny charakter.
-
-Między tymi dwoma światami biegnie charakterystyczna **linia schodkowa**, wzdłuż której leżą **metaloidy** (zwane też **półmetalami**): bor ($\text{B}$), krzem ($\text{Si}$), german ($\text{Ge}$), arsen ($\text{As}$), antymon ($\text{Sb}$) i tellur ($\text{Te}$).
-
-```callout
-kind: definicja
-title: Metale, niemetale i metaloidy
-text: |
-  - **Metale** to pierwiastki o małej liczbie elektronów walencyjnych (zwykle 1–3) i niskiej elektroujemności, które łatwo oddają elektrony. W temperaturze pokojowej są kowalnymi ciałami stałymi o metalicznym połysku (jedynym ciekłym metalem jest rtęć $\text{Hg}$), świetnie przewodzą prąd i ciepło.
-  - **Niemetale** to pierwiastki o większej liczbie elektronów walencyjnych (zwykle 4–8) i wysokiej elektroujemności, które chętnie przyjmują lub uwspólniają elektrony. W temperaturze pokojowej mogą być gazami ($\text{H}_2, \text{N}_2, \text{O}_2, \text{F}_2, \text{Cl}_2$, gazy szlachetne), cieczą ($\text{Br}_2$) lub kruchymi ciałami stałymi ($\text{C}, \text{S}, \text{P}, \text{I}_2$). Zwykle nie przewodzą prądu (wyjątkiem jest grafit – jedna z odmian węgla).
-  - **Metaloidy (półmetale)** leżą na granicy metali i niemetali. Łączą cechy obu grup: często mają metaliczny połysk, lecz są kruche jak niemetale, a przede wszystkim wykazują właściwości **półprzewodnikowe**.
-```
-
 Porównaj najważniejsze cechy wszystkich trzech grup w jednej tabeli:
 
 | Cecha | Metale | Metaloidy (półmetale) | Niemetale |
@@ -108,6 +128,10 @@ text: 'Wodór ($\text{H}$) znajduje się w lewym górnym rogu układu okresowego
 ```
 
 ## Jak zmieniają się właściwości w grupach? Dwa przeciwstawne trendy aktywności
+
+Aby zrozumieć, dlaczego jedne pierwiastki reagują gwałtownie, a inne spokojnie, potrzebujemy jednej prostej miary wielkości atomu: **promienia atomowego**. Określa on odległość od środka jądra do zewnętrznej granicy chmury elektronowej i podaje się go w **pikometrach ($\text{pm}$)**, gdzie $1\ \text{pm} = 10^{-12}\ \text{m}$ (bilionowa część metra).
+
+Sprawdź w interaktywnym układzie okresowym, jak promień atomowy i elektroujemność zmieniają się z góry na dół w dwóch skrajnych rodzinach: **litowcach** (metalach alkalicznych grupy 1, oprócz wodoru) oraz **fluorowcach** (halogenach grupy 17).
 
 ```scene
 model: chemia/uklad-okresowy
@@ -167,9 +191,10 @@ Przyjrzyjmy się twardym danym tablicowym dla dwóch skrajnych rodzin układu ok
 | $\text{Cs}$ (cez) | 6 | 265 | 0,79 | 28 | gwałtowna eksplozja rozbijająca naczynie |
 
 Co widać z tej tabeli? Kiedy przesuwamy się **w dół grupy 1**:
+
 1. Każdy kolejny pierwiastek zyskuje **dodatkową powłokę elektronową**, więc **promień atomowy wyraźnie rośnie** (od $152\ \text{pm}$ dla $\text{Li}$ do $265\ \text{pm}$ dla $\text{Cs}$).
-2. Pojedynczy elektron walencyjny znajduje się coraz dalej od dodatniego jądra, a wewnętrzne powłoki dodatkowo go przesłaniają. Dlatego jądro coraz słabiej go przyciąga – **elektroujemność maleje**.
-3. Skoro aktywność chemiczna metalu polega na łatwości **oddawania elektronów**, to im łatwiej oderwać elektron walencyjny, tym metal jest bardziej reaktywny. W efekcie **aktywność metali rośnie w dół grupy**:
+2. Pojedynczy elektron walencyjny leży coraz dalej od dodatniego jądra, a wewnętrzne powłoki dodatkowo go przesłaniają. Jądro przyciąga go coraz słabiej – **elektroujemność maleje**.
+3. Aktywność metalu polega na łatwości **oddawania elektronów**. Im łatwiej oderwać elektron walencyjny, tym metal reaguje gwałtowniej – **aktywność metali rośnie w dół grupy**:
 
 $$
 \text{Li} < \text{Na} < \text{K} < \text{Rb} < \text{Cs}
@@ -186,13 +211,17 @@ Teraz spójrz na dane dla niemetali z grupy 17:
 | $\text{Br}$ (brom) | 4 | 114 | 2,96 | ciemnobrunatna ciecz ($\text{Br}_2$) | wysoka, lecz wyraźnie słabsza niż chloru |
 | $\text{I}$ (jod) | 5 | 133 | 2,66 | ciemnoszare kryształy ($\text{I}_2$) | najniższa w tej czwórce; reaguje często dopiero po ogrzaniu |
 
-Zwróć uwagę na fascynujący kontrast! W dół grupy 17 **promień atomowy również rośnie**, a **elektroujemność maleje** – dokładnie z tego samego powodu (przybywa powłok elektronowych). Jednak aktywność chemiczna niemetali polega na zdolności do **przyjmowania elektronów**, a nie ich oddawania! Mały atom fluoru ma bardzo silnie przyciągające jądro blisko powłoki walencyjnej, więc wyrywa elektrony innym atomom z ogromną siłą. W dużym atomie jodu powłoka walencyjna leży daleko od jądra, więc przyciąganie obcego elektronu jest znacznie słabsze. Dlatego **aktywność niemetali maleje w dół grupy**:
+Zwróć uwagę na ważny kontrast. W dół grupy 17 **promień atomowy również rośnie**, a **elektroujemność maleje**, bo przybywa powłok elektronowych.
+
+Aktywność niemetali polega jednak na **przyjmowaniu elektronów**, a nie ich oddawaniu. Mały atom fluoru ma silnie przyciągające jądro blisko powłoki walencyjnej, więc wyrywa obce elektrony z ogromną siłą. W dużym atomie jodu zewnętrzna powłoka leży daleko od jądra, dlatego **aktywność niemetali maleje w dół grupy**:
 
 $$
 \text{F}_2 > \text{Cl}_2 > \text{Br}_2 > \text{I}_2
 $$
 
 ## Wędrówka w prawo w okresie: od aktywnego metalu do gazu szlachetnego
+
+W jednym **okresie** (poziomym wierszu układu okresowego) wszystkie atomy mają dokładnie **tyle samo powłok elektronowych**, ale z każdym krokiem w prawo rośnie liczba protonów w jądrze (ładunek dodatni jądra). Sprawdź w poniższym modelu, co dzieje się wtedy z rozmiarem atomu i jego charakterem chemicznym.
 
 ```scene
 model: chemia/uklad-okresowy

@@ -13,7 +13,27 @@ keywords: [doświadczenie laboratoryjne, reakcja strąceniowa, BHP, obserwacje m
 
 ## Sprawdzamy tabelę rozpuszczalności na żywo
 
-Tabela rozpuszczalności to nie zbiór arbitralnych literek do wykucia na pamięć, lecz skondensowany zapis prawdziwych eksperymentów. Na dzisiejszych zajęciach pracownia zamienia się w małe laboratorium analityczne: przetestujesz w pięciu probówkach pary roztworów o dobrze znanych wzorach, aby sprawdzić swoje przewidywania.
+W stacjach badania wody pitnej, oczyszczalniach ścieków i laboratoriach analitycznych chemicy wykrywają niewidoczne jony, dodając odczynniki, które tworzą charakterystyczny **osad** – nierozpuszczalne ciało stałe wytrącające się z roztworu. Tabela rozpuszczalności nie jest zbiorem literek do wykucia na pamięć, lecz zapisem właśnie takich eksperymentów.
+
+Na dzisiejszych zajęciach przetestujesz w pięciu probówkach pary **klarownych** roztworów – czyli idealnie przezroczystych, bez zmętnienia (nawet jeśli są barwne, jak niebieski roztwór $\text{CuSO}_4$). Sprawdzisz własne przewidywania i nauczysz się ściśle oddzielać obserwacje od wniosków.
+
+```recap
+title: 'Zanim zaczniesz – szybkie przypomnienie'
+prompt: 'W tym laboratorium zweryfikujesz w probówkach tabelę rozpuszczalności i zapis jonowy skrócony. Otwórz wybraną zakładkę, jeśli chcesz odświeżyć podstawy.'
+tabs:
+  - label: 'Tabela rozpuszczalności i reakcje strąceniowe'
+    text: 'Reakcja strąceniowa zachodzi, gdy po zmieszaniu dwóch roztworów jonowych przynajmniej jedna nowa para kation–anion tworzy związek trudno rozpuszczalny (N).'
+    link: /lekcja/pp2026-lo-1-chemia-podstawowy/tabela-rozpuszczalnosci-i-stracanie
+    linkLabel: 'Wróć do lekcji o tabeli rozpuszczalności'
+  - label: 'Wiązanie jonowe i dysocjacja w wodzie'
+    text: 'Rozpuszczalne związki jonowe rozpadają się w wodzie na swobodne, uwodnione kationy i aniony.'
+    link: /lekcja/pp2026-lo-1-chemia-podstawowy/wiazanie-jonowe-i-dysocjacja-dipolowa
+    linkLabel: 'Wróć do lekcji o dysocjacji'
+  - label: 'Obserwacje a wnioski w doświadczeniu (SP)'
+    text: 'Obserwacja opisuje wyłącznie to, co rejestrują zmysły (np. barwa, zmętnienie, wygląd osadu), a wniosek wyjaśnia zjawisko za pomocą wzorów i jonów.'
+    link: /lekcja/pp2026-sp-7-chemia/jak-opisac-doswiadczenie
+    linkLabel: 'Wróć do zasad opisu doświadczenia (SP)'
+```
 
 Zanim jednak dodasz pierwszą kroplę odczynnika, postaw sobie dwa pytania badawcze:
 
@@ -27,7 +47,7 @@ W tym ćwiczeniu pracujemy z rozcieńczonymi (ok. $5\%$) roztworami wodnymi, ale
 ```callout
 kind: uwaga
 title: 'Obowiązkowe zasady BHP dla tego doświadczenia'
-text: 'Pracuj w **okularach ochronnych**, fartuchu i **rękawiczkach nitrylowych**. Zwróć szczególną uwagę na dwa odczynniki: (1) **wodorotlenek sodu ($\text{NaOH}$)** ma działanie żrące – nawet jego rozcieńczony roztwór podrażnia skórę i może trwale uszkodzić wzrok; w razie zachlapania natychmiast płucz to miejsce obficie zimną wodą i zgłoś to nauczycielowi; (2) **azotan(V) srebra(I) ($\text{AgNO}_3$)** jest żrący, toksyczny dla organizmów wodnych i w kontakcie ze skórą (pod wpływem światła) zostawia trudne do zmycia czarne plamy. **Roztworów zawierających jony $\text{Ag}^+$ oraz $\text{Cu}^{2+}$ nie wylewamy do zlewu** – po ćwiczeniu zlej zawartość probówek do opisanej zlewki na odpady laboratoryjne.'
+text: 'Pracuj w **okularach ochronnych**, fartuchu i **rękawiczkach nitrylowych**. **Wodorotlenek sodu ($\text{NaOH}$)** jest żrący – podrażnia skórę i może trwale uszkodzić wzrok. W razie zachlapania natychmiast płucz to miejsce obficie zimną wodą i powiadom nauczyciela. **Azotan(V) srebra(I) ($\text{AgNO}_3$)** jest żrący, toksyczny dla organizmów wodnych i zostawia na skórze czarne plamy. **Roztworów z jonami $\text{Ag}^+$ oraz $\text{Cu}^{2+}$ nie wylewaj do zlewu** – zlej je do opisanej zlewki na odpady laboratoryjne.'
 ```
 
 ### Szkło, sprzęt i odczynniki (na zespół 2–3-osobowy)
@@ -43,9 +63,9 @@ Przed przystąpieniem do nalewania spójrz na zestaw pięciu par roztworów i **
 | :---: | :--- | :--- | :--- |
 | **1** | $\text{CuSO}_4$ | $\text{NaOH}$ | Strącanie wodorotlenku z barwnego roztworu kationu |
 | **2** | $\text{FeCl}_3$ | $\text{NaOH}$ | Strącanie wodorotlenku z barwnego roztworu kationu |
-| **3** | $\text{AgNO}_3$ | $\text{NaCl}$ | Strącanie charakterystycznego halogenku |
+| **3** | $\text{AgNO}_3$ | $\text{NaCl}$ | Strącanie charakterystycznego **halogenku** (soli zawierającej anion z grupy 17, np. $\text{Cl}^-$) |
 | **4** | $\text{CaCl}_2$ | $\text{Na}_2\text{CO}_3$ | Strącanie trudno rozpuszczalnego węglanu |
-| **5** | $\text{NaCl}$ | $\text{KNO}_3$ | **Próba negatywna (kontrolna)** |
+| **5** | $\text{NaCl}$ | $\text{KNO}_3$ | **Próba negatywna (kontrolna)** – próba bez spodziewanej reakcji, sprawdzająca czystość szkła i wody |
 
 ```steps
 title: 'Instrukcja wykonania eksperymentu'
@@ -71,10 +91,12 @@ done: 'Pamiętaj o kluczowej zasadzie badacza: oddzielaj suche obserwacje (co wi
 ```callout
 kind: wskazowka
 title: 'Słowniczek opisów konsystencji osadów – jak zapisywać obserwacje?'
-text: 'W raporcie laboratoryjnym samo zdanie „wytrącił się osad” to za mało. Dobry opis obejmuje **barwę** oraz **wygląd (konsystencję)**: **osad galaretowaty** przypomina puszystą chmurkę lub kisiel i zajmuje sporą objętość cieczy (typowy dla wodorotlenków metali); **osad serowaty** zbija się w gęste, białe kłaczki jak twaróg (klasyczny dla $\text{AgCl}$); **osad drobnokrystaliczny (proszkowy)** przypomina drobny pył, który mętni ciecz, a potem równomiernie osiada na dnie probówki.'
+text: 'W raporcie laboratoryjnym samo zdanie „wytrącił się osad” to za mało – dobry opis obejmuje **barwę** i **konsystencję**. **Osad galaretowaty** przypomina puszystą chmurkę lub kisiel (typowy dla wodorotlenków metali). **Osad serowaty** zbija się w gęste, białe kłaczki jak twaróg (klasyczny dla $\text{AgCl}$). **Osad drobnokrystaliczny (proszkowy)** przypomina drobny pył, który mętni ciecz, a potem równo opada na dno.'
 ```
 
 ## Karta obserwacji i połączenie z modelem submikroskopowym
+
+W pracy badawczej chemik opisuje każde doświadczenie na trzech osobnych poziomach: **makroskopowym** (suche obserwacje widoczne gołym okiem: barwa, klarowność, konsystencja osadu), **submikroskopowym** (zachowanie niewidocznych pojedynczych jonów) oraz **symbolicznym** (wzory i równania reakcji). Sprawdź teraz wszystkie pięć probówek w interaktywnym modelu.
 
 ```scene
 model: chemia/stracanie-osadow
@@ -144,7 +166,9 @@ Porównaj swoje zapisy z laboratorium z poniższą wzorcową kartą obserwacji. 
 
 ### Dlaczego probówka nr 5 jest tak samo ważna jak pozostałe cztery?
 
-Na pierwszy rzut oka mogłoby się wydawać, że probówka nr 5 to „nieudany eksperyment”, bo nic się nie wytrąciło. W metodzie naukowej jest dokładnie odwrotnie – to **próba kontrolna (negatywna)**. Dowodzi dwóch rzeczy: po pierwsze, samo zmieszanie dwóch roztworów soli nie wywołuje automatycznie zmętnienia; po drugie, użyte szkło i woda destylowana są czyste (gdyby woda z kranu zawierała jony $\text{Ca}^{2+}$ czy $\text{Cl}^-$, mogłoby dojść do przypadkowych osadów w innych próbach).
+Na pierwszy rzut oka mogłoby się wydawać, że probówka nr 5 to „nieudany eksperyment”, bo nic się nie wytrąciło. W metodzie naukowej jest dokładnie odwrotnie – to **próba kontrolna (negatywna)**.
+
+Dowodzi ona dwóch ważnych faktów. Po pierwsze, samo zmieszanie dwóch roztworów soli nie wywołuje automatycznie zmętnienia. Po drugie, użyte szkło i woda destylowana są czyste – gdyby w wodzie znajdowały się obce jony $\text{Ca}^{2+}$ lub $\text{Cl}^-$, pojawiłyby się przypadkowe osady.
 
 ```text
   Poziom submikroskopowy: porównanie probówki 3 i probówki 5

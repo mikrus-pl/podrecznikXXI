@@ -13,9 +13,35 @@ keywords: [równoległobok, prostokąt, romb, kwadrat, trapez, trapez równorami
 
 ## Ramka, która się przechyla
 
-Weź prostokątną ramkę z czterech listewek połączonych w rogach na zawiasach. Gdy popchniesz górną listewkę w bok, ramka się przechyli. Długości listewek się nie zmienią, ale kąty – tak. Prostokąt zamieni się w **równoległobok**.
+Konstrukcje dachów, zawiasy meblowe, podnośniki nożycowe i ramy maszyn działają na prawach geometrii **czworokątów** (figur płaskich o czterech bokach i czterech kątach, których suma wynosi zawsze $360^\circ$). Wyobraź sobie prostokątną ramkę z czterech listewek połączonych w rogach na zawiasach: gdy popchniesz górną listewkę w bok, ramka przechyli się, choć długości boków się nie zmienią.
 
-Co zostaje takie samo mimo przechylenia? Sprawdź na rysunku, a potem uzasadnimy każdą obserwację.
+Zrozumienie, jak zachowują się kąty i przekątne podczas takiego ruchu, odblokowuje szybkie obliczanie kątów, długości i budowanie prostych uzasadnień bez mierzenia wszystkiego kątomierzem.
+
+```recap
+title: Zanim zaczniesz – trzy przydatne narzędzia
+prompt: W zadaniach z czworokątów będziemy układać proste równania na kąty i liczyć długości za pomocą pierwiastków. Otwórz wybraną kartę, jeśli chcesz odświeżyć te podstawy.
+tabs:
+  - label: Równania liniowe
+    text: 'Gdy suma dwóch kątów wynosi $180^\circ$, a jeden jest o $40^\circ$ większy od drugiego, zapisujemy równanie $\beta + (\beta + 40^\circ) = 180^\circ$ i rozwiązujemy je jak na wadze.'
+    link: /lekcja/pp2026-lo-1-matematyka-podstawowy/t-ii-5
+    linkLabel: Wróć do równań liniowych
+  - label: Potęgi i pierwiastki
+    text: 'W trójkącie prostokątnym długości boków łączy twierdzenie Pitagorasa ($a^2 + b^2 = c^2$), dlatego przy obliczaniu boku rombu z połówek przekątnych pojawia się pierwiastek kwadratowy.'
+    link: /lekcja/pp2026-lo-1-matematyka-podstawowy/podstawy-potegi-i-pierwiastki
+    linkLabel: Wróć do potęg i pierwiastków
+  - label: Symbole matematyczne
+    text: 'W geometrii używamy krótkich oznaczeń: $\parallel$ oznacza **równoległość** (proste nigdy się nie przecinają), $\perp$ – **prostopadłość** (kąt $90^\circ$), $|AB|$ – długość odcinka $AB$, a $\sphericalangle ABC$ – kąt przy wierzchołku $B$.'
+    link: /lekcja/pp2026-lo-1-matematyka-podstawowy/podstawy-znaki-i-wzory
+    linkLabel: Otwórz słownik znaków matematycznych
+```
+
+Zanim przechylisz ramkę na rysunku, uporządkujmy pięć podstawowych nazw:
+
+- **Równoległobok** to czworokąt, w którym obie pary przeciwległych boków są **równoległe** (biegną w tym samym kierunku, w stałej odległości i nigdy się nie przecinają).
+- **Prostokąt** to równoległobok o wszystkich kątach prostych ($90^\circ$), a **romb** to równoległobok o wszystkich bokach równej długości. **Kwadrat** jest jednocześnie prostokątem i rombem.
+- **Przekątna** czworokąta to odcinek łączący dwa przeciwległe wierzchołki (rogi nieleżące przy jednym boku). Proste **prostopadłe** ($\perp$) przecinają się pod kątem prostym ($90^\circ$).
+
+Sprawdź na interaktywnym modelu, co zmienia się po przechyleniu ramki, a co zostaje takie samo:
 
 ```scene
 model: matematyka/rogi-trojkata
@@ -70,15 +96,15 @@ parts:
 
 ## Dlaczego kąty przy jednym boku dają 180°
 
-W równoległoboku $ABCD$ boki $AD$ i $BC$ są równoległe. Prosta $AB$ przecina proste $AD$ i $BC$ – jest ich sieczną. To wystarczy, żeby policzyć kąty.
+W równoległoboku $ABCD$ boki $AD$ i $BC$ są równoległe. Prosta $AB$ przecina obie proste $AD$ i $BC$ – prostą przecinającą dwie inne proste nazywamy ich **sieczną**. Ten jeden fakt wystarcza do wyliczenia kątów.
 
 ```steps
 title: Kąty przy boku AB
 steps:
   - text: 'Oznacz kąt przy $A$ przez $\alpha$, a kąt przy $B$ przez $\beta$.'
-  - text: 'Przedłuż bok $AB$ poza punkt $B$. Przedłużenie i bok $BC$ tworzą kąt zewnętrzny przy $B$.'
-  - text: 'Ten kąt zewnętrzny jest równy $\alpha$. To **kąty odpowiadające** przy prostych równoległych $AD$ i $BC$ przeciętych sieczną $AB$.'
-  - text: 'Kąt zewnętrzny i kąt $\beta$ leżą obok siebie na prostej $AB$ – są przyległe, więc razem mają $180^\circ$.'
+  - text: 'Przedłuż bok $AB$ poza punkt $B$. To przedłużenie i bok $BC$ tworzą **kąt zewnętrzny** przy $B$ (leżący na zewnątrz figury).'
+  - text: 'Ten kąt zewnętrzny jest równy $\alpha$. Są to **kąty odpowiadające** – czyli kąty leżące po tej samej stronie siecznej i po tej samej stronie obu prostych równoległych $AD$ i $BC$ (takie kąty są zawsze równe).'
+  - text: 'Kąt zewnętrzny i kąt $\beta$ leżą obok siebie na jednej prostej $AB$. Nazywamy je **kątami przyległymi** – razem tworzą kąt półpełny, czyli $180^\circ$.'
   - title: Wniosek
     text: 'Zatem $\alpha + \beta = 180^\circ$. Tak samo $\beta + \gamma = 180^\circ$ przy boku $BC$, więc $\gamma = \alpha$: kąty przeciwległe są równe.'
 done: Jasne
@@ -86,13 +112,13 @@ done: Jasne
 
 ## Dlaczego przekątne dzielą się na połowy
 
-Niech przekątne $AC$ i $BD$ przecinają się w punkcie $S$. Spójrz na trójkąty $ABS$ i $CDS$ – leżą naprzeciw siebie.
+Niech przekątne $AC$ i $BD$ przecinają się w punkcie $S$. Spójrz na trójkąty $ABS$ i $CDS$ – leżą naprzeciw siebie. Zapis $|AB|$ oznacza długość odcinka $AB$, a $\sphericalangle SAB$ – miarę kąta o wierzchołku w punkcie $A$.
 
 - $|AB| = |CD|$, bo przeciwległe boki równoległoboku są równe.
-- $\sphericalangle SAB = \sphericalangle SCD$ – to kąty naprzemianległe przy prostych równoległych $AB$ i $CD$ przeciętych przekątną $AC$.
-- $\sphericalangle SBA = \sphericalangle SDC$ – kąty naprzemianległe przy tych samych prostych przeciętych przekątną $BD$.
+- $\sphericalangle SAB = \sphericalangle SCD$ – to **kąty naprzemianległe** (leżące po przeciwnych stronach siecznej, wewnątrz pasa między prostymi równoległymi $AB$ i $CD$; są zawsze równe).
+- $\sphericalangle SBA = \sphericalangle SDC$ – kolejna para równych kątów naprzemianległych, tym razem przy przekątnej $BD$.
 
-Trójkąty mają równy bok i dwa kąty przy nim, więc są przystające (cecha KBK). Odpowiednie boki są równe: $|AS| = |CS|$ i $|BS| = |DS|$. Punkt $S$ jest środkiem obu przekątnych.
+Trójkąty $ABS$ i $CDS$ mają równy bok i dwa równe kąty przy nim. Są więc **przystające** (mają identyczny kształt i wymiary) na mocy **cechy KBK** (kąt–bok–kąt). Odpowiednie boki są zatem równe: $|AS| = |CS|$ i $|BS| = |DS|$, czyli punkt $S$ jest środkiem obu przekątnych.
 
 ```callout
 kind: zapamietaj
@@ -107,9 +133,11 @@ text: |
 
 Prostokąt i romb są równoległobokami, więc mają wszystkie powyższe własności. Każdy ma też jedną własność więcej.
 
-**Prostokąt: przekątne są równe.** Trójkąty $ABD$ i $BAC$ mają wspólny bok $AB$, kąty proste przy $A$ i $B$ oraz $|AD| = |BC|$. Są przystające (cecha BKB), więc $|BD| = |AC|$. Skoro przekątne są równe i dzielą się na połowy, to $|SA| = |SB| = |SC| = |SD|$. Punkt $S$ jest środkiem okręgu opisanego na prostokącie, a przekątne dzielą prostokąt na **cztery trójkąty równoramienne**.
+**Prostokąt: przekątne są równe.** Trójkąty $ABD$ i $BAC$ mają wspólny bok $AB$, kąty proste przy $A$ i $B$ oraz $|AD| = |BC|$. Są przystające na mocy **cechy BKB** (dwa równe boki i równy kąt między nimi), więc $|BD| = |AC|$.
 
-**Romb: przekątne są prostopadłe i dzielą kąty na połowy.** Trójkąt $ABD$ jest równoramienny, bo $|AB| = |AD|$. Punkt $S$ jest środkiem jego podstawy $BD$. W trójkącie równoramiennym odcinek od wierzchołka do środka podstawy jest też wysokością i dwusieczną kąta. Dlatego $AC \perp BD$, a przekątna $AC$ dzieli kąt przy $A$ na dwie równe części.
+Skoro przekątne są równe i dzielą się na połowy, to $|SA| = |SB| = |SC| = |SD|$. Punkt $S$ jest środkiem **okręgu opisanego** (przechodzącego przez wszystkie cztery wierzchołki prostokąta). Przekątne dzielą prostokąt na cztery **trójkąty równoramienne** (trójkąty o dwóch równych bokach – ramionach, w których kąty przy podstawie są zawsze równe).
+
+**Romb: przekątne są prostopadłe i dzielą kąty na połowy.** Trójkąt $ABD$ jest równoramienny, bo $|AB| = |AD|$, a punkt $S$ jest środkiem jego podstawy $BD$. Odcinek łączący wierzchołek ze środkiem przeciwległego boku to **środkowa** – w trójkącie równoramiennym pokrywa się ona z **wysokością** (odcinkiem prostopadłym do podstawy) i **dwusieczną kąta** (odcinkiem dzielącym kąt na dwie równe części). Dlatego $AC \perp BD$, a przekątna $AC$ dzieli kąt przy $A$ na połowy.
 
 ```derivation
 title: Przykład 1 – kąt między przekątnymi prostokąta
@@ -138,13 +166,13 @@ steps:
 final: '\sphericalangle SAB = 35^\circ, \quad \sphericalangle SBA = 55^\circ, \quad \sphericalangle ASB = 90^\circ'
 ```
 
-Prostopadłe przekątne pomagają też liczyć długości. Połowy przekątnych i bok rombu tworzą trójkąt prostokątny. Na przykład romb o przekątnych $6$ i $8$ ma bok $\sqrt{3^2 + 4^2} = 5$.
+Prostopadłe przekątne pomagają też liczyć długości. Połowy przekątnych i bok rombu tworzą trójkąt prostokątny, więc działa **twierdzenie Pitagorasa** ($a^2 + b^2 = c^2$). Na przykład romb o przekątnych $6$ i $8$ (połowy to $3$ i $4$) ma bok $\sqrt{3^2 + 4^2} = 5$.
 
 ## Trapez
 
-Trapez ma tylko jedną parę boków równoległych – podstawy $AB$ i $CD$. Rozumowanie z kątami odpowiadającymi działa więc tylko przy **ramionach**: kąty przy jednym ramieniu dają razem $180^\circ$.
+**Trapez** to czworokąt mający co najmniej jedną parę boków równoległych – te boki nazywamy **podstawami** ($AB$ i $CD$), a pozostałe dwa boki to **ramiona** ($AD$ i $BC$). Rozumowanie z kątami odpowiadającymi działa więc przy **ramionach**: kąty przy jednym ramieniu dają razem $180^\circ$.
 
-W **trapezie równoramiennym** ($|AD| = |BC|$) jest oś symetrii – prosta prostopadła do podstaw, przechodząca przez ich środki. Symetria przenosi lewe ramię na prawe, więc kąty przy tej samej podstawie są równe, a przekątne $AC$ i $BD$ mają tę samą długość.
+W **trapezie równoramiennym** ($|AD| = |BC|$) istnieje **oś symetrii** – prosta, wzdłuż której można złożyć figurę jak kartkę, by obie połówki dokładnie się pokryły (tu jest prostopadła do podstaw i przechodzi przez ich środki). Symetria przenosi lewe ramię na prawe, więc kąty przy tej samej podstawie są równe, a przekątne $AC$ i $BD$ mają tę samą długość.
 
 ```scene
 model: matematyka/rogi-trojkata
@@ -344,7 +372,8 @@ questions:
 ## Podsumowanie
 
 - W równoległoboku kąty przy jednym boku dają $180^\circ$, kąty przeciwległe są równe, a przekątne dzielą się na połowy – wynika to z kątów przy prostych równoległych.
-- Prostokąt ma równe przekątne, więc przekątne dzielą go na cztery trójkąty równoramienne.
-- Romb ma przekątne prostopadłe, dzielące jego kąty na połowy.
-- W trapezie kąty przy jednym ramieniu dają $180^\circ$. W trapezie równoramiennym kąty przy tej samej podstawie są równe, a przekątne mają równe długości.
+- Prostokąt ma równe przekątne, więc dzielą go one na cztery trójkąty równoramienne.
+- Romb ma przekątne prostopadłe, które dzielą jego kąty na połowy.
+
+- W trapezie kąty przy jednym ramieniu dają $180^\circ$; w trapezie równoramiennym kąty przy tej samej podstawie są równe, a przekątne mają tę samą długość.
 - W zadaniach szukaj trójkąta równoramiennego – równe boki dają równe kąty i odwrotnie.

@@ -12,47 +12,67 @@ goals:
 keywords: [wielomian, jednomian, stopień wielomianu, wyrazy podobne, wielomian wielu zmiennych, metoda prostokąta, redukcja wyrazów podobnych]
 ---
 
-## Tajemnica zwykłej liczby 4507
+## Skąd się biorą wielomiany i co kryje liczba 4507?
 
-Zatrzymaj się na sekundę przy całkiem zwyczajnej liczbie $4507$. Na co dzień czytasz ją jednym tchem, ale spójrz, co kryje się w jej zapisie dziesiętnym:
+Gdy projektujesz opakowanie z kartonu o nieznanych jeszcze wymiarach, jego objętość wyrażasz wzorem z literą. Gdy ekran wyświetla gładką czcionkę albo krzywą w grze 3D, procesor również oblicza wartości takich wzorów. Wszystkie one opierają się wyłącznie na trzech podstawowych działaniach: dodawaniu, odejmowaniu i mnożeniu.
+
+Takie wyrażenia nazywamy **wielomianami**. Ich znajomość otwiera drogę do opisywania pól, objętości, ruchu ciał i wykresów funkcji, a także do rozwiązywania równań wyższych stopni.
+
+```recap
+title: Zanim zaczniesz – szybkie przypomnienie
+prompt: Jeśli chcesz odświeżyć podstawy przekształceń algebraicznych, prawa potęg albo reguły opuszczania nawiasów, otwórz odpowiednią zakładkę.
+tabs:
+  - label: Wyrażenia algebraiczne
+    text: 'Wyrażenie algebraiczne łączy liczby i litery (zmienne) za pomocą działań. Wyrazy z tą samą częścią literową można łączyć, dodając ich współczynniki liczbowe.'
+    link: /lekcja/pp2026-lo-1-matematyka-podstawowy/t-ii-1
+    linkLabel: Wróć do wyrażeń algebraicznych (klasa I)
+  - label: Potęgi i wykładniki
+    text: 'Przy mnożeniu potęg o tej samej podstawie dodajemy wykładniki: $x^m \cdot x^n = x^{m + n}$. Dla dowolnej niezerowej liczby $x$ przyjmujemy także $x^0 = 1$.'
+    link: /lekcja/pp2026-lo-1-matematyka-podstawowy/potegi-i-pierwiastki
+    linkLabel: Wróć do potęg i pierwiastków (klasa I)
+  - label: Nawiasy i znaki
+    text: 'Znak minus przed nawiasem oznacza mnożenie całego nawiasu przez $-1$, czyli zmianę znaku każdego wyrazu w środku. Mnożenie sumy przez liczbę wymaga pomnożenia każdego składnika.'
+    link: /lekcja/pp2026-lo-1-matematyka-podstawowy/podstawy-nawiasy-i-kolejnosc
+    linkLabel: Wróć do nawiasów i kolejności działań (klasa I)
+```
+
+Aby poczuć budowę wielomianu, spójrz na zwykłą liczbę $4507$. W systemie dziesiętnym każda jej cyfra stoi przy kolejnej potędze dziesiątki:
 
 $$
 4507 = 4 \cdot 10^3 + 5 \cdot 10^2 + 0 \cdot 10^1 + 7 \cdot 10^0
 $$
 
-Każda cyfra stoi przy kolejnej potędze dziesiątki. A teraz zrób jeden śmiały krok: zamiast sztywnej liczby $10$ wstaw w to miejsce zmienną $x$, pod którą możesz podstawić dowolną liczbę rzeczywistą:
+Zrób teraz jeden krok: zamiast stałej liczby $10$ wstaw **zmienną** $x$, czyli literę, pod którą możesz podstawić dowolną liczbę rzeczywistą:
 
 $$
 W(x) = 4x^3 + 5x^2 + 0x + 7
 $$
 
-Po pominięciu wyrazu z zerowym współczynnikiem zapisujemy go krócej:
+Liczby stojące przed potęgami zmiennej ($4$, $5$, $0$ oraz $7$) nazywamy **współczynnikami**. Wyraz $0x$ ma wartość $0$, więc możemy go pominąć i zapisać wyrażenie krócej:
 
 $$
 W(x) = 4x^3 + 5x^2 + 7
 $$
 
-Właśnie na Twoich oczach powstał **wielomian**! Wielomian to w gruncie rzeczy „uogólniona liczba” w systemie pozycyjnym, tylko zamiast sztywnej bazy $10$ bazą jest dowolne $x$, a zamiast samych cyfr od $0$ do $9$ przed potęgami mogą stać dowolne liczby rzeczywiste (także ujemne, ułamkowe czy z pierwiastkami).
+Właśnie powstał **wielomian** – uogólniony zapis liczby, w którym zamiast bazy $10$ stoi dowolna zmienna $x$. W odróżnieniu od zapisu dziesiętnego współczynnikami nie muszą być same cyfry od $0$ do $9$: mogą to być dowolne liczby rzeczywiste, w tym ujemne, ułamkowe lub z pierwiastkami.
 
-Dlaczego wielomiany pojawiają się w matematyce, fizyce i informatyce dosłownie wszędzie? Bo potrafią opisywać niemal dowolne kształty i zależności za pomocą zaledwie trzech najbardziej podstawowych operacji: **dodawania, odejmowania i mnożenia**. Kiedy wycinasz narożniki z kartonu, żeby złożyć pudełko, jego objętość wyraża się wielomianem trzeciego stopnia. Kiedy komputer rysuje gładką czcionkę na ekranie albo krzywą w grze 3D, też liczy wartości wielomianów!
+## Czym naprawdę jest wielomian? Warunek na wykładniki
 
-## Czym naprawdę jest wielomian? Test bramki wykładników
+Zanim zaczniemy wykonywać działania, ustalmy dokładnie, które wyrażenia są wielomianami, a które nimi nie są.
 
-Zanim zaczniemy wykonywać działania, ustalmy bardzo dokładnie, co zasługuje na nazwę „wielomian”, a co zostaje przed bramką.
+Podstawową cegiełką wielomianu jest **jednomian** – pojedynczy iloczyn liczby (zwanej **współczynnikiem**) i jednej lub kilku zmiennych podniesionych wyłącznie do **potęg naturalnych** ($0, 1, 2, 3, \dots$). Przykłady jednomianów to $5x^3$, $-2x$, $\frac{1}{3}x^2y^4$, a także sama liczba $7$, którą można zapisać jako $7x^0$.
 
-Podstawową cegiełką wielomianu jest **jednomian** – czyli iloczyn liczby (nazywanej **współczynnikiem**) i jednej lub kilku zmiennych podniesionych wyłącznie do **potęg naturalnych** ($0, 1, 2, 3, \dots$). Przykłady jednomianów to $5x^3$, $-2x$, $\frac{1}{3}x^2y^4$, a nawet sama liczba $7$, bo możemy ją zapisać jako $7x^0$.
+**Wielomian** to skończona suma jednomianów (pamiętając, że odejmowanie, np. $-2x$, to dodanie jednomianu o ujemnym współczynniku). Wyraz pozbawiony zmiennej, czyli stojący przy $x^0$, nazywamy **wyrazem wolnym**.
 
-**Wielomian** to po prostu skończona suma jednomianów.
+### Dlaczego 1/x ani √x nie są wielomianami?
 
-### Głębokie „dlaczego?”: czemu 1/x ani √x nie są wielomianami?
+Zamiast zapamiętywać listę zakazów, zapiszmy te wyrażenia w postaci potęg zmiennej $x$:
 
-Wielu uczniów uczy się na pamięć listy zakazów („nie dziel przez $x$, nie bierz pierwiastka z $x$”), ale za tym zakazem stoi bardzo konkretna przyczyna. Zapiszmy podejrzane wyrażenia w postaci potęg:
+- $\frac{1}{x} = x^{-1}$ – wykładnik wynosi $-1$, więc nie jest liczbą naturalną. Ponadto dla $x = 0$ nie da się obliczyć wartości tego wyrażenia, bo dzielenie przez zero jest zakazane. Do prawdziwego wielomianu możesz wstawić dowolną liczbę rzeczywistą i zawsze otrzymasz wynik.
+- $\sqrt{x} = x^{\frac{1}{2}}$ – wykładnik jest ułamkiem, a nie liczbą naturalną. Dodatkowo w zbiorze liczb rzeczywistych nie da się obliczyć pierwiastka kwadratowego z liczby ujemnej, np. $\sqrt{-4}$.
+- $2^x$ – tutaj zmienna $x$ stoi w wykładniku potęgi, a nie w podstawie. Takie wyrażenie tworzy **funkcję wykładniczą**, a nie wielomian.
 
-- $\frac{1}{x} = x^{-1}$ – wykładnik wynosi $-1$, a to **nie jest** liczba naturalna. Co więcej, dla $x = 0$ wyrażenie $\frac{1}{x}$ „wybucha” (dzielenie przez zero nie istnieje!). Prawdziwy wielomian jest jak pancerny wzór: możesz do niego wstawić **absolutnie każdą** liczbę rzeczywistą $x$ i zawsze dostaniesz poprawny wynik.
-- $\sqrt{x} = x^{\frac{1}{2}}$ – wykładnik to ułamek $\frac{1}{2}$, a nie liczba naturalna. Do tego wyrażenie odmawia współpracy dla liczb ujemnych (w zbiorze liczb rzeczywistych nie policzysz $\sqrt{-4}$).
-- $2^x$ – tu zmienna $x$ uciekła aż do wykładnika, więc to funkcja wykładnicza, a nie wielomian.
-
-A co z wyrażeniem $\frac{1}{2}x^3 - \sqrt{5}\,x + \pi$? Sprawdź uważnie: ułamek $\frac{1}{2}$ i pierwiastek $\sqrt{5}$ dotyczą **liczb (współczynników)**, a nie zmiennej $x$! Sama zmienna $x$ występuje w potęgach $3$, $1$ i $0$. Wszystkie wykładniki przy $x$ są naturalne, więc to **pełnoprawny wielomian**!
+A co z wyrażeniem $\frac{1}{2}x^3 - \sqrt{5}\,x + \pi$? Ułamek $\frac{1}{2}$ i pierwiastek $\sqrt{5}$ dotyczą wyłącznie **współczynników liczbowych**, a nie zmiennej $x$. Wykładniki przy zmiennej $x$ wynoszą $3$, $1$ oraz $0$ – są liczbami naturalnymi, więc to poprawny wielomian.
 
 | wyrażenie | czy to wielomian? | dlaczego? |
 |---|---|---|
@@ -90,53 +110,53 @@ Dla dużych $x$ **najwyższa potęga dominuje całą resztę** – to ona rządz
 - Dla wielomianu jednej zmiennej $W(x) = -2x^5 + 9x^2 - 1$ stopień wynosi $\text{st}(W) = 5$.
 - Dla wielomianu stałego niezerowego, np. $C(x) = 7$ (czyli $7x^0$), stopień wynosi $\text{st}(C) = 0$.
 - Wielomianowi zerowemu $Z(x) = 0$ **nie przypisuje się stopnia** (bo każdy jego współczynnik jest zerem i nie istnieje „najwyższa niezerowa potęga”).
-- A jak wyznaczyć stopień **wielomianu wielu zmiennych**? Najpierw obliczasz stopień każdego jednomianu, **dodając wykładniki wszystkich jego zmiennych**, a potem wybierasz największą z tych sum. Na przykład w wielomianie $P(x, y) = 4x^3 - 7x^2y^2 + 5xy - 3$:
+- **Stopień wielomianu wielu zmiennych:** najpierw oblicz stopień każdego jednomianu, **dodając wykładniki wszystkich jego zmiennych**, a następnie wybierz największą z tych sum. W wielomianie $P(x, y) = 4x^3 - 7x^2y^2 + 5xy - 3$:
   - wyraz $4x^3$ ma stopień $3$,
   - wyraz $-7x^2y^2$ ma stopień $2 + 2 = 4$,
   - wyraz $5xy = 5x^1y^1$ ma stopień $1 + 1 = 2$,
   - wyraz $-3$ ma stopień $0$.
-  Zatem stopień całego wielomianu $P(x, y)$ wynosi $4$. Dlaczego dodajemy wykładniki? Bo jeśli jednocześnie powiększysz $x$ oraz $y$ dwukrotnie, to wyraz $x^2y^2$ urośnie $2^2 \cdot 2^2 = 2^{2+2}$, czyli $16$ razy – dokładnie tak samo jak $x^4$!
+  Zatem stopień wielomianu $P(x, y)$ wynosi $4$. Dodajemy wykładniki dlatego, że po dwukrotnym powiększeniu $x$ i $y$ wyraz $x^2y^2$ rośnie $2^2 \cdot 2^2 = 2^{2+2} = 16$ razy – tak samo jak $x^4$.
 
-### Dlaczego przy mnożeniu stopnie się DODAJĄ, a przy dodawaniu mogą spaść?
+### Dlaczego przy mnożeniu stopnie się dodają, a przy dodawaniu mogą spaść?
 
-Spójrz na różnicę między dodawaniem a mnożeniem dwóch wielomianów:
+Porównaj zachowanie stopnia przy dodawaniu i przy mnożeniu dwóch wielomianów:
 
-1. **Dodawanie i odejmowanie:** łączysz ze sobą wyłącznie wyrazy z tą samą potęgą (jak banknoty stuzłotowe ze stuzłotowymi, a dziesięciozłotowe z dziesięciozłotowymi). Gdy dodasz $3x^4 + 5x^4$, dostaniesz $8x^4$ – potęga $x^4$ **nie zmienia się** w $x^8$! Co więcej, najwyższe wyrazy mogą mieć przeciwne znaki i całkowicie się znieść:
+1. **Dodawanie i odejmowanie:** łączysz wyłącznie wyrazy z tą samą potęgą. Gdy dodasz $3x^4 + 5x^4$, otrzymasz $8x^4$ – wykładnik pozostaje równy $4$. Ponadto najwyższe wyrazy mogą mieć przeciwne współczynniki i całkowicie się znieść:
 
    $$
    (3x^4 + 2x^2 - 1) + (-3x^4 + 5x + 6) = 2x^2 + 5x + 5
    $$
 
-   Dodaliśmy dwa wielomiany stopnia $4$, a wynik ma stopień zaledwie $2$! Zatem stopień sumy lub różnicy jest **co najwyżej** równy większemu ze stopni składników.
+   Dodaliśmy dwa wielomiany stopnia $4$, a wynik ma stopień $2$. Stopień sumy lub różnicy jest więc **co najwyżej** równy większemu ze stopni składników.
 
-2. **Mnożenie:** tu każdy wyraz pierwszego wielomianu mnoży się przez każdy wyraz drugiego. Najwyższa potęga pierwszego wielomianu ($a_m x^m$) spotyka najwyższą potęgę drugiego ($b_n x^n$). Z praw działań na potęgach mamy $a_m x^m \cdot b_n x^n = (a_m \cdot b_n)\,x^{m + n}$. Żadna inna para wyrazów nie da już tak wysokiej potęgi, więc ten składnik nie ma się z czym zredukować. Ponieważ $a_m \neq 0$ i $b_n \neq 0$, ich iloczyn też jest niezerowy. Dlatego dla dwóch niezerowych wielomianów zachodzi żelazna reguła:
+2. **Mnożenie:** każdy wyraz pierwszego wielomianu mnoży się przez każdy wyraz drugiego. Najwyższa potęga pierwszego wielomianu ($a_m x^m$) mnoży się przez najwyższą potęgę drugiego ($b_n x^n$). Z praw działań na potęgach wynika, że $a_m x^m \cdot b_n x^n = (a_m \cdot b_n)\,x^{m + n}$. Żadna inna para wyrazów nie da tak wysokiej potęgi, a iloczyn niezerowych liczb $a_m \cdot b_n$ jest niezerowy. Dla dwóch niezerowych wielomianów zachodzi więc stała reguła:
 
 $$
 \text{st}(W \cdot Q) = \text{st}(W) + \text{st}(Q)
 $$
 
-Jeśli mnożysz wielomian stopnia $3$ przez wielomian stopnia $2$, wynik **zawsze** ma stopień $3 + 2 = 5$.
+Jeśli mnożysz wielomian stopnia $3$ przez wielomian stopnia $2$, wynik zawsze ma stopień $3 + 2 = 5$.
 
-## Dodawanie i odejmowanie – zasada jabłek i pułapka minusa
+## Dodawanie i odejmowanie – wyrazy podobne i pułapka minusa
 
-Dodawanie wielomianów opiera się na **redukcji wyrazów podobnych**. Dwa jednomiany są **podobne** wtedy i tylko wtedy, gdy mają **identyczną część literową** (te same zmienne w dokładnie tych samych potęgach):
+Dodawanie wielomianów polega na **redukcji wyrazów podobnych**, czyli na dodaniu współczynników przy jednomianach o tej samej części literowej. Dwa jednomiany są **podobne** wtedy i tylko wtedy, gdy zawierają dokładnie te same zmienne w tych samych potęgach:
 
-- $5x^2y$ oraz $-8x^2y$ **są podobne**, więc możemy je zredukować: $5x^2y - 8x^2y = -3x^2y$.
-- $5x^2y$ oraz $5xy^2$ **NIE są podobne** – w pierwszym do kwadratu podniesione jest $x$, w drugim $y$. Nie wolno ich łączyć w jeden wyraz!
+- $5x^2y$ oraz $-8x^2y$ **są podobne**, więc ich suma wynosi $5x^2y - 8x^2y = -3x^2y$.
+- $5x^2y$ oraz $5xy^2$ **nie są podobne** – w pierwszym do kwadratu podniesiono $x$, a w drugim $y$. Takich wyrazów nie można połączyć w jeden jednomian.
 
-Najczęstszy błąd w całej algebrze pojawia się przy **odejmowaniu wielomianów**. Jeśli masz policzyć $W(x) - Q(x)$, to cały wielomian $Q(x)$ **musi** wylądować w nawiasie. Znak minus przed nawiasem to skrót od mnożenia przez $(-1)$:
+Najczęstszy błąd rachunkowy pojawia się przy **odejmowaniu wielomianów**. Gdy obliczasz $W(x) - Q(x)$, cały wielomian $Q(x)$ musisz zapisać w nawiasie. Znak minus przed nawiasem oznacza mnożenie przez $(-1)$:
 
 $$
 -(a + b - c) = (-1) \cdot (a + b - c)
 $$
 
-Po wymnożeniu każdego wyrazu przez $-1$ zmienia się znak każdego składnika:
+Z **prawa rozdzielności mnożenia** (mnożenie sumy przez liczbę oznacza pomnożenie każdego składnika w nawiasie przez tę liczbę) wynika, że minus przed nawiasem zmienia znak każdego wyrazu w środku:
 
 $$
 -(a + b - c) = -a - b + c
 $$
 
-Minus przed nawiasem **zmienia znak każdego wyrazu w środku**, a nie tylko pierwszego! Prześledź to krok po kroku na konkretnym przykładzie.
+Znak zmienia się nie tylko przy pierwszym wyrazie w nawiasie, lecz przy każdym kolejnym. Prześledź ten mechanizm na konkretnym przykładzie.
 
 ```scene
 model: matematyka/tabelka-mnozenia-wielomianow
@@ -211,7 +231,7 @@ steps:
     why: 'Przed pierwszym nawiasem nic nie stoi (czyli plus), więc zdejmujemy go bez zmian. Przed drugim stoi minus: odejmujemy każdy z czterech wyrazów, więc każdy zmienia znak – także $-6x$ na $+6x$ i $+2$ na $-2$.'
   - eq: '2x^3 - 5x^2 + x - 4 - 2x^3 - 3x^2 + 6x - 2'
     op: 'Grupujemy wyrazy podobne od najwyższej potęgi'
-    why: 'Łączyć można tylko jednomiany tego samego rodzaju, np. $x^2$ z $x^2$ – jak „sztuki” tej samej rzeczy. Składniki wolno przestawiać, jeśli każdy zabiera ze sobą swój znak.'
+    why: 'Łączyć można wyłącznie jednomiany o tej samej części literowej, np. $x^2$ z $x^2$. Składniki sumy wolno przestawiać, o ile każdy zabiera ze sobą swój znak.'
   - eq: '(2x^3 - 2x^3) + (-5x^2 - 3x^2) + (x + 6x) + (-4 - 2)'
     op: 'Liczymy w każdym nawiasie'
     why: 'Wyrazy z $x^3$ mają przeciwne współczynniki: $2 - 2 = 0$, więc znikają. Dalej $-5 - 3 = -8$, $1 + 6 = 7$ i $-4 - 2 = -6$.'
@@ -310,7 +330,7 @@ steps:
   - text: 'Górny wiersz mnożyliśmy przez $2x$, a dolny przez $-y$:'
     eq: '(2x - y)(x^2 + 3xy - y^2) = 2x^3 + 6x^2y - 2xy^2 - x^2y - 3xy^2 + y^3'
     op: 'Grupujemy wyrazy podobne ze skosów tabelki'
-    why: 'Wyrazy podobne mają te same litery w tych samych potęgach: $6x^2y$ i $-x^2y$ to „sztuki $x^2y$”, a $-2xy^2$ i $-3xy^2$ – „sztuki $xy^2$”. Przy mnożeniu potęg tej samej litery dodajemy wykładniki, np. $2x \cdot 3xy = 6x^2y$.'
+    why: 'Wyrazy podobne mają te same zmienne w tych samych potęgach: łączymy $6x^2y$ z $-x^2y$ oraz $-2xy^2$ z $-3xy^2$. Przy mnożeniu potęg tej samej zmiennej dodajemy wykładniki, np. $2x \cdot 3xy = 6x^2y$.'
   - eq: '2x^3 + (6x^2y - x^2y) + (-2xy^2 - 3xy^2) + y^3'
     op: 'Dodajemy współczynniki w nawiasach'
     why: 'Przy $x^2y$: $6 - 1 = 5$ (samo $-x^2y$ to $-1 \cdot x^2y$). Przy $xy^2$: $-2 - 3 = -5$.'
@@ -364,7 +384,7 @@ parts:
       - text: 'Wiersz dla $x$ daje $3x^3$, $-2x^2$, $+x$, a wiersz dla $-4$ daje $-12x^2$, $+8x$ (minus razy minus), $-4$:'
         eq: '(3x^2 - 2x + 1)(x - 4) = 3x^3 - 2x^2 + x - 12x^2 + 8x - 4'
         op: 'Redukujemy wyrazy podobne'
-        why: 'Łączymy „sztuki” tego samego rodzaju: $-2x^2 - 12x^2 = -14x^2$ oraz $x + 8x = 9x$. Wyraz $3x^3$ i liczba $-4$ nie mają pary.'
+        why: 'Łączymy jednomiany o tej samej potędze: $-2x^2 - 12x^2 = -14x^2$ oraz $x + 8x = 9x$. Wyraz $3x^3$ i wyraz wolny $-4$ nie mają pary.'
     final: 'P(x) \cdot Q(x) = 3x^3 - 14x^2 + 9x - 4'
   - label: 'Odejmowanie'
     task: 'P(x) \cdot Q(x) - (3x^3 - 10x^2)'
@@ -454,7 +474,7 @@ questions:
         feedback: 'A co, jeśli $W(x) = x^4 + 2x$ i $Q(x) = -x^4 + 5$? Wtedy $W(x) + Q(x) = 2x + 5$ i stopień spada do $1$!'
       - text: 'Zarówno iloczyn, jak i suma mogą mieć dowolny stopień od $0$ do $8$.'
         feedback: 'W iloczynie niezerowych wielomianów najwyższe wyrazy nie mogą się zredukować, więc stopień iloczynu jest dokładnie równy $4 + 4 = 8$.'
-    explanation: 'Przy mnożeniu wykładniki najwyższych potęg dodają się ($4 + 4 = 8$), a niezerowe współczynniki wiodące dają niezerowy iloczyn. Przy dodawaniu najwyższe wyrazy mogą się znieść, więc stopień nie przekracza $4$, ale może być mniejszy.'
+    explanation: 'Przy mnożeniu wykładniki najwyższych potęg dodają się ($4 + 4 = 8$), a niezerowe współczynniki przy tych najwyższych potęgach dają niezerowy iloczyn. Przy dodawaniu najwyższe wyrazy mogą się znieść, więc stopień sumy nie przekracza $4$, ale może być mniejszy.'
   - question: 'Dane są wielomiany $W(x) = 4x^2 - 3x + 5$ oraz $Q(x) = 2x^2 - 7x + 1$. Ile wynosi $W(x) - Q(x)$?'
     options:
       - text: '$2x^2 - 10x + 6$'

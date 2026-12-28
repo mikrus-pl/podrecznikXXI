@@ -3365,5 +3365,977 @@
     "example": "W rafinerii jedna kolumna rektyfikacyjna jednocześnie oddziela z ropy naftowej gaz LPG, benzynę, naftę lotniczą, olej napędowy i ciężką pozostałość (mazut na asfalt).",
     "lessonHref": "/lekcja/pp2026-lo-3-chemia-podstawowy/paliwa-liczba-oktanowa-i-dystrybutory",
     "lessonTitle": "LPG, benzyna, olej napędowy i biokomponenty: co kryje się za etykietą E10, B7 i liczbą oktanową?"
+  },
+  {
+    "id": "liczba-pierwsza-i-zlozona",
+    "term": "Liczba pierwsza i liczba złożona",
+    "subjects": [
+      "matematyka"
+    ],
+    "forms": [
+      "liczba pierwsza",
+      "liczby pierwszej",
+      "liczby pierwsze",
+      "liczb pierwszych",
+      "liczba złożona",
+      "liczby złożone",
+      "rozkład na czynniki pierwsze",
+      "rozkładu na czynniki pierwsze"
+    ],
+    "short": "Liczba pierwsza to liczba naturalna większa od 1, która ma dokładnie dwa różne dzielniki naturalne: 1 i samą siebie. Liczba złożona jest większa od 1 i ma więcej niż dwa dzielniki.",
+    "deep": "Liczby 0 i 1 nie są ani pierwsze, ani złożone – 1 ma tylko jeden dzielnik, a 0 ma ich nieskończenie wiele. Każda liczba naturalna większa od 1 daje się zapisać w dokładnie jeden sposób jako iloczyn liczb pierwszych (rozkład na czynniki pierwsze, niezależnie od kolejności czynników). Jedyna parzysta liczba pierwsza to 2.",
+    "example": "Liczba 13 jest pierwsza (dzieli się tylko przez 1 i 13), a liczba 12 jest złożona i rozkłada się na 2 · 2 · 3.",
+    "lessonHref": "/lekcja/pp2026-sp-5-matematyka/liczby-pierwsze-i-zlozone",
+    "lessonTitle": "Liczby pierwsze i złożone"
+  },
+  {
+    "id": "nwd-i-nww",
+    "term": "NWD i NWW",
+    "subjects": [
+      "matematyka"
+    ],
+    "forms": [
+      "NWD",
+      "NWW",
+      "największy wspólny dzielnik",
+      "największego wspólnego dzielnika",
+      "najmniejsza wspólna wielokrotność",
+      "najmniejszej wspólnej wielokrotności"
+    ],
+    "short": "NWD to największa liczba naturalna dzieląca bez reszty obie podane liczby. NWW to najmniejsza dodatnia liczba, która jest jednocześnie wielokrotnością obu podanych liczb.",
+    "deep": "NWD pomaga dzielić różne rzeczy na jak największe równe zestawy bez reszty, na przykład owoce do paczek. NWW pomaga wyznaczyć moment, w którym dwa cykliczne zdarzenia spotkają się ponownie (na przykład dwa autobusy ruszające razem z przystanku) oraz znaleźć wspólny mianownik ułamków.",
+    "example": "Dla liczb 12 i 18: NWD(12, 18) = 6, a NWW(12, 18) = 36.",
+    "lessonHref": "/lekcja/pp2026-sp-5-matematyka/nwd-i-nww",
+    "lessonTitle": "NWD i NWW"
+  },
+  {
+    "id": "punkt-procentowy",
+    "term": "Punkt procentowy (p.p.)",
+    "subjects": [
+      "matematyka"
+    ],
+    "forms": [
+      "punkt procentowy",
+      "punktu procentowego",
+      "punkty procentowe",
+      "punktów procentowych",
+      "punktami procentowymi"
+    ],
+    "short": "Jednostka różnicy między dwiema wartościami wyrażonymi w procentach – otrzymuje się ją przez zwykłe odejmowanie procentów.",
+    "deep": "Punkt procentowy nie oznacza tego samego co zmiana procentowa. Jeśli oprocentowanie rośnie z 4% do 6%, to rośnie o 2 punkty procentowe (bo 6 − 4 = 2), ale względnie wzrasta aż o 50% (bo 2 stanowi połowę z 4). Rozróżnienie tych pojęć chroni przed mylącymi nagłówkami w mediach i finansach.",
+    "example": "Wzrost poparcia z 20% do 25% to wzrost o 5 punktów procentowych, ale o 25% wartości wyjściowej.",
+    "lessonHref": "/lekcja/pp2026-sp-7-matematyka/podwyzki-obnizki-i-punkty-procentowe",
+    "lessonTitle": "Podwyżki, obniżki i punkty procentowe"
+  },
+  {
+    "id": "procent-skladany",
+    "term": "Procent składany",
+    "subjects": [
+      "matematyka"
+    ],
+    "forms": [
+      "procent składany",
+      "procentu składanego",
+      "procentem składanym",
+      "kapitalizacja odsetek",
+      "kapitalizacji odsetek"
+    ],
+    "short": "Sposób naliczania odsetek, w którym po każdym okresie (kapitalizacji) wypracowane odsetki dopisuje się do kapitału, więc w kolejnym okresie odsetki naliczają się także od poprzednich odsetek.",
+    "deep": "W oprocentowaniu prostym odsetki zawsze liczy się tylko od kwoty początkowej. W procencie składanym kapitał rośnie jak kula śniegowa – w każdym okresie mnoży się przez stały czynnik (1 + r), czyli rośnie wykładniczo. Im więcej okresów kapitalizacji, tym wyraźniej procent składany wyprzedza oprocentowanie proste.",
+    "example": "Kwota 1000 zł na 10% rocznie po 2 latach daje w procencie składanym 1000 · 1,1² = 1210 zł (a nie 1200 zł).",
+    "lessonHref": "/lekcja/pp2026-lo-3-matematyka-podstawowy/matematyka-finansowa-lokaty-i-kredyty",
+    "lessonTitle": "Matematyka finansowa: lokaty, procent składany i kredyty"
+  },
+  {
+    "id": "notacja-wykladnicza",
+    "term": "Notacja wykładnicza",
+    "subjects": [
+      "matematyka",
+      "fizyka",
+      "chemia"
+    ],
+    "forms": [
+      "notacja wykładnicza",
+      "notacji wykładniczej",
+      "notację wykładniczą",
+      "zapis wykładniczy"
+    ],
+    "short": "Zwięzły zapis bardzo dużych lub bardzo małych liczb w postaci a · 10ⁿ, gdzie liczba a spełnia warunek 1 ≤ a < 10, a wykładnik n jest liczbą całkowitą.",
+    "deep": "Zamiast liczyć długi rząd zer (łatwo o pomyłkę), zapisuje się liczbę znaczącą i oddzielnie rząd wielkości jako potęgę dziesiątki. Dodatni wykładnik oznacza przesunięcie przecinka w prawo (bardzo duża liczba), a ujemny – w lewo (liczba bardzo bliska zera). Ten sam zapis działa w astronomii, fizyce cząstek i chemii mola.",
+    "example": "Odległość Ziemi od Słońca to ok. 1,5 · 10⁸ km, a średnica atomu wodoru to ok. 1 · 10⁻¹⁰ m.",
+    "lessonHref": "/lekcja/pp2026-sp-7-matematyka/notacja-wykladnicza-mikro-i-makroswiat",
+    "lessonTitle": "Notacja wykładnicza: mikroświat i makroświat"
+  },
+  {
+    "id": "wyrazenie-algebraiczne-i-jednomian",
+    "term": "Wyrażenie algebraiczne i jednomian",
+    "subjects": [
+      "matematyka"
+    ],
+    "forms": [
+      "wyrażenie algebraiczne",
+      "wyrażenia algebraicznego",
+      "wyrażenia algebraiczne",
+      "wyrażeń algebraicznych",
+      "jednomian",
+      "jednomianu",
+      "jednomiany",
+      "jednomianów",
+      "wyrazy podobne",
+      "wyrazów podobnych"
+    ],
+    "short": "Wyrażenie algebraiczne to zapis zbudowany z liczb, liter (zmiennych), znaków działań i nawiasów. Jednomian to najprostsza cegiełka: iloczyn liczby i potęg zmiennych o wykładnikach naturalnych.",
+    "deep": "Wyrażenie algebraiczne nie zawiera znaku równości (to nie jest równanie) – ono opisuje przepis obliczeniowy, na przykład pole figury albo koszt zakupów. Dwa jednomiany są wyrazami podobnymi, gdy mają dokładnie takie same litery w tych samych potęgach; tylko wyrazy podobne można ze sobą dodawać i odejmować przez dodanie ich współczynników liczbowych.",
+    "example": "Wyrażenia 3x²y oraz −5x²y są wyrazami podobnymi i sumują się do −2x²y, ale 3x²y i 3xy² nie są podobne.",
+    "lessonHref": "/lekcja/pp2026-sp-7-matematyka/jednomiany-i-redukcja-wyrazow-podobnych",
+    "lessonTitle": "Jednomiany i redukcja wyrazów podobnych"
+  },
+  {
+    "id": "wzory-skroconego-mnozenia",
+    "term": "Wzory skróconego mnożenia",
+    "subjects": [
+      "matematyka"
+    ],
+    "forms": [
+      "wzory skróconego mnożenia",
+      "wzorów skróconego mnożenia",
+      "wzorem skróconego mnożenia",
+      "wzór skróconego mnożenia",
+      "wzoru skróconego mnożenia"
+    ],
+    "short": "Gotowe tożsamości pozwalające błyskawicznie podnosić sumę lub różnicę do kwadratu (lub sześcianu) oraz rozkładać różnicę kwadratów (i sumę lub różnicę sześcianów) na iloczyn.",
+    "deep": "Najczęstszy błąd to pominięcie wyrazu środkowego 2ab w kwadracie sumy: (a + b)² to a² + 2ab + b², a nie samo a² + b². Geometrycznie kwadrat o boku (a + b) składa się z dwóch kwadratów (a² i b²) oraz dwóch prostokątów (po ab). Wzory działają w obie strony: służą zarówno do rozwijania nawiasów, jak i do rozkładu wyrażeń na czynniki.",
+    "example": "(x + 3)² = x² + 6x + 9, a x² − 25 = (x − 5)(x + 5).",
+    "lessonHref": "/lekcja/pp2026-lo-1-matematyka-podstawowy/t-ii-4",
+    "lessonTitle": "Wzory skróconego mnożenia"
+  },
+  {
+    "id": "wielomian",
+    "term": "Wielomian",
+    "subjects": [
+      "matematyka"
+    ],
+    "forms": [
+      "wielomian",
+      "wielomianu",
+      "wielomianem",
+      "wielomianie",
+      "wielomiany",
+      "wielomianów",
+      "stopień wielomianu",
+      "stopnia wielomianu",
+      "pierwiastek wielomianu",
+      "pierwiastki wielomianu"
+    ],
+    "short": "Suma skończonej liczby jednomianów jednej zmiennej (z wykładnikami naturalnymi), zapisywana zwykle od najwyższej potęgi x do wyrazu wolnego.",
+    "deep": "Stopniem wielomianu jest najwyższa potęga zmiennej x przy niezerowym współczynniku. W wielomianie nie występują zmienne w mianowniku, pod pierwiastkiem ani w wykładniku potęgi. Pierwiastek wielomianu to liczba a, dla której W(a) = 0 – nie jest to pierwiastek arytmetyczny jak √a, lecz miejsce zerowe wielomianu.",
+    "example": "W(x) = 2x³ − 4x + 6 jest wielomianem stopnia 3, a liczba x = −2 nie jest jego pierwiastkiem, bo W(−2) = −2.",
+    "lessonHref": "/lekcja/pp2026-lo-2-matematyka-podstawowy/dzialania-na-wielomianach",
+    "lessonTitle": "Działania na wielomianach"
+  },
+  {
+    "id": "wyrazenie-wymierne",
+    "term": "Wyrażenie i równanie wymierne",
+    "subjects": [
+      "matematyka"
+    ],
+    "forms": [
+      "wyrażenie wymierne",
+      "wyrażenia wymiernego",
+      "wyrażenia wymierne",
+      "wyrażeń wymiernych",
+      "równanie wymierne",
+      "równania wymiernego",
+      "równania wymierne",
+      "nierówność wymierna",
+      "nierówności wymiernej"
+    ],
+    "short": "Ułamek algebraiczny będący ilorazem dwóch wielomianów, w którym zmienna występuje także w mianowniku. Równanie lub nierówność wymierna zawiera takie wyrażenie.",
+    "deep": "Pierwszym krokiem w pracy z wyrażeniem wymiernym jest zawsze wyznaczenie dziedziny, czyli odrzucenie wszystkich liczb zerujących mianownik (bo nie wolno dzielić przez zero). Skracanie ułamka algebraicznego wolno robić dopiero po rozłożeniu licznika i mianownika na czynniki – nigdy nie skraca się pojedynczych składników sumy.",
+    "example": "Wyrażenie (x + 2) / (x − 3) ma dziedzinę D = R \\ {3}, ponieważ dla x = 3 mianownik byłby równy zero.",
+    "lessonHref": "/lekcja/pp2026-lo-2-matematyka-podstawowy/mnozenie-i-dzielenie-wyrazen-wymiernych",
+    "lessonTitle": "Mnożenie i dzielenie wyrażeń wymiernych"
+  },
+  {
+    "id": "wyroznik-delta",
+    "term": "Wyróżnik (Δ) i postacie funkcji kwadratowej",
+    "subjects": [
+      "matematyka"
+    ],
+    "forms": [
+      "wyróżnik równania kwadratowego",
+      "wyróżnik trójmianu",
+      "wyróżnik delta",
+      "wyróżnika",
+      "wyróżnik",
+      "postać kanoniczna",
+      "postaci kanonicznej",
+      "postać iloczynowa",
+      "postaci iloczynowej"
+    ],
+    "short": "Wyróżnik Δ = b² − 4ac decyduje o liczbie miejsc zerowych funkcji kwadratowej ax² + bx + c. Postać kanoniczna od razu pokazuje wierzchołek paraboli, a postać iloczynowa – jej miejsca zerowe.",
+    "deep": "Gdy Δ > 0, funkcja ma dwa różne miejsca zerowe i postać iloczynową a(x − x₁)(x − x₂). Gdy Δ = 0, ma jedno podwójne miejsce zerowe (wierzchołek dotyka osi x). Gdy Δ < 0, nie ma miejsc zerowych w liczbach rzeczywistych i nie istnieje jej postać iloczynowa. Postać kanoniczna a(x − p)² + q istnieje zawsze, niezależnie od znaku delty.",
+    "example": "Dla f(x) = x² − 4x + 3 wyróżnik Δ = 16 − 12 = 4 > 0, więc f(x) = (x − 1)(x − 3) = (x − 2)² − 1.",
+    "lessonHref": "/lekcja/pp2026-lo-2-matematyka-podstawowy/funkcja-kwadratowa-trzy-postacie-paraboli",
+    "lessonTitle": "Funkcja kwadratowa: trzy postacie paraboli"
+  },
+  {
+    "id": "funkcja-wykladnicza",
+    "term": "Funkcja wykładnicza",
+    "subjects": [
+      "matematyka",
+      "fizyka",
+      "biologia"
+    ],
+    "forms": [
+      "funkcja wykładnicza",
+      "funkcji wykładniczej",
+      "funkcję wykładniczą",
+      "wzrost wykładniczy",
+      "wzrostu wykładniczego"
+    ],
+    "short": "Funkcja postaci f(x) = aˣ, w której zmienna x znajduje się w wykładniku potęgi, a stała podstawa spełnia warunki a > 0 i a ≠ 1.",
+    "deep": "Nie należy mylić jej z funkcją potęgową (jak x²), gdzie zmienna stoi w podstawie. Gdy a > 1, funkcja wykładnicza rośnie coraz szybciej (jak procent składany albo nieograniczone namnażanie bakterii); gdy 0 < a < 1, maleje wykładniczo (jak rozpad promieniotwórczy). Jej wartości są zawsze ściśle dodatnie.",
+    "example": "W funkcji f(x) = 2ˣ zwiększenie argumentu x o 1 podwaja wartość funkcji: f(0) = 1, f(1) = 2, f(2) = 4, f(3) = 8.",
+    "lessonHref": "/lekcja/pp2026-lo-3-matematyka-podstawowy/funkcja-wykladnicza",
+    "lessonTitle": "Funkcja wykładnicza f(x) = aˣ: wzrost lawinowy, rozpad promieniotwórczy i granica podwajania"
+  },
+  {
+    "id": "funkcja-logarytmiczna",
+    "term": "Funkcja logarytmiczna",
+    "subjects": [
+      "matematyka",
+      "fizyka",
+      "chemia"
+    ],
+    "forms": [
+      "funkcja logarytmiczna",
+      "funkcji logarytmicznej",
+      "funkcję logarytmiczną"
+    ],
+    "short": "Funkcja postaci f(x) = logₐ x (dla a > 0 i a ≠ 1), określona wyłącznie dla argumentów dodatnich (x > 0). Jest funkcją odwrotną do funkcji wykładniczej.",
+    "deep": "Wykres funkcji logarytmicznej jest odbiciem wykresu funkcji wykładniczej względem prostej y = x i zawsze przechodzi przez punkt (1, 0). Dla a > 1 rośnie, lecz coraz wolniej; dla 0 < a < 1 maleje. Dzięki temu skale logarytmiczne (np. pH w chemii, decybele w akustyce, skala trzęsień ziemi) mieszczą ogromne zakresy wielkości na krótkiej osi.",
+    "example": "W funkcji f(x) = log₁₀ x dziesięciokrotne zwiększenie liczby x zwiększa wartość funkcji zawsze dokładnie o 1.",
+    "lessonHref": "/lekcja/pp2026-lo-2-matematyka-rozszerzony/funkcja-logarytmiczna-i-symetrie-wykresow",
+    "lessonTitle": "Funkcja logarytmiczna oraz symetrie wykresów y = −f(x) i y = f(−x)"
+  },
+  {
+    "id": "funkcje-trygonometryczne",
+    "term": "Funkcje trygonometryczne (sin, cos, tg)",
+    "subjects": [
+      "matematyka",
+      "fizyka"
+    ],
+    "forms": [
+      "funkcje trygonometryczne",
+      "funkcji trygonometrycznych",
+      "jedynka trygonometryczna",
+      "jedynki trygonometrycznej",
+      "sinus",
+      "sinusa",
+      "cosinus",
+      "cosinusa",
+      "tangens",
+      "tangensa"
+    ],
+    "short": "Stosunki długości boków w trójkącie prostokątnym zależne wyłącznie od kąta ostrego α (a dla dowolnego kąta – współrzędne punktu na okręgu jednostkowym). Najważniejszy związek między nimi to jedynka trygonometryczna: sin²α + cos²α = 1.",
+    "deep": "Sinus to stosunek przyprostokątnej naprzeciw kąta α do przeciwprostokątnej, cosinus – przyprostokątnej przy kącie α do przeciwprostokątnej, a tangens – przyprostokątnej naprzeciw do przyprostokątnej przy kącie α (czyli sin α / cos α). Wartości te nie zależą od rozmiaru trójkąta, ponieważ wszystkie trójkąty prostokątne o tym samym kącie ostrym są podobne.",
+    "example": "Dla kąta 30° w każdym trójkącie prostokątnym przyprostokątna naprzeciw tego kąta jest dokładnie połową przeciwprostokątnej (sin 30° = 1/2).",
+    "lessonHref": "/lekcja/pp2026-lo-1-matematyka-podstawowy/t-iv-2",
+    "lessonTitle": "Sinus, cosinus i tangens kąta ostrego"
+  },
+  {
+    "id": "twierdzenie-pitagorasa",
+    "term": "Twierdzenie Pitagorasa",
+    "subjects": [
+      "matematyka",
+      "fizyka"
+    ],
+    "forms": [
+      "twierdzenie Pitagorasa",
+      "twierdzenia Pitagorasa",
+      "twierdzeniu Pitagorasa",
+      "twierdzeniem Pitagorasa"
+    ],
+    "short": "W każdym trójkącie prostokątnym suma kwadratów długości przyprostokątnych (a i b) jest równa kwadratowi długości przeciwprostokątnej (c): a² + b² = c².",
+    "deep": "Twierdzenie działa wyłącznie dla trójkątów prostokątnych – w trójkącie ostro- lub rozwartokątnym trzeba sięgnąć po twierdzenie cosinusów. Geometrycznie pole kwadratu zbudowanego na przeciwprostokątnej równa się sumie pól kwadratów zbudowanych na obu przyprostokątnych. Twierdzenie odwrotne pozwala sprawdzać, czy trójkąt o znanych trzech bokach ma kąt prosty.",
+    "example": "Trójkąt o bokach 3, 4 i 5 jest prostokątny, ponieważ 3² + 4² = 9 + 16 = 25 = 5².",
+    "lessonHref": "/lekcja/pp2026-sp-8-matematyka/pitagoras-skad-ten-wzor",
+    "lessonTitle": "Twierdzenie Pitagorasa: skąd się bierze a² + b² = c²?"
+  },
+  {
+    "id": "twierdzenie-talesa",
+    "term": "Twierdzenie Talesa",
+    "subjects": [
+      "matematyka"
+    ],
+    "forms": [
+      "twierdzenie Talesa",
+      "twierdzenia Talesa",
+      "twierdzeniu Talesa",
+      "twierdzeniem Talesa"
+    ],
+    "short": "Jeśli ramiona kąta przecina się dwiema prostymi równoległymi, to odcinki wyznaczone na jednym ramieniu są proporcjonalne do odpowiednich odcinków wyznaczonych na drugim ramieniu.",
+    "deep": "Kluczowy warunek to równoległość przecinających prostych – bez niej proporcja nie musi zachodzić. W praktyce najczęściej zapisuje się proporcję z dwóch trójkątów podobnych (odcinek przy wierzchołku do całego ramienia tak jak krótszy odcinek równoległy do dłuższego). Twierdzenie pozwala mierzyć wysokości niedostępnych obiektów na podstawie długości cienia.",
+    "example": "Jeśli prosta równoległa do podstawy trójkąta dzieli jedno ramię w stosunku 2 : 3, to w tym samym stosunku 2 : 3 dzieli drugie ramię.",
+    "lessonHref": "/lekcja/pp2026-lo-1-matematyka-podstawowy/twierdzenie-talesa",
+    "lessonTitle": "Twierdzenie Talesa"
+  },
+  {
+    "id": "twierdzenie-sinusow-i-cosinusow",
+    "term": "Twierdzenie sinusów i cosinusów",
+    "subjects": [
+      "matematyka",
+      "fizyka"
+    ],
+    "forms": [
+      "twierdzenie sinusów",
+      "twierdzenia sinusów",
+      "twierdzenie cosinusów",
+      "twierdzenia cosinusów"
+    ],
+    "short": "Dwa uniwersalne twierdzenia działające w dowolnym trójkącie (nie tylko prostokątnym), pozwalające obliczać brakujące boki, kąty oraz promień okręgu opisanego.",
+    "deep": "Twierdzenie cosinusów (c² = a² + b² − 2ab cos γ) to uogólnienie twierdzenia Pitagorasa – dla kąta γ = 90° wyraz cos γ znika i zostaje samo a² + b² = c². Twierdzenie sinusów mówi, że stosunek każdego boku do sinusa przeciwległego kąta jest stały i równy średnicy okręgu opisanego (2R). W fizyce twierdzenie cosinusów służy do dodawania wektorów pod dowolnym kątem.",
+    "example": "Znając dwa boki i kąt między nimi, trzeci bok oblicza się jednym podstawieniem z twierdzenia cosinusów.",
+    "lessonHref": "/lekcja/pp2026-lo-3-matematyka-rozszerzony/twierdzenie-sinusow-i-cosinusow",
+    "lessonTitle": "Twierdzenie sinusów i twierdzenie cosinusów"
+  },
+  {
+    "id": "asymptota",
+    "term": "Asymptota wykresu funkcji",
+    "subjects": [
+      "matematyka"
+    ],
+    "forms": [
+      "asymptota",
+      "asymptoty",
+      "asymptotę",
+      "asymptotą",
+      "asymptota pionowa",
+      "asymptoty pionowej",
+      "asymptota pozioma",
+      "asymptoty poziomej",
+      "asymptoty ukośne"
+    ],
+    "short": "Prosta, do której wykres funkcji zbliża się dowolnie blisko w miarę ucieczki w nieskończoność (albo w pobliżu punktu spoza dziedziny).",
+    "deep": "Asymptotę pionową (x = x₀) wykres nie może przeciąć w punkcie nieciągłości typu granica nieskończona (najczęściej tam, gdzie zeruje się mianownik, a licznik nie). Natomiast asymptotę poziomą (y = c) lub ukośną wykres funkcji jak najbardziej może przecinać dla skończonych wartości x – liczy się wyłącznie jego zachowanie dla bardzo dużych lub bardzo małych argumentów.",
+    "example": "Hiperbola f(x) = 1/x ma asymptotę pionową x = 0 oraz asymptotę poziomą y = 0.",
+    "lessonHref": "/lekcja/pp2026-lo-4-matematyka-rozszerzony/granice-funkcji-i-granice-jednostronne",
+    "lessonTitle": "Granice funkcji i granice jednostronne"
+  },
+  {
+    "id": "ciaglosc-funkcji",
+    "term": "Ciągłość funkcji i własność Darboux",
+    "subjects": [
+      "matematyka"
+    ],
+    "forms": [
+      "ciągłość funkcji",
+      "funkcja ciągła",
+      "funkcji ciągłej",
+      "własność Darboux",
+      "własności Darboux"
+    ],
+    "short": "Funkcja jest ciągła na przedziale, jeśli jej granica w każdym punkcie równa się wartości funkcji w tym punkcie – intuicyjnie jej wykres da się narysować jednym ruchem bez skoków i dziur.",
+    "deep": "Ciągłość wymaga nie tylko braku przerw, ale i zgodności wartości w punkcie z granicami z lewej i prawej strony. Własność Darboux gwarantuje, że jeśli funkcja ciągła na przedziale [a, b] przyjmuje na końcach wartości różnych znaków (np. ujemną i dodatnią), to musi gdzieś po drodze przeciąć oś x, czyli mieć co najmniej jedno miejsce zerowe.",
+    "example": "Wielomian W(x) = x³ − x − 1 jest ciągły; skoro W(1) = −1 < 0 i W(2) = 5 > 0, z własności Darboux ma pierwiastek między 1 a 2.",
+    "lessonHref": "/lekcja/pp2026-lo-4-matematyka-rozszerzony/ciaglosc-i-wlasnosc-darboux",
+    "lessonTitle": "Ciągłość funkcji i własność Darboux"
+  },
+  {
+    "id": "ekstremum-i-styczna",
+    "term": "Ekstremum lokalne i styczna do wykresu",
+    "subjects": [
+      "matematyka"
+    ],
+    "forms": [
+      "ekstremum lokalne",
+      "ekstremum lokalnego",
+      "ekstrema lokalne",
+      "ekstremów lokalnych",
+      "maksimum lokalne",
+      "minimum lokalne",
+      "styczna do wykresu",
+      "stycznej do wykresu"
+    ],
+    "short": "Styczna do wykresu w punkcie x₀ to prosta dotykająca krzywej z takim samym nachyleniem jak funkcja w tym punkcie (współczynnik kierunkowy wynosi f'(x₀)). Ekstremum lokalne to szczyt (maksimum) lub dno (minimum) w najbliższym otoczeniu punktu.",
+    "deep": "Ekstremum lokalne nie musi być największą lub najmniejszą wartością funkcji na całej dziedzinie – wystarczy, że przewyższa lub jest niższe od wszystkich bliskich sąsiadów. W gładkim ekstremum styczna jest pozioma, więc pochodna f'(x₀) = 0 i dodatkowo zmienia znak przy przejściu przez x₀ (samo zerowanie pochodnej nie wystarcza, jak w f(x) = x³).",
+    "example": "Dla paraboli f(x) = x² − 2x pochodna f'(x) = 2x − 2 zeruje się i zmienia znak z minusa na plus dla x = 1, więc tam wypada minimum lokalne.",
+    "lessonHref": "/lekcja/pp2026-lo-4-matematyka-rozszerzony/styczna-monotonicznosc-i-ekstrema-funkcji",
+    "lessonTitle": "Styczna, monotoniczność i ekstrema lokalne funkcji"
+  },
+  {
+    "id": "wektor",
+    "term": "Wektor",
+    "subjects": [
+      "matematyka",
+      "fizyka"
+    ],
+    "forms": [
+      "wektor",
+      "wektora",
+      "wektorem",
+      "wektorze",
+      "wektory",
+      "wektorów",
+      "wektorami",
+      "wielkość wektorowa",
+      "wielkości wektorowej"
+    ],
+    "short": "Wielkość opisana nie tylko liczbą (długością/wartością), ale również kierunkiem i zwrotem – na płaszczyźnie przedstawiana jako strzałka lub para współrzędnych [x, y].",
+    "deep": "Nie należy mylić wektora ze skalarem (np. masa, czas czy temperatura nie mają kierunku). Dwa wektory są równe, jeśli mają tę samą długość, kierunek (równoległą prostą) i zwrot – nie muszą zaczynać się w tym samym punkcie. W fizyce wektorami są m.in. przemieszczenie, prędkość, przyspieszenie, siła i pęd.",
+    "example": "Wektor od punktu A = (1, 2) do B = (4, 6) ma współrzędne [3, 4] i długość √(3² + 4²) = 5.",
+    "lessonHref": "/lekcja/pp2026-lo-3-matematyka-rozszerzony/wektory-na-plaszczyznie-geometrycznie-i-analitycznie",
+    "lessonTitle": "Wektory na płaszczyźnie: geometrycznie i analitycznie"
+  },
+  {
+    "id": "kontrprzyklad",
+    "term": "Kontrprzykład",
+    "subjects": [
+      "matematyka"
+    ],
+    "forms": [
+      "kontrprzykład",
+      "kontrprzykładu",
+      "kontrprzykładem",
+      "kontrprzykłady",
+      "kontrprzykładów"
+    ],
+    "short": "Jeden konkretny przykład spełniający wszystkie założenia ogólnego twierdzenia, ale przeczący jego tezie – wystarczy w zupełności, aby obalić całe twierdzenie.",
+    "deep": "W matematyce panuje asymetria między dowodem a obaleniem. Tysiąc pasujących przykładów nie udowadnia ogólnego prawa, bo może istnieć jeden wyjątek. Natomiast pojedynczy kontrprzykład definitywnie pokazuje, że ogólne zdanie „dla każdego…” jest fałszywe.",
+    "example": "Zdanie „każda liczba pierwsza jest nieparzysta” obala jeden kontrprzykład: liczba 2.",
+    "lessonHref": "/lekcja/pp2026-lo-4-matematyka-podstawowy/jak-pisac-uzasadnienia-i-dowody",
+    "lessonTitle": "Jak pisać uzasadnienia i dowody matematyczne?"
+  },
+  {
+    "id": "uklad-wspolrzednych",
+    "term": "Układ współrzędnych",
+    "subjects": [
+      "matematyka",
+      "fizyka"
+    ],
+    "forms": [
+      "układ współrzędnych",
+      "układu współrzędnych",
+      "układzie współrzędnych",
+      "układem współrzędnych",
+      "oś odciętych",
+      "oś rzędnych"
+    ],
+    "short": "Dwie prostopadłe osie liczbowe przecinające się w początku układu (0, 0): pozioma oś odciętych (x) oraz pionowa oś rzędnych (y), pozwalające opisać położenie każdego punktu płaszczyzny parą liczb.",
+    "deep": "Kolejność liczb w parze (x, y) ma znaczenie – pierwsza liczba zawsze mówi o przesunięciu w poziomie (oś x), a druga w pionie (oś y). Osie dzielą płaszczyznę na cztery ćwiartki numerowane przeciwnie do ruchu wskazówek zegara (I ćwiartka ma obie współrzędne dodatnie). Dzięki układowi współrzędnych geometrię można zamieniać w równania algebraiczne.",
+    "example": "Punkt A = (−2, 5) leży w II ćwiartce: 2 jednostki w lewo od osi y oraz 5 jednostek w górę od osi x.",
+    "lessonHref": "/lekcja/pp2026-sp-5-matematyka/uklad-wspolrzednych",
+    "lessonTitle": "Układ współrzędnych"
+  },
+  {
+    "id": "czasteczka",
+    "term": "Cząsteczka",
+    "subjects": [
+      "chemia",
+      "fizyka",
+      "biologia"
+    ],
+    "forms": [
+      "cząsteczka",
+      "cząsteczki",
+      "cząsteczkę",
+      "cząsteczką",
+      "cząsteczce",
+      "cząsteczek",
+      "cząsteczkach",
+      "cząsteczkami"
+    ],
+    "short": "Elektrycznie obojętna drobina zbudowana z co najmniej dwóch atomów połączonych trwałymi wiązaniami kowalencyjnymi.",
+    "deep": "Nie każda substancja składa się z cząsteczek. Substancje jonowe (np. sól kuchenna NaCl) i metale tworzą wielkie sieci jonów albo atomów bez wyodrębnionych osobnych cząsteczek. Cząsteczka może składać się z atomów tego samego pierwiastka (jak O₂) albo różnych pierwiastków (jak H₂O czy CO₂) – w obu przypadkach zachowuje właściwości chemiczne danej substancji.",
+    "example": "Cząsteczka wody H₂O składa się z jednego atomu tlenu i dwóch atomów wodoru połączonych wiązaniami kowalencyjnymi.",
+    "lessonHref": "/lekcja/pp2026-sp-7-chemia/atom-czasteczka-jon",
+    "lessonTitle": "Atom, cząsteczka, kation i anion – rozpoznajemy drobiny"
+  },
+  {
+    "id": "prawo-zachowania-masy",
+    "term": "Prawo zachowania masy i stałości składu",
+    "subjects": [
+      "chemia"
+    ],
+    "forms": [
+      "prawo zachowania masy",
+      "prawa zachowania masy",
+      "prawu zachowania masy",
+      "prawem zachowania masy",
+      "prawo stałości składu",
+      "prawa stałości składu"
+    ],
+    "short": "Prawo zachowania masy mówi, że w układzie zamkniętym łączna masa produktów reakcji równa się łącznej masie zużytych substratów. Prawo stałości składu mówi, że dany związek chemiczny ma zawsze ten sam stosunek masowy pierwiastków.",
+    "deep": "W zwykłych reakcjach chemicznych atomy nie powstają z niczego i nie znikają – zmienia się jedynie sposób ich połączenia. Dlatego w równaniu chemicznym liczba atomów każdego pierwiastka po obu stronach musi się zgadzać. Prawo stałości składu wyjaśnia, że czysta woda zawsze zawiera tlen i wodór w stosunku masowym 8 : 1, niezależnie od miejsca jej pochodzenia.",
+    "example": "Kiedy w zamkniętym naczyniu spali się 12 g węgla w 32 g tlenu, powstanie dokładnie 44 g dwutlenku węgla.",
+    "lessonHref": "/lekcja/pp2026-sp-8-chemia/prawo-zachowania-masy-i-stalosci-skladu",
+    "lessonTitle": "Prawo zachowania masy i prawo stałości składu"
+  },
+  {
+    "id": "mol-i-masa-molowa",
+    "term": "Mol, stała Avogadra i masa molowa",
+    "subjects": [
+      "chemia",
+      "fizyka"
+    ],
+    "forms": [
+      "mol",
+      "mola",
+      "moli",
+      "molach",
+      "molami",
+      "stała Avogadra",
+      "stałej Avogadra",
+      "masa molowa",
+      "masy molowej",
+      "masę molową",
+      "masą molową"
+    ],
+    "short": "Mol to jednostka liczności materii – jedna „paczka” zawierająca zawsze ok. 6,02 · 10²³ drobin (stała Avogadra). Masa molowa (g/mol) to masa dokładnie jednego mola danej substancji.",
+    "deep": "Mol pełni w chemii tę samą rolę co tuzin (12 sztuk) w piekarni, tylko dla niewyobrażalnie małych atomów i cząsteczek. Liczbowo masa molowa w g/mol równa się masie atomowej lub cząsteczkowej w unitach (u). Dzięki molowi chemicy mogą przeliczać niewidzialną liczbę cząsteczek na wygodną masę do odważenia na wadze.",
+    "example": "Jeden mol wody (ok. 6,02 · 10²³ cząsteczek H₂O) ma masę molową 18 g/mol, czyli mniej więcej jedną małą łyżkę stołową.",
+    "lessonHref": "/lekcja/pp2026-lo-1-chemia-podstawowy/mol-stala-avogadra-i-wzory-empiryczne",
+    "lessonTitle": "Mol, stała Avogadra i wzory empiryczne"
+  },
+  {
+    "id": "stezenie-molowe",
+    "term": "Stężenie molowe",
+    "subjects": [
+      "chemia"
+    ],
+    "forms": [
+      "stężenie molowe",
+      "stężenia molowego",
+      "stężeniu molowym",
+      "stężeniem molowym"
+    ],
+    "short": "Liczba moli substancji rozpuszczonej przypadająca na 1 dm³ (1 litr) całego roztworu (jednostka: mol/dm³).",
+    "deep": "W przeciwieństwie do stężenia procentowego (masa w 100 g roztworu), stężenie molowe operuje liczbą moli w objętości 1 dm³ roztworu – nie w 1 dm³ samego rozpuszczalnika. To ulubiona jednostka chemików podczas miareczkowania i obliczeń stechiometrycznych w roztworach, bo łatwo łączy objętość płynu z liczbą cząsteczek gotowych do reakcji.",
+    "example": "W 0,5 dm³ roztworu kwasu o stężeniu 2 mol/dm³ znajduje się dokładnie 1 mol tego kwasu.",
+    "lessonHref": "/lekcja/pp2026-lo-1-chemia-rozszerzony/stezenie-procentowe-molowe-i-rozpuszczalnosc",
+    "lessonTitle": "Stężenie procentowe, stężenie molowe i rozpuszczalność"
+  },
+  {
+    "id": "stechiometria",
+    "term": "Stechiometria",
+    "subjects": [
+      "chemia"
+    ],
+    "forms": [
+      "stechiometria",
+      "stechiometrii",
+      "stechiometrię",
+      "współczynnik stechiometryczny",
+      "współczynnika stechiometrycznego",
+      "współczynniki stechiometryczne",
+      "współczynników stechiometrycznych"
+    ],
+    "short": "Dział chemii i rachunków pozwalający obliczać dokładne ilości (mole, masy, objętości) substratów i produktów na podstawie zbilansowanego równania reakcji.",
+    "deep": "Współczynniki stechiometryczne (duże liczby przed wzorami) mówią o proporcji moli i cząsteczek biorących udział w reakcji, a nie bezpośrednio o proporcji gramów (bo różne cząsteczki mają różne masy). Jeśli jednego składnika jest mniej niż wynika z przepisu, to właśnie ten substrat ograniczający wyznacza maksymalną ilość produktu.",
+    "example": "W równaniu 2 H₂ + O₂ → 2 H₂O współczynniki oznaczają, że na 2 mole wodoru zużywa się 1 mol tlenu i powstają 2 mole wody.",
+    "lessonHref": "/lekcja/pp2026-lo-1-chemia-podstawowy/masa-atomowa-czasteczkowa-i-stechiometria",
+    "lessonTitle": "Masa atomowa, masa cząsteczkowa i stechiometria"
+  },
+  {
+    "id": "stopien-utlenienia",
+    "term": "Stopień utlenienia",
+    "subjects": [
+      "chemia"
+    ],
+    "forms": [
+      "stopień utlenienia",
+      "stopnia utlenienia",
+      "stopniem utlenienia",
+      "stopniu utlenienia",
+      "stopnie utlenienia",
+      "stopni utlenienia",
+      "stopniach utlenienia"
+    ],
+    "short": "Umowny ładunek elektryczny (zapisywany ze znakiem i cyfrą rzymską lub arabską), jaki przypadłby atomowi w związku, gdyby wszystkie wspólne elektrony wiązań przydzielić bardziej elektroujemnemu partnerowi.",
+    "deep": "Stopień utlenienia nie jest tym samym co wartościowość: wartościowość to liczba wiązań bez znaku, a stopień utlenienia ma znak (+ lub −) i pozwala śledzić przepływ elektronów w reakcjach redoks. W stanie wolnym (np. O₂, Fe) stopień utlenienia każdego atomu wynosi 0, a suma stopni utlenienia w obojętnej cząsteczce zawsze wynosi 0.",
+    "example": "W cząsteczce wody H₂O atom wodoru ma stopień utlenienia +I, a atom tlenu −II (2 · (+1) + (−2) = 0).",
+    "lessonHref": "/lekcja/pp2026-lo-1-chemia-podstawowy/jony-proste-i-stopien-utlenienia",
+    "lessonTitle": "Jony proste i stopień utlenienia"
+  },
+  {
+    "id": "reakcja-redoks",
+    "term": "Reakcja redoks (utleniacz i reduktor)",
+    "subjects": [
+      "chemia",
+      "biologia"
+    ],
+    "forms": [
+      "reakcja redoks",
+      "reakcji redoks",
+      "reakcje redoks",
+      "utleniacz",
+      "utleniacza",
+      "utleniaczem",
+      "reduktor",
+      "reduktora",
+      "reduktorem",
+      "reakcja utleniania-redukcji"
+    ],
+    "short": "Reakcja chemiczna, w której dochodzi do przekazania elektronów między drobinami – zmieniają się więc stopnie utlenienia pierwiastków. Utleniacz pobiera elektrony (i sam się redukuje), a reduktor oddaje elektrony (i sam się utlenia).",
+    "deep": "Utlenianie i redukcja zawsze zachodzą jednocześnie – żaden elektron nie znika w pustce. Często myli się nazwy: substancja będąca reduktorem ulega utlenieniu (jej stopień utlenienia rośnie), natomiast utleniacz ulega redukcji (jego stopień utlenienia maleje). Do reakcji redoks należą spalanie, rdzewienie metali, działanie baterii i oddychanie komórkowe.",
+    "example": "W reakcji 2 Mg + O₂ → 2 MgO magnez jest reduktorem (oddaje elektrony, z 0 na +II), a tlen utleniaczem (pobiera elektrony, z 0 na −II).",
+    "lessonHref": "/lekcja/pp2026-lo-1-chemia-podstawowy/bilans-elektronowy-redoks-sem-i-korozja",
+    "lessonTitle": "Bilans elektronowy, reakcje redoks, SEM i korozja"
+  },
+  {
+    "id": "konfiguracja-elektronowa",
+    "term": "Konfiguracja elektronowa i powłoka walencyjna",
+    "subjects": [
+      "chemia"
+    ],
+    "forms": [
+      "konfiguracja elektronowa",
+      "konfiguracji elektronowej",
+      "konfigurację elektronową",
+      "powłoka walencyjna",
+      "powłoki walencyjnej",
+      "powłoce walencyjnej",
+      "elektrony walencyjne",
+      "elektronów walencyjnych"
+    ],
+    "short": "Konfiguracja elektronowa to zapis rozmieszczenia wszystkich elektronów atomu na powłokach (i podpowłokach). Powłoka walencyjna to najbardziej zewnętrzna powłoka (w blokach s i p), której elektrony decydują o wiązaniach chemicznych.",
+    "deep": "To właśnie elektrony walencyjne stykają się z innymi atomami podczas reakcji chemicznych, dlatego pierwiastki leżące w tej samej grupie głównej układu okresowego mają podobną liczbę elektronów walencyjnych i zbliżone właściwości chemiczne. W zapisie podpowłokowym elektrony wypełniają kolejno orbitale od najniższej energii.",
+    "example": "Atom sodu (Z = 11) ma konfigurację 1s² 2s² 2p⁶ 3s¹, czyli 1 elektron walencyjny na trzeciej powłoce.",
+    "lessonHref": "/lekcja/pp2026-lo-1-chemia-podstawowy/sklad-powietrza-i-konfiguracje",
+    "lessonTitle": "Skład powietrza i konfiguracje elektronowe"
+  },
+  {
+    "id": "wiazanie-metaliczne",
+    "term": "Wiązanie metaliczne",
+    "subjects": [
+      "chemia",
+      "fizyka"
+    ],
+    "forms": [
+      "wiązanie metaliczne",
+      "wiązania metalicznego",
+      "wiązaniu metalicznym",
+      "wiązaniem metalicznym",
+      "wiązania metaliczne"
+    ],
+    "short": "Rodzaj wiązania w metalach i ich stopach, w którym regularnie ułożone kationy metalu otacza wspólna chmura swobodnie poruszających się elektronów walencyjnych.",
+    "deep": "Wiązanie metaliczne nie łączy konkretnej pary atomów na stałe jak wiązanie kowalencyjne – elektrony należą wspólnie do całego kryształu. Dlatego metale świetnie przewodzą prąd elektryczny i ciepło, a uderzone młotkiem warstwy kationów przesuwają się względem siebie bez rozpadania sieci (kowalność i ciągliwość).",
+    "example": "Dzięki wiązaniu metalicznemu miedziany przewód można rozciągnąć w cienki drut i przewodzi on prąd niemal bez oporu.",
+    "lessonHref": "/lekcja/pp2026-lo-1-chemia-podstawowy/wiazanie-metaliczne-i-przewodnictwo",
+    "lessonTitle": "Wiązanie metaliczne i przewodnictwo"
+  },
+  {
+    "id": "wiazanie-koordynacyjne",
+    "term": "Wiązanie koordynacyjne (donorowo-akceptorowe)",
+    "subjects": [
+      "chemia"
+    ],
+    "forms": [
+      "wiązanie koordynacyjne",
+      "wiązania koordynacyjnego",
+      "wiązaniem koordynacyjnym",
+      "wiązania koordynacyjne",
+      "wiązanie donorowo-akceptorowe",
+      "wiązania donorowo-akceptorowego"
+    ],
+    "short": "Szczególna odmiana wiązania kowalencyjnego, w której oba wspólne elektrony wiązania pochodzą od jednego atomu (donora), a drugi atom (akceptor) udostępnia pusty orbital.",
+    "deep": "Po powstaniu wiązanie koordynacyjne nie różni się już trwałością ani zachowaniem od zwykłego wiązania kowalencyjnego – różnica dotyczy wyłącznie sposobu jego utworzenia. Na wzorach zaznacza się je często strzałką od donora do akceptora. Wiązanie to wyjaśnia budowę jonu amonowego NH₄⁺, tlenku węgla(II) czy związków kompleksowych.",
+    "example": "Gdy cząsteczka NH₃ (donor z wolną parą elektronową) przyłącza jon H⁺ (akceptor z pustym orbitalem), powstaje kation NH₄⁺.",
+    "lessonHref": "/lekcja/pp2026-lo-1-chemia-rozszerzony/wiazania-chemiczne-elektroujemnosc-i-wzory-lewisa",
+    "lessonTitle": "Wiązania chemiczne, elektroujemność i wzory Lewisa"
+  },
+  {
+    "id": "hybrydyzacja-i-wiazania-sigma-pi",
+    "term": "Hybrydyzacja oraz wiązania σ i π",
+    "subjects": [
+      "chemia"
+    ],
+    "forms": [
+      "hybrydyzacja",
+      "hybrydyzacji",
+      "hybrydyzację",
+      "wiązanie σ",
+      "wiązanie π",
+      "wiązania σ",
+      "wiązania π",
+      "wiązanie sigma",
+      "wiązanie pi"
+    ],
+    "short": "Hybrydyzacja to model matematycznego wymieszania orbitali atomowych jednego atomu (np. s i p) w identyczne orbitale zhybrydyzowane. Wiązanie σ (sigma) powstaje z czołowego nakładania orbitali, a wiązanie π (pi) – z bocznego.",
+    "deep": "Wiązanie pojedyncze między dwoma atomami jest zawsze wiązaniem σ. W wiązaniu podwójnym występuje jedno σ i jedno π, a w potrójnym – jedno σ i dwa π. Słabsze wiązania π odpowiadają za wysoką reaktywność alkenów i alkinów (łatwo pękają w reakcjach addycji). Hybrydyzacja pomaga przewidzieć kształt cząsteczki: sp daje kąt 180°, sp² daje 120°, a sp³ ok. 109,5°.",
+    "example": "W cząsteczce etenu (C₂H₄) atomy węgla mają hybrydyzację sp², a między nimi działa jedno wiązanie σ i jedno słabsze wiązanie π.",
+    "lessonHref": "/lekcja/pp2026-lo-1-chemia-rozszerzony/hybrydyzacja-vsepr-i-wiazania-sigma-pi",
+    "lessonTitle": "Hybrydyzacja, model VSEPR oraz wiązania σ i π"
+  },
+  {
+    "id": "energia-aktywacji",
+    "term": "Energia aktywacji",
+    "subjects": [
+      "chemia",
+      "biologia"
+    ],
+    "forms": [
+      "energia aktywacji",
+      "energii aktywacji",
+      "energię aktywacji",
+      "energią aktywacji"
+    ],
+    "short": "Minimalna bariera energetyczna, jaką muszą pokonać zderzające się cząsteczki substratów, aby rozerwać stare wiązania i rozpocząć reakcję chemiczną.",
+    "deep": "Nawet reakcja uwalniająca ogromne ilości ciepła (jak spalanie drewna) nie zachodzi samoczynnie w temperaturze pokojowej, jeśli ma wysoką energię aktywacji – dlatego do podpalenia potrzebna jest zapałka. Katalizator przyspiesza reakcję wyłącznie dlatego, że obniża energię aktywacji (wyznacza łatwiejszą drogę); nie zmienia przy tym różnicy energii między substratami a produktami (entalpii reakcji).",
+    "example": "Nadmiar energii z zapałki pozwala cząsteczkom drewna i tlenu pokonać barierę energii aktywacji i zapoczątkować spalanie.",
+    "lessonHref": "/lekcja/pp2026-lo-1-chemia-podstawowy/szybkosc-reakcji-energia-aktywacji-i-katalizator",
+    "lessonTitle": "Szybkość reakcji, energia aktywacji i katalizator"
+  },
+  {
+    "id": "rownowaga-chemiczna-i-regula-przekory",
+    "term": "Równowaga chemiczna i reguła przekory",
+    "subjects": [
+      "chemia"
+    ],
+    "forms": [
+      "równowaga chemiczna",
+      "równowagi chemicznej",
+      "równowadze chemicznej",
+      "równowagę chemiczną",
+      "reguła przekory",
+      "reguły przekory",
+      "regułą przekory",
+      "stała równowagi",
+      "stałej równowagi"
+    ],
+    "short": "Stan reakcji odwracalnej, w którym szybkość reakcji w prawo dokładnie równa się szybkości reakcji w lewo – stężenia substancji przestają się zmieniać, choć obie reakcje cały czas biegną. Reguła przekory mówi, że układ reaguje tak, aby częściowo osłabić wprowadzoną zmianę.",
+    "deep": "Równowaga chemiczna nie oznacza równych stężeń substratów i produktów ani zatrzymania reakcji (to równowaga dynamiczna). Stała równowagi K zależy wyłącznie od temperatury – katalizator przyspiesza dojście do równowagi, ale nie przesuwa jej położenia ani nie zmienia wartości K.",
+    "example": "Gdy do układu w równowadze doda się więcej substratu, reakcja przyspieszy w stronę produktów, aby częściowo zużyć ten nadmiar.",
+    "lessonHref": "/lekcja/pp2026-lo-2-chemia-rozszerzony/rownowaga-chemiczna-stala-k-i-regula-przekory",
+    "lessonTitle": "Równowaga chemiczna, stała K i reguła przekory"
+  },
+  {
+    "id": "stopien-dysocjacji",
+    "term": "Stopień dysocjacji elektrolitycznej (α)",
+    "subjects": [
+      "chemia"
+    ],
+    "forms": [
+      "stopień dysocjacji",
+      "stopnia dysocjacji",
+      "stopniem dysocjacji",
+      "prawo rozcieńczeń Ostwalda"
+    ],
+    "short": "Stosunek liczby moli cząsteczek elektrolitu, które rozpadły się na jony, do łącznej liczby moli wprowadzonych do roztworu (wyrażany ułamkiem od 0 do 1 albo w procentach).",
+    "deep": "Stopień dysocjacji nie jest stałą własnością substancji – dla słabych elektrolitów rośnie wraz z rozcieńczaniem roztworu (opisuje to prawo rozcieńczeń Ostwalda). Mocne kwasy i zasady mają stopień dysocjacji bliski 100%, a słabe (np. kwas octowy) dysocjują w typowych stężeniach zaledwie w niewielkim ułamku.",
+    "example": "Jeśli z każdych 100 cząsteczek słabego kwasu rozpadną się na jony tylko 4 cząsteczki, to jego stopień dysocjacji wynosi 0,04 (czyli 4%).",
+    "lessonHref": "/lekcja/pp2026-lo-2-chemia-rozszerzony/dysocjacja-stopien-dysocjacji-i-prawo-ostwalda",
+    "lessonTitle": "Dysocjacja, stopień dysocjacji i prawo rozcieńczeń Ostwalda"
+  },
+  {
+    "id": "reakcja-straceniowa",
+    "term": "Reakcja strąceniowa i zapis jonowy skrócony",
+    "subjects": [
+      "chemia"
+    ],
+    "forms": [
+      "reakcja strąceniowa",
+      "reakcji strąceniowej",
+      "reakcję strąceniową",
+      "reakcje strąceniowe",
+      "równanie jonowe skrócone",
+      "równania jonowego skróconego",
+      "zapis jonowy skrócony"
+    ],
+    "short": "Reakcja zachodząca po zmieszaniu dwóch wodnych roztworów elektrolitów, w której powstaje trudno rozpuszczalny osad. Równanie jonowe skrócone pokazuje wyłącznie jony rzeczywiście tworzące ten osad.",
+    "deep": "Pozostałe jony pozostają rozpuszczone w wodzie po obu stronach równania (jony obserwatoryjne) i pomija się je w zapisie skróconym. Aby przewidzieć, czy strąci się osad, zawsze sprawdza się kombinacje powstałych par jonów w tabeli rozpuszczalności.",
+    "example": "Po zmieszaniu roztworów AgNO₃ i NaCl wytrąca się biały osad AgCl: Ag⁺ + Cl⁻ → AgCl↓.",
+    "lessonHref": "/lekcja/pp2026-lo-1-chemia-podstawowy/tabela-rozpuszczalnosci-i-stracanie",
+    "lessonTitle": "Tabela rozpuszczalności i reakcje strąceniowe"
+  },
+  {
+    "id": "reakcja-zobojetniania",
+    "term": "Reakcja zobojętniania",
+    "subjects": [
+      "chemia"
+    ],
+    "forms": [
+      "reakcja zobojętniania",
+      "reakcji zobojętniania",
+      "reakcję zobojętniania",
+      "reakcje zobojętniania"
+    ],
+    "short": "Reakcja kwasu z zasadą (wodorotlenkiem rozpuszczalnym w wodzie), w której powstają sól i woda – jej istotą w zapisie jonowym skróconym jest połączenie kationu H⁺ z anionem OH⁻.",
+    "deep": "W reakcji mocnego kwasu z mocną zasadą w równych ilościach stechiometrycznych znika zarówno odczyn kwasowy, jak i zasadowy – powstaje roztwór obojętny (pH = 7). W przypadku słabych kwasów lub zasad końcowy odczyn roztworu soli może być lekko kwasowy albo lekko zasadowy wskutek hydrolizy soli.",
+    "example": "HCl + NaOH → NaCl + H₂O, a w zapisie jonowym skróconym po prostu: H⁺ + OH⁻ → H₂O.",
+    "lessonHref": "/lekcja/pp2026-sp-8-chemia/laboratorium-reakcja-zobojetniania",
+    "lessonTitle": "Laboratorium: reakcja zobojętniania"
+  },
+  {
+    "id": "rozpuszczalnosc-i-roztwor-nasycony",
+    "term": "Rozpuszczalność i roztwór nasycony",
+    "subjects": [
+      "chemia"
+    ],
+    "forms": [
+      "rozpuszczalność",
+      "rozpuszczalności",
+      "rozpuszczalnością",
+      "krzywa rozpuszczalności",
+      "krzywej rozpuszczalności",
+      "roztwór nasycony",
+      "roztworu nasyconego",
+      "roztwór nienasycony"
+    ],
+    "short": "Rozpuszczalność to maksymalna liczba gramów substancji, jaką można rozpuścić w 100 g rozpuszczalnika (zwykle wody) w danej temperaturze. Gdy osiągnie się ten limit, otrzymuje się roztwór nasycony.",
+    "deep": "Nie należy mylić rozpuszczalności ze stężeniem procentowym: rozpuszczalność odnosi się do 100 g samej wody, a stężenie procentowe – do 100 g całego roztworu (woda + substancja). Dla większości ciał stałych rozpuszczalność rośnie ze wzrostem temperatury, natomiast dla gazów spada. W roztworze nienasyconym można jeszcze rozpuścić dodatkową porcję substancji.",
+    "example": "Jeśli rozpuszczalność soli wynosi 36 g w 100 g wody, to roztwór nasycony ma masę 136 g i stężenie ok. 26,5%.",
+    "lessonHref": "/lekcja/pp2026-sp-8-chemia/rozpuszczalnosc-i-wykresy",
+    "lessonTitle": "Rozpuszczalność i wykresy rozpuszczalności"
+  },
+  {
+    "id": "hydrat",
+    "term": "Hydrat (sól uwodniona)",
+    "subjects": [
+      "chemia"
+    ],
+    "forms": [
+      "hydrat",
+      "hydratu",
+      "hydratem",
+      "hydraty",
+      "hydratów",
+      "sól uwodniona",
+      "soli uwodnionej",
+      "sole uwodnione"
+    ],
+    "short": "Związek chemiczny (najczęściej sól), w którego sieci krystalicznej na stałe wbudowana jest ściśle określona liczba cząsteczek wody – nazywa się ją wodą krystalizacyjną.",
+    "deep": "Hydrat w temperaturze pokojowej jest zupełnie suchym ciałem stałym, a nie mokrym roztworem – cząsteczki wody są częścią jego kryształu i wlicza się je do masy molowej hydratu. Kropka we wzorze (np. · 5 H₂O) nie oznacza mnożenia matematycznego, lecz dołączenie wody w stałym stosunku molowym. Po silnym ogrzaniu woda odparowuje i zostaje sól bezwodna.",
+    "example": "Niebieski siarczan(VI) miedzi(II) pięciowodny (CuSO₄ · 5 H₂O) po ogrzaniu traci wodę krystalizacyjną i bieleje.",
+    "lessonHref": "/lekcja/pp2026-lo-1-chemia-podstawowy/krzemionka-szklo-wapien-gips-i-twardosc-wody",
+    "lessonTitle": "Krzemionka, szkło, wapień, gips i twardość wody"
+  },
+  {
+    "id": "ogniwo-galwaniczne-i-sem",
+    "term": "Ogniwo galwaniczne, szereg elektrochemiczny i SEM",
+    "subjects": [
+      "chemia",
+      "fizyka"
+    ],
+    "forms": [
+      "ogniwo galwaniczne",
+      "ogniwa galwanicznego",
+      "ogniwie galwanicznym",
+      "ogniwa galwaniczne",
+      "szereg elektrochemiczny",
+      "szeregu elektrochemicznego",
+      "siła elektromotoryczna",
+      "siły elektromotorycznej",
+      "SEM"
+    ],
+    "short": "Ogniwo galwaniczne to układ zamieniający energię samorzutnej reakcji redoks bezpośrednio na prąd elektryczny. SEM to maksymalne napięcie między jego elektrodami (katodą i anodą) w stanie bez obciążenia.",
+    "deep": "W ogniwie na anodzie (−) zachodzi utlenianie (oddawanie elektronów), a na katodzie (+) zachodzi redukcja (przyjmowanie elektronów). Szereg elektrochemiczny porządkuje metale według ich aktywności (potencjału standardowego): im niższy potencjał, tym łatwiej metal oddaje elektrony i staje się anodą. SEM ogniwa oblicza się jako różnicę potencjałów katody i anody (E_katoda − E_anoda).",
+    "example": "W ogniwie Daniella (Zn | Zn²⁺ || Cu²⁺ | Cu) cynk jest anodą (−), miedź katodą (+), a SEM wynosi ok. 1,10 V.",
+    "lessonHref": "/lekcja/pp2026-lo-1-chemia-podstawowy/bilans-elektronowy-redoks-sem-i-korozja",
+    "lessonTitle": "Bilans elektronowy, reakcje redoks, SEM i korozja"
+  },
+  {
+    "id": "pasywacja",
+    "term": "Pasywacja metalu",
+    "subjects": [
+      "chemia"
+    ],
+    "forms": [
+      "pasywacja",
+      "pasywacji",
+      "pasywację",
+      "pasywacją"
+    ],
+    "short": "Powstanie na powierzchni metalu bardzo cienkiej, szczelnej i trwałej warstewki tlenku (lub innego związku), która odcina metal w środku od otoczenia i zatrzymuje dalszą reakcję lub korozję.",
+    "deep": "Mimo że glin jest chemicznie bardzo aktywnym metalem, garnki czy ramy okienne z glinu nie rdzewieją w powietrzu właśnie dzięki samoczynnej pasywacji cienką warstwą Al₂O₃. Niektóre metale (np. żelazo, glin, chrom) ulegają pasywacji również w stężonych kwasach utleniających na zimno, choć chętnie reagują z tymi samymi kwasami po rozcieńczeniu.",
+    "example": "Stężony kwas azotowy(V) na zimno pasywuje glin i żelazo, dlatego można go przewozić w stalowych lub aluminiowych cysternach.",
+    "lessonHref": "/lekcja/pp2026-lo-1-chemia-podstawowy/pasywacja-glinu-i-reakcje-niemetali",
+    "lessonTitle": "Pasywacja glinu i reakcje niemetali"
+  },
+  {
+    "id": "adsorpcja",
+    "term": "Adsorpcja",
+    "subjects": [
+      "chemia"
+    ],
+    "forms": [
+      "adsorpcja",
+      "adsorpcji",
+      "adsorpcję",
+      "adsorpcją",
+      "sorpcja glebowa",
+      "sorpcji glebowej"
+    ],
+    "short": "Zjawisko zatrzymywania się cząsteczek gazu, cieczy lub substancji rozpuszczonych wyłącznie na powierzchni ciała stałego (adsorbenta) – bez wnikania w jego głąb.",
+    "deep": "Nie należy mylić adsorpcji (przez „d”) z absorpcją (przez „b”): gąbka chłonąca wodę do wnętrza to absorpcja, a cząsteczki przyklejające się do zewnętrznej i wewnętrznej powierzchni porów węgla aktywnego to adsorpcja. Zdolności adsorpcyjne wykorzystuje się w filtrach do wody, maskach przeciwgazowych, tabletkach na zatrucia i w glebie zatrzymującej składniki mineralne.",
+    "example": "Węgiel aktywny w filtrze dzbankowym usuwa zapachy i chlor z wody dzięki ogromnej powierzchni adsorpcyjnej.",
+    "lessonHref": "/lekcja/pp2026-lo-1-chemia-podstawowy/nawozy-mineralne-i-wlasciwosci-sorpcyjne-gleby",
+    "lessonTitle": "Nawozy mineralne i właściwości sorpcyjne gleby"
+  },
+  {
+    "id": "wzor-sumaryczny-i-strukturalny",
+    "term": "Wzór sumaryczny, półstrukturalny i strukturalny",
+    "subjects": [
+      "chemia"
+    ],
+    "forms": [
+      "wzór sumaryczny",
+      "wzoru sumarycznego",
+      "wzory sumaryczne",
+      "wzór strukturalny",
+      "wzoru strukturalnego",
+      "wzory strukturalne",
+      "wzór szkieletowy",
+      "wzoru szkieletowego",
+      "wzór półstrukturalny",
+      "wzoru półstrukturalnego"
+    ],
+    "short": "Trzy sposoby zapisu cząsteczki: wzór sumaryczny podaje tylko liczbę atomów każdego pierwiastka, półstrukturalny pokazuje grupowanie atomów w łańcuchu, a strukturalny rysuje każde pojedyncze i wielokrotne wiązanie.",
+    "deep": "W chemii organicznej sam wzór sumaryczny często nie wystarcza, ponieważ ten sam zestaw atomów może ułożyć się w różne izomery o innych właściwościach (np. C₂H₆O to etanol albo eter dimetylowy). Wzór szkieletowy to jeszcze krótszy zapis graficzny: każdy załomek i koniec linii oznacza atom węgla uzupełniony domyślnie atomami wodoru.",
+    "example": "Etanol zapisuje się sumarycznie jako C₂H₆O, a półstrukturalnie jako CH₃–CH₂–OH, co od razu pokazuje grupę hydroksylową.",
+    "lessonHref": "/lekcja/pp2026-lo-2-chemia-podstawowy/teoria-strukturalna-i-wzory-organiczne",
+    "lessonTitle": "Teoria strukturalna i wzory związków organicznych"
+  },
+  {
+    "id": "estryfikacja",
+    "term": "Reakcja estryfikacji",
+    "subjects": [
+      "chemia"
+    ],
+    "forms": [
+      "estryfikacja",
+      "estryfikacji",
+      "estryfikację",
+      "estryfikacją",
+      "reakcja estryfikacji",
+      "reakcji estryfikacji"
+    ],
+    "short": "Odwracalna reakcja kondensacji kwasu karboksylowego (lub nieorganicznego kwasu tlenowego) z alkoholem, prowadząca do powstania estru i cząsteczki wody.",
+    "deep": "Reakcja estryfikacji jest powolna i odwracalna, dlatego zwykle prowadzi się ją na gorąco w obecności stężonego kwasu siarkowego(VI), który pełni podwójną rolę: jest katalizatorem oraz wiąże powstającą wodę, przesuwając równowagę w stronę estru (zgodnie z regułą przekory). W przeciwną stronę działa hydroliza estru.",
+    "example": "Z kwasu octowego i etanolu powstaje pachnący owocowo octan etylu (etanian etylu) oraz woda.",
+    "lessonHref": "/lekcja/pp2026-lo-3-chemia-podstawowy/estry-zapachy-natury-i-reakcja-estryfikacji",
+    "lessonTitle": "Estry: zapachy natury i reakcja estryfikacji"
+  },
+  {
+    "id": "liczba-oktanowa",
+    "term": "Liczba oktanowa i spalanie stukowe",
+    "subjects": [
+      "chemia"
+    ],
+    "forms": [
+      "liczba oktanowa",
+      "liczby oktanowej",
+      "liczbę oktanową",
+      "liczbą oktanową",
+      "spalanie stukowe",
+      "spalania stukowego",
+      "spalaniem stukowym"
+    ],
+    "short": "Liczba oktanowa (LO) mierzy odporność benzyny na przedwczesny samozapłon (spalanie stukowe) w cylindrze silnika iskrowego – nie oznacza większej zawartości energii w paliwie.",
+    "deep": "Skalę porównuje się z dwoma wzorcowymi węglowodorami: nierozgałęzionemu n-heptanowi (łatwo wybucha samoczynnie) przypisano LO = 0, a rozgałęzionemu izooktanowi (odpornemu na sprężanie) przypisano LO = 100. Spalanie stukowe niszczy tłok i cylinder, ponieważ fala uderzeniowa powstaje, zanim płomień dotrze od świecy zapłonowej.",
+    "example": "Benzyna 95 zachowuje się pod względem odporności na spalanie stukowe tak samo jak mieszanina 95% obj. izooktanu i 5% obj. n-heptanu.",
+    "lessonHref": "/lekcja/pp2026-lo-3-chemia-podstawowy/paliwa-liczba-oktanowa-i-dystrybutory",
+    "lessonTitle": "LPG, benzyna, olej napędowy i biokomponenty: co kryje się za etykietą E10, B7 i liczbą oktanową?"
   }
 ]

@@ -13,25 +13,45 @@ keywords: [symbole matematyczne, zmienna, parametr, indeks dolny, przedział lic
 
 ## Dlaczego w matematyce jest tyle dziwnych znaczków?
 
-Wiele osób dochodzi do wniosku: „nie mam głowy do matmy”, choć tak naprawdę nikt nie podał im zwykłego **słownika znaków**. Kiedy patrzysz na linijkę w rodzaju $\forall x \in \mathbb{R}\setminus\{0\}: x^0 = 1$, wygląda to jak tajny szyfr.
+Skróty i symbole spotykasz codziennie: w nawigacji („5 km/h”), w tabelach arkuszy kalkulacyjnych, w kodzie programów oraz we wzorach fizyki i chemii. Kiedy jednak widzisz zapis w rodzaju $\forall x \in \mathbb{R}\setminus\{0\}: x^0 = 1$, bez słownika wygląda on jak tajny szyfr.
 
-Matematycy nie używają tych symboli po to, żeby brzmieć uczenie. Używają ich dokładnie z tego samego powodu, dla którego w wiadomościach piszemy „OK” albo „5 km/h” – **żeby zapisać długie, precyzyjne zdanie w trzech znakach zamiast w trzech linijkach**. Ta lekcja jest Twoim tłumaczem z „matematycznego” na zwykły polski. Wracaj tu zawsze, gdy w późniejszej lekcji pojawi się znak, którego nie pamiętasz.
+Matematycy nie używają tych znaków, żeby brzmieć uczenie – chcą zapisać długie, dokładne zdanie w trzech znakach zamiast w trzech linijkach. Ta lekcja jest Twoim tłumaczem z języka symboli na zwykły polski i odblokowuje swobodne czytanie definicji, wykresów oraz warunków zadań w całym liceum.
+
+```recap
+title: Zanim zaczniesz – szybka powtórka
+prompt: W przykładach korzystamy z nawiasów, kolejności działań oraz podstawowego zapisu potęg. Otwórz kartę, jeśli chcesz je odświeżyć.
+tabs:
+  - label: Nawiasy i kolejność działań
+    text: 'Nawiasy wyznaczają fragment wyrażenia, który liczymy w pierwszej kolejności. Kreska ułamkowa działa jak ukryty nawias wokół licznika i mianownika.'
+    link: /lekcja/pp2026-lo-1-matematyka-podstawowy/podstawy-nawiasy-i-kolejnosc
+    linkLabel: Otwórz lekcję o nawiasach i kolejności działań
+  - label: Potęgi i pierwiastki
+    text: 'Mała liczba **u góry** ($x^2$) to wykładnik potęgi ($x \cdot x$). W tej lekcji odróżnisz ją raz na zawsze od indeksu **u dołu** ($x_2$), który jest tylko etykietą.'
+    link: /lekcja/pp2026-lo-1-matematyka-podstawowy/podstawy-potegi-i-pierwiastki
+    linkLabel: Otwórz lekcję o potęgach i pierwiastkach
+```
 
 ## Po co we wzorach litery zamiast liczb?
 
-Litery w matematyce nie mają żadnego magicznego znaczenia. Każda z nich pełni po prostu jedną z trzech prostych ról:
+Litery w matematyce nie mają żadnego magicznego znaczenia. Każda pełni jedną z trzech prostych ról (zauważ przy okazji, że **funkcja** to reguła przypisująca każdej liczbie wejściowej dokładnie jeden wynik):
 
-- **Zmienna lub niewiadoma** (najczęściej końcówka alfabetu: $x, y, t$): to **puste okienko na liczbę**, dokładnie jak kwadracik `☐` w podstawówce. W funkcji $x$ może się zmieniać (np. liczba minut jazdy), a w równaniu (jak $2x + 3 = 11$) jest konkretną liczbą, którą chcemy odnaleźć.
-- **Parametr lub współczynnik** (najczęściej początek alfabetu: $a, b, c$): to **ustalona liczba opisująca konkretny przypadek**. We wzorze na koszt przejazdu $K(x) = ax + b$ literą $x$ jest zmienny czas, natomiast $a$ (cena za minutę) i $b$ (opłata startowa) są stałe dla danej firmy.
-- **Stała matematyczna lub fizyczna**: litera zarezerwowana na zawsze dla jednej, konkretnej liczby, na przykład $\pi \approx 3{,}14159$ albo prędkość światła $c$.
+- **Zmienna lub niewiadoma** (zwykle $x, y, t$): to **puste okienko na liczbę**. W funkcji $x$ może się zmieniać (np. liczba minut jazdy), a w równaniu (jak $2x + 3 = 11$) jest konkretną szukaną liczbą.
+
+- **Parametr lub współczynnik** (zwykle $a, b, c$): to **ustalona liczba opisująca konkretny przypadek** (**współczynnik** to stała liczba stojąca przy zmiennej). We wzorze $K(x) = ax + b$ zmienną jest czas $x$, a $a$ (cena za minutę) i $b$ (opłata startowa) są stałe dla danej firmy.
+
+- **Stała matematyczna lub fizyczna**: litera zarezerwowana na zawsze dla jednej konkretnej liczby, np. $\pi \approx 3{,}14159$ lub prędkość światła $c$.
 
 ## Trzy zapisy, które najczęściej wprowadzają w błąd
 
-Zanim przejdziemy do tabeli symboli, rozbrójmy trzy miejsca, w których niemal każdy choć raz się potknął:
+Zanim przejdziemy do tabeli symboli, rozbrójmy trzy miejsca, w których najłatwiej się pomylić:
 
-1. **Ukryty znak mnożenia:** między liczbą a literą, między dwiema literami albo przed nawiasem **nie pisze się kropki mnożenia**. Zapis $3x$ oznacza $3 \cdot x$, zapis $ab$ oznacza $a \cdot b$, a zapis $2(x + 1)$ oznacza $2 \cdot (x + 1)$. (Uwaga: w liczbie mieszanej $2\frac{1}{2}$ między dwójką a ułamkiem jest **dodawanie** $2 + \frac{1}{2}$, a nie mnożenie!)
-2. **Indeks dolny ($x_1, x_2, v_0$):** mała liczba **u dołu** to **etykieta** (jak numer na koszulce zawodnika), a nie potęga ani mnożenie! $x_1$ i $x_2$ to po prostu „pierwszy $x$” i „drugi $x$”, a $v_0$ to „prędkość w chwili zero (początkowa)”.
-3. **Zapis funkcji $f(x)$:** to **NIE** jest „$f$ razy $x$”! Litera $f$ jest nazwą maszyny (reguły), a w nawiasie stoi to, co do niej wrzucasz. Czytaj $f(x)$ zawsze jako: **„wartość funkcji $f$ dla liczby $x$”**. Jeśli $f(x) = 2x + 1$, to $f(5)$ oznacza: „wstaw piątkę zamiast $x$”, czyli $2 \cdot 5 + 1 = 11$.
+1. **Ukryty znak mnożenia:** między liczbą a literą, między dwiema literami albo przed nawiasem **nie pisze się kropki mnożenia**. Zapis $3x$ oznacza $3 \cdot x$, $ab$ to $a \cdot b$, a $2(x + 1)$ to $2 \cdot (x + 1)$.
+
+   Uwaga na **liczbę mieszaną** (zapis łączący całość i ułamek, np. $2\frac{1}{2}$): tam między dwójką a ułamkiem stoi ukryte **dodawanie** $2 + \frac{1}{2}$, a nie mnożenie!
+
+2. **Indeks dolny ($x_1, x_2, v_0$):** mała liczba **u dołu** to **etykieta** (jak numer na koszulce zawodnika), a nie potęga ani mnożenie. Zapisy $x_1$ i $x_2$ to „pierwszy $x$” i „drugi $x$”, a $v_0$ to prędkość początkowa (w chwili zero).
+
+3. **Zapis funkcji $f(x)$:** to **NIE** jest mnożenie „$f$ razy $x$”! Litera $f$ jest nazwą reguły, a w nawiasie stoi liczba wejściowa. Czytaj $f(x)$ jako **„wartość funkcji $f$ dla liczby $x$”**: jeśli $f(x) = 2x + 1$, to $f(5) = 2 \cdot 5 + 1 = 11$.
 
 ## Wielki słownik znaków matematycznych
 
@@ -47,14 +67,25 @@ Zanim przejdziemy do tabeli symboli, rozbrójmy trzy miejsca, w których niemal 
 
 ### 2. Strzałki i znaki logiki
 
+Znaki $\forall$ oraz $\exists$ nazywamy **kwantyfikatorami** – określają, czy zdanie dotyczy wszystkich liczb ze zbioru, czy przynajmniej jednej.
+
 | znak | jak to czytać po polsku | przykład i sens |
 |---|---|---|
 | $\Rightarrow$ | wynika z tego / jeśli lewa strona, to prawa | $x = 3 \Rightarrow x^2 = 9$ (uwaga: w drugą stronę nie musi działać, bo $x$ mogło być równe $-3$!) |
-| $\iff$ | wtedy i tylko wtedy, gdy (działa w obie strony!) | $\log_2 b = 3 \iff 2^3 = b$ (oba zapisy znaczą dokładnie to samo) |
+| $\iff$ | wtedy i tylko wtedy, gdy (**równoważność** – działa w obie strony!) | $x + 2 = 5 \iff x = 3$ (oba zapisy znaczą dokładnie to samo) |
 | $\forall$ | dla każdego / dla dowolnego (odwrócone „A” od angielskiego *All*) | $\forall x \in \mathbb{R}: x^2 \ge 0$ („kwadrat każdej liczby rzeczywistej jest nieujemny”) |
 | $\exists$ | istnieje taki, że… (odwrócone „E” od *Exists*) | $\exists x \in \mathbb{R}: x^2 = 9$ („istnieje liczba rzeczywista, której kwadrat to $9$”) |
 
 ### 3. Zbiory, liczby i przedziały
+
+**Zbiór** to po prostu kolekcja elementów spełniających jakiś warunek, a **oś liczbowa** to linia prosta, na której każdemu punktowi odpowiada dokładnie jedna liczba (rosnąca od lewej do prawej).
+
+W matematyce cztery główne zbiory liczb mają własne litery:
+
+- $\mathbb{N}$ – **liczby naturalne**, czyli liczby służące do liczenia ($0, 1, 2, 3, \dots$ lub od $1$),
+- $\mathbb{Z}$ – **liczby całkowite**, czyli naturalne oraz ich ujemne odpowiedniki (np. $-3, 0, 5$),
+- $\mathbb{Q}$ – **liczby wymierne**, czyli wszystkie liczby dające się zapisać jako ułamek zwykły dwóch liczb całkowitych (np. $\frac{3}{4}, -2, 0{,}5$),
+- $\mathbb{R}$ – **liczby rzeczywiste**, czyli wszystkie liczby na osi liczbowej (również $\sqrt{2}$ czy $\pi$).
 
 | znak | jak to czytać po polsku | przykład i sens |
 |---|---|---|
@@ -62,10 +93,9 @@ Zanim przejdziemy do tabeli symboli, rozbrójmy trzy miejsca, w których niemal 
 | $\emptyset$ | zbiór pusty (brak elementów) | równanie $x^2 = -1$ ma zbiór rozwiązań równy $\emptyset$ |
 | $\cup$ oraz $\cap$ | suma zbiorów („albo”) / część wspólna („i jednocześnie”) | $\{1, 2\} \cup \{2, 3\} = \{1, 2, 3\}$; $\{1, 2\} \cap \{2, 3\} = \{2\}$ |
 | $\setminus$ | bez / z wyłączeniem | $\mathbb{R} \setminus \{0\}$ („wszystkie liczby rzeczywiste oprócz zera”) |
-| $\mathbb{N}, \mathbb{Z}, \mathbb{Q}, \mathbb{R}$ | liczby naturalne, całkowite, wymierne, rzeczywiste | od najprostszych do największego zbioru wszystkich liczb na osi |
 | $(a; b)$ | **przedział otwarty** – bez krańców $a$ i $b$ | $x \in (2; 5)$ znaczy $2 < x < 5$ (ani $2$, ani $5$ nie wchodzą) |
 | $\langle a; b \rangle$ | **przedział domknięty** – razem z krańcami $a$ i $b$ | $x \in \langle 2; 5 \rangle$ znaczy $2 \le x \le 5$ (obie granice wchodzą; bywa też zapis $[2; 5]$) |
-| $+\infty$, $-\infty$ | plus nieskończoność, minus nieskończoność | przedział bez końca w prawo lub w lewo; przy nieskończoności nawias jest **zawsze okrągły**, np. $\langle 3; +\infty)$ |
+| $+\infty$, $-\infty$ | plus nieskończoność, minus nieskończoność | przedział bez końca w prawo lub w lewo (**półprosta**); przy nieskończoności nawias jest **zawsze okrągły**, np. $\langle 3; +\infty)$ |
 
 Przedziały najłatwiej zrozumieć na osi. Pełna kropka oznacza „razem z tą liczbą”, pusta – „bez niej”.
 
@@ -134,7 +164,7 @@ parts:
 | znak | nazwa | co naprawdę robi | przykład |
 |---|---|---|---|
 | $\lvert x \rvert$ | **wartość bezwzględna** | mierzy **odległość liczby od zera** na osi liczbowej (odległość nigdy nie jest ujemna!) | $\lvert -7 \rvert = 7$ oraz $\lvert 7 \rvert = 7$ |
-| $\Delta$ | **delta** (grecka litera) | w fizyce oznacza **zmianę** (wartość końcowa minus początkowa); w równaniu kwadratowym oznacza wyróżnik $b^2 - 4ac$ | $\Delta t = t_2 - t_1$ (upływ czasu) |
+| $\Delta$ | **delta** (grecka litera) | w fizyce oznacza **zmianę** (wartość końcowa minus początkowa); w równaniu kwadratowym to **wyróżnik** $b^2 - 4ac$, po którego znaku poznajemy liczbę rozwiązań | $\Delta t = t_2 - t_1$ (upływ czasu) |
 | $\Sigma$ | **sigma** (suma) | każe dodać do siebie kolejne wyrazy według podanego przepisu | zapis skracający długie dodawanie wielu składników |
 
 ## Przetłumacz „straszny” wzór na zwykłe zdanie
@@ -149,13 +179,13 @@ steps:
     text: 'Czytamy kawałek po kawałku: „**Dla każdego** ($\forall$) $x$ **należącego do** ($\in$) **liczb rzeczywistych** ($\mathbb{R}$) **oprócz** ($\setminus$) **zera** ($\{0\}$), $x$ do potęgi zerowej równa się $1$”. Czyli po prostu: każda niezerowa liczba do potęgi zerowej daje $1$.'
   - icon: 2️⃣
     title: '$x \in \langle -2; 5) \iff -2 \le x < 5$'
-    text: '„Liczba $x$ leży w przedziale **od $-2$ włącznie** (ostry nawias) **do $5$ bez piątki** (okrągły nawias) **dokładnie wtedy, gdy** ($\iff$) jest większa lub równa $-2$ i jednocześnie ostro mniejsza od $5$”.'
+    text: '„Liczba $x$ leży w przedziale **od $-2$ włącznie** (ostry nawias) **do $5$ bez piątki** (okrągły nawias) **dokładnie wtedy, gdy** ($\iff$) jest większa lub równa $-2$ i jednocześnie **ostro mniejsza** od $5$ (czyli mniejsza, ale nie równa $5$)”.'
   - icon: 3️⃣
     title: '$D = \mathbb{R} \setminus \{3\}$'
-    text: '„Dziedziną funkcji są wszystkie liczby rzeczywiste **oprócz trójki**” (na przykład dlatego, że w mianowniku ułamka stoi $x - 3$, a przez zero nie wolno dzielić).'
+    text: '„**Dziedziną** funkcji (zbiorem wszystkich dozwolonych liczb wejściowych $x$) są wszystkie liczby rzeczywiste **oprócz trójki**” – na przykład dlatego, że w mianowniku ułamka stoi $x - 3$, a przez zero nie wolno dzielić.'
   - icon: 4️⃣
     title: '$f(x) > 0 \quad \text{dla} \quad x \in (3; +\infty)$'
-    text: '„Wynik funkcji $f$ jest **dodatni** (na wykresie linia biegnie nad osią $x$) dla wszystkich argumentów $x$ **większych od $3$**”.'
+    text: '„Wynik funkcji $f$ jest **dodatni** (na wykresie linia biegnie nad osią $x$) dla wszystkich **argumentów** (liczb wejściowych) $x$ **większych od $3$**”.'
 done: To wcale nie jest szyfr!
 ```
 
@@ -256,5 +286,6 @@ questions:
 
 - **Litery we wzorach** to zwykłe etykiety: zmienne ($x, y$) rezerwują miejsce na liczby, parametry ($a, b$) opisują konkretny przypadek, a indeksy dolne ($x_1, v_0$) numerują wielkości – nigdy nie są potęgami.
 - Zapis **$f(x)$** czytaj jako „wynik funkcji $f$ dla liczby $x$”, a nie mnożenie.
+
 - Każdy „dziwny znak” ($\neq, \le, \in, \iff, \Rightarrow, \forall, \exists, \lvert x \rvert, \langle a; b)$) to po prostu skrót jednego krótkiego zwrotu po polsku.
-- Możesz teraz spokojnie przejść do właściwych tematów klasy I: [Potęgi i pierwiastki](/lekcja/pp2026-lo-1-matematyka-podstawowy/potegi-i-pierwiastki), [Logarytm](/lekcja/pp2026-lo-1-matematyka-podstawowy/logarytm) lub [Funkcja i jej wykres](/lekcja/pp2026-lo-1-matematyka-podstawowy/funkcja-i-jej-wykres) – a w razie potrzeby zawsze tu wrócić!
+- Możesz teraz spokojnie przejść do tematów klasy I: [Potęgi i pierwiastki](/lekcja/pp2026-lo-1-matematyka-podstawowy/potegi-i-pierwiastki), [Logarytm](/lekcja/pp2026-lo-1-matematyka-podstawowy/logarytm) lub [Funkcja i jej wykres](/lekcja/pp2026-lo-1-matematyka-podstawowy/funkcja-i-jej-wykres) – i wracać tu zawsze, gdy pojawi się nieznany symbol.

@@ -24,9 +24,9 @@ keywords:
 
 ## Mapa algebry i analizy rozszerzonej – jak rozpoznać właściwe narzędzie?
 
-Wyobraź sobie ślusarza, który stoi przed drzwiami z pękiem dwunastu kluczy. Na sprawdzianie z jednego działu ktoś podaje właściwy klucz prosto do ręki, bo temat działu widnieje w nagłówku. Na maturze rozszerzonej nagłówków brakuje, a jedno zadanie często wymaga użycia dwóch albo trzech kluczy po kolei – na przykład najpierw trzeba obliczyć granicę ciągu, potem potraktować tę granicę jako sumę szeregu geometrycznego, a na końcu sprawdzić warunek zbieżności.
+Na sprawdzianie z jednego działu temat widnieje w nagłówku, więc od razu wiadomo, z jakich wzorów korzystać. Na maturze rozszerzonej nagłówków brakuje. Jedno zadanie często łączy dwa albo trzy działy naraz – na przykład granicę ciągu z sumą nieskończonego szeregu i sprawdzeniem warunku zbieżności.
 
-Najwięcej czasu i punktów na egzaminie nie pochłaniają trudne rachunki, lecz **wybór złej drogi na starcie**. Jeśli w zadaniu z parametrem widzisz warunek na sumę kwadratów pierwiastków $x_1^2 + x_2^2 = 8$, to bezpośrednie liczenie pierwiastków z wzoru z pierwiastkiem z wyróżnika $\Delta$ prowadzi do plątaniny ułamków, podczas gdy wzory Viète'a rozwiązują problem w czterech przejrzystych wierszach. Zanim przejdziesz do przykładów, spójrz na mapę czterech głównych bloków pierwszej części powtórki.
+Najwięcej czasu i punktów na egzaminie odbiera **zły wybór narzędzia na starcie**. Jeśli zadanie pyta o sumę kwadratów pierwiastków $x_1^2 + x_2^2 = 8$, liczenie pierwiastków ze wzoru z $\sqrt{\Delta}$ plącze rachunki, podczas gdy wzory Viète'a rozwiązują problem w czterech wierszach. Ta powtórka porządkuje sygnały w treści zadania, żeby pierwszy krok był zawsze pewny.
 
 | Blok tematyczny | Sygnał w treści zadania | Główne narzędzie | Typowa pułapka maturalna |
 |---|---|---|---|
@@ -52,7 +52,7 @@ tabs:
     link: /lekcja/pp2026-lo-2-matematyka-podstawowy/rownania-wymierne-i-dziedzina
     linkLabel: 'Wróć do równań wymiernych i dziedziny'
   - label: 'Jak to się łączy z dzisiejszą powtórką?'
-    text: 'Na poziomie rozszerzonym prawa działań na logarytmach uzupełniamy o wzór na zamianę podstawy, rozwiązywanie nierówności kwadratowych staje się narzędziem do badania wyróżnika $\Delta(m)$ w zadaniach z parametrem, a dziedzina wyrażenia wymiernego chroni nas przed zgubieniem lub dodaniem fałszywych punktów w nierównościach wymiernych i granicach funkcji.'
+    text: 'Na poziomie rozszerzonym prawa logarytmów uzupełniamy o zamianę podstawy, a nierówności kwadratowe badają wyróżnik $\Delta(m)$ w zadaniach z parametrem. Z kolei dziedzina wyrażenia wymiernego chroni przed fałszywymi punktami w nierównościach i granicach.'
 ```
 
 ```recap
@@ -73,20 +73,22 @@ tabs:
 
 ## Blok 1: Reszty z dzielenia, zamiana podstawy logarytmu i wzory na sześciany
 
-Zacznijmy od trzech narzędzi algebraicznych, które otwierają trudniejsze dowody i obliczenia. Po pierwsze, **dzielenie z resztą liczb całkowitych** pozwala podzielić cały nieskończony zbiór liczb całkowitych na skończoną liczbę klas. Jeśli dzielimy liczbę całkowitą $n$ przez $3$, to jedynymi możliwymi resztami są $0$, $1$ oraz $2$ – na przykład $14 = 3 \cdot 4 + 2$ ma resztę $2$, a każda liczba o reszcie $2$ przy dzieleniu przez $3$ ma postać $n = 3k + 2$ dla pewnej liczby całkowitej $k \in \mathbb{Z}$.
+Zacznijmy od trzech narzędzi algebraicznych, które otwierają trudniejsze dowody i obliczenia. Po pierwsze, **dzielenie z resztą liczb całkowitych** dzieli nieskończony zbiór liczb całkowitych na skończoną liczbę klas. Przy dzieleniu przez $3$ możliwe reszty to tylko $0$, $1$ albo $2$. Liczba o reszcie $2$ (jak $14 = 3 \cdot 4 + 2$) ma zawsze postać $n = 3k + 2$ dla pewnej liczby całkowitej $k \in \mathbb{Z}$.
 
-Po drugie, **wzory skróconego mnożenia trzeciego stopnia** pozwalają zarówno rozwijać sześciany dwumianów, jak i rozkładać sumę lub różnicę sześcianów na czynniki. Sprawdź ich działanie na małych liczbach, zanim użyjesz liter: $3^3 - 2^3 = 27 - 8 = 19$, a z drugiej strony $(3 - 2)(3^2 + 3 \cdot 2 + 2^2) = 1 \cdot (9 + 6 + 4) = 19$. Zwróć uwagę, dlaczego w nawiasie $(a^2 + ab + b^2)$ stoi iloczyn $ab$, a **nie** $2ab$: przy wymnażaniu $(a - b)(a^2 + ab + b^2)$ wyrazy $a^2 b$ i $-a^2 b$ oraz $ab^2$ i $-ab^2$ muszą się dokładnie wyzerować.
+Po drugie, **wzory skróconego mnożenia trzeciego stopnia** rozwijają sześciany dwumianów oraz rozkładają sumę i różnicę sześcianów na czynniki. Sprawdź je na małych liczbach: $3^3 - 2^3 = 19$ oraz $(3 - 2)(3^2 + 3 \cdot 2 + 2^2) = 1 \cdot 19 = 19$. W nawiasie stoi iloczyn $ab$, a **nie** $2ab$, bo podczas wymnażania wyrazy mieszane muszą się znieść.
 
-Po trzecie, **wzór na zamianę podstawy logarytmu** rozwiązuje ograniczenie podstawowych praw działań, które wymagają identycznej podstawy. Jak obliczyć $\log_4 8$, skoro $8$ nie jest całkowitą potęgą liczby $4$? Obie liczby ($4 = 2^2$ oraz $8 = 2^3$) są natomiast potęgami liczby $2$, więc mierzymy obie wspólną jednostką o podstawie $2$: $\log_4 8 = \frac{\log_2 8}{\log_2 4}$, czyli $\frac{3}{2}$.
+Po trzecie, **wzór na zamianę podstawy logarytmu** pomaga, gdy logarytmy mają różne podstawy. Jak obliczyć $\log_4 8$, skoro $8$ nie jest całkowitą potęgą liczby $4$? Obie liczby są potęgami dwójki ($4 = 2^2$ i $8 = 2^3$), więc przechodzimy na wspólną podstawę $2$: $\log_4 8 = \frac{\log_2 8}{\log_2 4} = \frac{3}{2}$.
 
 ```callout
 kind: zapamietaj
 title: 'Niezbędnik Bloku 1: trzy grupy wzorów bez potknięć w znakach'
 text: |
   - **Sześciany dwumianu:** $(a + b)^3 = a^3 + 3a^2 b + 3ab^2 + b^3$ oraz $(a - b)^3 = a^3 - 3a^2 b + 3ab^2 - b^3$.
-  - **Różnica i suma sześcianów:** $a^3 - b^3 = (a - b)(a^2 + ab + b^2)$ oraz $a^3 + b^3 = (a + b)(a^2 - ab + b^2)$. Dla $b \neq 0$ trójmiany $a^2 \pm ab + b^2$ nie rozkładają się dalej nad $\mathbb{R}$, ponieważ ich wyróżnik względem zmiennej $a$ wynosi $\Delta = b^2 - 4b^2 = -3b^2 < 0$ (natomiast dla $b = 0$ trójmiany te redukują się do $a^2$).
+  - **Różnica i suma sześcianów:** $a^3 - b^3 = (a - b)(a^2 + ab + b^2)$ oraz $a^3 + b^3 = (a + b)(a^2 - ab + b^2)$. Dla $b \neq 0$ trójmiany $a^2 \pm ab + b^2$ nie rozkładają się dalej nad $\mathbb{R}$, ponieważ ich wyróżnik wynosi $\Delta = -3b^2 < 0$.
   - **Zamiana podstawy logarytmu:** dla $a, b, c > 0$ oraz $a \neq 1$, $c \neq 1$ zachodzi $\log_a b = \frac{\log_c b}{\log_c a}$.
 ```
+
+Reszty z dzielenia przez $9$ najłatwiej zobaczyć na **zegarze modularnym** – tarczy z liczbami od $0$ do $8$, na której po przekroczeniu wielokrotności dziewiątki wracamy na początek. Sprawdź na nim sześciany liczb postaci $3k + 2$.
 
 ```scene
 model: matematyka/reszty-zegar-modularny
@@ -170,9 +172,11 @@ result: 'Wartość wyrażenia logarytmicznego to $a = 4$. Skoro $k$ jest liczbą
 
 ## Blok 2: Równania z parametrem, wzory Viète'a, twierdzenie Bézouta i nierówności
 
-W równaniach kwadratowych z parametrem najgroźniejszy błąd polega na mechanicznym podstawieniu wzorów Viète'a bez sprawdzenia, czy pierwiastki rzeczywiste w ogóle istnieją. Przekonaj się na prostym przykładzie: w równaniu $x^2 + 1 = 0$ iloraz $\frac{c}{a} = \frac{1}{1} = 1$ jest dodatni, a mimo to równanie nie ma **żadnych** pierwiastków rzeczywistych, ponieważ jego wyróżnik wynosi $\Delta = 0^2 - 4 \cdot 1 \cdot 1 = -4 < 0$. Wzory Viète'a opisują relacje między pierwiastkami rzeczywistymi dopiero po zagwarantowaniu odpowiedniego znaku wyróżnika $\Delta$.
+W równaniach z **parametrem** (dodatkową literą, np. $m$, traktowaną jak znana stała) pytamy, dla jakich wartości parametru równanie spełnia dany warunek. **Wzory Viète'a** ($x_1 + x_2 = -\frac{b}{a}$ oraz $x_1 x_2 = \frac{c}{a}$) łączą pierwiastki trójmianu ze współczynnikami bez wyliczania samych pierwiastków – ale wolno je stosować dopiero po sprawdzeniu, że pierwiastki rzeczywiste istnieją. W równaniu $x^2 + 1 = 0$ iloraz $\frac{c}{a} = 1$ jest dodatni, choć wyróżnik $\Delta = -4 < 0$ oznacza brak pierwiastków rzeczywistych.
 
-Podobna dyscyplina obowiązuje w pracy z wielomianami i nierównościami wymiernymi. **Twierdzenie o reszcie** mówi, że reszta z dzielenia wielomianu $W(x)$ przez dwumian $x - a$ jest dokładnie równa wartości $W(a)$, zaś **twierdzenie Bézouta** jest jego szczególnym przypadkiem: dwumian $x - a$ dzieli wielomian $W(x)$ bez reszty wtedy i tylko wtedy, gdy $W(a) = 0$. Z kolei w nierówności wymiernej $\frac{P(x)}{Q(x)} \le 0$ **nie wolno** mnożyć obu stron przez mianownik $Q(x)$, bo dla części argumentów $Q(x)$ jest dodatni, a dla części ujemny (co odwraca znak nierówności). Zamiast tego wyznaczamy dziedzinę $Q(x) \neq 0$ i korzystamy z faktu, że w dziedzinie $Q(x) \neq 0$ iloraz $\frac{P(x)}{Q(x)}$ ma zawsze taki sam znak jak iloczyn $P(x) \cdot Q(x)$.
+Podobna dyscyplina obowiązuje w pracy z wielomianami. **Twierdzenie o reszcie** mówi, że reszta z dzielenia wielomianu $W(x)$ przez dwumian $x - a$ wynosi dokładnie $W(a)$. Jego szczególnym przypadkiem jest **twierdzenie Bézouta**: dwumian $x - a$ dzieli $W(x)$ bez reszty wtedy i tylko wtedy, gdy $W(a) = 0$.
+
+W **nierówności wymiernej** $\frac{P(x)}{Q(x)} \le 0$ (nierówności z niewiadomą w mianowniku) nie wolno mnożyć obu stron przez $Q(x)$, bo jego znak zależy od $x$ i może odwracać zwrot nierówności. Zamiast tego wyznaczamy dziedzinę $Q(x) \neq 0$ i zamieniamy znak ilorazu $\frac{P(x)}{Q(x)}$ na równoważny znak iloczynu $P(x) \cdot Q(x)$.
 
 ```callout
 kind: uwaga
@@ -289,7 +293,11 @@ parts:
 
 ## Blok 3: Monotoniczność ciągów, granice ciągów i funkcji oraz szereg geometryczny
 
-Przejdźmy do procesów nieskończonych. W analizie ciągów pamiętaj o dwóch podstawowych granicach, które budują niemal wszystkie zadania maturalne: $\lim_{n \to \infty} \frac{1}{n} = 0$ oraz $\lim_{n \to \infty} \sqrt[n]{a} = 1$ dla każdej stałej dodatniej $a > 0$. Dlaczego $\sqrt[n]{5}$ dąży do $1$, a nie do $0$? Sprawdź liczbowo: $\sqrt[10]{5} \approx 1{,}17$, $\sqrt[100]{5} \approx 1{,}016$, a dla coraz większego stopnia pierwiastka liczba ta zbiega od góry do jedynki, nigdy nie spadając poniżej $1$.
+W analizie ciągów **monotoniczność ciągu** sprawdzamy przez znak różnicy $a_{n+1} - a_n$: gdy jest dodatnia, ciąg rośnie, a gdy ujemna – maleje. Dwie podstawowe granice to $\lim_{n \to \infty} \frac{1}{n} = 0$ oraz $\lim_{n \to \infty} \sqrt[n]{a} = 1$ dla każdej stałej $a > 0$. Pierwiastek $\sqrt[n]{5}$ dąży do $1$ (nie do $0$): $\sqrt[10]{5} \approx 1{,}17$, $\sqrt[100]{5} \approx 1{,}016$.
+
+**Szereg geometryczny** $\sum_{n=1}^{\infty} a_1 q^{n-1}$ to nieskończona suma wyrazów ciągu geometrycznego, a **sumy częściowe** $S_n$ to sumy jego pierwszych $n$ składników. Wyobraź sobie marsz ku ścianie oddalonej o $2\ \text{m}$: robisz krok $1\ \text{m}$, potem $\frac{1}{2}\ \text{m}$, potem $\frac{1}{4}\ \text{m}$. Gdy $\lvert q \rvert < 1$, szereg jest **zbieżny** (sumy częściowe zbliżają się do skończonej granicy $S = \frac{a_1}{1 - q}$).
+
+Gdy $\lvert q \rvert \ge 1$ i $a_1 \neq 0$, szereg jest **rozbieżny** – jego sumy nie dążą do żadnej liczby. Podstawienie $q = 2$ do wzoru $\frac{1}{1 - q}$ dla sumy $1 + 2 + 4 + \dots$ dałoby absurdalne $-1$. Dlatego dla $a_1 \neq 0$ warunek $\lvert q \rvert < 1$ jest obowiązkową częścią rozwiązania (dla $a_1 = 0$ wszystkie wyrazy wynoszą $0$, więc $S = 0$). Sprawdź to na scenie.
 
 ```scene
 model: matematyka/szereg-geometryczny-kwadrat
@@ -336,11 +344,9 @@ parts:
     text: 'Przedział zbieżności $(-1;\; 1)$; trójkąt pokazuje bieżące $q$.'
 ```
 
-Przy **szeregu geometrycznym** $\sum_{n=1}^{\infty} a_1 q^{n-1}$ wyobraź sobie marsz ku ścianie oddalonej o $2\ \text{m}$: najpierw robisz krok długości $1\ \text{m}$, potem $\frac{1}{2}\ \text{m}$, potem $\frac{1}{4}\ \text{m}$ – suma nieskończenie wielu dodatnich kroków jest skończona i równa $2\ \text{m}$, bo iloraz $q = \frac{1}{2}$ spełnia $\lvert q \rvert < 1$. Jeśli jednak ktoś użyje wzoru $S = \frac{a_1}{1 - q}$ dla szeregu $1 + 2 + 4 + 8 + \dots$ ($q = 2$), otrzyma absurdalny wynik $\frac{1}{1 - 2} = -1$ dla sumy samych liczb dodatnich! Stąd żelazna zasada: **dla $a_1 \neq 0$ warunek $\lvert q \rvert < 1$ jest częścią rozwiązania, nie ozdobą** (natomiast dla $a_1 = 0$ wszystkie wyrazy są równe zero i suma wynosi $0$).
-
-W **granicach funkcji** kluczowe jest rozróżnienie dwóch zachowań w punkcie wyrzuconym z dziedziny:
-- symbol nieoznaczony $\left[\frac{0}{0}\right]$ oznacza wspólny czynnik $(x - x_0)$ w liczniku i mianowniku, który po rozkładzie na czynniki skraca się w sąsiedztwie punktu $x_0$ i daje skończoną granicę;
-- symbol $\left[\frac{c}{0}\right]$ dla $c \neq 0$ wymaga obliczenia **granic jednostronnych** ($x \to x_0^-$ oraz $x \to x_0^+$), aby ustalić, czy mianownik dąży do zera przez wartości ujemne ($0^-$), czy dodatnie ($0^+$).
+W **granicach funkcji** w punkcie wyrzuconym z dziedziny rozróżniamy dwie sytuacje:
+- **Symbol nieoznaczony $\left[\frac{0}{0}\right]$** oznacza wspólny czynnik $(x - x_0)$ w liczniku i mianowniku. Po rozkładzie skracamy go w sąsiedztwie $x_0$ i dostajemy skończoną granicę („dziurę” w wykresie).
+- **Symbol $\left[\frac{c}{0}\right]$ dla $c \neq 0$** oznacza **asymptotę pionową** (prostą $x = x_0$, wzdłuż której wykres ucieka do nieskończoności). Liczymy wtedy osobno **granice jednostronne** ($x \to x_0^-$ oraz $x \to x_0^+$), sprawdzając znak mianownika ($0^-$ lub $0^+$).
 
 ```scene
 model: matematyka/sieczna-do-stycznej-pochodna
@@ -426,18 +432,20 @@ result: 'Granice jednostronne funkcji $g$ w punkcie $x_0 = 3$ są różne ($-\in
 
 ## Blok 4: Pochodna, reguły różniczkowania, styczna, monotoniczność i optymalizacja
 
-Pochodna łączy dwa intuicyjne obrazy: w fizyce pochodna położenia po czasie $s'(t_0)$ to **prędkość chwilowa** (granica prędkości średniej $\frac{s(t_0 + h) - s(t_0)}{h}$ przy $h \to 0$), a w geometrii pochodna $f'(x_0)$ to **współczynnik kierunkowy stycznej** do wykresu funkcji $f$ w punkcie $(x_0, f(x_0))$. Z tej interpretacji natychmiast wynika równanie stycznej:
+**Pochodna** łączy dwa intuicyjne obrazy. W fizyce pochodna drogi po czasie $s'(t_0)$ to **prędkość chwilowa**, czyli granica prędkości średniej $\frac{s(t_0 + h) - s(t_0)}{h}$ przy $h \to 0$. W geometrii pochodna $f'(x_0)$ to **współczynnik kierunkowy stycznej** do wykresu w punkcie $(x_0, f(x_0))$, co od razu daje równanie stycznej:
 
 $$
 y - f(x_0) = f'(x_0)(x - x_0)
 $$
 
-oraz sens badania monotoniczności: tam, gdzie styczna wznosi się w górę ($f'(x) > 0$), funkcja rośnie; tam, gdzie styczna opada w dół ($f'(x) < 0$), funkcja maleje. Aby sprawnie obliczać pochodne na maturze, potrzebujesz pięciu reguł:
-1. **Funkcja potęgowa o wykładniku rzeczywistym:** $(x^\alpha)' = \alpha x^{\alpha - 1}$ w odpowiedniej dziedzinie różniczkowalności (np. dla $\sqrt{x} = x^{\frac{1}{2}}$ przy $x > 0$ dostajemy $(\sqrt{x})' = \frac{1}{2\sqrt{x}}$, a dla $\frac{1}{x} = x^{-1}$ przy $x \neq 0$ dostajemy $-\frac{1}{x^2}$).
-2. **Suma i różnica:** $(f \pm g)' = f' \pm g'$ oraz stały czynnik $(c \cdot f)' = c \cdot f'$.
+Stąd wynika badanie monotoniczności: gdy $f'(x) > 0$, styczna się wznosi i funkcja rośnie; gdy $f'(x) < 0$, styczna opada i funkcja maleje. Tam, gdzie pochodna się zeruje i zmienia znak, funkcja osiąga **ekstremum** (lokalne maksimum lub minimum).
+
+Do sprawnego różniczkowania na maturze potrzebujesz pięciu reguł:
+1. **Funkcja potęgowa:** $(x^\alpha)' = \alpha x^{\alpha - 1}$ w dziedzinie różniczkowalności (np. $(\sqrt{x})' = \frac{1}{2\sqrt{x}}$ dla $x > 0$ oraz $(\frac{1}{x})' = -\frac{1}{x^2}$ dla $x \neq 0$).
+2. **Suma, różnica i stały czynnik:** $(f \pm g)' = f' \pm g'$ oraz $(c \cdot f)' = c \cdot f'$.
 3. **Iloczyn:** $(f \cdot g)' = f' \cdot g + f \cdot g'$.
 4. **Iloraz:** $\left(\frac{f}{g}\right)' = \frac{f' \cdot g - f \cdot g'}{g^2}$ dla $g(x) \neq 0$.
-5. **Funkcja złożona:** $(f(g(x)))' = f'(g(x)) \cdot g'(x)$ – nigdy nie zapominaj o pomnożeniu przez pochodną wnętrza $g'(x)$!
+5. **Funkcja złożona** (czyli funkcja wstawiona jako argument innej funkcji, np. $\sqrt{3x + 1}$): $(f(g(x)))' = f'(g(x)) \cdot g'(x)$ – zawsze mnożymy przez pochodną wnętrza $g'(x)$.
 
 ```scene
 model: matematyka/sieczna-do-stycznej-pochodna
@@ -540,7 +548,7 @@ pairs:
 
 Rozwiąż poniższe trzy zadania na kartce z pełnym zapisem założeń i wniosków (przeznacz ok. 20 minut łącznie), a następnie sprawdź każdy krok i schemat punktowania.
 
-Zanim zaczniesz zadanie 1, przypomnij sobie na wężyku, jak mianownik zmienia rozwiązanie nierówności wymiernej.
+Zanim zaczniesz zadanie 1, przypomnij sobie **metodę wężyka** – schematyczny rysunek przebiegu znaku iloczynu na osi liczbowej, gdzie krzywa przechodzi na drugą stronę osi w pierwiastkach nieparzystokrotnych. Zobacz, jak zero mianownika zmienia odpowiedź w nierówności wymiernej.
 
 ```scene
 model: matematyka/fala-wielomianu-krotnosc

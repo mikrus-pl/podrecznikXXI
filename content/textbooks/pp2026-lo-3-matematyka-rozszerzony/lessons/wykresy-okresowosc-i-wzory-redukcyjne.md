@@ -13,6 +13,12 @@ keywords: [sinusoida, cosinusoida, tangensoida, okresowość, okres podstawowy, 
 
 ## Jak ruch po okręgu zamienia się w falę na wykresie?
 
+Prąd przemienny w domowym gniazdku, drgania struny gitary, fale dźwiękowe i zmieniająca się w ciągu roku długość dnia mają jedną wspólną cechę: powtarzają się w stałych cyklach. Aby opisać takie zjawiska w fizyce, akustyce i elektronice, przenosimy funkcje trygonometryczne z pojedynczych kątów na oś liczbową jako wykresy fal.
+
+Wyobraź sobie lampkę przyczepioną do obręczy diabelskiego młyna o promieniu $1$, który obraca się przeciwnie do ruchu wskazówek zegara. Kąt obrotu $x$ mierzymy w **radianach** – czyli jako długość łuku na okręgu o promieniu $1$ (pełny obrót $360^\circ$ to $2\pi$, a pół obrotu $180^\circ$ to $\pi$). Gdy zapisujemy pionową wysokość lampki $y = \sin x$ w zależności od kąta $x$, powstaje płynna, powtarzająca się fala zwana **sinusoidą**; zapisywanie wychylenia poziomego daje **cosinusoidę**.
+
+Taki wykres otwiera zupełnie nowe możliwości: jednym spojrzeniem widzimy największe i najmniejsze wartości funkcji, a także **wszystkie** rozwiązania równań trygonometrycznych naraz. Uruchom poniższą scenę, aby zobaczyć, jak obrót punktu po okręgu rysuje falę na wykresie.
+
 ```scene
 model: matematyka/okrag-jednostkowy-i-sinusoida
 title: Z okręgu na wykres – sinusoida rysowana obrotem
@@ -69,10 +75,6 @@ parts:
     text: 'Na szerokim ekranie (na przykład w trybie pełnoekranowym) okrąg i wykres stoją obok siebie, a przerywana linia łączy punkt $P$ z punktem wykresu sinusa: obie wysokości są równe $\sin x$.'
 ```
 
-Wyobraź sobie małą lampkę przyczepioną do obręczy diabelskiego młyna o promieniu $1$. Koło obraca się ze stałą prędkością przeciwnie do ruchu wskazówek zegara, a za nim przesuwa się jednostajnie w lewo długa taśma papieru światłoczułego. Jeśli na tej taśmie zapisujemy pionową wysokość $y = \sin x$ lampki w zależności od kąta obrotu $x$ (wyrażonego w radianach), na papierze pojawia się płynna, nieskończenie powtarzająca się fala – **sinusoida**. Gdy zamiast wysokości zapisujemy poziome wychylenie lampki od środka koła, otrzymujemy **cosinusoidę**.
-
-Dotychczas funkcje trygonometryczne służyły przede wszystkim do obliczania pojedynczych liczb dla pojedynczych kątów. Przeniesienie miary kąta w radianach na oś liczbową $OX$ otwiera zupełnie nowe możliwości: możemy opisywać zjawiska cykliczne (prąd przemienny, drgania struny, długość dnia w ciągu roku), a przede wszystkim widzimy jednym spojrzeniem **wszystkie** rozwiązania równań typu $\sin x = \frac{1}{2}$ naraz.
-
 ```recap
 title: Zanim zaczniesz – przypomnij sobie własności funkcji i przesuwanie wykresów
 prompt: Wykresy funkcji trygonometrycznych łączą język własności funkcji z geometrią okręgu jednostkowego. Rozwiń potrzebną kartę.
@@ -103,7 +105,7 @@ Zacznijmy od konkretnej tabeli wartości dla kluczowych kątów osiowych od $-\f
 | $y = \cos x$ | $0$ | $1$ | $0$ | $-1$ | $0$ | $1$ |
 | $y = \operatorname{tg} x$ | nie istnieje | $0$ | nie istnieje | $0$ | nie istnieje | $0$ |
 
-Gdy zaznaczymy te punkty w układzie współrzędnych i dołożymy wartości pośrednie dla wielokrotności $\frac{\pi}{6}$ oraz $\frac{\pi}{4}$, otrzymamy charakterystyczne fale sinusa i cosinusa oraz nieskończenie wiele identycznych gałęzi tangensoidy oddzielonych asymptotami pionowymi:
+Gdy zaznaczymy te punkty w układzie współrzędnych i dołożymy wartości pośrednie dla wielokrotności $\frac{\pi}{6}$ oraz $\frac{\pi}{4}$, otrzymamy fale sinusa i cosinusa oraz wykres tangensa – **tangensoidę**. Składa się ona z nieskończenie wielu identycznych gałęzi oddzielonych **asymptotami pionowymi** (prostymi pionowymi, do których wykres zbliża się dowolnie blisko, lecz nigdy ich nie przecina, bo w tych punktach $\cos x = 0$ i tangens nie istnieje):
 
 ```text
   y = sin x (okres podstawowy T = 2*pi)
@@ -123,6 +125,16 @@ Gdy zaznaczymy te punkty w układzie współrzędnych i dołożymy wartości po�
   -1 |   : *       : *       : *
        -pi/2     pi/2     3pi/2
 ```
+
+Zanim przejdziesz do interaktywnego badania wykresów, poznaj dwie kluczowe własności widoczne na rysunku:
+
+1. **Okresowość i okres podstawowy:** **funkcja okresowa** to funkcja, której wykres składa się z jednego fragmentu powtarzanego bez końca w prawo i w lewo. Najmniejsza dodatnia szerokość tego powtarzanego fragmentu to **okres podstawowy** $T$ (dla sinusa okresem jest też $4\pi$, ale okresem podstawowym jest dopiero najmniejsze przesunięcie $2\pi$). Po pełnym obrocie $2\pi$ punkt na okręgu wraca w to samo miejsce, więc dla sinusa i cosinusa $T = 2\pi$. Natomiast po półobrocie $\pi$ punkt $(x_0, y_0)$ przechodzi w $(-x_0, -y_0)$, a iloraz $\frac{-y_0}{-x_0} = \frac{y_0}{x_0}$ nie zmienia się – dlatego dla tangensa okres podstawowy wynosi $T = \pi$.
+2. **Parzystość i nieparzystość funkcji:** **funkcja parzysta** daje ten sam wynik dla przeciwnych argumentów ($f(-x) = f(x)$), więc jej wykres jest symetryczny względem osi $OY$. **Funkcja nieparzysta** zmienia znak wyniku ($f(-x) = -f(x)$), więc jej wykres jest symetryczny względem punktu $(0, 0)$. Uwaga: funkcja może nie być ani parzysta, ani nieparzysta – nazwy pochodzą od symetrii potęg $x^2$ i $x^3$, a nie od liczb parzystych. Punkt kąta $-x$ na okręgu jest odbiciem punktu kąta $x$ w osi $OX$, ma więc tę samą współrzędną $x$ i przeciwną współrzędną $y$:
+   - $\cos(-x) = \cos x$ – cosinus jest funkcją **parzystą** (symetria względem osi $OY$),
+   - $\sin(-x) = -\sin x$ – sinus jest funkcją **nieparzystą** (symetria względem początku układu $(0, 0)$),
+   - $\operatorname{tg}(-x) = -\operatorname{tg} x$ – tangens jest funkcją **nieparzystą** (symetria względem punktu $(0, 0)$).
+
+Sprawdź teraz obie własności oraz asymptoty tangensa na połączonym rysunku okręgu i wykresu.
 
 ```scene
 model: matematyka/okrag-jednostkowy-i-sinusoida
@@ -184,14 +196,6 @@ parts:
     text: 'Wychylenie punktu $P$ w bok.'
 ```
 
-Zauważ dwie głębokie regularności wynikające wprost z geometrii okręgu jednostkowego:
-
-1. **Dlaczego funkcje trygonometryczne są okresowe i dlaczego tangens powtarza się dwa razy częściej?** Kiedy zwiększamy kąt $x$ o $2\pi$ (pełny obrót), punkt na okręgu wraca dokładnie w to samo miejsce, dlatego $\sin(x + 2\pi) = \sin x$ oraz $\cos(x + 2\pi) = \cos x$. Żaden mniejszy dodatni obrót $T \in (0, 2\pi)$ nie przywraca punktu $(x_0, y_0)$ w to samo miejsce na okręgu – na przykład po półobrocie $\pi$ punkt $(x_0, y_0)$ przechodzi w punkt przeciwny $(-x_0, -y_0)$. Dla sinusa i cosinusa znak ulega zmianie, ale dla tangensa (gdy $x_0 \neq 0$) dzieje się coś wyjątkowego: iloraz $\frac{-y_0}{-x_0}$ po skróceniu minusów równa się dokładnie $\frac{y_0}{x_0}$! Dlatego tangens powtarza swoje wartości już co pół obrotu: $\operatorname{tg}(x + \pi) = \operatorname{tg} x$.
-2. **Parzystość cosinusa i nieparzystość sinusa oraz tangensa:** porównaj kąt $x = \frac{\pi}{6}$ z kątem przeciwnym $-x = -\frac{\pi}{6}$ na okręgu jednostkowym. Punkt dla kąta $-\frac{\pi}{6}$ jest lustrzanym odbiciem punktu dla kąta $\frac{\pi}{6}$ względem osi $OX$, ma więc **taką samą** pierwszą współrzędną ($\frac{\sqrt{3}}{2}$) i **przeciwną** drugą współrzędną ($-\frac{1}{2}$). Ta sama symetria działa dla każdego kąta rzeczywistego $x$:
-   - $\cos(-x) = \cos x$ – cosinus jest funkcją **parzystą** (wykres $y = \cos x$ jest symetryczny względem osi $OY$),
-   - $\sin(-x) = -\sin x$ – sinus jest funkcją **nieparzystą** (wykres $y = \sin x$ jest symetryczny względem początku układu $(0, 0)$),
-   - $\operatorname{tg}(-x) = -\operatorname{tg} x$ – tangens jest funkcją **nieparzystą** (wykres $y = \operatorname{tg} x$ jest symetryczny względem punktu $(0, 0)$).
-
 ```callout
 kind: definicja
 title: Funkcja okresowa i okres podstawowy
@@ -221,12 +225,20 @@ Wszystkie najważniejsze własności trzech funkcji trygonometrycznych zbiera po
 ```callout
 kind: uwaga
 title: Czy funkcja y = tg x jest rosnąca w całej swojej dziedzinie?
-text: 'To klasyczna pułapka maturalna! Funkcja $y = \operatorname{tg} x$ jest rosnąca na **każdym pojedynczym przedziale** $\left(-\frac{\pi}{2} + k\pi,\; \frac{\pi}{2} + k\pi\right)$ z osobna, ale **nie jest rosnąca w całej dziedzinie**. Wystarczy konkretny kontrprzykład: argument $\frac{\pi}{4}$ jest mniejszy od argumentu $\frac{3\pi}{4}$, jednak $\operatorname{tg}\frac{\pi}{4} = 1$, podczas gdy $\operatorname{tg}\frac{3\pi}{4} = -1$. Przeskok przez asymptotę pionową $x = \frac{\pi}{2}$ niszczy monotoniczność na sumie przedziałów.'
+text: 'To klasyczna pułapka maturalna! Funkcja $y = \operatorname{tg} x$ rośnie na **każdym pojedynczym przedziale** $\left(-\frac{\pi}{2} + k\pi,\; \frac{\pi}{2} + k\pi\right)$ z osobna, ale **nie jest rosnąca w całej dziedzinie**. Wystarczy jeden **kontrprzykład** (czyli konkretny przykład liczbowy obalający ogólne zdanie): $\frac{\pi}{4} < \frac{3\pi}{4}$, lecz $\operatorname{tg}\frac{\pi}{4} = 1$, a $\operatorname{tg}\frac{3\pi}{4} = -1$. Przeskok przez asymptotę $x = \frac{\pi}{2}$ psuje **monotoniczność** (to, czy funkcja stale rośnie lub maleje) na sumie przedziałów.'
 ```
 
 ## Wzory redukcyjne bez kucia na pamięć – metoda trzech kroków
 
-W tablicach matematycznych widnieją często długie tabelki z kilkudziesięcioma **wzorami redukcyjnymi** dla kątów postaci $\frac{\pi}{2} \pm \alpha$, $\pi \pm \alpha$, $\frac{3\pi}{2} \pm \alpha$ oraz $2\pi - \alpha$. Uczenie się ich na pamięć prowadzi do ciągłych pomyłek ze znakami. Tymczasem **każdy** wzór redukcyjny wynika z prostych symetrii i obrotów punktu $P = (\cos\alpha, \sin\alpha)$ na okręgu jednostkowym.
+**Wzory redukcyjne** to reguły zamieniające funkcję trygonometryczną dużego albo złożonego kąta (np. $\frac{\pi}{2} \pm \alpha$, $\pi \pm \alpha$, $\frac{3\pi}{2} \pm \alpha$, $2\pi - \alpha$) na funkcję prostszego kąta $\alpha$. W tablicach widnieją ich dziesiątki, ale kucie na pamięć prowadzi do pomyłek ze znakami. Każdy wzór redukcyjny wynika bowiem z prostych odbić i obrotów punktu $P = (\cos\alpha, \sin\alpha)$ na okręgu jednostkowym.
+
+Sprawdź tę zamianę osi na konkretnym przykładzie. Dla kąta $\alpha = 30^\circ$ ($\frac{\pi}{6}$) punkt na okręgu to $P = \left(\frac{\sqrt{3}}{2},\; \frac{1}{2}\right)$. Obróć ramię kąta o $90^\circ$ przeciwnie do ruchu wskazówek zegara do kąta $120^\circ$ ($\frac{\pi}{2} + \frac{\pi}{6}$).
+
+W nowym położeniu dłuższy odcinek $\frac{\sqrt{3}}{2}$ stoi pionowo w górę, a krótszy odcinek $\frac{1}{2}$ leży poziomo w lewo: nowy punkt to $P' = \left(-\frac{1}{2},\; \frac{\sqrt{3}}{2}\right)$. Odczytujemy stąd od razu dwie reguły:
+- nowa wysokość $y' = \frac{\sqrt{3}}{2}$ równa się starej szerokości $\cos 30^\circ$, czyli $\sin\left(\frac{\pi}{2} + \alpha\right) = \cos\alpha$,
+- nowa szerokość $x' = -\frac{1}{2}$ równa się minus starej wysokości $-\sin 30^\circ$, czyli $\cos\left(\frac{\pi}{2} + \alpha\right) = -\sin\alpha$.
+
+Zauważ, że przy obrocie o $90^\circ$ każda funkcja przechodzi w swoją **kofunkcję** – czyli funkcję „do pary” o uzupełniającej nazwie. Dla sinusa kofunkcją jest cosinus, a dla cosinusa sinus (dla tangensa jest nią odwrotność $\frac{1}{\operatorname{tg}\alpha}$, czyli cotangens).
 
 ```recap
 title: Powiązanie wzorów redukcyjnych z symetriami w układzie współrzędnych
@@ -237,8 +249,10 @@ tabs:
     link: /lekcja/pp2026-lo-3-matematyka-podstawowy/symetrie-odleglosc-i-srodek-odcinka
     linkLabel: Wróć do symetrii w układzie współrzędnych
   - label: Jak to się łączy ze wzorami redukcyjnymi?
-    text: 'Gdy odbijasz punkt $(\cos\alpha, \sin\alpha)$ względem osi $OX$, $OY$ albo środka $(0, 0)$ (kąty $\pi \pm \alpha$, $2\pi - \alpha$), pierwsza współrzędna nadal pozostaje cosinusem, a druga sinusem – zmieniają się najwyżej znaki. Gdy natomiast obracasz ramię o $90^\circ$ lub $270^\circ$ (kąty $\frac{\pi}{2} \pm \alpha$, $\frac{3\pi}{2} \pm \alpha$), boki trójkąta prostokątnego zamieniają się miejscami (poziomy z pionowym), więc współrzędna $x$ przechodzi w $y$, czyli **cosinus zamienia się w sinus**, a **sinus w cosinus**.'
+    text: 'Gdy odbijasz punkt $(\cos\alpha, \sin\alpha)$ względem osi lub środka (kąty $\pi \pm \alpha$, $2\pi - \alpha$), zmieniają się najwyżej znaki współrzędnych – nazwa funkcji zostaje. Gdy obracasz ramię o $90^\circ$ lub $270^\circ$ (kąty $\frac{\pi}{2} \pm \alpha$, $\frac{3\pi}{2} \pm \alpha$), boki trójkąta zamieniają się miejscami. Wtedy współrzędna $x$ przechodzi w $y$, więc **cosinus zamienia się w sinus**, a **sinus w cosinus**.'
 ```
+
+Obejrzyj wszystkie odbicia i obroty punktu $P$ w poniższej scenie, aby zobaczyć na żywo, kiedy nazwa funkcji zostaje, a kiedy przechodzi w kofunkcję.
 
 ```scene
 model: matematyka/okrag-jednostkowy-i-sinusoida
@@ -306,10 +320,6 @@ parts:
     text: 'Odbicia i obroty o wielokrotność $90^\circ$ przeprowadzają go na siebie.'
 ```
 
-Sprawdź tę zamianę osi na konkretnym przykładzie liczbowym: weź kąt $\alpha = 30^\circ$ ($\frac{\pi}{6}$), któremu na okręgu jednostkowym odpowiada punkt $P = \left(\frac{\sqrt{3}}{2},\; \frac{1}{2}\right)$. Obróć ramię kąta o $90^\circ$ przeciwnie do ruchu wskazówek zegara, otrzymując kąt $90^\circ + 30^\circ = 120^\circ$ ($\frac{\pi}{2} + \frac{\pi}{6}$). W nowym położeniu dłuższy odcinek $\frac{\sqrt{3}}{2}$ stoi pionowo w górę, a krótszy odcinek $\frac{1}{2}$ kieruje się poziomo w lewo: nowy punkt to $P' = \left(-\frac{1}{2},\; \frac{\sqrt{3}}{2}\right)$. Odczytujemy stąd wprost:
-- nowa wysokość $y' = \frac{\sqrt{3}}{2}$ równa się starej szerokości $x = \cos 30^\circ$, czyli $\sin\left(\frac{\pi}{2} + \alpha\right) = \cos\alpha$,
-- nowa szerokość $x' = -\frac{1}{2}$ równa się minus starej wysokości $-y = -\sin 30^\circ$, czyli $\cos\left(\frac{\pi}{2} + \alpha\right) = -\sin\alpha$.
-
 Ten sam mechanizm działa dla wszystkich kątów odkładanych od osi układu i układa się w niezawodny trzyetapowy algorytm.
 
 ```callout
@@ -319,12 +329,12 @@ text: |
   Aby uprościć funkcję trygonometryczną kąta postaci $k \cdot \frac{\pi}{2} \pm \alpha$ (albo $k \cdot 90^\circ \pm \alpha$):
 
   1. **Uprość pełne okresy i minus przed całym kątem:** wykorzystaj okresowość ($\sin$ i $\cos$ co $2\pi$, $\operatorname{tg}$ co $\pi$) oraz parzystość cosinusa lub nieparzystość sinusa i tangensa.
-  2. **Ustal znak wyniku na podstawie ćwiartki funkcji WYJŚCIOWEJ:** traktuj roboczo kąt $\alpha$ jako kąt ostry ($\alpha \in \left(0, \frac{\pi}{2}\right)$), sprawdź, w której ćwiartce leży cały kąt $k \cdot \frac{\pi}{2} \pm \alpha$, i wpisz przed wynikiem znak, jaki ma w tej ćwiartce **funkcja stojąca po lewej stronie wzoru**.
+  2. **Ustal znak wyniku z ćwiartki funkcji WYJŚCIOWEJ:** traktuj roboczo $\alpha$ jako kąt ostry ($\alpha \in \left(0, \frac{\pi}{2}\right)$) i znajdź ćwiartkę całego kąta $k \cdot \frac{\pi}{2} \pm \alpha$. Wpisz znak, jaki ma w tej ćwiartce **funkcja po lewej stronie wzoru**.
   3. **Zdecyduj o nazwie funkcji (reguła osi):**
      - jeśli kąt odmierzamy od **osi poziomej $OX$** ($\pi \pm \alpha$, $2\pi - \alpha$, czyli $180^\circ \pm \alpha$, $360^\circ - \alpha$) – **nazwa funkcji pozostaje bez zmian** ($\sin \to \sin$, $\cos \to \cos$, $\operatorname{tg} \to \operatorname{tg}$),
-     - jeśli kąt odmierzamy od **osi pionowej $OY$** ($\frac{\pi}{2} \pm \alpha$, $\frac{3\pi}{2} \pm \alpha$, czyli $90^\circ \pm \alpha$, $270^\circ \pm \alpha$) – **nazwa funkcji zmienia się na kofunkcję**: $\sin \leftrightarrow \cos$, natomiast $\operatorname{tg}\alpha$ przechodzi w odwrotność $\frac{1}{\operatorname{tg}\alpha}$ (dla kątów, dla których $\operatorname{tg}\alpha$ istnieje oraz $\operatorname{tg}\alpha \neq 0$, czyli $\alpha \neq \frac{k\pi}{2}$ przy $k \in \mathbb{Z}$).
+     - jeśli kąt odmierzamy od **osi pionowej $OY$** ($\frac{\pi}{2} \pm \alpha$, $\frac{3\pi}{2} \pm \alpha$) – **nazwa zmienia się na kofunkcję**: $\sin \leftrightarrow \cos$, a $\operatorname{tg}\alpha$ przechodzi w $\frac{1}{\operatorname{tg}\alpha}$ (gdy $\alpha \neq \frac{k\pi}{2}$ dla $k \in \mathbb{Z}$).
 
-  *Ważne:* choć w kroku 2 pomocniczo wyobrażamy sobie ostry kąt $\alpha$, gotowy wzór redukcyjny jest tożsamością prawdziwą dla **każdego** kąta rzeczywistego $\alpha$, dla którego obie strony wzoru są określone!
+  *Ważne:* choć w kroku 2 roboczo wyobrażamy sobie ostry kąt $\alpha$, gotowy wzór redukcyjny jest **tożsamością** (równością prawdziwą dla każdego dopuszczalnego kąta rzeczywistego $\alpha$, a nie tylko dla wybranych kątów)!
 ```
 
 ```callout
@@ -432,6 +442,8 @@ steps:
     text: 'Narysuj wykres $y = \sin x$ na przedziale $[0, 2\pi]$ oraz poziomą prostą $y = m$ z suwakiem $m \in [-2, 2]$. Przesuwaj prostą w górę i w dół, licząc punkty przecięcia. Przekonasz się, że równanie $\sin x = m$ w przedziale $[0, 2\pi]$ ma $0$ rozwiązań dla $\lvert m \rvert > 1$, $1$ rozwiązanie dla $m = 1$ lub $m = -1$, $2$ rozwiązania dla $m \in (-1, 0) \cup (0, 1)$ oraz aż $3$ rozwiązania ($0, \pi, 2\pi$) dla $m = 0$.'
 done: Eksperyment zakończony – wykres pokazuje strukturę problemu, a wzory redukcyjne i okresowość pozwalają wyznaczyć dokładne rozwiązania!
 ```
+
+Rozwiązanie równania trygonometrycznego postaci $\cos x = c$ oznacza znalezienie wszystkich argumentów $x$, w których fala cosinusa przecina poziomą prostą $y = c$. Ponieważ wykres powtarza się co $2\pi$, każde rozwiązanie z jednego pełnego okresu $[0, 2\pi]$ generuje nieskończoną serię rozwiązań przesuniętych o $2k\pi$ ($k \in \mathbb{Z}$). Zobacz tę podwójną perspektywę (na okręgu i na wykresie) poniżej.
 
 ```scene
 model: matematyka/okrag-jednostkowy-i-sinusoida
@@ -667,7 +679,7 @@ questions:
         feedback: 'Po dodaniu $\pi$ wartość cosinusa zmienia znak ($\cos(x + \pi) = -\cos x$), więc okresem podstawowym jest $2\pi$.'
       - text: 'Funkcja $y = \cos x$ jest parzysta, ma okres podstawowy $2\pi$, a jej miejscami zerowymi są liczby $x = \frac{\pi}{2} + k\pi$ ($k \in \mathbb{Z}$).'
         correct: true
-    explanation: 'Wykres cosinusa jest symetryczny względem osi $OY$ ($\cos(-x) = \cos x$), powtarza się co pełny obrót $2\pi$ i przecina oś $OX$ w punktach, w których ramię końcowe leży na osi $OY$, czyli dla $x = \frac{\pi}{2} + k\pi$ ($k \in \mathbb{Z}$).'
+    explanation: 'Wykres cosinusa jest symetryczny względem osi $OY$ ($\cos(-x) = \cos x$) i powtarza się co pełny obrót $2\pi$. Przecina oś $OX$, gdy ramię końcowe leży na osi $OY$, czyli dla $x = \frac{\pi}{2} + k\pi$ ($k \in \mathbb{Z}$).'
   - question: 'Dla jakich wartości parametru $m$ równanie $\sin x = m - 2$ ma co najmniej jedno rozwiązanie rzeczywiste?'
     options:
       - text: '$m \in [-1, 1]$'
@@ -696,8 +708,8 @@ questions:
 
 ## Podsumowanie
 
-- **Wykresy i kluczowe własności:** funkcje $\sin x$ i $\cos x$ mają dziedzinę $\mathbb{R}$, zbiór wartości $[-1, 1]$ i okres podstawowy $2\pi$; funkcja $\operatorname{tg} x$ ma dziedzinę $\mathbb{R} \setminus \left\{\frac{\pi}{2} + k\pi : k \in \mathbb{Z}\right\}$, zbiór wartości $\mathbb{R}$, asymptoty pionowe w punktach wyłączonych i okres podstawowy $\pi$.
+- **Wykresy i kluczowe własności:** funkcje $\sin x$ i $\cos x$ mają dziedzinę $\mathbb{R}$, zbiór wartości $[-1, 1]$ i okres podstawowy $2\pi$. Funkcja $\operatorname{tg} x$ ma dziedzinę $\mathbb{R} \setminus \left\{\frac{\pi}{2} + k\pi : k \in \mathbb{Z}\right\}$, zbiór wartości $\mathbb{R}$, asymptoty pionowe i okres podstawowy $\pi$.
 - **Parzystość i symetria wykresów:** $\cos(-x) = \cos x$ (funkcja parzysta, symetria względem osi $OY$), natomiast $\sin(-x) = -\sin x$ oraz $\operatorname{tg}(-x) = -\operatorname{tg} x$ (funkcje nieparzyste, symetria względem punktu $(0, 0)$).
-- **Wzory redukcyjne bez kucia:** usuń pełne okresy, wyznacz znak **funkcji wyjściowej** w ćwiartce kąta (traktując pomocniczo $\alpha$ jako kąt ostry), a następnie zachowaj nazwę przy osi poziomej $OX$ ($\pi \pm \alpha$, $2\pi - \alpha$) lub zamień ją na kofunkcję przy osi pionowej $OY$ ($\frac{\pi}{2} \pm \alpha$, $\frac{3\pi}{2} \pm \alpha$).
+- **Wzory redukcyjne bez kucia:** usuń pełne okresy i wyznacz znak **funkcji wyjściowej** w ćwiartce kąta (traktując pomocniczo $\alpha$ jako kąt ostry). Następnie zachowaj nazwę przy osi poziomej $OX$ ($\pi \pm \alpha$, $2\pi - \alpha$) albo zamień ją na kofunkcję przy osi pionowej $OY$ ($\frac{\pi}{2} \pm \alpha$, $\frac{3\pi}{2} \pm \alpha$).
 - **Wykres jako mapa rozwiązań:** znalezienie wszystkich rozwiązań równania typu $\cos x = a$ w jednym okresie $[0, 2\pi]$ oraz dopisanie wielokrotności okresu $+ 2k\pi$ ($k \in \mathbb{Z}$) opisuje wszystkie rozwiązania w całym zbiorze $\mathbb{R}$.
 - **Eksploracja cyfrowa:** kalkulator graficzny pozwala błyskawicznie dostrzec przesunięcia między krzywymi, sformułować hipotezę o okresie $y = \sin(kx)$ i wskazać konkretny kontrprzykład obalający fałszywy wzór.

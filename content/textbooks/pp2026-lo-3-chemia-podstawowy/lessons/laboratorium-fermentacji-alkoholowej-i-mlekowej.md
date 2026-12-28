@@ -13,19 +13,38 @@ keywords: [fermentacja alkoholowa, fermentacja mlekowa, drożdże, bakterie mlek
 
 ## Niewidzialni chemicy w Twojej kuchni
 
-Zaczyn na pizzę lub chałkę odstawiony w ciepłe miejsce potrafi w godzinę podwoić swoją objętość, a po upieczeniu ma w środku tysiące miękkich pęcherzyków. Jeśli jednak zalejesz drożdże wrzątkiem, ciasto zostanie płaskie jak podeszwa. Tymczasem w sąsiednim słoiku świeże ogórki zalane słoną wodą nie psują się ani nie pleśnieją – po tygodniu pachną rześko, stają się przyjemnie kwaśne i mogą przetrwać w spiżarni całą zimę.
+Zaczyn na pizzę albo chałkę odstawiony w ciepłe miejsce podwaja swoją objętość w godzinę, a po upieczeniu ma w środku tysiące pęcherzyków. Jeśli jednak zalejesz drożdże wrzątkiem, ciasto zostaje płaskie. W sąsiednim słoiku świeże ogórki w słonej wodzie nie psują się – po tygodniu stają się kwaśne i mogą przetrwać w spiżarni całą zimę.
 
-Za oboma zjawiskami stoją żywe mikroorganizmy: jednokomórkowe grzyby (**drożdże**) oraz **bakterie fermentacji mlekowej**. Dziś zamienimy szkolną pracownię w małe laboratorium biotechnologiczne i zbadamy ich pracę krok po kroku!
+Za pieczenie chleba, wyrób jogurtu, kiszenie warzyw i produkcję bioetanolu odpowiadają żywe mikroorganizmy: jednokomórkowe grzyby (**drożdże**) oraz **bakterie fermentacji mlekowej**. Dziś zamienisz szkolną pracownię w małe laboratorium i sprawdzisz, jak sterować ich pracą.
 
 ## Głębokie „dlaczego?”: po co komórce fermentacja, skoro daje mniej energii?
 
-Z biologii wiesz, że komórki najchętniej czerpią energię z **oddychania tlenowego**, spalając glukozę całkowicie do $\text{CO}_2$ i $\text{H}_2\text{O}$ – z jednej cząsteczki glukozy zyskują wtedy ok. $30\text{–}32$ cząsteczki nośnika energii (ATP).
+```recap
+title: Przypomnienie – etanol, katalizatory i skala pH
+tabs:
+  - label: Etanol i alkohole
+    text: |
+      Etanol ($\text{C}_2\text{H}_5\text{OH}$) to lotna ciecz wrząca w $78^\circ\text{C}$, dobrze mieszająca się z wodą. W piekarnictwie odparowuje z ciasta w piekarniku, a w przemyśle służy jako bioetanol.
+    link: /lekcja/pp2026-lo-3-chemia-podstawowy/alkohole-w-zyciu-i-toksycznosc
+  - label: Katalizator i szybkość reakcji
+    text: |
+      Katalizator przyspiesza reakcję chemiczną, obniżając barierę energetyczną potrzebną do jej zajścia. W żywych komórkach rolę wyspecjalizowanych katalizatorów pełnią białkowe enzymy.
+    link: /lekcja/pp2026-lo-1-chemia-podstawowy/szybkosc-reakcji-energia-aktywacji-i-katalizator
+  - label: Skala pH i odczyn
+    text: |
+      Wodny roztwór o $\text{pH} < 7$ ma odczyn kwasowy. Kwas mlekowy obniża pH mleka i kiszonek do ok. $4{,}0\text{–}4{,}5$, co ścina białka mleka i hamuje bakterie gnilne.
+    link: /lekcja/pp2026-lo-1-chemia-podstawowy/skala-ph-i-odczyn-roztworow-soli
+```
 
-Ale co ma zrobić komórka, kiedy **zabraknie tlenu** – na przykład w gęstym wnętrzu ciasta, w szczelnie zamkniętej beczce z kapustą albo w mięśniach sprintera biegnącego na $400\text{ m}$? Zamiast zginąć, przełącza się na awaryjny, **beztlenowy** szlak enzymatycznego rozkładu cukrów – **fermentację**! Z jednej cząsteczki glukozy powstają wprawdzie tylko $2$ cząsteczki ATP, ale reakcja zachodzi **błyskawicznie** i bez udziału tlenu, pozwalając mikroorganizmom żyć i namnażać się tam, gdzie konkurencja tlenowa nie przetrwa.
+Z biologii wiesz, że komórki najchętniej pozyskują energię w **oddychaniu tlenowym**. Spalają wtedy glukozę z udziałem tlenu do $\text{CO}_2$ i $\text{H}_2\text{O}$, uzyskując z jednej cząsteczki glukozy ok. $30\text{–}32$ cząsteczki **ATP** (gotowego, uniwersalnego nośnika energii w komórkach).
+
+Co jednak robi komórka, gdy **zabraknie tlenu** – w gęstym wnętrzu ciasta, szczelnej beczce z kapustą albo w mięśniach sprintera? Przełącza się na awaryjny, **beztlenowy** rozkład cukrów – **fermentację**.
+
+Fermentację prowadzą **enzymy** – wyspecjalizowane białka działające jak biologiczne katalizatory, które przyspieszają reakcję, ale ulegają zniszczeniu w wysokiej temperaturze (**denaturacja enzymów**, czyli nieodwracalna utrata przestrzennego kształtu białka). Z jednej cząsteczki glukozy powstają tylko $2$ cząsteczki ATP, ale proces biegnie błyskawicznie i bez dostępu tlenu.
 
 ### Dwa najważniejsze szlaki fermentacji
 
-1. **Fermentacja alkoholowa** – prowadzona przez **drożdże** (np. *Saccharomyces cerevisiae*) w warunkach beztlenowych lub przy ograniczonym dostępie tlenu, w środowisku wodnym i temperaturze optymalnej ok. $25\text{–}38^\circ\text{C}$. Substrat to cukier prosty – **glukoza** ($\text{C}_6\text{H}_{12}\text{O}_6$; jeśli wsypiemy zwykły cukier stołowy, czyli sacharozę, enzymy drożdży najpierw rozkładają ją na cukry proste!). Produkty to **etanol** i gazowy **dwutlenek węgla**:
+1. **Fermentacja alkoholowa** – prowadzą ją **drożdże** (np. *Saccharomyces cerevisiae*) w warunkach beztlenowych, w wodzie i temperaturze optymalnej ok. $25\text{–}38^\circ\text{C}$. **Substratem** (substancją wyjściową) jest cukier prosty – **glukoza** ($\text{C}_6\text{H}_{12}\text{O}_6$). Jeśli wsypiesz zwykły cukier stołowy (**sacharozę**, złożoną z dwóch połączonych cukrów prostych), enzymy drożdży najpierw rozłożą go na cukry proste. Produkty to **etanol** i gazowy **dwutlenek węgla**:
 
 $$
 \text{C}_6\text{H}_{12}\text{O}_6 \xrightarrow{\text{enzymy drożdży}} 2\,\text{C}_2\text{H}_5\text{OH} + 2\,\text{CO}_2\uparrow
@@ -66,15 +85,15 @@ $$
 \text{CO}_2 + \text{Ca}(\text{OH})_2 \longrightarrow \text{CaCO}_3\downarrow + \text{H}_2\text{O}
 $$
 
-2. **Fermentacja mlekowa** – prowadzona w warunkach beztlenowych przez **bakterie fermentacji mlekowej** (np. z rodzaju *Lactobacillus*), w temperaturze zwykle ok. $20\text{–}42^\circ\text{C}$. Z jednej cząsteczki glukozy powstają dokładnie **dwie cząsteczki kwasu mlekowego** ($\text{CH}_3\text{CH}(\text{OH})\text{COOH}$, systematycznie kwas 2-hydroksypropanowy) – zwróć uwagę, że w tym procesie **nie wydziela się żaden gaz**:
+2. **Fermentacja mlekowa** – prowadzą ją bez dostępu tlenu **bakterie fermentacji mlekowej** (np. z rodzaju *Lactobacillus*), w temperaturze ok. $20\text{–}42^\circ\text{C}$. Z jednej cząsteczki glukozy powstają dokładnie **dwie cząsteczki kwasu mlekowego** ($\text{CH}_3\text{CH}(\text{OH})\text{COOH}$, systematycznie kwas 2-hydroksypropanowy). W tym procesie **nie wydziela się żaden gaz**:
 
 $$
 \text{C}_6\text{H}_{12}\text{O}_6 \xrightarrow{\text{enzymy bakterii}} 2\,\text{CH}_3\text{CH}(\text{OH})\text{COOH}
 $$
 
 Co kwas mlekowy robi w kuchni? Obniża pH środowiska z obojętnego do ok. $4{,}0\text{–}4{,}5$:
-- w mleku spadek pH powoduje **koagulację (ścinanie się) białka kazeiny** – mleko gęstnieje i zmienia się w jogurt, kefir lub twaróg;
-- w słoiku z ogórkami albo beczce z kapustą kwaśne środowisko (wsparte dodatkiem soli) **blokuje rozwój bakterii gnilnych i pleśni**, konserwując warzywa naturalnie bez sztucznych dodatków!
+- w mleku spadek pH wywołuje **koagulację** (łączenie się i ścinanie cząsteczek białka w gęsty skrzep) białka **kazeiny** – mleko gęstnieje i zmienia się w jogurt, kefir lub twaróg;
+- w słoiku z ogórkami albo beczce z kapustą kwaśne środowisko (wsparte dodatkiem soli) **blokuje rozwój bakterii gnilnych i pleśni**, naturalnie konserwując warzywa.
 
 ```callout
 kind: definicja
@@ -95,12 +114,12 @@ text: 'Załóż okulary ochronne i fartuch. Zachowaj szczególną ostrożność 
 Zaprojektujmy rzetelne doświadczenie według metody naukowej!
 
 - **Pytanie badawcze:** *W jaki sposób temperatura otoczenia wpływa na szybkość fermentacji alkoholowej prowadzonej przez drożdże?*
-- **Hipoteza (z uzasadnieniem):** Fermentacja przebiegnie najszybciej w temperaturze umiarkowanie ciepłej ($35^\circ\text{C}$), w niskiej ($4^\circ\text{C}$) będzie bardzo powolna, a w bardzo wysokiej ($80^\circ\text{C}$) nie zajdzie wcale – ponieważ reakcję katalizują białkowe enzymy drożdży, które w chłodzie pracują wolno, a w gorącu ulegają nieodwracalnemu zniszczeniu.
+- **Hipoteza (z uzasadnieniem):** Fermentacja przebiegnie najszybciej w umiarkowanym cieple ($35^\circ\text{C}$), w chłodzie ($4^\circ\text{C}$) zwolni, a w gorącu ($80^\circ\text{C}$) ustanie. Wynika to z właściwości białkowych enzymów drożdży, które w chłodzie pracują wolno, a w wysokiej temperaturze ulegają nieodwracalnej denaturacji.
 - **Zmienne w doświadczeniu:**
-  - **zmienna niezależna** (świadomie zmieniana): temperatura wody w kolbach ($4^\circ\text{C}$, $35^\circ\text{C}$, $80^\circ\text{C}$);
-  - **zmienna zależna** (mierzona): intensywność wydzielania $\text{CO}_2$ (obwód napompowanego balonika po $20\text{ min}$, liczba pęcherzyków gazu na minutę w wodzie wapiennej albo wskazanie cyfrowego czujnika $\text{CO}_2$);
-  - **zmienne kontrolowane** (identyczne w każdej kolbie): ta sama masa świeżych lub suchych drożdży ($2\text{ g}$), ta sama masa glukozy ($5\text{ g}$), ta sama objętość wody ($100\text{ cm}^3$), identyczne naczynia i ten sam czas obserwacji;
-  - **próba kontrolna (kolba K):** $2\text{ g}$ drożdży + $100\text{ cm}^3$ wody o temperaturze $35^\circ\text{C}$, ale **bez dodatku cukru** (sprawdza, czy balonik nie pompuje się po prostu od ciepłego powietrza albo śladowych zapasów w samych drożdżach!).
+  - **zmienna niezależna** (czynnik świadomie zmieniany przez badacza): temperatura wody w kolbach ($4^\circ\text{C}$, $35^\circ\text{C}$, $80^\circ\text{C}$);
+  - **zmienna zależna** (wynik mierzony w doświadczeniu): intensywność wydzielania $\text{CO}_2$ (obwód balonika po $20\text{ min}$, liczba pęcherzyków gazu na minutę w wodzie wapiennej albo wskazanie czujnika $\text{CO}_2$);
+  - **zmienne kontrolowane** (warunki utrzymywane jednakowo w każdej kolbie): ta sama masa drożdży ($2\text{ g}$), ta sama masa glukozy ($5\text{ g}$), ta sama objętość wody ($100\text{ cm}^3$), identyczne naczynia i ten sam czas obserwacji;
+  - **próba kontrolna (kolba K):** próbka pozbawiona badanego substratu – $2\text{ g}$ drożdży i $100\text{ cm}^3$ wody ($35^\circ\text{C}$) **bez cukru**. Pozwala wykluczyć, że balonik pompuje się od samego ogrzanego powietrza.
 
 ```text
     Zestaw A: porownanie 4 prob (baloniki)           Zestaw B: identyfikacja CO2 (woda wapienna)
@@ -199,7 +218,9 @@ done: Czas zapisać obserwacje i wyciągnąć naukowe wnioski!
 
 ### Wariant B: szybkie badanie fermentacji mlekowej
 
-Jeśli zamiast drożdży chcesz zbadać **fermentację mlekową**, wlej do dwóch czystych zlewek po $100\text{ cm}^3$ lekko podgrzanego mleka i dodaj po łyżeczce naturalnego jogurtu z żywymi kulturami bakterii. Zmierz wyjściowe pH (ok. $6{,}6$). Zlewkę A wstaw na $24\text{ h}$ do lodówki ($4^\circ\text{C}$), a zlewkę B do cieplarki lub termosu o temperaturze ok. $38\text{–}40^\circ\text{C}$. Następnego dnia zmierz ponownie pH i porównaj konsystencję: w próbce ciepłej mleko zamieni się w gęsty jogurt o **$\text{pH} \approx 4{,}4\text{–}4{,}6$** (bez wydzielania gazu!), podczas gdy próbka z lodówki pozostanie płynna i niemal nie zmieni pH.
+Jeśli zamiast drożdży chcesz zbadać **fermentację mlekową**, wlej do dwóch czystych zlewek po $100\text{ cm}^3$ lekko podgrzanego mleka i dodaj po łyżeczce naturalnego jogurtu z żywymi bakteriami. Zmierz wyjściowe pH (ok. $6{,}6$).
+
+Zlewkę A wstaw na $24\text{ h}$ do lodówki ($4^\circ\text{C}$), a zlewkę B do cieplarki lub termosu o temperaturze ok. $38\text{–}40^\circ\text{C}$. Następnego dnia porównaj konsystencję i pH obu próbek. W ciepłej zlewce mleko zamieni się w gęsty jogurt o **$\text{pH} \approx 4{,}4\text{–}4{,}6$** bez wydzielania gazu, a próbka z lodówki pozostanie płynna i niemal nie zmieni pH.
 
 ## Fermentacja wokół nas: kuchnia, zdrowie i paliwa
 

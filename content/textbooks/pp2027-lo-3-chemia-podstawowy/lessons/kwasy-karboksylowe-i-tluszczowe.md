@@ -12,17 +12,38 @@ keywords: [kwasy karboksylowe, grupa karboksylowa, kwas mrówkowy, kwas octowy, 
 
 ## Co łączy pokrzywę, ocet w czajniku, rabarbar, świecę i oliwę z oliwek?
 
-Gdy przypadkiem dotkniesz liścia pokrzywy, po sekundzie czujesz piekące swędzenie. Kiedy wlejesz do zakamienionego czajnika ocet (wodny roztwór kwasu octowego), biały nalot zaczyna syczeć i znika w oczach. Z drugiej strony biała świeca stearynowa jest całkowicie bezwonna, nie piecze skóry i nawet nie próbuje rozpuścić się w wodzie, podobnie jak łagodna, złocista oliwa z oliwek.
+Gdy przypadkiem dotkniesz liścia pokrzywy, po sekundzie czujesz piekące swędzenie. Kiedy wlejesz do zakamienionego czajnika ocet (wodny roztwór kwasu octowego), biały nalot syczy i znika. Z drugiej strony biała świeca stearynowa jest bezwonna, nie piecze skóry i nie rozpuszcza się w wodzie – podobnie jak łagodna oliwa z oliwek.
 
-Zaskakujące jest to, że wszystkie te substancje należą do tej samej rodziny chemicznej – **kwasów karboksylowych** – i mają dokładnie tę samą grupę funkcyjną: **$-\text{COOH}$**. Zbadajmy, co dzieje się wewnątrz tej małej grupy atomów i dlaczego dodanie kilkunastu atomów węgla zmienia żrącą, ostrą ciecz w łagodny wosk albo olej!
+Wszystkie te substancje należą do jednej rodziny chemicznej – **kwasów karboksylowych**. Łączy je ta sama **grupa funkcyjna** (stały fragment atomów dołączony do łańcucha węglowego, nadający cząsteczce jej główne właściwości), czyli **grupa karboksylowa ($-\text{COOH}$)**.
+
+Sprawdźmy, co dzieje się wewnątrz tej małej grupy atomów i dlaczego wydłużenie łańcucha węglowego zamienia ostrą, żrącą ciecz w łagodny wosk albo olej.
 
 ## Głębokie „dlaczego?” #1: czemu grupa –COOH oddaje proton, a alkoholowe –OH nie?
 
-Spójrz obok siebie na cząsteczkę etanolu ($\text{CH}_3\text{CH}_2-\text{OH}$) i kwasu octowego ($\text{CH}_3\text{CO}-\text{OH}$). Oba związki mają atom wodoru przyłączony do tlenu w grupie $-\text{OH}$! A jednak wodny roztwór etanolu jest całkowicie **obojętny** ($\text{pH} = 7$), podczas gdy $10\%$ roztwór kwasu octowego (zwykły ocet) ma wyraźnie kwaśny odczyn ($\text{pH} \approx 2{,}4$) i bez trudu rozpuszcza kamień kotłowy. Skąd bierze się ta przepaść?
+```recap
+title: Przypomnienie – grupy funkcyjne, wiązania wodorowe i skala pH
+tabs:
+  - label: Grupy funkcyjne
+    text: |
+      Grupa funkcyjna to stały fragment atomów (np. $-\text{OH}$ w alkoholach, $-\text{COOH}$ w kwasach) przyłączony do szkieletu węglowego, który decyduje o właściwościach chemicznych związku.
+    link: /lekcja/pp2027-lo-2-chemia-podstawowy/grupy-funkcyjne-i-klasy-zwiazkow
+  - label: Skala pH i kwasy
+    text: |
+      Skala pH określa odczyn roztworu wodnego: $\text{pH} = 7$ oznacza odczyn obojętny, a $\text{pH} < 7$ – odczyn kwasowy (nadmiar kationów wodorowych $\text{H}^+$ powstałych w wyniku dysocjacji kwasu).
+    link: /lekcja/pp2026-lo-1-chemia-podstawowy/skala-ph-i-odczyn-roztworow-soli
+  - label: Wiązania wodorowe i polarność
+    text: |
+      Polarne grupy funkcyjne tworzą wiązania wodorowe z wodą i ze sobą nawzajem. Gdy niepolarny łańcuch węglowy staje się bardzo długi, cząsteczka przestaje się rozpuszczać w wodzie.
+    link: /lekcja/pp2027-lo-2-chemia-podstawowy/wiazania-wodorowe-i-wlasciwosci-fizyczne
+```
 
-Wszystko zmienia **drugi atom tlenu** połączony podwójnym wiązaniem z tym samym atomem węgla (grupa karbonylowa $\text{C}=\text{O}$)!
+Spójrz obok siebie na cząsteczkę etanolu ($\text{CH}_3\text{CH}_2-\text{OH}$) i kwasu octowego ($\text{CH}_3\text{CO}-\text{OH}$). Oba związki mają atom wodoru połączony z tlenem w fragmencie $-\text{OH}$.
 
-Zanim przejdziesz do mechanizmu, przypomnij sobie, który atom wodoru odłącza się w wodzie.
+A jednak wodny roztwór etanolu jest całkowicie **obojętny** ($\text{pH} = 7$), podczas gdy $10\%$ roztwór kwasu octowego (zwykły ocet) ma wyraźnie kwaśny odczyn ($\text{pH} \approx 2{,}4$). Skąd bierze się ta różnica?
+
+Wszystko zmienia **drugi atom tlenu** połączony podwójnym wiązaniem z tym samym atomem węgla (tak zwana **grupa karbonylowa $\text{C}=\text{O}$**). Dzięki niej cząsteczka kwasu ulega w wodzie **dysocjacji elektrolitycznej**, czyli rozpadowi na jony: oddaje dodatni jon wodoru – **proton ($\text{H}^+$)** – i zostawia ujemny **anion** reszty kwasowej.
+
+Zanim poznasz pełny mechanizm elektronowy, zobacz na modelu, który dokładnie atom wodoru odłącza się w wodzie.
 
 ```scene
 model: chemia/dysocjacja
@@ -93,7 +114,9 @@ done: Teraz rozumiesz, skąd bierze się kwasowość wszystkich kwasów karboksy
               O --- H  (oslabione wiazanie!)         O (delta -)
 ```
 
-W roztworze wodnym krótkie kwasy karboksylowe ulegają częściowej (odwracalnej) **dysocjacji elektrolitycznej** – są więc **kwasami słabymi** (w porównaniu z mocnymi kwasami nieorganicznymi takimi jak $\text{HCl}$ czy $\text{H}_2\text{SO}_4$), ale w pełni wystarczającymi, by obniżać pH, nadawać kwaśny smak i reagować z węglanami:
+W roztworze wodnym krótkie kwasy karboksylowe dysocjują tylko częściowo (odwracalnie). Są więc **kwasami słabymi** – w przeciwieństwie do mocnych kwasów nieorganicznych (jak $\text{HCl}$ czy $\text{H}_2\text{SO}_4$) większość ich cząsteczek w danej chwili pozostaje nierozpadnięta.
+
+Mimo to uwalniają dość jonów $\text{H}^+$, by obniżyć pH, nadać kwaśny smak i rozpuścić węglany:
 
 $$
 \text{CH}_3\text{COOH} \overset{\text{H}_2\text{O}}{\rightleftharpoons} \text{CH}_3\text{COO}^- + \text{H}^+
@@ -109,17 +132,21 @@ text: |
 
 ## Głębokie „dlaczego?” #2: od lotnego octu po bezwonny wosk i ciekłą oliwę
 
-Każda cząsteczka kwasu karboksylowego przypomina kijankę złożoną z dwóch przeciwieństw:
-- **polarnej, hydrofilowej główki ($-\text{COOH}$)**, która tworzy silne wiązania wodorowe z wodą i z innymi cząsteczkami kwasu;
-- **niepolarnego, hydrofobowego ogona węglowodorowego ($\text{R}-$)**, który odpycha wodę.
+Każda cząsteczka kwasu karboksylowego łączy w sobie dwa chemiczne przeciwieństwa:
+- **polarną, hydrofilową (lubiącą wodę) główkę ($-\text{COOH}$)**, która tworzy wiązania wodorowe z wodą i innymi cząsteczkami kwasu;
+- **niepolarny, hydrofobowy (odpychający wodę) ogon węglowodorowy ($\text{R}-$)**.
 
 Zobacz, co się dzieje, gdy wydłużamy ogon:
-- **Krótkie kwasy ($1\text{–}3$ atomy C: mrówkowy, octowy, propanowy):** polarna główka całkowicie wygrywa! Są lotnymi cieczami o bardzo ostrym, przenikliwym zapachu i **mieszają się z wodą w każdym stosunku** (i częściowo dysocjują na jony).
-- **Długie kwasy tłuszczowe ($16\text{–}18$ atomów C: palmitynowy, stearynowy, oleinowy):** gigantyczny, niepolarny ogon przytłacza małą główkę $-\text{COOH}$! Dlatego **nie rozpuszczają się w wodzie**, są praktycznie nielotne i **bezwonne**, a między ich długimi łańcuchami działają silne siły van der Waalsa.
+- **Krótkie kwasy ($1\text{–}3$ atomy C: mrówkowy, octowy, propanowy):** polarna główka całkowicie wygrywa. Są to lotne ciecze o ostrym zapachu, które **mieszają się z wodą w każdym stosunku** i częściowo dysocjują na jony.
+- **Długie kwasy tłuszczowe ($16\text{–}18$ atomów C: palmitynowy, stearynowy, oleinowy):** długi, niepolarny ogon przytłacza małą główkę $-\text{COOH}$. Dlatego **nie rozpuszczają się w wodzie**, są bezwonne, a sąsiednie łańcuchy przyciągają się słabymi **siłami van der Waalsa** (oddziaływaniami między stykającymi się niepolarnymi powierzchniami, które rosną wraz z długością styku).
 
 ### Zagadka 18 atomów węgla: dlaczego kwas stearynowy jest stały, a oleinowy ciekły?
 
-Najpierw porównaj oba kwasy na rysunku.
+Porównaj dwa kwasy tłuszczowe o identycznej liczbie **$18$ atomów węgla**:
+- **Kwas stearynowy** ($\text{C}_{17}\text{H}_{35}\text{COOH}$) jest **nasycony** (ma same wiązania pojedyncze $\text{C}-\text{C}$), więc jego łańcuch układa się w prostą linię. Proste łańcuchy przylegają do siebie na całej długości i silnie się przyciągają – w $20^\circ\text{C}$ kwas jest ciałem stałym ($T_t \approx 70^\circ\text{C}$).
+- **Kwas oleinowy** ($\text{C}_{17}\text{H}_{33}\text{COOH}$) jest **jednonienasycony** – ma o $2$ atomy wodoru mniej, ponieważ w połowie łańcucha znajduje się jedno **wiązanie podwójne $\text{C}=\text{C}$**. W przyrodzie ma ono tzw. **konfigurację *cis*** (obie połówki łańcucha odchodzą po tej samej stronie podwójnego wiązania), co na stałe **zagina** cząsteczkę jak łokieć.
+
+Zagięte cząsteczki nie potrafią się ciasno upakować i słabiej się przyciągają, więc kwas oleinowy topnieje już w $13\text{–}14^\circ\text{C}$ (w pokoju jest cieczą). Zobacz różnicę w upakowaniu obu kwasów na interaktywnym modelu.
 
 ```scene
 model: chemia/cis-tluszcze-i-micele-mydla
@@ -168,9 +195,7 @@ parts:
     text: 'Bieżąca temperatura i temperatury topnienia obu kwasów.'
 ```
 
-Porównaj dwa kwasy tłuszczowe o tej samej liczbie **18 atomów węgla**:
-- **Kwas stearynowy** ($\text{C}_{17}\text{H}_{35}\text{COOH}$) – **nasycony**. Jego łańcuch jest prosty i równy jak zapałka. Łańcuchy układają się ciasno jeden przy drugim, tworząc maksymalną powierzchnię styku – dlatego kwas stearynowy jest woskowatym **ciałem stałym** (topnieje dopiero w $70^\circ\text{C}$!).
-- **Kwas oleinowy** ($\text{C}_{17}\text{H}_{33}\text{COOH}$) – **jednonienasycony** (ma o $2$ atomy wodoru mniej niż stearynowy, bo w połowie łańcucha ma jedno **wiązanie podwójne $\text{C}=\text{C}$**!). To wiązanie (w konfiguracji *cis*) wprowadza w łańcuch sztywne, stałe **zagięcie** (jak zgięty łokieć). Zagięte cząsteczki nie potrafią się ciasno upakować, mają mniejszą powierzchnię kontaktu i znacznie słabiej się przyciągają – dlatego kwas oleinowy topnieje już w $13\text{–}14^\circ\text{C}$ i w temperaturze pokojowej jest **cieczą**!
+Podsumujmy to jednym schematem – zwróć uwagę na luki między zagiętymi łańcuchami:
 
 ```text
    Kwas stearynowy (nasycony, 18 C)            Kwas oleinowy (nienasycony, 18 C)
@@ -188,10 +213,14 @@ Porównaj dwa kwasy tłuszczowe o tej samej liczbie **18 atomów węgla**:
 ## Wielka siódemka kwasów w życiu codziennym
 
 ### 1. Kwas mrówkowy (kwas metanowy, HCOOH)
-Najprostszy kwas karboksylowy (tylko $1$ atom węgla – zamiast ogona węglowego ma sam atom wodoru!). Jest bezbarwną, lotną, **żrącą cieczą** o gryzącym zapachu i jest wyraźnie mocniejszy niż kwas octowy (grupa metylowa $-\text{CH}_3$ w kwasie octowym lekko „popycha” elektrony w stronę grupy $-\text{COOH}$, utrudniając oderwanie kationu $\text{H}^+$ w porównaniu z pojedynczym atomem wodoru w kwasie mrówkowym). W naturze stanowi broń chemiczną **mrówek** (stąd nazwa!) i występuje w parzących włoskach **pokrzywy** (jad pszczół to co innego – głównie białka, np. melityna). W praktyce stosuje się go w pszczelarstwie (do zwalczania groźnego pasożyta pszczół – roztocza *Varroa*), w garbarstwie, przemyśle włókienniczym oraz do zakwaszania kiszonek paszowych.
+To najprostszy kwas karboksylowy: ma tylko $1$ atom węgla, więc zamiast ogona węglowego przy grupie $-\text{COOH}$ stoi pojedynczy atom wodoru. Jest bezbarwną, lotną, **żrącą cieczą** o gryzącym zapachu i wykazuje wyraźnie większą moc niż kwas octowy (grupa $-\text{CH}_3$ w kwasie octowym lekko utrudnia oderwanie protonu $\text{H}^+$).
+
+W przyrodzie kwas mrówkowy stanowi broń chemiczną **mrówek** i występuje w parzących włoskach **pokrzywy** (jad pszczół to inne związki – głównie białka, np. melityna). Stosuje się go w pszczelarstwie do zwalczania pasożyta *Varroa*, w garbarstwie, włókiennictwie oraz do zakwaszania kiszonek paszowych.
 
 ### 2. Kwas octowy (kwas etanowy, CH₃COOH)
-Główny składnik domowego **octu** (zwykle $6\text{–}10\%$ roztwór wodny). Bezbarwna ciecz o charakterystycznym, ostrym zapachu; uwaga – bezwodny ($100\%$) kwas octowy krzepnie już w chłodnym pokoju ($16{,}6^\circ\text{C}$), tworząc kryształy przypominające lód (stąd dawna nazwa **kwas octowy lodowaty**!). W kuchni służy do marynat i konserwacji warzyw (niskie pH hamuje psucie), a w domu świetnie **odkamienia czajniki**, zamieniając nierozpuszczalny osad węglanu wapnia w rozpuszczalną sól:
+Główny składnik domowego **octu** (zwykle $6\text{–}10\%$ roztwór wodny). Bezbarwna ciecz o ostrym zapachu; bezwodny ($100\%$) kwas octowy krzepnie już w chłodnym pokoju ($16{,}6^\circ\text{C}$), tworząc kryształy przypominające lód (stąd nazwa **kwas octowy lodowaty**).
+
+W kuchni służy do marynat i konserwowania warzyw (niskie pH hamuje psucie). W domu świetnie **odkamienia czajniki**, zamieniając nierozpuszczalny osad węglanu wapnia w rozpuszczalną sól:
 
 $$
 2\,\text{CH}_3\text{COOH} + \text{CaCO}_3 \longrightarrow (\text{CH}_3\text{COO})_2\text{Ca} + \text{H}_2\text{O} + \text{CO}_2\uparrow
@@ -200,21 +229,23 @@ $$
 W przemyśle jest surowcem do produkcji tworzyw sztucznych, zapachowych estrów oraz leków (np. aspiryny).
 
 ### 3. Kwas propanowy (zwyczajowo propionowy, CH₃CH₂COOH)
-Bezbarwna ciecz o ostrym, nieco zjełczałym zapachu (w śladowych ilościach powstaje naturalnie podczas dojrzewania serów szwajcarskich z dziurami, takich jak ementaler). Największe zastosowanie mają sam kwas oraz jego sole (propioniany, np. propionian wapnia **E282**), które skutecznie hamują rozwój pleśni i bakterii – są powszechnymi **konserwantami pieczywa pakowanego** oraz pasz dla zwierząt.
+Bezbarwna ciecz o ostrym, lekko zjełczałym zapachu (w śladowych ilościach powstaje podczas dojrzewania serów szwajcarskich z dziurami, np. ementalera). Kwas propanowy i jego sole (propioniany, np. propionian wapnia **E282**) hamują rozwój pleśni i bakterii, dlatego konserwują pakowane pieczywo i pasze.
 
 ### 4. Kwas szczawiowy (kwas etanodiowy, HOOC–COOH)
-Wyjątek wśród krótkich kwasów! Mimo że ma zaledwie $2$ atomy węgla, posiada aż **dwie grupy karboksylowe** (jest **kwasem dikarboksylowym**). Dwie polarne główki w tak małej cząsteczce splatają się w potężną sieć wiązań wodorowych, dlatego kwas szczawiowy jest w temperaturze pokojowej **białym, krystalicznym ciałem stałym** (bezwodny topnieje w ok. $189^\circ\text{C}$), dobrze rozpuszczalnym w wodzie i **dużo mocniejszym** niż kwas octowy! Naturalnie występuje w liściach **szczawiu, rabarbaru i szpinaku**.
+Wyjątek wśród krótkich kwasów: ma tylko $2$ atomy węgla, ale aż **dwie grupy karboksylowe** (jest **kwasem dikarboksylowym**). Dwie polarne główki tworzą gęstą sieć wiązań wodorowych, dlatego w temperaturze pokojowej tworzy **białe, krystaliczne ciało stałe** ($T_t \approx 189^\circ\text{C}$), dobrze rozpuszczalne w wodzie i znacznie mocniejsze niż kwas octowy. Naturalnie występuje w **szczawiu, rabarbarze i szpinaku**.
 
 ```callout
 kind: ciekawostka
 title: Dlaczego zupę szczawiową tradycyjnie podaje się ze śmietaną lub jajkiem?
-text: 'Kwas szczawiowy w organizmie reaguje z jonami wapnia ($\text{Ca}^{2+}$), tworząc bardzo trudno rozpuszczalny **szczawian wapnia ($\text{CaC}_2\text{O}_4$)**. Jeśli nadmiar szczawianów wchłonie się do krwi i trafi do nerek, mogą z nich powstać bolesne **kamienie nerkowe**! Gdy jednak zjesz szczaw lub rabarbar w towarzystwie nabiału bogatego w wapń (śmietana, jogurt, ser), jony $\text{Ca}^{2+}$ wiążą szczawiany w nierozpuszczalny osad już w przewodzie pokarmowym – dzięki czemu nie wchłaniają się one do krwi i zostają bezpiecznie wydalone!'
+text: 'Kwas szczawiowy reaguje w organizmie z jonami wapnia ($\text{Ca}^{2+}$), tworząc trudno rozpuszczalny **szczawian wapnia ($\text{CaC}_2\text{O}_4$)**. Jeśli nadmiar szczawianów trafi do krwi i nerek, mogą z nich powstać bolesne **kamienie nerkowe**. Nabiał (śmietana, jogurt, ser) dostarcza wapnia już w jelicie: osad wytrąca się tam i zostaje bezpiecznie wydalony, zanim wchłonie się do krwi.'
 ```
 
-Poza kuchnią kwas szczawiowy wykorzystuje się do **usuwania plam z rdzy i atramentu** (tworzy rozpuszczalne kompleksy z jonami żelaza!), wybielania drewna oraz – podobnie jak kwas mrówkowy – w pszczelarstwie.
+Poza kuchnią kwas szczawiowy służy do **usuwania plam z rdzy i atramentu** (łączy się z jonami żelaza w rozpuszczalne połączenia – tzw. kompleksy – które łatwo zmyć wodą), wybielania drewna oraz – podobnie jak kwas mrówkowy – w pszczelarstwie.
 
 ### 5. Kwas palmitynowy (C₁₅H₃₁COOH) i 6. Kwas stearynowy (C₁₇H₃₅COOH)
-Dwa najważniejsze **nasycone kwasy tłuszczowe** (odpowiednio $16$ i $18$ atomów węgla). Oba są białymi, bezwonnymi, woskowatymi **ciałami stałymi**, nierozpuszczalnymi w wodzie ($T_t \approx 63^\circ\text{C}$ dla palmitynowego i $70^\circ\text{C}$ dla stearynowego). Kwas palmitynowy obficie występuje m.in. w oleju palmowym i tłuszczach zwierzęcych, a stearynowy – w łoju, smalcu i maśle kakaowym. Ich mieszanina (stearyna) służy do produkcji **świec**, a w reakcji z zasadami dają twarde **mydła**; stosuje się je także w kremach i w farmacji (np. stearynian magnezu ułatwia formowanie tabletek).
+To dwa najważniejsze **nasycone kwasy tłuszczowe** (mają odpowiednio $16$ i $18$ atomów węgla). Oba są białymi, bezwonnymi, woskowatymi **ciałami stałymi**, nierozpuszczalnymi w wodzie ($T_t \approx 63^\circ\text{C}$ dla palmitynowego i $70^\circ\text{C}$ dla stearynowego).
+
+Kwas palmitynowy występuje m.in. w oleju palmowym i tłuszczach zwierzęcych, a stearynowy – w łoju, smalcu i maśle kakaowym. Ich mieszanina (stearyna) służy do produkcji **świec**, a w reakcji z zasadami dają twarde **mydła**; stosuje się je także w kremach i farmacji (np. stearynian magnezu ułatwia formowanie tabletek).
 
 ### 7. Kwas oleinowy (C₁₇H₃₃COOH)
 Najpowszechniejszy w przyrodzie **jednonienasycony kwas tłuszczowy** ($18$ atomów C, jedno wiązanie $\text{C}=\text{C}$). W temperaturze pokojowej jest żółtawą, bezwonną, oleistą **cieczą** ($T_t \approx 13\text{–}14^\circ\text{C}$), nierozpuszczalną w wodzie. Stanowi aż $70\text{–}80\%$ kwasów tłuszczowych w **oliwie z oliwek** i ponad połowę w oleju rzepakowym – jest cenionym składnikiem zdrowej diety śródziemnomorskiej, a także bazą delikatnych kosmetyków i łagodnych mydeł.
@@ -315,4 +346,4 @@ questions:
 - **Grupa karboksylowa ($-\text{COOH}$)** wykazuje charakter kwasowy dzięki obecności elektroujemnego tlenu w $\text{C}=\text{O}$, który osłabia wiązanie $\text{O}-\text{H}$ i stabilizuje anion karboksylanowy $-\text{COO}^-$ (w przeciwieństwie do obojętnych alkoholi).
 - Krótkie kwasy monokarboksylowe – **mrówkowy** ($\text{HCOOH}$), **octowy** ($\text{CH}_3\text{COOH}$) i **propanowy** ($\text{C}_2\text{H}_5\text{COOH}$) – to lotne ciecze o ostrym zapachu, świetnie rozpuszczalne w wodzie (jad mrówek/pokrzyw, ocet i odkamienianie, konserwacja pieczywa).
 - **Kwas szczawiowy** ($\text{HOOC}-\text{COOH}$) ma dwie grupy karboksylowe, więc jest krystalicznym ciałem stałym; wiąże jony $\text{Ca}^{2+}$ w trudno rozpuszczalny szczawian wapnia (kamienie nerkowe, ale też usuwanie rdzy).
-- Długie **kwasy tłuszczowe** są nierozpuszczalne w wodzie i bezwonne: nasycone **palmitynowy** ($\text{C}_{15}\text{H}_{31}\text{COOH}$) i **stearynowy** ($\text{C}_{17}\text{H}_{35}\text{COOH}$) mają proste łańcuchy i są stałe (świece, mydła), a jednonienasycony **oleinowy** ($\text{C}_{17}\text{H}_{33}\text{COOH}$) ma zagięte wiązanie podwójne $\text{C}=\text{C}$ i jest cieczą (oliwa z oliwek).
+- Długie **kwasy tłuszczowe** są nierozpuszczalne w wodzie i bezwonne. Nasycone kwasy **palmitynowy** ($\text{C}_{15}\text{H}_{31}\text{COOH}$) i **stearynowy** ($\text{C}_{17}\text{H}_{35}\text{COOH}$) mają proste łańcuchy i są stałe, a nienasycony **oleinowy** ($\text{C}_{17}\text{H}_{33}\text{COOH}$) ma zagięte wiązanie $\text{C}=\text{C}$ i jest cieczą.

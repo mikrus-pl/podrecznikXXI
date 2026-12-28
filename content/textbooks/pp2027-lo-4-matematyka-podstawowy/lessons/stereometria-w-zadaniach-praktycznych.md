@@ -13,9 +13,27 @@ keywords: [modelowanie matematyczne, bryły złożone, przeliczanie jednostek, l
 
 ## Kiedy jeden błąd w stereometrii kosztuje tysiące złotych?
 
-Cieśla zamawiający dachówkę na czterospadowy dach, projektant aluminiowych puszek, rolnik wybierający silos na zbiory pszenicy i cukiernik przygotowujący większy tort weselny rozwiązują **dokładnie te same zadania**, które pojawiają się na maturze ze stereometrii. Różnica polega na tym, że w prawdziwym życiu pomylenie promienia ze średnicą albo zgubienie zera przy zamianie $\text{m}^3$ na litry oznacza zamówienie ciężarówki materiału za mało – albo za dużo!
+Cieśla zamawiający dachówkę na czterospadowy dach, projektant aluminiowych puszek, rolnik wybierający silos na pszenicę i cukiernik piekący tort weselny rozwiązują **te same zadania**, które pojawiają się na maturze. Różnica jest prosta: w praktyce pomylenie promienia ze średnicą albo zgubienie zera przy zamianie $\text{m}^3$ na litry oznacza zamówienie ciężarówki materiału za mało – albo za dużo!
 
-W tej lekcji połączymy całą wiedzę z poprzednich tematów (kąty w 3D, pola, objętości, bryły obrotowe i prawa skali) i rozwiążemy **cztery pełne studia przypadków** z architektury, projektowania opakowań, inżynierii i codziennego życia.
+W tej lekcji nauczysz się tworzyć **model matematyczny** (uproszczony opis realnego przedmiotu za pomocą znanych brył albo ich złożeń, tzw. **brył złożonych**). Odblokujesz bezbłędną zamianę jednostek oraz pewne rozwiązywanie wieloetapowych zadań praktycznych z dachami, opakowaniami, silosami i skalowaniem.
+
+```recap
+title: Zanim zaczniesz – cały zestaw narzędzi stereometrii
+prompt: Zadania praktyczne łączą wszystkie cztery wcześniejsze lekcje ze stereometrii. Otwórz wybraną kartę, jeśli chcesz przypomnieć sobie wzory lub trójkąty w bryłach.
+tabs:
+  - label: Kąty w graniastosłupach i ostrosłupach
+    text: 'Nachylenie połaci dachu to kąt dwuścienny między ścianą boczną a podstawą – leży w trójkącie prostokątnym $(r, H, h_b)$.'
+    link: /lekcja/pp2027-lo-4-matematyka-podstawowy/katy-w-graniastoslupach-i-ostroslupach
+  - label: Pola i objętości wielościanów
+    text: 'Dla ostrosłupa prawidłowego $V = \frac{1}{3} P_p \cdot H$, a pole boczne to suma pól trójkątnych ścian $P_b = n \cdot \frac{1}{2} a h_b$.'
+    link: /lekcja/pp2027-lo-4-matematyka-podstawowy/pola-i-objetosci-graniastoslupow-i-ostroslupow
+  - label: Walec, stożek i kula
+    text: 'Walec ma $V = \pi r^2 H$ i $P_b = 2\pi r H$, a stożek $V = \frac{1}{3}\pi r^2 H$ oraz $P_b = \pi r l$, gdzie $l = \sqrt{r^2 + H^2}$.'
+    link: /lekcja/pp2027-lo-4-matematyka-podstawowy/walec-stozek-i-kula
+  - label: Prawa skali k, k² i k³
+    text: 'Skala objętości $k^3$ działa tylko wtedy, gdy proporcjonalnie zmieniają się wszystkie trzy wymiary (bryły są podobne).'
+    link: /lekcja/pp2027-lo-4-matematyka-podstawowy/skalowanie-obwodow-pol-i-objetosci
+```
 
 ## Złoty niezbędnik inżyniera: przeliczanie jednostek bez pomyłek
 
@@ -52,9 +70,11 @@ done: Gotowe narzędzia w dłoni – wchodzimy do czterech prawdziwych pracowni!
 
 ## Studium przypadku 1 (Architektura): Dach czterospadowy i zakup dachówki
 
-**Problem:** Budynek na planie kwadratu o boku $a = 12\text{ m}$ ma dach czterospadowy w kształcie ostrosłupa prawidłowego czworokątnego. Połacie (ściany boczne) dachu są nachylone do płaszczyzny sufitu pod kątem $\beta = 30^\circ$.
-a) Oblicz wysokość dachu $H$ oraz długość krokwi środkowej (wysokości ściany bocznej $h_b$).
-b) Oblicz powierzchnię dachu, a następnie ustal, ile pełnych paczek dachówki trzeba zamówić, jeśli na docinki należy doliczyć **$10\%$ zapasu**, a jedna paczka wystarcza na $2{,}5\text{ m}^2$. Przyjmij $\sqrt{3} \approx 1{,}73$.
+**Problem:** Budynek na planie kwadratu o boku $a = 12\text{ m}$ ma dach czterospadowy w kształcie ostrosłupa prawidłowego czworokątnego. **Połacie** (cztery pochylone ściany boczne dachu) są nachylone do płaszczyzny sufitu pod kątem $\beta = 30^\circ$.
+
+Wyznacz kolejno:
+- **a)** wysokość dachu $H$ oraz długość **krokwi środkowej** (belki biegnącej środkiem połaci od brzegu do czubka – czyli wysokości ściany bocznej $h_b$),
+- **b)** powierzchnię dachu oraz liczbę pełnych paczek dachówki (z **$10\%$ zapasu** na docinki, gdy jedna paczka wystarcza na $2{,}5\text{ m}^2$; przyjmij $\sqrt{3} \approx 1{,}73$).
 
 ```scene
 model: matematyka/przekroje-graniastoslupa-i-ostroslupa
@@ -156,8 +176,9 @@ result: 'Wysokość dachu wynosi $H = 2\sqrt{3}\text{ m} \approx 3{,}46\text{ m}
 ## Studium przypadku 2 (Projektowanie opakowań): Która puszka zużywa najmniej blachy?
 
 **Problem:** Producent napojów chce wprowadzić walcową puszkę o dokładnie tej samej pojemności $V = 128\pi\text{ cm}^3$ (około $402\text{ ml}$). Projektanci przedstawili trzy warianty:
-- **Wariant A (wysoka i bardzo wąska):** $r_A = 2\text{ cm}$, $H_A = 32\text{ cm}$,
-- **Wariant B (proporcjonalna – przekrój osiowy to kwadrat $H = 2r$):** $r_B = 4\text{ cm}$, $H_B = 8\text{ cm}$,
+
+- **Wariant A (wysoka i wąska):** $r_A = 2\text{ cm}$, $H_A = 32\text{ cm}$.
+- **Wariant B (proporcjonalna – przekrój osiowy to kwadrat $H = 2r$):** $r_B = 4\text{ cm}$, $H_B = 8\text{ cm}$.
 - **Wariant C (szeroka i płaska jak puszka tuńczyka):** $r_C = 8\text{ cm}$, $H_C = 2\text{ cm}$.
 
 ```scene
@@ -245,10 +266,12 @@ text: 'Gdy puszka jest zbyt wąska, marnujesz ogrom blachy na wysoką ściankę 
 
 ## Studium przypadku 3 (Inżynieria rolnicza): Silos zbożowy – metry sześcienne, litry i tony
 
-**Problem:** Metalowy silos na pszenicę ma kształt bryły złożonej z walca o średnicy $d = 6\text{ m}$ i wysokości $H_1 = 8\text{ m}$ oraz dolnego stożkowego leja wysypowego o tej samej średnicy i wysokości $H_2 = 4\text{ m}$. Góra silosu jest przykryta płaskim okrągłym dachem.
-a) Oblicz pojemność silosu w metrach sześciennych i w litrach (przyjmij $\pi \approx 3{,}14$).
-b) Ile ton pszenicy zmieści się w pełnym silosie, jeśli $1\text{ m}^3$ pszenicy waży $780\text{ kg}$?
-c) Ile metrów kwadratowych blachy potrzeba na zewnętrzną powłokę silosu (płaski dach + ściana walca + lej stożkowy)?
+**Problem:** Metalowy **silos** (wysoki zbiornik do przechowywania sypkich materiałów, np. zboża) jest bryłą złożoną z walca o średnicy $d = 6\text{ m}$ i wysokości $H_1 = 8\text{ m}$ oraz dolnego stożkowego **leja wysypowego** (stożka kierującego ziarno w dół) o tej samej średnicy i wysokości $H_2 = 4\text{ m}$. Góra silosu jest przykryta płaskim okrągłym dachem.
+
+Wyznacz kolejno trzy wielkości:
+- **a)** pojemność silosu w metrach sześciennych i w litrach (przyjmij $\pi \approx 3{,}14$),
+- **b)** liczbę ton pszenicy w pełnym silosie, jeśli jej **gęstość** wynosi $780\text{ kg}$ na $1\text{ m}^3$,
+- **c)** pole blachy potrzebnej na zewnętrzną powłokę silosu (płaski dach, ściana walca i lej stożkowy).
 
 ```text
           +------ 6 m ------+   <- płaski dach: koło o promieniu r = 3 m

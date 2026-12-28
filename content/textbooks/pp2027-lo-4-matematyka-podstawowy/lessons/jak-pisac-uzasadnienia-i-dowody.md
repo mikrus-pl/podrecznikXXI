@@ -11,15 +11,37 @@ goals:
 keywords: [dowód matematyczny, kontrprzykład, zwinięcie w kwadrat, kierunek wnioskowania, podzielność, podobieństwo trójkątów, fałszywy dowód]
 ---
 
-## Czterdzieści trafień pod rząd – i spektakularna katastrofa w 41. kroku
+## Czterdzieści trafień pod rząd – i katastrofa w 41. kroku
 
-W 1772 roku genialny szwajcarski matematyk Leonhard Euler odkrył fascynujący wzór:
+Dlaczego w matematyce, programowaniu i kryptografii nie wystarcza sprawdzenie wzoru na kilku przykładach? W lotnictwie, bankowości czy zadaniach otwartych na maturze potrzebujesz pewności, że dana reguła działa w **każdym** możliwym przypadku, a nie tylko w tych, które akurat przyszły Ci do głowy.
+
+W tej lekcji poznasz cztery niezawodne techniki budowania szczelnych dowodów: nierówności, podzielności, geometrii oraz wykrywania ukrytych błędów. Odblokujesz umiejętność pewnego zdobywania punktów za zadania typu „wykaż, że...” bez zgadywania i bez błędów logicznych.
+
+```recap
+title: Zanim zaczniesz – narzędzia, na których opierają się dowody
+prompt: Dowody korzystają ze wzorów skróconego mnożenia, własności podzielności oraz faktów z geometrii płaskiej. Otwórz wybraną kartę, aby odświeżyć podstawy.
+tabs:
+  - label: Wzory skróconego mnożenia
+    text: 'Kwadrat sumy i różnicy ($(a \pm b)^2 = a^2 \pm 2ab + b^2$) oraz różnica kwadratów ($a^2 - b^2 = (a - b)(a + b)$) pozwalają zwijać wyrażenia w kwadraty i rozkładać je na czynniki.'
+    link: /lekcja/pp2027-lo-1-matematyka-podstawowy/t-ii-4
+  - label: Podzielność i dzielenie z resztą
+    text: 'Każdą liczbę parzystą zapisujemy jako $2k$, a nieparzystą jako $2k + 1$ (gdzie $k$ jest liczbą całkowitą). Rozkład na czynniki natychmiast odsłania dzielniki wyrażenia.'
+    link: /lekcja/pp2026-lo-2-matematyka-podstawowy/dzielenie-z-reszta-i-kongruencje-intuicja
+  - label: Podobieństwo trójkątów
+    text: 'Dwa trójkąty o dwóch parach równych kątów są podobne (cecha `KK`), co oznacza, że stosunki ich odpowiednich boków są równe.'
+    link: /lekcja/pp2027-lo-1-matematyka-podstawowy/t-iv-1
+  - label: Kąty wpisane w okrąg
+    text: 'Kąty wpisane oparte na tym samym łuku okręgu mają tę samą miarę – każdy jest połową kąta środkowego opartego na tym łuku.'
+    link: /lekcja/pp2027-lo-1-matematyka-podstawowy/t-iv-4
+```
+
+W 1772 roku szwajcarski matematyk Leonhard Euler odkrył ciekawy wzór:
 
 $$
 W(n) = n^2 + n + 41
 $$
 
-Sprawdź, jakie wartości daje ten wzór dla kolejnych liczb naturalnych $n$:
+Przypomnijmy: **liczba pierwsza** to liczba naturalna większa od $1$, która dzieli się wyłącznie przez $1$ i samą siebie (np. $2, 3, 5, 41$). Sprawdź, jakie wartości daje wzór Eulera dla kolejnych liczb naturalnych $n$:
 
 - dla $n = 0$: $0^2 + 0 + 41 = 41$ – **liczba pierwsza!**
 - dla $n = 1$: $1^2 + 1 + 41 = 43$ – **liczba pierwsza!**
@@ -51,18 +73,21 @@ final: 'W(40) = 41 \cdot 41 = 41^2 = 1\,681'
 result: 'Liczba $1\,681 = 41^2$ dzieli się przez $41$ – **nie jest liczbą pierwszą!** Cała „murowana” hipoteza rozsypuje się w drobny mak.'
 ```
 
-## Głębokie „dlaczego?”: przykład nie dowodzi, kontrprzykład zabija tezę
+## Głębokie „dlaczego?”: przykład nie dowodzi, kontrprzykład obala tezę
 
-Na chłopski rozum różnica między **udowodnieniem** a **obaleniem** twierdzenia ogólnego przypomina zdanie: *„Wszystkie łabędzie na świecie są białe”*.
+Zanim napiszesz pierwszy dowód, rozróżnij dwa podstawowe pojęcia każdego twierdzenia: **założenie** i **tezę**. **Założenie** to zbiór faktów, które masz dane na starcie (np. „$n$ jest liczbą całkowitą nieparzystą”). **Teza** to zdanie, które dopiero masz wykazać (np. „$n^2 - 1$ dzieli się przez $8$”) – nigdy nie wolno jej przyjmować jako gotowej prawdy na początku rozumowania!
 
-- Jeśli pokażesz sto, a nawet milion białych łabędzi, wciąż nie masz pewności, czy na drugim końcu świata nie pływa jeden czarny. W matematyce liczb jest nieskończenie wiele – sprawdzenie dla $n = 1, 2, 3$ i $100$ **nigdy nie jest dowodem**. Żeby udowodnić twierdzenie dla *wszystkich* liczb, musisz użyć ogólnego rozumowania opartego na symbolach ($a, b, n$), które obejmuje każdy przypadek naraz.
-- Żeby natomiast **obalić** fałszywe zdanie „wszystkie łabędzie są białe”, wystarczy wskazać **jednego jedynego czarnego łabędzia** – czyli **kontrprzykład** (tak jak $n = 40$ dla wzoru $n^2 + n + 41$).
+Różnica między **udowodnieniem** a **obaleniem** twierdzenia ogólnego przypomina zdanie: *„Wszystkie łabędzie na świecie są białe”*.
+
+- Jeśli pokażesz sto, a nawet milion białych łabędzi, wciąż nie masz pewności, czy gdzieś nie pływa jeden czarny. W matematyce liczb jest nieskończenie wiele, więc sprawdzenie dla $n = 1, 2, 3$ i $100$ **nigdy nie jest dowodem**. Aby udowodnić twierdzenie dla *wszystkich* liczb, musisz użyć ogólnego rozumowania na symbolach ($a, b, n$), obejmującego każdy przypadek naraz.
+- Aby natomiast **obalić** fałszywą **hipotezę** (czyli przypuszczenie czekające na sprawdzenie), wystarczy wskazać **jednego czarnego łabędzia** – czyli **kontrprzykład** (tak jak $n = 40$ dla wzoru $n^2 + n + 41$).
 
 ```callout
 kind: definicja
-title: Dowód a kontrprzykład
+title: Założenie, teza, dowód wprost i kontrprzykład
 text: |
-  - **Dowód matematyczny** to szczelny łańcuch logicznych kroków prowadzący od przyjętych założeń i znanych twierdzeń do tezy dla **wszystkich** obiektów spełniających założenia.
+  - **Założenie** to warunki podane na początku zadania, z których wolno korzystać. **Teza** to wniosek, do którego dopiero musisz dojść.
+  - **Dowód wprost** to szczelny łańcuch logicznych kroków prowadzący bezpośrednio od przyjętych założeń i znanych twierdzeń do tezy dla **wszystkich** obiektów spełniających założenia.
   - **Kontrprzykład** to **jeden konkretny przypadek**, który spełnia wszystkie założenia zdania, ale łamie jego tezę. Jeden kontrprzykład całkowicie i nieodwołalnie obala zdanie ogólne („dla każdego...”).
 ```
 
@@ -70,19 +95,19 @@ Dobra wiadomość: w szkolnej matematyce niemal wszystkie dowody korzystają z *
 
 ## Technika 1: Dowody nierówności przez zwinięcie w kwadrat
 
-Najpotężniejsze narzędzie w dowodach algebraicznych to prosta, ale potężna prawda o liczbach rzeczywistych:
+Najważniejsze narzędzie w dowodach algebraicznych to prosta własność **liczb rzeczywistych** (wszystkich liczb leżących na osi liczbowej, oznaczanych symbolem $\mathbb{R}$):
 
 $$
 x^2 \ge 0 \quad \text{oraz} \quad x^2 + y^2 \ge 0 \quad \text{dla dowolnych } x, y \in \mathbb{R}
 $$
 
-Twoim celem w dowodzie nierówności jest przekształcenie jej tak, by po jednej stronie pojawił się **kwadrat wyrażenia** (albo **suma kwadratów**), a po drugiej zero.
+Kwadrat każdej liczby rzeczywistej jest nieujemny (większy od zera lub równy zeru). Twoim celem w dowodzie nierówności jest takie przekształcenie wyrażenia, aby otrzymać **kwadrat wyrażenia** albo **sumę kwadratów**.
 
 ```callout
 kind: uwaga
 title: Najważniejsza pułapka – kierunek wnioskowania!
 text: |
-  Dlaczego w dowodzie **nie wolno** po prostu przepisać tezy, podnieść jej do kwadratu i dojść do prawdy? Spójrz na absurd, gdy zaczniemy od zdania fałszywego:
+  W matematyce symbol $\implies$ oznacza **wynikanie jednostronne** („jeśli A, to B”, bez gwarancji w drugą stronę), a symbol $\iff$ oznacza **równoważność** (oba zdania są jednocześnie prawdziwe lub jednocześnie fałszywe). Spójrz na absurd, gdy zaczniemy od zdania fałszywego:
 
   $$
   -1 = 1
@@ -100,9 +125,9 @@ text: |
   1 = 1
   $$
 
-  Jeśli wyjdziesz od tezy $T$ i po drodze użyjesz jednostronnego wnioskowania ($T \implies \text{prawda}$), to niczego nie dowodzisz – bo z fałszu też da się w jedną stronę ($\implies$) wyprowadzić prawdę! Dlatego masz **dwa w 100% bezbłędne sposoby zapisu dowodu nierówności**:
-  1. **Sposób kuloodporny ($L - P$):** Zaczynasz wyłącznie od obliczenia różnicy lewej i prawej strony ($L - P$), przekształcasz ją znakami równości aż do kwadratu lub sumy kwadratów i dopiero na końcu stwierdzasz, że $L - P \ge 0$, czyli $L \ge P$. Nigdy nie zakładasz tezy!
-  2. **Sposób równoważności ($\iff$):** Przekształcasz tezę wyłącznie **odwracalnymi** ruchami (przenoszenie wyrazów, mnożenie lub dzielenie obu stron przez **znaną liczbę dodatnią** – nigdy przez zero ani wyrażenie o nieznanym znaku!, grupowanie), stawiasz wyraźnie znak $\iff$ i na końcu dopisujesz komentarz: *„Ponieważ przekształcenia były równoważne, a ostatnia nierówność jest prawdziwa dla wszystkich $a, b \in \mathbb{R}$, prawdziwa jest również nierówność wyjściowa”*.
+  Jeśli wyjdziesz od tezy $T$ i po drodze użyjesz jednostronnego wnioskowania ($T \implies \text{prawda}$), niczego nie dowodzisz – z fałszu też da się w jedną stronę wyprowadzić prawdę! Masz **dwa w 100% bezbłędne sposoby zapisu**:
+  1. **Sposób kuloodporny ($L - P$):** Zaczynasz wyłącznie od obliczenia różnicy lewej i prawej strony ($L - P$). Przekształcasz ją znakami równości aż do kwadratu lub sumy kwadratów, a na końcu stwierdzasz, że $L - P \ge 0$, czyli $L \ge P$. Nigdy nie zakładasz tezy!
+  2. **Sposób równoważności ($\iff$):** Przekształcasz tezę wyłącznie ruchami odwracalnymi (przenoszenie wyrazów, mnożenie lub dzielenie przez znaną liczbę dodatnią, grupowanie). Na każdym kroku stawiasz $\iff$, a na końcu dopisujesz: *„Ponieważ przekształcenia były równoważne, a ostatnia nierówność jest prawdziwa dla wszystkich $a, b \in \mathbb{R}$, prawdziwa jest również nierówność wyjściowa”*.
 ```
 
 ```scene
@@ -170,7 +195,7 @@ result: 'Nierówność jest prawdziwa dla wszystkich $a, b \in \mathbb{R}$, co k
 
 ## Technika 2: Dowody podzielności (arytmetyczne)
 
-Gdy masz udowodnić, że pewne wyrażenie dzieli się przez liczbę $d$ (np. $2, 3, 4, 6, 8$), sięgnij po trzy niezawodne klocki:
+Gdy masz udowodnić, że pewne wyrażenie dzieli się przez liczbę $d$ (np. $2, 3, 4, 6, 8$), pracujesz na **liczbach całkowitych** (czyli $\ldots, -2, -1, 0, 1, 2, \ldots$, oznaczanych symbolem $\mathbb{Z}$). Sięgnij po trzy niezawodne klocki:
 
 | Narzędzie arytmetyczne | Jak je zapisać? | Co daje w dowodzie? |
 |---|---|---|
@@ -208,10 +233,12 @@ result: 'Ponieważ $m \in \mathbb{Z}$, liczba $n^2 - 1 = 8m$ jest podzielna prze
 
 ## Technika 3: Dowody geometryczne – kąt, przystawanie, podobieństwo
 
-W dowodzie geometrycznym największy wróg to chaos. Zawsze zaczynaj od **czytelnego rysunku** z zaznaczonymi wszystkimi równymi odcinkami, kątami i prostymi równoległymi. Następnie dopasuj narzędzie do tego, co masz udowodnić:
+W dowodzie geometrycznym zawsze zaczynaj od **czytelnego rysunku** z zaznaczonymi równymi odcinkami, kątami i prostymi równoległymi. Następnie dopasuj narzędzie do tego, co masz udowodnić:
 
-- Masz udowodnić **równość odcinków albo kątów**? Szukaj **trójkątów przystających** (cechy `BBB`, `BKB`, `KBK`) lub równych kątów (wierzchołkowych, naprzemianległych, wpisanych opartych na tym samym łuku).
-- Masz udowodnić **równość iloczynów odcinków** (np. $\lvert PA \rvert \cdot \lvert PB \rvert = \lvert PC \rvert \cdot \lvert PD \rvert$) albo **proporcję**? To prawie zawsze sygnał, by poszukać **trójkątów podobnych** z cechy **kąt–kąt (`KK`)**!
+- Masz udowodnić **równość odcinków albo kątów**? Szukaj **trójkątów przystających** (czyli identycznych co do kształtu i rozmiaru – cechy `BBB`, `BKB`, `KBK`) lub równych kątów. Przypomnijmy: **kąty wierzchołkowe** leżą naprzeciw siebie przy dwóch przecinających się prostych i są równe.
+- Masz udowodnić **równość iloczynów odcinków** (np. $\lvert PA \rvert \cdot \lvert PB \rvert = \lvert PC \rvert \cdot \lvert PD \rvert$) albo **proporcję**? Szukaj **trójkątów podobnych** (o tym samym kształcie i proporcjonalnych bokach, ale niekoniecznie tej samej wielkości) z cechy **kąt–kąt (`KK`)**!
+
+W dowodach z okręgami kluczową rolę odgrywają dwa pojęcia. **Cięciwa okręgu** to odcinek łączący dwa różne punkty leżące na okręgu (najdłuższa cięciwa to średnica). **Kąt wpisany** ma wierzchołek na okręgu, a jego ramionami są dwie cięciwy – wszystkie kąty wpisane oparte na tym samym łuku są równe. Zobacz to na żywo:
 
 ```scene
 model: matematyka/kat-wpisany
@@ -251,7 +278,7 @@ parts:
 
 **Teza:** Dwie różne cięciwy $AB$ i $CD$ okręgu przecinają się wewnątrz okręgu w punkcie $P$. Wykaż, że $\lvert PA \rvert \cdot \lvert PB \rvert = \lvert PC \rvert \cdot \lvert PD \rvert$.
 
-**Szkic sytuacji** (łączymy punkt $A$ z $C$ oraz $B$ z $D$, aby utworzyć dwa trójkąty; ponieważ cięciwy przecinają się wewnątrz okręgu, punkty $C$ i $D$ leżą po przeciwnych stronach prostej $AB$, więc na okręgu leżą w kolejności cyklicznej $A, D, B, C$):
+**Szkic sytuacji:** łączymy punkt $A$ z $C$ oraz $B$ z $D$, aby utworzyć dwa trójkąty. Ponieważ cięciwy przecinają się wewnątrz okręgu, punkty $C$ i $D$ leżą po przeciwnych stronach prostej $AB$. Na okręgu punkty układają się więc w kolejności $A, D, B, C$.
 
 ```text
           A             D

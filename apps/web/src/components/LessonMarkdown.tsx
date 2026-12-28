@@ -1,12 +1,12 @@
 import { isValidElement, memo, useMemo, useRef, type ReactElement, type ReactNode } from "react";
 import ReactMarkdown, { type Components } from "react-markdown";
-import { Link } from "react-router";
 import rehypeKatex from "rehype-katex";
 import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
 import { parse as parseYaml } from "yaml";
 import { slugify } from "@podrecznik/shared";
 import { GlossaryProvider, useGlossaryAnnotator } from "./GlossaryContext";
+import { MarkdownLink } from "./LessonPeekContext";
 import { Callout, type CalloutSpec } from "./widgets/Callout";
 import { Derivation, type DerivationSpec } from "./widgets/Derivation";
 import { Flashcards, type FlashcardsSpec } from "./widgets/Flashcards";
@@ -130,17 +130,7 @@ function LessonProse({ markdown }: { markdown: string }) {
           </div>
         );
       },
-      a({ href, children }) {
-        if (href?.startsWith("/")) {
-          return <Link to={href}>{children}</Link>;
-        }
-        const external = href?.startsWith("http");
-        return (
-          <a href={href} {...(external ? { target: "_blank", rel: "noreferrer" } : {})}>
-            {children}
-          </a>
-        );
-      },
+      a: MarkdownLink,
     }),
     [],
   );
@@ -160,14 +150,16 @@ export const LessonMarkdown = memo(function LessonMarkdown({
   subjectId,
   currentHref,
   accentColor,
+  onSameLessonAnchor,
 }: {
   markdown: string;
   subjectId?: string;
   currentHref?: string;
   accentColor?: string;
+  onSameLessonAnchor?: (hash: string) => void;
 }) {
   return (
-    <GlossaryProvider subjectId={subjectId} currentHref={currentHref} accentColor={accentColor}>
+    <GlossaryProvider subjectId={subjectId} currentHref={currentHref} accentColor={accentColor} onSameLessonAnchor={onSameLessonAnchor}>
       <LessonProse markdown={markdown} />
     </GlossaryProvider>
   );
@@ -216,15 +208,17 @@ export function LessonScope({
   subjectId,
   currentHref,
   accentColor,
+  onSameLessonAnchor,
   children,
 }: {
   subjectId?: string;
   currentHref?: string;
   accentColor?: string;
+  onSameLessonAnchor?: (hash: string) => void;
   children: ReactNode;
 }) {
   return (
-    <GlossaryProvider subjectId={subjectId} currentHref={currentHref} accentColor={accentColor}>
+    <GlossaryProvider subjectId={subjectId} currentHref={currentHref} accentColor={accentColor} onSameLessonAnchor={onSameLessonAnchor}>
       {children}
     </GlossaryProvider>
   );

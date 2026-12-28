@@ -13,7 +13,13 @@ keywords: [trygonometria w planimetrii, pole trójkąta z sinusem, pole czworok�
 
 ## Jak zmierzyć pole żagla i objętość dachu bez jednego kąta prostego?
 
-Wyobraź sobie, że projektujesz trójkątny żagiel przeciwsłoneczny nad tarasem. Znasz długości dwóch krawędzi mocujących: pierwszy bok ma długość $a = 10\text{ m}$, drugi bok ma długość $b = 12\text{ m}$, a kąt rozwarty między tymi krawędziami wynosi $\gamma = 150^\circ$. Chcesz kupić odpowiednią ilość tkaniny, więc musisz obliczyć pole trójkąta.
+W architekturze, budownictwie, geodezji i żeglarstwie rzadko trafiamy na gotowe kąty proste. Wyobraź sobie, że projektujesz trójkątny żagiel przeciwsłoneczny nad tarasem o krawędziach $a = 10\text{ m}$ i $b = 12\text{ m}$, rozpiętych pod kątem rozwartym $\gamma = 150^\circ$. Aby zamówić odpowiednią ilość tkaniny, musisz obliczyć pole tego trójkąta.
+
+Klasyczny wzór $P = \frac{1}{2} \cdot a \cdot h$ na pierwszy rzut oka nie wystarcza, bo nie znasz wysokości $h$. W trójkącie rozwartokątnym **spodek wysokości** (punkt, w którym wysokość spotyka się pod kątem prostym z podstawą) spada poza bok $a$, na jego przedłużenie. Na zewnątrz trójkąta powstaje jednak trójkąt prostokątny o przeciwprostokątnej $b = 12\text{ m}$ i **kącie przyległym** (dopełniającym kąt rozwarty do $180^\circ$) równym $180^\circ - 150^\circ = 30^\circ$.
+
+W tym pomocniczym trójkącie prostokątnym wysokość wynosi $h = 12 \cdot \sin 30^\circ = 6\text{ m}$, więc pole żagla to $\frac{1}{2} \cdot 10 \cdot 6 = 30\text{ m}^2$. Ten jeden prosty pomysł odblokowuje w dzisiejszej lekcji pola dowolnych czworokątów, pomiary z kalkulatorem naukowym oraz objętości brył przestrzennych.
+
+Obejrzyj na poniższej scenie, jak zachowuje się wysokość $h$, gdy zmieniasz kąt między krawędziami żagla z rozwartego na ostry.
 
 ```scene
 model: matematyka/trygonometria-polokregu-0-180
@@ -69,9 +75,9 @@ parts:
     text: '$P = \frac{1}{2} \cdot a \cdot h = \frac{1}{2}ab\sin\gamma$.'
 ```
 
-Klasyczny wzór ze szkoły podstawowej $P = \frac{1}{2} \cdot a \cdot h$ na pierwszy rzut oka utyka w martwym punkcie, ponieważ nie znasz długości wysokości $h$, a na dodatek w trójkącie rozwartokątnym wysokość opuszczona na bok o długości $a = 10\text{ m}$ spada poza ten bok, na jego przedłużenie. Jeśli jednak narysujesz tę wysokość $h$ opuszczoną z drugiego końca boku $b = 12\text{ m}$ na przedłużenie boku $a$, to na zewnątrz trójkąta powstanie trójkąt prostokątny o przeciwprostokątnej $b = 12\text{ m}$ i kącie ostrym równym kątowi przyległemu do $150^\circ$, czyli $180^\circ - 150^\circ = 30^\circ$. W tym trójkącie prostokątnym zachodzi równość $\sin 30^\circ = \frac{h}{12}$, więc wysokość $h$ wynosi $12 \cdot \frac{1}{2}$, czyli $6\text{ m}$. Pole żagla wynosi zatem $\frac{1}{2} \cdot 10 \cdot 6$, czyli $30\text{ m}^2$.
+Zauważ, że dla każdego kąta rozwartego zachodzi **wzór redukcyjny** (reguła sprowadzająca funkcję kąta rozwartego do funkcji kąta ostrego) $\sin(180^\circ - \gamma) = \sin\gamma$. Dlatego $\sin 30^\circ = \sin 150^\circ$, a wysokość zawsze wynosi $h = b\sin\gamma$.
 
-Zauważ, że dla kąta rozwartego zachodzi wzór redukcyjny $\sin(180^\circ - \gamma) = \sin\gamma$, więc wartość $\sin 30^\circ$ jest dokładnie równa wartości $\sin 150^\circ$. Oznacza to, że trygonometria znosi dawne ograniczenie kątów prostych: ten sam wzór $P = \frac{1}{2}ab\sin\gamma$ działa dla każdego trójkąta – ostrokątnego, prostokątnego i rozwartokątnego. W tej lekcji połączymy ten mechanizm z twierdzeniami sinusów i cosinusów, z kalkulatorem naukowym oraz z geometrią przestrzenną brył.
+Oznacza to, że trygonometria znosi dawne ograniczenie kątów prostych: ten sam wzór $P = \frac{1}{2}ab\sin\gamma$ działa w każdym trójkącie – ostrokątnym, prostokątnym i rozwartokątnym. W tej lekcji połączymy go z twierdzeniami sinusów i cosinusów, kalkulatorem naukowym oraz geometrią brył.
 
 ```recap
 title: Zanim zaczniesz – przypomnij sobie trygonometrię z poziomu podstawowego
@@ -86,7 +92,7 @@ tabs:
     link: /lekcja/pp2026-lo-3-matematyka-podstawowy/trygonometria-w-obliczeniach-geometrycznych
     linkLabel: Wróć do trygonometrii w obliczeniach
   - label: Trygonometria w trójkącie prostokątnym
-    text: 'W trójkącie prostokątnym z kątem ostrym $\alpha$: sinus to stosunek przyprostokątnej naprzeciw kąta $\alpha$ do przeciwprostokątnej, cosinus to stosunek przyprostokątnej przy kącie $\alpha$ do przeciwprostokątnej, a tangens to stosunek przyprostokątnej naprzeciw kąta $\alpha$ do przyprostokątnej przy kącie $\alpha$.'
+    text: 'W trójkącie prostokątnym z kątem ostrym $\alpha$: sinus to przyprostokątna naprzeciw $\alpha$ przez przeciwprostokątną, a cosinus to przyprostokątna przy $\alpha$ przez przeciwprostokątną. Tangens to stosunek przyprostokątnej naprzeciw $\alpha$ do przyprostokątnej przy $\alpha$.'
     link: /lekcja/pp2026-lo-1-matematyka-podstawowy/t-iv-2
     linkLabel: Wróć do trygonometrii kąta ostrego
   - label: Jak to się łączy z dzisiejszym tematem?
@@ -95,11 +101,13 @@ tabs:
 
 ## Pola trójkątów i czworokątów z użyciem trygonometrii
 
-Wzór $P = \frac{1}{2}ab\sin\gamma$ pozwala błyskawicznie wyprowadzić dwa potężne narzędzia poziomu rozszerzonego: wzór na pole **dowolnego czworokąta wypukłego** o znanych przekątnych oraz wzór wiążący pole trójkąta z **promieniem okręgu opisanego**.
+Wzór $P = \frac{1}{2}ab\sin\gamma$ pozwala wyprowadzić dwa ważne narzędzia poziomu rozszerzonego. Pierwszym jest wzór na pole dowolnego **czworokąta wypukłego** – czyli takiego, w którym wszystkie kąty wewnętrzne są mniejsze od $180^\circ$. Jego przekątne leżą w całości w środku figury, inaczej niż w figurze przypominającej grot strzały. Drugim jest wzór wiążący pole trójkąta z **promieniem $R$ okręgu opisanego** (okręgu przechodzącego przez wszystkie trzy wierzchołki trójkąta).
 
-Skąd bierze się wzór na pole dowolnego czworokąta wypukłego $ABCD$, w którym przekątne $AC$ i $BD$ mają długości $d_1$ oraz $d_2$ i przecinają się w punkcie $S$ pod kątem $\varphi$? Sprawdźmy mechanizm tego wzoru najpierw na konkretnych liczbach, a potem w postaci ogólnej. Załóżmy, że punkt $S$ dzieli pierwszą przekątną na odcinki $x = 3\text{ cm}$ i $y = 7\text{ cm}$ (więc długość całej przekątnej $d_1$ jako suma $x + y$ wynosi $10\text{ cm}$), a drugą przekątną na odcinki $u = 4\text{ cm}$ i $v = 2\text{ cm}$ (więc długość całej przekątnej $d_2$ jako suma $u + v$ wynosi $6\text{ cm}$), zaś kąt ostry między przekątnymi wynosi $\varphi = 30^\circ$.
+Skąd bierze się wzór na pole czworokąta wypukłego $ABCD$, którego przekątne $AC$ i $BD$ mają długości $d_1$ i $d_2$ oraz przecinają się w punkcie $S$ pod kątem $\varphi$? Sprawdźmy to najpierw na konkretnych liczbach.
 
-W czworokącie **wypukłym** obie przekątne przecinają się w punkcie $S$ leżącym wewnątrz czworokąta i rozcinają czworokąt $ABCD$ na cztery trójkąty o wspólnym wierzchołku $S$. Dwa z tych trójkątów mają przy punkcie $S$ kąt $\varphi = 30^\circ$, a dwa pozostałe mają kąt przyległy $180^\circ - \varphi = 150^\circ$. Ponieważ $\sin(180^\circ - \varphi) = \sin\varphi$, w polu każdego z czterech trójkątów pojawia się dokładnie ten sam czynnik $\sin\varphi$. Zsumujmy pola czterech trójkątów:
+Załóżmy, że punkt $S$ dzieli pierwszą przekątną na odcinki $x = 3\text{ cm}$ i $y = 7\text{ cm}$ (więc cała przekątna to $d_1 = 10\text{ cm}$). Drugą przekątną dzieli na odcinki $u = 4\text{ cm}$ i $v = 2\text{ cm}$ (cała przekątna to $d_2 = 6\text{ cm}$), a kąt ostry między przekątnymi wynosi $\varphi = 30^\circ$.
+
+W czworokącie wypukłym punkt przecięcia $S$ leży wewnątrz figury i dzieli ją na cztery trójkąty o wspólnym wierzchołku $S$. Dwa z nich mają przy $S$ kąt $\varphi = 30^\circ$, a dwa pozostałe – kąt przyległy $180^\circ - \varphi = 150^\circ$. Ponieważ $\sin(180^\circ - \varphi) = \sin\varphi$, w polu każdego z czterech trójkątów pojawia się ten sam czynnik $\sin\varphi$. Zsumujmy te cztery pola:
 
 $$
 P_{ABCD} = \frac{1}{2}xu\sin\varphi + \frac{1}{2}xv\sin\varphi + \frac{1}{2}yu\sin\varphi + \frac{1}{2}yv\sin\varphi
@@ -148,7 +156,7 @@ text: |
   $$
 ```
 
-Zanim policzymy, zobacz w obrazie trójkąt o bokach $7$, $8$ i $13$ z poniższego przykładu.
+Gdy w zadaniu znamy tylko długości trzech boków trójkąta, nie możemy od razu podstawić ich do wzoru z sinusem. Najpierw wyznaczamy szukany kąt z twierdzenia cosinusów, a dopiero potem obliczamy pole i promień okręgu opisanego $R$. Zanim policzymy, zobacz w obrazie trójkąt o bokach $7$, $8$ i $13$ z poniższego przykładu.
 
 ```scene
 model: matematyka/trojkat-sinusow-i-cosinusow
@@ -247,16 +255,18 @@ result: 'Kontrola ze wzoru $R = \frac{abc}{4P}$: $\frac{13 \cdot 8 \cdot 7}{4 \c
 
 ## Kąty nieelementarne, praca z kalkulatorem i pułapka sinusa
 
-W zadaniach szkolnych bardzo często trafiamy na kąty $30^\circ$, $45^\circ$, $60^\circ$, $120^\circ$, $135^\circ$ lub $150^\circ$, których wartości funkcji trygonometrycznych pamiętamy z tablic. W geodezji, budownictwie czy projektowaniu konstrukcji niemal nigdy nie dostajemy idealnego kąta $60^\circ$: wiązar dachowy może mieć kąt $40^\circ$, a nachylenie rampy może spełniać warunek $\operatorname{tg}\beta = 2{,}45$. Wtedy z pomocą przychodzi **kalkulator naukowy** oraz funkcje odwrotne do trygonometrycznych: $\sin^{-1}$ (arcus sinus), $\cos^{-1}$ (arcus cosinus) oraz $\operatorname{tg}^{-1}$ (arcus tangens).
+W zadaniach szkolnych często trafiamy na kąty tablicowe ($30^\circ, 45^\circ, 60^\circ, 120^\circ, 135^\circ, 150^\circ$). W geodezji i budownictwie dominują jednak **kąty nieelementarne** – czyli kąty, których funkcji trygonometrycznych nie da się zapisać prostym ułamkiem z pierwiastkiem. Na przykład **wiązar dachowy** (konstrukcja nośna dachu z połączonych belek) może mieć kąt $40^\circ$, a rampa nachylenie $\operatorname{tg}\beta = 2{,}45$.
 
-Zanim naciśniesz klawisz na kalkulatorze, musisz poznać trzy zasady, które chronią przed kosztownymi błędami rachunkowymi.
+W takich obliczeniach używamy **kalkulatora naukowego** oraz **funkcji odwrotnych do trygonometrycznych**: $\sin^{-1}$ (arcus sinus), $\cos^{-1}$ (arcus cosinus) oraz $\operatorname{tg}^{-1}$ (arcus tangens). Zwykłe funkcje zamieniają znany kąt na liczbę, natomiast funkcje odwrotne działają w drugą stronę – z podanej wartości odzyskują miarę kąta. Uwaga: zapis $\sin^{-1}(x)$ na klawiszu oznacza funkcję odwrotną, a **nie** ułamek $\frac{1}{\sin x}$!
+
+Zanim naciśniesz klawisz na kalkulatorze, poznaj trzy zasady, które chronią przed kosztownymi błędami rachunkowymi.
 
 ```callout
 kind: uwaga
 title: Trzy pułapki pracy z kalkulatorem naukowym w geometrii
 text: |
-  1. **Tryb stopni (`DEG`) a tryb radianów (`RAD`):** przed pierwszym obliczeniem sprawdź wskaźnik na wyświetlaczu kalkulatora. Jeśli pracujesz w stopniach, kalkulator musi być ustawiony na `DEG`. Wartość $\sin 30$ w trybie `RAD` wynosi około $-0{,}988$ zamiast $0{,}5$!
-  2. **Niejednoznaczność funkcji $\sin^{-1}$ dla kątów trójkąta:** dwa różne kąty z przedziału $(0^\circ, 180^\circ)$ – ostry $\alpha$ oraz rozwarty $180^\circ - \alpha$ – mają **taki sam sinus**. Kalkulator dla $\sin^{-1}(0{,}9883)$ pokaże wyłącznie kąt ostry $81{,}2^\circ$, nawet jeśli w trójkącie szukany kąt w rzeczywistości wynosi $180^\circ - 81{,}2^\circ = 98{,}8^\circ$! Natomiast funkcja $\cos^{-1}$ dla każdego kąta z przedziału $(0^\circ, 180^\circ)$ daje **jedyną** poprawną odpowiedź, ponieważ cosinus kąta ostrego jest dodatni, a rozwartego – ujemny.
+  1. **Tryb stopni (`DEG`) a tryb radianów (`RAD`):** przed pierwszym obliczeniem sprawdź wskaźnik na wyświetlaczu. **Radian** to inna jednostka miary kąta niż stopień, w której kąt półpełny $180^\circ$ odpowiada liczbie $\pi \approx 3{,}14$. Gdy pracujesz w stopniach, kalkulator musi być ustawiony na `DEG` – wartość $\sin 30$ w trybie `RAD` wynosi około $-0{,}988$ zamiast $0{,}5$!
+  2. **Niejednoznaczność funkcji $\sin^{-1}$ dla kątów trójkąta:** dwa różne kąty z przedziału $(0^\circ, 180^\circ)$ – ostry $\alpha$ oraz rozwarty $180^\circ - \alpha$ – mają **taki sam sinus**. Kalkulator dla $\sin^{-1}(0{,}9883)$ pokaże wyłącznie kąt ostry $81{,}2^\circ$, nawet gdy szukany kąt wynosi $180^\circ - 81{,}2^\circ = 98{,}8^\circ$. Funkcja $\cos^{-1}$ daje natomiast **jedyną** poprawną odpowiedź, bo cosinus kąta ostrego jest dodatni, a rozwartego – ujemny.
   3. **Zasada niezaokrąglania w środku obliczeń:** w krokach pośrednich zachowuj pełną pamięć kalkulatora albo co najmniej cztery cyfry po przecinku. Zaokrąglenie wykonuj dopiero w odpowiedzi końcowej.
 ```
 
@@ -304,14 +314,16 @@ result: 'Metoda z $\sin^{-1}$ dałaby $81{,}2^\circ$ – kąt ostry o tym samym 
 
 ## Trygonometria w bryłach: jak wyciąć właściwy przekrój trójkątny?
 
-Przejdźmy teraz do trzeciego filaru zastosowań trygonometrii: **stereometrii**, czyli obliczania wysokości i objętości graniastosłupów oraz ostrosłupów. Wielu uczniów obawia się zadań z bryłami, ponieważ rysunek przestrzenny ma wiele krawędzi nakładających się na siebie. Tymczasem kluczowa strategia jest zaskakująco prosta: **każde zadanie z bryłą sprowadzamy do jednego lub dwóch płaskich trójkątów wyciętych z wnętrza bryły albo z jej podstawy**.
+Przejdźmy teraz do trzeciego filaru zastosowań trygonometrii: **stereometrii**, czyli geometrii brył w przestrzeni trójwymiarowej (takich jak graniastosłupy i ostrosłupy). Wielu uczniów obawia się zadań z bryłami, bo na rysunku przestrzennym krawędzie nakładają się na siebie.
+
+Kluczowa strategia jest jednak prosta: **każde zadanie z bryłą sprowadzamy do jednego lub dwóch płaskich przekrojów trójkątnych** – czyli płaskich trójkątów wyciętych z wnętrza bryły, jej ścian bocznych albo podstawy.
 
 ```recap
 title: Przypomnienie ze stereometrii – kąty i objętości brył
 prompt: Zanim przejdziesz do przykładu przestrzennego, upewnij się, że bezbłędnie wskazujesz kąty w bryłach oraz wzory na objętość.
 tabs:
   - label: Kąty w graniastosłupach i ostrosłupach
-    text: 'Kąt między odcinkiem (np. krawędzią boczną lub przekątną ściany) a płaszczyzną podstawy to kąt między tym odcinkiem a jego **rzutem prostokątnym** na płaszczyznę podstawy. Kąt nachylenia ściany bocznej ostrosłupa prawidłowego do podstawy tworzą wysokość tej ściany bocznej oraz odcinek łączący spodek wysokości ostrosłupa ze środkiem krawędzi podstawy.'
+    text: 'Kąt między odcinkiem (np. krawędzią boczną lub przekątną ściany) a płaszczyzną podstawy to kąt między tym odcinkiem a jego **rzutem prostokątnym** (cieniem rzuconym prostopadle z góry na podstawę). Kąt nachylenia ściany bocznej ostrosłupa prawidłowego do podstawy tworzą wysokość tej ściany oraz odcinek od spodka wysokości bryły do środka krawędzi podstawy.'
     link: /lekcja/pp2026-lo-4-matematyka-podstawowy/katy-w-graniastoslupach-i-ostroslupach
     linkLabel: Wróć do kątów w bryłach
   - label: Objętość graniastosłupa i ostrosłupa
@@ -618,6 +630,6 @@ questions:
 ## Podsumowanie
 
 - **Wzór na pole trójkąta z sinusem działa bez wyjątków:** wzór $P = \frac{1}{2}ab\sin\gamma$ obowiązuje dla kątów ostrych, prostych i rozwartych, ponieważ $\sin(180^\circ - \gamma) = \sin\gamma$. Bezpośrednio wynikają z niego wzory na pole równoległoboku ($P = ab\sin\alpha$), pole dowolnego czworokąta wypukłego o danych przekątnych ($P = \frac{1}{2} d_1 d_2 \sin\varphi$) oraz zależność $P = \frac{abc}{4R}$.
-- **Łączenie twierdzeń z trygonometrią:** gdy w trójkącie znasz same boki lub dwa boki i kąt między nimi, najpierw wyznaczasz brakujący element z twierdzenia cosinusów albo twierdzenia sinusów, a dopiero potem obliczasz pole czy promień okręgu opisanego.
-- **Świadome korzystanie z kalkulatora:** pilnuj trybu stopni (`DEG`), nie zaokrąglaj wyników pośrednich i pamiętaj, że funkcja $\sin^{-1}$ nie rozpoznaje kątów rozwartych – do wyznaczania największego kąta trójkąta najbezpieczniej używać twierdzenia cosinusów i funkcji $\cos^{-1}$.
-- **Strategia na objętości brył:** każde zadanie ze stereometrii rozbijaj na płaskie trójkąty – najpierw wyznacz w podstawie potrzebne krawędzie i pole $P_p$, a następnie wytnij właściwy trójkąt prostokątny z wysokością bryły $H$, aby obliczyć objętość graniastosłupa ($V = P_p \cdot H$) lub ostrosłupa ($V = \frac{1}{3} P_p \cdot H$).
+- **Łączenie twierdzeń z trygonometrią:** gdy znasz same boki lub dwa boki i kąt między nimi, najpierw wyznacz brakujący element z twierdzenia cosinusów albo sinusów. Dopiero potem oblicz pole lub promień okręgu opisanego.
+- **Świadome korzystanie z kalkulatora:** pilnuj trybu stopni (`DEG`) i nie zaokrąglaj wyników pośrednich. Funkcja $\sin^{-1}$ nie rozpoznaje kątów rozwartych, więc największy kąt trójkąta najbezpieczniej wyznaczać z twierdzenia cosinusów i funkcji $\cos^{-1}$.
+- **Strategia na objętości brył:** każde zadanie ze stereometrii rozbijaj na płaskie trójkąty. Najpierw wyznacz w podstawie potrzebne krawędzie i pole $P_p$. Następnie wytnij właściwy trójkąt prostokątny z wysokością bryły $H$, aby obliczyć objętość graniastosłupa ($V = P_p \cdot H$) lub ostrosłupa ($V = \frac{1}{3} P_p \cdot H$).

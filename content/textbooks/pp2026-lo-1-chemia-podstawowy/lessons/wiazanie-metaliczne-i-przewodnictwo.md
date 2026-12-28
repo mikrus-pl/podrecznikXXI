@@ -17,11 +17,47 @@ Wykonaj proste doświadczenie myślowe. Na kowadle leżą dwa błyszczące kawa�
 
 To nie koniec zagadek. Jeśli zostawisz metalową łyżeczkę w gorącej herbacie, po minucie jej uchwyt parzy palce, podczas gdy drewniana lub plastikowa łyżka pozostaje chłodna. Miedziany drut przewodzi prąd do każdej żarówki w domu, a wypolerowane srebro odbija światło jak lustro.
 
-Co takiego kryje się we wnętrzu metali, że **jeden prosty model budowy** tłumaczy naraz wszystkie cztery zjawiska: przewodnictwo elektryczne, przewodnictwo cieplne, kowalność i metaliczny połysk?
+Co takiego kryje się we wnętrzu metali, że **jeden model budowy** tłumaczy naraz przewodnictwo elektryczne, przewodnictwo cieplne, kowalność i metaliczny połysk? Zrozumienie tej struktury pozwala świadomie dobierać materiały w elektrotechnice, budownictwie i przemyśle, a także porównywać wszystkie trzy główne typy wiązań chemicznych poznawane w klasie pierwszej.
+
+```recap
+title: 'Zanim zaczniesz – przypomnij sobie podstawy'
+prompt: 'Ta lekcja dopełnia obraz trzech głównych typów wiązań chemicznych. Otwórz wybraną kartę, jeśli chcesz odświeżyć wcześniejsze pojęcia.'
+tabs:
+  - label: 'Metale i ich elektroujemność'
+    text: 'Atomy metali mają zazwyczaj $1$, $2$ lub $3$ elektrony walencyjne i niską elektroujemność, dlatego łatwo oddają zewnętrzne elektrony.'
+    link: /lekcja/pp2026-lo-1-chemia-podstawowy/metale-niemetale-metaloidy-i-trendy
+    linkLabel: 'Wróć do lekcji o metalach i trendach'
+  - label: 'Wiązanie jonowe i sieć krystaliczna'
+    text: 'W krysztale jonowym naprzemiennie ułożone kationy i aniony są unieruchomione, przez co stała sól jest krucha i nie przewodzi prądu.'
+    link: /lekcja/pp2026-lo-1-chemia-podstawowy/wiazanie-jonowe-i-dysocjacja-dipolowa
+    linkLabel: 'Wróć do lekcji o wiązaniu jonowym'
+  - label: 'Wiązanie kowalencyjne'
+    text: 'Atomy niemetali tworzą wiązania kowalencyjne przez uwspólnianie par elektronowych między dwoma sąsiednimi atomami.'
+    link: /lekcja/pp2026-lo-1-chemia-podstawowy/wiazanie-kowalencyjne-i-wzory-elektronowe
+    linkLabel: 'Wróć do lekcji o wiązaniu kowalencyjnym'
+```
 
 ## Morze swobodnych elektronów – czym jest wiązanie metaliczne?
 
-W poprzedniej lekcji udało się ustalić dwie kluczowe cechy atomów metali: mają **mało elektronów walencyjnych** (zwykle 1, 2 lub 3) oraz **niską elektroujemność** – niezbyt mocno trzymają swoje zewnętrzne elektrony.
+Atomy metali (np. sodu $\text{Na}$, magnezu $\text{Mg}$ czy miedzi $\text{Cu}$) mają mało elektronów walencyjnych (zwykle $1$–$3$) i niską elektroujemność, więc słabo trzymają zewnętrzne elektrony. Gdy miliardy takich atomów tworzą kryształ, nie ma obok żadnego niemetalu, który przejąłby te elektrony na wyłączność.
+
+W rezultacie **elektrony walencyjne odrywają się od macierzystych atomów i stają się wspólną własnością całego kryształu**. Takie uwolnienie elektronów z przypisania do konkretnego atomu nazywamy **delokalizacją**. Powstaje ruchliwa **chmura elektronowa** (zwana obrazowo **„morzem” swobodnych elektronów**), w której elektrony mogą przemieszczać się między wszystkimi atomami.
+
+W stałych miejscach (węzłach) sieci krystalicznej pozostają natomiast uporządkowane, dodatnio naładowane **kationy metalu** (zwane też **zrębami atomowymi**, np. $\text{Na}^+$, $\text{Mg}^{2+}$, $\text{Al}^{3+}$). Ujemna chmura swobodnych elektronów opływa je ze wszystkich stron i działa jak elastyczne przyciąganie elektrostatyczne, które równoważy odpychanie dodatnich kationów.
+
+```callout
+kind: definicja
+title: Wiązanie metaliczne
+text: '**Wiązanie metaliczne** to silne, bezkierunkowe oddziaływanie elektrostatyczne pomiędzy dodatnimi kationami metalu (tworzącymi sieć krystaliczną) a zdelokalizowanymi, swobodnymi elektronami walencyjnymi wspólnymi dla całego kryształu.'
+```
+
+```callout
+kind: uwaga
+title: Czy kawałek metalu ma ładunek elektryczny?
+text: 'Mimo obecności dodatnich kationów w węzłach sieci cały kawałek metalu jest **elektrycznie obojętny**. Dokładnie tyle elektronów, ile opuściło atomy metalu, krąży wewnątrz kryształu jako morze swobodnych elektronów – suma ładunków dodatnich i ujemnych zawsze wynosi zero.'
+```
+
+Obejrzyj tę budowę w powiększeniu i sprawdź, co dzieje się ze swobodnymi elektronami po przyłożeniu napięcia:
 
 ```scene
 model: fizyka/przewodnik-od-srodka
@@ -70,22 +106,6 @@ parts:
     text: 'Bez napięcia stoi w miejscu. Pod napięciem pełznie razem z całą chmurą elektronów.'
 ```
 
-Co się dzieje, gdy miliardy atomów metalu (na przykład sodu $\text{Na}$, magnezu $\text{Mg}$ albo miedzi $\text{Cu}$) zbliżają się do siebie i tworzą kryształ? Każdy atom chętnie oddaje elektrony walencyjne, ale w pobliżu nie ma żadnego niemetalu, który chciałby je przyjąć na wyłączność! Zamiast tworzyć pary przypisane do konkretnych sąsiadów, **elektrony walencyjne odrywają się od macierzystych atomów i stają się wspólną własnością całego kryształu**. Mówimy, że ulegają **delokalizacji** – tworzą ruchliwą chmurę, nazywaną obrazowo **„morzem” (lub gazem) swobodnych elektronów**.
-
-W węzłach sieci krystalicznej pozostają natomiast uporządkowane, dodatnio naładowane **kationy metalu** (zręby atomowe, np. $\text{Na}^+$, $\text{Mg}^{2+}$, $\text{Al}^{3+}$). Ujemne „morze” elektronów opływa je ze wszystkich stron i działa jak silny, elastyczny klej elektrostatyczny, który równoważy wzajemne odpychanie dodatnich kationów.
-
-```callout
-kind: definicja
-title: Wiązanie metaliczne
-text: '**Wiązanie metaliczne** to silne, bezkierunkowe oddziaływanie elektrostatyczne pomiędzy dodatnimi kationami metalu (tworzącymi sieć krystaliczną) a zdelokalizowanymi, swobodnymi elektronami walencyjnymi wspólnymi dla całego kryształu.'
-```
-
-```callout
-kind: uwaga
-title: Czy kawałek metalu ma ładunek elektryczny?
-text: 'Mimo obecności dodatnich kationów w węzłach sieci cały kawałek metalu jest **elektrycznie obojętny**. Dokładnie tyle elektronów, ile opuściło atomy metalu, krąży wewnątrz kryształu jako morze swobodnych elektronów – suma ładunków dodatnich i ujemnych zawsze wynosi zero.'
-```
-
 ## Jeden model, cztery makroskopowe zagadki rozwiązane
 
 Zobacz, jak z jednego obrazu – kationów zanurzonych w ruchliwym morzu elektronów – natychmiast wynikają wszystkie charakterystyczne własności metali.
@@ -95,7 +115,7 @@ title: Jak budowa mikroskopowa tłumaczy cechy metali?
 steps:
   - icon: ⚡
     title: '1. Świetne przewodnictwo elektryczne'
-    text: 'Gdy drut miedziany nie jest podłączony do baterii, swobodne elektrony pędzą w nim chaotycznie we wszystkich kierunkach – nie ma żadnego przepływu netto. W chwili przyłożenia napięcia pole elektryczne nadaje im wspólny kierunek: elektrony zaczynają przemieszczać się uporządkowanie od bieguna ujemnego do dodatniego. To właśnie ten zorganizowany ruch swobodnych elektronów stanowi **prąd elektryczny w metalach**.'
+    text: 'Gdy drut miedziany nie jest podłączony do baterii, swobodne elektrony pędzą w nim chaotycznie we wszystkich kierunkach – ruchy w przeciwne strony znoszą się, więc nie ma żadnego **przepływu netto** (wypadkowego przesunięcia ładunków). Po przyłożeniu napięcia pole elektryczne nadaje elektronom wspólny kierunek od bieguna ujemnego do dodatniego, co stanowi **prąd elektryczny w metalach**.'
   - icon: 🔥
     title: '2. Wysokie przewodnictwo cieplne'
     text: 'Gdy zanurzasz koniec stalowej łyżeczki w gorącej wodzie, kationy w tym miejscu zaczynają gwałtowniej drgać. Swobodne elektrony zderzają się z nimi, przejmują część energii kinetycznej i błyskawicznie przenoszą ją w głąb uchwytu, gdzie w kolejnych zderzeniach wprawiają w silniejsze drgania chłodniejsze kationy. W materiałach bez swobodnych elektronów (drewno, tworzywa) ciepło wędruje tylko powolnymi drganiami cząsteczek.'
@@ -284,5 +304,6 @@ questions:
 
 - **Wiązanie metaliczne** to bezkierunkowe oddziaływanie elektrostatyczne między dodatnimi **kationami metalu** w sieci krystalicznej a **„morzem” zdelokalizowanych, swobodnych elektronów**.
 - Cały kawałek metalu pozostaje elektrycznie obojętny, ponieważ ładunek swobodnych elektronów dokładnie równoważy ładunek kationów.
-- Model swobodnych elektronów tłumaczy jednocześnie cztery kluczowe właściwości metali: **przewodnictwo elektryczne** (uporządkowany dryf elektronów), **przewodnictwo cieplne** (szybki transport energii kinetycznej), **kowalność i ciągliwość** (poślizg warstw kationów bez rozrywania wiązania) oraz **metaliczny połysk** (odbijanie światła przez swobodne elektrony).
+- Model swobodnych elektronów wyjaśnia **przewodnictwo elektryczne** (uporządkowany dryf elektronów) oraz **przewodnictwo cieplne** (szybki transport energii kinetycznej).
+- Ten sam model tłumaczy **kowalność i ciągliwość** (poślizg warstw kationów bez rozrywania wiązania) oraz **metaliczny połysk** (odbijanie światła przez swobodne elektrony).
 - W przeciwieństwie do kruchych kryształów jonowych i izolatorów kowalencyjnych, metale przewodzą prąd już w stanie stałym i dają się plastycznie kształtować.

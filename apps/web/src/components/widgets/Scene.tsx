@@ -1,8 +1,8 @@
 import { Segmented } from "../Segmented";
-import { Component, Suspense, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { Component, Suspense, useContext, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { MiniMarkdown } from "../MiniMarkdown";
 import { getScene } from "../../scenes/registry";
-import { SceneContext, type SceneState, type SceneStepInfo, type ScenePartInfo, type Vec3 } from "../../scenes/kit/context";
+import { SceneContext, ScenePausedContext, type SceneState, type SceneStepInfo, type ScenePartInfo, type Vec3 } from "../../scenes/kit/context";
 import "./scene.css";
 
 export interface SceneSpec {
@@ -162,6 +162,7 @@ export function Scene({ spec }: { spec: SceneSpec }) {
   const anchors = useRef(new Map()).current;
   const markerEls = useRef(new Map<string, HTMLElement>()).current;
   const reduced = useReducedMotion();
+  const paused = useContext(ScenePausedContext);
   const controls = spec.controls ?? [];
   const [values, setValues] = useState<Record<string, unknown>>(() => Object.fromEntries(controls.map((c) => [c.id, initialValue(c)])));
 
@@ -169,7 +170,7 @@ export function Scene({ spec }: { spec: SceneSpec }) {
   const playback = controls.find(c => c.id === playing);
   const { min, max, step: increment, playbackSeconds } = playback ?? {};
   useEffect(() => {
-    if (!playing || !playbackSeconds || min === undefined || max === undefined || !increment) return;
+    if (paused || !playing || !playbackSeconds || min === undefined || max === undefined || !increment) return;
     const start = Number(values[playing]);
     const from = start === max ? min : start;
     const duration = playbackSeconds * 1000;
@@ -188,7 +189,7 @@ export function Scene({ spec }: { spec: SceneSpec }) {
     }
     frame = requestAnimationFrame(advance);
     return () => cancelAnimationFrame(frame);
-  }, [playing, min, max, increment, playbackSeconds]); // values odczytujemy tylko w chwili uruchomienia
+  }, [paused, playing, min, max, increment, playbackSeconds]); // values odczytujemy tylko w chwili uruchomienia
 
   const parts = useMemo(() => {
     const m = new Map<string, ScenePartInfo>();
@@ -271,7 +272,7 @@ export function Scene({ spec }: { spec: SceneSpec }) {
     state: { ...(spec.params ?? {}), ...(stepInfo?.state ?? {}), ...values },
     setValue: (key, value) => setValues((o) => (o[key] === value ? o : { ...o, [key]: value })),
     focus,
-    motion: reduced ? 0 : 1,
+    motion: reduced || paused ? 0 : 1,
     showMarkers: spec.markers !== false && mode === "explore",
     anchors,
     markerEls,

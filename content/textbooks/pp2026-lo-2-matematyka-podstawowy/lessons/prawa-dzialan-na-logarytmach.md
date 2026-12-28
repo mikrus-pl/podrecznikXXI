@@ -13,21 +13,45 @@ keywords: [prawa działań na logarytmach, logarytm iloczynu, logarytm ilorazu, 
 
 ## Sekretna broń astronomów i konstruktorów rakiet
 
-Zanim na biurkach pojawiły się kalkulatory elektroniczne, astronomowie (jak Johannes Kepler), nawigatorzy na oceanach oraz inżynierowie misji Apollo musieli codziennie mnożyć i dzielić liczby o ośmiu albo dziesięciu cyfrach. Jedna pomyłka w mnożeniu pisemnym mogła kosztować rozbity statek lub nietrafioną orbitę.
+Zanim na biurkach pojawiły się kalkulatory elektroniczne, astronomowie (jak Johannes Kepler), nawigatorzy na oceanach oraz inżynierowie misji Apollo musieli codziennie mnożyć i dzielić liczby o ośmiu albo dziesięciu cyfrach. Jedna pomyłka w mnożeniu pisemnym mogła kosztować błędny kurs statku lub nietrafioną orbitę.
 
-Przez ponad 350 lat ludzkość radziła sobie z tym dzięki **tablicom logarytmicznym i suwakom logarytmicznym**. Dlaczego logarytmy zrewolucjonizowały naukę? Ponieważ dokonują niezwykłej zamiany:
+Z pomocą przyszedł **logarytm** – zapis, który odpowiada na pytanie o wykładnik potęgi (na przykład $\log_{10} 1000 = 3$, ponieważ $10^3 = 1000$). Okazało się, że dzięki logarytmom można dokonać niezwykłej zamiany trudnych działań na dużo prostsze:
 
-- **trudne mnożenie** zamieniają w zwykłe **dodawanie**,
-- **dzielenie** zamieniają w **odejmowanie**,
+- **trudne mnożenie** zamieniają w zwykłe **dodawanie** (wynik mnożenia nazywa się **iloczynem**),
+- **dzielenie** zamieniają w **odejmowanie** (wynik dzielenia nazywa się **ilorazem**),
 - **potęgowanie i pierwiastkowanie** zamieniają w zwykłe **mnożenie**!
 
-Ta sama zasada rządzi dzisiaj w akustyce, chemii i sejsmologii. Kiedy obok jednego głośnika włączysz drugi identyczny (czyli **mnożysz** natężenie dźwięku przez $2$), głośność w decybelach wcale się nie podwaja – tylko **dodaje się** zawsze tyle samo (około $+3\text{ dB}$). Zobaczmy, skąd bierze się ta magia!
+Dopiero na podstawie tej własności powstały dwa narzędzia rachunkowe, których ludzie używali przez ponad 350 lat:
+
+- **tablice logarytmiczne** – grube, drukowane księgi z wcześniej wyliczonymi i zapisanymi logarytmami tysięcy liczb; żeby pomnożyć dwie wielkie liczby, wystarczyło odczytać z książki dwa logarytmy, dodać je do siebie i z tej samej książki odczytać liczbę odpowiadającą sumie,
+- **suwak logarytmiczny** – mechaniczna linijka z ruchomą środkową częścią i podziałką opartą na logarytmach; mnożyło się na niej liczby przez fizyczne dokładanie do siebie długości dwóch odcinków.
+
+Ta sama zasada rządzi dzisiaj w **akustyce** (nauce o dźwięku), chemii i **sejsmologii** (nauce o trzęsieniach ziemi). Kiedy obok jednego głośnika włączy się drugi identyczny, moc dźwięku docierająca do ucha (**natężenie dźwięku**) mnoży się przez $2$. Mimo to głośność mierzona w **decybelach** ($\text{dB}$, jednostce poziomu dźwięku) wcale się nie podwaja – zamiast tego **dodaje się** zawsze tyle samo, około $+3\text{ dB}$. Zobaczmy, skąd się to bierze!
+
+```recap
+title: Zanim zaczniesz – trzy rzeczy, na których opiera się ta lekcja
+tabs:
+  - label: Czym jest logarytm?
+    text: |
+      Zapis $\log_a x$ to pytanie: „do jakiej potęgi trzeba podnieść podstawę $a$, aby otrzymać liczbę $x$?”. Na przykład $\log_2 8 = 3$, ponieważ $2^3 = 8$.
+    link: /lekcja/pp2026-lo-1-matematyka-podstawowy/logarytm
+  - label: Prawa działań na potęgach
+    text: |
+      Przy mnożeniu potęg o tej samej podstawie wykładniki się dodaje ($a^m \cdot a^n = a^{m+n}$), przy dzieleniu odejmuje ($\frac{a^m}{a^n} = a^{m-n}$), a przy potęgowaniu potęgi mnoży ($(a^m)^r = a^{m \cdot r}$).
+    link: /lekcja/pp2026-lo-1-matematyka-podstawowy/potegi-i-pierwiastki
+  - label: Co znaczą znaki we wzorze?
+    text: |
+      Symbol $\iff$ oznacza równoważność („wtedy i tylko wtedy, gdy”). Zapis $a > 0$ i $a \neq 1$ mówi, że podstawa logarytmu musi być dodatnia i różna od jedynki, a $x > 0$ – że liczba logarytmowana musi być dodatnia.
+    link: /lekcja/pp2026-lo-1-matematyka-podstawowy/podstawy-znaki-i-wzory
+```
 
 ## Lustrzane odbicie praw potęgowania
 
-Z wcześniejszej lekcji o logarytmach pamiętasz jedno zdanie, które wyjaśnia wszystko: **logarytm to szukany wykładnik potęgi.**
+Wiesz już, że jedno zdanie wyjaśnia sens logarytmu: **logarytm to szukany wykładnik potęgi.**
 
-Dla podstawy naturalnej $a > 1$ (a ogólniej dla każdej dozwolonej podstawy $a > 0$, $a \neq 1$) oraz liczb dodatnich $x > 0$, $y > 0$ oznaczmy oba wykładniki literami $m$ i $n$:
+Dlaczego wymagamy, aby **podstawa logarytmu** spełniała warunki $a > 0$ i $a \neq 1$? Bo dla $a = 1$ każda potęga $1^m$ daje zawsze $1$, więc pytanie „jaki wykładnik da $8$?” nie ma odpowiedzi, a dla ujemnego $a$ nie wszystkie potęgi ułamkowe istnieją w liczbach rzeczywistych. Z kolei **liczby logarytmowane** (argumenty) muszą być ściśle dodatnie ($x > 0$, $y > 0$), ponieważ dodatnia podstawa $a$ podniesiona do dowolnej potęgi rzeczywistej daje zawsze wynik dodatni.
+
+Dla dozwolonej podstawy $a > 0$, $a \neq 1$ (w zadaniach często naturalnej $a > 1$) oraz liczb $x > 0$, $y > 0$ oznaczmy oba szukane wykładniki literami $m$ i $n$:
 
 $$
 \log_a x = m \iff a^m = x
@@ -131,7 +155,7 @@ parts:
       - eq: '\log_a(x^r) = r \cdot m'
         op: 'Wracamy do oznaczenia $m = \log_a x$'
     final: '\log_a(x^r) = r \cdot \log_a x'
-result: 'Wzory na logarytmy nie spadły z nieba – mówią dokładnie to samo co znane z podstawówki prawa potęgowania, tylko zapisane od strony wykładników. Kto pamięta prawa potęgowania, ten zawsze odtworzy prawa logarytmów!'
+result: 'Wzory na logarytmy nie spadły z nieba – mówią dokładnie to samo co prawa potęgowania, tylko zapisane od strony wykładników. Znając prawa potęgowania, zawsze można odtworzyć prawa logarytmów!'
 ```
 
 Spójrz na oba światy ustawione naprzeciwko siebie jak w lustrze:
@@ -187,7 +211,7 @@ parts:
 result: 'Trójka nie jest równa czwórce ($3 \neq 4$). Dodawanie logarytmów odpowiada **mnożeniu** ich argumentów ($\log_2 4 + \log_2 4 = \log_2 16$, czyli $4$), a dla $\log_a(x + y)$ w ogóle nie istnieje prosty wzór rozbijający.'
 ```
 
-Podobnie nie wolno mylić ilorazu dwóch logarytmów z logarytmem ilorazu. Dla $x = 8$, $y = 2$ oraz podstawy $2$:
+Podobnie nie wolno mylić dwóch różnych zapisów: **ilorazu dwóch logarytmów** (gdy najpierw liczymy dwa osobne logarytmy, a potem dzielimy jeden wynik przez drugi) z **logarytmem ilorazu** (gdy najpierw dzielimy liczby w środku, a dopiero potem liczymy jeden logarytm). Dla $x = 8$, $y = 2$ oraz podstawy $2$:
 
 - iloraz dwóch logarytmów daje:
 
@@ -386,7 +410,7 @@ parts:
 
 Prawa działań na logarytmach wyjaśniają zachowanie trzech słynnych skal naukowych:
 
-- **Decybele (akustyka):** poziom natężenia dźwięku wyraża wzór $L = 10\log_{10}\frac{I}{I_0}$. Zobaczmy, co się stanie, gdy natężenie dźwięku $I$ wzrośnie **$100$ razy** (nowe natężenie to $100I$):
+- **Decybele (akustyka, nauka o dźwięku):** poziom głośności dźwięku wyraża wzór $L = 10\log_{10}\frac{I}{I_0}$, gdzie $I$ oznacza natężenie dźwięku (ilość energii fali dźwiękowej padającej w sekundzie na metr kwadratowy), a $I_0$ to stały próg słyszalności ludzkiego ucha. Zobaczmy, co się stanie, gdy natężenie dźwięku $I$ wzrośnie **$100$ razy** (nowe natężenie to $100I$):
 
 ```derivation
 title: 'Decybele – sto razy większe natężenie'
@@ -410,7 +434,7 @@ final: 'L_{\text{nowe}} = L + 20\text{ dB}'
 result: 'Stukrotny wzrost natężenia dźwięku zawsze **dodaje** dokładnie $20\text{ dB}$, a podwojenie natężenia (dwa identyczne głośniki) dodaje $10\log_{10} 2 \approx 3\text{ dB}$.'
 ```
 
-- **Skala pH (chemia):** kwasowość roztworu opisuje wzór $\text{pH} = -\log_{10} c$, gdzie $c$ oznacza stężenie molowe jonów wodorowych. Sprawdźmy, co dzieje się po **$10$-krotnym rozcieńczeniu** roztworu kwasu (nowe stężenie to $\frac{c}{10}$):
+- **Skala pH (chemia):** kwasowość roztworu opisuje wzór $\text{pH} = -\log_{10} c$, gdzie $c$ oznacza **stężenie molowe** jonów wodorowych (czyli liczbę moli tych jonów w jednym litrze roztworu; im jest ich więcej, tym roztwór jest bardziej kwaśny). Sprawdźmy, co dzieje się po **$10$-krotnym rozcieńczeniu** roztworu kwasu (nowe stężenie to $\frac{c}{10}$):
 
 ```derivation
 title: 'Skala pH – rozcieńczenie dziesięć razy'
@@ -433,9 +457,9 @@ final: '\text{pH}_{\text{nowe}} = \text{pH} + 1'
 result: 'Każde dziesięciokrotne rozcieńczenie roztworu kwasu podnosi wartość $\text{pH}$ dokładnie o $1$.'
 ```
 
-- **Trzęsienia ziemi (magnituda):** w skali sejsmicznej wzrost magnitudy o $1$ stopień oznacza $10$-krotny wzrost amplitudy drgań gruntu. Zatem różnica o $3$ stopnie (np. między wstrząsem o magnitudzie $4$ a trzęsieniem o magnitudzie $7$) oznacza amplitudę większą aż $10^3 = 1000$ razy!
+- **Trzęsienia ziemi (magnituda):** **magnituda** to liczba na skali sejsmicznej mierząca siłę trzęsienia ziemi. Jej wzrost o $1$ stopień oznacza $10$-krotny wzrost **amplitudy** (maksymalnego wychylenia) drgań gruntu. Zatem różnica o $3$ stopnie (np. między wstrząsem o magnitudzie $4$ a trzęsieniem o magnitudzie $7$) oznacza amplitudę większą aż $10^3 = 1000$ razy!
 
-## Poćwicz samodzielnie
+## Sprawdź się bez podglądania
 
 Spróbuj rozwiązać każde z czterech zadań na kartce, zanim odkryjesz pełne rozwiązanie.
 

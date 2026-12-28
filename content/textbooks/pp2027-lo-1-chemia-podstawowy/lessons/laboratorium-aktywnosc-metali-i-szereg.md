@@ -13,16 +13,35 @@ keywords: [szereg elektrochemiczny metali, aktywność metali, kwas solny, magne
 
 ## Dlaczego starożytne złoto lśni, a wstążka magnezowa znika w oczach?
 
-Archeolodzy co roku wydobywają z wilgotnej ziemi rzymskie monety ze złota, srebra i brązu (stopu miedzi), na których po dwóch tysiącach lat wciąż można odczytać napisy. Tymczasem stalowy gwóźdź pozostawiony na deszczu rdzewieje w kilka tygodni, a kawałek magnezu wrzucony do lekko kwaśnego roztworu zaczyna natychmiast wrzeć od pęcherzyków gazu.
+Archeolodzy co roku wydobywają z wilgotnej ziemi rzymskie monety ze złota, srebra i brązu (stopu miedzi), na których po dwóch tysiącach lat wciąż można odczytać napisy. Tymczasem stalowy gwóźdź na deszczu rdzewieje w kilka tygodni, a kawałek magnezu w kwaśnym roztworze natychmiast pieni się od pęcherzyków gazu.
 
-Wszystkie metale mają wiązanie metaliczne i skłonność do oddawania elektronów – ale **nie wszystkie oddają je równie chętnie**. Dziś w szkolnym laboratorium sprawdzisz na własne oczy, jak trzy popularne metale – **magnez ($\text{Mg}$)**, **cynk ($\text{Zn}$)** oraz **miedź ($\text{Cu}$)** – reagują z rozcieńczonym kwasem solnym ($\text{HCl(aq)}$), a potem przełożysz obserwacje na język szeregu elektrochemicznego i równań jonowych skróconych.
+Wszystkie metale mają wiązanie metaliczne i potrafią oddawać elektrony – ale **nie wszystkie robią to równie chętnie**. Zrozumienie tej różnicy pozwala przewidywać korozję metali, dobierać materiały na naczynia i rury oraz budować ogniwa elektryczne. W tym laboratorium sprawdzisz zachowanie **magnezu ($\text{Mg}$)**, **cynku ($\text{Zn}$)** i **miedzi ($\text{Cu}$)** w rozcieńczonym kwasie solnym ($\text{HCl(aq)}$), uporządkujesz je w ranking aktywności i zapiszesz istotę reakcji za pomocą samych jonów.
+
+```recap
+title: 'Zanim zaczniesz – szybkie przypomnienie'
+prompt: 'W tym laboratorium połączysz obserwacje z probówek z przekazywaniem elektronów i zapisem jonowym. Otwórz wybraną zakładkę, jeśli chcesz odświeżyć wcześniejsze pojęcia.'
+tabs:
+  - label: 'Utlenianie, redukcja, utleniacz i reduktor'
+    text: 'Metal oddający elektrony ulega utlenianiu (jego stopień utlenienia rośnie) i jest reduktorem. Składnik przyjmujący elektrony ulega redukcji i jest utleniaczem.'
+    link: /lekcja/pp2027-lo-1-chemia-podstawowy/jony-proste-i-stopien-utlenienia
+    linkLabel: 'Wróć do lekcji o stopniach utlenienia i redoks'
+  - label: 'Wiązanie metaliczne i budowa metali'
+    text: 'Metale są zbudowane z dodatnich kationów otoczonych swobodnymi elektronami, które w reakcjach chemicznych mogą przechodzić na inne atomy lub jony.'
+    link: /lekcja/pp2027-lo-1-chemia-podstawowy/wiazanie-metaliczne-i-przewodnictwo
+    linkLabel: 'Wróć do lekcji o wiązaniu metalicznym'
+  - label: 'Zapis jonowy skrócony'
+    text: 'W roztworze wodnym dobrze rozpuszczalne związki jonowe i mocne kwasy rozpadają się na jony. W zapisie skróconym pomijamy jony, które nie biorą udziału w reakcji.'
+    link: /lekcja/pp2027-lo-1-chemia-podstawowy/tabela-rozpuszczalnosci-i-stracanie
+    linkLabel: 'Wróć do lekcji o reakcjach w roztworach'
+```
 
 ## Plan doświadczenia i zasady bezpieczeństwa
 
-Zanim chwycisz za probówki, sformułuj precyzyjny plan badawczy – dokładnie tak, jak pracuje się w nowoczesnej pracowni chemicznej:
-- **Pytanie badawcze:** Który z badanych metali – magnez ($\text{Mg}$), cynk ($\text{Zn}$) czy miedź ($\text{Cu}$) – wykazuje największą, a który najmniejszą aktywność chemiczną wobec rozcieńczonego kwasu solnego?
-- **Przewidywanie (hipoteza):** Ponieważ badane metale leżą w różnych miejscach układu okresowego (magnez należy do aktywnych metali grupy 2, cynk i miedź do bloku metali przejściowych), można przypuszczać, że nie będą reagowały z kwasem z jednakową szybkością.
-- **Odczynniki i sprzęt:** 3 jednakowe probówki w statywie, rozcieńczony roztwór kwasu solnego $\text{HCl(aq)}$ (ok. 5–10%), porównywalne oczyszczone kawałki (wiórki lub paski blaszki) $\text{Mg}$, $\text{Zn}$ i $\text{Cu}$, drobny papier ścierny, pęseta, drewniane łuczywko i zapałki (lub zapalniczka do próby na obecność wodoru prowadzonej pod nadzorem nauczyciela).
+Zanim sięgniesz po probówki, sformułuj jasny plan badawczy – tak pracuje się w nowoczesnej pracowni chemicznej.
+
+- **Pytanie badawcze:** Który z badanych metali – magnez ($\text{Mg}$), cynk ($\text{Zn}$) czy miedź ($\text{Cu}$) – reaguje z rozcieńczonym kwasem solnym najszybciej, a który najsłabiej?
+- **Przewidywanie (hipoteza):** Badane metale zajmują różne miejsca w układzie okresowym. Magnez leży w aktywnej grupie 2, a cynk i miedź należą do **metali przejściowych** (środkowego bloku grup 3–12), więc ich szybkość reakcji z kwasem będzie się różnić.
+- **Odczynniki i sprzęt:** 3 jednakowe probówki w statywie, rozcieńczony kwas solny $\text{HCl(aq)}$ (ok. 5–10%) oraz porównywalne oczyszczone kawałki $\text{Mg}$, $\text{Zn}$ i $\text{Cu}$. Przydadzą się także drobny papier ścierny, pęseta, drewniane łuczywko i zapałki (próbę na obecność wodoru wykonujesz wyłącznie pod nadzorem nauczyciela).
 
 ```callout
 kind: uwaga
@@ -85,7 +104,7 @@ parts:
 
 | Probówka | Substrat metaliczny + $\text{HCl(aq)}$ | Obserwacje makroskopowe | Efekt cieplny | Identyfikacja gazu |
 | :---: | :--- | :--- | :--- | :--- |
-| **1** | $\text{Mg} + \text{HCl(aq)}$ | bardzo burzliwe wydzielanie bezbarwnego gazu („gotowanie się” roztworu); metal błyskawicznie się roztwarza i znika | probówka wyraźnie i mocno się nagrzewa (reakcja silnie egzotermiczna) | przy płonącym łuczywku słychać charakterystyczne „szczeknięcie” ($\text{H}_2$) |
+| **1** | $\text{Mg} + \text{HCl(aq)}$ | bardzo burzliwe wydzielanie bezbarwnego gazu („gotowanie się” roztworu); metal błyskawicznie się roztwarza i znika | probówka mocno się nagrzewa (reakcja wydziela ciepło, czyli jest **egzotermiczna**) | przy płonącym łuczywku słychać charakterystyczne „szczeknięcie” ($\text{H}_2$) |
 | **2** | $\text{Zn} + \text{HCl(aq)}$ | wyraźne, ale spokojniejsze i równomierne wydzielanie strumienia pęcherzyków gazu; metal powoli się roztwarza | probówka nagrzewa się umiarkowanie | próba z łuczywkiem również potwierdza obecność wodoru ($\text{H}_2$) |
 | **3** | $\text{Cu} + \text{HCl(aq)}$ | **brak widocznych objawów reakcji**; nie wydziela się żaden gaz, a miedziana blaszka pozostaje nienaruszona | brak zmiany temperatury | gaz nie powstaje |
 
@@ -97,7 +116,9 @@ $$
 
 ## Szereg elektrochemiczny metali – ranking dawców elektronów
 
-Chemicy zbadali w ten sposób wszystkie metale i ustawili je w jedną linię – od najhojniejszych dawców elektronów (najsilniejszych reduktorów) po metale najtrwalej trzymające swoje elektrony (metale szlachetne). Ten uporządkowany ciąg nazywamy **szeregiem elektrochemicznym metali** (szeregiem aktywności metali):
+Skąd biorą się te różnice między magnezem, cynkiem i miedzią? Atomy różnych metali z niejednakową siłą przyciągają własne elektrony walencyjne. Jedne metale oddają je innym drobinom bardzo łatwo, a inne trzymają je niezwykle mocno.
+
+Chemicy zbadali w ten sposób wszystkie metale i ustawili je w jedną linię. Od lewej stoją najhojniejsi dawcy elektronów (najsilniejsze reduktory), a po prawej metale najtrwalej trzymające elektrony (**metale szlachetne**). Ten uporządkowany ciąg nazywamy **szeregiem elektrochemicznym metali** (szeregiem aktywności metali):
 
 ```text
   K   Na   Mg   Al   Zn   Fe   Pb  | (H) |  Cu   Ag   Au
@@ -167,24 +188,38 @@ parts:
     text: 'To, co widać gołym okiem: pęcherzyki, ubywanie metalu, zmianę temperatury. Lupa pokazuje ten sam proces na poziomie drobin.'
 ```
 
-Jak ten szereg tłumaczy wyniki z trzech probówek?
-- W rozcieńczonym kwasie solnym ($\text{HCl(aq)}$) obecne są zdysocjowane jony $\text{H}^+$ oraz $\text{Cl}^-$. Jest to **kwas o słabych właściwościach utleniających** (kwas nieutleniający) – jedynym utleniaczem, który może odebrać elektrony metalowi, są kationy wodoru $\text{H}^+$.
-- **Magnez ($\text{Mg}$)** leży bardzo daleko przed wodorem – ogromnie łatwo oddaje elektrony jonom $\text{H}^+$, więc reakcja biegnie burzliwie.
-- **Cynk ($\text{Zn}$)** również leży przed wodorem, ale bliżej niego niż magnez – oddaje elektrony jonom $\text{H}^+$ wolniej i spokojniej.
-- **Miedź ($\text{Cu}$)** leży **za wodorem**. Jej atomy trzymają elektrony silniej niż atomy wodoru w cząsteczce $\text{H}_2$, więc kationy $\text{H}^+$ nie potrafią wyrwać miedzi elektronów – reakcja w ogóle nie zachodzi!
+Jak ten szereg tłumaczy wyniki z trzech probówek? W rozcieńczonym kwasie solnym ($\text{HCl(aq)}$) obecne są zdysocjowane jony $\text{H}^+$ oraz $\text{Cl}^-$. Jest to **kwas nieutleniający** (o słabych właściwościach utleniających) – jedynym utleniaczem, który może odebrać elektrony metalowi, są tu kationy wodoru $\text{H}^+$, a nie aniony reszty kwasowej.
+
+- **Magnez ($\text{Mg}$)** leży daleko przed wodorem – bardzo łatwo oddaje elektrony jonom $\text{H}^+$, więc reakcja biegnie burzliwie.
+- **Cynk ($\text{Zn}$)** również leży przed wodorem, lecz bliżej niego niż magnez – oddaje elektrony spokojniej i wolniej.
+- **Miedź ($\text{Cu}$)** leży **za wodorem**. Jej atomy trzymają elektrony silniej niż wodór, więc kationy $\text{H}^+$ nie potrafią ich odebrać – reakcja nie zachodzi.
 
 ## Od probówki do zapisu jonowego skróconego
 
-Kwas solny i powstające chlorki ($\text{MgCl}_2$, $\text{ZnCl}_2$) są w wodzie dobrze rozpuszczalne i całkowicie zdysocjowane na jony. Zobaczmy, co się dzieje, gdy zapiszemy reakcję magnezu z kwasem solnym w trzech kolejnych krokach:
+W roztworze wodnym mocny kwas ($\text{HCl}$) oraz dobrze rozpuszczalne sole ($\text{MgCl}_2$, $\text{ZnCl}_2$) nie występują jako całe cząsteczki, lecz są całkowicie zdysocjowane na osobne jony. Część tych jonów – tzw. **jony obserwatory** (tutaj $\text{Cl}^-$) – w ogóle nie bierze udziału w przemianie.
+
+Aby pokazać wyłącznie te drobiny, które naprawdę wymieniają elektrony, chemicy stosują **zapis jonowy skrócony** (powstaje przez wykreślenie jonów obserwatorów z zapisu pełnego). Zobacz ten proces w trzech krokach na przykładzie magnezu:
 
 1. **Zapis cząsteczkowy:**
-   $$\text{Mg} + 2\text{HCl} \to \text{MgCl}_2 + \text{H}_2\uparrow$$
-2. **Zapis jonowy pełny** (rozpisujemy mocny kwas i rozpuszczalną sól na jony; metalu $\text{Mg}$ ani gazu $\text{H}_2$ nie rozpisujemy na jony!):
-   $$\text{Mg} + 2\text{H}^+ + 2\text{Cl}^- \to \text{Mg}^{2+} + 2\text{Cl}^- + \text{H}_2\uparrow$$
-3. **Zapis jonowy skrócony** (skreślamy jony obserwatory $\text{Cl}^-$, które nie zmieniły ani ładunku, ani stopnia utlenienia):
-   $$\text{Mg} + 2\text{H}^+ \to \text{Mg}^{2+} + \text{H}_2\uparrow$$
+
+$$
+\text{Mg} + 2\text{HCl} \to \text{MgCl}_2 + \text{H}_2\uparrow
+$$
+
+2. **Zapis jonowy pełny** (rozpisujemy mocny kwas i rozpuszczalną sól na jony; stałego metalu $\text{Mg}$ ani gazu $\text{H}_2$ nie rozpisujemy na jony):
+
+$$
+\text{Mg} + 2\text{H}^+ + 2\text{Cl}^- \to \text{Mg}^{2+} + 2\text{Cl}^- + \text{H}_2\uparrow
+$$
+
+3. **Zapis jonowy skrócony** (skreślamy jony obserwatory $\text{Cl}^-$, które nie zmieniły ładunku ani stopnia utlenienia):
+
+$$
+\text{Mg} + 2\text{H}^+ \to \text{Mg}^{2+} + \text{H}_2\uparrow
+$$
 
 Analogicznie zapisujemy pozostałe dwie probówki:
+
 - **Probówka 2 (cynk):**
   - Cząsteczkowo: $\text{Zn} + 2\text{HCl} \to \text{ZnCl}_2 + \text{H}_2\uparrow$
   - **Jonowo skrócone:** $\text{Zn} + 2\text{H}^+ \to \text{Zn}^{2+} + \text{H}_2\uparrow$
@@ -199,7 +234,7 @@ text: |
   - **Utlenianie (oddawanie elektronów):** $\text{Mg}^0 \to \text{Mg}^{+\text{II}} + 2\text{e}^-$ oraz $\text{Zn}^0 \to \text{Zn}^{+\text{II}} + 2\text{e}^-$ $\to$ **$\text{Mg}$ i $\text{Zn}$ są reduktorami**.
   - **Redukcja (przyjmowanie elektronów):** $2\text{H}^{+\text{I}} + 2\text{e}^- \to \text{H}_2^0$ $\to$ **kationy $\text{H}^+$ są utleniaczem**.
 
-  Zapis jonowy skrócony odsłania wspaniałą prawdę: dla przebiegu tej reakcji nie ma znaczenia, czy użyjesz rozcieńczonego $\text{HCl}$, czy rozcieńczonego $\text{H}_2\text{SO}_4$ – w obu przypadkach reagują te same jony $\text{H}^+$, a aniony $\text{Cl}^-$ lub $\text{SO}_4^{2-}$ jedynie im towarzyszą!
+  Zapis jonowy skrócony odsłania ważną zasadę: nie ma znaczenia, czy użyjesz rozcieńczonego $\text{HCl}$, czy rozcieńczonego $\text{H}_2\text{SO}_4$. W obu przypadkach reagują te same jony $\text{H}^+$, a aniony $\text{Cl}^-$ lub $\text{SO}_4^{2-}$ jedynie im towarzyszą.
 ```
 
 ```callout

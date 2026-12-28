@@ -13,14 +13,17 @@ keywords: [granica ciągu, ciąg zbieżny, ciąg rozbieżny, granica 1/n, pierwi
 
 ## Czy nieskończenie wiele kroków pozwala zbliżyć się dowolnie blisko do celu?
 
-Wyobraź sobie dzbanek mieszczący dokładnie $1\text{ litr}$ wody. Rozlewasz tę wodę po równo do $n$ jednakowych szklanek, więc w każdej szklance znajduje się $a_n = \frac{1}{n}\text{ litra}$ wody. Przyjrzyj się porcji w pojedynczej szklance, gdy liczba szklanek gwałtownie rośnie:
+W fizyce, finansach i symulacjach komputerowych często badamy procesy, które trwają bez końca – na przykład stygnięcie kawy zbliżającej się do temperatury pokoju albo coraz dokładniejsze przybliżanie zakrzywionego pola prostokątami. Do opisu takich kroków służy **ciąg liczbowy**, czyli nieskończona, uporządkowana lista liczb $a_1, a_2, a_3, \dots$ przypisanych kolejnym numerom naturalnym $n$.
+
+Wyobraź sobie dzbanek mieszczący dokładnie $1\text{ litr}$ wody. Rozlewasz tę wodę po równo do $n$ jednakowych szklanek, więc w każdej szklance znajduje się $a_n = \frac{1}{n}\text{ litra}$. Zobacz, jak maleje porcja w jednej szklance, gdy liczba szklanek rośnie:
+
 - dla $n = 10$ szklanek w każdej jest $0{,}1\text{ l}$,
 - dla $n = 1000$ szklanek w każdej jest $0{,}001\text{ l}$,
 - dla $n = 1\,000\,000$ szklanek w każdej jest $0{,}000001\text{ l}$.
 
-Czy dla jakiejkolwiek liczby naturalnej $n$ szklanka będzie całkowicie pusta, czyli $\frac{1}{n} = 0$? Nie – dla każdego skończonego $n$ liczba $\frac{1}{n}$ pozostaje ściśle dodatnia! A jednak, gdyby ktoś poprosił: „spraw, aby w każdej szklance było mniej niż jedna dziesięciotysięczna litra”, wystarczy wziąć więcej niż $10\,000$ szklanek i warunek będzie spełniony dla każdego kolejnego $n$. Dokładnie na tym polega **granica ciągu**: wyrazy nie muszą nigdy dotknąć liczby docelowej $g$, lecz począwszy od pewnego numeru muszą mieścić się dowolnie blisko niej.
+Czy dla jakiejkolwiek liczby naturalnej $n$ szklanka będzie całkowicie pusta, czyli $\frac{1}{n} = 0$? Nie – dla każdego skończonego $n$ ułamek $\frac{1}{n}$ pozostaje ściśle dodatni. Jeśli jednak poprosisz o mniej niż jedną dziesięciotysięczną litra w szklance, wystarczy wziąć ponad $10\,000$ szklanek.
 
-Po co matematycy w ogóle wymyślili pojęcie granicy? Zwykła algebra pozwala policzyć $a_{100}$ albo $a_{1\,000\,000}$, ale sama nie potrafi opisać **stanu docelowego nieskończonego procesu** – na przykład temperatury stygnącej kawy po bardzo długim czasie, pola figury o zakrzywionym brzegu przybliżanej coraz drobniejszymi prostokątami albo wartości sumy nieskończenie wielu składników. Granica ciągu otwiera drzwi do całej analizy matematycznej.
+Dokładnie na tym polega **granica ciągu**: wyrazy nie muszą nigdy dotknąć liczby docelowej $g$, ale od pewnego numeru mieszczą się dowolnie blisko niej. Zwykła algebra policzy $a_{100}$ czy $a_{1\,000\,000}$, lecz dopiero granica opisuje **stan docelowy nieskończonego procesu**. Otwiera ona drzwi do całej analizy matematycznej: szeregów, pochodnych i całek.
 
 ```recap
 title: Zanim zaczniesz – przypomnij sobie odległość, pierwiastki i wzory skróconego mnożenia
@@ -43,6 +46,48 @@ tabs:
 ```
 
 ## Co znaczy, że ciąg ma granicę? Granice ciągów elementarnych
+
+Ujmijmy intuicję ze szklankami precyzyjnie. Zapis $n \to \infty$ (czytamy: „$n$ dąży do nieskończoności”) oznacza nieograniczony wzrost numeru wyrazu – **nieskończoność** ($\infty$) nie jest konkretną liczbą, lecz opisem niekończącego się procesu.
+
+Mówimy, że skończona liczba rzeczywista $g$ jest **granicą ciągu** $(a_n)$ – i piszemy $\lim_{n \to \infty} a_n = g$ – jeśli potrafimy uwięzić ogon ciągu w dowolnie wąskim pasie wokół $g$. Ściślej: dla każdej dodatniej **tolerancji** $\varepsilon > 0$ (marginesu błędu) istnieje taki numer progowy $n_0 \in \mathbb{N}_+$, że wszystkie wyrazy o numerach $n \ge n_0$ leżą bliżej $g$ niż $\varepsilon$, czyli spełniają nierówność $\lvert a_n - g \rvert < \varepsilon$.
+
+Sprawdźmy ten warunek dla $a_n = \frac{1}{n}$ oraz $g = 0$. Odległość wyrazu $a_n$ od zera wynosi $\left\lvert \frac{1}{n} - 0 \right\rvert = \frac{1}{n}$. Nierówność $\frac{1}{n} < \varepsilon$ po pomnożeniu przez dodatnie liczby $n$ oraz $\frac{1}{\varepsilon}$ daje równoważny warunek $n > \frac{1}{\varepsilon}$. Dla dowolnie małej tolerancji (na przykład $\varepsilon = 0{,}00001$) wystarczy więc wybrać $n > 100\,000$, a wszystkie kolejne wyrazy znajdą się w pasie wokół zera. Stąd wynika $\lim_{n \to \infty} \frac{1}{n} = 0$.
+
+A co dzieje się z drugim kluczowym ciągiem elementarnym: $b_n = \sqrt[n]{a}$ dla ustalonej stałej dodatniej $a > 0$? Sprawdź wartości liczbowe zarówno dla dużej liczby $a = 1000$, jak i dla małego ułamka $a = 0{,}001$:
+
+| Indeks $n$ | $\sqrt[n]{1000}$ | $\sqrt[n]{0{,}001}$ |
+|---|---|---|
+| $n = 1$ | $1000$ | $0{,}001$ |
+| $n = 3$ | $10$ | $0{,}1$ |
+| $n = 10$ | $1{,}9953$ | $0{,}5012$ |
+| $n = 100$ | $1{,}0715$ | $0{,}9333$ |
+| $n = 1000$ | $1{,}0069$ | $0{,}9931$ |
+
+Zarówno wielka liczba $1000$, jak i maleńki ułamek $0{,}001$ pod wpływem coraz wyższego stopnia pierwiastka zbliżają się do **jedynki**. Intuicyjnie tłumaczy to zapis potęgowy $\sqrt[n]{a} = a^{\frac{1}{n}}$: gdy $n$ rośnie bez końca, wykładnik $\frac{1}{n}$ dąży do zera, a $a^0 = 1$.
+
+Pamiętaj jednak o ważnym warunku: liczba $a$ pod pierwiastkiem musi być **stałą dodatnią** ($a > 0$). Dla $a = 0$ każdy wyraz wynosi $\sqrt[n]{0} = 0$, więc granica to $0$, a nie $1$. Dla $a < 0$ pierwiastki parzystego stopnia w ogóle nie istnieją w liczbach rzeczywistych.
+
+```callout
+kind: definicja
+title: Ciągi zbieżne, rozbieżne i podstawowe granice elementarne
+text: |
+  Ciąg mający **granicę właściwą** (skończoną liczbę $g \in \mathbb{R}$) nazywamy **ciągiem zbieżnym**. Ciąg bez granicy właściwej nazywamy **ciągiem rozbieżnym** – może on mieć **granicę niewłaściwą** (rosnąć bez końca do $+\infty$ albo maleć do $-\infty$) lub oscylować bez żadnej granicy, jak $a_n = (-1)^n$.
+
+  Najważniejsze granice bazowe, z których budujemy dalsze rachunki:
+  - dla każdej stałej $c \in \mathbb{R}$: $\lim_{n \to \infty} c = c$,
+  - dla każdej stałej $c \in \mathbb{R}$ oraz wykładnika $k > 0$: $\lim_{n \to \infty} \frac{1}{n} = 0$ oraz $\lim_{n \to \infty} \frac{c}{n^k} = 0$,
+  - dla każdej stałej dodatniej $a > 0$: $\lim_{n \to \infty} \sqrt[n]{a} = 1$,
+  - dla ciągu wykładniczego $(q^n)$: jeśli $\lvert q \rvert < 1$, to $\lim_{n \to \infty} q^n = 0$; jeśli $q = 1$, to $\lim_{n \to \infty} 1^n = 1$ (ciąg stały zbieżny); dla $q > 1$ ciąg $q^n$ jest rozbieżny do $+\infty$, a dla $q \le -1$ oscyluje i nie ma granicy.
+```
+
+```callout
+kind: uwaga
+title: Ciąg oscylujący nie ma granicy
+text: |
+  Ciąg $a_n = (-1)^n$ przyjmuje na przemian wartości $-1,\; 1,\; -1,\; 1,\; \dots$. Nie dąży ani do $1$, ani do $-1$, ponieważ żaden przedział $(g - 0{,}5;\; g + 0{,}5)$ o długości $1$ nie pomieści jednocześnie liczb $-1$ oraz $1$ (odległych o $2$). Taki ciąg jest **rozbieżny** i nie ma nawet granicy niewłaściwej.
+```
+
+Sprawdź teraz w interaktywnej scenie, jak zwężanie pasa tolerancji $\varepsilon$ przesuwa numer progowy $n_0$ dla ciągów zbieżnych oraz dlaczego w ciągu $(-1)^n$ żaden wąski pas nie zatrzyma wszystkich wyrazów.
 
 ```scene
 model: matematyka/szereg-geometryczny-kwadrat
@@ -75,7 +120,7 @@ steps:
     focus: n0
     state: { ciag: '1/n', eps: 0.05 }
   - title: Granica to nie zawsze zero
-    text: 'Wyrazy $w_n = \sqrt{n^2 + 6n} - n$ rosną ku $3$, a nie ku $0$. Dla $\varepsilon = 0{,}5$ wszystkie są w pasie od $n_0 = 7$, dla $\varepsilon = 0{,}2$ – dopiero od $n_0 = 20$.'
+    text: 'Wyrazy $w_n = \sqrt{n^2 + 6n} - n$ rosną ku $3$, a nie ku $0$ (metodę obliczania tej granicy poznasz pod koniec lekcji). Dla $\varepsilon = 0{,}5$ wszystkie są w pasie od $n_0 = 7$, dla $\varepsilon = 0{,}2$ – dopiero od $n_0 = 20$.'
     state: { ciag: sprzezenie, eps: 0.5 }
   - title: Ciąg bez granicy
     text: 'Wyrazy $(-1)^n$ skaczą między $-1$ a $1$. Pas o promieniu $0{,}5$ wokół $g = 1$ łapie tylko wyrazy parzyste. Przeciągnij uchwyt na prawym końcu linii $g$ – żadne położenie nie pomieści naraz $-1$ i $1$.'
@@ -99,42 +144,6 @@ parts:
   - id: os
     name: Wyrazy na jednej osi
     text: 'Rzut wszystkich wyrazów na oś wartości: kreski gęstnieją przy granicy.'
-```
-
-Ujmijmy intuicję ze szklankami precyzyjnie. Mówimy, że liczba rzeczywista $g$ jest **granicą ciągu** $(a_n)$ przy $n$ dążącym do nieskończoności – i zapisujemy $\lim_{n \to \infty} a_n = g$ – jeżeli dla **każdej** dowolnie małej dodatniej tolerancji $\varepsilon > 0$ istnieje taki numer początkowy $n_0 \in \mathbb{N}_+$, że wszystkie wyrazy ciągu o indeksach $n \ge n_0$ leżą w odległości mniejszej niż $\varepsilon$ od liczby $g$, czyli spełniają nierówność $\lvert a_n - g \rvert < \varepsilon$.
-
-Sprawdźmy to najpierw dla $a_n = \frac{1}{n}$ oraz $g = 0$. Odległość wyrazu $a_n$ od zera wynosi $\left\lvert \frac{1}{n} - 0 \right\rvert = \frac{1}{n}$. Kiedy zachodzi nierówność $\frac{1}{n} < \varepsilon$? Po pomnożeniu przez dodatnie liczby $n$ oraz $\frac{1}{\varepsilon}$ otrzymujemy równoważny warunek $n > \frac{1}{\varepsilon}$. Niezależnie od tego, jak mikroskopijną liczbę $\varepsilon > 0$ wybierze druga osoba (np. $\varepsilon = 0{,}00001$), wystarczy wskazać dowolny indeks $n > \frac{1}{\varepsilon}$ (tu $n > 100\,000$), a **każdy** wyraz o większym numerze będzie bliżej zera niż $\varepsilon$. Stąd bezdyskusyjnie wynika równość $\lim_{n \to \infty} \frac{1}{n} = 0$.
-
-A co się dzieje z drugim kluczowym ciągiem z podstawy programowej: $b_n = \sqrt[n]{a}$ dla ustalonej stałej dodatniej $a > 0$? Zamiast wierzyć na słowo, sprawdź wartości liczbowe zarówno dla bardzo dużej liczby $a = 1000$, jak i dla bardzo małego ułamka $a = 0{,}001$:
-
-| Indeks $n$ | $\sqrt[n]{1000}$ | $\sqrt[n]{0{,}001}$ |
-|---|---|---|
-| $n = 1$ | $1000$ | $0{,}001$ |
-| $n = 3$ | $10$ | $0{,}1$ |
-| $n = 10$ | $1{,}9953$ | $0{,}5012$ |
-| $n = 100$ | $1{,}0715$ | $0{,}9333$ |
-| $n = 1000$ | $1{,}0069$ | $0{,}9931$ |
-
-Widzisz ten niezwykły efekt? Zarówno wielka liczba $1000$, jak i maleńki ułamek $0{,}001$ pod wpływem coraz wyższego stopnia pierwiastka są ściągane wprost do **jedynki**! Intuicyjnie tłumaczy to zapis potęgowy: $\sqrt[n]{a} = a^{\frac{1}{n}}$. Gdy $n$ rośnie do nieskończoności, wykładnik $\frac{1}{n}$ dąży do zera, a każda dodatnia liczba $a$ podniesiona do potęgi zerowej daje $a^0 = 1$. Pamiętaj jednak o ważnym warunku: liczba $a$ pod pierwiastkiem musi być **stałą dodatnią** ($a > 0$). Gdyby $a = 0$, mielibyśmy $\sqrt[n]{0} = 0$, więc granica wynosiłaby $0$, a nie $1$; dla $a < 0$ pierwiastki parzystego stopnia w ogóle nie istnieją w liczbach rzeczywistych.
-
-```callout
-kind: definicja
-title: Ciągi zbieżne, rozbieżne i podstawowe granice elementarne
-text: |
-  Ciąg mający granicę właściwą (skończoną liczbę $g \in \mathbb{R}$) nazywamy **ciągiem zbieżnym**. Ciąg, który nie ma granicy właściwej (dąży do $+\infty$, dąży do $-\infty$ albo oscyluje bez granicy, jak $a_n = (-1)^n$), nazywamy **ciągiem rozbieżnym**.
-
-  Najważniejsze granice bazowe, z których budujemy wszystkie dalsze rachunki:
-  - dla każdej stałej $c \in \mathbb{R}$: $\lim_{n \to \infty} c = c$,
-  - dla każdej stałej $c \in \mathbb{R}$ oraz wykładnika $k > 0$: $\lim_{n \to \infty} \frac{1}{n} = 0$ oraz $\lim_{n \to \infty} \frac{c}{n^k} = 0$,
-  - dla każdej stałej dodatniej $a > 0$: $\lim_{n \to \infty} \sqrt[n]{a} = 1$,
-  - dla ciągu wykładniczego $(q^n)$: jeśli $\lvert q \rvert < 1$, to $\lim_{n \to \infty} q^n = 0$; jeśli $q = 1$, to $\lim_{n \to \infty} 1^n = 1$ (ciąg stały zbieżny); dla $q > 1$ ciąg $q^n$ jest rozbieżny do $+\infty$, a dla $q \le -1$ oscyluje i jest rozbieżny bez granicy.
-```
-
-```callout
-kind: uwaga
-title: Ciąg oscylujący nie ma granicy
-text: |
-  Ciąg $a_n = (-1)^n$ przyjmuje na przemian wartości $-1,\; 1,\; -1,\; 1,\; \dots$. Nie dąży ani do $1$, ani do $-1$, ponieważ wokół liczby $1$ w przedziale $(0{,}5;\; 1{,}5)$ nie mieszczą się wyrazy nieparzyste równe $-1$ (a wokół liczby $-1$ nie mieszczą się wyrazy parzyste równe $1$). Zresztą żaden przedział $(g - 0{,}5;\; g + 0{,}5)$ o długości $1$ nie może zawierać jednocześnie liczb $-1$ oraz $1$ (odległych o $2$), więc ciąg $a_n = (-1)^n$ nie może zbiegać do żadnej liczby rzeczywistej $g$ – jest **rozbieżny** (nie posiada granicy nawet niewłaściwej).
 ```
 
 ## Arytmetyka granic: kiedy wolno liczyć granice osobno?
@@ -174,17 +183,18 @@ Zwróć teraz uwagę na fundamentalny warunek w twierdzeniu: oba ciągi $(a_n)$ 
 - $n^2 - n = n(n - 1) \to +\infty$,
 - $n - n^2 = n(1 - n) \to -\infty$.
 
-Wszystkie trzy różnice mają pozorną postać „$\infty - \infty$”, ale pierwsza dąży do $5$, druga do $+\infty$, a trzecia do $-\infty$! Dokładnie dlatego wyrażenia takie jak $\left[\frac{\infty}{\infty}\right]$ oraz $\left[\infty - \infty\right]$ nazywamy **symbolami nieoznaczonymi**: sam napis nie zdradza, który wyraz rośnie szybciej i wygra wyścig do nieskończoności. Aby poznać wynik, musimy **przekształcić wzór algebraicznie** tak, aby zamienić go na wyrażenie z ciągami zbieżnymi.
+Wszystkie trzy różnice mają pozorną postać „$\infty - \infty$”, ale pierwsza dąży do $5$, druga do $+\infty$, a trzecia do $-\infty$. Wyrażenia takie jak $\left[\frac{\infty}{\infty}\right]$ oraz $\left[\infty - \infty\right]$ nazywamy **symbolami nieoznaczonymi**: z samego napisu nie da się odczytać wyniku, bo nie wiadomo, który składnik rośnie szybciej. Symbol nieoznaczony nie oznacza braku granicy – oznacza jedynie, że wzór trzeba najpierw **przekształcić algebraicznie** do postaci ze składnikami zbieżnymi.
 
 ## Symbol nieoznaczony nieskończoność przez nieskończoność: wyłączanie czynnika dominującego
 
-Rozważ ciąg $u_n = \frac{6n^3 - 5n + 4}{2n^3 + 9n^2 - 1}$. Gdy $n$ rośnie do nieskończoności, licznik $6n^3 - 5n + 4$ ucieka do $+\infty$ i mianownik $2n^3 + 9n^2 - 1$ również ucieka do $+\infty$, więc mamy symbol nieoznaczony $\left[\frac{\infty}{\infty}\right]$.
+Rozważ iloraz dwóch wielomianów (czyli sum wyrazów postaci liczba razy potęga $n$): $u_n = \frac{6n^3 - 5n + 4}{2n^3 + 9n^2 - 1}$. Gdy $n$ rośnie do nieskończoności, licznik ucieka do $+\infty$ i mianownik również ucieka do $+\infty$, więc mamy symbol nieoznaczony $\left[\frac{\infty}{\infty}\right]$.
 
-Zanim wykonamy formalne przekształcenie, pomyśl o intuicji liczbowej. Podstaw w myślach $n = 1000$:
-- w liczniku składnik $6n^3$ wynosi $6\,000\,000\,000$, podczas gdy $-5n + 4$ to zaledwie $-4996$ (kropla w oceanie!),
+Zanim wykonamy formalne przekształcenie, sprawdź intuicję dla $n = 1000$:
+
+- w liczniku składnik $6n^3$ wynosi $6\,000\,000\,000$, podczas gdy $-5n + 4$ to zaledwie $-4996$,
 - w mianowniku składnik $2n^3$ wynosi $2\,000\,000\,000$, podczas gdy $9n^2 - 1$ to około $9\,000\,000$ (ponad dwieście razy mniej).
 
-Dla ogromnych $n$ decydującą rolę gra **najwyższa potęga $n$**! Aby ująć tę intuicję ściśle i legalnie zastosować arytmetykę granic, **wyłączamy przed nawias najwyższą potęgę $n$ z mianownika** (tutaj $n^3$) zarówno w liczniku, jak i w mianowniku, a następnie ją skracamy. Dzięki temu wszystkie słabsze składniki zamieniają się w ułamki postaci $\frac{c}{n^k}$, które grzecznie dążą do zera!
+Dla ogromnych $n$ decydującą rolę gra **czynnik dominujący** – składnik rosnący najszybciej, czyli tutaj **najwyższa potęga $n$**. Aby zapisać to ściśle, wyłączamy przed nawias najwyższą potęgę $n$ z mianownika (tutaj $n^3$) w liczniku i w mianowniku, a potem ją skracamy. Słabsze składniki zamieniają się w ułamki $\frac{c}{n^k}$, które dążą do zera.
 
 ```recap
 title: Przypomnienie – wyłączanie czynnika przed nawias i potęgi wykładnicze
@@ -234,7 +244,7 @@ Pokusa podpowiada błędnie: „skoro $\sqrt{n^2 + 6n}$ zachowuje się jak $\sqr
 
 Wyrazy wcale nie zbliżają się do zera – zbliżają się nieubłaganie do liczby **$3$**! Dlaczego tak się dzieje? Spójrz pod pierwiastek: wyrażenie $n^2 + 6n$ różni się tylko o drobną stałą $9$ od pełnego kwadratu $(n + 3)^2 = n^2 + 6n + 9$. Pierwiastek z $n^2 + 6n$ zachowuje się więc prawie jak $n + 3$, a nie jak samo $n$, skąd różnica $(n + 3) - n$ dąży do $3$!
 
-Aby obliczyć tę granicę formalnie i dokładnie dla dowolnych współczynników, stosujemy **mnożenie przez sprzężenie**: mnożymy wyrażenie przez ułamek równy jedynce, którego licznik i mianownik są **sumą** tych samych składników ($\sqrt{n^2 + 6n} + n$). Wzór skróconego mnożenia $(A - B)(A + B) = A^2 - B^2$ zdejmuje pierwiastek w liczniku, znosi składniki $n^2$ i zamienia symbol $\left[\infty - \infty\right]$ w oswojony już symbol $\left[\frac{\infty}{\infty}\right]$.
+Aby obliczyć tę granicę formalnie i dokładnie dla dowolnych współczynników, stosujemy **sprzężenie** – dla różnicy dwóch składników $A - B$ wyrażeniem sprzężonym jest ich suma $A + B$. Mnożymy i dzielimy nasz ciąg przez ułamek z tą sumą ($\sqrt{n^2 + 6n} + n$), co nie zmienia wartości wyrażenia. Wzór skróconego mnożenia $(A - B)(A + B) = A^2 - B^2$ zdejmuje pierwiastek w liczniku, znosi $n^2$ i zamienia symbol $\left[\infty - \infty\right]$ w znany już symbol $\left[\frac{\infty}{\infty}\right]$.
 
 ```derivation
 title: 'Przykład 3: Granica różnicy z pierwiastkiem – metoda sprzężenia'
@@ -451,8 +461,8 @@ questions:
 
 ## Podsumowanie
 
-- **Sens granicy ciągu:** równość $\lim_{n \to \infty} a_n = g$ oznacza, że dla każdej dowolnie małej tolerancji $\varepsilon > 0$ wszystkie wyrazy ciągu od pewnego numeru $n_0$ leżą w odległości mniejszej niż $\varepsilon$ od liczby $g$ ($\lvert a_n - g \rvert < \varepsilon$). Wyrazy ciągu nie muszą nigdy osiągnąć wartości $g$.
-- **Kluczowe granice bazowe:** zawsze pamiętaj trzy fundamenty – dla każdego $k > 0$ zachodzi $\lim_{n \to \infty} \frac{1}{n^k} = 0$, dla każdej ustalonej stałej dodatniej $a > 0$ zachodzi $\lim_{n \to \infty} \sqrt[n]{a} = 1$, a dla $\lvert q \rvert < 1$ zachodzi $\lim_{n \to \infty} q^n = 0$.
-- **Warunek stosowania arytmetyki granic:** twierdzenia o granicy sumy, różnicy, iloczynu i ilorazu działają wyłącznie dla **ciągów zbieżnych** (a przy ilorazie dodatkowo przy niezerowej granicy mianownika).
-- **Opanowanie symbolu $\left[\frac{\infty}{\infty}\right]$:** w ilorazach wielomianów wyłącz przed nawias najwyższą potęgę $n$ z mianownika i skróć; w ilorazach z potęgami wykładniczymi wyłącz potęgę o największej podstawie.
-- **Opanowanie symbolu $\left[\infty - \infty\right]$:** dla różnicy z pierwiastkami kwadratowymi pomnóż i podziel przez wyrażenie sprzężone, użyj wzoru $A^2 - B^2$, a następnie wyłącz najwyższą potęgę $n$ (pamiętając, że dla $n > 0$ zachodzi $\sqrt{n^2} = n$).
+- **Sens granicy ciągu:** zapis $\lim_{n \to \infty} a_n = g$ oznacza, że dla każdej tolerancji $\varepsilon > 0$ wszystkie wyrazy od pewnego numeru $n_0$ spełniają $\lvert a_n - g \rvert < \varepsilon$. Wyrazy nie muszą nigdy osiągnąć $g$.
+- **Kluczowe granice bazowe:** dla $k > 0$ zachodzi $\lim_{n \to \infty} \frac{1}{n^k} = 0$, dla stałej $a > 0$ zachodzi $\lim_{n \to \infty} \sqrt[n]{a} = 1$, a dla $\lvert q \rvert < 1$ zachodzi $\lim_{n \to \infty} q^n = 0$.
+- **Warunek arytmetyki granic:** twierdzenia o granicy sumy, różnicy, iloczynu i ilorazu działają wyłącznie dla **ciągów zbieżnych**. Przy ilorazie dodatkowo wymagamy niezerowej granicy mianownika.
+- **Symbol $\left[\frac{\infty}{\infty}\right]$:** w ilorazach wielomianów wyłącz najwyższą potęgę $n$ z mianownika i skróć. W ilorazach z potęgami wykładniczymi wyłącz potęgę o największej podstawie.
+- **Symbol $\left[\infty - \infty\right]$:** dla różnicy z pierwiastkami kwadratowymi pomnóż i podziel przez wyrażenie sprzężone, użyj wzoru $A^2 - B^2$ i wyłącz najwyższą potęgę $n$ (dla $n > 0$ zachodzi $\sqrt{n^2} = n$).

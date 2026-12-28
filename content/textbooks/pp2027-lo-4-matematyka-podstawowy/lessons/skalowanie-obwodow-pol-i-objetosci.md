@@ -13,13 +13,30 @@ keywords: [bryły podobne, skala podobieństwa, prawo kwadratu i sześcianu, Gal
 
 ## Dlaczego w przyrodzie nie istnieje 20-metrowa mrówka?
 
-W starych filmach science fiction tajemnicze promieniowanie powiększa zwykłą centymetrową mrówkę do rozmiarów $20\text{-metrowego}$ potwora, który bez trudu maszeruje przez miasto. Na ekranie wygląda to groźnie – ale w prawdziwym świecie gigantyczna mrówka złamałaby sobie nogi pod własnym ciężarem w ułamku sekundy!
+W starych filmach science fiction promieniowanie powiększa centymetrową mrówkę do rozmiarów $20\text{-metrowego}$ potwora. W prawdziwym świecie taki olbrzym złamałby sobie nogi pod własnym ciężarem w ułamku sekundy! Nie chodzi tu o materiał **egzoszkieletu** (zewnętrznego pancerza owadów), lecz o **prawo kwadratu i sześcianu**, opisane w $1638$ roku przez włoskiego fizyka i astronoma **Galileusza**.
 
-Powód nie ma nic wspólnego z biologią egzoszkieletu – to czysta, bezlitosna **geometria trzech wymiarów**, odkryta i opisana już w $1638$ roku przez **Galileusza**. Nazywa się ją **prawem kwadratu i sześcianu** i rządzi absolutnie wszystkim: od makiet architektonicznych i rzeźb, przez naczynia w kuchni, aż po rozmiary myszy, słoni i największych dinozaurów w dziejach Ziemi.
+To prawo rządzi architekturą makiet, projektowaniem naczyń i opakowań, rozmiarami zwierząt oraz popularnymi zadaniami maturalnymi z przekrojami brył. W tej lekcji poznasz zasady skalowania $k$, $k^2$ i $k^3$, dzięki którym błyskawicznie obliczysz zmianę pola, objętości i masy bez znajomości szczegółowych wymiarów bryły.
+
+```recap
+title: Zanim zaczniesz – trzy umiejętności, na których budujemy skalowanie
+prompt: Prawa skali w przestrzeni 3D rozszerzają podobieństwo figur płaskich i korzystają z potęg oraz pierwiastków drugiego i trzeciego stopnia. Otwórz wybraną kartę, aby odświeżyć podstawy.
+tabs:
+  - label: Figury podobne w planimetrii
+    text: 'W figurach podobnych w skali $k$ każdy odcinek rośnie $k$ razy, a pole powierzchni – $k^2$ razy.'
+    link: /lekcja/pp2027-lo-1-matematyka-podstawowy/t-iv-1
+  - label: Pola i objętości brył
+    text: 'Objętość mierzy przestrzeń wewnątrz bryły (w jednostkach sześciennych), a pole powierzchni całkowitej – jej zewnętrzną powłokę (w jednostkach kwadratowych).'
+    link: /lekcja/pp2027-lo-4-matematyka-podstawowy/pola-i-objetosci-graniastoslupow-i-ostroslupow
+  - label: Pierwiastki kwadratowe i sześcienne
+    text: 'Z równości $k^2 = a$ odzyskujemy skalę przez $k = \sqrt{a}$, a z równości $k^3 = b$ – przez pierwiastek trzeciego stopnia $k = \sqrt[3]{b}$.'
+    link: /lekcja/pp2027-lo-1-matematyka-podstawowy/potegi-i-pierwiastki
+```
 
 ## Głębokie „dlaczego?”: Sześcian z kostek cukru w 1D, 2D i 3D
 
-Zamiast zaczynać od gotowych wzorów, zbuduj większy sześcian z identycznych kostek cukru o krawędzi $1\text{ cm}$. Teraz powiększ każdy wymiar (szerokość, głębokość i wysokość) w skali **$k = 2$** (czyli dwukrotnie), a potem w skali **$k = 3$** (trzykrotnie). Policz dokładnie trzy zupełnie różne wielkości:
+Zacznijmy od dwóch pojęć. **Bryły podobne** mają identyczny kształt – jedna powstaje z drugiej przez proporcjonalne powiększenie lub pomniejszenie w **każdym z trzech kierunków** (szerokości, głębokości i wysokości). **Skala podobieństwa $k$** to liczba dodatnia mówiąca, ile razy każdy odcinek nowej bryły jest dłuższy od odpowiadającego mu odcinka w oryginale (dla $k > 1$ bryła rośnie, a dla $0 < k < 1$ maleje).
+
+Wyobraź sobie kostkę cukru o krawędzi $1\text{ cm}$. Powiększ wszystkie jej wymiary w skali **$k = 2$** (dwukrotnie), a potem **$k = 3$** (trzykrotnie), i policz krawędź, kwadraciki ścian oraz liczbę kostek w środku:
 
 ```scene
 model: matematyka/skalowanie-bryl-podobnych
@@ -97,11 +114,12 @@ parts:
 ```
 
 Zobacz, co się wydarzyło na własnych oczach:
-- **Długości i obwody (1D – jeden wymiar):** każda krawędź wydłuża się **$k$ razy**.
-- **Pola powierzchni (2D – dwa wymiary):** każda ściana rośnie jednocześnie na szerokość ($k$ razy) i na wysokość ($k$ razy), więc jej pole rośnie **$k \cdot k = k^2$ razy**! Tyle razy więcej potrzeba farby, papieru do pakowania, skóry albo blachy.
-- **Objętość i masa (3D – trzy wymiary):** wnętrze rośnie w szerokość ($k$ razy), w głębokość ($k$ razy) i w wysokość ($k$ razy), więc liczba małych kostek rośnie **$k \cdot k \cdot k = k^3$ razy**! Jeżeli obie bryły zrobiono z tego samego jednorodnego materiału (o tej samej gęstości), to **masa również rośnie $k^3$ razy**!
 
-A dlaczego ta zasada działa dla **każdego** kształtu – kul, stożków, rzeźb, samolotów i żywych organizmów, a nie tylko dla sześcianów? Bo każdą bryłę można w myślach podzielić na miliony mikroskopijnych sześcianików (jak piksele 3D w grach komputerowych). Gdy powiększasz całą bryłę w skali $k$, każdy taki mikroskopijny klocek rośnie $k$ razy wzdłuż każdej z trzech osi, więc suma pól jego ścianek rośnie $k^2$ razy, a suma objętości wszystkich klocków rośnie dokładnie $k^3$ razy!
+- **Długości i obwody (1D – jeden wymiar):** każda krawędź wydłuża się **$k$ razy**.
+- **Pola powierzchni (2D – dwa wymiary):** każda ściana rośnie na szerokość ($k$ razy) i na wysokość ($k$ razy), więc jej pole rośnie **$k \cdot k = k^2$ razy**. Tyle razy więcej potrzeba farby, papieru albo blachy.
+- **Objętość i masa (3D – trzy wymiary):** wnętrze rośnie w trzech kierunkach, więc liczba małych kostek rośnie **$k \cdot k \cdot k = k^3$ razy**. Jeśli bryły zrobiono z materiału o tej samej **gęstości** (masie przypadającej na jednostkę objętości), masa też rośnie $k^3$ razy!
+
+Dlaczego ta zasada działa dla **każdego** kształtu – kul, stożków, rzeźb i żywych organizmów, a nie tylko dla sześcianów? Każdą bryłę można podzielić w myślach na miliony mikroskopijnych sześcianików. Po powiększeniu bryły w skali $k$ każdy taki klocek rośnie $k$ razy wzdłuż każdej z trzech osi, więc suma pól ścianek rośnie $k^2$ razy, a suma objętości dokładnie $k^3$ razy.
 
 ```callout
 kind: definicja
@@ -116,6 +134,8 @@ text: |
 ```
 
 ## Jak skala k, k² i k³ rządzi makietami, zwierzętami i Twoją kuchnią
+
+Skala podobieństwa $k$ wcale nie musi być liczbą całkowitą. Gdy architekt buduje makietę w skali $1 : 10$, każdy wymiar mnoży przez ułamek $k = 0{,}1$, a gdy producent zwiększa wszystkie wymiary opakowania o $20\%$, stosuje skalę $k = 1{,}2$ ($120\%$ długości początkowej). Przetestuj dowolne skale na interaktywnym modelu:
 
 ```scene
 model: matematyka/skalowanie-bryl-podobnych
@@ -169,14 +189,14 @@ Spójrz na tabelę kilku typowych skal – zwróć uwagę, jak gwałtownie rozje
 Teraz zobacz trzy niesamowite konsekwencje tego prawa w prawdziwym świecie:
 
 1. **Makieta w skali $1 : 10$:** model budynku jest tylko $10$ razy niższy od oryginału, ale do jego pomalowania wystarczy **$100$ razy mniej farby**, a wykonany z tego samego betonu ważyłby aż **$1000$ razy mniej**!
-2. **Katastrofa 20-metrowej mrówki:** powiększenie centymetrowej mrówki do $20\text{ m}$ to skala $k = 2000$. Masa mrówki (objętość) rośnie $2000^3 = 8\,000\,000\,000$ (**$8$ miliardów**) razy! Tymczasem wytrzymałość nóg zależy od **pola ich przekroju poprzecznego** (tak jak wytrzymałość liny lub słupa), więc rośnie tylko $2000^2 = 4\,000\,000$ (**$4$ miliony**) razy. Nacisk na każdy milimetr kwadratowy nogi wzrasta aż **$2000$ razy**! Dlatego prawdziwe wielkie zwierzęta – słonie i dinozaury – mają nogi grube jak kolumny, a maleńkie owady mogą mieć odnóża cienkie jak włos.
-3. **Dlaczego ryjówka je bez przerwy, a słoń ma gigantyczne uszy-chłodnice?** Ciepło powstaje w **objętości** ciała (w komórkach, więc rośnie jak $k^3$), ale ucieka na zewnątrz przez **powierzchnię** skóry (rośnie jak $k^2$). Spójrz na stosunek powierzchni do objętości:
+2. **Katastrofa 20-metrowej mrówki:** powiększenie centymetrowej mrówki do $20\text{ m}$ to skala $k = 2000$. Masa mrówki (objętość) rośnie $2000^3 = 8\,000\,000\,000$ ($8$ miliardów) razy! Tymczasem wytrzymałość nóg zależy od **pola ich przekroju poprzecznego** (powierzchni przecięcia w poprzek nogi), więc rośnie tylko $2000^2 = 4\,000\,000$ razy. Nacisk na każdy milimetr kwadratowy nogi wzrasta $2000$ razy! Dlatego wielkie zwierzęta – słonie i dinozaury – mają nogi grube jak kolumny.
+3. **Dlaczego ryjówka je bez przerwy, a słoń ma wielkie uszy-chłodnice?** Ciepło powstaje w **objętości** ciała (rośnie jak $k^3$), ale ucieka przez **powierzchnię** skóry (rośnie jak $k^2$). Spójrz na stosunek powierzchni do objętości:
 
    $$
    \frac{\text{powierzchnia}}{\text{objętość}} \propto \frac{k^2}{k^3} = \frac{1}{k}
    $$
 
-   Im mniejsze zwierzę, tym ma **ogromną powierzchnię w stosunku do swojej małej masy** – maleńka ryjówka lub mysz traci ciepło błyskawicznie, więc musi jeść niemal nieustannie, żeby nie zamarznąć! Z kolei wielki słoń afrykański ma tak małą powierzchnię w stosunku do ogromnej masy, że grozi mu przegrzanie – dlatego ewolucja wyposażyła go w olbrzymie, cienkie i bogato ukrwione uszy, które działają jak wielkie radiatory zwiększające powierzchnię oddawania ciepła bez dokładania dużej objętości!
+   Im mniejsze zwierzę, tym większą ma powierzchnię względem swojej małej masy – ryjówka traci ciepło błyskawicznie i musi jeść niemal bez przerwy. Wielki słoń afrykański ma odwrotny problem i grozi mu przegrzanie. Jego duże, cienkie, bogato ukrwione uszy działają jak radiatory, zwiększając powierzchnię oddawania ciepła bez dokładania dużej objętości.
 
 ```callout
 kind: uwaga
@@ -269,6 +289,10 @@ result: 'Na pomnik potrzeba $1\text{ l}$ lakieru, a gotowa rzeźba waży aż **$
 
 ### Przykład 3: Przekrój ostrosłupa w połowie wysokości – klasyk maturalny!
 
+**Zadanie:** Ostrosłup przecięto płaszczyzną równoległą do podstawy dokładnie w połowie jego wysokości. Jaką część objętości całego ostrosłupa stanowi dolna część (czyli **ostrosłup ścięty** – bryła pozostała po odcięciu górnego wierzchołka)?
+
+Obejrzyj najpierw to cięcie na modelu 3D (zwróć uwagę, że odcięta górna część jest ostrosłupem podobnym do całości w skali $k = \frac{1}{2}$), a potem sprawdź rachunek:
+
 ```scene
 model: matematyka/skalowanie-bryl-podobnych
 title: Odcięty wierzchołek jest podobny do całości
@@ -318,8 +342,6 @@ parts:
     name: Rachunek
     text: 'Liczony z ustawionego $k$; ułamki zwykłe, gdy $k$ jest „ładnym” ułamkiem.'
 ```
-
-**Zadanie:** Ostrosłup przecięto płaszczyzną równoległą do podstawy dokładnie w połowie jego wysokości. Jaką część objętości całego ostrosłupa stanowi dolna część (ostrosłup ścięty)?
 
 ```derivation
 title: 'Przykład 3 – Przekrój ostrosłupa w połowie wysokości'
@@ -476,8 +498,8 @@ questions:
 
 ## Podsumowanie
 
-- **Prawo kwadratu i sześcianu ($k$, $k^2$, $k^3$):** gdy wszystkie wymiary bryły mnożysz przez $k$, to długości i obwody rosną $k$ razy, pola powierzchni (farba, skóra, blacha) $k^2$ razy, a objętości i masy (dla tego samego materiału) aż $k^3$ razy.
+- **Prawo kwadratu i sześcianu ($k$, $k^2$, $k^3$):** gdy wszystkie wymiary bryły mnożysz przez $k$, długości i obwody rosną $k$ razy, a pola powierzchni $k^2$ razy. Objętości oraz masy (dla tego samego materiału) rosną aż $k^3$ razy.
 - **Most przez skalę $k$:** żeby przejść od stosunku objętości do stosunku pól (lub odwrotnie), zawsze najpierw oblicz skalę liniową ($k = \sqrt[3]{V_2/V_1}$ albo $k = \sqrt{P_2/P_1}$), a dopiero potem podnieś ją do szukanej potęgi.
 - **Przekrój równoległy do podstawy w ostrosłupie i stożku:** górna odcięta bryła jest zawsze podobna do całej bryły, więc już w połowie wysokości kryje tylko $\frac{1}{8}$ objętości (a dolna połowa aż $\frac{7}{8}$!).
 - **Zmiany procentowe:** zwiększenie wszystkich wymiarów o $p\%$ to skala $k = 1 + \frac{p}{100}$ (np. przy wzroście wymiarów o $20\%$ mamy $k = 1{,}2$, więc pole rośnie o $44\%$, a objętość aż o $72{,}8\%$).
-- **Przyroda i inżynieria:** stosunek powierzchni do objętości maleje jak $\frac{1}{k}$ – dlatego małe ssaki błyskawicznie tracą ciepło, wielkie zwierzęta muszą mieć grube nogi i radiatory ciepła, a makieta $1:10$ waży aż $1000$ razy mniej niż oryginał.
+- **Przyroda i inżynieria:** stosunek powierzchni do objętości maleje jak $\frac{1}{k}$. Dlatego małe ssaki szybko tracą ciepło, wielkie zwierzęta potrzebują grubych nóg i radiatorów ciepła, a makieta $1:10$ waży $1000$ razy mniej niż oryginał.

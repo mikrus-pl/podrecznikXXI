@@ -21,17 +21,17 @@ $$
 
 Zwróć uwagę na kluczowy warunek: reszta $2$ jest ściśle mniejsza od dzielnika $5$. Gdy reszta wynosi $0$ (jak w równości $45 = 5 \cdot 9 + 0$), mówimy, że liczba $45$ dzieli się przez $5$ bez reszty.
 
-Teraz przenieśmy tę samą ideę do świata wielomianów. Pamiętasz, że wielomian taki jak $W(x) = 2x^3 - 5x^2 + 7$ przypomina liczbę zapisaną w systemie pozycyjnym, w którym zamiast podstawy $10$ stoi zmienna $x$. Gdy dzielimy wielomian $W(x)$ przez dwumian pierwszego stopnia $(x - a)$, otrzymujemy jedyny iloraz wielomianowy $Q(x)$ oraz resztę $R$:
+Teraz przenieśmy tę samą ideę do świata **wielomianów**, czyli wyrażeń będących sumą liczb pomnożonych przez nieujemne całkowite potęgi zmiennej $x$ (jak $W(x) = 2x^3 - 5x^2 + 7$). Najwyższy wykładnik przy niezerowym współczynniku nazywamy **stopniem wielomianu**, a składnik bez zmiennej $x$ to jego **wyraz wolny**. Gdy dzielimy wielomian $W(x)$ przez **dwumian liniowy** $(x - a)$ (czyli dwuwyrazowy wielomian pierwszego stopnia), otrzymujemy jedyny iloraz wielomianowy $Q(x)$ oraz resztę $R$:
 
 $$
 W(x) = (x - a) \cdot Q(x) + R
 $$
 
-Jaki stopień może mieć reszta $R$? Tak jak w liczbach reszta musiała być mniejsza od dzielnika, tak w wielomianach **stopień reszty musi być ściśle mniejszy od stopnia dzielnika**. Ponieważ dzielnik $(x - a)$ ma stopień $1$, reszta $R$ nie może zawierać zmiennej $x$ – reszta $R$ jest zawsze **pojedynczą liczbą rzeczywistą** (wielomianem stopnia $0$ albo zerem).
+Jaki stopień może mieć reszta $R$? Tak jak w liczbach reszta musi być mniejsza od dzielnika, tak w wielomianach **stopień reszty musi być ściśle mniejszy od stopnia dzielnika**. Ponieważ dzielnik $(x - a)$ ma stopień $1$, reszta $R$ nie zawiera zmiennej $x$ – jest zawsze **pojedynczą liczbą rzeczywistą**.
 
-Po co w ogóle potrzebujemy dzielenia wielomianów i twierdzenia Bézouta? Na poziomie podstawowym rozwiązywało się wyłącznie równania wielomianowe podane od razu w postaci iloczynowej.
+Dzielenie wielomianów z resztą ma szerokie zastosowania praktyczne. Leży u podstaw kodów korekcji błędów (np. w kodach QR i transmisji danych), a szybki zapis dzielenia (schemat Hornera) pozwala procesorom błyskawicznie obliczać wartości krzywych w grafice komputerowej. W matematyce szkolnej otwiera drogę do rozkładania wielomianów wyższych stopni.
 
-Spójrz jednak na wielomian $W(x) = x^3 - 2x^2 - 5x + 6$: tutaj proste grupowanie par sąsiednich wyrazów zawodzi, a znany ze szkoły wzór z wyróżnikiem $\Delta$ działa tylko dla równań drugiego stopnia. Dzisiejsze trzy narzędzia – wyznaczanie pierwiastka całkowitego, twierdzenie Bézouta i dzielenie przez $(x - a)$ – pozwalają rozbić wielomian trzeciego stopnia na iloczyn dwumianu liniowego i trójmianu kwadratowego, z którym radzisz sobie bez problemu.
+Spójrz na wielomian $W(x) = x^3 - 2x^2 - 5x + 6$: proste grupowanie wyrazów zawodzi, a wyróżnik $\Delta$ działa tylko dla stopnia drugiego. Dzisiejsze narzędzia – szukanie **pierwiastka całkowitego** (czyli liczby całkowitej zerującej wielomian, a nie znaku $\sqrt{\phantom{x}}$), twierdzenie Bézouta i dzielenie przez $(x - a)$ – pozwalają obniżyć stopień wielomianu do równania kwadratowego.
 
 ```recap
 title: Zanim zaczniesz – przypomnij sobie wielomiany z poziomu podstawowego
@@ -103,6 +103,63 @@ text: |
 
 ## Twierdzenie o reszcie i twierdzenie Bézouta
 
+W przykładzie 1 wydarzyła się zadziwiająca zbieżność: dzieląc wielomian $W(x) = 2x^3 - 5x^2 + 7$ przez $(x - 2)$, dostaliśmy resztę $R = 3$, a podstawiając liczbę $x = 2$ do wielomianu $W(x)$, również dostaliśmy $W(2) = 3$. Czy to był szczęśliwy przypadek, czy uniwersalne prawo?
+
+Sprawdźmy ten związek ogólnym dowodem, który zajmuje zaledwie trzy wiersze.
+
+```derivation
+title: Dowód twierdzenia o reszcie oraz twierdzenia Bézouta
+intro: 'Pokażemy, że dla każdego wielomianu $W(x)$ i każdej liczby rzeczywistej $a$ reszta z dzielenia przez $(x - a)$ jest równa wartości $W(a)$.'
+idea: 'Zapisujemy dzielenie z resztą tak jak przy liczbach ($17 = 5 \cdot 3 + 2$): $W(x) = (x - a) \cdot Q(x) + R$. Ta równość zachodzi dla każdego $x$, więc wstawiamy taki $x$, który wyzeruje czynnik $(x - a)$ – wtedy nieznany iloraz znika i zostaje sama reszta.'
+steps:
+  - eq: 'W(x) = (x - a) \cdot Q(x) + R'
+    op: 'Podstawiamy $x = a$ po obu stronach'
+    why: 'To tożsamość – prawdziwa dla każdej liczby $x$, więc także dla $x = a$. Reszta $R$ jest liczbą, bo musi mieć stopień niższy niż dzielnik $(x - a)$ stopnia $1$.'
+  - eq: 'W(a) = (a - a) \cdot Q(a) + R'
+    op: '$a - a = 0$, a $0 \cdot Q(a) = 0$'
+    why: 'Nie musimy znać ilorazu: jakakolwiek byłaby liczba $Q(a)$, pomnożona przez zero daje zero.'
+  - eq: 'W(a) = R'
+    op: 'Dzielenie bez reszty to $R = 0$'
+    why: 'Wielomian dzieli się przez $(x - a)$ dokładnie wtedy, gdy reszta jest zerem. Skoro $R = W(a)$, warunek $R = 0$ znaczy to samo co $W(a) = 0$ – że $a$ jest pierwiastkiem.'
+final: 'R = 0 \iff W(a) = 0'
+result: 'Reszta z dzielenia wielomianu $W(x)$ przez dwumian $(x - a)$ jest zawsze równa $W(a)$. W konsekwencji wielomian $W(x)$ jest podzielny przez $(x - a)$ wtedy i tylko wtedy, gdy liczba $a$ jest pierwiastkiem wielomianu $W(x)$.'
+```
+
+```callout
+kind: definicja
+title: Twierdzenie o reszcie i twierdzenie Bézouta
+text: |
+  Niech $W(x)$ będzie dowolnym wielomianem jednej zmiennej, a $a$ dowolną liczbą rzeczywistą.
+
+  - **Twierdzenie o reszcie:** reszta $R$ z dzielenia wielomianu $W(x)$ przez dwumian $(x - a)$ jest równa wartości tego wielomianu dla argumentu $a$: $R = W(a)$.
+  - **Twierdzenie Bézouta:** wielomian $W(x)$ jest podzielny przez dwumian $(x - a)$ wtedy i tylko wtedy, gdy liczba $a$ jest pierwiastkiem tego wielomianu, czyli gdy zachodzi równość $W(a) = 0$.
+```
+
+Zauważ, jak ogromną oszczędność pracy dają oba twierdzenia: jeśli zadanie pyta wyłącznie o **resztę** z dzielenia albo o **wartość parametru** (czyli liczby wpisanej w miejsce współczynnika wielomianu), w ogóle nie musisz wykonywać długiego dzielenia!
+
+```derivation
+title: 'Przykład 2: Parametr z twierdzenia o reszcie'
+intro: 'Wyznaczamy wartość parametru $m$, dla której reszta z dzielenia wielomianu $W(x) = x^3 - 2x^2 + mx - 5$ przez dwumian $(x + 1)$ jest równa $4$.'
+idea: 'Twierdzenie o reszcie: reszta z dzielenia przez $(x - a)$ to $W(a)$, bo w $W(x) = (x - a)Q(x) + R$ dla $x = a$ pierwszy składnik znika. Dzielnik $(x + 1)$ to $(x - (-1))$, więc $a = -1$, a warunek „reszta $4$” to równanie $W(-1) = 4$ – bez żadnego dzielenia.'
+steps:
+  - eq: 'W(-1) = 4'
+    op: 'Podstawiamy $x = -1$ do wzoru $W(x)$'
+  - eq: '(-1)^3 - 2 \cdot (-1)^2 + m \cdot (-1) - 5 = 4'
+    op: 'Liczymy potęgi: $(-1)^3 = -1$, $(-1)^2 = 1$'
+    why: 'Minus jeden do potęgi nieparzystej daje $-1$, do parzystej – $1$: minusy łączą się w pary, a każda para daje plus.'
+  - eq: '-1 - 2 - m - 5 = 4'
+    op: 'Łączymy liczby: $-1 - 2 - 5 = -8$'
+  - eq: '-m - 8 = 4'
+    op: 'Dodajemy $8$ do obu stron'
+  - eq: '-m = 12'
+    op: 'Mnożymy obie strony przez $-1$'
+    why: '$-m$ to liczba przeciwna do $m$. Zmiana znaku po obu stronach zachowuje równość: skoro przeciwna do $m$ to $12$, samo $m$ to $-12$.'
+final: 'm = -12'
+result: 'Sprawdzenie: dla $m = -12$ mamy $W(-1) = -1 - 2 + (-12) \cdot (-1) - 5 = -3 + 12 - 5 = 4$. Reszta z dzielenia przez $(x + 1)$ wynosi $4$ wyłącznie dla $m = -12$.'
+```
+
+Zobacz teraz geometryczny sens obu twierdzeń na wykresie – reszta $R = W(a)$ to dokładnie wysokość punktu wykresu nad liczbą $a$.
+
 ```scene
 model: matematyka/fala-wielomianu-krotnosc
 title: Reszta to wysokość wykresu nad punktem a
@@ -156,61 +213,6 @@ parts:
   - id: os
     name: Układ współrzędnych
     text: 'Te same jednostki na wykresie i w tabelce.'
-```
-
-W przykładzie 1 wydarzyła się zadziwiająca zbieżność: dzieląc wielomian $W(x) = 2x^3 - 5x^2 + 7$ przez $(x - 2)$, dostaliśmy resztę $R = 3$, a podstawiając liczbę $x = 2$ do wielomianu $W(x)$, również dostaliśmy $W(2) = 3$. Czy to był szczęśliwy przypadek, czy uniwersalne prawo?
-
-Sprawdźmy ten związek ogólnym dowodem, który zajmuje zaledwie trzy wiersze.
-
-```derivation
-title: Dowód twierdzenia o reszcie oraz twierdzenia Bézouta
-intro: 'Pokażemy, że dla każdego wielomianu $W(x)$ i każdej liczby rzeczywistej $a$ reszta z dzielenia przez $(x - a)$ jest równa wartości $W(a)$.'
-idea: 'Zapisujemy dzielenie z resztą tak jak przy liczbach ($17 = 5 \cdot 3 + 2$): $W(x) = (x - a) \cdot Q(x) + R$. Ta równość zachodzi dla każdego $x$, więc wstawiamy taki $x$, który wyzeruje czynnik $(x - a)$ – wtedy nieznany iloraz znika i zostaje sama reszta.'
-steps:
-  - eq: 'W(x) = (x - a) \cdot Q(x) + R'
-    op: 'Podstawiamy $x = a$ po obu stronach'
-    why: 'To tożsamość – prawdziwa dla każdej liczby $x$, więc także dla $x = a$. Reszta $R$ jest liczbą, bo musi mieć stopień niższy niż dzielnik $(x - a)$ stopnia $1$.'
-  - eq: 'W(a) = (a - a) \cdot Q(a) + R'
-    op: '$a - a = 0$, a $0 \cdot Q(a) = 0$'
-    why: 'Nie musimy znać ilorazu: jakakolwiek byłaby liczba $Q(a)$, pomnożona przez zero daje zero.'
-  - eq: 'W(a) = R'
-    op: 'Dzielenie bez reszty to $R = 0$'
-    why: 'Wielomian dzieli się przez $(x - a)$ dokładnie wtedy, gdy reszta jest zerem. Skoro $R = W(a)$, warunek $R = 0$ znaczy to samo co $W(a) = 0$ – że $a$ jest pierwiastkiem.'
-final: 'R = 0 \iff W(a) = 0'
-result: 'Reszta z dzielenia wielomianu $W(x)$ przez dwumian $(x - a)$ jest zawsze równa $W(a)$. W konsekwencji wielomian $W(x)$ jest podzielny przez $(x - a)$ wtedy i tylko wtedy, gdy liczba $a$ jest pierwiastkiem wielomianu $W(x)$.'
-```
-
-```callout
-kind: definicja
-title: Twierdzenie o reszcie i twierdzenie Bézouta
-text: |
-  Niech $W(x)$ będzie dowolnym wielomianem jednej zmiennej, a $a$ dowolną liczbą rzeczywistą.
-
-  - **Twierdzenie o reszcie:** reszta $R$ z dzielenia wielomianu $W(x)$ przez dwumian $(x - a)$ jest równa wartości tego wielomianu dla argumentu $a$: $R = W(a)$.
-  - **Twierdzenie Bézouta:** wielomian $W(x)$ jest podzielny przez dwumian $(x - a)$ wtedy i tylko wtedy, gdy liczba $a$ jest pierwiastkiem tego wielomianu, czyli gdy zachodzi równość $W(a) = 0$.
-```
-
-Zauważ, jak ogromną oszczędność pracy dają oba twierdzenia: jeśli zadanie pyta wyłącznie o **resztę** z dzielenia albo o **wartość parametru**, w ogóle nie musisz wykonywać długiego dzielenia wielomianów!
-
-```derivation
-title: 'Przykład 2: Parametr z twierdzenia o reszcie'
-intro: 'Wyznaczamy wartość parametru $m$, dla której reszta z dzielenia wielomianu $W(x) = x^3 - 2x^2 + mx - 5$ przez dwumian $(x + 1)$ jest równa $4$.'
-idea: 'Twierdzenie o reszcie: reszta z dzielenia przez $(x - a)$ to $W(a)$, bo w $W(x) = (x - a)Q(x) + R$ dla $x = a$ pierwszy składnik znika. Dzielnik $(x + 1)$ to $(x - (-1))$, więc $a = -1$, a warunek „reszta $4$” to równanie $W(-1) = 4$ – bez żadnego dzielenia.'
-steps:
-  - eq: 'W(-1) = 4'
-    op: 'Podstawiamy $x = -1$ do wzoru $W(x)$'
-  - eq: '(-1)^3 - 2 \cdot (-1)^2 + m \cdot (-1) - 5 = 4'
-    op: 'Liczymy potęgi: $(-1)^3 = -1$, $(-1)^2 = 1$'
-    why: 'Minus jeden do potęgi nieparzystej daje $-1$, do parzystej – $1$: minusy łączą się w pary, a każda para daje plus.'
-  - eq: '-1 - 2 - m - 5 = 4'
-    op: 'Łączymy liczby: $-1 - 2 - 5 = -8$'
-  - eq: '-m - 8 = 4'
-    op: 'Dodajemy $8$ do obu stron'
-  - eq: '-m = 12'
-    op: 'Mnożymy obie strony przez $-1$'
-    why: '$-m$ to liczba przeciwna do $m$. Zmiana znaku po obu stronach zachowuje równość: skoro przeciwna do $m$ to $12$, samo $m$ to $-12$.'
-final: 'm = -12'
-result: 'Sprawdzenie: dla $m = -12$ mamy $W(-1) = -1 - 2 + (-12) \cdot (-1) - 5 = -3 + 12 - 5 = 4$. Reszta z dzielenia przez $(x + 1)$ wynosi $4$ wyłącznie dla $m = -12$.'
 ```
 
 ## Skąd wziąć pierwszy pierwiastek? Pierwiastki całkowite wielomianu
@@ -331,7 +333,7 @@ steps:
     text: 'Podziel wielomian $W(x)$ przez dwumian $(x - c)$ pisemnie albo schematem Hornera. Reszta musi wyjść dokładnie $0$ – to natychmiastowa kontrola rachunków!'
   - icon: 4
     title: Rozwiąż otrzymany trójmian kwadratowy
-    text: 'Dla ilorazu $Q(x)$ stopnia drugiego oblicz wyróżnik $\Delta$: jeśli $\Delta \ge 0$, wyznaczysz pozostałe pierwiastki (także ułamkowe lub niewymierne) i zapiszesz pełny rozkład na czynniki liniowe; jeśli $\Delta < 0$, czynnik $Q(x)$ nie ma pierwiastków rzeczywistych i jest już nierozkładalny.'
+    text: 'Dla ilorazu $Q(x)$ stopnia drugiego oblicz wyróżnik $\Delta$. Jeśli $\Delta \ge 0$, wyznaczysz pozostałe pierwiastki (także ułamkowe lub niewymierne) i pełny rozkład; jeśli $\Delta < 0$, czynnik $Q(x)$ jest już nierozkładalny.'
 done: Strategia opanowana!
 ```
 

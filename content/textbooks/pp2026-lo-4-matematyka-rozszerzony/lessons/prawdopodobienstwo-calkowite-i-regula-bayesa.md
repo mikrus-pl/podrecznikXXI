@@ -13,14 +13,14 @@ keywords: [prawdopodobieństwo całkowite, reguła Bayesa, rozbicie przestrzeni,
 
 ## Paradoks testu o skuteczności 99% – dlaczego intuicja przegrywa z częstością bazową?
 
-Wyobraź sobie rzadką chorobę, na którą choruje dokładnie $1\%$ populacji (czyli jedna osoba na sto). Laboratorium opracowało szybki test przesiewowy o imponujących parametrach:
+W diagnostyce medycznej, kontroli jakości w fabrykach, filtrach antyspamowych i zadaniach z matury rozszerzonej codziennie aktualizujemy oceny ryzyka po pojawieniu się nowej wskazówki. Zobacz, dlaczego ludzka intuicja zawodzi nawet przy pozornie prostych liczbach.
+
+Wyobraź sobie rzadką chorobę, na którą choruje dokładnie $1\%$ populacji – ten wyjściowy odsetek w badanej grupie, jeszcze przed wykonaniem badania, nazywamy **częstością bazową**. Laboratorium opracowało szybki test przesiewowy:
 
 - wśród osób rzeczywiście chorych test daje wynik dodatni w $99\%$ przypadków (tę cechę testu nazywamy **czułością**),
-- wśród osób zdrowych test daje wynik ujemny w $99\%$ przypadków, a wynik fałszywie dodatni pojawia się zaledwie w $1\%$ przypadków (poprawność na grupie zdrowej nazywamy **swoistością**).
+- wśród osób zdrowych test daje wynik ujemny w $99\%$ przypadków, a wynik fałszywie dodatni pojawia się w $1\%$ przypadków (poprawność wśród zdrowych nazywamy **swoistością**).
 
-Losowo wybrana osoba bez żadnych objawów wykonuje badanie przesiewowe i otrzymuje wynik **dodatni**. Jakie jest prawdopodobieństwo, że ta osoba naprawdę jest chora?
-
-Zanim cokolwiek policzysz, zobacz $1000$ takich osób naraz.
+Losowo wybrana osoba bez objawów robi test i dostaje wynik **dodatni**. Jakie jest prawdopodobieństwo $P(C \mid +)$, czyli szansa, że ta osoba jest chora, **pod warunkiem że** wynik testu wyszedł dodatni? Zanim policzysz to formalnie, zobacz $1000$ takich osób na siatce poniżej.
 
 ```scene
 model: matematyka/bayes-siatka-1000-pacjentow
@@ -101,7 +101,9 @@ $$
 
 Dlaczego nasza intuicja pomyliła się aż o $49$ punktów procentowych? Ponieważ pominęła **częstość bazową** choroby w populacji. Osób zdrowych ($9\,900$) jest $99$ razy więcej niż osób chorych ($100$). Dlatego nawet maleńki, jednoprocentowy margines błędu w ogromnej grupie osób zdrowych produkuje aż $99$ fałszywych alarmów – dokładnie tyle samo, ile wynosi liczba prawdziwych wykryć w małej grupie osób chorych.
 
-Ten przykład odsłania ograniczenie dawniejszych, prostych rachunków na drzewku: dotychczas umieliśmy wygodnie liczyć szanse „w przód”, czyli od przyczyny do skutku (np. *„jeśli pacjent jest chory, jaka jest szansa na wynik dodatni?”*). W medycynie, kontroli jakości i filtrach antyspamowych potrzebujemy jednak dwóch potężniejszych narzędzi: wzoru na łączne prawdopodobieństwo skutku ze wszystkich możliwych przyczyn (**twierdzenie o prawdopodobieństwie całkowitym**) oraz metody „odwracania warunku”, czyli wyznaczania szansy ukrytej przyczyny na podstawie zaobserwowanego skutku (**reguła Bayesa**).
+Ten przykład odsłania ograniczenie prostych rachunków „w przód” (od przyczyny do skutku, np. od choroby do wyniku testu). W medycynie, kontroli jakości, filtrach antyspamowych i na maturze rozszerzonej potrzebujemy dwóch mocniejszych narzędzi:
+- **twierdzenia o prawdopodobieństwie całkowitym**, które wyznacza łączną szansę skutku ze wszystkich możliwych przyczyn,
+- **reguły Bayesa** (nazwanej od XVIII-wiecznego angielskiego matematyka Thomasa Bayesa), która odwraca kierunek warunku i wyznacza szansę ukrytej przyczyny po zaobserwowaniu skutku.
 
 ```recap
 title: 'Zanim zaczniesz – przypomnij sobie fundamenty rachunku prawdopodobieństwa'
@@ -125,13 +127,13 @@ tabs:
 
 ## Rozbicie przestrzeni zdarzeń i twierdzenie o prawdopodobieństwie całkowitym
 
-Zanim zapiszemy ogólne twierdzenie, zobaczmy prosty problem przemysłowy. W fabryce elektroniki procesory wytwarzają dwie maszyny: maszyna $M_1$ produkuje $60\%$ wszystkich układów (przy czym $2\%$ układów z maszyny $M_1$ ma wadę), a maszyna $M_2$ produkuje pozostałe $40\%$ układów (przy czym $5\%$ układów z maszyny $M_2$ ma wadę). Każdy gotowy procesor pochodzi **dokładnie z jednej** maszyny – nie może powstać jednocześnie na obu maszynach ani „znikąd”.
+Zanim zapiszemy ogólne twierdzenie, zobacz prosty problem przemysłowy. W fabryce elektroniki procesory wytwarzają dwie maszyny. Maszyna $M_1$ dostarcza $60\%$ produkcji (w tym $2\%$ wadliwych układów), a maszyna $M_2$ pozostałe $40\%$ (w tym $5\%$ wadliwych). Każdy procesor pochodzi **dokładnie z jednej** maszyny – nie może powstać jednocześnie na obu ani „znikąd”.
 
-W języku teorii prawdopodobieństwa mówimy, że zdarzenia $M_1$ i $M_2$ tworzą **rozbicie przestrzeni zdarzeń elementarnych $\Omega$** (nazywane także **zupełnym układem zdarzeń** lub układem hipotez). Dlaczego w definicji tego pojęcia wymagamy aż trzech warunków?
+W rachunku prawdopodobieństwa zbiór wszystkich możliwych wyników doświadczenia to **przestrzeń zdarzeń elementarnych $\Omega$**. Zdarzenia $M_1$ i $M_2$ tworzą **rozbicie przestrzeni $\Omega$** (zwane też **zupełnym układem zdarzeń** lub układem hipotez). Wymagamy tu trzech warunków:
 
-1. **Parami rozłączne ($B_i \cap B_j = \emptyset$ dla $i \neq j$):** gdyby dwa zdarzenia $B_i$ i $B_j$ mogły zajść jednocześnie, ich suma prawdopodobieństw policzyłaby część wspólną podwójnie.
-2. **Wyczerpujące całą przestrzeń ($B_1 \cup B_2 \cup \dots \cup B_n = \Omega$):** gdyby istniały wyniki spoza tych zdarzeń, nasz rachunek pominąłby część sposobów zajścia badanego zdarzenia $A$.
-3. **Dodatnie prawdopodobieństwa ($P(B_i) > 0$):** prawdopodobieństwo warunkowe $P(A \mid B_i)$ ma w mianowniku liczbę $P(B_i)$, więc nie wolno dzielić przez zero.
+1. **Parami rozłączne ($B_i \cap B_j = \emptyset$ dla $i \neq j$):** żadne dwa zdarzenia nie mogą zajść jednocześnie – inaczej ich część wspólna byłaby liczona podwójnie.
+2. **Wyczerpujące całą przestrzeń ($B_1 \cup B_2 \cup \dots \cup B_n = \Omega$):** obejmują wszystkie możliwe wyniki, aby nie pominąć żadnej drogi do zdarzenia $A$.
+3. **Dodatnie prawdopodobieństwa ($P(B_i) > 0$):** prawdopodobieństwo warunkowe $P(A \mid B_i)$ dzieli przez $P(B_i)$, więc nie wolno dzielić przez zero.
 
 ```callout
 kind: definicja
@@ -145,14 +147,14 @@ text: |
   P(A) = P(B_1) \cdot P(A \mid B_1) + P(B_2) \cdot P(A \mid B_2) + \dots + P(B_n) \cdot P(A \mid B_n)
   $$
 
-  Z użyciem symbolu sumy $\Sigma$ zapisujemy ten sam wzór zwięźle jako:
+  Z użyciem **symbolu sumy $\Sigma$** (krótkiego zapisu dodawania wyrazów po indeksie $i$ od $1$ do $n$) ten sam wzór ma postać:
 
   $$
   P(A) = \sum_{i = 1}^{n} P(B_i) \cdot P(A \mid B_i)
   $$
 ```
 
-Skąd bierze się ten wzór i dlaczego nie trzeba go uczyć się na pamięć jak magicznej zaklętej formuły? Prześledź krótkie, w pełni ścisłe wyprowadzenie – dokładnie ten sam mechanizm daje za chwilę również regułę Bayesa.
+Skąd bierze się ten wzór i dlaczego nie trzeba uczyć się go na pamięć? Prześledź krótkie, ścisłe wyprowadzenie – dokładnie ten sam mechanizm daje za chwilę również regułę Bayesa.
 
 ```derivation
 title: 'Wyprowadzenie obu wzorów'
@@ -185,11 +187,11 @@ result: 'Twierdzenie o prawdopodobieństwie całkowitym sumuje wkłady wszystkic
 
 ## Reguła Bayesa – odwracanie warunku i aktualizacja wiedzy
 
-Spójrz na wynik podpunktu b) powyższego wyprowadzenia. Intuicyjnie reguła Bayesa ma bajecznie prosty sens geometryczny na drzewku probabilistycznym:
+Spójrz na wynik podpunktu b) wyprowadzenia. Reguła Bayesa ma bardzo przejrzysty sens na drzewku probabilistycznym:
 
-- **Prawdopodobieństwo *a priori*** $P(B_k)$ opisuje naszą wiedzę o szansie hipotezy $B_k$ **zanim** zaobserwowaliśmy nowy fakt $A$.
-- **Prawdopodobieństwo *a posteriori*** $P(B_k \mid A)$ opisuje zaktualizowaną szansę hipotezy $B_k$ **po** zaobserwowaniu faktu $A$.
-- Wartość $P(B_k \mid A)$ to po prostu ułamek, jaki wkład jednej ścieżki $P(B_k) \cdot P(A \mid B_k)$ stanowi w całej sumie wszystkich ścieżek prowadzących do zdarzenia $A$.
+- **Prawdopodobieństwo *a priori*** (od łacińskiego „z góry”) $P(B_k)$ opisuje wyjściową szansę hipotezy $B_k$ **zanim** zaobserwujemy nowy fakt $A$.
+- **Prawdopodobieństwo *a posteriori*** (od łacińskiego „po fakcie”) $P(B_k \mid A)$ opisuje zaktualizowaną szansę hipotezy $B_k$ **po** zaobserwowaniu faktu $A$.
+- Wartość $P(B_k \mid A)$ to ułamek, jaki wkład jednej ścieżki $P(B_k) \cdot P(A \mid B_k)$ stanowi w sumie wszystkich ścieżek prowadzących do $A$.
 
 ```callout
 kind: uwaga
@@ -201,7 +203,7 @@ text: |
   - $P(+ \mid C) = 99\%$ odpowiada na pytanie: *„Jeśli pacjent jest chory, jaka jest szansa na dodatni test?”*
   - $P(C \mid +) = 50\%$ odpowiada na zupełnie inne pytanie: *„Jeśli test wyszedł dodatni, jaka jest szansa, że pacjent jest chory?”*
 
-  Mylenie tych dwóch wielkości jest tak powszechne w sądach i mediach, że zyskało własną nazwę – **błąd prokuratora** (na przykład mylenie prawdopodobieństwa, że niewinna osoba ma przypadkowo zgodny ślad, z prawdopodobieństwem, że posiadacz zgodnego śladu jest niewinny).
+  Mylenie tych dwóch wielkości jest tak częste w sądach i mediach, że zyskało nazwę **błędu prokuratora**. Polega on na myleniu szansy przypadkowej zgodności śladu u osoby niewinnej z szansą, że posiadacz tego śladu jest niewinny.
 ```
 
 Zastosujmy teraz formalnie twierdzenie o prawdopodobieństwie całkowitym oraz regułę Bayesa do naszego wstępnego problemu medycznego, aby potwierdzić wynik $50\%$ bez tworzenia tabeli dla $10\,000$ pacjentów.
@@ -295,7 +297,9 @@ $$
 
 Ten sam wynik testu niesie diametralnie różne znaczenie ($50\%$ wobec $96{,}1\%$) w zależności od kontekstu klinicznego! Zastosowanie częstości populacyjnej do pacjenta z grupy wysokiego ryzyka (lub odwrotnie) czyni model nieadekwatnym.
 
-2. **Pułapka nieuzasadnionego założenia niezależności przy powtórzeniu testu.** Po pierwszym dodatnim wyniku lekarz zleca badanie potwierdzające. Gdybyśmy bezkrytycznie powtórzyli *dokładnie ten sam* test na tej samej próbce krwi i założyli niezależność obu testów, szansa fałszywego alarmu spadłaby pozornie do $0{,}01 \cdot 0{,}01 = 0{,}0001$. W praktyce jednak fałszywy wynik często wynika ze stałej cechy biochemicznej pacjenta (np. obecności przeciwciał reagujących krzyżowo) – wówczas identyczny test niemal na pewno znowu się pomyli! Dlatego w diagnostyce drugie badanie wykonuje się **inną metodą laboratoryjną**, aby założenie warunkowej niezależności było realistyczne.
+2. **Pułapka nieuzasadnionego założenia niezależności przy powtórzeniu testu.** Po pierwszym dodatnim wyniku lekarz zleca badanie potwierdzające. Gdybyśmy powtórzyli *ten sam* test na tej samej próbce krwi i założyli niezależność wyników, szansa fałszywego alarmu spadłaby pozornie do $0{,}01 \cdot 0{,}01 = 0{,}0001$.
+
+   W praktyce fałszywy wynik wynika często ze stałej cechy biochemicznej pacjenta (np. przeciwciał reagujących krzyżowo), więc identyczny test znów się pomyli. Dlatego badanie potwierdzające robi się **inną metodą laboratoryjną**, aby **warunkowa niezależność** (niezależność błędów obu testów w grupie osób zdrowych) była realistyczna.
 
 3. **Niepewność parametrów z badań klinicznych.** Czułość $99\%$ i swoistość $99\%$ są zawsze oszacowaniami z ograniczonych prób pacjentów i mogą się różnić między grupami wiekowymi lub stadiami choroby.
 
@@ -442,7 +446,7 @@ questions:
       - text: 'Wszystkie prawdopodobieństwa warunkowe $P(A \mid B_i)$ muszą sumować się do $1$.'
         feedback: 'Do $1$ sumują się prawdopodobieństwa bazowe $P(B_i)$ (a także prawdopodobieństwa a posteriori $P(B_i \mid A)$), natomiast liczby $P(A \mid B_i)$ mogą wynosić np. po $0{,}02$ na każdej gałęzi.'
     explanation: |
-      Aby twierdzenie o prawdopodobieństwie całkowitym działało bez pomijania lub podwójnego liczenia wyników, zdarzenia $B_1, B_2, B_3$ muszą tworzyć rozbicie przestrzeni $\Omega$: być parami rozłączne ($B_i \cap B_j = \emptyset$ dla $i \neq j$), sumować się do $\Omega$ oraz spełniać warunek $P(B_i) > 0$ (aby istniały prawdopodobieństwa warunkowe $P(A \mid B_i)$).
+      Zdarzenia $B_1, B_2, B_3$ muszą tworzyć rozbicie przestrzeni $\Omega$: być parami rozłączne ($B_i \cap B_j = \emptyset$ dla $i \neq j$) i sumować się do $\Omega$, aby nic nie zostało pominięte ani policzone podwójnie. Warunek $P(B_i) > 0$ zapewnia istnienie prawdopodobieństw warunkowych $P(A \mid B_i)$.
   - question: 'Sklep zamawia żarówki u dwóch dostawców: dostawca $D_1$ dostarcza $40\%$ partii (z czego $5\%$ żarówek jest wadliwych), a dostawca $D_2$ dostarcza $60\%$ partii (z czego $10\%$ żarówek jest wadliwych). Jakie jest całkowite prawdopodobieństwo, że losowo wybrana żarówka z tego sklepu będzie wadliwa?'
     options:
       - text: '$15\%$'
@@ -482,7 +486,7 @@ questions:
       - text: '$\frac{3}{8}$'
         feedback: 'Liczba $\frac{3}{8}$ to całkowite prawdopodobieństwo wylosowania złotej monety $P(Z)$, czyli mianownik we wzorze Bayesa – nie końcowe prawdopodobieństwo $P(K_1 \mid Z)$.'
       - text: '$\frac{1}{4}$'
-        feedback: 'Liczba $\frac{1}{4}$ to prawdopodobieństwo jednoczesnego wyboru szkatułki $K_1$ i złotej monety $P(K_1 \cap Z)$, czyli sam licznik we wzorze Bayesa.'
+        feedback: 'Liczba $\frac{1}{4}$ to prawdopodobieństwo jednoczesnego wyboru szkatułki $K_1$ i złotej monety $P(K_1 \cap Z)$ – czyli jedynie licznik we wzorze Bayesa.'
     explanation: |
       Oznaczmy przez $Z$ zdarzenie „wylosowano monetę złotą”. Mamy $P(K_1) = \frac{1}{2}$, $P(K_2) = \frac{1}{2}$, $P(Z \mid K_1) = \frac{1}{2}$ oraz $P(Z \mid K_2) = \frac{1}{4}$. Najpierw obliczamy prawdopodobieństwo całkowite $P(Z)$:
 

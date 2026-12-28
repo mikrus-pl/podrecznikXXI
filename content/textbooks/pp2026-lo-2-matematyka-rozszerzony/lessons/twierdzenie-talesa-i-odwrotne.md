@@ -13,17 +13,19 @@ keywords: [twierdzenie Talesa, twierdzenie odwrotne do twierdzenia Talesa, propo
 
 ## Jak zmierzyć wysokość piramidy, nie wspinając się na jej szczyt?
 
-Około sześciuset lat przed naszą erą grecki uczony Tales z Miletu stanął przed problemem, którego nie dało się rozwiązać zwykłą liną mierniczą: jak wyznaczyć wysokość Wielkiej Piramidy w Gizie, skoro nie można spuścić pionu przez lite kamienne bloki aż do środka jej podstawy?
+Około sześciuset lat przed naszą erą grecki uczony Tales z Miletu stanął przed trudnym zadaniem pomiarowym. Chciał wyznaczyć wysokość Wielkiej Piramidy w Gizie, mimo że nie dało się spuścić pionu przez lite bloki aż do środka jej podstawy.
 
-Tales wbił pionowo w piasek kij o znanej wysokości $2\text{ m}$ i zmierzył w tym samym momencie długość cienia kija oraz długość cienia piramidy (liczoną od środka jej kwadratowej podstawy). Załóżmy, że cień kija miał długość $3\text{ m}$, a cień piramidy miał długość $210\text{ m}$. Ponieważ Słońce znajduje się ogromnie daleko od Ziemi, padające promienie słoneczne można traktować jako **proste równoległe**. Dzięki tej równoległości stosunek wysokości piramidy $H$ do wysokości kija jest dokładnie równy stosunkowi długości ich cieni:
+Tales wbił pionowo w piasek kij o znanej wysokości $2\text{ m}$ i zmierzył w tym samym momencie cień kija oraz cień piramidy (liczony od środka kwadratowej podstawy). Załóżmy, że cień kija miał długość $3\text{ m}$, a cień piramidy $210\text{ m}$. Ponieważ Słońce jest bardzo daleko, promienie słoneczne traktujemy jak **proste równoległe**, więc stosunek wysokości piramidy $H$ do wysokości kija równa się stosunkowi ich cieni:
 
 $$
 \frac{H}{2} = \frac{210}{3}
 $$
 
-Po obliczeniu ilorazu po prawej stronie otrzymujemy $\frac{H}{2} = 70$, czyli $H = 140\text{ m}$ – bez wspinaczki i bez wbijania choćby jednego gwoździa w piramidę!
+Po obliczeniu ilorazu po prawej stronie otrzymujemy $\frac{H}{2} = 70$, czyli $H = 140\text{ m}$ – bez wspinaczki i bez pomiaru wewnątrz budowli.
 
-Znasz już z poziomu podstawowego **trójkąty podobne**, które pozwalają porównywać stosunki długości całych boków dwóch trójkątów. **Twierdzenie Talesa** idzie krok dalej: pokazuje, że proste równoległe zachowują proporcje również między **samymi kawałkami ramion kąta**, które nie są bokami żadnego trójkąta. Jeszcze potężniejsze w dowodach okazuje się **twierdzenie odwrotne do twierdzenia Talesa** – pozwala ono bez kątomierza udowodnić, że dwie proste są równoległe, wyłącznie na podstawie równości stosunków odpowiednich odcinków.
+Ta sama zasada proporcji między prostymi równoległymi działa dziś w geodezji, architekturze, fotografii oraz w rzutowaniu perspektywicznym w grafice 3D. Znasz już **trójkąty podobne**, które pozwalają porównywać całe boki dwóch figur. **Twierdzenie Talesa** idzie krok dalej: pokazuje, że proste równoległe wycinają **odcinki proporcjonalne** (czyli mające równe stosunki długości) także z samych kawałków ramion kąta.
+
+Jeszcze potężniejsze w dowodach geometrycznych jest **twierdzenie odwrotne do twierdzenia Talesa** (powstałe przez zamianę założenia z tezą). Pozwala ono udowodnić równoległość dwóch prostych bez mierzenia kątów – wyłącznie z równości stosunków odpowiednich odcinków.
 
 ```recap
 title: Zanim zaczniesz – przypomnij sobie podobieństwo i proporcje
@@ -60,6 +62,18 @@ Zanim zapiszemy wzory z literami, sprawdźmy konkretny przykład liczbowy. Rozwa
        /         \                                       /       \
   l:  B-----------B'                                   A-----------A'    prosta k (k || l)
 ```
+
+Przyjmijmy w układzie kątowym następujące długości odcinków:
+- na pierwszym ramieniu: $\lvert OA \rvert = 4$ oraz $\lvert AB \rvert = 6$, skąd długość całego ramienia $\lvert OB \rvert$ wynosi $10$;
+- na drugim ramieniu: $\lvert OA' \rvert = 6$ oraz $\lvert A'B' \rvert = 9$, skąd długość całego ramienia $\lvert OB' \rvert$ wynosi $15$;
+- na prostych równoległych: $\lvert AA' \rvert = 8$ oraz $\lvert BB' \rvert = 20$.
+
+Porównaj uważnie trzy różne pary stosunków długości:
+1. **Odcinki na samych ramionach (górny do dolnego):** iloraz $\frac{\lvert OA \rvert}{\lvert AB \rvert}$ wynosi $\frac{4}{6}$, co po skróceniu daje $\frac{2}{3}$. Iloraz $\frac{\lvert OA' \rvert}{\lvert A'B' \rvert}$ wynosi $\frac{6}{9}$, co po skróceniu także daje $\frac{2}{3}$. Oba stosunki są równe!
+2. **Odcinki liczone od wierzchołka $O$ (krótsze ramię do całego ramienia):** iloraz $\frac{\lvert OA \rvert}{\lvert OB \rvert}$ wynosi $\frac{4}{10}$, czyli $\frac{2}{5}$. Iloraz $\frac{\lvert OA' \rvert}{\lvert OB' \rvert}$ wynosi $\frac{6}{15}$, czyli także $\frac{2}{5}$. Oba stosunki są równe!
+3. **Odcinki na prostych równoległych:** iloraz $\frac{\lvert AA' \rvert}{\lvert BB' \rvert}$ wynosi $\frac{8}{20}$, czyli po skróceniu $\frac{2}{5}$. Ten stosunek jest równy stosunkowi całych ramion $\frac{\lvert OA \rvert}{\lvert OB \rvert}$ ($\frac{2}{5}$), ale **NIE jest równy** stosunkowi $\frac{\lvert OA \rvert}{\lvert AB \rvert}$ ($\frac{2}{3}$)!
+
+Sprawdź teraz ten układ na interaktywnym rysunku i przesuwaj prostą $k$, obserwując, które stosunki pozostają równe.
 
 ```scene
 model: matematyka/tales-ramiona-kata
@@ -108,16 +122,6 @@ parts:
     name: Stosunki
     text: 'Stosunki liczone z długości na rysunku – równe świecą na zielono, pułapka na różowo.'
 ```
-
-Przyjmijmy w układzie kątowym następujące długości odcinków:
-- na pierwszym ramieniu: $\lvert OA \rvert = 4$ oraz $\lvert AB \rvert = 6$, skąd długość całego ramienia $\lvert OB \rvert$ wynosi $10$;
-- na drugim ramieniu: $\lvert OA' \rvert = 6$ oraz $\lvert A'B' \rvert = 9$, skąd długość całego ramienia $\lvert OB' \rvert$ wynosi $15$;
-- na prostych równoległych: $\lvert AA' \rvert = 8$ oraz $\lvert BB' \rvert = 20$.
-
-Porównaj uważnie trzy różne pary stosunków długości:
-1. **Odcinki na samych ramionach (górny do dolnego):** iloraz $\frac{\lvert OA \rvert}{\lvert AB \rvert}$ wynosi $\frac{4}{6}$, co po skróceniu daje $\frac{2}{3}$. Iloraz $\frac{\lvert OA' \rvert}{\lvert A'B' \rvert}$ wynosi $\frac{6}{9}$, co po skróceniu także daje $\frac{2}{3}$. Oba stosunki są równe!
-2. **Odcinki liczone od wierzchołka $O$ (krótsze ramię do całego ramienia):** iloraz $\frac{\lvert OA \rvert}{\lvert OB \rvert}$ wynosi $\frac{4}{10}$, czyli $\frac{2}{5}$. Iloraz $\frac{\lvert OA' \rvert}{\lvert OB' \rvert}$ wynosi $\frac{6}{15}$, czyli także $\frac{2}{5}$. Oba stosunki są równe!
-3. **Odcinki na prostych równoległych:** iloraz $\frac{\lvert AA' \rvert}{\lvert BB' \rvert}$ wynosi $\frac{8}{20}$, czyli po skróceniu $\frac{2}{5}$. Ten stosunek jest równy stosunkowi całych ramion $\frac{\lvert OA \rvert}{\lvert OB \rvert}$ ($\frac{2}{5}$), ale **NIE jest równy** stosunkowi $\frac{\lvert OA \rvert}{\lvert AB \rvert}$ ($\frac{2}{3}$)!
 
 ```callout
 kind: definicja
@@ -281,7 +285,7 @@ result: 'Sprawdzenie: $6 + 10 = 16\text{ cm}$, a stosunek $\frac{6}{10}$ skraca 
 
 ## Twierdzenie odwrotne do twierdzenia Talesa – jak udowodnić równoległość bez kątomierza?
 
-W dotychczasowych przykładach **wiedzieliśmy z treści zadania**, że dwie proste są równoległe, i na tej podstawie obliczaliśmy nieznane długości odcinków. W dowodach geometrycznych bardzo często pytanie jest dokładnie odwrotne: **znamy długości odcinków i chcemy udowodnić, że dwie proste są równoległe**. Do tego celu służy twierdzenie odwrotne do twierdzenia Talesa.
+W dotychczasowych przykładach **wiedzieliśmy z treści zadania**, że dwie proste są równoległe, i na tej podstawie wyznaczaliśmy długości odcinków. W dowodach geometrycznych pytanie bywa dokładnie odwrotne: **znamy długości odcinków i chcemy udowodnić równoległość prostych**. Do tego służy twierdzenie odwrotne do twierdzenia Talesa.
 
 ```callout
 kind: definicja
@@ -296,7 +300,22 @@ text: |
   to proste $AA'$ i $BB'$ są **równoległe** ($AA' \parallel BB'$).
 ```
 
-Zwróć szczególną uwagę na to, **które odcinki** występują w założeniu twierdzenia odwrotnego: są to wyłącznie odcinki leżące na **ramionach kąta**! Dlaczego w twierdzeniu odwrotnym **nie wolno** korzystać z proporcji odcinków poprzecznych $\frac{\lvert AA' \rvert}{\lvert BB' \rvert}$?
+Zwróć szczególną uwagę na to, **które odcinki** występują w założeniu twierdzenia odwrotnego: są to wyłącznie odcinki leżące na **ramionach kąta**! Dlaczego w twierdzeniu odwrotnym **nie wolno** korzystać z proporcji **odcinków poprzecznych** $\frac{\lvert AA' \rvert}{\lvert BB' \rvert}$ (czyli odcinków łączących oba ramiona, nieleżących na nich)?
+
+Sprawdźmy to na konkretnym kontrprzykładzie. Ustal trójkąt $\triangle OBB'$ o bokach $\lvert OB \rvert = 12$, $\lvert OB' \rvert = 10$ oraz podstawie $\lvert BB' \rvert = 8$ (spełniają nierówność trójkąta, bo $8 + 10 > 12$). Na boku $OB$ wybierz środek $A$, czyli $\lvert OA \rvert = 6$, skąd iloraz $\frac{\lvert OA \rvert}{\lvert OB \rvert}$ wynosi $\frac{6}{12} = \frac{1}{2}$.
+
+Wyobraź sobie teraz, że wbijasz igłę cyrkla w punkt $A$ i zakreślasz okrąg o promieniu $4$ (tak aby stosunek $\frac{\lvert AA' \rvert}{\lvert BB' \rvert}$ wynosił $\frac{4}{8} = \frac{1}{2}$). Taki okrąg przecina ramię $OB'$ aż w **dwóch różnych punktach** leżących między $O$ i $B'$: w punkcie $A'_1$ (w odległości $\lvert OA'_1 \rvert = 5$) oraz w punkcie $A'_2$ (w odległości $\lvert OA'_2 \rvert = 4$).
+
+Tylko pierwszy z tych punktów ($A'_1$) tworzy prostą $AA'_1$ równoległą do $BB'$, bo na drugim ramieniu również daje stosunek $\frac{5}{10} = \frac{1}{2}$. Dla drugiego punktu ($A'_2$) iloraz $\frac{\lvert OA'_2 \rvert}{\lvert OB' \rvert}$ wynosi $\frac{4}{10} = \frac{2}{5} \neq \frac{1}{2}$. Prosta $AA'_2$ **nie jest więc równoległa** do $BB'$, mimo że $\frac{\lvert OA \rvert}{\lvert OB \rvert} = \frac{\lvert AA'_2 \rvert}{\lvert BB' \rvert} = \frac{1}{2}$!
+
+```callout
+kind: uwaga
+title: Pułapka w twierdzeniu odwrotnym do twierdzenia Talesa
+text: |
+  Sama równość $\frac{\lvert OA \rvert}{\lvert OB \rvert} = \frac{\lvert AA' \rvert}{\lvert BB' \rvert}$ **NIE gwarantuje**, że prosta $AA'$ jest równoległa do prostej $BB'$! Aby zastosować twierdzenie odwrotne do twierdzenia Talesa, musisz zawsze porównać proporcję odcinków leżących na **obu ramionach kąta** (w tej samej kolejności od wierzchołka $O$).
+```
+
+Przetestuj tę pułapkę na rysunku z cyrklem i zobacz oba punkty przecięcia okręgu z ramieniem $OB'$.
 
 ```scene
 model: matematyka/tales-ramiona-kata
@@ -337,15 +356,6 @@ parts:
   - id: proporcje
     name: Stosunki i wniosek
     text: 'Porównanie stosunków na ramionach i odpowiedź, czy $AA'' \parallel BB''$.'
-```
-
-Sprawdźmy to na konkretnym kontrprzykładzie. Ustal trójkąt $\triangle OBB'$ o bokach $\lvert OB \rvert = 12$, $\lvert OB' \rvert = 10$ oraz podstawie $\lvert BB' \rvert = 8$ (spełniają one nierówność trójkąta, bo $8 + 10 > 12$). Z twierdzenia cosinusów dla kąta $\angle BOB'$ mamy $\cos\angle BOB' = \frac{12^2 + 10^2 - 8^2}{2 \cdot 12 \cdot 10} = \frac{180}{240} = \frac{3}{4}$. Na boku $OB$ wybierz środek $A$, czyli $\lvert OA \rvert = 6$, skąd iloraz $\frac{\lvert OA \rvert}{\lvert OB \rvert}$ wynosi $\frac{6}{12} = \frac{1}{2}$. Wyobraź sobie teraz, że wbijasz igłę cyrkla w punkt $A$ i zakreślasz okrąg o promieniu $4$ (tak aby stosunek $\frac{\lvert AA' \rvert}{\lvert BB' \rvert}$ wynosił $\frac{4}{8}$, czyli również $\frac{1}{2}$). Taki okrąg przecina ramię $OB'$ w **dwóch różnych punktach** leżących między $O$ i $B'$: w punkcie $A'_1$ ($\lvert OA'_1 \rvert = 5$, bo $6^2 + 5^2 - 2 \cdot 6 \cdot 5 \cdot \frac{3}{4} = 16 = 4^2$) oraz w punkcie $A'_2$ ($\lvert OA'_2 \rvert = 4$, bo $6^2 + 4^2 - 2 \cdot 6 \cdot 4 \cdot \frac{3}{4} = 16 = 4^2$). Tylko pierwszy z tych punktów ($A'_1$) tworzy prostą $AA'_1$ równoległą do $BB'$; dla drugiego punktu ($A'_2$) iloraz $\frac{\lvert OA'_2 \rvert}{\lvert OB' \rvert}$ wynosi $\frac{4}{10} = \frac{2}{5} \neq \frac{1}{2}$, więc prosta $AA'_2$ **nie jest równoległa** do $BB'$, mimo że oba stosunki $\frac{\lvert OA \rvert}{\lvert OB \rvert}$ i $\frac{\lvert AA'_2 \rvert}{\lvert BB' \rvert}$ są równe $\frac{1}{2}$!
-
-```callout
-kind: uwaga
-title: Pułapka w twierdzeniu odwrotnym do twierdzenia Talesa
-text: |
-  Sama równość $\frac{\lvert OA \rvert}{\lvert OB \rvert} = \frac{\lvert AA' \rvert}{\lvert BB' \rvert}$ **NIE gwarantuje**, że prosta $AA'$ jest równoległa do prostej $BB'$! Aby zastosować twierdzenie odwrotne do twierdzenia Talesa, musisz zawsze porównać proporcję odcinków leżących na **obu ramionach kąta** (w tej samej kolejności od wierzchołka $O$).
 ```
 
 Zobaczmy, jak elegancko twierdzenie odwrotne pozwala udowodnić słynną własność odcinka łączącego środki dwóch boków trójkąta (tzw. linii środkowej trójkąta).

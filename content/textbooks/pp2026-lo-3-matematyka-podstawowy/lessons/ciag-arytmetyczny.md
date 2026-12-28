@@ -11,40 +11,42 @@ goals:
 keywords: [ciąg arytmetyczny, różnica ciągu, wzór ogólny, suma ciągu arytmetycznego, metoda Gaussa, średnia arytmetyczna, wyraz środkowy]
 ---
 
-## Dziewięcioletni Gauss i zadanie „na pół godziny spokoju”
+## Stały krok w codziennym świecie – czym jest ciąg arytmetyczny?
 
-Pod koniec XVIII wieku nauczyciel w szkole podstawowej w niemieckim Brunszwiku chciał zająć klasę na dłuższy czas, więc polecił uczniom dodać do siebie wszystkie liczby naturalne od $1$ do $100$:
+Z sytuacją stałego przyrostu lub ubytku spotykasz się bardzo często w życiu, technice i fizyce. Co tydzień odkładasz do skarbonki dokładnie $20\text{ zł}$, każdy kolejny rząd w amfiteatrze ma o $4$ fotele więcej od poprzedniego, a samochód ruszający ze stałym przyspieszeniem w każdej sekundzie zyskuje tę samą prędkość.
 
-$$
-1 + 2 + 3 + \dots + 98 + 99 + 100
-$$
+W każdej z tych sytuacji kolejne liczby tworzą uporządkowaną listę, w której między sąsiadami panuje jedna prosta reguła: **w każdym kroku dodajemy tę samą stałą liczbę**. Zrozumienie tego mechanizmu odblokowuje dwie potężne umiejętności – pozwala błyskawicznie wyznaczyć dowolny daleki element listy (nawet tysięczny) bez wypisywania wcześniejszych oraz zsumować setki takich liczb jednym krótkim rachunkiem.
 
-Zanim inne dzieci zdążyły przekroczyć dziesiątkę, dziewięcioletni Carl Friedrich Gauss – przyszły „książę matematyków” – położył swoją tabliczkę na biurku z jedną liczbą: **$5050$**.
-
-Jak dokonał tego w kilkanaście sekund? Nie dodawał liczb po kolei! Zauważył, że jeśli połączy **pierwszą liczbę z ostatnią**, **drugą z przedostatnią**, **trzecią z trzecią od końca**, to każda para daje tę samą sumę $101$:
-
-```text
-   1  +  2  +  3  + ... +  50
-   |     |     |           |
-  100 + 99  + 98  + ... +  51
-  ---   ---   ---         ---
-  101   101   101         101    <-- razem 50 par po 101!
+```recap
+title: Zanim zaczniesz – przypomnij sobie podstawy ciągów i równań
+prompt: Wybierz kartę, aby odświeżyć pojęcia, z których skorzystamy w tej lekcji.
+tabs:
+  - label: Ciąg i wzór ogólny
+    text: 'Ciąg liczbowy to ponumerowana lista liczb, w której numerem wyrazu może być wyłącznie dodatnia liczba naturalna $n \in \mathbb{N}_+$. Wzór ogólny pozwala obliczyć $n$-ty wyraz wprost z jego numeru.'
+    link: /lekcja/pp2026-lo-3-matematyka-podstawowy/ciag-liczbowy-i-wzor-ogolny
+    linkLabel: Wróć do ciągów i wzoru ogólnego
+  - label: Średnia arytmetyczna
+    text: 'Średnia arytmetyczna dwóch liczb $a$ i $c$ to połowa ich sumy: $\frac{a + c}{2}$. Na osi liczbowej leży dokładnie w połowie drogi między nimi.'
+    link: /lekcja/pp2026-lo-1-matematyka-podstawowy/t-i-11
+    linkLabel: Wróć do średniej arytmetycznej
+  - label: Równania liniowe i kwadratowe
+    text: 'Przy szukaniu liczby wyrazów z podanej sumy pojawią się równania liniowe oraz kwadratowe rozwiązywane wyróżnikiem $\Delta = b^2 - 4ac$.'
+    link: /lekcja/pp2026-lo-1-matematyka-podstawowy/t-ii-5
+    linkLabel: Wróć do równań liniowych i kwadratowych
 ```
-
-Skoro ze $100$ liczb powstaje dokładnie $50$ par, a każda daje $101$, wynik to po prostu $50 \cdot 101 = 5050$. Ta genialna obserwacja kryje w sobie cały sekret **ciągu arytmetycznego**!
 
 ## Głębokie dlaczego #1: schody i słynne (n − 1) kroków
 
-Ciąg nazywamy **arytmetycznym**, gdy każdy kolejny wyraz (począwszy od drugiego) powstaje przez dodanie do poprzedniego wyrazu tej samej stałej liczby $r$, zwanej **różnicą ciągu**:
+Ciąg nazywamy **arytmetycznym**, gdy każdy kolejny **wyraz ciągu** (czyli każda kolejna liczba na ponumerowanej liście, począwszy od drugiej) powstaje przez dodanie do poprzedniego wyrazu tej samej stałej liczby $r$. Tę stałą liczbę $r$ nazywamy **różnicą ciągu** – mimo słowa „różnica” może ona być dodatnia, ujemna albo równa zero (nie musi być liczbą dodatnią):
 
 $$
 a_{n+1} = a_n + r \qquad \text{czyli} \qquad a_{n+1} - a_n = r
 $$
 
-Monotoniczność ciągu arytmetycznego widać natychmiast po znaku różnicy $r$:
-- gdy $r > 0$ – ciąg jest **rosnący** (wchodzimy po schodach w górę),
-- gdy $r < 0$ – ciąg jest **malejący** (schodzimy po schodach w dół),
-- gdy $r = 0$ – ciąg jest **stały** (stoimy na jednym poziomie).
+**Monotoniczność** ciągu (czyli kierunek zmian jego kolejnych wyrazów) widać w ciągu arytmetycznym natychmiast po znaku różnicy $r$:
+- gdy $r > 0$ – ciąg jest **rosnący** (kolejne wyrazy są coraz większe, jak wchodzenie po schodach w górę),
+- gdy $r < 0$ – ciąg jest **malejący** (kolejne wyrazy są coraz mniejsze, jak schodzenie po schodach w dół),
+- gdy $r = 0$ – ciąg jest **stały** (wszystkie wyrazy są równe).
 
 ```scene
 model: matematyka/wykladnicza-hiperbola-i-ciagi
@@ -147,7 +149,7 @@ result: 'Szukany ciąg arytmetyczny ma różnicę $r = 3$ oraz pierwszy wyraz $a
 
 ## Głębokie dlaczego #2: skąd wzięła się nazwa „ciąg arytmetyczny”?
 
-Weź dowolne trzy kolejne wyrazy ciągu arytmetycznego: $a_{n-1}$, $a_n$, $a_{n+1}$ (dla $n \ge 2$). Lewy sąsiad leży dokładnie o krok $r$ niżej od środka, a prawy sąsiad – dokładnie o krok $r$ wyżej.
+Weź dowolne trzy kolejne wyrazy ciągu arytmetycznego: $a_{n-1}$, $a_n$, $a_{n+1}$ (dla $n \ge 2$). Lewy sąsiad leży dokładnie o krok $r$ niżej od środka, a prawy sąsiad – dokładnie o krok $r$ wyżej. Przypomnijmy, że **średnia arytmetyczna** dwóch liczb to połowa ich sumy, czyli liczba leżąca dokładnie w połowie drogi między nimi na osi liczbowej.
 
 ```derivation
 title: 'Wyprowadzenie – Średnia arytmetyczna sąsiadów'
@@ -169,9 +171,27 @@ result: 'Każdy wyraz ciągu arytmetycznego (dla $n \ge 2$) jest **średnią ary
 
 To właśnie z tej własności pochodzi nazwa „ciąg arytmetyczny”. Co więcej, działa ona w obie strony: jeżeli w jakimkolwiek ciągu dla każdego $n \ge 2$ zachodzi $a_n = \frac{a_{n-1} + a_{n+1}}{2}$, to ciąg jest na pewno arytmetyczny.
 
-## Głębokie dlaczego #3: wyprowadzenie obu wzorów na sumę Sₙ
+## Głębokie dlaczego #3: suma początkowych wyrazów Sₙ i sztuczka Gaussa
 
-Nie musisz uczyć się wzoru na sumę $S_n = a_1 + a_2 + \dots + a_n$ na ślepo – wyprowadzimy go dokładnie sztuczką małego Gaussa, ale w wersji, która działa zarówno dla parzystej, jak i nieparzystej liczby wyrazów $n$!
+W zadaniach praktycznych często nie pytamy o pojedynczy wyraz $a_n$ (na przykład wysokość dziesiątej wpłaty), lecz o łączną **sumę $n$ początkowych wyrazów** ciągu. Oznaczamy ją symbolem $S_n = a_1 + a_2 + \dots + a_n$ – pamiętaj, że $S_n$ to wynik dodania wszystkich wyrazów od pierwszego aż do $n$-tego, a nie pojedynczy $n$-ty wyraz!
+
+Jak obliczyć taką sumę bez mozolnego dodawania liczb po kolei? Odpowiedź kryje słynna historia z końca XVIII wieku. Nauczyciel w niemieckim Brunszwiku polecił klasie dodać wszystkie liczby naturalne od $1$ do $100$:
+
+$$
+1 + 2 + 3 + \dots + 98 + 99 + 100
+$$
+
+Młody Carl Friedrich Gauss podał wynik **$5050$** w kilkanaście sekund. Zamiast dodawać liczby po kolei, połączył **pierwszą liczbę z ostatnią**, **drugą z przedostatnią** i tak dalej – każda para dała dokładnie $101$:
+
+```text
+   1  +  2  +  3  + ... +  50
+   |     |     |           |
+  100 + 99  + 98  + ... +  51
+  ---   ---   ---         ---
+  101   101   101         101    <-- razem 50 par po 101!
+```
+
+Ze $100$ liczb powstało dokładnie $50$ par po $101$, więc suma wyniosła $50 \cdot 101 = 5050$. Teraz wyprowadzimy tę samą metodą uniwersalny wzór na $S_n$, który działa dla każdego ciągu arytmetycznego – zarówno dla parzystej, jak i nieparzystej liczby wyrazów $n$.
 
 ```scene
 model: matematyka/wykladnicza-hiperbola-i-ciagi
@@ -236,7 +256,7 @@ result: 'Oba wzory na sumę $S_n$ wynikają z jednej, dwuminutowej idei parowani
 ```callout
 kind: zapamietaj
 title: Kiedy użyć którego wzoru na sumę?
-text: 'Masz dwa równoważne narzędzia – wybieraj wygodniejsze: gdy znasz pierwszy i ostatni wyraz ($a_1$ i $a_n$), użyj $S_n = \frac{a_1 + a_n}{2} \cdot n$; gdy znasz start i krok ($a_1$ i $r$), a nie masz $a_n$, użyj $S_n = \frac{2a_1 + (n - 1)r}{2} \cdot n$.'
+text: 'Masz dwa równoważne narzędzia – wybieraj wygodniejsze. Gdy znasz pierwszy i ostatni wyraz ($a_1$ i $a_n$), użyj $S_n = \frac{a_1 + a_n}{2} \cdot n$. Gdy znasz start i różnicę ($a_1$ i $r$), a nie masz $a_n$, użyj $S_n = \frac{2a_1 + (n - 1)r}{2} \cdot n$.'
 ```
 
 ```callout
@@ -249,7 +269,7 @@ text: |
   a_n = r \cdot n + (a_1 - r)
   $$
 
-  To **wyrażenie liniowe względem zmiennej $n$** (funkcja liniowa obcięta do dziedziny $\mathbb{N}_+$)! Każdy wzór postaci $a_n = A \cdot n + B$ opisuje ciąg arytmetyczny, a jego różnicą $r$ jest od razu współczynnik $A$ stojący przy literze $n$. Na przykład w ciągu $a_n = -5n + 12$ od razu widzisz, że $r = -5$!
+  To **wyrażenie liniowe względem zmiennej $n$**, czyli wyrażenie pierwszego stopnia, w którym $n$ nie występuje w kwadracie ani w mianowniku. Każdy wzór postaci $a_n = A \cdot n + B$ opisuje ciąg arytmetyczny, a jego różnicą $r$ jest od razu współczynnik $A$ stojący przy literze $n$. Na przykład w ciągu $a_n = -5n + 12$ od razu widzisz, że $r = -5$!
 ```
 
 ## Zadania z rozwiązaniem

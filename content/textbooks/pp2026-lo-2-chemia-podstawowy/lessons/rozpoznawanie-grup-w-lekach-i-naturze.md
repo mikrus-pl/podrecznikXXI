@@ -13,23 +13,39 @@ keywords: [grupa funkcyjna, pierścień benzenowy, kwas salicylowy, aspiryna, ib
 
 ## Nie bój się dużych wzorów – każda cząsteczka to klocki, które już znasz!
 
-Kiedy otwierasz ulotkę leku przeciwbólowego albo opakowanie witamin i widzisz skomplikowany wzór pełen sześciokątów, podwójnych kresek i tlenów, łatwo się zniechęcić: „To jakaś czarna magia dla profesorów chemii!”. Tymczasem kryje się tu wspaniała wiadomość: **nawet najbardziej skomplikowane leki i naturalne aromaty roślin są zbudowane dokładnie z tych samych kilku klocków**, które już potrafisz rozpoznawać!
+Na ulotkach leków przeciwbólowych i opakowaniach witamin często widnieją rozbudowane wzory pełne sześciokątów i podwójnych kresek. Dobra wiadomość jest taka, że **nawet złożone leki i naturalne aromaty roślin składają się dokładnie z tych samych kilku klocków**, które już znasz. W tej lekcji nauczysz się szybko skanować duże wzory aspiryny, ibuprofenu, mentolu i witamin oraz przewidywać, czy rozpuszczą się w wodzie, czy w tłuszczach.
 
-Chemik patrzący na wielki wzór aspiryny, ibuprofenu czy witaminy C wcale nie uczy się go na pamięć kreska po kresce. Działa jak **detektyw** – skanuje wzór wzrokiem w poszukiwaniu siedmiu kluczowych znaków rozpoznawczych:
+```recap
+title: Zanim zaczniesz – odśwież wzory, grupy funkcyjne i rozpuszczalność
+prompt: Jeśli potrzebujesz szybkiego przypomnienia wzorów szkieletowych, siedmiu kluczowych grup lub reguły „podobne rozpuszcza podobne”, otwórz wybraną kartę.
+tabs:
+  - label: Wzory szkieletowe
+    text: 'Każdy koniec i załamanie zygzaka to atom węgla z ukrytymi wodorami dopełniającymi liczbę wiązań do $4$. Heteroatomy ($\text{O}, \text{Cl}, \text{Br}, \text{F}$) wpisujemy jawnie.'
+    link: /lekcja/pp2026-lo-2-chemia-podstawowy/teoria-strukturalna-i-wzory-organiczne
+    linkLabel: Wróć do teorii strukturalnej i wzorów
+  - label: Grupy funkcyjne i pierścień benzenowy
+    text: 'O charakterze cząsteczki decydują wiązania $\text{C}=\text{C}$ i $\text{C}\equiv\text{C}$, pierścień benzenowy (sześciokąt z kółkiem), halogeny oraz grupy $-\text{OH}$, $-\text{COOH}$ i $-\text{COO}-$.'
+    link: /lekcja/pp2026-lo-2-chemia-podstawowy/grupy-funkcyjne-i-klasy-zwiazkow
+    linkLabel: Wróć do grup funkcyjnych i klas związków
+  - label: Polarność i równowaga główka–ogon
+    text: 'Krótkie cząsteczki z licznymi grupami $-\text{OH}$ lub $-\text{COOH}$ rozpuszczają się w wodzie, a długie szkielety węglowodorowe preferują tłuszcze i benzynę.'
+    link: /lekcja/pp2026-lo-2-chemia-podstawowy/fragmenty-polarne-i-niepolarne
+    linkLabel: Wróć do fragmentów polarnych i niepolarnych
+```
+
+Chemik patrzący na duży wzór leku nie uczy się go na pamięć kreska po kresce. Działa jak detektyw – szuka we wzorze siedmiu znanych znaków rozpoznawczych:
 
 1. **wiązania podwójnego ($\text{C}=\text{C}$)** – znak alkenów,
 2. **wiązania potrójnego ($\text{C}\equiv\text{C}$)** – znak alkinów,
-3. **pierścienia benzenowego** (sześciokąt z trzema naprzemiennymi wiązaniami podwójnymi lub kółkiem w środku) – znak związków aromatycznych,
+3. **pierścienia benzenowego** (sześciokąta z trzema naprzemiennymi wiązaniami podwójnymi lub kółkiem w środku) – znak związków aromatycznych,
 4. **podstawników halogenowych ($-\text{F}$, $-\text{Cl}$, $-\text{Br}$, $-\text{I}$)**,
-5. **grupy hydroksylowej ($-\text{OH}$)** – znak alkoholi (i fenoli przy pierścieniu),
+5. **grupy hydroksylowej ($-\text{OH}$)** – znak alkoholi (a gdy łączy się bezpośrednio z pierścieniem benzenowym – **fenoli**),
 6. **grupy karboksylowej ($-\text{COOH}$)** – znak kwasów karboksylowych,
 7. **grupy estrowej ($-\text{COO}-$)** – znak estrów.
 
-W tej lekcji przećwiczysz ten detektywistyczny skan na prawdziwych, słynnych cząsteczkach z apteczki i kuchni. Zobaczysz też, jak drobna zmiana jednej grupy funkcyjnej potrafi zamienić drażniący wyciąg z kory wierzby w jeden z najsłynniejszych leków świata!
-
 ## Jak skanować nieznany wzór krok po kroku?
 
-Zanim otworzysz akta dużych cząsteczek, przypomnij sobie w obrazie, jak czytać wzór szkieletowy – na małym alkoholu.
+Zanim przejdziesz do dużych cząsteczek, przypomnij sobie zasady czytania **wzoru szkieletowego**: wolne końce i załamania linii oznaczają atomy węgla z ukrytymi wodorami, a wszystkie atomy inne niż węgiel (z ich wodorami) zapisujemy jawnie. Przećwicz to najpierw na małym alkoholu:
 
 ```scene
 model: chemia/wzory-i-izomery-wegla
@@ -145,7 +161,7 @@ Ta niewielka przebudowa „zamaskowała” drażniącą grupę hydroksylową, cz
 - Jedną **grupę karboksylową ($-\text{COOH}$)** po prawej stronie.
 - Aż **dwanaście atomów węgla** tworzących masywny, rozgałęziony **fragment niepolarny** (pierścień benzenowy + czterowęglowy rozgałęziony ogon po lewej + grupa $-\text{CH(CH}_3)-$ po prawej).
 
-**Głębokie „dlaczego?” w farmacji:** Jedna grupa $-\text{COOH}$ nie jest w stanie zdominować aż $12$ niepolarnych atomów węgla! Dlatego czysty ibuprofen rozpuszcza się w wodzie **skrajnie słabo** (zaledwie ok. $0{,}002\text{ g}$ w $100\text{ g}$ wody). W żołądku powoli uwalniałby się do krwi – dlatego producenci leków „ekspresowych” (tzw. wersji *sprint* lub *express*) często zamieniają ibuprofen w jego **sól sodową lub lizynową** (z pełnym ładunkiem jonowym $-\text{COO}^-$), która rozpuszcza się w wodzie błyskawicznie!
+**Głębokie „dlaczego?” w farmacji:** Jedna grupa $-\text{COOH}$ nie zrównoważy aż $12$ niepolarnych atomów węgla. Czysty ibuprofen rozpuszcza się w wodzie skrajnie słabo (ok. $0{,}002\text{ g}$ w $100\text{ g}$ wody), więc wolno wchłania się w żołądku. Aby przyspieszyć działanie w lekach typu *express*, producenci zamieniają ibuprofen w jego **sól sodową lub lizynową** – wodór z $-\text{COOH}$ zastępują jonem dodatnim, dzięki czemu powstaje jon $-\text{COO}^-$ świetnie rozpuszczalny w wodzie.
 
 ## Akta nr 3: Mentol i limonen – dwa sześciokąty, które NIE SĄ benzenem!
 
@@ -163,8 +179,9 @@ To jedna z najczęstszych pułapek na sprawdzianach: wiele osób na widok każde
 ```
 
 **Co wykrywa detektyw?**
-- **Mentol** ($\text{C}_{10}\text{H}_{20}\text{O}$): sześciowęglowy **pierścień nasycony** (same wiązania pojedyncze – cykloheksan, NIE benzen!) + jedna **grupa hydroksylowa ($-\text{OH}$)** + dwa rozgałęzione podstawniki węglowodorowe. Klasa: **alkohol** (cykliczny). Jak już wiesz z laboratorium, $10$ atomów węgla wygrywa z jedną grupą $-\text{OH}$, więc mentol nie rozpuszcza się w wodzie, ale świetnie w benzynie i etanolu!
-- **Limonen** ($\text{C}_{10}\text{H}_{16}$): sześciowęglowy pierścień z **jednym wiązaniem podwójnym $\text{C}=\text{C}$** oraz **drugie wiązanie podwójne $\text{C}=\text{C}$** w bocznym podstawniku (i zero atomów tlenu!). Klasa: **alken** (cykliczny węglowodór nienasycony). Jest całkowicie niepolarny – dlatego gdy wyciśniesz skórkę cytryny nad gorącą herbatą, zobaczysz na powierzchni pływające, oleiste „oczka” nierozpuszczalnego w wodzie limonenu, a dzięki wysokiej lotności natychmiast poczujesz cytrusowy zapach!
+
+- **Mentol** ($\text{C}_{10}\text{H}_{20}\text{O}$): sześciowęglowy **pierścień nasycony** (cykloheksan – same wiązania pojedyncze, nie benzen!) i jedna **grupa hydroksylowa ($-\text{OH}$)**. To alkohol **cykliczny** (oparty na zamkniętym pierścieniu). Ponieważ $10$ atomów węgla wygrywa z jedną grupą $-\text{OH}$, mentol nie rozpuszcza się w wodzie, lecz w benzynie i etanolu.
+- **Limonen** ($\text{C}_{10}\text{H}_{16}$): pierścień z **jednym wiązaniem podwójnym $\text{C}=\text{C}$** oraz drugie wiązanie $\text{C}=\text{C}$ w bocznym podstawniku (zero tlenu). To całkowicie niepolarny alken cykliczny. Gdy wyciśniesz skórkę cytryny nad herbatą, na powierzchni widać oleiste oczka limonenu, a dzięki dużej lotności natychmiast czuć cytrusowy zapach.
 
 ```callout
 kind: zapamietaj
@@ -189,7 +206,7 @@ Dlaczego dietetycy powtarzają, żeby do surówki z marchewki zawsze dodać ły�
                                 ^-- razem AZ 4 grupy -OH na 6 atomow C!
 ```
 
-Spójrz na tę gęstość grup polarnych: na zaledwie **$6$ atomów węgla** przypadają aż **$4$ grupy hydroksylowe ($-\text{OH}$)**, a w pierścieniu dodatkowo siedzi **cykliczna grupa estrowa** ($-\text{C}(=\text{O})-\text{O}-$) oraz **wiązanie podwójne $\text{C}=\text{C}$**! Witamina C jest tak silnie hydrofilowa, że rozpuszcza się w wodzie błyskawicznie – i dokładnie z tego powodu organizm nie magazynuje jej na zapas w tkance tłuszczowej (nadmiar jest wydalany z moczem, więc musimy ją dostarczać regularnie z pokarmem).
+Spójrz na tę gęstość grup polarnych: na zaledwie **$6$ atomów węgla** przypadają aż **$4$ grupy hydroksylowe ($-\text{OH}$)**, **cykliczna grupa estrowa** ($-\text{C}(=\text{O})-\text{O}-$) oraz **wiązanie podwójne $\text{C}=\text{C}$**. Witamina C jest silnie hydrofilowa i szybko rozpuszcza się w wodzie. Organizm nie magazynuje jej więc w tkance tłuszczowej (nadmiar wydala z moczem), dlatego musimy dostarczać ją regularnie.
 
 ### Beta-karoten (C₄₀H₅₆) i witamina E (C₂₉H₅₀O₂) – giganci rozpuszczalni w tłuszczach
 
@@ -205,10 +222,10 @@ Porównaj witaminę C z dwoma związkami z przeciwnego bieguna polarności:
    -> tylko 1 grupa -OH na az 29 atomow C (gigantyczny ogon weglowodorowy)!
 ```
 
-- **Beta-karoten** ($\text{C}_{40}\text{H}_{56}$) to potężny **polien** (węglowodór nienasycony z aż $11$ wiązaniami podwójnymi $\text{C}=\text{C}$, które sprawiają, że pochłania światło niebieskie i daje marchewce pomarańczowy kolor!). Nie ma ani jednego atomu tlenu – jest w $100\%$ niepolarny!
-- **Witamina E** ($\text{C}_{29}\text{H}_{50}\text{O}_2$) ma wprawdzie jedną grupę $-\text{OH}$ (to ona neutralizuje szkodliwe wolne rodniki!), ale ciągnie się za nią gigantyczny, rozgałęziony ogon węglowodorowy, który kompletnie przytłacza tę jedną grupę.
+- **Beta-karoten** ($\text{C}_{40}\text{H}_{56}$) to **prowitamina A** (związek, z którego organizm wytwarza witaminę A) i zarazem **polien** – węglowodór nienasycony z aż $11$ wiązaniami podwójnymi $\text{C}=\text{C}$, które nadają marchewce pomarańczową barwę. Nie ma ani jednego atomu tlenu, więc jest całkowicie niepolarny.
+- **Witamina E** ($\text{C}_{29}\text{H}_{50}\text{O}_2$) ma jedną grupę $-\text{OH}$ (chroniącą komórki przed **wolnymi rodnikami**, czyli bardzo reaktywnymi cząstkami uszkadzającymi tkanki), ale przytłacza ją ogromny, $29$-węglowy szkielet niepolarny.
 
-Oba związki są **rozpuszczalne w tłuszczach** (witaminy A, D, E i K) – bez odrobiny niepolarnego tłuszczu w posiłku nasz układ pokarmowy wchłania z marchewki tylko ułamek beta-karotenu!
+Oba związki należą do witamin rozpuszczalnych w tłuszczach (A, D, E, K). Bez odrobiny tłuszczu w posiłku układ pokarmowy wchłania z marchewki tylko ułamek beta-karotenu.
 
 ## Sprawdź oko detektywa – dwie specjalne sprawy!
 
@@ -216,7 +233,7 @@ Pozostały jeszcze dwa znaki rozpoznawcze, których nie widzieliśmy w powyższy
 
 ```reveal
 title: 'Sprawa nr 5: Halotan – wziewny lek z sali operacyjnej'
-prompt: 'Halotan jest lekiem stosowanym w anestezjologii do znieczulenia ogólnego. Jego wzór półstrukturalny to $\text{CF}_3-\text{CHBrCl}$. (a) Narysuj w zeszycie jego wzór strukturalny i sprawdź czterowartościowość obu atomów węgla. (b) Wskaż wszystkie podstawniki halogenowe w tej cząsteczce. (c) Zapisz wzór sumaryczny halotanu.'
+prompt: 'Halotan jest lekiem stosowanym w anestezjologii (dziale medycyny zajmującym się znieczuleniem) do znieczulenia ogólnego. Jego wzór półstrukturalny to $\text{CF}_3-\text{CHBrCl}$. (a) Narysuj w zeszycie jego wzór strukturalny i sprawdź czterowartościowość obu atomów węgla. (b) Wskaż wszystkie podstawniki halogenowe w tej cząsteczce. (c) Zapisz wzór sumaryczny halotanu.'
 hint: 'Każdy halogen ($\text{F, Cl, Br}$) jest jednowartościowy – dokładnie tak samo jak atom wodoru!'
 idea: 'Atom węgla w związkach organicznych tworzy zawsze $4$ wiązania (jest czterowartościowy), a każdy halogen – tak jak wodór – dokładnie jedno. Wystarczy policzyć wiązania wokół każdego węgla.'
 parts:
@@ -325,4 +342,4 @@ questions:
 - Duże wzory leków i cząsteczek naturalnych czytamy **etapami**, wyszukując siedem znanych elementów: wiązania $\text{C}=\text{C}$ i $\text{C}\equiv\text{C}$, pierścień benzenowy, podstawniki halogenowe oraz grupy $-\text{OH}$, $-\text{COOH}$ i estrową ($-\text{COO}-$).
 - Zamiana jednej grupy zmienia właściwości leku: **kwas salicylowy** (pierścień benzenowy + $-\text{COOH}$ + $-\text{OH}$) po zamianie $-\text{OH}$ na **grupę estrową** staje się **aspiryną** ($\text{C}_9\text{H}_8\text{O}_4$).
 - **Nie każdy sześciokąt to pierścień benzenowy!** W **mentolu** pierścień jest nasycony (alkohol cykliczny), a w **limonenie** zawiera tylko jedno wiązanie $\text{C}=\text{C}$ (alken cykliczny z dwoma wiązaniami podwójnymi).
-- Analiza grup funkcyjnych pozwala natychmiast przewidzieć rozpuszczalność: **witamina C** ($4$ grupy $-\text{OH}$ na $6$ atomów $\text{C}$) rozpuszcza się w wodzie, natomiast **ibuprofen** ($12$ niepolarnych atomów $\text{C}$ na jedną grupę $-\text{COOH}$), **witamina E** ($29$ atomów $\text{C}$) i całkowicie niepolarny **beta-karoten** ($\text{C}_{40}\text{H}_{56}$) preferują środowisko tłuszczowe.
+- Analiza grup funkcyjnych pozwala natychmiast przewidzieć rozpuszczalność. **Witamina C** ($4$ grupy $-\text{OH}$ na $6$ atomów $\text{C}$) rozpuszcza się w wodzie, a **ibuprofen**, **witamina E** ($29$ atomów $\text{C}$) i całkowicie niepolarny **beta-karoten** ($\text{C}_{40}\text{H}_{56}$) rozpuszczają się w tłuszczach.

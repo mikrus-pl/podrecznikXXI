@@ -1,5 +1,6 @@
 import { useId, useRef, useState, type KeyboardEvent } from "react";
 import { Link } from "react-router";
+import { parseLessonHref, useLessonPeek } from "../LessonPeekContext";
 import { MiniMarkdown } from "../MiniMarkdown";
 
 export interface RecapTab {
@@ -35,6 +36,7 @@ function cardsLabel(n: number): string {
  * po kliknięciu otwiera karty z najważniejszymi pojęciami i linkiem do lekcji źródłowej.
  */
 export function Recap({ spec }: { spec: RecapSpec }) {
+  const peek = useLessonPeek();
   const tabs = (Array.isArray(spec.tabs) ? spec.tabs : []).filter((t): t is RecapTab => Boolean(t) && typeof t === "object");
   const [open, setOpen] = useState(Boolean(spec.open));
   const [active, setActive] = useState(0);
@@ -127,7 +129,20 @@ export function Recap({ spec }: { spec: RecapSpec }) {
             <MiniMarkdown text={current.text} />
             {current.link && (
               <div className="recap-link-row">
-                {current.link.startsWith("/") ? (
+                {current.link.startsWith("/lekcja/") && peek && parseLessonHref(current.link) ? (
+                  <a
+                    href={current.link}
+                    className="recap-link"
+                    onClick={(e) => {
+                      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                      e.preventDefault();
+                      peek.open(current.link!, e.currentTarget);
+                    }}
+                  >
+                    <span>{current.linkLabel ?? "Otwórz lekcję w panelu obok"}</span>
+                    <span aria-hidden="true">→</span>
+                  </a>
+                ) : current.link.startsWith("/") ? (
                   <Link to={current.link} className="recap-link">
                     <span>{current.linkLabel ?? "Otwórz lekcję wprowadzającą"}</span>
                     <span aria-hidden="true">→</span>

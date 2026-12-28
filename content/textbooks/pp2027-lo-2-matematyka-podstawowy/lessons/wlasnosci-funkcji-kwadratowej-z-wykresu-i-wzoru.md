@@ -13,7 +13,9 @@ keywords: [wierzchołek paraboli, oś symetrii, zbiór wartości, monotonicznoś
 
 ## Rzut piłką i zagadka szczytu bez wzoru
 
-Wyobraź sobie, że rzucasz piłkę do kosza. Jej wysokość nad parkietem w funkcji czasu opisuje parabola. Załóżmy, że dokładnie po $1\text{ s}$ piłka jest na wysokości $4\text{ m}$ (w locie w górę), a po $5\text{ s}$ znowu mija wysokość $4\text{ m}$ (już w locie w dół).
+Parabole pojawiają się w fizyce (tory rzuconych przedmiotów i strumieni wody), w technice (kształt anten satelitarnych i reflektorów) oraz w ekonomii (wykresy zysku i kosztów). Opanowanie własności paraboli pozwala szybko znajdować jej najwyższy lub najniższy punkt, określać przedziały wzrostu i spadku oraz wyznaczać wartości skrajne na dowolnym przedziale bez zgadywania.
+
+Wyobraź sobie, że rzucasz piłkę do kosza. Jej wysokość nad parkietem w funkcji czasu opisuje parabola. Załóżmy, że dokładnie po $1\text{ s}$ piłka jest na wysokości $4\text{ m}$ (w locie w górę), a po $5\text{ s}$ znowu mija wysokość $4\text{ m}$ (w locie w dół).
 
 Czy bez znajomości wzoru tej paraboli da się dokładnie wskazać sekundę, w której piłka znalazła się w najwyższym punkcie? Tak – dokładnie w połowie między $1$ a $5$, czyli w sekundzie:
 
@@ -23,7 +25,61 @@ $$
 
 To nie jest przybliżenie ani zgadywanka. W każdej paraboli droga w górę i droga w dół są swoim idealnym odbiciem lustrzanym. Skąd bierze się ta bezwzględna symetria?
 
+```recap
+title: Zanim zaczniesz – trzy rzeczy, na których opiera się ta lekcja
+tabs:
+  - label: Postać ogólna i kanoniczna paraboli
+    text: |
+      Funkcję kwadratową można zapisać w postaci ogólnej $f(x) = ax^2 + bx + c$ albo kanonicznej $f(x) = a(x - p)^2 + q$, gdzie $W(p, q)$ to **wierzchołek paraboli** (jej punkt zwrotny), a $p = -\frac{b}{2a}$.
+    link: /lekcja/pp2027-lo-2-matematyka-podstawowy/funkcja-kwadratowa-trzy-postacie-paraboli
+  - label: Przesuwanie wykresu funkcji
+    text: |
+      Wykres $f(x) = a(x - p)^2 + q$ to parabola $y = ax^2$ przesunięta o wektor $[p, q]$: o $p$ w poziomie i o $q$ w pionie. Przesunięcie przenosi wierzchołek z $(0, 0)$ do punktu $W(p, q)$.
+    link: /lekcja/pp2027-lo-2-matematyka-podstawowy/przesuwanie-wykresu-funkcji
+  - label: Zbiór wartości, monotoniczność i miejsca zerowe
+    text: |
+      **Zbiór wartości ($ZW$)** odczytujemy z osi pionowej $OY$. **Monotoniczność** (gdzie funkcja rośnie, a gdzie maleje) oraz **miejsca zerowe** (gdzie $f(x) = 0$) odczytujemy z osi poziomej $OX$.
+    link: /lekcja/pp2027-lo-1-matematyka-podstawowy/funkcja-i-jej-wykres
+```
+
 ## Głębokie dlaczego: dlaczego parabola ma idealną oś symetrii x = p?
+
+Odpowiedź kryje się w **postaci kanonicznej** funkcji kwadratowej: $f(x) = a(x - p)^2 + q$, gdzie punkt $W(p, q)$ to **wierzchołek paraboli** (jej najniższy albo najwyższy punkt). Pionową prostą $x = p$ przechodzącą przez wierzchołek nazywamy **osią symetrii paraboli** – dzieli ona wykres na dwie lustrzane połowy.
+
+Wybierz dowolną dodatnią odległość $d$ i odsuń się na osi $OX$ od liczby $p$ o tyle samo w prawo (argument $p + d$) oraz o tyle samo w lewo (argument $p - d$).
+
+```derivation
+title: 'Dowód symetrii paraboli względem prostej x = p'
+intro: 'Dowodzimy, że $f(p - d) = f(p + d)$ dla funkcji $f(x) = a(x - p)^2 + q$: wartości w dwóch punktach odległych o $d$ od liczby $p$ – po jej prawej i po lewej stronie – są równe.'
+idea: 'Liczymy wartość funkcji w obu punktach osobno i porównujemy wyniki. Pod kwadratem zostanie raz $d$, raz $-d$ – a liczby przeciwne mają ten sam kwadrat.'
+parts:
+  - label: 'Na prawo od osi'
+    task: 'f(p + d)'
+    steps:
+      - eq: 'f(p + d) = a\bigl((p + d) - p\bigr)^2 + q'
+        op: 'Redukujemy $p - p$ w nawiasie'
+        why: 'Podstawiamy $p + d$ w miejsce $x$. Składniki $+p$ i $-p$ znoszą się – pod kwadratem zostaje sama odległość $d$.'
+    final: 'f(p + d) = a \cdot d^2 + q'
+  - label: 'Na lewo od osi'
+    task: 'f(p - d)'
+    steps:
+      - eq: 'f(p - d) = a\bigl((p - d) - p\bigr)^2 + q'
+        op: 'Redukujemy $p - p$ w nawiasie'
+        why: 'Tym razem pod kwadratem zostaje liczba przeciwna $-d$.'
+      - eq: 'f(p - d) = a \cdot (-d)^2 + q'
+        op: 'Korzystamy z tego, że $(-d)^2 = d^2$'
+        why: 'Kwadrat to liczba pomnożona przez siebie: $(-d) \cdot (-d) = d \cdot d$, bo minus razy minus daje plus.'
+    final: 'f(p - d) = a \cdot d^2 + q'
+result: 'Wyniki są **dokładnie takie same**: $f(p - d) = f(p + d)$. Niezależnie od tego, czy odejdziesz od $p$ o $3$ jednostki w prawo, czy o $3$ w lewo, pod kwadratem dostaniesz tę samą liczbę $9$, a więc dokładnie tę samą wysokość $y$ na wykresie!'
+```
+
+```callout
+kind: definicja
+title: Oś symetrii paraboli
+text: 'Pionowa prosta o równaniu **$x = p$** (przechodząca przez wierzchołek $W(p, q)$) nazywa się **osią symetrii paraboli**. Dla dowolnej liczby $d \in \mathbb{R}$ zachodzi $f(p - d) = f(p + d)$. Stąd wynika ważna własność: jeżeli dla dwóch różnych argumentów $x_A \neq x_B$ zachodzi $f(x_A) = f(x_B)$, to $p = \frac{x_A + x_B}{2}$.'
+```
+
+Przetestuj tę symetrię na interaktywnej paraboli – w kolejnych krokach zobaczysz także wierzchołek, zbiór wartości, monotoniczność i badanie wykresu na przedziale domkniętym.
 
 ```scene
 model: matematyka/przesuniecia-wykresu-i-optymalizacja
@@ -92,42 +148,14 @@ parts:
     text: 'Wzór w dwóch postaciach, wierzchołek, zbiór wartości (z $q$) i monotoniczność (z $p$).'
 ```
 
-Odpowiedź kryje się pod maską postaci kanonicznej $f(x) = a(x - p)^2 + q$. Wybierz dowolną dodatnią odległość $d$ i odsuń się na osi $OX$ od liczby $p$ o tyle samo w prawo (argument $p + d$) oraz o tyle samo w lewo (argument $p - d$).
-
-```derivation
-title: 'Dowód symetrii paraboli względem prostej x = p'
-intro: 'Dowodzimy, że $f(p - d) = f(p + d)$ dla funkcji $f(x) = a(x - p)^2 + q$: wartości w dwóch punktach odległych o $d$ od liczby $p$ – po jej prawej i po lewej stronie – są równe.'
-idea: 'Liczymy wartość funkcji w obu punktach osobno i porównujemy wyniki. Pod kwadratem zostanie raz $d$, raz $-d$ – a liczby przeciwne mają ten sam kwadrat.'
-parts:
-  - label: 'Na prawo od osi'
-    task: 'f(p + d)'
-    steps:
-      - eq: 'f(p + d) = a\bigl((p + d) - p\bigr)^2 + q'
-        op: 'Redukujemy $p - p$ w nawiasie'
-        why: 'Podstawiamy $p + d$ w miejsce $x$. Składniki $+p$ i $-p$ znoszą się – pod kwadratem zostaje sama odległość $d$.'
-    final: 'f(p + d) = a \cdot d^2 + q'
-  - label: 'Na lewo od osi'
-    task: 'f(p - d)'
-    steps:
-      - eq: 'f(p - d) = a\bigl((p - d) - p\bigr)^2 + q'
-        op: 'Redukujemy $p - p$ w nawiasie'
-        why: 'Tym razem pod kwadratem zostaje liczba przeciwna $-d$.'
-      - eq: 'f(p - d) = a \cdot (-d)^2 + q'
-        op: 'Korzystamy z tego, że $(-d)^2 = d^2$'
-        why: 'Kwadrat to liczba pomnożona przez siebie: $(-d) \cdot (-d) = d \cdot d$, bo minus razy minus daje plus.'
-    final: 'f(p - d) = a \cdot d^2 + q'
-result: 'Wyniki są **dokładnie takie same**: $f(p - d) = f(p + d)$. Niezależnie od tego, czy odejdziesz od $p$ o $3$ jednostki w prawo, czy o $3$ w lewo, pod kwadratem dostaniesz tę samą liczbę $9$, a więc dokładnie tę samą wysokość $y$ na wykresie!'
-```
-
-```callout
-kind: definicja
-title: Oś symetrii paraboli
-text: 'Pionowa prosta o równaniu **$x = p$** (przechodząca przez wierzchołek $W(p, q)$) nazywa się **osią symetrii paraboli**. Dla dowolnej liczby $d \in \mathbb{R}$ zachodzi $f(p - d) = f(p + d)$. Stąd wynika ważna własność: jeżeli dla dwóch różnych argumentów $x_A \neq x_B$ zachodzi $f(x_A) = f(x_B)$, to $p = \frac{x_A + x_B}{2}$.'
-```
-
 ## Dwa światy paraboli: dolina (a > 0) i szczyt (a < 0)
 
-Wszystkie podstawowe własności funkcji kwadratowej $f(x) = a(x - p)^2 + q$ wynikają z dwóch rzeczy: **znaku liczby $a$** oraz **współrzędnych wierzchołka $W(p, q)$**. Zobacz oba przypadki obok siebie:
+Wszystkie podstawowe własności funkcji kwadratowej $f(x) = a(x - p)^2 + q$ wynikają ze **znaku liczby $a$** oraz **współrzędnych wierzchołka $W(p, q)$**. Zanim obejrzysz rysunek, ustalmy krótko trzy nazwy:
+- **zbiór wartości ($ZW$)** – wszystkie wysokości $y$, jakie osiąga wykres (odczytujemy go na osi pionowej $OY$),
+- **monotoniczność** – informacja, na których przedziałach osi $OX$ (idąc od lewej do prawej) wartości funkcji rosną (**funkcja rosnąca**), a na których maleją (**funkcja malejąca**),
+- **ekstremum ($y_{\min}$ lub $y_{\max}$)** – najmniejsza albo największa wartość funkcji na całym rozważanym zbiorze.
+
+Zobacz oba kształty paraboli obok siebie:
 
 ```text
          a > 0 (ramiona w gore)                     a < 0 (ramiona w dol)
@@ -143,10 +171,10 @@ Wszystkie podstawowe własności funkcji kwadratowej $f(x) = a(x - p)^2 + q$ wyn
                W(p, q)  <-- minimum (y = q)           /      |      \
 ```
 
-Sprawdźmy **dlaczego** zbiór wartości zależy od znaku $a$:
-- Dla każdego $x \in \mathbb{R}$ kwadrat $(x - p)^2$ jest nieujemny: $(x - p)^2 \ge 0$, a równy $0$ jest wyłącznie dla $x = p$.
-- Jeśli **$a > 0$**, to $a(x - p)^2 \ge 0$, więc po dodaniu $q$ dostajemy $f(x) \ge q$. Wszystkie wartości funkcji leżą od $q$ w górę: $ZW = [q; +\infty)$. Liczba $q$ to **najmniejsza wartość** funkcji (przyjmowana dla $x = p$), a wartości największej nie ma.
-- Jeśli **$a < 0$**, to mnożenie przez liczbę ujemną odwraca znak nierówności: $a(x - p)^2 \le 0$, więc $f(x) \le q$. Wszystkie wartości leżą od $q$ w dół: $ZW = (-\infty; q]$. Liczba $q$ to **największa wartość** funkcji (przyjmowana dla $x = p$), a wartości najmniejszej nie ma.
+Sprawdźmy **dlaczego** zbiór wartości zależy od znaku $a$. Dla każdego $x \in \mathbb{R}$ kwadrat $(x - p)^2$ jest nieujemny: $(x - p)^2 \ge 0$, a równy $0$ jest wyłącznie dla $x = p$.
+
+- Gdy **$a > 0$**, zachodzi $a(x - p)^2 \ge 0$, więc po dodaniu $q$ otrzymujemy $f(x) \ge q$. Wszystkie wartości leżą od $q$ w górę: $ZW = [q; +\infty)$. Liczba $q$ to **wartość najmniejsza** (dla $x = p$), a wartości największej nie ma.
+- Gdy **$a < 0$**, mnożenie przez liczbę ujemną odwraca nierówność: $a(x - p)^2 \le 0$, więc $f(x) \le q$. Wszystkie wartości leżą od $q$ w dół: $ZW = (-\infty; q]$. Liczba $q$ to **wartość największa** (dla $x = p$), a wartości najmniejszej nie ma.
 
 Zestawmy cały „dowód osobisty” funkcji kwadratowej w jednej tabeli:
 
@@ -168,13 +196,15 @@ text: 'To klasyczny błąd w stresie na sprawdzianie: w zbiorze wartości używa
 
 ## Największa i najmniejsza wartość w przedziale domkniętym [α; β]
 
-W całej dziedzinie $\mathbb{R}$ parabola ma tylko jedną wartość skrajną (albo minimum, albo maksimum). Gdy jednak wytniemy z wykresu **kawałek** nad przedziałem domkniętym $[\alpha; \beta]$, to funkcja ma na tym fragmencie **zarówno wartość najmniejszą, jak i największą**.
+W całej dziedzinie $\mathbb{R}$ parabola ma tylko jedną wartość skrajną (albo minimum, albo maksimum). Wytnijmy teraz z wykresu fragment nad **przedziałem domkniętym $[\alpha; \beta]$** – zbiorem wszystkich liczb od $\alpha$ do $\beta$ razem z oboma końcami. Na takim fragmencie funkcja ma **zarówno wartość najmniejszą, jak i największą**.
 
 Wyobraź sobie wędrówkę górską wzdłuż paraboli od słupka kilometrowego $\alpha$ do słupka $\beta$. Jak znaleźć najwyższy i najniższy punkt tej trasy? Wszystko zależy od jednego prostego pytania: **czy wierzchołek $p$ leży na Twojej trasie $[\alpha; \beta]$, czy poza nią?**
 
 ### Przypadek 1: wierzchołek wpada do środka przedziału (p ∈ [α; β])
 
-Wtedy szczyt albo najgłębsza dolina znajduje się na Twojej trasie! Jedna ze skrajnych wartości wypada na pewno w wierzchołku $q = f(p)$, a druga na tym krańcu przedziału ($\alpha$ albo $\beta$), który jest bardziej oddalony od osi symetrii $p$. Dlaczego? Bo w postaci kanonicznej $a(x - p)^2 + q$ wartość funkcji zależy wyłącznie od kwadratu odległości $d^2 = (x - p)^2$ od wierzchołka – im dalej od $p$ odejdziesz, tym bardziej wykres oddala się od wysokości $q$. Najbezpieczniej policzyć **trzy liczby**: $f(\alpha)$, $f(\beta)$ i $f(p)$, a następnie wskazać największą i najmniejszą z nich.
+Wtedy szczyt albo najgłębsza dolina znajduje się na Twojej trasie! Jedna ze skrajnych wartości wypada więc na pewno w wierzchołku $q = f(p)$, a druga na tym krańcu ($\alpha$ albo $\beta$), który leży dalej od osi symetrii $p$.
+
+Dlaczego? W postaci kanonicznej $a(x - p)^2 + q$ wartość funkcji zależy wyłącznie od kwadratu odległości $(x - p)^2$ od wierzchołka – im dalej od $p$ odejdziesz, tym bardziej wykres oddala się od $q$. Najbezpieczniej policzyć **trzy liczby**: $f(\alpha)$, $f(\beta)$ oraz $f(p)$, a potem wskazać największą i najmniejszą z nich.
 
 ### Przypadek 2: wierzchołek leży poza przedziałem (p ∉ [α; β])
 
@@ -208,7 +238,7 @@ text: 'Najczęstsza strata punktów w zadaniach z przedziałem domkniętym poleg
 
 ### Przykład 1: Pełna analiza funkcji ze wzoru
 
-Dla funkcji kwadratowej $f(x) = -2x^2 + 8x - 6$ wyznacz: kierunek ramion, wierzchołek, oś symetrii, zbiór wartości, przedziały monotoniczności oraz miejsca zerowe.
+Dla funkcji kwadratowej $f(x) = -2x^2 + 8x - 6$ wyznacz: kierunek ramion, wierzchołek, oś symetrii, zbiór wartości, przedziały monotoniczności oraz **miejsca zerowe** (czyli argumenty $x$, dla których $f(x) = 0$ – punkty przecięcia wykresu z osią $OX$).
 
 ```derivation
 title: 'Przykład 1 – Pełna analiza funkcji kwadratowej'

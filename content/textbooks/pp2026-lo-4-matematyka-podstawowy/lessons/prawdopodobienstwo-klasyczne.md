@@ -13,23 +13,39 @@ keywords: [prawdopodobieństwo klasyczne, przestrzeń zdarzeń elementarnych, de
 
 ## „Albo wygram w lotto, albo nie wygram – czyli mam 50% szans?”
 
-To jeden z najsłynniejszych żartów o matematyce: ktoś kupuje jeden los na loterii i mówi z przekonaniem: „Możliwe są tylko dwa wyniki – wygram główną nagrodę albo jej nie wygram. Skoro są dwie możliwości, to mam $50\%$ szans!”.
+Rachunek prawdopodobieństwa służy nie tylko do analizowania loterii i gier planszowych, ale też do obliczania składek ubezpieczeniowych, oceniania wyników testów medycznych i prognozowania ryzyka w nauce oraz na maturze. W tej lekcji nauczysz się, kiedy wolno dzielić liczbę wyników sprzyjających przez liczbę wszystkich wyników, jak przyspieszać obliczenia zdarzeniem przeciwnym oraz jak rozbrajać złudzenie zwane „błędem gracza”.
 
-Intuicja natychmiast krzyczy, że coś tu nie gra – gdyby naprawdę co drugi los wygrywał miliony, loteria zbankrutowałaby pierwszego dnia. Tylko **dlaczego** dokładnie ten argument jest błędny? Co w rachunku prawdopodobieństwa poszło nie tak?
+```recap
+title: Zanim zaczniesz – trzy rzeczy, które przydadzą się przy liczeniu szans
+prompt: W prawdopodobieństwie klasycznym zliczamy wyniki za pomocą reguły mnożenia, pracujemy z ułamkami i zapisujemy zbiory wyników symbolami. Otwórz wybraną zakładkę, jeśli chcesz odświeżyć podstawy.
+tabs:
+  - label: Reguła mnożenia i dodawania
+    text: 'Gdy doświadczenie przebiega w kolejnych etapach (np. rzut dwiema kostkami lub trzema monetami), liczby możliwości z poszczególnych etapów mnożymy.'
+    link: /lekcja/pp2026-lo-4-matematyka-podstawowy/regula-mnozenia-i-regula-dodawania
+  - label: Ułamki i skracanie
+    text: 'Prawdopodobieństwo zapisujemy najczęściej jako nieskracalny ułamek zwykły, ułamek dziesiętny albo procent (np. $\frac{3}{4} = 0{,}75 = 75\%$).'
+    link: /lekcja/pp2026-lo-1-matematyka-podstawowy/podstawy-nawiasy-i-kolejnosc
+  - label: Symbole zbiorów matematycznych
+    text: 'Symbol $\emptyset$ oznacza zbiór pusty (brak wyników), a zapis $\lvert A \rvert$ to liczba elementów w zbiorze $A$.'
+    link: /lekcja/pp2026-lo-1-matematyka-podstawowy/podstawy-znaki-i-wzory
+```
 
-Tę samą pułapkę, tylko znacznie lepiej zamaskowaną, spotkasz w grach planszowych z dwiema kostkami (takich jak *Osadnicy z Catanu*). Kiedy rzucasz dwiema zwykłymi kostkami, możesz otrzymać sumę oczek równą $2, 3, 4, 5, 6, 7, 8, 9, 10, 11$ albo $12$ – łącznie $11$ różnych liczb. A jednak każdy gracz po kwadransie zauważa, że siódemki sypią się raz za razem, a na dwójkę albo dwunastkę czeka się całą wieczność. Dlaczego tak się dzieje?
+Zacznijmy od słynnego żartu o matematyce. Ktoś kupuje jeden los na loterii i mówi: „Możliwe są tylko dwa wyniki – wygram główną nagrodę albo nie wygram. Skoro są dwie możliwości, to mam $50\%$ szans!”.
+
+Intuicja natychmiast podpowiada, że coś tu nie gra – gdyby co drugi los wygrywał miliony, loteria zbankrutowałaby pierwszego dnia. Tę samą pułapkę spotkasz w grach planszowych z dwiema kostkami, takich jak *Osadnicy z Catanu* (gdzie surowce zależą od sumy oczek). Możliwych sum jest $11$ (od $2$ do $12$), a mimo to siódemki sypią się raz za razem, a na dwójkę czeka się całą wieczność. Dlaczego?
 
 ## Głębokie „dlaczego?”: jeden święty warunek definicji Laplace'a
 
-Na początku XIX wieku (w 1812 roku, w dziele *Théorie analytique des probabilités*) francuski matematyk Pierre-Simon Laplace sformułował **klasyczną definicję prawdopodobieństwa**:
+Na początku XIX wieku (w 1812 roku) francuski matematyk i astronom Pierre-Simon Laplace zapisał **klasyczną definicję prawdopodobieństwa**:
 
 $$
 P(A) = \frac{\lvert A \rvert}{\lvert \Omega \rvert}
 $$
 
-gdzie:
-- $\Omega$ (grecka wielka litera *omega*) to zbiór wszystkich możliwych wyników doświadczenia (zwany **przestrzenią zdarzeń elementarnych**), a $\lvert \Omega \rvert$ to liczba elementów w tym zbiorze,
-- $A$ to podzbiór wyników, które nam **sprzyjają** (zdarzenie $A$), a $\lvert A \rvert$ to liczba wyników sprzyjających.
+Rozszyfrujmy oba symbole tego wzoru:
+
+- **Zdarzenie elementarne** to pojedynczy, niepodzielny wynik doświadczenia losowego (np. wyrzucenie konkretnej pary oczek). Zbiór wszystkich możliwych wyników oznaczamy grecką literą $\Omega$ (*omega*) i nazywamy **przestrzenią zdarzeń elementarnych**, a $\lvert \Omega \rvert$ to liczba wszystkich jej elementów.
+- **Zdarzenie sprzyjające** to podzbiór $A$ złożony z tych wyników, które spełniają warunek z zadania, a $\lvert A \rvert$ oznacza liczbę takich sprzyjających wyników.
 
 Ten ułamek wygląda bardzo niewinnie, ale kryje **jeden absolutnie święty warunek**:
 
@@ -38,7 +54,7 @@ Ten ułamek wygląda bardzo niewinnie, ale kryje **jeden absolutnie święty war
 Sprawdź, co się dzieje, gdy ten warunek zostanie złamany:
 
 1. **W losowaniu typu Lotto ($6$ z $49$)** podział na „wygram” i „nie wygram” nie składa się z dwóch równoprawnych kawałków. Wszystkich możliwych zestawów $6$ liczb spośród $49$ jest dokładnie $13\,983\,816$. Zdarzenie „wygram” to zaledwie **$1$ zestaw**, a zdarzenie „nie wygram” kryje aż **$13\,983\,815$ zestawów**. Zatem prawdziwa szansa na główną wygraną wynosi $\frac{1}{13\,983\,816}$, a nie $\frac{1}{2}$.
-2. **W rzucie dwiema kostkami** (wyobraź sobie kostkę **czerwoną** i **niebieską**) jednakowo prawdopodobne nie są sumy od $2$ do $12$, lecz **uporządkowane pary wyników** $(a, b)$, gdzie $a$ to wynik na kostce czerwonej, a $b$ – na niebieskiej. Z reguły mnożenia takich par jest $6 \cdot 6 = 36$ (czyli $\lvert \Omega \rvert = 36$) i każda konkretna para ma dokładnie taką samą szansę $\frac{1}{36}$.
+2. **W rzucie dwiema kostkami** (np. **czerwoną** i **niebieską**) jednakowo prawdopodobne nie są sumy od $2$ do $12$, lecz **uporządkowane pary wyników** $(a, b)$. Pierwsza liczba to wynik z czerwonej kostki, druga – z niebieskiej. Z reguły mnożenia takich par jest $6 \cdot 6 = 36$ ($\lvert \Omega \rvert = 36$), a każda ma tę samą szansę $\frac{1}{36}$.
    - **Suma $2$** powstaje tylko na **1** sposób: $(1, 1)$. Stąd $P(\text{suma } 2) = \frac{1}{36}$.
    - **Suma $7$** powstaje aż na **6** różnych sposobów: $(1, 6), (2, 5), (3, 4), (4, 3), (5, 2), (6, 1)$. Stąd $P(\text{suma } 7) = \frac{6}{36}$, czyli po skróceniu $\frac{1}{6}$.
 
@@ -145,7 +161,8 @@ Kiedy ten prosty wzór oszczędza najwięcej pracy? Zawsze wtedy, gdy w treści 
 **Treść:** Rzucamy trzykrotnie symetryczną sześcienną kostką do gry. Jakie jest prawdopodobieństwo zdarzenia $A$, że **co najmniej raz** wypadnie szóstka?
 
 **Dlaczego NIE wolno po prostu dodać $\frac{1}{6} + \frac{1}{6} + \frac{1}{6} = \frac{3}{6}$?**
-Gdyby to było poprawne, to przy sześciu rzutach dostalibyśmy $\frac{6}{6} = 1$, czyli absolutną pewność wyrzucenia szóstki – a przecież da się rzucić sześć razy i ani razu nie trafić szóstki! Dodawanie $\frac{1}{6} + \frac{1}{6} + \frac{1}{6}$ liczy wielokrotnie te serie, w których szóstka wypadła dwa albo trzy razy.
+
+Gdyby takie dodawanie działało, przy sześciu rzutach dostalibyśmy $\frac{6}{6} = 1$, czyli pewność wyrzucenia szóstki – a przecież w sześciu rzutach szóstka może nie wypaść ani razu. Sumowanie $\frac{1}{6} + \frac{1}{6} + \frac{1}{6}$ liczy wielokrotnie te serie, w których szóstka wypadła dwa albo trzy razy.
 
 **Poprawne rozwiązanie przez zdarzenie przeciwne $A'$:**
 
@@ -175,14 +192,14 @@ result: 'Prawdopodobieństwo wyrzucenia co najmniej jednej szóstki w trzech rzu
 
 ## Drzewka probabilistyczne – wizualna mapa szans
 
-Gdy doświadczenie przebiega **etap po etapie**, a szanse poszczególnych wyników nie są równe albo zmieniają się w kolejnych krokach (np. w pudełku jest więcej kul białych niż czarnych), najlepszym narzędziem jest **drzewko probabilistyczne**. Na gałęziach wpisujesz prawdopodobieństwa poszczególnych kroków i stosujesz te same dwie zasady co w kombinatoryce:
+Gdy doświadczenie przebiega **etap po etapie**, a szanse poszczególnych wyników nie są równe albo zmieniają się w kolejnych krokach, najlepszym narzędziem jest **drzewko probabilistyczne** (schemat rozgałęzień z wpisanymi szansami na każdej gałęzi). Działają na nim dwie proste zasady:
 
 - **Wzdłuż jednej gałęzi (etap 1 I etap 2):** prawdopodobieństwa **mnożysz**.
-- **Pomiędzy różnymi gałęziami (scenariusz 1 ALBO scenariusz 2):** prawdopodobieństwa końcowe **dodajesz**.
+- **Pomiędzy różnymi gałęziami (scenariusz 1 ALBO scenariusz 2):** prawdopodobieństwa **zdarzeń rozłącznych** (takich, które nie mogą zajść jednocześnie) **dodajesz**.
 
 ### Przykład 2: Dwa losowania z pudełka ze zwracaniem
 
-**Treść:** W nieprzezroczystym pudełku znajdują się **$3$ kule białe** i **$2$ kule czarne** (razem $5$ kul). Losujemy jedną kulę, zapisujemy jej kolor, **wrzucamy ją z powrotem do pudełka** i losujemy drugi raz. Jakie jest prawdopodobieństwo, że wylosujemy kule **różnych kolorów**?
+**Treść:** W nieprzezroczystym pudełku znajdują się **$3$ kule białe** i **$2$ kule czarne** (razem $5$ kul). Losujemy jedną kulę, zapisujemy jej kolor, **wrzucamy ją z powrotem** (to **losowanie ze zwracaniem** – skład pudełka pozostaje taki sam w drugim kroku) i losujemy drugi raz. Jakie jest prawdopodobieństwo, że wylosujemy kule **różnych kolorów**?
 
 ```scene
 model: matematyka/drzewko-i-tabelka-losowania
@@ -277,7 +294,7 @@ Za chwilę wykonasz **szósty rzut**. Jaka jest szansa, że teraz wreszcie wypad
 
 Wiele osób odruchowo odpowiada: „Przecież to niemożliwe, żeby ciągle wypadały orły! Teraz szansa na reszkę musi być ogromna, bo statystyka musi się wyrównać!”. To słynne złudzenie psychologiczne nazywa się **błędem gracza** (ang. *gambler's fallacy*).
 
-**Co się tu naprawdę dzieje?** Moneta to kawałek stopu metalu. Nie ma mózgu, nie prowadzi notatnika i **nie pamięta** poprzednich pięciu rzutów. Przed szóstym rzutem ma nadal dokładnie jedną stronę z orłem i jedną z reszką. Prawdopodobieństwo reszki w szóstym rzucie wynosi więc **dokładnie $\frac{1}{2}$ (czyli $50\%$)** – ani o ułamek procenta więcej!
+**Co się tu naprawdę dzieje?** Moneta to kawałek metalu – nie pamięta poprzednich rzutów. Kolejne rzuty to **zdarzenia niezależne**, co oznacza, że wynik wcześniejszego rzutu w żaden sposób nie wpływa na szanse kolejnego. Przed szóstym rzutem prawdopodobieństwo reszki wynosi więc **dokładnie $\frac{1}{2}$ (czyli $50\%$)** – ani o ułamek procenta więcej!
 
 Skąd bierze się to silne złudzenie? Z pomylenia **dwóch zupełnie różnych momentów w czasie**:
 

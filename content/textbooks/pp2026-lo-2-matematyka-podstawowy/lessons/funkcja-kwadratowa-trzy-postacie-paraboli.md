@@ -11,9 +11,35 @@ goals:
 keywords: [funkcja kwadratowa, parabola, postać ogólna, postać kanoniczna, postać iloczynowa, wyróżnik delta, wierzchołek paraboli, miejsca zerowe]
 ---
 
-## Trzy wzory, jedna parabola
+## Jedna krzywa, trzy sposoby zapisu
 
-Spójrz na te trzy wzory:
+Tor lotu rzuconej piłki, łuk strumienia wody z fontanny i profil czaszy anteny satelitarnej mają ten sam kształt. W matematyce nazywamy go **parabolą** – to symetryczna krzywa o kształcie łuku z dokładnie jednym punktem najwyższym lub najniższym. W ekonomii podobny wykres opisuje również zależność przychodu ze sprzedaży od ceny produktu.
+
+Każdą taką krzywą opisuje **funkcja kwadratowa**, czyli funkcja o wzorze $f(x) = ax^2 + bx + c$, gdzie liczby $a, b, c$ to **współczynniki**, przy czym $a \neq 0$. Poznanie trzech równoważnych postaci jej wzoru pozwala jednym spojrzeniem odczytać najważniejsze cechy wykresu: jego najwyższy lub najniższy punkt, przecięcie z osią pionową oraz punkty przecięcia z osią poziomą.
+
+```recap
+title: Zanim zaczniesz – szybkie przypomnienie
+prompt: Jeśli potrzebujesz odświeżyć własności paraboli, przesuwanie wykresów albo rozwiązywanie równań kwadratowych, otwórz wybraną zakładkę.
+tabs:
+  - label: Własności paraboli
+    text: 'Każda parabola ma wierzchołek $W(p, q)$ oraz pionową oś symetrii $x = p$. Współczynnik $a$ decyduje o kierunku ramion: w górę dla $a > 0$ i w dół dla $a < 0$.'
+    link: /lekcja/pp2026-lo-2-matematyka-podstawowy/wlasnosci-funkcji-kwadratowej-z-wykresu-i-wzoru
+    linkLabel: Wróć do własności funkcji kwadratowej
+  - label: Przesuwanie wykresu
+    text: 'Wzór $g(x) = f(x - p) + q$ przesuwa wykres funkcji $f$ o $p$ jednostek w poziomie (w prawo dla $p > 0$) i o $q$ jednostek w pionie (w górę dla $q > 0$).'
+    link: /lekcja/pp2026-lo-2-matematyka-podstawowy/przesuwanie-wykresu-funkcji
+    linkLabel: Wróć do przesuwania wykresu funkcji
+  - label: Równania kwadratowe i delta
+    text: 'Wyróżnik $\Delta = b^2 - 4ac$ określa liczbę rozwiązań równania $ax^2 + bx + c = 0$: dwa rozwiązania dla $\Delta > 0$, jedno dla $\Delta = 0$ i brak rozwiązań rzeczywistych dla $\Delta < 0$.'
+    link: /lekcja/pp2026-lo-1-matematyka-podstawowy/t-ii-5
+    linkLabel: Wróć do równań kwadratowych (klasa I)
+  - label: Wzory skróconego mnożenia
+    text: 'Przy zamianie postaci kanonicznej na ogólną wykorzystujemy wzory $(a - b)^2 = a^2 - 2ab + b^2$ oraz $(a + b)^2 = a^2 + 2ab + b^2$.'
+    link: /lekcja/pp2026-lo-1-matematyka-podstawowy/t-ii-4
+    linkLabel: Wróć do wzorów skróconego mnożenia (klasa I)
+```
+
+Spójrz teraz na te trzy wzory:
 
 1. $f(x) = 2x^2 - 8x + 6$
 2. $f(x) = 2(x - 2)^2 - 2$
@@ -21,10 +47,10 @@ Spójrz na te trzy wzory:
 
 Na pierwszy rzut oka wyglądają jak trzy różne funkcje. Podstawmy jednak do każdej z nich tę samą liczbę, na przykład $x = 0$:
 - w pierwszym wzorze: $2 \cdot 0^2 - 8 \cdot 0 + 6 = 6$,
-- w drugim wzorze: $2(0 - 2)^2 - 2$ daje $2 \cdot 4 - 2 = 6$,
-- w trzecim wzorze: $2(0 - 1)(0 - 3)$ daje $2 \cdot 3 = 6$.
+- w drugim wzorze: $2(0 - 2)^2 - 2 = 2 \cdot 4 - 2 = 6$,
+- w trzecim wzorze: $2(0 - 1)(0 - 3) = 2 \cdot 3 = 6$.
 
-A dla $x = 2$? Pierwszy daje $2 \cdot 4 - 16 + 6 = -2$, drugi daje $2 \cdot 0^2 - 2 = -2$, a trzeci daje $2 \cdot 1 \cdot (-1) = -2$. To nie przypadek! Sprawdźmy algebraicznie, że po wymnożeniu nawiasów drugi i trzeci wzór dają dokładnie ten sam trójmian:
+Dla $x = 2$ wszystkie trzy wzory dają wartość $-2$. Wyrażenie $ax^2 + bx + c$ nazywamy **trójmianem kwadratowym** (to wielomian drugiego stopnia złożony z maksymalnie trzech wyrazów). Sprawdźmy algebraicznie, że po rozwinięciu nawiasów drugi i trzeci wzór sprowadzają się do dokładnie tego samego trójmianu:
 
 ```derivation
 title: 'Trzy wzory – ta sama funkcja'
@@ -124,21 +150,21 @@ parts:
     text: '$\Delta = b^2 - 4ac$ mówi, czy postać iloczynowa istnieje.'
 ```
 
-Zobacz teraz, co od razu „widzi” każda z trzech postaci na naszym przykładzie $f(x) = 2x^2 - 8x + 6$:
+Zobacz teraz, co od razu pokazuje każda z trzech postaci na naszym przykładzie $f(x) = 2x^2 - 8x + 6$:
 
-- **Okulary 1 – postać ogólna $f(x) = ax^2 + bx + c$:**
-  - Widzisz od razu współczynnik $a = 2 > 0$, więc wiesz, że ramiona paraboli idą **w górę**.
-  - Podstawienie $x = 0$ zeruje $ax^2$ i $bx$, więc od razu widzisz **punkt przecięcia z osią $OY$**: $(0, c)$, tutaj $(0, 6)$.
-  - Wygodna także do liczenia wyróżnika $\Delta = b^2 - 4ac$.
+- **Postać ogólna $f(x) = ax^2 + bx + c$:**
+  - Współczynnik $a = 2 > 0$ od razu informuje, że ramiona paraboli są skierowane **w górę**.
+  - Podstawienie $x = 0$ zeruje wyrazy $ax^2$ i $bx$, więc **wyraz wolny** $c$ (liczba bez zmiennej $x$) daje punkt przecięcia z osią $OY$: $(0, c)$, tutaj $(0, 6)$.
+  - Z tej postaci od razu obliczysz **wyróżnik delta** $\Delta = b^2 - 4ac$ – liczbę, która rozstrzyga, ile razy wykres spotyka oś $OX$.
 
-- **Okulary 2 – postać kanoniczna $f(x) = a(x - p)^2 + q$:**
-  - Z poprzedniej lekcji wiesz już, że wykres $y = a(x - p)^2 + q$ to zwykła parabola $y = ax^2$ (z wierzchołkiem w $(0, 0)$) przesunięta o wektor $\vec{u} = [p, q]$!
-  - Dlatego bez żadnego rachunku widzisz **wierzchołek paraboli $W(p, q)$**, jej oś symetrii $x = p$ oraz zbiór wartości!
-  - W zapisie $f(x) = 2(x - 2)^2 - 2$ od razu odczytujesz: $W(2, -2)$ oraz najmniejszą wartość równą $-2$.
+- **Postać kanoniczna $f(x) = a(x - p)^2 + q$:**
+  - Wykres funkcji $y = a(x - p)^2 + q$ powstaje przez przesunięcie paraboli $y = ax^2$ o **wektor przesunięcia** $\vec{u} = [p, q]$ (czyli o $p$ jednostek w poziomie i o $q$ jednostek w pionie).
+  - Bez obliczeń odczytujesz **wierzchołek paraboli** $W(p, q)$ (jej najniższy lub najwyższy punkt), **oś symetrii** $x = p$ (pionową prostą dzielącą krzywą na dwie lustrzane połowy) oraz **zbiór wartości** (wszystkie wartości $y$ przyjmowane przez funkcję).
+  - W zapisie $f(x) = 2(x - 2)^2 - 2$ od razu widzisz wierzchołek $W(2, -2)$ oraz najmniejszą wartość równą $-2$.
 
-- **Okulary 3 – postać iloczynowa $f(x) = a(x - x_1)(x - x_2)$:**
-  - Kiedy iloczyn $a(x - x_1)(x - x_2)$ wynosi zero? Skoro $a \neq 0$, to dokładnie wtedy, gdy któryś nawias jest zerem: $x - x_1 = 0$ albo $x - x_2 = 0$.
-  - Dlatego od razu widzisz **miejsca zerowe** $x_1$ i $x_2$! W zapisie $f(x) = 2(x - 1)(x - 3)$ natychmiast odczytujesz miejsca zerowe: $x_1 = 1$ oraz $x_2 = 3$.
+- **Postać iloczynowa $f(x) = a(x - x_1)(x - x_2)$:**
+  - **Iloczyn** (wynik mnożenia) $a(x - x_1)(x - x_2)$ jest równy zeru przy $a \neq 0$ dokładnie wtedy, gdy któryś z nawiasów wynosi zero: $x = x_1$ lub $x = x_2$.
+  - Dlatego od razu widzisz **miejsca zerowe** funkcji (argumenty $x$, dla których $f(x) = 0$, czyli punkty przecięcia wykresu z osią $OX$). W zapisie $f(x) = 2(x - 1)(x - 3)$ są to $x_1 = 1$ oraz $x_2 = 3$.
 
 | Postać | Wzór | Kiedy istnieje? | Co odczytujesz bez liczenia? |
 | :--- | :--- | :--- | :--- |
@@ -166,7 +192,7 @@ W szkole często podaje się wzory $p = -\frac{b}{2a}$ i $q = -\frac{\Delta}{4a}
 
 ### 1. Intuicja z symetrii paraboli (gdy istnieją miejsca zerowe)
 
-Parabola jest symetryczna jak skrzydła motyla: jeśli przecina oś $OX$ w punktach $x_1$ i $x_2$, to jej wierzchołek musi leżeć **dokładnie w połowie drogi** między nimi, czyli w ich średniej arytmetycznej:
+Każda parabola jest symetryczna względem pionowej prostej przechodzącej przez jej wierzchołek. Jeśli wykres przecina oś $OX$ w punktach $x_1$ i $x_2$, to pierwsza współrzędna wierzchołka leży dokładnie pośrodku między nimi – jest ich **średnią arytmetyczną** (połową ich sumy):
 
 $$
 p = \frac{x_1 + x_2}{2}
@@ -224,7 +250,7 @@ steps:
     op: 'Odejmujemy $ap^2$ od obu stron'
   - eq: 'q = c - ap^2'
     op: 'Wstawiamy $p = -\frac{b}{2a}$'
-    why: 'Chcemy zapisać $q$ tylko za pomocą $a$, $b$, $c$. Kwadrat „zjada” minus: $\left(-\frac{b}{2a}\right)^2 = \frac{b^2}{4a^2}$.'
+    why: 'Chcemy zapisać $q$ wyłącznie za pomocą $a$, $b$, $c$. Kwadrat liczby ujemnej jest dodatni, więc $\left(-\frac{b}{2a}\right)^2 = \frac{b^2}{4a^2}$.'
   - eq: 'q = c - a \cdot \frac{b^2}{4a^2}'
     op: 'Skracamy $a$'
     why: 'W liczniku jest $a$, w mianowniku $4a^2 = 4 \cdot a \cdot a$ – jedno $a$ się skraca i zostaje $4a$.'
@@ -345,7 +371,7 @@ steps:
   - text: 'Wstawiamy $p = -2$ i $q = 5$:'
     eq: 'f(x) = a\bigl(x - (-2)\bigr)^2 + 5'
     op: 'Upraszczamy: $x - (-2) = x + 2$'
-    why: 'Odjęcie liczby ujemnej to dodanie liczby przeciwnej: zabrać komuś dług $2\text{ zł}$ to tak, jakby dać mu $2\text{ zł}$.'
+    why: 'Odjęcie liczby ujemnej jest równe dodaniu liczby przeciwnej: $-(-2) = +2$.'
   - eq: 'f(x) = a(x + 2)^2 + 5'
     op: 'Wstawiamy współrzędne punktu $A$: $x = 0$, $f(0) = -3$'
     why: 'Punkt leży na wykresie dokładnie wtedy, gdy jego współrzędne spełniają wzór funkcji. Po podstawieniu jedyną niewiadomą zostaje $a$.'
@@ -353,7 +379,7 @@ steps:
     op: 'Liczymy $(0 + 2)^2 = 4$'
   - eq: '4a + 5 = -3'
     op: 'Odejmujemy $5$ od obu stron'
-    why: 'Jak na wadze szalkowej: zdejmujemy to samo z obu szalek i równowaga zostaje. Po lewej zostaje samo $4a$.'
+    why: 'Odjęcie tej samej liczby od obu stron równania zachowuje równość. Po lewej stronie zostaje samo $4a$.'
   - eq: '4a = -8'
     op: 'Dzielimy obie strony przez $4$'
   - eq: 'a = -2'

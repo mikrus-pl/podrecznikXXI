@@ -13,23 +13,72 @@ keywords: [przedział liczbowy, oś liczbowa, przedział otwarty, przedział dom
 
 ## Między 14:00 a 16:00 – czyli czym właściwie jest przedział?
 
-Wyobraź sobie dwa komunikaty z codziennego życia:
+Wyobraź sobie trzy komunikaty z codziennego życia i techniki:
 - „Kurier przyjedzie **od 14:00 do 16:00**”.
 - „Zniżka w kinie przysługuje osobom **powyżej 12 roku życia, ale młodszym niż 18 lat**”.
+- „Bateria w telefonie pracuje bezpiecznie w temperaturze **od $0^\circ\text{C}$ do $35^\circ\text{C}$**”.
 
-Kiedy kurier może zadzwonić do drzwi? Nie tylko dokładnie o 14:00, 15:00 albo 16:00. Może pojawić się o 14:17, o 15:42 i pół minuty, a nawet sekundę przed 16:00. Między 14:00 a 16:00 jest **ciągły odcinek czasu** – bez żadnych dziur.
+Kiedy kurier może zadzwonić do drzwi? Nie tylko dokładnie o 14:00, 15:00 albo 16:00. Może pojawić się o 14:17, o 15:42 i pół minuty, a nawet sekundę przed 16:00. Między 14:00 a 16:00 rozciąga się ciągły odcinek czasu – bez żadnych przerw ani dziur.
 
-Dokładnie tym samym jest **przedział liczbowy** na osi liczbowej. To ciągły „kawałek” osi złożony ze **wszystkich liczb rzeczywistych** leżących między dwiema granicami (albo od jednej granicy w nieskończoność). W przedziale między $1$ a $3$ kryje się nie tylko liczba $2$, ale też $1{,}5$, $2{,}001$, $\sqrt{2} \approx 1{,}414$, $\frac{7}{3}$ i nieskończenie wiele innych liczb.
+Dokładnie tak działa **przedział liczbowy** na **osi liczbowej** (prostej, na której każdy punkt odpowiada dokładnie jednej liczbie, rosnącej od lewej do prawej). Przedział to ciągły fragment osi złożony ze wszystkich **liczb rzeczywistych** ($\mathbb{R}$) leżących między dwiema granicami albo od jednej granicy bez końca.
 
-```callout
-kind: wskazowka
-title: Chcesz na minutę odświeżyć symbole nierówności i zbiory liczb?
-text: 'Jeśli znaki $\le$, $\ge$, $\in$ albo nazwy zbiorów $\mathbb{Z}$ i $\mathbb{R}$ wywołują u Ciebie wahanie – żaden problem. Zajrzyj bez wstydu do ściągawki w lekcji [Dziwne znaki i litery we wzorach: słownik języka matematyki](/lekcja/pp2026-lo-1-matematyka-podstawowy/podstawy-znaki-i-wzory), a potem wróć tutaj.'
+Przypomnijmy: liczby rzeczywiste obejmują liczby całkowite, ułamki zwykłe i dziesiętne oraz liczby niewymierne, takie jak $\sqrt{2}$. Przedział nie jest więc listą kilku pojedynczych liczb, lecz całym odcinkiem albo półprostą bez dziur. Ten zwięzły zapis przyda się przy każdej nierówności oraz przy określaniu dziedziny funkcji.
+
+```recap
+title: Zanim zaczniesz – trzy podstawy przydatne w tej lekcji
+tabs:
+  - label: Symbole nierówności i przynależności
+    text: |
+      Znak $<$ znaczy „mniejsze niż”, a $\le$ „mniejsze lub równe”. Symbol $\in$ czytamy „należy do zbioru” (np. $2 \in \mathbb{Z}$), a $\notin$ oznacza „nie należy do zbioru”.
+    link: /lekcja/pp2026-lo-1-matematyka-podstawowy/podstawy-znaki-i-wzory
+  - label: Kolejność na osi i ułamki
+    text: |
+      Na osi liczbowej liczby rosną od lewej do prawej. Liczba $-1$ leży na prawo od $-1{,}6$, więc jest od niej większa.
+    link: /lekcja/pp2026-lo-1-matematyka-podstawowy/podstawy-nawiasy-i-kolejnosc
+  - label: Szacowanie pierwiastków
+    text: |
+      Aby ustawić pierwiastek na osi, porównaj liczbę pod pierwiastkiem z sąsiednimi kwadratami liczb całkowitych (np. $4 < 5 < 9$, więc $2 < \sqrt{5} < 3$).
+    link: /lekcja/pp2026-lo-1-matematyka-podstawowy/podstawy-potegi-i-pierwiastki
 ```
 
 ## Otwarty czy domknięty? Spór o same granice
 
-Wróćmy do drugiego przykładu ze zniżką w kinie: „powyżej 12 lat, ale poniżej 18 lat”. Czy osoba mająca dokładnie 12 lat dostaje zniżkę? Słowo „powyżej” mówi: **nie** – sama dwunastka nie wchodzi. A jeśli regulamin brzmi „od 12 do 18 lat włącznie”? Wtedy i 12, i 18 **wchodzą** do przedziału.
+Wróćmy do zniżki w kinie: „powyżej 12 lat, ale poniżej 18 lat”. Czy osoba mająca dokładnie 12 lat dostaje zniżkę? Słowo „powyżej” mówi: **nie** – sama dwunastka nie wchodzi do zbioru. Jeśli jednak regulamin brzmi „od 12 do 18 lat włącznie”, to obie liczby graniczne – 12 i 18 – należą do przedziału.
+
+Tę jedną różnicę – czy granica (nazywana **krańcem przedziału**) należy do zbioru, czy nie – zapisujemy na dwa sposoby: kształtem **nawiasu** oraz **kółkiem na osi liczbowej**.
+
+- **Kraniec otwarty** (liczba graniczna **nie należy** do przedziału – a przedział o obu takich krańcach nazywamy **przedziałem otwartym**):
+  - nawias okrągły `(` lub `)`,
+  - na osi liczbowej **kółko puste** (niezamalowane w środku),
+  - **znak nierówności ostry**: $<$ („mniejsze niż”) albo $>$ („większe niż”) – taki znak wyklucza równość.
+- **Kraniec domknięty** (liczba graniczna **należy** do przedziału – a przedział o obu takich krańcach nazywamy **przedziałem domkniętym**):
+  - nawias ostry $\langle$ lub $\rangle$ (w części książek i kalkulatorów spotkasz też kwadratowy `[` lub `]`),
+  - na osi liczbowej **kółko pełne** (zamalowane),
+  - **znak nierówności nieostry**: $\le$ („mniejsze lub równe”) albo $\ge$ („większe lub równe”) – taki znak dopuszcza równość.
+
+Gdy jeden kraniec jest domknięty, a drugi otwarty – na przykład $\langle 1; 3)$ albo $(1; 3\rangle$ – mówimy o **przedziale półotwartym** (lewostronnie albo prawostronnie domkniętym).
+
+```callout
+kind: zapamietaj
+title: Proste skojarzenie z kształtami nawiasów
+text: 'Nawias **ostry** $\langle \ \rangle$ ma wyraźne rogi, które zamykają kraniec wewnątrz przedziału – granica **należy** (kółko pełne, $\le$ lub $\ge$). Nawias **okrągły** $( \ )$ zostawia granicę poza przedziałem – kraniec **nie należy** (kółko puste, $<$ lub $>$).'
+```
+
+### Co z przedziałami bez końca? Tajemnica znaku nieskończoności
+
+Nie każdy warunek ma obie granice. Zdanie „temperatura wynosi co najmniej $-3^\circ\text{C}$” zapisujemy nierównością $x \ge -3$. Na osi liczbowej zaznaczamy pełne kółko w punkcie $-3$ i zamalowujemy całą **półprostą** (część prostej zaczynającą się w jednym punkcie i biegnącą bez końca w jedną stronę) w prawo. Taki przedział nazywamy **przedziałem nieograniczonym**.
+
+Do zapisu takiego biegu bez końca używamy dwóch symboli:
+- $+\infty$ (**plus nieskończoność**) – gdy przedział ciągnie się bez końca w **prawo**,
+- $-\infty$ (**minus nieskończoność**) – gdy przedział ciągnie się bez końca w **lewo**.
+
+```callout
+kind: uwaga
+title: Dlaczego przy nieskończoności ZAWSZE stawiamy nawias okrągły?
+text: 'Symbol $+\infty$ (oraz $-\infty$) **nie jest liczbą** stojącą gdzieś na końcu osi liczbowej. Oznacza jedynie, że idziemy w danym kierunku bez końca i nigdy nie trafimy na największą ani najmniejszą liczbę. Skoro nieskończoność nie jest liczbą, nie można jej włączyć do przedziału. Zapis $\langle 2; +\infty \rangle$ jest błędem – poprawnie piszemy zawsze $\langle 2; +\infty)$ oraz $(-\infty; 5\rangle$.'
+```
+
+Przetestuj teraz oba rodzaje krańców oraz przedziały nieograniczone na interaktywnej osi.
 
 ```scene
 model: matematyka/przedzialy
@@ -89,37 +138,6 @@ parts:
     text: 'Przeciągnij go: napis pokazuje, czy $x \in$ przedziału, czy $x \notin$.'
 ```
 
-W matematyce tę jedną różnicę – czy granica (czyli **kraniec przedziału**) należy do zbioru, czy nie – pokazujemy na dwa sposoby: kształtem **nawiasu** oraz **kółkiem na osi liczbowej**.
-
-- **Kraniec otwarty** (liczba graniczna **nie należy** do przedziału):
-  - nawias okrągły `(` lub `)`,
-  - na osi liczbowej **kółko puste** (niezamalowane w środku),
-  - znak nierówności ostry: $<$ albo $>$.
-- **Kraniec domknięty** (liczba graniczna **należy** do przedziału):
-  - nawias ostry $\langle$ lub $\rangle$ (w części książek i kalkulatorów spotkasz też kwadratowy `[` lub `]`),
-  - na osi liczbowej **kółko pełne** (zamalowane),
-  - znak nierówności nieostry: $\le$ albo $\ge$.
-
-```callout
-kind: zapamietaj
-title: Proste skojarzenie z kształtami
-text: 'Nawias **ostry** $\langle \ \rangle$ ma ostre krawędzie, jakby „łapał i trzymał” liczbę w środku – dlatego kraniec **należy** (kółko pełne, $\le$ lub $\ge$). Nawias **okrągły** $( \ )$ jest śliski, więc liczba ześlizguje się na zewnątrz – kraniec **nie należy** (kółko puste, $<$ lub $>$).'
-```
-
-### Co z przedziałami bez końca? Tajemnica znaku nieskończoności
-
-Nie każdy warunek ma obie granice. Zdanie „temperatura jest co najmniej równa $-3^\circ\text{C}$” zapisujemy nierównością $x \ge -3$. Na osi liczbowej zaznaczamy pełne kółko w punkcie $-3$ i zamalowujemy całą półprostą biegnącą w prawo bez żadnego końca.
-
-Do zapisu takiego „biegu bez końca” używamy symboli:
-- $+\infty$ (**plus nieskończoność**) – gdy przedział ucieka bez końca w **prawo**,
-- $-\infty$ (**minus nieskończoność**) – gdy przedział ucieka bez końca w **lewo**.
-
-```callout
-kind: uwaga
-title: Dlaczego przy nieskończoności ZAWSZE stawiamy nawias okrągły?
-text: 'Symbol $+\infty$ (oraz $-\infty$) **nie jest liczbą** stojącą gdzieś na końcu osi liczbowej. Oznacza jedynie, że idziemy w danym kierunku bez końca i nigdy nie trafimy na największą (lub najmniejszą) liczbę. Skoro nieskończoność nie jest liczbą, to nie da się jej „włączyć” do przedziału. Zapis $\langle 2; +\infty \rangle$ jest błędem – poprawnie piszemy zawsze $\langle 2; +\infty)$ oraz $(-\infty; 5\rangle$.'
-```
-
 ## Przegląd wszystkich rodzajów przedziałów
 
 W poniższej tabeli znajdziesz kompletny słownik przedziałów. Zwróć uwagę na żelazną zasadę zapisu: **po lewej stronie średnika zawsze stoi liczba mniejsza, a po prawej – większa** (dokładnie w takiej kolejności, w jakiej leżą one na osi liczbowej od lewej do prawej!).
@@ -145,11 +163,13 @@ text: 'Jeśli widzisz nierówność $5 > x$, nie wpisuj odruchowo $(5; +\infty)$
 
 ## Czytanie nierówności podwójnych i liczenie liczb całkowitych
 
-Nierówność podwójna, na przykład $-2 < x \le 5$, to skrót od dwóch warunków spełnionych jednocześnie: „$x$ jest większe od $-2$ **i** zarazem mniejsze lub równe $5$”. Zapisujemy ją błyskawicznie jako:
+**Nierówność podwójna**, na przykład $-2 < x \le 5$, to skrót od dwóch warunków spełnionych jednocześnie: „$x$ jest większe od $-2$ **i** zarazem mniejsze lub równe $5$”. Używając symbolu $\in$ („należy do”), zapisujemy ją zwięźle jako:
 
 $$
 x \in (-2; 5\rangle
 $$
+
+W zadaniach bardzo często pada pytanie o **liczby całkowite** ($\mathbb{Z}$, czyli liczby bez części ułamkowej: dodatnie, ujemne oraz zero, np. $-2, -1, 0, 1, 2$) należące do danego przedziału. Zwróć uwagę na różnicę: przedział zawiera nieskończenie wiele liczb rzeczywistych (z ułamkami i pierwiastkami), ale między dwiema granicami mieści się tylko skończona liczba liczb całkowitych!
 
 ```scene
 model: matematyka/przedzialy
@@ -288,14 +308,14 @@ parts:
         op: 'Wypisujemy liczby całkowite od $-2$ do $3$'
         why: 'Lewy kraniec ($\approx -2{,}24$) leży między $-3$ a $-2$, więc pierwsza liczba całkowita na prawo od niego to $-2$. Prawy kraniec ($\approx 3{,}16$) leży między $3$ a $4$, więc ostatnia liczba całkowita przed nim to $3$. Żaden kraniec nie jest liczbą całkowitą, więc rodzaj nawiasów nie zmienia listy.'
     final: 'x \in \{-2,\ -1,\ 0,\ 1,\ 2,\ 3\}'
-result: 'Do przedziału $(-\sqrt{5}; \sqrt{10}\rangle$ należy **$6$ liczb całkowitych**: **$-2, -1, 0, 1, 2, 3$**. Rodzaj nawiasów nie wpłynął na wynik, ponieważ oba krańce są niewymierne.'
+result: 'Do przedziału $(-\sqrt{5}; \sqrt{10}\rangle$ należy **$6$ liczb całkowitych**: **$-2, -1, 0, 1, 2, 3$**. Rodzaj nawiasów nie wpłynął na wynik, ponieważ oba krańce są liczbami niewymiernymi (nie da się ich zapisać jako ułamek zwykły, więc nie są całkowite).'
 ```
 
 ```reveal
 title: 'Zadanie 2: Czy przedział otwarty ma największą liczbę?'
 prompt: 'Jaka jest największa liczba **rzeczywista** należąca do przedziału $\langle 0; 5)$? Zastanów się dobrze, zanim odpowiesz!'
 hint: 'Jeśli pomyślisz o $4{,}99$, to co powiesz na $4{,}999$ albo $4{,}9999$?'
-answer: '**Taka liczba nie istnieje!** Największą liczbą *całkowitą* w tym przedziale jest $4$, ale wśród wszystkich liczb rzeczywistych do każdej propozycji mniejszej od $5$ (np. $4{,}9999$) można dopisać kolejną dziewiątkę (lub wziąć średnią tej liczby i piątki) i dostać liczbę jeszcze bliżej $5$, która wciąż należy do przedziału. Właśnie dlatego przedział otwarty z prawej strony nie ma elementu największego.'
+answer: '**Taka liczba nie istnieje!** Największą liczbą *całkowitą* w tym przedziale jest $4$. Wśród liczb rzeczywistych do każdej propozycji mniejszej od $5$ (np. $4{,}9999$) można jednak dopisać kolejną dziewiątkę. Otrzymujemy liczbę bliżej $5$, która wciąż należy do przedziału. Dlatego przedział otwarty z prawej strony nie ma największej liczby.'
 ```
 
 ## Sprawdź się

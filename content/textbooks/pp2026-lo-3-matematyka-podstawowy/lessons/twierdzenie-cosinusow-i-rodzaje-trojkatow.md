@@ -11,16 +11,28 @@ goals:
 keywords: [twierdzenie cosinusów, twierdzenie odwrotne do twierdzenia Pitagorasa, trójkąt ostrokątny, trójkąt prostokątny, trójkąt rozwartokątny, najdłuższy bok, największy kąt]
 ---
 
-## Trzy sznurki
+## Trzy sznurki i pomiary bez wchodzenia na przeszkodę
 
-Starożytni mierniczowie wyznaczali kąt prosty sznurem z węzłami: trójkąt o bokach $3$, $4$ i $5$ ma kąt prosty. A gdyby trzeci bok miał $6$ zamiast $5$? Albo $4$? Wtedy kąt naprzeciw niego nie jest prosty – ale jaki jest: większy czy mniejszy od $90^\circ$?
+Starożytni mierniczowie wyznaczali kąt prosty sznurem z węzłami: trójkąt o bokach $3$, $4$ i $5$ ma kąt prosty. Dziś z podobnych obliczeń korzystają budowlańcy sprawdzający prostopadłość ścian, geodeci wyznaczający szerokość jeziora z jednego brzegu oraz programiści robotów i nawigacji.
 
-Na tej lekcji odpowiesz na to pytanie dla każdego trójkąta, znając tylko długości boków. Pomoże w tym twierdzenie cosinusów – „Pitagoras dla każdego trójkąta”.
+A co, jeśli trzeci bok ma długość $6$ albo $4$ zamiast $5$? Wtedy kąt naprzeciw niego nie jest prosty – może być ostry albo rozwarty. Na tej lekcji poznasz **twierdzenie cosinusów**, które działa jak twierdzenie Pitagorasa dla każdego trójkąta, pozwala policzyć dowolny bok lub kąt oraz rozpoznać rodzaj trójkąta z samych długości boków.
 
-```callout
-kind: wskazowka
-title: Na czym się opieramy
-text: 'Potrzebny będzie cosinus kątów od $0^\circ$ do $180^\circ$ – w szczególności to, że cosinus kąta rozwartego jest ujemny. Przypomnisz to sobie w lekcji [Sinus, cosinus i tangens dla kątów od 0° do 180°](/lekcja/pp2026-lo-3-matematyka-podstawowy/trygonometria-kata-rozwartego).'
+```recap
+title: Zanim zaczniesz – przypomnij sobie cosinus, Pitagorasa i kwadrat różnicy
+prompt: Wybierz kartę, aby odświeżyć wiadomości potrzebne do wyprowadzenia i stosowania twierdzenia cosinusów.
+tabs:
+  - label: Cosinus kątów 0°–180°
+    text: 'Dla kąta ostrego $\cos\gamma > 0$, dla kąta prostego $\cos 90^\circ = 0$, a dla kąta rozwartego $\cos\gamma < 0$. Wartość cosinusa jednoznacznie wskazuje rodzaj kąta.'
+    link: /lekcja/pp2026-lo-3-matematyka-podstawowy/trygonometria-kata-rozwartego
+    linkLabel: Wróć do trygonometrii kąta rozwartego
+  - label: Twierdzenie Pitagorasa
+    text: 'W trójkącie prostokątnym kwadrat długości przeciwprostokątnej jest równy sumie kwadratów długości przyprostokątnych: $a^2 + b^2 = c^2$.'
+    link: /lekcja/pp2026-sp-8-matematyka/pitagoras-skad-ten-wzor
+    linkLabel: Wróć do twierdzenia Pitagorasa
+  - label: Wzory skróconego mnożenia
+    text: 'W wyprowadzeniu skorzystamy z kwadratu różnicy: $(b - x)^2 = b^2 - 2bx + x^2$.'
+    link: /lekcja/pp2026-lo-1-matematyka-podstawowy/t-ii-4
+    linkLabel: Wróć do wzorów skróconego mnożenia
 ```
 
 ## Większy kąt – dłuższy bok
@@ -36,7 +48,7 @@ steps:
   - text: 'Na boku $CB$ zaznacz punkt $D$ tak, żeby $|CD| = |CA|$. Punkt $D$ leży między $C$ i $B$, bo $|CA| < |CB|$.'
   - text: 'Trójkąt $ACD$ jest równoramienny, więc kąty przy podstawie $AD$ są równe: $\sphericalangle CAD = \sphericalangle CDA$.'
   - text: 'Kąt $CAB$ jest większy od kąta $CAD$, bo półprosta $AD$ leży wewnątrz kąta $CAB$.'
-  - text: 'Kąt $CDA$ to kąt zewnętrzny trójkąta $ABD$ przy wierzchołku $D$. Jest równy sumie dwóch kątów tego trójkąta niesąsiednich z nim, więc jest większy od kąta przy $B$.'
+  - text: 'Kąt $CDA$ to **kąt zewnętrzny** trójkąta $ABD$ przy wierzchołku $D$ (czyli kąt przyległy do kąta wewnętrznego $ADB$, utworzony przez przedłużenie boku). Jest równy sumie dwóch pozostałych kątów wewnętrznych tego trójkąta, więc jest większy od kąta przy $B$.'
   - title: Wniosek
     text: '$\sphericalangle CAB > \sphericalangle CAD = \sphericalangle CDA > \sphericalangle ABC$. Kąt naprzeciw dłuższego boku jest większy. Stąd także odwrotnie: naprzeciw większego kąta leży dłuższy bok – gdyby leżał tam bok krótszy albo równy, kąt byłby mniejszy albo równy.'
 done: Rozumiem
@@ -52,7 +64,24 @@ Stąd ważny wniosek. Trójkąt może mieć najwyżej jeden kąt prosty albo roz
 
 ## Twierdzenie cosinusów
 
-Wróć do zawiasu. Boki $a$ i $b$ mają stałą długość, a kąt $\gamma$ między nimi się zmienia. Jak policzyć trzeci bok $c$?
+Wróć do zawiasu z dwoma ramionami o stałych długościach $a$ i $b$ oraz kątem $\gamma$ między nimi. Gdy $\gamma = 90^\circ$, długość trzeciego boku $c$ daje **twierdzenie Pitagorasa**: $c^2 = a^2 + b^2$. Gdy przymykasz zawias (kąt ostry, $\cos\gamma > 0$), bok $c$ maleje, więc od $a^2 + b^2$ odejmujemy dodatnią poprawkę $2ab\cos\gamma$. Gdy rozchylasz zawias szerzej niż $90^\circ$ (kąt rozwarty, $\cos\gamma < 0$), minus przed ujemnym cosinusem daje plus i $c^2$ staje się większe niż $a^2 + b^2$.
+
+Tę wspólną regułę nazywamy **twierdzeniem cosinusów** – uogólnieniem twierdzenia Pitagorasa na dowolny trójkąt (ostro-, prosto- i rozwartokątny).
+
+```callout
+kind: definicja
+title: Twierdzenie cosinusów
+text: |
+  W trójkącie o bokach $a$, $b$, $c$, w którym $\gamma$ jest kątem między bokami $a$ i $b$ (czyli kątem naprzeciw boku $c$):
+
+  $$
+  c^2 = a^2 + b^2 - 2ab\cos\gamma
+  $$
+
+  Dla $\gamma = 90^\circ$ jest $\cos\gamma = 0$ i wzór staje się twierdzeniem Pitagorasa.
+```
+
+Przetestuj tę poprawkę na żywo w scenie poniżej, obracając ramię zawiasu, a następnie sprawdź krótkie wyprowadzenie z wysokością.
 
 ```scene
 model: matematyka/trojkat-sinusow-i-cosinusow
@@ -108,19 +137,6 @@ parts:
     text: 'O tyle $c^2$ różni się od $a^2 + b^2$. Ujemna dla kąta ostrego, dodatnia dla rozwartego.'
 ```
 
-```callout
-kind: definicja
-title: Twierdzenie cosinusów
-text: |
-  W trójkącie o bokach $a$, $b$, $c$, w którym $\gamma$ jest kątem między bokami $a$ i $b$ (czyli kątem naprzeciw boku $c$):
-
-  $$
-  c^2 = a^2 + b^2 - 2ab\cos\gamma
-  $$
-
-  Dla $\gamma = 90^\circ$ jest $\cos\gamma = 0$ i wzór staje się twierdzeniem Pitagorasa.
-```
-
 ```derivation
 title: Skąd wzór – rachunek z wysokością
 intro: 'Wysokość $h$ opuszczona z wierzchołka $B$ dzieli trójkąt na dwa trójkąty prostokątne. Przy kącie ostrym $\gamma$ spodek wysokości odcina na boku $b$ odcinek $x = a\cos\gamma$, a reszta boku to $b - x$.'
@@ -152,13 +168,28 @@ result: 'Bok $13$ leży naprzeciw kąta rozwartego – i rzeczywiście jest najd
 
 ## Rodzaj trójkąta z długości boków
 
-Przekształć twierdzenie cosinusów tak, żeby wyznaczyć cosinus kąta:
+Ze względu na kąty wyróżniamy trzy rodzaje trójkątów: **trójkąt ostrokątny** (wszystkie trzy kąty są mniejsze niż $90^\circ$), **trójkąt prostokątny** (ma jeden kąt równy $90^\circ$) oraz **trójkąt rozwartokątny** (ma jeden kąt większy niż $90^\circ$). Pamiętaj też o **nierówności trójkąta**: z trzech odcinków w ogóle da się zbudować trójkąt tylko wtedy, gdy suma dwóch krótszych jest większa od najdłuższego ($a + b > c$).
+
+Przekształć teraz twierdzenie cosinusów tak, żeby wyznaczyć cosinus największego kąta $\gamma$ (leżącego naprzeciw najdłuższego boku $c$):
 
 $$
 \cos\gamma = \frac{a^2 + b^2 - c^2}{2ab}
 $$
 
-Mianownik $2ab$ jest dodatni. Znak cosinusa zależy więc tylko od licznika $a^2 + b^2 - c^2$. A znak cosinusa mówi, jaki jest kąt: dodatni – ostry, zero – prosty, ujemny – rozwarty.
+Mianownik $2ab$ jest zawsze dodatni, więc znak cosinusa zależy wyłącznie od licznika $a^2 + b^2 - c^2$. Gdy $a^2 + b^2 = c^2$, dostajemy $\cos\gamma = 0$, czyli $\gamma = 90^\circ$ – to właśnie **twierdzenie odwrotne do twierdzenia Pitagorasa** (jeśli suma kwadratów dwóch boków równa się kwadratowi trzeciego, trójkąt jest prostokątny).
+
+```callout
+kind: zapamietaj
+title: Rodzaj trójkąta z długości boków
+text: |
+  Niech $c$ będzie **najdłuższym** bokiem trójkąta o bokach $a$, $b$, $c$ (spełniających $a + b > c$).
+
+  - $c^2 < a^2 + b^2$ – trójkąt **ostrokątny** ($\cos\gamma > 0$),
+  - $c^2 = a^2 + b^2$ – trójkąt **prostokątny** ($\cos\gamma = 0$, twierdzenie odwrotne do twierdzenia Pitagorasa),
+  - $c^2 > a^2 + b^2$ – trójkąt **rozwartokątny** ($\cos\gamma < 0$).
+```
+
+Dlaczego wystarczy sprawdzić tylko ten jeden kąt? Kąty naprzeciw krótszych boków są mniejsze od kąta naprzeciw najdłuższego. Jeśli największy kąt jest ostry, to dwa pozostałe też są ostre. Sprawdź to na różnych trójkach boków w scenie poniżej.
 
 ```scene
 model: matematyka/pitagoras-ukladanka
@@ -203,19 +234,6 @@ parts:
     name: Rachunek
     text: 'Suma kwadratów dwóch krótszych boków porównana z kwadratem najdłuższego.'
 ```
-
-```callout
-kind: zapamietaj
-title: Rodzaj trójkąta z długości boków
-text: |
-  Niech $c$ będzie **najdłuższym** bokiem trójkąta o bokach $a$, $b$, $c$.
-
-  - $c^2 < a^2 + b^2$ – trójkąt **ostrokątny**,
-  - $c^2 = a^2 + b^2$ – trójkąt **prostokątny** (twierdzenie odwrotne do twierdzenia Pitagorasa),
-  - $c^2 > a^2 + b^2$ – trójkąt **rozwartokątny**.
-```
-
-Dlaczego wystarczy jeden kąt? Kąty naprzeciw krótszych boków są mniejsze od kąta naprzeciw najdłuższego. Jeśli ten największy jest ostry, to pozostałe też.
 
 ```derivation
 title: Przykład 2 – rodzaj trójkąta i jego największy kąt

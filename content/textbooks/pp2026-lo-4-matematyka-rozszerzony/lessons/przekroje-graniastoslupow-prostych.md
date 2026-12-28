@@ -13,9 +13,11 @@ keywords: [przekrój graniastosłupa, graniastosłup prosty, sześcian, równole
 
 ## Co zobaczysz, gdy jednym prostym cięciem przetniesz szklany sześcian?
 
-Wyobraź sobie idealnie przejrzystą kostkę lodu w kształcie sześcianu oraz pojedyncze, absolutnie płaskie cięcie wiązką lasera – bez żadnego wyginania płaszczyzny cięcia. Jaki kształt może mieć płaska powierzchnia rozcięcia? Gdy potniesz sześcian równolegle do podstawy, dostaniesz kwadrat. Gdy przetniesz go wzdłuż dwóch przeciwległych krawędzi bocznych – dostaniesz prostokąt. Ale jeśli pochylisz płaszczyznę cięcia ukośnie przez trzy wierzchołki albo przez środki krawędzi, oczom ukaże się trójkąt równoboczny, trapez równoramienny, romb, a nawet sześciokąt foremny!
+Płaskie cięcia brył spotkasz w tomografii komputerowej, architekturze, programach CAD do projektowania części maszyn oraz w zadaniach maturalnych ze stereometrii. Wyobraź sobie przejrzystą kostkę lodu w kształcie sześcianu i jedno idealnie płaskie cięcie wiązką lasera. W zależności od ustawienia cięcia powierzchnia rozcięcia może być kwadratem, prostokątem, trójkątem równobocznym, trapezem równoramiennym, rombem, a nawet sześciokątem foremnym.
 
-Dlaczego przekroje w stereometrii sprawiają trudność, gdy próbujemy je po prostu „zgadnąć” z płaskiego rysunku? Ponieważ rzut bryły na kartkę zniekształca kąty i długości: kąt prosty wygląda jak ostry albo rozwarty, a dwie proste mijające się w przestrzeni (skośne) mogą się na kartce pozornie przecinać. Zamiast ufać złudzeniu optycznemu, w stereometrii opieramy się na **dwóch prostych prawach geometrii przestrzeni**, które bezbłędnie wyznaczają boki przekroju, oraz na **wyjmowaniu z bryły pojedynczych trójkątów prostokątnych**, w których twierdzenie Pitagorasa i trygonometria dają dokładne długości i pola.
+Zwykły szkic przestrzenny łatwo jednak wprowadza w błąd. Rzut bryły na kartkę zniekształca kąty i długości, a dwie **proste skośne** (czyli takie, które nie leżą w jednej płaszczyźnie: nie są ani równoległe, ani się nie przecinają) mogą na rysunku pozornie się krzyżować.
+
+Na tej lekcji poznasz **dwa proste prawa geometrii przestrzeni**, które bezbłędnie wyznaczają kształt przekroju w każdym **graniastosłupie prostym** (o krawędziach bocznych prostopadłych do podstaw) i **prawidłowym** (mającym dodatkowo wielokąt foremny w podstawie). Zobaczysz też, jak wyjmować z bryły pojedyncze trójkąty prostokątne, aby pewnie liczyć boki, kąty i pola.
 
 ```recap
 title: Zanim zaczniesz – przypomnij sobie kąty w graniastosłupach i wzory na pola
@@ -45,25 +47,27 @@ Zanim rozetniemy pierwszy graniastosłup, zdefiniujmy precyzyjnie obiekt, który
 kind: definicja
 title: Przekrój wielościanu płaszczyzną
 text: |
-  **Przekrojem wielościanu** płaszczyzną $\pi$ nazywamy figurę płaską będącą częścią wspólną tego wielościanu i płaszczyzny $\pi$ (dla wielościanu wypukłego i płaszczyzny przecinającej jego wnętrze jest to zawsze wielokąt wypukły).
+  **Płaszczyzną tnącą** $\pi$ nazywamy płaszczyznę, wzdłuż której wykonujemy płaskie cięcie bryły. **Przekrojem wielościanu** płaszczyzną $\pi$ nazywamy figurę płaską będącą częścią wspólną tego wielościanu i płaszczyzny $\pi$. Dla wielościanu wypukłego (bez wklęsłych wcięć) i płaszczyzny przecinającej jego wnętrze przekrój jest zawsze wielokątem wypukłym.
 
-  Każdy bok wielokąta przekroju jest odcinkiem wspólnym płaszczyzny $\pi$ i jednej ze ścian wielościanu (nazywamy go **śladem** płaszczyzny przekroju na tej ścianie).
+  Każdy bok wielokąta przekroju to odcinek wspólny płaszczyzny $\pi$ i jednej ze ścian wielościanu. Nazywamy go **śladem przekroju** na tej ścianie.
 ```
 
 Skąd wiadomo, które punkty wolno połączyć bokiem przekroju, a jak znaleźć brakujące wierzchołki na kolejnych ścianach? Wystarczą dwie żelazne reguły:
 
-1. **Zasada punktów na jednej ścianie:** Dwa punkty należące do płaszczyzny przekroju wolno połączyć odcinkiem będącym **bokiem** (lub fragmentem boku) przekroju wyłącznie wtedy, gdy oba te punkty leżą na **tej samej ścianie** graniastosłupa. Jeśli połączysz dwa punkty z różnych ścian (np. przeciwległe wierzchołki $A$ i $C'$ sześcianu), otrzymany odcinek przechodzi przez **wnętrze** bryły – jest przekątną przekroju, a nie jego bokiem!
-2. **Zasada równoległości śladów:** Jeżeli płaszczyzna przekroju $\pi$ przecina dwie **ściany równoległe** graniastosłupa wzdłuż **odcinków** (tworząc na obu tych ścianach boki przekroju, np. na dolnej i górnej podstawie albo na parze przeciwległych ścian bocznych prostopadłościanu), to boki przekroju leżące w tych dwóch ścianach są zawsze **równoległe**! Dlaczego? Gdyby te dwa odcinki leżały na prostych nierównoległych, to proste te – leżąc w jednej płaszczyźnie przekroju $\pi$ – musiałyby się gdzieś przeciąć. Punkt przecięcia należałby jednak jednocześnie do obu płaszczyzn zawierających te równoległe ściany, co jest niemożliwe!
+1. **Zasada punktów współpłaszczyznowych (na jednej ścianie):** Dwa punkty należące do płaszczyzny przekroju wolno połączyć odcinkiem będącym **bokiem** przekroju tylko wtedy, gdy oba leżą na **tej samej ścianie** graniastosłupa. Odcinek łączący punkty z różnych ścian (np. wierzchołki $A$ i $C'$ sześcianu) biegnie przez **wnętrze** bryły – jest przekątną przekroju, a nie jego bokiem.
+2. **Zasada równoległości śladów:** Jeżeli płaszczyzna przekroju $\pi$ przecina dwie **ściany równoległe** graniastosłupa wzdłuż odcinków (np. dolną i górną podstawę albo przeciwległe ściany boczne), to oba te ślady są zawsze **równoległe**. Gdyby leżały na prostych nierównoległych, proste te przecięłyby się wewnątrz płaszczyzny $\pi$. Punkt przecięcia należałby wtedy jednocześnie do dwóch równoległych ścian, co jest niemożliwe.
 
 ```callout
 kind: zapamietaj
 title: Jak rozpoznać kąt nachylenia płaszczyzny przekroju do płaszczyzny podstawy?
 text: |
-  Jeśli płaszczyzna przekroju $\pi$ przecina płaszczyznę podstawy wzdłuż krawędzi $k$ (wspólnej prostej obu płaszczyzn), to **kąt nachylenia płaszczyzny przekroju do podstawy** jest kątem ostrym lub prostym (nie większym niż $90^\circ$) między dwoma odcinkami poprowadzonymi z tego samego punktu $S$ na krawędzi $k$ w stronę bryły:
+  **Kąt dwuścienny** to kąt między dwiema półpłaszczyznami wychodzącymi ze wspólnej krawędzi (jak kąt rozwarcia między otwartymi kartkami książki).
+
+  Jeśli płaszczyzna przekroju $\pi$ przecina płaszczyznę podstawy wzdłuż krawędzi $k$, to **kąt nachylenia płaszczyzny przekroju do podstawy** jest kątem ostrym lub prostym (nie większym niż $90^\circ$) między dwoma odcinkami poprowadzonymi z tego samego punktu $S$ na krawędzi $k$ w stronę bryły:
   - pierwszym odcinkiem leżącym w płaszczyźnie podstawy i **prostopadłym** do $k$,
   - drugim odcinkiem leżącym w płaszczyźnie przekroju i również **prostopadłym** do $k$.
 
-  Nigdy nie wybieraj przypadkowej krawędzi ukośnej – oba ramiona kąta dwuściennego muszą być prostopadłe do krawędzi przecięcia $k$ i tworzyć ze sobą kąt z przedziału $(0^\circ, 90^\circ\rangle$!
+  Nigdy nie wybieraj przypadkowej krawędzi ukośnej – oba ramiona kąta dwuściennego muszą być prostopadłe do krawędzi przecięcia $k$!
 ```
 
 Sprawdź swoją wyobraźnię przestrzenną na czterech najsłynniejszych przekrojach sześcianu $ABCDA'B'C'D'$ o krawędzi $a$ (gdzie $ABCD$ jest dolną podstawą, a $A'B'C'D'$ górną podstawą dokładnie nad nią).
@@ -136,6 +140,16 @@ parts:
 
 ## Przekroje prostokątne – uzasadnianie kąta prostego i rola kąta dwuściennego
 
+Najczęstszy typ zadań z graniastosłupów czworokątnych dotyczy płaszczyzny przechodzącej przez krawędź dolnej podstawy ($AB$) i przeciwległą krawędź górnej podstawy ($C'D'$). Wielu uczniów pisze bez dowodu: „przekrój $ABC'D'$ jest prostokątem”. Dlaczego jest to naprawdę prostokąt, a nie tylko równoległobok?
+
+W graniastosłupie prawidłowym czworokątnym $ABCDA'B'C'D'$ krawędzie $AB$ i $C'D'$ są równoległe i równej długości, więc czworokąt $ABC'D'$ jest równoległobokiem. Wystarczy zatem wykazać jeden kąt prosty. Spójrz na krawędź $AB$:
+- w kwadratowej podstawie $ABCD$ krawędź $AB$ jest prostopadła do krawędzi $BC$,
+- ponieważ graniastosłup jest prosty, krawędź $AB$ jest też prostopadła do krawędzi bocznej $BB'$.
+
+Odcinek $AB$ jest prostopadły do dwóch przecinających się prostych ($BC$ i $BB'$) na ścianie bocznej $BCC'B'$. Z twierdzenia o prostej prostopadłej do płaszczyzny wynika, że $AB$ jest **prostopadły do całej tej ściany**, a więc także do leżącego na niej odcinka $BC'$.
+
+To właśnie dowodzi, że kąt $\angle ABC' = 90^\circ$ i przekrój $ABC'D'$ jest prostokątem. Ponadto oba odcinki $BC$ (w podstawie) i $BC'$ (w przekroju) są prostopadłe do wspólnej krawędzi $AB$. Zatem kąt $\angle C'BC$ jest dokładnie kątem nachylenia płaszczyzny przekroju do podstawy. Obejrzyj ten układ w interaktywnym modelu 3D.
+
 ```scene
 model: matematyka/przekroje-graniastoslupa-i-ostroslupa
 title: Przekrój ABC′D′ i kąt nachylenia
@@ -191,14 +205,6 @@ parts:
     text: 'Pole liczone z modelu, zapisane dokładnie.'
 ```
 
-Najczęstszy typ zadań z graniastosłupów czworokątnych polega na poprowadzeniu płaszczyzny przez krawędź dolnej podstawy (np. $AB$) i przeciwległą krawędź górnej podstawy ($C'D'$). Wielu uczniów pisze bez dowodu: „przekrój $ABC'D'$ jest prostokątem”. Dlaczego jest to naprawdę prostokąt, a nie tylko równoległobok?
-
-Spójrz na krawędź $AB$ w graniastosłupie prawidłowym czworokątnym $ABCDA'B'C'D'$ (ponieważ przeciwległe krawędzie podstaw $AB$ i $C'D'$ są równoległe i mają równą długość, czworokąt $ABC'D'$ jest równoległobokiem; wystarczy więc wykazać jeden kąt prosty):
-- w kwadratowej podstawie $ABCD$ krawędź $AB$ jest prostopadła do krawędzi $BC$,
-- ponieważ graniastosłup jest prosty, krawędź $AB$ jest też prostopadła do krawędzi bocznej $BB'$.
-
-Skoro odcinek $AB$ jest prostopadły do dwóch przecinających się prostych ($BC$ i $BB'$) na ścianie bocznej $BCC'B'$, to na mocy twierdzenia o prostej prostopadłej do płaszczyzny odcinek $AB$ jest **prostopadły do całej ściany bocznej** $BCC'B'$ – a więc także do przekątnej tej ściany, czyli do odcinka $BC'$! To właśnie dowodzi, że kąt $\angle ABC' = 90^\circ$ i równoległobok $ABC'D'$ jest prostokątem. Ponadto oba odcinki $BC$ (w podstawie) i $BC'$ (w przekroju) są prostopadłe do wspólnej krawędzi $AB$, więc kąt $\angle C'BC$ jest dokładnie kątem nachylenia płaszczyzny przekroju do podstawy!
-
 ```derivation
 title: 'Przykład 1: Przekrój prostokątny nachylony do podstawy'
 intro: 'Dany jest graniastosłup prawidłowy czworokątny $ABCDA''B''C''D''$ o krawędzi podstawy $a = 6\text{ cm}$. Płaszczyzna przekroju przechodzi przez krawędź dolnej podstawy $AB$ oraz przeciwległą krawędź górnej podstawy $C''D''$ i jest nachylona do płaszczyzny dolnej podstawy pod kątem $\alpha = 60^\circ$.'
@@ -231,6 +237,12 @@ result: 'Przekrój $ABC''D''$ jest prostokątem o bokach $6\text{ cm}$ oraz $12\
 ```
 
 ## Przekrój będący trapezem równoramiennym i obliczanie kąta z kalkulatorem
+
+Zobaczmy teraz, jak zasada równoległości śladów domyka przekrój w sześcianie. Dane są trzy punkty: końce przekątnej dolnej podstawy $B$ i $D$ oraz środek $M$ krawędzi górnej podstawy $B'C'$. Punkty $B$ i $D$ łączymy na dolnej podstawie, a $B$ z $M$ – na ścianie bocznej $BCC'B'$. Jak jednak poprowadzić ślad na górnej podstawie?
+
+Górna podstawa $A'B'C'D'$ jest **równoległa** do dolnej podstawy $ABCD$, na której leży ślad $BD$. Z zasady równoległości śladów odcinek na górnej podstawie wychodzi z punktu $M$ i jest **równoległy do $BD$** (a więc też do $B'D'$). W trójkącie $\triangle B'C'D'$ taki odcinek jest linią środkową – trafia dokładnie w środek $N$ krawędzi $C'D'$ i ma długość równą **połowie** przekątnej $B'D'$.
+
+Na koniec łączymy punkty $D$ i $N$, które leżą na tej samej ścianie bocznej $DCC'D'$. Otrzymujemy pełny przekrój: czworokąt $BMND$, który okazuje się trapezem równoramiennym. Prześledź etapy tej konstrukcji w scenie 3D.
 
 ```scene
 model: matematyka/przekroje-graniastoslupa-i-ostroslupa
@@ -279,10 +291,6 @@ parts:
     name: Rodzaj i pole
     text: 'Figura rozpoznana z modelu, pole zapisane dokładnie.'
 ```
-
-Zobaczmy teraz, jak zasada równoległości śladów automatycznie domyka przekrój w sześcianie, gdy podano przekątną dolnej podstawy $BD$ oraz jeden punkt na górnej podstawie – środek $M$ krawędzi $B'C'$ (czyli trzy niewspółliniowe punkty $B$, $D$ i $M$).
-
-Skoro płaszczyzna przekroju tnie dolną podstawę wzdłuż odcinka $BD$, a górna podstawa $A'B'C'D'$ jest **równoległa** do dolnej podstawy $ABCD$, to ślad na górnej podstawie musi wychodzić z punktu $M$ i być **równoległy do $BD$** (a tym samym równoległy do przekątnej górnej podstawy $B'D'$). W trójkącie $\triangle B'C'D'$ odcinek poprowadzony ze środka $M$ boku $B'C'$ równolegle do boku $B'D'$ jest dokładnie odcinkiem łączącym środki dwóch boków trójkąta! Trafia więc dokładnie w środek $N$ krawędzi $C'D'$ i ma długość równą **połowie** przekątnej $B'D'$. Po połączeniu par współpłaszczyznowych punktów ($B$ z $M$ na ścianie $BCC'B'$ oraz $D$ z $N$ na ścianie $DCC'D'$) powstaje pełny przekrój: czworokąt $BMND$.
 
 ```derivation
 title: 'Przykład 2: Przekrój trapezowy sześcianu – pole i kąt ostry'
@@ -359,7 +367,17 @@ tabs:
 
 ## Przekroje graniastosłupa prawidłowego trójkątnego
 
-Gdy podstawą graniastosłupa prostego nie jest kwadrat, lecz **trójkąt równoboczny**, równie łatwo wskazujemy kąt nachylenia przekroju do podstawy – kluczem jest **symetria** trójkąta równobocznego i trójkąta równoramiennego!
+Gdy podstawą graniastosłupa prostego jest **trójkąt równoboczny**, kąt nachylenia przekroju do podstawy wskazujemy równie łatwo – kluczem jest **symetria** trójkąta równobocznego i trójkąta równoramiennego.
+
+Rozważ graniastosłup prawidłowy trójkątny $ABCA'B'C'$ o krawędzi podstawy $a = 10\text{ cm}$ oraz przekrój przez krawędź $AB$ i wierzchołek $C'$. Ponieważ krawędź boczna $CC'$ jest prostopadła do podstawy $ABC$, trójkąty $\triangle ACC'$ i $\triangle BCC'$ są prostokątne:
+- bok $AC'$ ma z twierdzenia Pitagorasa długość $\lvert AC' \rvert = \sqrt{a^2 + H^2}$,
+- bok $BC'$ ma identyczną długość $\lvert BC' \rvert = \sqrt{a^2 + H^2}$.
+
+Stąd $\lvert AC' \rvert = \lvert BC' \rvert$, czyli przekrój $\triangle ABC'$ jest **trójkątem równoramiennym** o podstawie $AB$. Oznaczmy przez $S$ środek krawędzi $AB$:
+- w podstawie (trójkącie równobocznym $\triangle ABC$) odcinek $CS$ jest wysokością, więc $CS \perp AB$,
+- w przekroju (trójkącie równoramiennym $\triangle ABC'$) odcinek $C'S$ jest wysokością na podstawę $AB$, więc $C'S \perp AB$.
+
+Oba odcinki spotykają się w punkcie $S$ i są prostopadłe do wspólnej krawędzi $AB$. Zatem kątem nachylenia przekroju do podstawy jest kąt ostry $\angle C'SC$ w trójkącie prostokątnym $\triangle C'CS$ (kąt prosty przy $C$). W poniższej scenie zobaczysz także **rzut prostokątny** przekroju na podstawę, czyli jego pionowy cień rzucony prostopadle w dół na płaszczyznę podstawy.
 
 ```scene
 model: matematyka/przekroje-graniastoslupa-i-ostroslupa
@@ -412,17 +430,6 @@ parts:
     name: Obliczenia
     text: 'Pole przekroju, kąt nachylenia do podstawy i pole rzutu.'
 ```
-
-Rozważ graniastosłup prawidłowy trójkątny $ABCA'B'C'$ o krawędzi podstawy $a = 10\text{ cm}$ i płaszczyznę przekroju przechodzącą przez krawędź dolnej podstawy $AB$ oraz górny wierzchołek $C'$. Jakim trójkątem jest przekrój $\triangle ABC'$? Ponieważ graniastosłup jest prosty, krawędź boczna $CC'$ jest prostopadła do podstawy $ABC$, więc kąty $\angle ACC'$ i $\angle BCC'$ są proste:
-- bok $AC'$ jest przeciwprostokątną w trójkącie prostokątnym $\triangle ACC'$, więc z twierdzenia Pitagorasa $\lvert AC' \rvert = \sqrt{a^2 + H^2}$,
-- bok $BC'$ jest przeciwprostokątną w trójkącie prostokątnym $\triangle BCC'$, więc z twierdzenia Pitagorasa $\lvert BC' \rvert = \sqrt{a^2 + H^2}$.
-
-Stąd $\lvert AC' \rvert = \lvert BC' \rvert$, czyli przekrój $\triangle ABC'$ jest **trójkątem równoramiennym** o podstawie $AB$. Teraz zastosuj naszą zasadę kąta dwuściennego dla wspólnej krawędzi $AB$:
-- oznaczmy przez $S$ środek krawędzi $AB$,
-- w podstawie (trójkącie równobocznym $\triangle ABC$) odcinek $CS$ jest wysokością, więc $CS \perp AB$,
-- w przekroju (trójkącie równoramiennym $\triangle ABC'$) odcinek $C'S$ jest wysokością opuszczoną na podstawę $AB$, więc $C'S \perp AB$!
-
-Oba odcinki $CS$ i $C'S$ spotykają się w tym samym środku $S$ i oba są prostopadłe do wspólnej krawędzi $AB$. Zatem kątem nachylenia płaszczyzny przekroju $ABC'$ do płaszczyzny podstawy jest dokładnie kąt ostry $\angle C'SC$ w trójkącie prostokątnym $\triangle C'CS$ (kąt prosty przy wierzchołku $C$, ponieważ krawędź boczna $CC'$ jest prostopadła do całej podstawy $ABC$)!
 
 ```derivation
 title: 'Przykład 3: Przekrój trójkątny graniastosłupa prawidłowego trójkątnego'
@@ -666,6 +673,6 @@ questions:
 
 - **Dwie zasady konstruowania przekroju:** bokiem przekroju wolno łączyć wyłącznie punkty leżące na **tej samej ścianie** bryły, a ślady płaszczyzny przekroju na dwóch **ścianach równoległych** (gdy są odcinkami) są zawsze **równoległe**.
 - **Dowód kształtu zamiast zgadywania:** aby uzasadnić, że przekrój jest prostokątem, pokaż prostopadłość jednej krawędzi do całej sąsiedniej ściany bocznej (np. $AB \perp BCC'B' \implies AB \perp BC'$); dla trapezu równoramiennego i rombu porównaj długości boków wyliczone z trójkątów prostokątnych na ścianach.
-- **Poprawny kąt nachylenia przekroju do podstawy:** zawsze szukaj punktu $S$ na wspólnej krawędzi $k$ przekroju i podstawy, z którego oba ramiona kąta (jedno w podstawie, drugie w przekroju) wychodzą pod kątem $90^\circ$ do krawędzi $k$ i tworzą kąt ostry lub prosty.
-- **Przejście z 3D na 2D:** nigdy nie zgaduj długości na przestrzennym szkicu – wyjmij pojedynczy trójkąt prostokątny (na ścianie bocznej albo wewnątrz bryły z krawędzią boczną $H$) i oblicz brakujące wymiary z twierdzenia Pitagorasa lub funkcji $\sin$, $\cos$, $\operatorname{tg}$.
-- **Kontrola za pomocą rzutu prostokątnego:** gdy płaszczyzna przekroju jest nachylona do podstawy pod kątem $\beta$, zachodzi pomocna równość kontrolna $P_{\text{rzutu}} = P_{\text{przekroju}} \cdot \cos\beta$ (dla przekroju nachylonego pod kątem ostrym $0^\circ < \beta < 90^\circ$ pole przekroju jest zawsze większe od pola jego rzutu na podstawę; dla przekroju równoległego do podstawy pola są równe).
+- **Poprawny kąt nachylenia przekroju do podstawy:** znajdź punkt $S$ na wspólnej krawędzi $k$ przekroju i podstawy. Oba ramiona kąta (jedno w podstawie, drugie w przekroju) muszą wychodzić z $S$ pod kątem $90^\circ$ do $k$.
+- **Przejście z 3D na 2D:** nie zgaduj długości z przestrzennego szkicu. Wyjmij pojedynczy trójkąt prostokątny (ze ściany lub wnętrza bryły) i oblicz wymiary z twierdzenia Pitagorasa albo funkcji $\sin$, $\cos$, $\operatorname{tg}$.
+- **Kontrola za pomocą rzutu prostokątnego:** gdy płaszczyzna przekroju jest nachylona do podstawy pod kątem $\beta$, zachodzi równość $P_{\text{rzutu}} = P_{\text{przekroju}} \cdot \cos\beta$. Dla kąta ostrego $0^\circ < \beta < 90^\circ$ pole przekroju jest zawsze większe od pola jego rzutu na podstawę.

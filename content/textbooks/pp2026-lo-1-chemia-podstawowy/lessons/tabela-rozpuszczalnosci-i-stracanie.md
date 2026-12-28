@@ -17,9 +17,40 @@ Wyobraź sobie dwie kolby stojące obok siebie na stole laboratoryjnym. Obie zaw
 
 Wystarczy przelać zawartość jednej kolby do drugiej, by w ułamku sekundy roztwór zamienił się w gęstą, intensywnie żółtą zawiesinę! Jeśli całość ostrożnie ogrzejemy, a potem powoli ostudzimy, w kolbie zacznie opadać zjawiskowy **„złoty deszcz”** – tysiące migoczących, złocistych płatków krystalicznego jodku ołowiu(II) ($\text{PbI}_2$).
 
-Tymczasem, gdy tak samo zmieszamy bezbarwne roztwory chlorku sodu ($\text{NaCl}$) i azotanu(V) potasu ($\text{KNO}_3$), nie wydarzy się absolutnie nic – ciecz pozostanie przezroczysta jak na początku. Skąd chemik wie jeszcze przed sięgnięciem po probówki, kiedy pojawi się kolorowy osad, a kiedy nie zajdzie żadna reakcja?
+Tymczasem, gdy tak samo zmieszamy bezbarwne roztwory chlorku sodu ($\text{NaCl}$) i azotanu(V) potasu ($\text{KNO}_3$), ciecz pozostaje idealnie przezroczysta. Umiejętność przewidywania, kiedy pojawi się osad, służy na co dzień w laboratoriach analizy wody, oczyszczalniach ścieków oraz w syntezie czystych związków chemicznych. Otwiera ona też drogę do kolejnych lekcji o doświadczeniach strąceniowych i obliczeniach stechiometrycznych.
+
+```recap
+title: 'Zanim zaczniesz – przypomnij sobie podstawy'
+prompt: 'Reakcje strąceniowe zachodzą między swobodnymi jonami w roztworach wodnych. Otwórz kartę, jeśli chcesz odświeżyć wcześniejsze pojęcia.'
+tabs:
+  - label: 'Dysocjacja soli i wodorotlenków'
+    text: 'Rozpuszczalne związki jonowe rozpadają się pod wpływem dipoli wody na swobodne kationy oraz aniony, przy zachowaniu bilansu atomów i ładunku.'
+    link: /lekcja/pp2026-lo-1-chemia-podstawowy/wiazanie-jonowe-i-dysocjacja-dipolowa
+    linkLabel: 'Wróć do lekcji o dysocjacji dipolowej'
+  - label: 'Wzory i nazwy soli'
+    text: 'Wzór soli składa się z symbolu kationu metalu (lub $\text{NH}_4^+$) oraz anionu reszty kwasowej, dobranych tak, aby suma ładunków wynosiła zero.'
+    link: /lekcja/pp2026-sp-8-chemia/sole-budowa-wzory-nazwy
+    linkLabel: 'Wróć do lekcji o budowie soli'
+```
 
 ## Co się dzieje w zlewce po zmieszaniu dwóch elektrolitów?
+
+W wodnych roztworach rozpuszczalnych soli nie ma całych kryształów – pływają w nich swobodne, uwodnione kationy i aniony. Gdy wlewasz jeden roztwór do drugiego, w jednym naczyniu spotykają się **cztery rodzaje jonów**, które zderzają się ze sobą ze wszystkich stron.
+
+O losie każdej nowej pary (kation z pierwszego roztworu + anion z drugiego) rozstrzyga równowaga dwóch sił:
+
+- **Wygrywają dipole wody:** jeśli przyciąganie między nową parą jonów jest zbyt słabe, by pokonać otoczki hydratacyjne, jony natychmiast się rozbiegają. Jeśli dotyczy to obu nowych par, w zlewce pozostaje klarowna mieszanina swobodnych jonów – **reakcja strąceniowa nie zachodzi**.
+- **Wygrywa sieć krystaliczna:** jeśli kation i anion przyciągają się tak mocno, że wypychają wodę spomiędzy siebie, natychmiast tworzą mikrokryształy trudno rozpuszczalnego ciała stałego. Takie wytrącone ciało stałe nazywamy **osadem** i oznaczamy w równaniach strzałką skierowaną w dół ($\downarrow$).
+
+Jony, które po zmieszaniu pozostają w wodzie w niezmienionej postaci i nie wchodzą w skład osadu, nazywamy **jonami widzami**. Z kolei to, która para jonów utworzy osad, pozwala szybko sprawdzić **tabela rozpuszczalności** – zestawienie wyników doświadczeń dla par kationów i anionów.
+
+```callout
+kind: definicja
+title: Reakcja strąceniowa
+text: '**Reakcja strąceniowa** to reakcja zachodząca w roztworze między jonami dwóch rozpuszczalnych elektrolitów, w wyniku której powstaje przynajmniej jeden produkt praktycznie nierozpuszczalny (lub trudno rozpuszczalny) w wodzie, wydzielający się w postaci osadu ($\downarrow$).'
+```
+
+Zobacz ten mechanizm na poziomie makroskopowym i jonowym w poniższym modelu:
 
 ```scene
 model: chemia/stracanie-osadow
@@ -70,19 +101,6 @@ parts:
     text: 'Na przekątnej – sole, które rozpuściliśmy (R). W ramkach – dwie nowe pary jonów; wystarczy jedna para N (lub T), żeby powstał osad.'
 ```
 
-Z poprzedniej lekcji wiesz, że w wodnych roztworach rozpuszczalnych soli nie ma całych kryształów – pływają tam swobodne, uwodnione kationy i aniony. Gdy wlewasz jeden roztwór do drugiego, w naczyniu nagle spotykają się **cztery rodzaje jonów**, które zderzają się ze sobą ze wszystkich stron.
-
-Zastanów się, co rozstrzyga o losie każdej nowej pary złożonej z kationu z pierwszego roztworu i anionu z drugiego:
-
-- **Wygrywają dipole wody:** jeśli oddziaływanie między nową parą jonów nie jest wystarczająco silne, by pokonać otoczki hydratacyjne, jony natychmiast się rozbiegają. Jeśli dotyczy to obu nowych par, w zlewce po prostu pływa mieszanina czterech jonów – **reakcja strąceniowa nie zachodzi**.
-- **Wygrywa sieć krystaliczna:** jeśli kation i anion przyciągają się tak mocno, że wypychają cząsteczki wody spomiędzy siebie, natychmiast łączą się w mikrokryształy nierozpuszczalnego związku. Z klarownej cieczy wypada ciało stałe – **osad** (oznaczany w równaniach strzałką skierowaną w dół: $\downarrow$).
-
-```callout
-kind: definicja
-title: Reakcja strąceniowa
-text: '**Reakcja strąceniowa** to reakcja zachodząca w roztworze między jonami dwóch rozpuszczalnych elektrolitów, w wyniku której powstaje przynajmniej jeden produkt praktycznie nierozpuszczalny (lub trudno rozpuszczalny) w wodzie, wydzielający się w postaci osadu ($\downarrow$).'
-```
-
 ## Jak czytać tabelę rozpuszczalności soli i wodorotlenków?
 
 Nie musisz zgadywać, która para jonów utworzy osad. Chemicy zebrali wyniki tysięcy doświadczeń w jednym niezwykle praktycznym narzędziu: **tabeli rozpuszczalności soli i wodorotlenków w wodzie** (w temperaturze pokojowej).
@@ -113,7 +131,7 @@ text: 'Na lekcji i na sprawdzianie masz dostęp do tablic chemicznych, ale czter
 
 ## Barwy jonów w roztworze i barwy charakterystycznych osadów
 
-Zanim przelejesz roztwory, spójrz na ich kolor! Większość jonów metali z grup 1. i 2. ($\text{Na}^+$, $\text{K}^+$, $\text{Ca}^{2+}$, $\text{Ba}^{2+}$) oraz prostych anionów ($\text{Cl}^-$, $\text{NO}_3^-$, $\text{SO}_4^{2-}$, $\text{CO}_3^{2-}$, $\text{OH}^-$) jest w wodzie **bezbarwna**. Zupełnie inaczej zachowują się jony wielu metali przejściowych – nadają roztworom intensywne, łatwe do rozpoznania barwy.
+Zanim przelejesz roztwory, spójrz na ich kolor! Większość jonów metali z grup 1. i 2. ($\text{Na}^+$, $\text{K}^+$, $\text{Ca}^{2+}$, $\text{Ba}^{2+}$) oraz prostych anionów ($\text{Cl}^-$, $\text{NO}_3^-$, $\text{SO}_4^{2-}$, $\text{CO}_3^{2-}$, $\text{OH}^-$) jest w wodzie **bezbarwna**. Zupełnie inaczej zachowują się jony wielu **metali przejściowych** (pierwiastków środkowej części układu okresowego, np. miedzi, żelaza, chromu czy manganu), które nadają roztworom intensywne, charakterystyczne barwy.
 
 ### Charakterystyczne barwy jonów w roztworze wodnym
 
@@ -146,7 +164,12 @@ text: 'Dwa bezbarwne roztwory mogą dać barwny osad – dokładnie tak dzieje s
 
 ## Trzy poziomy zapisu równania reakcji strąceniowej
 
-Chemik opisuje reakcję strąceniową na trzech poziomach – od zapisu całego równania aż po jego najczystszą esencję jonową. Zobacz, jak to działa na przykładzie zmieszania niebieskiego roztworu $\text{CuSO}_4$ z bezbarwnym roztworem $\text{NaOH}$:
+Chemik opisuje reakcję strąceniową na trzech stopniach szczegółowości:
+- **Równanie cząsteczkowe** pokazuje całe wzory związków przed i po reakcji (z oznaczeniem osadu strzałką $\downarrow$).
+- **Równanie jonowe pełne** rozpisuje na osobne jony wyłącznie substancje rozpuszczalne (R), zostawiając osad (N) w zapisie nierozpisanym.
+- **Równanie jonowe skrócone** powstaje po wykreśleniu jonów widzów z obu stron i pokazuje wyłącznie te jony, które faktycznie tworzą osad.
+
+Zobacz te trzy zapisy razem na przykładzie niebieskiego roztworu $\text{CuSO}_4$ i bezbarwnego roztworu $\text{NaOH}$:
 
 ```scene
 model: chemia/stracanie-osadow

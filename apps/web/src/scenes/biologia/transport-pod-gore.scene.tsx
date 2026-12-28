@@ -1,9 +1,9 @@
+import { Przeplyw } from "../kit/Przeplyw";
 import {
   plansza,
   model,
   szereg,
   kolo,
-  strzalka,
   prostokat,
   etykieta,
   blona,
@@ -39,7 +39,7 @@ export default model(0, 2, (droga, { bezAtp }) => {
           {linia(260, 143, 260, 226, linie, 2, "4 7")}
         </>
       ) : (
-        strzalka(260, pompa ? 256 : 105, 260, pompa ? 79 : 278, zielen, 6)
+        <Przeplyw key={droga} x={260} od={pompa ? 256 : 105} doY={pompa ? 79 : 278} kolor={zielen} grubosc={6} />
       )}
       {pompa && etykieta(397, 184, 137, bezAtp ? "brak ATP" : "ATP", bezAtp ? roz : zielen)}
     </>,

@@ -19,13 +19,13 @@ $$
 x^2 - 5x + 2 = 0
 $$
 
-Jego wyróżnik wynosi $\Delta = 17$ (ponieważ $(-5)^2 - 4 \cdot 1 \cdot 2$ daje $25 - 8$). Liczba $17$ nie jest kwadratem liczby całkowitej, więc pierwiastki równania $x^2 - 5x + 2 = 0$ mają niewygodny zapis z pierwiastkiem niewymiernym:
+Jego **wyróżnik $\Delta = b^2 - 4ac$** (liczba rozstrzygająca o liczbie rozwiązań równania kwadratowego) wynosi $\Delta = 17$, bo $(-5)^2 - 4 \cdot 1 \cdot 2 = 17$. Liczba $17$ nie jest kwadratem liczby całkowitej, więc **pierwiastki równania** (jego rozwiązania zerujące lewą stronę – nie myl ich ze znakiem $\sqrt{\phantom{x}}$) mają niewygodny zapis:
 
 $$
 x_1 = \frac{5 - \sqrt{17}}{2}, \qquad x_2 = \frac{5 + \sqrt{17}}{2}
 $$
 
-Wyobraź sobie teraz, że w zadaniu trzeba obliczyć sumę kwadratów tych pierwiastków ($x_1^2 + x_2^2$) albo sumę ich odwrotności ($\frac{1}{x_1} + \frac{1}{x_2}$). Bezpośrednie podstawianie ułamków z $\sqrt{17}$ oznacza długie, podatne na błędy rachunki. Sprawdź jednak, co się dzieje, gdy po prostu dodasz i pomnożysz liczby $x_1$ i $x_2$:
+Wyobraź sobie, że musisz obliczyć sumę kwadratów tych rozwiązań ($x_1^2 + x_2^2$) albo sumę ich odwrotności ($\frac{1}{x_1} + \frac{1}{x_2}$). Podstawianie ułamków z $\sqrt{17}$ prowadzi do długich, podatnych na błędy rachunków. Sprawdź jednak, co się dzieje, gdy po prostu dodasz i pomnożysz liczby $x_1$ i $x_2$:
 
 $$
 \begin{aligned}
@@ -34,7 +34,9 @@ x_1 \cdot x_2 &= \frac{(5 - \sqrt{17})(5 + \sqrt{17})}{4} = \frac{25 - 17}{4} = 
 \end{aligned}
 $$
 
-Przyjrzyj się teraz współczynnikom równania $x^2 - 5x + 2 = 0$: suma pierwiastków ($5$) jest liczbą przeciwną do współczynnika $b = -5$, a iloczyn pierwiastków ($2$) jest dokładnie równy wyrazowi wolnemu $c = 2$ (ponieważ w tym równaniu współczynnik przy $x^2$ wynosi $a = 1$)! Niewymierne pierwiastki $\sqrt{17}$ zniknęły bez śladu, ponieważ współczynniki równania kwadratowego od samego początku przechowują gotową informację o sumie i iloczynie pierwiastków.
+Przyjrzyj się współczynnikom równania $x^2 - 5x + 2 = 0$: suma pierwiastków ($5$) to liczba przeciwna do $b = -5$, a iloczyn ($2$) to dokładnie wyraz wolny $c = 2$ (przy $a = 1$). Niewymierne liczby $\sqrt{17}$ zniknęły, ponieważ współczynniki równania od początku przechowują gotową informację o sumie i iloczynie pierwiastków.
+
+Właśnie te zależności wiążące sumę i iloczyn pierwiastków bezpośrednio ze współczynnikami nazywamy **wzorami Viète'a**. W fizyce, informatyce i zadaniach z parametrem pozwalają one błyskawicznie sprawdzać znaki, sumy i iloczyny rozwiązań bez żmudnego obliczania przybliżeń.
 
 ```recap
 title: Zanim zaczniesz – przypomnij sobie trzy narzędzia z poziomu podstawowego
@@ -129,7 +131,7 @@ Wyrażenie zależne od pierwiastków $x_1$ i $x_2$ nazywamy **symetrycznym**, je
 | $\frac{x_1}{x_2} + \frac{x_2}{x_1}$ | $\frac{(x_1 + x_2)^2 - 2x_1 x_2}{x_1 x_2}$ | Wspólny mianownik daje $\frac{x_1^2 + x_2^2}{x_1 x_2}$ (wymaga $x_1 x_2 \neq 0$, czyli $c \neq 0$), a licznik zamieniamy z pierwszego wiersza tabeli. |
 | $x_1^3 + x_2^3$ | $(x_1 + x_2)^3 - 3x_1 x_2(x_1 + x_2)$ | W sześcianie sumy $(x_1 + x_2)^3 = x_1^3 + 3x_1^2 x_2 + 3x_1 x_2^2 + x_2^3$ wyłączamy $3x_1 x_2$ ze środkowych wyrazów i odejmujemy całe wyrażenie $3x_1 x_2(x_1 + x_2)$. |
 
-Przetestuj te przekształcenia na równaniu ze współczynnikiem wiodącym $a = 2$ (pamiętaj o dzieleniu przez $a$!).
+Przetestuj te przekształcenia na równaniu ze **współczynnikiem wiodącym** $a = 2$ (czyli liczbą stojącą przy najwyższej potędze $x^2$ – pamiętaj o dzieleniu przez $a$!).
 
 ```derivation
 title: Wyrażenia symetryczne bez wyznaczania pierwiastków
@@ -166,6 +168,29 @@ result: 'Mimo że oba pierwiastki równania $2x^2 - 6x + 3 = 0$ są niewymierne 
 ```
 
 ## Jak rozpoznać znaki pierwiastków, zanim je w ogóle zobaczysz?
+
+Jednym z najważniejszych zastosowań wzorów Viète'a jest badanie znaków pierwiastków równania kwadratowego – na przykład ustalenie, kiedy oba pierwiastki są dodatnie, oba ujemne albo przeciwnych znaków. Wszystko wynika ze zwykłej arytmetyki znaków:
+
+1. **Iloczyn decyduje, czy znaki obu pierwiastków są takie same, czy różne:**
+   - jeśli $x_1 \cdot x_2 > 0$, obie liczby $x_1$ i $x_2$ mają **ten sam znak** (obie dodatnie albo obie ujemne),
+   - jeśli $x_1 \cdot x_2 < 0$, jedna liczba jest dodatnia, a druga ujemna – pierwiastki mają **przeciwne znaki**,
+   - jeśli $x_1 \cdot x_2 = 0$, co najmniej jeden pierwiastek jest równy zero (zachodzi dokładnie wtedy, gdy $c = 0$).
+2. **Suma rozstrzyga, czy ten wspólny znak to plus, czy minus:**
+   - gdy $x_1 \cdot x_2 > 0$ i dodatkowo $x_1 + x_2 > 0$, oba pierwiastki są **dodatnie**,
+   - gdy $x_1 \cdot x_2 > 0$ i dodatkowo $x_1 + x_2 < 0$, oba pierwiastki są **ujemne**.
+
+Zwróć uwagę na ważną własność przy pierwiastkach przeciwnych znaków: warunek $x_1 \cdot x_2 < 0$ oznacza $\frac{c}{a} < 0$, czyli liczby $a$ i $c$ mają przeciwne znaki ($ac < 0$). Wtedy wyrażenie $-4ac$ jest ściśle dodatnie, więc wyróżnik $\Delta = b^2 - 4ac$ jest **automatycznie dodatni**! Na sprawdzianach warto jednak jawnie dopisać $\Delta > 0$ albo zaznaczyć to uzasadnienie.
+
+| Wymaganie dla równania $ax^2 + bx + c = 0$ ($a \neq 0$) | Pełny układ warunków |
+| :--- | :--- |
+| Dwa różne pierwiastki dodatnie | $\Delta > 0,\quad x_1 \cdot x_2 > 0,\quad x_1 + x_2 > 0$ |
+| Dwa różne pierwiastki ujemne | $\Delta > 0,\quad x_1 \cdot x_2 > 0,\quad x_1 + x_2 < 0$ |
+| Dwa pierwiastki przeciwnych znaków | $\Delta > 0,\quad x_1 \cdot x_2 < 0$ |
+| Dwa niezerowe pierwiastki przeciwne ($x_2 = -x_1$) | $\Delta > 0,\quad x_1 + x_2 = 0,\quad x_1 \cdot x_2 < 0$ |
+
+Jeżeli w treści zadania napisano „dwa pierwiastki” bez słowa „różne” (czyli dopuszczamy jeden **pierwiastek podwójny** $x_1 = x_2 \neq 0$), warunek na wyróżnik łagodnieje do $\Delta \ge 0$.
+
+Te zasady są szczególnie przydatne w równaniach z **parametrem** $m$ (ustaloną liczbą zmieniającą współczynniki równania). Sprawdź na wykresie, jak zmiana parametru $m$ przesuwa parabolę i jak z osi symetrii oraz wyrazu wolnego od razu widać znaki pierwiastków.
 
 ```scene
 model: matematyka/parabola-z-parametrem-viete
@@ -224,27 +249,6 @@ parts:
     name: Oś parametru m
     text: 'Każdy punkt tej osi to inne równanie. Świecą te $m$, dla których są dwa różne pierwiastki dodatnie.'
 ```
-
-Jednym z najważniejszych zastosowań wzorów Viète'a jest badanie znaków pierwiastków równania kwadratowego – na przykład ustalenie, kiedy oba pierwiastki są dodatnie, oba ujemne albo przeciwnych znaków. Wszystko wynika ze zwykłej arytmetyki znaków:
-
-1. **Iloczyn decyduje, czy znaki obu pierwiastków są takie same, czy różne:**
-   - jeśli $x_1 \cdot x_2 > 0$, obie liczby $x_1$ i $x_2$ mają **ten sam znak** (obie dodatnie albo obie ujemne),
-   - jeśli $x_1 \cdot x_2 < 0$, jedna liczba jest dodatnia, a druga ujemna – pierwiastki mają **przeciwne znaki**,
-   - jeśli $x_1 \cdot x_2 = 0$, co najmniej jeden pierwiastek jest równy zero (zachodzi dokładnie wtedy, gdy $c = 0$).
-2. **Suma rozstrzyga, czy ten wspólny znak to plus, czy minus:**
-   - gdy $x_1 \cdot x_2 > 0$ i dodatkowo $x_1 + x_2 > 0$, oba pierwiastki są **dodatnie**,
-   - gdy $x_1 \cdot x_2 > 0$ i dodatkowo $x_1 + x_2 < 0$, oba pierwiastki są **ujemne**.
-
-Zwróć uwagę na ważną własność przy pierwiastkach przeciwnych znaków: warunek $x_1 \cdot x_2 < 0$ oznacza $\frac{c}{a} < 0$, czyli liczby $a$ i $c$ mają przeciwne znaki ($ac < 0$). Wtedy wyrażenie $-4ac$ jest ściśle dodatnie, więc wyróżnik $\Delta = b^2 - 4ac$ jest **automatycznie dodatni**! Na sprawdzianach warto jednak jawnie dopisać $\Delta > 0$ albo zaznaczyć to uzasadnienie.
-
-| Wymaganie dla równania $ax^2 + bx + c = 0$ ($a \neq 0$) | Pełny układ warunków |
-| :--- | :--- |
-| Dwa różne pierwiastki dodatnie | $\Delta > 0,\quad x_1 \cdot x_2 > 0,\quad x_1 + x_2 > 0$ |
-| Dwa różne pierwiastki ujemne | $\Delta > 0,\quad x_1 \cdot x_2 > 0,\quad x_1 + x_2 < 0$ |
-| Dwa pierwiastki przeciwnych znaków | $\Delta > 0,\quad x_1 \cdot x_2 < 0$ |
-| Dwa niezerowe pierwiastki przeciwne ($x_2 = -x_1$) | $\Delta > 0,\quad x_1 + x_2 = 0,\quad x_1 \cdot x_2 < 0$ |
-
-Jeżeli w treści zadania napisano „dwa pierwiastki” bez słowa „różne” (czyli dopuszczamy jeden pierwiastek podwójny $x_1 = x_2 \neq 0$), warunek na wyróżnik łagodnieje do $\Delta \ge 0$.
 
 ```derivation
 title: Parametr – dwa różne pierwiastki dodatnie
@@ -555,5 +559,5 @@ questions:
 - **Wzory Viète'a** wiążą sumę i iloczyn pierwiastków równania $ax^2 + bx + c = 0$ ($a \neq 0$) bezpośrednio z jego współczynnikami: $x_1 + x_2 = -\frac{b}{a}$ oraz $x_1 \cdot x_2 = \frac{c}{a}$.
 - **Obowiązkowy warunek wstępny:** wzory Viète'a w zbiorze liczb rzeczywistych stosujemy wyłącznie wtedy, gdy istnieją pierwiastki rzeczywiste ($\Delta \ge 0$, a dla dwóch różnych pierwiastków $\Delta > 0$).
 - **Wyrażenia symetryczne** – takie jak $x_1^2 + x_2^2$, $(x_1 - x_2)^2$, $\frac{1}{x_1} + \frac{1}{x_2}$ czy $x_1^3 + x_2^3$ – zawsze da się przekształcić tak, aby występowały w nich wyłącznie suma $x_1 + x_2$ i iloczyn $x_1 \cdot x_2$.
-- **Analiza znaków pierwiastków** opiera się na prostej zasadzie: znak iloczynu $x_1 \cdot x_2$ mówi, czy pierwiastki mają ten sam znak ($> 0$), czy różne znaki ($< 0$), a przy dodatnim iloczynie znak sumy $x_1 + x_2$ wskazuje, czy oba pierwiastki są dodatnie, czy ujemne.
+- **Analiza znaków pierwiastków:** znak iloczynu $x_1 \cdot x_2$ pokazuje, czy pierwiastki mają ten sam znak ($> 0$), czy różne ($< 0$). Przy dodatnim iloczynie znak sumy $x_1 + x_2$ rozstrzyga, czy oba są dodatnie, czy ujemne.
 - Znając sumę $S$ i iloczyn $P$ dwóch liczb, natychmiast zapisujesz równanie kwadratowe o tych pierwiastkach: $x^2 - Sx + P = 0$.

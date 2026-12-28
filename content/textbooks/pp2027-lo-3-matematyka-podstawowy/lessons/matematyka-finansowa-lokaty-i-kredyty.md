@@ -12,12 +12,42 @@ goals:
 keywords: [procent składany, kapitalizacja odsetek, podatek Belki, inflacja, realna stopa zwrotu, lokata bankowa, raty równe i malejące, RRSO]
 ---
 
+## Zanim policzymy zysk – trzy podstawowe pojęcia finansowe
+
+Każda dorosła osoba prędzej czy później zakłada konto oszczędnościowe, wybiera lokatę, kupuje sprzęt na raty albo bierze kredyt. Reklamy banków i sklepów często kuszą wielkimi procentami, ale o faktycznym wyniku finansowym decydują proste rachunki z procentu składanego, podatków i inflacji – umiejętność ich samodzielnego wykonania potrafi ochronić przed stratą tysięcy złotych.
+
+Zanim porównamy konkretne oferty, ustalmy precyzyjne znaczenie czterech podstawowych pojęć finansowych:
+- **Kapitał** to kwota pieniędzy, którą wpłacasz do banku albo od niego pożyczasz (to kwota bazowa, a nie sam zysk).
+- **Odsetki** to wynagrodzenie za korzystanie z kapitału – na lokacie bank dopłaca je Tobie, a przy kredycie Ty płacisz je bankowi.
+- **Oprocentowanie** określa, jaki procent kapitału stanowią odsetki w ustalonym czasie (zwykle w skali całego roku).
+- **Lokata bankowa** to umowa, na której powierzasz bankowi swój kapitał na ustalony czas w zamian za odsetki.
+
+W tej lekcji nauczysz się przeliczać zysk z lokaty przy różnej częstotliwości dopisywania odsetek, uwzględniać podatek oraz inflację, a także uczciwie porównywać oferty bankowe i kredytowe.
+
+```recap
+title: Zanim zaczniesz – przypomnij sobie ciągi i funkcję wykładniczą
+prompt: Wybierz kartę, aby odświeżyć narzędzia matematyczne, które stoją za finansami osobistymi.
+tabs:
+  - label: Ciąg geometryczny
+    text: 'Powtarzane mnożenie kapitału przez ten sam czynnik $(1 + r)$ tworzy ciąg geometryczny – właśnie tak działa procent składany.'
+    link: /lekcja/pp2027-lo-3-matematyka-podstawowy/ciag-geometryczny
+    linkLabel: Wróć do ciągu geometrycznego
+  - label: Ciąg arytmetyczny i suma Gaussa
+    text: 'W kredycie z ratami malejącymi kolejne kwoty odsetek maleją co miesiąc o tę samą liczbę, więc tworzą ciąg arytmetyczny sumowany wzorem Gaussa.'
+    link: /lekcja/pp2027-lo-3-matematyka-podstawowy/ciag-arytmetyczny
+    linkLabel: Wróć do ciągu arytmetycznego
+  - label: Funkcja wykładnicza
+    text: 'Wielokrotne mnożenie przez liczbę większą od $1$ przyspiesza z każdym kolejnym rokiem – to kluczowy mechanizm długoterminowego oszczędzania i zadłużenia.'
+    link: /lekcja/pp2027-lo-3-matematyka-podstawowy/funkcja-wykladnicza
+    linkLabel: Wróć do funkcji wykładniczej
+```
+
 ## Dwie skarbonki po 10 000 zł i potęga „odsetek od odsetek”
 
-Wyobraź sobie dwie osoby, które wpłacają po $10\,000\text{ zł}$ na $20$ lat z oprocentowaniem $6\%$ w skali roku (na razie pomińmy podatki, by zobaczyć sam mechanizm):
+Porównajmy teraz dwa sposoby naliczania odsetek. Wyobraź sobie dwie osoby, które wpłacają kapitał $10\,000\text{ zł}$ na $20$ lat z oprocentowaniem $6\%$ w skali roku (na razie pomińmy podatki, by zobaczyć sam mechanizm):
 
-- **Osoba A (procent prosty):** każdego roku wypłaca wypracowane odsetki ($600\text{ zł}$) i odkłada je do domowej skarbonki. Po $20$ latach ma $10\,000 + 20 \cdot 600 = 22\,000\text{ zł}$ (ciąg arytmetyczny!).
-- **Osoba B (procent składany):** nie rusza odsetek – po każdym roku bank dopisuje je do kapitału (następuje **kapitalizacja odsetek**), więc w kolejnym roku $6\%$ nalicza się również od wcześniejszych odsetek!
+- **Osoba A (procent prosty):** odsetki są zawsze liczone wyłącznie od początkowego kapitału ($600\text{ zł}$ rocznie), a osoba A co roku je wypłaca. Po $20$ latach ma $10\,000 + 20 \cdot 600 = 22\,000\text{ zł}$ (ciąg arytmetyczny).
+- **Osoba B (procent składany):** nie wypłaca odsetek – po każdym roku bank dopisuje wypracowane odsetki do kapitału, dzięki czemu w kolejnym roku $6\%$ nalicza się również od wcześniejszych odsetek. Takie dopisanie odsetek do pracującego kapitału nazywamy **kapitalizacją odsetek**.
 
 ```scene
 model: matematyka/wykladnicza-hiperbola-i-ciagi
@@ -63,12 +93,14 @@ Różnica wynosi ponad **$10\,071\text{ zł}$** – samo pozostawienie odsetek w
 
 Co się dzieje, gdy bank dopisuje odsetki częściej niż raz w roku – na przykład co kwartał ($k = 4$ razy w roku) albo co miesiąc ($k = 12$ razy w roku)?
 
-Uwaga na kluczową zasadę bankowości: **oprocentowanie $p\%$ podawane w ofertach niemal zawsze dotyczy skali całego roku** (w skali roku = *p.a.*, z łac. *per annum*). Jeśli bank oferuje $6\%$ rocznie z kapitalizacją kwartalną, to **nie dostajesz** $6\%$ co kwartał! W jednym kwartale dostajesz $\frac{1}{4}$ stopy rocznej, czyli $\frac{6\%}{4} = 1{,}5\%$, ale w ciągu $n$ lat kapitalizacja zachodzi $4 \cdot n$ razy!
+Uwaga na kluczową zasadę bankowości: **oprocentowanie nominalne** $p\%$ podawane w reklamach i umowach niemal zawsze dotyczy skali całego roku (z łac. *per annum*, w skrócie *p.a.*), jeszcze przed podatkiem i inflacją. Jeśli bank oferuje $6\%$ rocznie z kapitalizacją kwartalną, to **nie dostajesz** $6\%$ co kwartał. W jednym kwartale dostajesz $\frac{1}{4}$ stopy rocznej, czyli $\frac{6\%}{4} = 1{,}5\%$, ale w ciągu $n$ lat kapitalizacja zachodzi $4 \cdot n$ razy.
+
+Zanim spojrzysz na tabelę, rozróżnij dwa pojęcia używane przy każdym zysku: kwota **brutto** to odsetki przed potrąceniem podatku, natomiast kwota **netto** to pieniądze, które faktycznie zostają dla klienta po odjęciu podatku.
 
 ```callout
 kind: definicja
 title: Wzór na procent składany (kapitał po n latach)
-text: 'Jeżeli kapitał początkowy $K_0$ ulokujemy na $n$ lat przy nominalnym oprocentowaniu $p\%$ w skali roku oraz kapitalizacji odbywającej się $k$ razy w roku, to kapitał końcowy (bez podatku) wynosi $K_n = K_0 \cdot \left(1 + \frac{p}{100 \cdot k}\right)^{k \cdot n}$. Dla kapitalizacji rocznej ($k = 1$) wzór upraszcza się do $K_n = K_0 \cdot \left(1 + \frac{p}{100}\right)^n$.'
+text: 'Jeżeli kapitał początkowy $K_0$ ulokujemy na $n$ lat przy nominalnym oprocentowaniu $p\%$ w skali roku oraz kapitalizacji odbywającej się $k$ razy w roku, to kapitał końcowy (brutto, bez podatku) wynosi $K_n = K_0 \cdot \left(1 + \frac{p}{100 \cdot k}\right)^{k \cdot n}$. Dla kapitalizacji rocznej ($k = 1$) wzór upraszcza się do $K_n = K_0 \cdot \left(1 + \frac{p}{100}\right)^n$.'
 ```
 
 Sprawdźmy na konkretnej kwocie $K_0 = 10\,000\text{ zł}$ ulokowanej na $n = 2\text{ lata}$ przy $p = 6\%$ w skali roku (jeszcze bez podatku), ile zyskamy dzięki częstszej kapitalizacji:
@@ -140,7 +172,7 @@ title: Podatek 19% płacisz WYŁĄCZNIE od odsetek, nigdy od całej kwoty!
 text: 'Błędem jest pomnożenie całego kapitału $K_n$ przez $0{,}81$ – wtedy straciłoby się $19\%$ własnych wpłaconych oszczędności! Bank zabiera $19\%$ wyłącznie z wypracowanego **zysku** (odsetek), więc z samych odsetek zostaje Ci $100\% - 19\% = 81\%$ (mnożnik $0{,}81$).'
 ```
 
-Co więcej, bank pobiera ten podatek automatycznie **w momencie każdej kapitalizacji**. W uproszczonym modelu szkolnym (bez zaokrąglania podatku do pełnych groszy przy każdej kapitalizacji) oznacza to, że efektywna stopa procentowa w jednym okresie maleje do $0{,}81$ nominalnej stopy:
+Co więcej, bank pobiera ten podatek automatycznie **w momencie każdej kapitalizacji**. W uproszczonym modelu szkolnym (bez zaokrąglania podatku do pełnych groszy przy każdej kapitalizacji) oznacza to, że rzeczywista (czyli **efektywna**) stopa procentowa netto w jednym okresie wynosi $0{,}81$ nominalnej stopy:
 
 $$
 K_{n,\text{netto}} = K_0 \cdot \left(1 + 0{,}81 \cdot \frac{p}{100 \cdot k}\right)^{k \cdot n}
@@ -170,7 +202,9 @@ result: 'Zysk netto wynosi $995{,}62\text{ zł}$ przy kapitalizacji rocznej (zam
 
 ## Inflacja: dlaczego na lokacie 5% można realnie stracić?
 
-Wyobraź sobie, że dzisiaj pełny koszyk zakupów kosztuje dokładnie $1000\text{ zł}$. Zamiast go kupić, wpłacasz $1000\text{ zł}$ na roczną lokatę na **$5\%$ brutto**, a w tym samym roku średni poziom cen (inflacja) rośnie o **$6\%$**.
+**Inflacja** to ogólny wzrost cen towarów i usług w gospodarce w ciągu roku – nie dotyczy podwyżki jednego produktu, lecz średniego wzrostu cen całego koszyka codziennych wydatków. Gdy ceny rosną, spada **siła nabywcza pieniądza**, czyli ilość towarów i usług, które można kupić za tę samą kwotę.
+
+Wyobraź sobie, że dzisiaj pełny koszyk zakupów kosztuje dokładnie $1000\text{ zł}$. Zamiast go kupić, wpłacasz $1000\text{ zł}$ na roczną lokatę na **$5\%$ brutto**, a w tym samym roku inflacja wynosi **$6\%$**.
 
 ```derivation
 title: 'Przykład – Roczna lokata 5% brutto kontra inflacja 6%'
@@ -200,8 +234,8 @@ result: 'Na papierze masz o $40{,}50\text{ zł}$ więcej, ale za wypłacone $104
 
 ```callout
 kind: definicja
-title: Realna stopa zwrotu (zależność Fishera)
-text: 'Jeśli stopa zwrotu netto z inwestycji wynosi $r_{\text{netto}}$, a inflacja w tym samym okresie wynosi $i$ (obie zapisane jako ułamki dziesiętne), to **realna stopa zwrotu** $r_{\text{real}}$ spełnia zależność $1 + r_{\text{real}} = \frac{1 + r_{\text{netto}}}{1 + i}$. Dlaczego dzielimy zamiast po prostu odjąć $r_{\text{netto}} - i$? Bo porównujemy nowy kapitał ($1 + r_{\text{netto}}$) z nowym, wyższym poziomem cen ($1 + i$) – sprawdzamy, ile dzisiejszych koszyków kupimy za wypłacone pieniądze! Aby realnie zyskiwać, oprocentowanie lokaty **po podatku** musi być wyższe niż inflacja.'
+title: Nominalna a realna stopa zwrotu (zależność Fishera)
+text: '**Nominalna stopa zwrotu** mówi tylko o tym, o ile procent wzrosła liczba złotych na koncie. **Realna stopa zwrotu** ($r_{\text{real}}$) pokazuje, o ile procent wzrosła lub spadła faktyczna ilość towarów, które za te pieniądze kupisz. Jeśli stopa netto wynosi $r_{\text{netto}}$, a inflacja wynosi $i$ (w ułamkach dziesiętnych), to zachodzi $1 + r_{\text{real}} = \frac{1 + r_{\text{netto}}}{1 + i}$. Aby realnie zyskiwać, oprocentowanie lokaty **po podatku** musi być wyższe niż inflacja.'
 ```
 
 ## Analiza prawdziwych pułapek bankowych: lokaty promocyjne i kredyty
@@ -239,7 +273,9 @@ result: 'Zysk netto: A – $445{,}50\text{ zł}$, B – $446{,}28\text{ zł}$, C
 
 ### Pułapka 2: Raty równe czy raty malejące? I gdzie kryje się ciąg arytmetyczny?
 
-Każda rata kredytu składa się z dwóch części: **części kapitałowej** (spłacasz pożyczoną kwotę) oraz **części odsetkowej** (wynagrodzenie banku liczone od pozostałego jeszcze długu).
+Każda rata kredytu składa się z dwóch części: **części kapitałowej** (spłacasz pożyczoną kwotę) oraz **części odsetkowej** (wynagrodzenie banku liczone od pozostałego jeszcze długu). Banki proponują zwykle dwa sposoby spłaty:
+- **raty malejące** – co miesiąc spłacasz tę samą część pożyczonego kapitału oraz coraz mniejsze odsetki od malejącego długu, więc pierwsza rata jest najwyższa, a kolejne stopniowo maleją;
+- **raty równe** – co miesiąc płacisz bankowi tę samą łączną kwotę, ale na początku większość tej kwoty stanowią odsetki, więc sam dług maleje wolniej.
 
 Sprawdźmy kredyt $6000\text{ zł}$ na $6\text{ miesięcy}$ przy oprocentowaniu $12\%$ rocznie (czyli $1\%$ miesięcznie):
 
@@ -263,14 +299,14 @@ result: 'W ratach malejących łączne odsetki wynoszą **$210{,}00\text{ zł}$*
 
 Dla porównania **w ratach równych** płacisz co miesiąc identyczną kwotę $1035{,}29\text{ zł}$ (wyliczaną ze wzoru na ratę równą opartego na sumie ciągu geometrycznego). Na początku większą część raty stanowią odsetki, więc sam dług maleje wolniej niż przy ratach malejących! Łączne odsetki wynoszą ok. **$211{,}74\text{ zł}$** (łącznie oddajesz ok. $6211{,}74\text{ zł}$).
 
-Przy krótkiej pożyczce różnica wynosi zaledwie $1{,}74\text{ zł}$, ale przy długim **kredycie hipotecznym** skala staje się ogromna! Dla kredytu $300\,000\text{ zł}$ na $20\text{ lat}$ ($240\text{ miesięcy}$) przy oprocentowaniu $6\%$ w skali roku:
+Przy krótkiej pożyczce różnica wynosi zaledwie $1{,}74\text{ zł}$, ale przy długim **kredycie hipotecznym** (czyli wieloletnim kredycie na zakup mieszkania lub domu) skala staje się ogromna. Dla kredytu $300\,000\text{ zł}$ na $20\text{ lat}$ ($240\text{ miesięcy}$) przy oprocentowaniu $6\%$ w skali roku:
 - **Raty równe:** stała rata $2149{,}29\text{ zł}$, łączne odsetki ok. **$215\,830\text{ zł}$**.
 - **Raty malejące:** pierwsza rata wyższa ($2750{,}00\text{ zł}$), ostatnia spada do $1256{,}25\text{ zł}$, a łączne odsetki wynoszą **$180\,750\text{ zł}$** – oszczędzasz aż około **$35\,080\text{ zł}$**!
 
 ```callout
 kind: wskazowka
 title: Sprawdzaj RRSO i całkowitą kwotę do zapłaty!
-text: 'Hasło „kredyt $0\%$” bywa mylące, jeśli w umowie zaszyta jest prowizja przygotowawcza lub obowiązkowe ubezpieczenie. Dlatego prawo nakazuje bankom i sklepom podawać **RRSO** (Rzeczywistą Roczną Stopę Oprocentowania) – jedną liczbę procentową, która wlicza oprocentowanie, prowizje, opłaty i czas spłaty. Dwie oferty o tym samym czasie trwania i tej samej kwocie najuczciwiej porównasz właśnie przez **RRSO** oraz **całkowitą kwotę do zapłaty**.'
+text: 'Hasło „kredyt $0\%$” bywa mylące, jeśli w umowie zaszyta jest **prowizja przygotowawcza** (jednorazowa opłata za samo udzielenie pożyczki) albo obowiązkowe ubezpieczenie. Dlatego prawo nakazuje podawać **RRSO** (Rzeczywistą Roczną Stopę Oprocentowania) – wskaźnik procentowy, który w przeciwieństwie do zwykłego oprocentowania z reklamy łączy odsetki, prowizje, opłaty i czas spłaty. Dwie oferty na tę samą kwotę i czas najuczciwiej porównasz właśnie przez **RRSO** oraz **całkowitą kwotę do zapłaty**.'
 ```
 
 ## Twój mini-projekt badawczy: audyt prawdziwych ofert finansowych
@@ -288,7 +324,7 @@ steps:
     text: 'Dla każdej z trzech ofert oblicz kwotę końcową **brutto** oraz **netto** (uwzględniając $19\%$ podatek Belki przy każdej kapitalizacji oraz to, co dzieje się z pieniędzmi po wygaśnięciu promocji). Porównaj zysk netto w złotówkach.'
   - icon: 📈
     title: 'Krok 3: Zderz wynik z aktualną inflacją'
-    text: 'Sprawdź najnowszy roczny wskaźnik inflacji podawany przez GUS. Oblicz **realną stopę zwrotu** dla najlepszej z wybranych ofert ze wzoru $1 + r_{\text{real}} = \frac{1 + r_{\text{netto}}}{1 + i}$ i zapisz jednoznaczny wniosek: czy siła nabywcza pieniędzy wzrosła, czy zmalała?'
+    text: 'Sprawdź najnowszy roczny wskaźnik inflacji podawany przez Główny Urząd Statystyczny (GUS). Oblicz **realną stopę zwrotu** dla najlepszej z wybranych ofert ze wzoru $1 + r_{\text{real}} = \frac{1 + r_{\text{netto}}}{1 + i}$ i zapisz jednoznaczny wniosek: czy siła nabywcza pieniędzy wzrosła, czy zmalała?'
   - icon: 📊
     title: 'Krok 4: Zbadaj zakup na raty i przygotuj raport'
     text: 'Wybierz dowolny produkt (np. laptop lub rower) oferowany w sklepie na raty. Sprawdź cenę przy płatności gotówką, wysokość raty, liczbę rat, prowizję i RRSO. Przygotuj krótką jednostronicową kartę rekomendacji (tabela porównawcza + $3$ najważniejsze wnioski dla klienta).'

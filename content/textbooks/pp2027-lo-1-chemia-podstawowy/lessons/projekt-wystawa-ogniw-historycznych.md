@@ -15,7 +15,35 @@ keywords: [stos Volty, ogniwo Daniella, ogniwo Leclanchégo, bateria cynkowo-wę
 
 Gdy w marcu 1800 roku Alessandro Volta wysłał do londyńskiego Towarzystwa Królewskiego list z opisem swojego „stosu” z naprzemiennych krążków cynku, miedzi i mokrego kartonu, świat nauki zatrzymał się z wrażenia. Po raz pierwszy ludzkość zyskała **stałe, ciągłe źródło prądu elektrycznego**! Już kilka tygodni później za pomocą stosu Volty rozłożono wodę na wodór i tlen, a wkrótce potem odkryto nieznane dotąd metale – sód, potas, wapń i magnez.
 
-W tym projekcie edukacyjnym wcielisz się wraz ze swoim zespołem w rolę twórców wystawy w centrum nauki. Waszym zadaniem będzie zbudowanie **interaktywnego modelu wystawowego stosu Volty** oraz przygotowanie przejrzystego porównania ogniw, które na przestrzeni ponad 200 lat zmieniły cywilizację – od stosu Volty, przez ogniwo Daniella i baterię Leclanchégo, aż po współczesne akumulatory samochodowe i litowo-jonowe!
+W tym projekcie edukacyjnym wcielisz się ze swoim zespołem w twórców wystawy w centrum nauki. Waszym zadaniem będzie zbudowanie **interaktywnego modelu stosu Volty** oraz przygotowanie porównania ogniw, które na przestrzeni ponad 200 lat zmieniły cywilizację – od stosu Volty, ogniwa Daniella i baterii Leclanchégo po akumulatory samochodowe i litowo-jonowe. Taka synteza porządkuje cały dział elektrochemii i uczy świadomego wyboru oraz recyklingu źródeł energii.
+
+```recap
+title: 'Zanim zaczniesz – przypomnij sobie podstawy'
+prompt: 'Projekt opiera się na działaniu pojedynczego ogniwa galwanicznego, szeregu elektrochemicznym i reakcjach redoks. Otwórz kartę, jeśli chcesz odświeżyć te pojęcia.'
+tabs:
+  - label: 'Budowa i działanie ogniwa Volty'
+    text: 'W ogniwie Volty bardziej aktywny cynk jest anodą (`-`, utlenianie $\text{Zn} \to \text{Zn}^{2+} + 2\text{e}^-$), mniej aktywna miedź katodą (`+`, redukcja $2\text{H}^+ + 2\text{e}^- \to \text{H}_2\uparrow$), a prąd tworzą elektrony w przewodzie i jony w elektrolicie.'
+    link: /lekcja/pp2027-lo-1-chemia-podstawowy/laboratorium-ogniwo-volty
+    linkLabel: 'Wróć do laboratorium o ogniwie Volty'
+  - label: 'Szereg elektrochemiczny metali'
+    text: 'Szereg elektrochemiczny porządkuje metale według ich zdolności do oddawania elektronów. Im większa odległość dwóch metali w szeregu, tym wyższe napięcie daje ich ogniwo.'
+    link: /lekcja/pp2027-lo-1-chemia-podstawowy/laboratorium-aktywnosc-metali-i-szereg
+    linkLabel: 'Wróć do lekcji o szeregu elektrochemicznym'
+  - label: 'Utlenianie, redukcja i stopnie utlenienia'
+    text: 'Utlenianie to oddawanie elektronów (wzrost stopnia utlenienia), a redukcja to przyjmowanie elektronów (spadek stopnia utlenienia).'
+    link: /lekcja/pp2027-lo-1-chemia-podstawowy/jony-proste-i-stopien-utlenienia
+    linkLabel: 'Wróć do lekcji o stopniach utlenienia'
+```
+
+## Kluczowe zasady działania ogniw przed podróżą przez historię
+
+Zanim przejrzysz oś czasu i model wystawowy, uporządkuj pięć podstawowych pojęć, które wyjaśniają ewolucję baterii od roku 1800 do dziś:
+
+- **Ogniwo galwaniczne** to urządzenie zamieniające energię samorzutnej reakcji utleniania-redukcji na energię prądu elektrycznego (nie jest to zwykły magazyn prądu „z gniazdka” – źródłem prądu jest przemiana chemiczna).
+- **Połączenie szeregowe** polega na łączeniu ogniw jedno za drugim (biegun `+` jednego z biegunem `-` kolejnego), dzięki czemu ich napięcia się sumują.
+- **Polaryzacja elektrody** to zjawisko oblepiania katody izolującymi pęcherzykami wodoru ($\text{H}_2$), które utrudniają przepływ jonów i powodują szybki spadek napięcia.
+- **Klucz elektrolityczny** to rurka z żelem solnym łącząca dwa osobne naczynia ogniwa – przepuszcza jony (zamyka obwód wewnętrzny), ale nie pozwala roztworom się zmieszać. **Depolaryzator** to substancja chemicznie wiążąca wodór, aby w baterii nie tworzyły się izolujące bąbelki gazu.
+- **Ogniwo pierwotne** jest jednorazowe (po zużyciu substratów nie można go bezpiecznie naładować), natomiast **ogniwo wtórne (akumulator)** wykorzystuje odwracalne reakcje elektrodowe i pozwala na wielokrotne ładowanie.
 
 ## Dwa stulecia elektrochemii na osi czasu
 
@@ -46,6 +74,8 @@ events:
 
 ## Pięć kluczowych konstrukcji, które warto pokazać na wystawie
 
+Poniższy model pozwala porównać dwie pierwsze konstrukcje z osi czasu. **Stos Volty** łączy szeregowo wiele par krążków $\text{Zn}$ i $\text{Cu}$ z filcem nasączonym elektrolitem. **Ogniwo Daniella** rozdziela roztwory $\text{ZnSO}_4$ i $\text{CuSO}_4$ kluczem elektrolitycznym, eliminując polaryzację wodorem.
+
 ```scene
 model: chemia/ogniwo-volty-i-daniella
 title: 'Model na wystawę: co ma być widać i co mierzymy'
@@ -68,7 +98,7 @@ steps:
     text: 'Na planszy muszą się znaleźć: **anoda (−) Zn**, **katoda (+) Cu**, **elektrolit** i **przewód z odbiornikiem**. Przełącz scenę w tryb „Odkrywaj” i sprawdź, czy o każdej części umiesz powiedzieć jedno zdanie.'
     state: { ogniwo: volta, pary: 1, etap: start, jony: false }
   - title: 'Co mierzymy: napięcie'
-    text: 'Woltomierz dołączamy do spodu i wierzchu stosu. Jedna para: 0,65 V. Przesuń suwak **Pary Zn–Cu w stosie** na 2, 3 i 4 – napięcia ogniw połączonych szeregowo się sumują. Niech zwiedzający sam odkryje tę regułę.'
+    text: 'Woltomierz dołączamy do spodu i wierzchu stosu. Jedna para: 0,65 V. Przesuń suwak **Pary Zn–Cu w stosie** na 2, 3 i 4 – napięcia ogniw połączonych szeregowo się sumują. Niech osoba zwiedzająca samodzielnie odkryje tę regułę.'
     state: { ogniwo: volta, pary: 3, etap: start, jony: false }
   - title: 'Ruchome strzałki: elektrony'
     text: 'Kliknij **Zamknij obwód**. Strzałka „elektrony” na Waszej tablicy może iść tylko jedną drogą: przewodem **od cynku do miedzi**.'
@@ -144,7 +174,7 @@ text: 'Każda bateria i akumulator zawiera cenne, a często toksyczne metale (o�
 
 ## Instrukcja realizacji projektu wystawowego
 
-Zaplanuj pracę w zespole **3–4-osobowym** tak, aby Wasze stanowisko było nie tylko poprawne chemicznie, ale przede wszystkim **interaktywne** – zwiedzający (koledzy i koleżanki z klasy lub młodsi uczniowie) mają móc sami zmierzyć napięcie, dotknąć bezpiecznego modelu i zobaczyć kierunek ruchu ładunków!
+Zaplanuj pracę w zespole **3–4-osobowym** tak, aby Wasze stanowisko było poprawne chemicznie i **interaktywne**. Osoby odwiedzające wystawę (z Waszej klasy lub młodszych roczników) powinny móc samodzielnie zmierzyć napięcie, obejrzeć bezpieczny model i wskazać kierunek ruchu ładunków.
 
 ```steps
 title: Jak przygotować wystawę krok po kroku?
@@ -157,7 +187,7 @@ steps:
     text: 'Przygotuj 6–10 par krążków: np. oczyszczone miedziane monety (lub krążki $\text{Cu}$) oraz podkładki ocynkowane ($\text{Zn}$). Wytnij z grubego papieru filtracyjnego lub filcu krążki tej samej średnicy i nasącz je roztworem soli kuchennej z dodatkiem octu (bezpieczny elektrolit!). Układaj powtarzalną sekwencję: **$\text{Zn}$ – filc – $\text{Cu}$ – $\text{Zn}$ – filc – $\text{Cu}$...** (uwaga: filc NIE może kapać po bokach i robić zwarcia!).'
   - icon: 3
     title: Dodaj element interaktywny dla zwiedzających
-    text: 'Podłącz spód i wierzch stosu do cyfrowego woltomierza oraz opcjonalnie do czerwonej diody LED (dla 5–6 dobrze ułożonych par uzyskasz ponad $2{,}5\ \text{V}$ – dioda zaświeci!). Obok modelu umieść tablicę magnetyczną lub rzepy z ruchomymi strzałkami („elektrony”, „kationy”, „aniony”), które gość wystawy musi sam poprawnie przypiąć do schematu ogniwa.'
+    text: 'Podłącz spód i wierzch stosu do cyfrowego woltomierza oraz opcjonalnie do czerwonej diody LED (dla 5–6 dobrze ułożonych par uzyskasz ponad $2{,}5\ \text{V}$ – dioda zaświeci!). Obok modelu umieść tablicę magnetyczną lub rzepy z ruchomymi strzałkami („elektrony”, „kationy”, „aniony”), które osoba zwiedzająca samodzielnie przypina do schematu ogniwa.'
   - icon: 4
     title: Przygotuj porównanie 4–5 ogniw na planszy wystawowej
     text: 'Zestaw na planszy stos Volty, ogniwo Daniella, ogniwo Leclanchégo oraz wybrany akumulator (ołowiowy lub litowo-jonowy). Dla każdego zaznacz: elektrody, elektrolit, kluczowy proces redoks, napięcie oraz powód, dla którego powstało (jaką wadę poprzednika usunęło).'
@@ -172,7 +202,7 @@ done: Plan projektu wystawowego gotowy!
 | Obszar oceny | Na co zwraca uwagę oceniający (i publiczność)? | Wskazówka na najwyższy poziom |
 | :--- | :--- | :--- |
 | **Poprawność chemiczna** | Zgodność elektrod (`-`/`+`), równań połówkowych i sumarycznych, poprawny kierunek przepływu $\text{e}^-$ i jonów. | Wskaż wyraźnie różnicę między ruchem elektronów w przewodach a ruchem jonów w elektrolicie. |
-| **Interaktywność modelu** | Model stosu Volty działa (woltomierz pokazuje rosnące napięcie po dołożeniu kolejnych warstw!) i angażuje widza. | Pozwól widzowi zmierzyć napięcie dla 1, 2 i 5 par krążków, aby sam odkrył sumowanie napięć! |
+| **Interaktywność modelu** | Model stosu Volty działa (woltomierz pokazuje rosnące napięcie po dołożeniu kolejnych warstw!) i angażuje widza. | Pozwól osobie zwiedzającej zmierzyć napięcie dla 1, 2 i 5 par krążków, aby samodzielnie odkryć sumowanie napięć! |
 | **Porównanie ogniw** | Jasne zestawienie stosu Volty z ogniwem Daniella, Leclanchégo oraz akumulatorami (pierwotne vs wtórne). | Podkreśl ciąg przyczynowo-skutkowy: wada poprzedniego ogniwa $\to$ innowacja kolejnego. |
 | **Komunikacja i BHP** | Zrozumiały język, równy udział członków zespołu, bezpieczne materiały i akcent ekologiczny (recykling baterii). | Wyjaśnij w 30 sekund, dlaczego zużytej baterii nie wolno wrzucać do zwykłego kosza. |
 

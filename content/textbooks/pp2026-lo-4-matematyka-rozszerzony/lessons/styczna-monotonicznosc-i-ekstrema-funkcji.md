@@ -13,11 +13,9 @@ keywords: [równanie stycznej, współczynnik kierunkowy stycznej, monotoniczno�
 
 ## Jak rozpoznać kształt krzywej bez rysowania stu punktów?
 
-Wyobraź sobie, że projektujesz profil toru kolejki górskiej opisany wielomianem trzeciego stopnia $f(x) = 2x^3 - 3x^2 - 12x + 5$, gdzie liczba $x$ oznacza położenie poziome, a wartość $f(x)$ opisuje wysokość toru nad poziomem ziemi. Gdy badana funkcja jest funkcją kwadratową, problem znalezienia szczytu albo doliny rozwiązuje pojedynczy wzór na odciętą wierzchołka paraboli $p = -\frac{b}{2a}$. Parabola jest bowiem zawsze idealnie symetryczna i ma dokładnie jeden wierzchołek.
+W fizyce, inżynierii, ekonomii oraz na maturze rozszerzonej często szukamy miejsc, w których wielkość przestaje rosnąć i zaczyna maleć – na przykład najwyższego punktu toru, najmniejszego kosztu produkcji albo maksymalnego zysku. Wyobraź sobie profil toru kolejki górskiej opisany wielomianem $f(x) = 2x^3 - 3x^2 - 12x + 5$, gdzie $x$ to położenie poziome, a $f(x)$ – wysokość nad ziemią. Dla funkcji kwadratowej wystarczyłby wzór na wierzchołek paraboli $p = -\frac{b}{2a}$, ale dla wielomianu trzeciego stopnia albo funkcji wymiernej $g(x) = \frac{x^2 + 9}{x}$ taki wzór nie istnieje.
 
-Dla wielomianu trzeciego stopnia $f(x) = 2x^3 - 3x^2 - 12x + 5$ albo funkcji wymiernej $g(x) = \frac{x^2 + 9}{x}$ nie istnieje żaden uniwersalny wzór na „wierzchołek”. Nawet gdyby narysować wykres za pomocą dwudziestu punktów z tabelki, między wybranymi argumentami wciąż mogłoby się ukrywać niewielkie wzniesienie albo głębokie zagłębienie.
-
-To właśnie ograniczenie rozwiązuje **pochodna funkcji**. Zamiast zgadywać kształt wykresu funkcji $f$, badamy jej pochodną $f'(x)$, która w każdym punkcie mierzy **chwilowe nachylenie wykresu** (współczynnik kierunkowy stycznej). Dzięki pochodnej trzy trudne zadania geometryczne – wyznaczenie prostej idealnie przylegającej do krzywej, wskazanie przedziałów wzrostu i spadku oraz znalezienie wszystkich szczytów i dolin – sprowadzają się do czystej algebry: rozwiązywania równań i nierówności dla funkcji $f'(x)$.
+Z pomocą przychodzi **pochodna funkcji** $f'(x)$, która w każdym punkcie mierzy **chwilowe nachylenie wykresu** (współczynnik kierunkowy stycznej). Dzięki pochodnej trzy trudne zadania geometryczne sprowadzają się do czystej algebry – rozwiązywania równań i nierówności dla $f'(x)$. Nauczysz się wyznaczać **styczną** do krzywej, badać **monotoniczność funkcji** (przedziały wzrostu i spadku) oraz znajdować wszystkie szczyty i doliny wykresu.
 
 ```recap
 title: Zanim zaczniesz – przypomnij sobie równanie prostej i nierówności kwadratowe
@@ -40,6 +38,14 @@ tabs:
 ```
 
 ## Równanie stycznej do wykresu funkcji w punkcie
+
+Zacznijmy od konkretnego przykładu. Rozważ parabolę $f(x) = x^2$ i wybierz na niej punkt $P = (2, 4)$ (gdzie pierwsza współrzędna $x_0 = 2$ to **odcięta**, a druga $y_0 = 4$ to **rzędna**). Z interpretacji geometrycznej pochodnej znamy dwie cechy prostej stycznej do wykresu w punkcie $P$:
+- styczna przechodzi przez punkt styczności $P = (2, 4)$,
+- jej współczynnik kierunkowy wynosi $a = f'(2)$; ponieważ $f'(x) = 2x$, dostajemy nachylenie $a = 4$.
+
+Dla każdego punktu $(x, y)$ tej stycznej (różnego od $P$) **iloraz różnicowy** – czyli stosunek przyrostu $y$ do przyrostu $x$ – jest równy nachyleniu $4$, więc $\frac{y - 4}{x - 2} = 4$. Mnożąc przez $(x - 2)$ i przenosząc $-4$ na prawą stronę, dostajemy $y = 4(x - 2) + 4$, czyli $y = 4x - 4$.
+
+Porównaj wartości dla $x = 2{,}1$, tuż obok punktu styczności: parabola daje $f(2{,}1) = 4{,}41$, a styczna daje $4 \cdot 2{,}1 - 4 = 4{,}40$ – różnica to zaledwie $0{,}01$. Styczna jest więc **najlepszym liniowym przybliżeniem** wykresu w pobliżu punktu styczności. Sprawdź to na interaktywnym wykresie.
 
 ```scene
 model: matematyka/sieczna-do-stycznej-pochodna
@@ -86,14 +92,6 @@ parts:
     text: 'Nachylenie, równanie stycznej i porównanie wartości na wykresie i na stycznej.'
 ```
 
-Zacznijmy od konkretnego, namacalnego przykładu. Rozważ parabolę opisaną wzorem $f(x) = x^2$ i wybierz na niej punkt $P = (2, 4)$. Szukamy prostej stycznej do wykresu funkcji $f$ w punkcie $P$. Z interpretacji geometrycznej pochodnej wiemy już dwie kluczowe informacje o tej prostej:
-- styczna przechodzi przez punkt styczności $P = (2, 4)$,
-- współczynnik kierunkowy stycznej jest równy pochodnej funkcji $f$ w punkcie $x_0 = 2$; ponieważ $f'(x) = 2x$, otrzymujemy nachylenie $a = f'(2) = 4$.
-
-Każdy punkt $(x, y)$ leżący na tej stycznej (różny od punktu $P$) tworzy z punktem $P = (2, 4)$ iloraz różnicowy równy współczynnikowi kierunkowemu $a = 4$, czyli $\frac{y - 4}{x - 2} = 4$. Po pomnożeniu obu stron przez $(x - 2)$ dostajemy równanie $y - 4 = 4(x - 2)$, a po przeniesieniu liczby $-4$ na prawą stronę otrzymujemy postać kierunkową $y = 4x - 4$.
-
-Sprawdźmy sens liczbowy tego wyniku. W samym punkcie $x = 2$ parabola daje wartość $f(2) = 4$, a styczna daje $y = 4 \cdot 2 - 4 = 4$. A co dzieje się tuż obok, na przykład dla $x = 2{,}1$? Wartość na paraboli wynosi $f(2{,}1) = 2{,}1^2 = 4{,}41$, natomiast wartość na stycznej wynosi $4 \cdot 2{,}1 - 4 = 4{,}40$. Różnica wynosi zaledwie $0{,}01$! Styczna jest więc **najlepszym liniowym przybliżeniem** wykresu funkcji w bezpośrednim otoczeniu punktu styczności.
-
 Rozumowanie dla dowolnej funkcji różniczkowalnej $f$ w punkcie $P = (x_0, f(x_0))$ jest identyczne: zastępujemy punkt $(2, 4)$ punktem $(x_0, f(x_0))$, a nachylenie $4$ wartością pochodnej $f'(x_0)$.
 
 ```callout
@@ -123,6 +121,8 @@ text: |
   - **Scenariusz A (znamy $x_0$):** treść mówi wprost „w punkcie o odciętej $x_0$” albo „w punkcie $P = (x_0, y_0)$ należącym do wykresu”. Wtedy kolejno liczysz $f(x_0)$, $f'(x)$ oraz $f'(x_0)$ i podstawiasz te trzy liczby do wzoru na styczną.
   - **Scenariusz B (nie znamy $x_0$):** treść mówi np. „styczna równoległa do prostej $y = 8x - 5$” albo „styczna prostopadła do danej prostej”. Wtedy odcięta $x_0$ jest **niewiadomą** – najpierw rozwiązujesz równanie na współczynnik kierunkowy ($f'(x_0) = a_{\text{prostej}}$ dla równoległości lub $f'(x_0) \cdot a_{\text{prostej}} = -1$ dla prostopadłości), aby wyznaczyć wszystkie możliwe wartości $x_0$.
 ```
+
+Zobacz Scenariusz B na wykresie wielomianu $f(x) = x^3 - 4x + 1$: poszukaj punktów, w których styczna jest równoległa do prostej $y = 8x - 5$.
 
 ```scene
 model: matematyka/sieczna-do-stycznej-pochodna
@@ -208,6 +208,18 @@ result: 'Styczna w punkcie $P = (2, 1)$ ma równanie $y = 8x - 15$. Drugą stycz
 
 ## Znak pochodnej a monotoniczność funkcji
 
+Pomyśl o wykresie funkcji $f$ jak o profilu trasy górskiej, po której idziesz zawsze od lewej do prawej (wraz ze wzrostem $x$). W każdym punkcie styczna pokazuje chwilowy kierunek trasy:
+- gdy styczna idzie **w górę**, jej nachylenie $f'(x)$ jest **dodatnie** – funkcja $f$ rośnie,
+- gdy styczna idzie **w dół**, jej nachylenie $f'(x)$ jest **ujemne** – funkcja $f$ maleje,
+- gdy styczna jest **pozioma**, zachodzi $f'(x) = 0$ – trasa chwilowo się wypłaszcza.
+
+Sprawdźmy tę zależność na funkcji kwadratowej $h(x) = x^2 - 6x + 5$. Jej wykres to parabola z ramionami w górę i wierzchołkiem $p = 3$, więc maleje na $(-\infty, 3\rangle$ i rośnie na $\langle 3, +\infty)$. Jej pochodna $h'(x) = 2x - 6 = 2(x - 3)$ zachowuje się dokładnie tak samo:
+- dla $x < 3$ mamy $h'(x) < 0$ – parabola maleje,
+- dla $x > 3$ mamy $h'(x) > 0$ – parabola rośnie,
+- w wierzchołku $x = 3$ mamy $h'(3) = 0$ – styczna jest pozioma.
+
+Prześledź znak pochodnej na wykresie paraboli oraz hiperboli $k(x) = \frac{1}{x}$ w poniższej scenie.
+
 ```scene
 model: matematyka/sieczna-do-stycznej-pochodna
 title: Kierunek stycznej a wzrost i spadek funkcji
@@ -266,16 +278,6 @@ parts:
     text: 'Argument, wartość funkcji i wartość pochodnej ze znakiem.'
 ```
 
-Pomyśl o wykresie funkcji $f$ jak o profilu trasy górskiej, po której idziesz zawsze od lewej do prawej (wraz ze wzrostem argumentu $x$). W każdym punkcie wykresu styczna wskazuje chwilowy kierunek trasy:
-- gdy styczna jest pochylona **w górę**, jej współczynnik kierunkowy $f'(x)$ jest **dodatni** – trasa wspina się pod górę, czyli funkcja $f$ rośnie,
-- gdy styczna jest pochylona **w dół**, jej współczynnik kierunkowy $f'(x)$ jest **ujemny** – trasa opada w dół, czyli funkcja $f$ maleje,
-- gdy styczna jest **pozioma**, jej współczynnik kierunkowy wynosi $f'(x) = 0$ – trasa w tym punkcie chwilowo się wypłaszcza.
-
-Sprawdźmy tę zależność na dobrze znanej funkcji kwadratowej $h(x) = x^2 - 6x + 5$. Z podstawy wiemy, że wykres funkcji $h$ to parabola z ramionami skierowanymi w górę i wierzchołkiem w punkcie $p = \frac{6}{2} = 3$, więc funkcja $h$ jest malejąca w przedziale $(-\infty, 3\rangle$ i rosnąca w przedziale $\langle 3, +\infty)$. Obliczmy teraz jej pochodną: $h'(x) = 2x - 6 = 2(x - 3)$.
-- Dla każdego $x < 3$ czynnik $(x - 3)$ jest ujemny, więc $h'(x) < 0$ – dokładnie tam parabola maleje.
-- Dla każdego $x > 3$ czynnik $(x - 3)$ jest dodatni, więc $h'(x) > 0$ – dokładnie tam parabola rośnie.
-- W samym wierzchołku $x = 3$ mamy $h'(3) = 0$ – styczna w wierzchołku paraboli jest pozioma!
-
 Ta obserwacja obowiązuje dla wszystkich funkcji różniczkowalnych na przedziale.
 
 ```callout
@@ -301,9 +303,11 @@ text: |
 
 ## Ekstrema lokalne: warunek konieczny i warunek wystarczający
 
-Wyobraź sobie pasmo górskie. Szczyt Kasprowego Wierchu jest najwyższym punktem w swoim najbliższym otoczeniu – z każdej strony wokół wierzchołka teren opada – mimo że nieco dalej stoją wyższe Rysy. Dokładnie taki sens ma przymiotnik **lokalne** w matematyce:
-- funkcja $f$ ma w punkcie $x_0$ **maksimum lokalne**, gdy dla wszystkich argumentów $x$ z pewnego małego otoczenia punktu $x_0$ zachodzi nierówność $f(x) \le f(x_0)$,
-- funkcja $f$ ma w punkcie $x_0$ **minimum lokalne**, gdy dla wszystkich argumentów $x$ z pewnego małego otoczenia punktu $x_0$ zachodzi nierówność $f(x) \ge f(x_0)$.
+Wyobraź sobie pasmo górskie. Szczyt Kasprowego Wierchu jest najwyższym punktem w swoim najbliższym otoczeniu – z każdej strony teren opada – mimo że dalej stoją wyższe Rysy. Przymiotnik **lokalne** oznacza właśnie porównanie z najbliższym sąsiedztwem, a **nie** największą ani najmniejszą wartość funkcji w całej jej dziedzinie:
+- funkcja $f$ ma w punkcie $x_0$ **maksimum lokalne**, gdy dla wszystkich $x$ z pewnego małego otoczenia punktu $x_0$ zachodzi $f(x) \le f(x_0)$,
+- funkcja $f$ ma w punkcie $x_0$ **minimum lokalne**, gdy dla wszystkich $x$ z pewnego małego otoczenia punktu $x_0$ zachodzi $f(x) \ge f(x_0)$.
+
+Argument $x_0$, w którym pochodna wynosi zero ($f'(x_0) = 0$), nazywamy **punktem stacjonarnym** (nazywanym też **punktem krytycznym** funkcji różniczkowalnej). W takim punkcie styczna jest pozioma, ale dopiero zmiana znaku pochodnej rozstrzyga, czy mamy szczyt, dolinę, czy płaską półkę na stoku. Sprawdź to na wykresie kolejki górskiej oraz funkcji $p(x) = x^3$.
 
 ```scene
 model: matematyka/sieczna-do-stycznej-pochodna
@@ -360,14 +364,16 @@ parts:
     text: 'Wartość pochodnej w punkcie, a po włączeniu podpisów – rodzaj każdego punktu stacjonarnego.'
 ```
 
-Kiedy w gładkim punkcie $x_0$ (w którym istnieje pochodna $f'(x_0)$) może wystąpić ekstremum lokalne? Gdyby pochodna $f'(x_0)$ była dodatnia, wykres tuż na prawo od $x_0$ poszedłby wyżej, a tuż na lewo niżej – punkt $x_0$ nie byłby więc ani szczytem, ani doliną. Analogicznie dla $f'(x_0) < 0$ wykres tuż na lewo od $x_0$ znajdowałby się wyżej, a tuż na prawo niżej, więc punkt $x_0$ również nie byłby ekstremum. Stąd wynika słynny **warunek konieczny** (twierdzenie Fermata): jeśli funkcja różniczkowalna $f$ ma w punkcie $x_0$ ekstremum lokalne, to w tym punkcie styczna musi być pozioma, czyli $f'(x_0) = 0$.
+Kiedy w punkcie $x_0$, w którym istnieje pochodna $f'(x_0)$, może wystąpić ekstremum lokalne? Gdyby $f'(x_0) > 0$, wykres tuż na prawo od $x_0$ poszedłby wyżej, a tuż na lewo niżej – punkt $x_0$ nie byłby więc ani szczytem, ani doliną. Podobnie dla $f'(x_0) < 0$ wykres po lewej stronie leżałby wyżej, a po prawej niżej.
 
-Uwaga na kluczową różnicę logiczną! Czy z równości $f'(x_0) = 0$ automatycznie wynika, że w punkcie $x_0$ istnieje ekstremum lokalne? Sprawdźmy kontrprzykład: funkcję $p(x) = x^3$.
+Stąd wynika **warunek konieczny** (twierdzenie Fermata): jeśli funkcja różniczkowalna ma w punkcie $x_0$ ekstremum lokalne, to styczna musi być pozioma ($f'(x_0) = 0$). **Warunek konieczny** musi zajść, aby ekstremum w ogóle mogło istnieć, ale sam jeszcze nie daje pewności.
+
+Czy z równości $f'(x_0) = 0$ zawsze wynika istnienie ekstremum lokalnego? Sprawdźmy kontrprzykład $p(x) = x^3$:
 - Pochodna wynosi $p'(x) = 3x^2$, więc w punkcie $x_0 = 0$ zachodzi równość $p'(0) = 0$.
-- Jednak dla każdego $x < 0$ liczba $3x^2$ jest **dodatnia** ($p'(x) > 0$), i dla każdego $x > 0$ liczba $3x^2$ również jest **dodatnia** ($p'(x) > 0$).
-- Porównaj konkretne wartości obok zera: dla $x = -0{,}1$ otrzymujemy $p(-0{,}1) = -0{,}001$, w zerze mamy $p(0) = 0$, a dla $x = 0{,}1$ dostajemy $p(0{,}1) = 0{,}001$. Wykres funkcji $p(x) = x^3$ wspina się przed zerem, w punkcie $(0, 0)$ na ułamek sekundy wypłaszcza się jak półka na stoku, po czym wspina się dalej! W punkcie $x_0 = 0$ **nie ma** żadnego ekstremum lokalnego.
+- Jednak dla każdego $x < 0$ liczba $3x^2$ jest **dodatnia** ($p'(x) > 0$), i dla każdego $x > 0$ również jest **dodatnia** ($p'(x) > 0$).
+- Porównaj wartości obok zera: $p(-0{,}1) = -0{,}001$, $p(0) = 0$, a $p(0{,}1) = 0{,}001$. Wykres wspina się przed zerem, chwilowo się wypłaszcza i wspina się dalej – w punkcie $x_0 = 0$ **nie ma** ekstremum.
 
-Dlatego punkty spełniające równanie $f'(x_0) = 0$ (nazywane **punktami stacjonarnymi**) to wyłącznie **kandydaci** na ekstrema. O tym, czy kandydat rzeczywiście jest ekstremum lokalnym, rozstrzyga dopiero **zmiana znaku pochodnej**.
+Dlatego punkty stacjonarne ($f'(x_0) = 0$) to wyłącznie **kandydaci** na ekstrema. Pewność daje dopiero **warunek wystarczający** – czyli **zmiana znaku pochodnej** przy przejściu przez punkt $x_0$.
 
 ```callout
 kind: definicja
@@ -776,6 +782,6 @@ questions:
 
 - **Równanie stycznej:** styczna do wykresu funkcji różniczkowalnej $f$ w punkcie $P = (x_0, f(x_0))$ ma równanie $y = f'(x_0)(x - x_0) + f(x_0)$. Gdy punkt styczności nie jest podany, wyznaczasz jego odciętą $x_0$ z warunku na współczynnik kierunkowy (np. równoległości lub prostopadłości do danej prostej).
 - **Znak pochodnej a monotoniczność:** w przedziale, w którym $f'(x) > 0$, funkcja $f$ rośnie; w przedziale, w którym $f'(x) < 0$, funkcja $f$ maleje. Nigdy nie łącz osobnych przedziałów monotoniczności symbolem sumy zbiorów $\cup$.
-- **Warunek konieczny i wystarczający ekstremum:** równość $f'(x_0) = 0$ wskazuje jedynie kandydatów (punkty stacjonarne). Ekstremum lokalne istnieje dopiero wtedy, gdy pochodna $f'(x)$ **zmienia znak** przy przejściu przez punkt $x_0$ (z $+$ na $-$ daje maksimum lokalne, z $-$ na $+$ daje minimum lokalne; brak zmiany znaku, jak dla $x^3$ w $0$, oznacza brak ekstremum).
+- **Warunek konieczny i wystarczający ekstremum:** równość $f'(x_0) = 0$ wskazuje jedynie kandydatów (punkty stacjonarne). Ekstremum lokalne istnieje, gdy pochodna **zmienia znak** (z $+$ na $-$ to maksimum, z $-$ na $+$ to minimum; brak zmiany znaku oznacza brak ekstremum).
 - **Rola dziedziny w funkcjach wymiernych:** każde badanie funkcji zaczynasz od wyznaczenia dziedziny $D_f$; punkty wykluczone z dziedziny dzielą oś na osobne przedziały i nigdy nie są ekstremami lokalnymi.
-- **Lokalny charakter ekstremum:** wartość maksimum lokalnego obliczasz zawsze ze wzoru samej funkcji $f(x_0)$ (nie z pochodnej!), a w funkcji złożonej z kilku gałęzi maksimum lokalne na jednej gałęzi może być mniejsze niż minimum lokalne na drugiej gałęzi.
+- **Lokalny charakter ekstremum:** wartość ekstremum liczysz ze wzoru samej funkcji $f(x_0)$, a nie z pochodnej. W funkcji o kilku gałęziach maksimum lokalne na jednej gałęzi bywa mniejsze niż minimum lokalne na drugiej.

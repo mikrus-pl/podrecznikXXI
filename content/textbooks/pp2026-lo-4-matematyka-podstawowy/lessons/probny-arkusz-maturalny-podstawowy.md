@@ -13,7 +13,24 @@ keywords: [próbny arkusz maturalny, zadania zamknięte, zadania otwarte, schema
 
 ## Zanim otworzysz arkusz: zasady próby generalnej
 
-Przed Tobą kompaktowy próbny arkusz maturalny z matematyki na poziomie podstawowym, zaprojektowany na **90 minut** samodzielnej pracy (dostosowany skalą do jednej dłuższej sesji treningowej). Zawiera **14 zadań** (8 zamkniętych oraz 6 wieloetapowych zadań otwartych), za które można zdobyć łącznie **30 punktów**. To sprawdzian realistyczny: każde zadanie sprawdza konkretny filar matury i uczy unikania pułapek, które omawialiśmy w obu częściach powtórki.
+Próbny arkusz w warunkach zbliżonych do egzaminacyjnych daje dwie bezcenne rzeczy: oswaja presję czasu i pokazuje jak na rentgenie, które działy masz już opanowane, a gdzie warto jeszcze poćwiczyć. Przed Tobą kompaktowy próbny arkusz maturalny z matematyki na poziomie podstawowym, zaprojektowany na **90 minut** samodzielnej pracy.
+
+Arkusz zawiera **14 zadań** za łącznie **30 punktów**: **8 zadań zamkniętych** (z wyborem jednej poprawnej odpowiedzi) oraz **6 zadań otwartych**. W zadaniach otwartych zapisujesz pełny tok rozumowania, a punkty przyznawane są za kolejne etapy według jawnego **schematu punktowania**. Traktuj tę próbę spokojnie – każdy wyłapany dzisiaj błąd to punkt uratowany na prawdziwej maturze.
+
+```recap
+title: Zanim zaczniesz – szybki dostęp do powtórek
+prompt: Jeśli po rozwiązaniu arkusza zechcesz wrócić do któregoś z filarów matury podstawowej, poniższe zakładki zaprowadzą Cię prosto do odpowiednich lekcji.
+tabs:
+  - label: Powtórka cz. 1 (algebra, funkcje, ciągi)
+    text: 'Logarytmy, dziedzina równań wymiernych, przesunięcia paraboli, nierówności kwadratowe, ciągi i procent składany.'
+    link: /lekcja/pp2026-lo-4-matematyka-podstawowy/powtorka-maturalna-algebra-funkcje-ciagi
+  - label: Powtórka cz. 2 (geometria i szanse)
+    text: 'Trygonometria kąta rozwartego, proste prostopadłe, trójkąty w bryłach, prawa skali $k, k^2, k^3$ oraz zdarzenie przeciwne.'
+    link: /lekcja/pp2026-lo-4-matematyka-podstawowy/powtorka-maturalna-geometria-i-prawdopodobienstwo
+  - label: Jak pisać uzasadnienia i dowody
+    text: 'Dowody nierówności metodą $L - P$, dowody podzielności przez zapis $2k + 1$ i rozkład na czynniki oraz dowody geometryczne.'
+    link: /lekcja/pp2026-lo-4-matematyka-podstawowy/jak-pisac-uzasadnienia-i-dowody
+```
 
 ```callout
 kind: wskazowka
@@ -581,10 +598,11 @@ Policz sumę wszystkich zdobytych punktów (maksymalnie $30\text{ pkt}$) i spraw
 | $9\text{–}14\text{ pkt}$ | $30\%\text{–}47\%$ | Próg zdawalności osiągnięty ($30\% = 9\text{ pkt}$), ale margines bezpieczeństwa jest mały | Wróć uważnie do obu lekcji powtórkowych, skup się na zadaniach pewniakach: logarytmach, nierównościach, ciągach i prostej |
 | $0\text{–}8\text{ pkt}$ | $0\%\text{–}27\%$ (poniżej $30\%$) | Sygnał alarmowy przed właściwym egzaminem | Potraktuj ten wynik jak cenny rentgen: zamiast uczyć się wszystkiego naraz, wybierz 4 działy z Części I i opanuj je do perfekcji krok po kroku |
 
-Spójrz na swoje błędy przez lupę – nie zapisuj w głowie „nie umiem matmy”, tylko **konkretnie nazwij przyczynę utraty każdego punktu**:
-- **Błąd w zadaniach 1–5, 9, 11, 13** $\to$ wróć do *Powtórki maturalnej cz. 1* (dziedzina, dzielenie przez $x$, parabola, ciągi).
-- **Błąd w zadaniach 6–8, 12, 14** $\to$ wróć do *Powtórki maturalnej cz. 2* (II ćwiartka, proste prostopadłe, trójkąty w bryłach, zliczanie i prawdopodobieństwo).
-- **Błąd w zadaniu 10** $\to$ wróć do lekcji o pisaniu uzasadnień i dowodów (zapis $2k + 1$, wyłączanie czynników, brak dowodzenia na przykładzie).
+Spójrz na swoje błędy przez lupę i konkretnie nazwij przyczynę utraty każdego punktu:
+
+- **Błąd w zadaniach 1–5, 9, 11, 13:** wróć do *Powtórki maturalnej cz. 1* (dziedzina, dzielenie przez $x$, parabola, ciągi).
+- **Błąd w zadaniach 6–8, 12, 14:** wróć do *Powtórki maturalnej cz. 2* (II ćwiartka, proste prostopadłe, trójkąty w bryłach, zliczanie i prawdopodobieństwo).
+- **Błąd w zadaniu 10:** wróć do lekcji o pisaniu uzasadnień i dowodów (zapis $2k + 1$, wyłączanie czynników, brak dowodzenia na przykładzie).
 
 ```steps
 title: Strategia na dzień egzaminu – cztery złote nawyki

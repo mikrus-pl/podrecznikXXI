@@ -12,25 +12,43 @@ keywords: [kwaśne opady, zakwaszanie oceanów, dwutlenek węgla, dwutlenek siar
 
 ## Znikające twarze z marmuru i słabnące rafy koralowe
 
-W historycznych centrach Krakowa, Aten i Rzymu rzeźby wykute w wapieniu i marmurze przetrwały w świetnym stanie setki lat, a w drugiej połowie XX wieku nagle zaczęły w oczach tracić rysy twarzy i detale. Tymczasem tysiące kilometrów dalej, w ciepłych morzach Pacyfiku i Atlantyku, biolodzy morscy zauważyli, że koralowce i drobne ślimaki morskie mają coraz większy kłopot z budowaniem twardych szkieletów i muszli.
+W historycznych centrach Krakowa, Aten i Rzymu rzeźby z wapienia i marmuru przetrwały w dobrym stanie setki lat. W drugiej połowie XX wieku nagle zaczęły szybko tracić rysy twarzy i drobne detale. Tysiące kilometrów dalej biolodzy morscy zauważyli inny niepokojący sygnał: koralowce i ślimaki morskie mają coraz większy kłopot z budowaniem twardych szkieletów i muszli.
 
-Na pierwszy rzut oka zniszczony zabytek w europejskim mieście i rafa koralowa na półkuli południowej nie mają ze sobą nic wspólnego. A jednak łączy je ten sam związek chemiczny – węglan wapnia ($\text{CaCO}_3$), z którego zbudowane są zarówno wapień i marmur, jak i muszle oraz rafy – oraz grupa gazowych tlenków niemetali w atmosferze: **$\text{CO}_2$, $\text{SO}_2$, $\text{NO}$ i $\text{NO}_2$**.
+Na pierwszy rzut oka zniszczony zabytek w europejskim mieście i rafa koralowa nie mają ze sobą nic wspólnego. Łączy je jednak ten sam związek budulcowy – węglan wapnia ($\text{CaCO}_3$), obecny w wapieniu, marmurze, muszlach i rafach. Wspólna jest też przyczyna ich niszczenia: gazowe tlenki niemetali w powietrzu (**$\text{CO}_2$, $\text{SO}_2$, $\text{NO}$ i $\text{NO}_2$**).
 
-Sprawdźmy, skąd te tlenki biorą się w powietrzu i co dokładnie robią po spotkaniu z wodą.
+W tej lekcji prześledzisz drogę tych gazów od źródeł emisji aż do kropel deszczu i wód oceanów. Zapiszesz równania ich przemian w kwasy i zobaczysz, jak wiedza chemiczna pomaga ograniczać kryzysy środowiskowe.
+
+```recap
+title: 'Zanim zaczniesz – szybkie przypomnienie'
+prompt: 'Ta lekcja łączy skład atmosfery z reakcjami kwasów i skalą pH. Otwórz wybraną zakładkę, jeśli chcesz odświeżyć wcześniejsze pojęcia.'
+tabs:
+  - label: 'Skład powietrza i zanieczyszczenia'
+    text: 'Główne składniki powietrza to azot ($\text{N}_2$) i tlen ($\text{O}_2$). Dwutlenek węgla jest składnikiem zmiennym, a $\text{SO}_2$ i tlenki azotu należą do zanieczyszczeń gazowych.'
+    link: /lekcja/pp2027-lo-1-chemia-podstawowy/sklad-powietrza-i-konfiguracje
+    linkLabel: 'Wróć do lekcji o składzie powietrza'
+  - label: 'Wiązania w N₂, O₂ i CO₂'
+    text: 'Potrójne wiązanie w cząsteczce azotu ($\text{N}\equiv\text{N}$) jest wyjątkowo trwałe, dlatego azot z powietrza reaguje z tlenem dopiero w bardzo wysokiej temperaturze.'
+    link: /lekcja/pp2027-lo-1-chemia-podstawowy/wiazanie-kowalencyjne-i-wzory-elektronowe
+    linkLabel: 'Wróć do lekcji o wiązaniu kowalencyjnym'
+  - label: 'Kwasy i dysocjacja (szkoła podstawowa)'
+    text: 'Kwasy w wodzie rozpadają się na kationy wodorowe ($\text{H}^+$) oraz aniony reszty kwasowej. To obecność jonów $\text{H}^+$ nadaje roztworowi odczyn kwasowy.'
+    link: /lekcja/pp2026-sp-8-chemia/dysocjacja-kwasow-i-zasad
+    linkLabel: 'Wróć do lekcji o dysocjacji kwasów (SP)'
+```
 
 ## Skąd w atmosferze biorą się CO₂, SO₂, NO i NO₂?
 
-Wszystkie cztery tlenki powstają zarówno w procesach przyrodniczych, jak i w wyniku działalności człowieka. Problem środowiskowy polega na tym, że od początku ery przemysłowej emisje antropogeniczne wielokrotnie zaburzyły naturalną równowagę.
+Wszystkie cztery tlenki powstają zarówno w procesach przyrodniczych, jak i w wyniku działalności człowieka – te drugie nazywamy **źródłami antropogenicznymi** (od greckiego *anthropos* – człowiek). Problem środowiskowy wynika z tego, że od początku ery przemysłowej emisje antropogeniczne wielokrotnie przekroczyły naturalne możliwości pochłaniania tych gazów.
 
 | Tlenek | Najważniejsze źródła naturalne | Najważniejsze źródła antropogeniczne (człowiek) |
 | :--- | :--- | :--- |
 | Dwutlenek węgla ($\text{CO}_2$) | oddychanie organizmów, rozkład materii organicznej, erupcje wulkaniczne, naturalne pożary lasów | spalanie paliw kopalnych (węgla, ropy, gazu ziemnego) w energetyce i transporcie, produkcja cementu, wylesianie |
-| Dwutlenek siarki ($\text{SO}_2$) | erupcje wulkaniczne, utlenianie siarkowodoru z mokradeł i źródeł geotermalnych | spalanie zasiarczonego węgla i olejów opałowych w elektrowniach oraz domowych kotłach, hutnictwo metali z rud siarczkowych |
+| Dwutlenek siarki ($\text{SO}_2$) | erupcje wulkaniczne, utlenianie siarkowodoru z mokradeł i źródeł geotermalnych | spalanie zasiarczonego węgla i olejów opałowych w elektrowniach oraz domowych kotłach, hutnictwo metali ze skał zawierających siarkę (rud siarczkowych) |
 | Tlenek azotu(II) ($\text{NO}$) i tlenek azotu(IV) ($\text{NO}_2$) | wyładowania atmosferyczne podczas burz (wysoka temperatura łączy $\text{N}_2$ z $\text{O}_2$), aktywność bakterii glebowych | silniki spalinowe (zwłaszcza wysokoprężne Diesla), elektrownie, elektrociepłownie, przemysł chemiczny (produkcja nawozów) |
 
 ### Jak powstają CO₂ i SO₂ z pierwiastków?
 
-Wiele procesów spalania paliw kopalnych sprowadza się w uproszczeniu do reakcji pierwiastków zawartych w paliwie – węgla i domieszek siarki – z tlenem z powietrza. Oba procesy można zapisać w postaci prostych równań reakcji syntezy (otrzymywania tlenków z pierwiastków):
+Spalanie paliw kopalnych sprowadza się w uproszczeniu do reakcji zawartego w nich węgla i domieszek siarki z tlenem z powietrza. Są to **reakcje syntezy**, czyli łączenia prostych substancji w jeden bardziej złożony związek:
 
 - spalanie całkowite węgla w tlenie daje bezbarwny, bezwonny dwutlenek węgla:
 
@@ -52,7 +70,11 @@ text: 'Pamiętasz z lekcji o wiązaniach, że azot ($\text{N}_2$) ma potrójne w
 
 ## Od gazu do kwasu: reakcje z wodą i pierwszy etap dysocjacji
 
-Zarówno $\text{CO}_2$, jak i $\text{SO}_2$ to **tlenki kwasowe** – po rozpuszczeniu w wodzie reagują z nią i tworzą kwasy tlenowe. Zanim zapiszemy równania, przypomnij sobie krótko **skalę pH**: roztwór obojętny (czysta woda) ma $\text{pH} = 7$, roztwory zasadowe mają $\text{pH} > 7$, a roztwory **kwaśne** mają $\text{pH} < 7$. Im niższe pH, tym wyższe stężenie kationów wodorowych ($\text{H}^+$) w wodzie.
+Zarówno $\text{CO}_2$, jak i $\text{SO}_2$ to **tlenki kwasowe** – tlenki niemetali, które po rozpuszczeniu w wodzie reagują z nią i tworzą **kwasy tlenowe** (kwasy zawierające w cząsteczce tlen). Reakcje te są **odwracalne** ($\rightleftharpoons$), co oznacza, że przebiegają jednocześnie w obie strony: tlenek łączy się z wodą w kwas, a część kwasu rozpada się z powrotem na tlenek i wodę.
+
+Powstałe kwasy ulegają następnie w wodzie **dysocjacji elektrolitycznej**, czyli rozpadowi na jony – w tym na kationy wodorowe ($\text{H}^+$). O tym, jak kwaśny jest roztwór, informuje **skala pH** (od $0$ do $14$): czysta woda ma odczyn obojętny ($\text{pH} = 7$), roztwory zasadowe mają $\text{pH} > 7$, a roztwory **kwaśne** mają $\text{pH} < 7$. Im więcej jonów $\text{H}^+$ w wodzie, tym niższa jest wartość pH.
+
+Zobacz teraz krok po kroku w powiększeniu, jak gazowy tlenek w kropli deszczu zamienia się w kwas i uwalnia kationy $\text{H}^+$.
 
 ```scene
 model: chemia/kwasne-opady-i-ocean
@@ -209,14 +231,16 @@ Kiedy w powietrzu gromadzą się duże ilości $\text{SO}_2$ i $\text{NO}_x$, pH
 ```callout
 kind: wskazowka
 title: Dobra wiadomość z historii chemii środowiska
-text: 'Kwaśne deszcze w Europie w latach 70. i 80. XX wieku zniszczyły ogromne połacie lasów (m.in. w Sudetach i Górach Izerskich). Wprowadzenie obowiązkowych instalacji **odsiarczania spalin** w elektrowniach, katalizatorów samochodowych oraz paliw niskosiarkowych sprawiło, że od 1990 roku emisja $\text{SO}_2$ w Europie spadła o ponad $80\%$, a lasy stopniowo się odradzają. To dowód, że wiedza chemiczna realnie rozwiązuje kryzysy środowiskowe!'
+text: 'Kwaśne deszcze w Europie w latach 70. i 80. XX wieku zniszczyły ogromne połacie lasów (m.in. w Sudetach i Górach Izerskich). Wprowadzenie obowiązkowych instalacji **odsiarczania spalin** (wychwytywania $\text{SO}_2$ w kominach elektrowni), katalizatorów samochodowych i paliw niskosiarkowych zmniejszyło emisję $\text{SO}_2$ w Europie od 1990 roku o ponad $80\%$. Lasy stopniowo się odradzają – wiedza chemiczna realnie rozwiązuje kryzysy środowiskowe.'
 ```
 
 ## Zakwaszanie oceanów: „drugi problem” dwutlenku węgla
 
-Kwaśne deszcze na lądzie udało się znacząco ograniczyć, ale emisje $\text{CO}_2$ wciąż są bardzo wysokie. Większość osób kojarzy dwutlenek węgla głównie z ociepleniem klimatu, jednak ten gaz wywołuje równolegle drugie, czysto chemiczne zjawisko – **zakwaszanie oceanów**.
+Kwaśne deszcze na lądzie udało się znacząco ograniczyć, ale emisje $\text{CO}_2$ wciąż są wysokie. Większość osób kojarzy ten gaz głównie z ociepleniem klimatu, jednak wywołuje on równolegle drugie, czysto chemiczne zjawisko – **zakwaszanie oceanów**.
 
-Oceany pochłaniają około **25–30%** całego dwutlenku węgla emitowanego przez człowieka. Z punktu widzenia klimatu działa to jak bufor spowalniający wzrost temperatury powietrza, ale odbywa się kosztem składu chemicznego wody morskiej.
+Oceany pochłaniają około **25–30%** całego dwutlenku węgla emitowanego przez człowieka. Dla klimatu działa to jak **bufor**, czyli układ łagodzący gwałtowny wzrost temperatury powietrza. Odbywa się to jednak kosztem składu chemicznego wody morskiej.
+
+Zanim uruchomisz poniższy model, zwróć uwagę na ważną cechę **skali pH**: jest to **skala logarytmiczna**. Nie rośnie ona równomiernie jak zwykła linijka – zmiana pH o zaledwie $1$ jednostkę oznacza aż **dziesięciokrotną** zmianę stężenia jonów $\text{H}^+$. Dlatego pozornie mały spadek pH oceanów z $8{,}2$ do $8{,}1$ oznacza wzrost stężenia jonów $\text{H}^+$ aż o około 26–30%!
 
 ```scene
 model: chemia/kwasne-opady-i-ocean
@@ -376,7 +400,7 @@ questions:
 
 ## Podsumowanie
 
-- Główne antropogeniczne źródła **$\text{CO}_2$, $\text{SO}_2$ oraz $\text{NO}$ i $\text{NO}_2$** to spalanie paliw kopalnych w energetyce i domowych piecach, transport spalinowy, hutnictwo oraz produkcja cementu; naturalnie gazy te pochodzą m.in. z wulkanów, oddychania, rozkładu materii i wyładowań atmosferycznych.
+- Główne antropogeniczne źródła **$\text{CO}_2$, $\text{SO}_2$, $\text{NO}$ i $\text{NO}_2$** to spalanie paliw kopalnych, transport spalinowy, hutnictwo i produkcja cementu. Naturalnie gazy te pochodzą m.in. z wulkanów, oddychania, rozkładu materii i burz.
 - Otrzymywanie tlenków z pierwiastków: $\text{C} + \text{O}_2 \to \text{CO}_2$ oraz $\text{S} + \text{O}_2 \to \text{SO}_2$.
 - Reakcje z wodą: $\text{CO}_2 + \text{H}_2\text{O} \rightleftharpoons \text{H}_2\text{CO}_3$ oraz $\text{SO}_2 + \text{H}_2\text{O} \rightleftharpoons \text{H}_2\text{SO}_3$.
 - Pierwszy etap dysocjacji powstających kwasów: $\text{H}_2\text{CO}_3 \xrightarrow{\text{H}_2\text{O}} \text{H}^+ + \text{HCO}_3^-$ oraz $\text{H}_2\text{SO}_3 \xrightarrow{\text{H}_2\text{O}} \text{H}^+ + \text{HSO}_3^-$.

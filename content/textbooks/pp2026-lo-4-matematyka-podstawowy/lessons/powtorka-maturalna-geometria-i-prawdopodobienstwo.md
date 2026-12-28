@@ -13,9 +13,27 @@ keywords: [trygonometria kąta rozwartego, proste prostopadłe, prosta pionowa, 
 
 ## Dlaczego geometria i prawdopodobieństwo dają najpewniejsze punkty na maturze?
 
-Wiele osób boi się zadań ze stereometrii albo z geometrii analitycznej, ponieważ na pierwszy rzut oka widać w nich mniej gotowych wzorów do podstawienia niż w algebrze. Tymczasem druga połowa matury podstawowej jest zaskakująco przewidywalna. Większość punktów zdobywa się tu nie dzięki długim rachunkom, lecz dzięki **jednej trafnej decyzji na samym początku zadania**: jaki znak ma cosinus kąta rozwartego, który odcinek w podstawie ostrosłupa tworzy trójkąt prostokątny z wysokością, do której potęgi podnieść skalę podobieństwa oraz czy lepiej liczyć zdarzenie wprost, czy przez zdarzenie przeciwne.
+Wiele osób obawia się zadań ze stereometrii albo z geometrii analitycznej, ponieważ na pierwszy rzut oka widać w nich mniej gotowych wzorów niż w algebrze. Tymczasem te same narzędzia – kąty, proste w układzie współrzędnych, skalowanie brył i rachunek szans – napędzają nawigację, architekturę i analizę danych, a na maturze dają zaskakująco przewidywalne punkty.
 
-Ta lekcja zbiera całą geometryczno-probabilistyczną połowę egzaminu w pięć czytelnych filarów, tłumaczy, **dlaczego** każda z tych zasad działa, i pozwala przećwiczyć je w pięciu przekrojowych zadaniach.
+Większość sukcesu zależy tu od **jednej trafnej decyzji na starcie**: właściwego znaku funkcji trygonometrycznej, wyboru właściwego trójkąta w bryle, właściwej potęgi skali albo użycia zdarzenia przeciwnego. Ta lekcja zbiera całą geometryczno-probabilistyczną połowę egzaminu w pięć jasnych filarów i odblokowuje pewne rozwiązywanie zadań przed próbnym arkuszem.
+
+```recap
+title: Zanim zaczniesz – lekcje źródłowe z klas III i IV
+prompt: Jeśli chcesz odświeżyć szczegółowe wyprowadzenia z trygonometrii, prostych, skalowania brył albo prawdopodobieństwa, otwórz wybraną kartę.
+tabs:
+  - label: Trygonometria kąta rozwartego
+    text: 'W II ćwiartce układu współrzędnych ($90^\circ < \alpha < 180^\circ$) mamy $x < 0$ i $y > 0$, więc sinus jest dodatni, a cosinus i tangens są ujemne.'
+    link: /lekcja/pp2026-lo-3-matematyka-podstawowy/trygonometria-kata-rozwartego
+  - label: Proste równoległe i prostopadłe
+    text: 'Proste ukośne są prostopadłe wtedy i tylko wtedy, gdy $a_1 \cdot a_2 = -1$. Prosta pionowa $x = c$ jest prostopadła do poziomej $y = d$.'
+    link: /lekcja/pp2026-lo-3-matematyka-podstawowy/proste-rownolegle-i-prostopadle
+  - label: Skala podobieństwa k, k² i k³
+    text: 'W bryłach podobnych o skali $k$ długości rosną $k$ razy, pola powierzchni $k^2$ razy, a objętości i masy aż $k^3$ razy.'
+    link: /lekcja/pp2026-lo-4-matematyka-podstawowy/skalowanie-obwodow-pol-i-objetosci
+  - label: Prawdopodobieństwo klasyczne
+    text: 'Gdy wyniki w $\Omega$ są równoprawne, stosujemy $P(A) = \frac{\lvert A \rvert}{\lvert \Omega \rvert}$, a przy zwrocie „co najmniej raz” korzystamy z dopełnienia $P(A) = 1 - P(A'')$.'
+    link: /lekcja/pp2026-lo-4-matematyka-podstawowy/prawdopodobienstwo-klasyczne
+```
 
 ## Mapa strategiczna: cztery działy, jedna logika
 
@@ -66,7 +84,8 @@ $$
 \sin\alpha = \frac{y}{r}, \qquad \cos\alpha = \frac{x}{r}, \qquad \operatorname{tg}\alpha = \frac{y}{x} \quad (\text{dla } x \neq 0)
 $$
 
-Dla kąta rozwartego ($90^\circ < \alpha < 180^\circ$) ramię końcowe wpada do **II ćwiartki**: punkt $P$ wciąż leży **nad osią $OX$** (więc $y > 0$), ale znajduje się już **na lewo od osi $OY$** (więc $x < 0$). Promień $r$ jest zawsze dodatni. Stąd bez żadnego zgadywania wynikają wszystkie znaki w II ćwiartce:
+Dla kąta rozwartego ($90^\circ < \alpha < 180^\circ$) ramię końcowe wpada do **II ćwiartki**: punkt $P$ leży **nad osią $OX$** ($y > 0$), ale już **na lewo od osi $OY$** ($x < 0$). Ponieważ promień $r$ jest zawsze dodatni, znaki wszystkich funkcji wynikają wprost ze znaków współrzędnych:
+
 - $\sin\alpha = \frac{y}{r} > 0$ (plus przez plus daje plus),
 - $\cos\alpha = \frac{x}{r} < 0$ (minus przez plus daje minus),
 - $\operatorname{tg}\alpha = \frac{y}{x} < 0$ (plus przez minus daje minus).
@@ -89,9 +108,38 @@ Na chłopski rozum: aby uzyskać współczynnik prostej prostopadłej do prostej
 
 **Skąd bierze się to odwrócenie i zmiana znaku?** Wyobraź sobie „schodek” na prostej o nachyleniu $a_1 = \frac{3}{2}$: idziesz $2$ jednostki w prawo i $3$ w górę. Gdy obrócisz ten trójkąt schodkowy o $90^\circ$ w prawo, pion zamienia się miejscami z poziomem: teraz idziesz $3$ jednostki w prawo i $2$ w **dół**. Nowe nachylenie to $\frac{-2}{3} = -\frac{2}{3}$ – ułamek odwrócił się do góry nogami i zmienił znak, dlatego iloczyn zawsze daje $-1$.
 
-**Głębokie dlaczego prosta pionowa nie ma współczynnika kierunkowego $a$?** Współczynnik kierunkowy mierzy nachylenie: $a = \frac{\Delta y}{\Delta x}$ – o ile zmienia się wysokość $y$, gdy przesuniemy się o $1$ w prawo. Na prostej pionowej (na przykład $x = 5$) wszystkie punkty mają tę samą współrzędną $x = 5$, więc zmiana pozioma wynosi $\Delta x = 0$. Nie wolno dzielić przez zero! Dlatego prosta pionowa **nie daje się zapisać w postaci $y = ax + b$** – ma po prostu równanie $x = c$. Każda prosta do niej prostopadła jest pozioma i ma równanie $y = d$ (czyli $a = 0$, dla którego także nie dzielimy przez $a_1$ we wzorze $a_2 = -\frac{1}{a_1}$).
+**Dlaczego prosta pionowa nie ma współczynnika kierunkowego $a$?** **Współczynnik kierunkowy** $a = \frac{\Delta y}{\Delta x}$ mierzy nachylenie prostej – czyli o ile zmienia się wysokość $y$, gdy przesuniemy się o $1$ w prawo. Na prostej pionowej (np. $x = 5$) wszystkie punkty mają tę samą współrzędną $x = 5$, więc zmiana pozioma wynosi $\Delta x = 0$.
+
+Ponieważ nie wolno dzielić przez zero, prosta pionowa **nie daje się zapisać jako $y = ax + b$** – ma po prostu równanie $x = c$. Każda prosta do niej prostopadła jest pozioma i ma równanie $y = d$ (z $a = 0$, więc tu też nie stosujemy wzoru $a_2 = -\frac{1}{a_1}$).
 
 ### 3. Wybór właściwego trójkąta prostokątnego w ostrosłupie i stożku
+
+Najdroższy błąd w stereometrii polega na pomyleniu dwóch kątów w ostrosłupie prawidłowym czworokątnym (o podstawie kwadratu o boku $a$): kąta nachylenia **krawędzi bocznej** do podstawy z kątem nachylenia **ściany bocznej** do podstawy.
+
+Kąt między dwiema płaszczyznami (**kąt dwuścienny**) mierzymy między dwoma odcinkami **prostopadłymi do ich wspólnej krawędzi podstawy**. W ścianie bocznej jest to jej wysokość $h_b$, a w podstawie – odcinek od środka tej krawędzi do środka kwadratu, czyli $\frac{a}{2}$. Z kolei w stożku trójkąt prostokątny tworzą promień podstawy $r$, wysokość $H$ oraz **tworząca** $l$ (odcinek łączący wierzchołek stożka z punktem na okręgu podstawy).
+
+Spójrz na przekrój i tabelę porównawczą – widać w nich dokładnie, który odcinek leży w podstawie:
+
+```text
+          S (wierzcholek)                  S (wierzcholek)
+         /|\                              /|\
+        / | \                            / | \
+     k /  |H \ k                     hb /  |H \ hb
+      /   |   \                        /   |   \
+     /alfa|    \                      /beta|    \
+    A-----+-----C                    M-----+-----N
+      d/2   d/2                        a/2   a/2
+  (przekroj wzdluz przekatnej       (przekroj prostopadly do
+   podstawy: d/2 = a*sqrt(2)/2)      krawedzi podstawy: a/2)
+```
+
+| Obiekt i dany kąt | Pionowa przyprostokątna | Pozioma przyprostokątna (w podstawie) | Przeciwprostokątna |
+|---|---|---|---|
+| Ostrosłup prawidłowy czworokątny – kąt **krawędzi bocznej** z podstawą | wysokość bryły $H$ | połowa przekątnej podstawy $\frac{d}{2} = \frac{a\sqrt{2}}{2}$ | krawędź boczna $k$ |
+| Ostrosłup prawidłowy czworokątny – kąt **ściany bocznej** z podstawą | wysokość bryły $H$ | połowa boku podstawy $\frac{a}{2}$ | wysokość ściany bocznej $h_b$ |
+| Stożek – kąt **tworzącej** z podstawą | wysokość stożka $H$ | promień podstawy $r$ | tworząca stożka $l$ |
+
+Przetestuj wybór właściwego trójkąta na interaktywnym modelu:
 
 ```scene
 model: matematyka/przekroje-graniastoslupa-i-ostroslupa
@@ -132,28 +180,15 @@ parts:
     text: 'Twierdzenie Pitagorasa; w krokach „Sprawdź” szukana długość jest zakryta.'
 ```
 
-Najdroższy błąd w stereometrii polega na pomyleniu dwóch kątów w ostrosłupie prawidłowym czworokątnym (o podstawie kwadratu o boku $a$): kąta nachylenia **krawędzi bocznej** do podstawy z kątem nachylenia **ściany bocznej** do podstawy. Dlaczego przy kącie ściany bocznej pojawia się $\frac{a}{2}$ i wysokość ściany bocznej $h_b$? Bo kąt między dwiema płaszczyznami (kąt dwuścienny) mierzymy zawsze między dwoma odcinkami **prostopadłymi do wspólnej krawędzi podstawy** – w ścianie bocznej jest to jej wysokość $h_b$, a w podstawie odcinek od środka tej krawędzi do środka kwadratu, czyli $\frac{a}{2}$. Spójrz na przekrój i tabelę porównawczą – widać w nich dokładnie, który odcinek leży w podstawie:
-
-```text
-          S (wierzcholek)                  S (wierzcholek)
-         /|\                              /|\
-        / | \                            / | \
-     k /  |H \ k                     hb /  |H \ hb
-      /   |   \                        /   |   \
-     /alfa|    \                      /beta|    \
-    A-----+-----C                    M-----+-----N
-      d/2   d/2                        a/2   a/2
-  (przekroj wzdluz przekatnej       (przekroj prostopadly do
-   podstawy: d/2 = a*sqrt(2)/2)      krawedzi podstawy: a/2)
-```
-
-| Obiekt i dany kąt | Pionowa przyprostokątna | Pozioma przyprostokątna (w podstawie) | Przeciwprostokątna |
-|---|---|---|---|
-| Ostrosłup prawidłowy czworokątny – kąt **krawędzi bocznej** z podstawą | wysokość bryły $H$ | połowa przekątnej podstawy $\frac{d}{2} = \frac{a\sqrt{2}}{2}$ | krawędź boczna $k$ |
-| Ostrosłup prawidłowy czworokątny – kąt **ściany bocznej** z podstawą | wysokość bryły $H$ | połowa boku podstawy $\frac{a}{2}$ | wysokość ściany bocznej $h_b$ |
-| Stożek – kąt **tworzącej** z podstawą | wysokość stożka $H$ | promień podstawy $r$ | tworząca stożka $l$ |
-
 ### 4. Skala podobieństwa k, k² i k³
+
+Gdy powiększasz bryłę proporcjonalnie w **skali podobieństwa** $k$ (np. $k = 3$), rozciągasz ją $k$ razy wzdłuż szerokości, głębokości i wysokości. Każdy wymiar dokłada jeden czynnik $k$:
+
+- **Długość** (krawędź, obwód, promień) jest jednowymiarowa, więc mnoży się przez **$k$** ($3$ razy).
+- **Pole** (podstawy, ściany, powierzchni całkowitej) jest dwuwymiarowe, więc mnoży się przez **$k^2$** ($9$ razy).
+- **Objętość** (pojemność i masa bryły z tego samego materiału) jest trójwymiarowa, więc mnoży się przez **$k^3$** ($27$ razy).
+
+Sprawdź to na sześcianie i przekroju ostrosłupa:
 
 ```scene
 model: matematyka/skalowanie-bryl-podobnych
@@ -191,12 +226,17 @@ parts:
     text: 'Długość $\times k$, pole $\times k^2$, objętość $\times k^3$.'
 ```
 
-**Głębokie dlaczego?** Jeśli powiększasz model samochodu albo stożka w skali $k = 3$, to rozciągasz go $3$ razy wzdłuż szerokości, $3$ razy wzdłuż głębokości i $3$ razy wzdłuż wysokości:
-- każda **długość** (krawędź, obwód, przekątna, promień) jest jednowymiarowa, więc mnoży się przez **$k$** ($3$ razy),
-- każde **pole** (pole podstawy, pole ściany, pole powierzchni całkowitej) jest dwuwymiarowe (długość $\times$ szerokość), więc mnoży się przez $k \cdot k = \mathbf{k^2}$ ($9$ razy),
-- każda **objętość** (pojemność, masa bryły z tego samego materiału) jest trójwymiarowa (długość $\times$ szerokość $\times$ wysokość), więc mnoży się przez $k \cdot k \cdot k = \mathbf{k^3}$ ($27$ razy).
-
 ### 5. Potęga zdarzenia przeciwnego w prawdopodobieństwie
+
+**Zdarzenie przeciwne** $A'$ to zbiór wszystkich wyników doświadczenia, w których zdarzenie $A$ **nie zachodzi**. Ponieważ zdarzenia $A$ i $A'$ wykluczają się i razem obejmują wszystkie możliwe wyniki, ich prawdopodobieństwa zawsze sumują się do $1$.
+
+```callout
+kind: zapamietaj
+title: Słowo-klucz „co najmniej raz” = włącz zdarzenie przeciwne!
+text: 'Dla każdego zdarzenia $A$ i jego zdarzenia przeciwnego $A''$ zachodzi $P(A) + P(A'') = 1$, czyli $P(A) = 1 - P(A'')$. Gdy w zadaniu widzisz zwroty **„co najmniej raz”**, **„przynajmniej jeden”** albo sytuację, w której przeciwieństwo ma zaledwie jeden prosty przypadek (np. „wypadły różne liczby oczek” $\to$ przeciwieństwo: „wypadły takie same oczka”), znacznie szybciej i bezpieczniej policzyć $P(A'')$ i odjąć je od $1$.'
+```
+
+Przetestuj tę sztuczkę na tabelce dwóch rzutów kostką:
 
 ```scene
 model: matematyka/drzewko-i-tabelka-losowania
@@ -226,12 +266,6 @@ parts:
   - id: prawdopodobienstwo
     name: Prawdopodobieństwo
     text: 'Z dopełnieniem: $P(A) = 1 - P(A'')$.'
-```
-
-```callout
-kind: zapamietaj
-title: Słowo-klucz „co najmniej raz” = włącz zdarzenie przeciwne!
-text: 'Dla każdego zdarzenia $A$ i jego zdarzenia przeciwnego $A''$ zachodzi $P(A) + P(A'') = 1$, czyli $P(A) = 1 - P(A'')$. Gdy w zadaniu widzisz zwroty **„co najmniej raz”**, **„przynajmniej jeden”** albo sytuację, w której przeciwieństwo ma zaledwie jeden prosty przypadek (np. „wypadły różne liczby oczek” $\to$ przeciwieństwo: „wypadły takie same oczka”), znacznie szybciej i bezpieczniej policzyć $P(A'')$ i odjąć je od $1$.'
 ```
 
 ## Trening maturalny: 5 przekrojowych zadań z pełnymi omówieniami

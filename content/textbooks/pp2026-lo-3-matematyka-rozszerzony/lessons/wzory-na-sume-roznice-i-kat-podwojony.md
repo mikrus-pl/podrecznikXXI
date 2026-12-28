@@ -13,7 +13,15 @@ keywords: [sinus sumy, cosinus sumy, tangens sumy, różnica kątów, kąt podwo
 
 ## Czy sinus sumy to suma sinusów? Najgroźniejszy mit w trygonometrii
 
-Załóżmy, że potrzebujesz dokładnej wartości liczby $\sin 75^\circ$ bez użycia kalkulatora. Znasz już wartości funkcji dla kątów $45^\circ$ oraz $30^\circ$, a ich suma daje dokładnie $75^\circ$. Pierwszy, bardzo kuszący pomysł brzmi: czy można rozbić $\sin(45^\circ + 30^\circ)$ na sumę $\sin 45^\circ + \sin 30^\circ$?
+Składanie kolejnych obrotów w robotyce i grafice 3D, nakładanie się fal dźwiękowych w akustyce oraz wyznaczanie dokładnych kątów w fizyce wymagają obliczania funkcji trygonometrycznych sumy lub różnicy dwóch kątów. Załóżmy, że potrzebujesz dokładnej wartości $\sin 75^\circ$ bez kalkulatora, znając wartości dla $45^\circ$ i $30^\circ$. Pierwszy, kuszący pomysł brzmi: czy można rozbić $\sin(45^\circ + 30^\circ)$ na sumę $\sin 45^\circ + \sin 30^\circ$?
+
+Zanim zaufasz tej intuicji, sprawdź ją na prostym **kontrprzykładzie** (jednym zestawie liczb obalającym fałszywy wzór): weź $\alpha = 30^\circ$ oraz $\beta = 60^\circ$.
+- Lewa strona wynosi $\sin(30^\circ + 60^\circ) = \sin 90^\circ = 1$.
+- Prawa strona wynosi $\sin 30^\circ + \sin 60^\circ = \frac{1}{2} + \frac{\sqrt{3}}{2} \approx 1{,}366$.
+
+Liczba $1{,}366$ przekracza $1$, więc **nie może być sinusem żadnego kąta rzeczywistego**! Funkcje trygonometryczne **nie są addytywne** (nie rozkładają się na sumę argumentów): w ogólności $\sin(\alpha + \beta) \neq \sin\alpha + \sin\beta$, $\cos(\alpha + \beta) \neq \cos\alpha + \cos\beta$ oraz $\operatorname{tg}(\alpha + \beta) \neq \operatorname{tg}\alpha + \operatorname{tg}\beta$. W tej lekcji wyprowadzisz prawdziwe **tożsamości trygonometryczne** (równości prawdziwe dla każdego dopuszczalnego kąta), które pozwolą liczyć $\sin 75^\circ$, $\operatorname{tg} 15^\circ$ i przekształcać równania z kątem $2x$.
+
+Przetestuj inne pary kątów na poniższej scenie i sprawdź, kiedy dwa słupki w ogóle mogą być równe.
 
 ```scene
 model: matematyka/wzory-sumy-katow
@@ -59,12 +67,6 @@ parts:
     text: 'Punkt kąta $\alpha$ ma współrzędne $(\cos\alpha, \sin\alpha)$.'
 ```
 
-Zanim zaufasz tej intuicji, sprawdź ją na jeszcze prostszym przykładzie liczbowym: weź $\alpha = 30^\circ$ oraz $\beta = 60^\circ$.
-- Lewa strona równości wynosi $\sin(30^\circ + 60^\circ) = \sin 90^\circ$, czyli dokładnie $1$.
-- Prawa strona równości wynosi $\sin 30^\circ + \sin 60^\circ = \frac{1}{2} + \frac{\sqrt{3}}{2}$, czyli w przybliżeniu $0{,}5 + 0{,}866 = 1{,}366$.
-
-Liczba $1{,}366$ przekracza $1$, a więc **nie może być sinusem żadnego kąta rzeczywistego**! Ten jeden konkretny kontrprzykład pokazuje ostatecznie, że **funkcje trygonometryczne nie są addytywne**: w ogólności $\sin(\alpha + \beta) \neq \sin\alpha + \sin\beta$, $\cos(\alpha + \beta) \neq \cos\alpha + \cos\beta$ oraz $\operatorname{tg}(\alpha + \beta) \neq \operatorname{tg}\alpha + \operatorname{tg}\beta$. Aby więc obliczyć dokładnie $\sin 75^\circ$, $\operatorname{tg} 15^\circ$ albo przekształcić równanie zawierające jednocześnie $\sin 2x$ i $\cos x$, potrzebujemy prawdziwych wzorów na funkcje sumy, różnicy i kąta podwojonego.
-
 ```recap
 title: Zanim zaczniesz – narzędzia, z których wyprowadzimy dzisiejsze wzory
 prompt: Wszystkie wzory w tej lekcji wynikają jak kostki domina z jednego obliczenia odległości punktów na okręgu jednostkowym. Rozwiń potrzebną kartę.
@@ -87,7 +89,14 @@ tabs:
 
 ## Skąd bierze się wzór na cosinus różnicy i cała rodzina wzorów na sumę i różnicę?
 
-Zamiast podawać gotowe wzory do zapamiętania, zobacz, skąd naprawdę pochodzi pierwszy, najważniejszy z nich: wzór na $\cos(\alpha - \beta)$.
+Zamiast podawać gotowe wzory do zapamiętania, zobacz, skąd pochodzi pierwszy z nich: wzór na $\cos(\alpha - \beta)$. Na okręgu jednostkowym (o środku $O = (0, 0)$ i promieniu $1$) zaznaczamy punkty $A = (\cos\alpha, \sin\alpha)$ oraz $B = (\cos\beta, \sin\beta)$. Odpowiadają one dowolnym **kątom skierowanym** $\alpha$ i $\beta$, czyli kątom odkładanym z kierunkiem obrotu: przeciwnie do wskazówek zegara na plus, a zgodnie na minus.
+
+Kąt skierowany od ramienia $OB$ do ramienia $OA$ ma miarę $\alpha - \beta$. Wykonajmy teraz sztywny obrót całej **cięciwy** $AB$ (odcinka łączącego dwa punkty okręgu) wokół początku układu $O$ o kąt $-\beta$:
+
+- punkt $B$ (leżący pod kątem $\beta$) ląduje na dodatniej półosi $OX$, w punkcie $B' = (1, 0)$,
+- punkt $A$ (leżący pod kątem $\alpha$) przechodzi w punkt $A' = \bigl(\cos(\alpha - \beta),\; \sin(\alpha - \beta)\bigr)$.
+
+Obrót jest **izometrią** (przekształceniem zachowującym wszystkie długości odcinków – nie rozciąga ani nie skraca figur). Dlatego kwadrat długości cięciwy $AB$ jest równy kwadratowi długości obróconej cięciwy $A'B'$. Zobacz ten obrót na poniższej scenie, a potem prześledź rachunek krok po kroku.
 
 ```scene
 model: matematyka/wzory-sumy-katow
@@ -144,14 +153,6 @@ parts:
     name: Okrąg jednostkowy
     text: 'Promień $1$, więc $\cos^2 + \sin^2 = 1$ dla każdego z punktów – stąd dwójki w obu wzorach.'
 ```
-
-Zaznaczmy na okręgu jednostkowym (o środku $O = (0, 0)$ i promieniu $1$) dwa punkty odpowiadające dowolnym kątom skierowanym $\alpha$ oraz $\beta$: punkt $A = (\cos\alpha, \sin\alpha)$ oraz punkt $B = (\cos\beta, \sin\beta)$. Kąt skierowany od ramienia $OB$ do ramienia $OA$ ma miarę równą dokładnie $\alpha - \beta$.
-
-Teraz wykonajmy prosty, sztywny obrót całego odcinka (cięciwy) $AB$ wokół początku układu $O$ o kąt $-\beta$ (czyli o kąt $\beta$ zgodnie z ruchem wskazówek zegara):
-- punkt $B$ (leżący pod kątem $\beta$) ląduje dokładnie na dodatniej półosi $OX$, w punkcie $B' = (1, 0)$,
-- punkt $A$ (leżący pod kątem $\alpha$) przesuwa się na pozycję o kącie $\alpha - \beta$, czyli w punkt $A' = \bigl(\cos(\alpha - \beta),\; \sin(\alpha - \beta)\bigr)$.
-
-Obrót jest izometrią – nie rozciąga ani nie skraca odcinków. Dlatego kwadrat długości starej cięciwy $AB$ musi być dokładnie równy kwadratowi długości obróconej cięciwy $A'B'$. Policzmy obie strony krok po kroku!
 
 ```derivation
 title: Wyprowadzenie wzoru na cosinus różnicy
@@ -312,7 +313,9 @@ text: |
 
 ## Funkcje kąta podwojonego – trzy twarze cosinusa 2α
 
-Kiedy w trzech wzorach na funkcje sumy kątów $\alpha + \beta$ wstawimy $\beta = \alpha$, kąt $\alpha + \alpha$ staje się kątem podwojonym $2\alpha$. Nie powstają żadne nowe tajemnice – to po prostu szczególny przypadek znanych już zależności:
+**Kąt podwojony** to po prostu kąt dwa razy większy od danego kąta $\alpha$, czyli $2\alpha$. Uwaga na częstą pomyłkę: $\sin 2\alpha$ oznacza sinus kąta $2\alpha$, a **nie** podwojoną wartość sinusa $2\sin\alpha$!
+
+Kiedy we wzorach na funkcje sumy $\alpha + \beta$ wstawimy $\beta = \alpha$, kąt $\alpha + \alpha$ staje się kątem podwojonym $2\alpha$. Nie powstają żadne nowe tajemnice – to szczególny przypadek znanych już zależności:
 
 - Wstawiając $\beta = \alpha$ do wzoru na sinus sumy, dostajemy $\sin\alpha\cos\alpha + \cos\alpha\sin\alpha$, czyli $\sin 2\alpha = 2\sin\alpha\cos\alpha$.
 - Wstawiając $\beta = \alpha$ do wzoru na cosinus sumy, dostajemy $\cos\alpha\cos\alpha - \sin\alpha\sin\alpha$, czyli $\cos 2\alpha = \cos^2\alpha - \sin^2\alpha$.
@@ -410,7 +413,7 @@ Rozwiąż poniższe zadania samodzielnie, zanim odsłonisz rozwiązania krok po 
 ```reveal
 title: Zadanie 1 – Dokładna wartość tangensa bez kalkulatora
 prompt: 'Oblicz dokładną wartość $\operatorname{tg} 15^\circ$, przedstawiając kąt $15^\circ$ jako różnicę $45^\circ - 30^\circ$, a wynik zapisz bez niewymierności w mianowniku.'
-hint: 'Zastosuj wzór $\operatorname{tg}(\alpha - \beta) = \frac{\operatorname{tg}\alpha - \operatorname{tg}\beta}{1 + \operatorname{tg}\alpha\operatorname{tg}\beta}$. Po uproszczeniu piętrowego ułamka pomnóż licznik i mianownik przez wyrażenie sprzężone $3 - \sqrt{3}$.'
+hint: 'Zastosuj wzór $\operatorname{tg}(\alpha - \beta) = \frac{\operatorname{tg}\alpha - \operatorname{tg}\beta}{1 + \operatorname{tg}\alpha\operatorname{tg}\beta}$. Po uproszczeniu piętrowego ułamka pomnóż licznik i mianownik przez wyrażenie sprzężone (z przeciwnym znakiem przed pierwiastkiem), czyli $3 - \sqrt{3}$.'
 idea: 'Kąt $15^\circ$ to różnica dwóch kątów z tabeli: $45^\circ - 30^\circ$. Wzór na tangens różnicy wyraża $\operatorname{tg}(\alpha - \beta)$ przez $\operatorname{tg}\alpha$ i $\operatorname{tg}\beta$. Pierwiastek z mianownika usuwamy, mnożąc licznik i mianownik przez wyrażenie sprzężone.'
 steps:
   - eq: '\operatorname{tg} 15^\circ = \frac{\operatorname{tg} 45^\circ - \operatorname{tg} 30^\circ}{1 + \operatorname{tg} 45^\circ \cdot \operatorname{tg} 30^\circ}'
@@ -622,4 +625,4 @@ questions:
 - **Sinus i cosinus sumy oraz różnicy:** sinus miesza funkcje i zachowuje znak ($\sin(\alpha \pm \beta) = \sin\alpha\cos\beta \pm \cos\alpha\sin\beta$), natomiast cosinus grupuje jednakowe funkcje i odwraca znak ($\cos(\alpha \pm \beta) = \cos\alpha\cos\beta \mp \sin\alpha\sin\beta$).
 - **Tangens sumy i różnicy z kontrolą dziedziny:** wzór $\operatorname{tg}(\alpha \pm \beta) = \frac{\operatorname{tg}\alpha \pm \operatorname{tg}\beta}{1 \mp \operatorname{tg}\alpha\operatorname{tg}\beta}$ wymaga istnienia tangensów obu kątów i niezerowego mianownika.
 - **Funkcje kąta podwojonego:** podstawienie $\beta = \alpha$ daje $\sin 2\alpha = 2\sin\alpha\cos\alpha$, $\operatorname{tg} 2\alpha = \frac{2\operatorname{tg}\alpha}{1 - \operatorname{tg}^2\alpha}$ oraz trzy równoważne postacie cosinusa: $\cos^2\alpha - \sin^2\alpha$, $2\cos^2\alpha - 1$ oraz $1 - 2\sin^2\alpha$.
-- **Praca w dwie strony:** świadomy wybór jednej z trzech postaci $\cos 2\alpha$ (na przykład w celu skrócenia jedynki w wyrażeniu $1 + \cos 2\alpha$) oraz umiejętność zwijania wyrażeń od prawej strony do lewej to podstawowe narzędzia w dowodach i równaniach trygonometrycznych.
+- **Praca w dwie strony:** świadomie dobieraj jedną z trzech postaci $\cos 2\alpha$ (np. aby skrócić jedynkę w wyrażeniu $1 + \cos 2\alpha$). Równie ważna w dowodach i równaniach jest umiejętność zwijania wyrażeń od prawej strony do lewej.

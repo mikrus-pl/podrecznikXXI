@@ -13,12 +13,16 @@ keywords: [przesunięcie wykresu, translacja, wektor przesunięcia, przesunięci
 
 ## Dwa termometry i transmisja z opóźnieniem
 
-Wyobraź sobie dwa doświadczenia z wykresem temperatury powietrza $y = f(x)$, gdzie $x$ to godzina, a $y$ to temperatura w stopniach Celsjusza. Załóżmy, że w zwykły dzień najcieplej jest o 14:00 i wtedy termometr pokazuje $20^\circ\text{C}$, czyli $f(14) = 20$.
+W fizyce, analizie danych i elektronice ten sam wykres często pojawia się przesunięty w czasie albo w poziomie. Tak zachowuje się opóźniony sygnał z czujnika, korekta błędu pomiaru albo wykres ruchu rozpoczynającego się później.
 
-1. **Rozkalibrowany termometr.** Czujnik w ogrodzie zawsze zawyża pomiar dokładnie o $2^\circ\text{C}$. O każdej godzinie $x$ pokazuje więc wartość $g(x) = f(x) + 2$. Tu wszystko zgadza się z intuicją: dodanie $+2$ na końcu wzoru podnosi cały wykres o $2$ jednostki **w górę**. O 14:00 zobaczysz na nim $22^\circ\text{C}$.
-2. **Transmisja z opóźnieniem.** Wyobraź sobie teraz, że oglądasz wykres tej samej temperatury, ale system zapisuje dane z **3-godzinnym opóźnieniem**. Kiedy na opóźnionym wykresie $h(x)$ pojawi się szczyt $20^\circ\text{C}$, który w rzeczywistości był o 14:00? Dopiero o 17:00! Na osi czasu szczyt przesunął się o $3$ jednostki **w prawo** – z godziny $14$ na godzinę $17$.
+Zrozumienie przesunięć pozwala szybko szkicować nowe wykresy bez liczenia tabeli punktów od zera. Ułatwia też odczytywanie wzorów funkcji kwadratowych, wartości bezwzględnej oraz hiperboli.
 
-A jaki wzór ma ta opóźniona funkcja $h$? Żeby dowiedzieć się, co $h$ pokazuje o godzinie $x$, musisz sprawdzić, jaka była prawdziwa temperatura **3 godziny wcześniej**, czyli w chwili $x - 3$:
+Wyobraź sobie dwa doświadczenia z wykresem temperatury powietrza $y = f(x)$. Litera $x$ oznacza **argument** (wejście funkcji – tutaj godzinę), a $y = f(x)$ oznacza **wartość funkcji** (wynik – tutaj temperaturę w stopniach Celsjusza). Załóżmy, że najcieplej jest o 14:00 i termometr pokazuje wtedy $20^\circ\text{C}$, czyli $f(14) = 20$.
+
+1. **Rozkalibrowany termometr.** Czujnik w ogrodzie zawsze zawyża pomiar dokładnie o $2^\circ\text{C}$. O każdej godzinie $x$ pokazuje więc wartość $g(x) = f(x) + 2$. Dodanie $+2$ na końcu wzoru podnosi cały wykres o $2$ jednostki **w górę**. O 14:00 odczytasz na nim $22^\circ\text{C}$.
+2. **Transmisja z opóźnieniem.** System zapisuje teraz tę samą temperaturę z **3-godzinnym opóźnieniem**. Kiedy na opóźnionym wykresie $h(x)$ pojawi się szczyt $20^\circ\text{C}$, który w rzeczywistości wystąpił o 14:00? Dopiero o 17:00! Na osi czasu szczyt przesunął się o $3$ jednostki **w prawo** – z godziny $14$ na godzinę $17$.
+
+Jaki wzór ma ta opóźniona funkcja $h$? Aby sprawdzić, co $h$ pokazuje o godzinie $x$, trzeba zajrzeć do prawdziwej temperatury sprzed $3$ godzin, czyli z chwili $x - 3$:
 
 $$
 h(x) = f(x - 3)
@@ -32,7 +36,50 @@ $$
 
 Ponieważ $17 - 3 = 14$, otrzymujemy $h(17) = f(14)$, czyli dokładnie $20^\circ\text{C}$. Szczyt pojawił się przy $x = 17$, czyli o $3$ w prawo – mimo że we wzorze stoi **minus**!
 
+```recap
+title: Zanim zaczniesz – trzy pojęcia, z których korzysta ta lekcja
+tabs:
+  - label: Funkcja, dziedzina i zbiór wartości
+    text: |
+      Funkcja przypisuje każdemu dozwolonemu argumentowi $x$ dokładnie jedną wartość $y = f(x)$. **Dziedzina** ($D_f$) to zbiór wszystkich dozwolonych argumentów $x$, a **zbiór wartości** ($ZW_f$) to zbiór wszystkich otrzymanych wyników $y$.
+    link: /lekcja/pp2027-lo-1-matematyka-podstawowy/funkcja-i-jej-wykres
+  - label: Przedziały liczbowe na osi
+    text: |
+      Nawias kwadratowy w przedziale $[c; d]$ oznacza, że końce $c$ i $d$ należą do przedziału (kółko zamalowane). Nawias okrągły $(c; d)$ oznacza, że końce do niego nie należą (kółko otwarte).
+    link: /lekcja/pp2027-lo-1-matematyka-podstawowy/t-i-5
+  - label: Zapis wzorów i symbol równoważności
+    text: |
+      Symbol $\iff$ czytamy jako „wtedy i tylko wtedy, gdy”. Zapis $\mathbb{R} \setminus \{1\}$ oznacza wszystkie liczby rzeczywiste oprócz liczby $1$.
+    link: /lekcja/pp2027-lo-1-matematyka-podstawowy/podstawy-znaki-i-wzory
+```
+
 ## Głębokie dlaczego: skąd bierze się „odwrotny” znak przy x?
+
+To jedna z najczęstszych zagadek w szkolnej matematyce. Dlaczego $f(x) + 3$ przesuwa wykres w górę (zgodnie z plusem), a $f(x - 3)$ przesuwa go w prawo (na przekór minusowi)? Gdy rozłożymy ten mechanizm na proste kroki, zobaczymy czystą logikę.
+
+Porównajmy funkcję wyjściową $f(x) = x^2$ z nową funkcją $g(x) = f(x - 3)$, czyli $g(x) = (x - 3)^2$. W funkcji $f$ najważniejszy punkt to **wierzchołek paraboli** – jej punkt zwrotny, położony najniżej na wykresie. Wypada on w $(0, 0)$, czyli tam, gdzie podnosimy do kwadratu **zero**.
+
+Zapytajmy teraz: jaką liczbę $x$ trzeba podstawić do nowej funkcji $g(x) = (x - 3)^2$, aby pod kwadratem znowu pojawiło się zero?
+
+$$
+x - 3 = 0 \iff x = 3
+$$
+
+Dopiero przy $x = 3$ nowa funkcja otrzymuje ten sam argument $0$, który stara funkcja miała już przy $x = 0$. Cała tabela wartości „spóźnia się” o $3$ jednostki:
+
+| Argument w $f$ | Wartość $f(x) = x^2$ | Jaki $x$ daje tę samą wartość w $g(x) = (x - 3)^2$? | Sprawdzenie $g(x)$ |
+| :---: | :---: | :---: | :---: |
+| $-2$ | $4$ | $-2 + 3 = 1$ | $(1 - 3)^2 = (-2)^2 = 4$ |
+| $-1$ | $1$ | $-1 + 3 = 2$ | $(2 - 3)^2 = (-1)^2 = 1$ |
+| $0$ | $0$ | $0 + 3 = 3$ | $(3 - 3)^2 = 0^2 = 0$ |
+| $1$ | $1$ | $1 + 3 = 4$ | $(4 - 3)^2 = 1^2 = 1$ |
+| $2$ | $4$ | $2 + 3 = 5$ | $(5 - 3)^2 = 2^2 = 4$ |
+
+Każdy punkt wykresu $f$ powędrował o $3$ jednostki w **prawo**.
+
+A co dzieje się dla $k(x) = f(x + 2)$, czyli $k(x) = (x + 2)^2$? Zapisz $x + 2$ jako $x - (-2)$. Aby pod kwadratem pojawiło się zero, wystarczy podstawić $x = -2$, bo $-2 + 2 = 0$. Nowa funkcja „wyprzedza” starą o $2$ jednostki – cały jej wykres przesuwa się o $2$ jednostki w **lewo**.
+
+Przetestuj teraz ten mechanizm interaktywnie dla kilku różnych wykresów.
 
 ```scene
 model: matematyka/przesuniecia-wykresu-i-optymalizacja
@@ -106,30 +153,6 @@ parts:
     text: 'Przy ruchu w pionie trzeba je wyznaczyć od nowa – ich liczba może się zmienić.'
 ```
 
-To jedna z największych zagadek w szkolnej matematyce: dlaczego $f(x) + 3$ przesuwa wykres w górę (zgodnie z plusem), a $f(x - 3)$ przesuwa wykres w prawo (na przekór minusowi)? Gdy rozłożymy to na czynniki pierwsze, okaże się, że nie ma tu żadnego kaprysu matematyków – jest czysta logika.
-
-Porównajmy funkcję wyjściową $f(x) = x^2$ z nową funkcją $g(x) = f(x - 3)$, czyli $g(x) = (x - 3)^2$. W funkcji $f$ najważniejszy punkt – wierzchołek paraboli – wypada tam, gdzie podnosimy do kwadratu **zero**, czyli dla $x = 0$.
-
-Teraz zapytajmy: jaką liczbę $x$ trzeba wrzucić do nowej maszyny $g(x) = (x - 3)^2$, żeby pod kwadratem znowu pojawiło się zero?
-
-$$
-x - 3 = 0 \iff x = 3
-$$
-
-Dopiero przy $x = 3$ nowa funkcja dostaje do obliczeń ten sam argument $0$, który stara funkcja miała już przy $x = 0$. Cała tabela wartości „spóźnia się” o $3$ jednostki:
-
-| Argument w $f$ | Wartość $f(x) = x^2$ | Jaki $x$ daje tę samą wartość w $g(x) = (x - 3)^2$? | Sprawdzenie $g(x)$ |
-| :---: | :---: | :---: | :---: |
-| $-2$ | $4$ | $-2 + 3 = 1$ | $(1 - 3)^2 = (-2)^2 = 4$ |
-| $-1$ | $1$ | $-1 + 3 = 2$ | $(2 - 3)^2 = (-1)^2 = 1$ |
-| $0$ | $0$ | $0 + 3 = 3$ | $(3 - 3)^2 = 0^2 = 0$ |
-| $1$ | $1$ | $1 + 3 = 4$ | $(4 - 3)^2 = 1^2 = 1$ |
-| $2$ | $4$ | $2 + 3 = 5$ | $(5 - 3)^2 = 2^2 = 4$ |
-
-Każdy punkt wykresu $f$ powędrował o $3$ jednostki w **prawo**.
-
-A co się stanie dla $k(x) = f(x + 2)$, czyli $k(x) = (x + 2)^2$? Zapisz $x + 2$ jako $x - (-2)$. Aby pod kwadratem pojawiło się zero, wystarczy wrzucić $x = -2$, bo $-2 + 2 = 0$. Nowa funkcja „wyprzedza” starą o $2$ jednostki – cały jej wykres pojawia się o $2$ jednostki w **lewo**.
-
 ```derivation
 title: 'Ukryta symetria między x i y'
 intro: 'Tak naprawdę w przesunięciu pionowym też kryje się minus, tylko chowamy go po drugiej stronie znaku równości! Przesuwamy każdy punkt $(x_0, y_0)$ wykresu $y_0 = f(x_0)$ o $a$ w prawo i $b$ w górę.'
@@ -150,20 +173,22 @@ final: 'y = f(x - a) + b'
 result: 'Minus przy $x$ i plus przy $b$ to efekt dokładnie tej samej reguły: dopiero przeniesienie $-b$ na prawą stronę zamienia minus przy zmiennej $y$ w znak plus.'
 ```
 
-Na chłopski rozum wystarczy więc jedno rozróżnienie:
-- Liczba **poza** nawiasem funkcji (jak $+b$) działa na gotowy wynik $y$ – więc przesuwa wykres w pionie dokładnie tak, jak wskazuje znak ($+b$ w górę, $-b$ w dół).
-- Liczba **wewnątrz** nawiasu przy $x$ (jak $-a$) modyfikuje argument, zanim funkcja cokolwiek policzy – więc $x$ musi tę zmianę **skompensować** w przeciwną stronę ($x - a$ przesuwa w prawo o $a$, a $x + a$ przesuwa w lewo o $a$).
+W skrócie wystarczy zapamiętać jedno rozróżnienie:
+- Liczba **poza** nawiasem funkcji (jak $+b$) działa na gotowy wynik $y$. Dlatego przesuwa wykres w pionie zgodnie ze znakiem: $+b$ w górę, a $-b$ w dół.
+- Liczba **wewnątrz** nawiasu przy $x$ (jak $-a$) zmienia argument przed obliczeniem funkcji. Nowe $x$ musi tę zmianę **skompensować** w przeciwną stronę: $x - a$ przesuwa w prawo o $a$, a $x + a$ w lewo o $a$.
 
 ## Przesunięcie o wektor [a, b]
 
-Przesunięcie równoległe (zwane także **translacją**) przesuwa cały wykres jak sztywny drut – nie obraca go, nie rozciąga ani nie odbija. Kierunek i długość tego przesunięcia opisujemy parą liczb w nawiasie kwadratowym, czyli **wektorem przesunięcia** $\vec{u} = [a, b]$:
-- pierwsza współrzędna $a$ mówi o ruchu **poziomym** (wzdłuż osi $OX$): dla $a > 0$ w prawo, dla $a < 0$ w lewo,
-- druga współrzędna $b$ mówi o ruchu **pionowym** (wzdłuż osi $OY$): dla $b > 0$ w górę, dla $b < 0$ w dół.
+**Przesunięcie równoległe** (zwane też **translacją**) przenosi każdy punkt wykresu w tym samym kierunku i o tę samą odległość. Cały wykres zachowuje się jak sztywny drut – nie obraca się, nie rozciąga ani nie odbija.
+
+Taki ruch opisujemy **wektorem przesunięcia** $\vec{u} = [a, b]$, czyli parą dwóch liczb w nawiasie kwadratowym. Uwaga: wektor $[a, b]$ to **nie** jest punkt o współrzędnych $(a, b)$, lecz przepis na przesunięcie:
+- pierwsza współrzędna $a$ mówi o ruchu **poziomym** (wzdłuż osi $OX$): dla $a > 0$ w prawo, a dla $a < 0$ w lewo,
+- druga współrzędna $b$ mówi o ruchu **pionowym** (wzdłuż osi $OY$): dla $b > 0$ w górę, a dla $b < 0$ w dół.
 
 ```callout
 kind: definicja
 title: Wykres funkcji y = f(x − a) + b
-text: 'Wykres funkcji $g(x) = f(x - a) + b$ powstaje przez przesunięcie równoległe wykresu funkcji $y = f(x)$ o wektor $\vec{u} = [a, b]$, czyli o $a$ jednostek wzdłuż osi $OX$ (w prawo dla $a > 0$, w lewo dla $a < 0$) oraz o $b$ jednostek wzdłuż osi $OY$ (w górę dla $b > 0$, w dół dla $b < 0$). Każdy punkt $(x_0, y_0)$ wykresu $f$ przechodzi w punkt $(x_0 + a,\; y_0 + b)$ wykresu $g$.'
+text: 'Wykres funkcji $g(x) = f(x - a) + b$ powstaje przez przesunięcie równoległe wykresu $y = f(x)$ o wektor $\vec{u} = [a, b]$. Przesuwamy go o $a$ wzdłuż osi $OX$ (w prawo dla $a > 0$, w lewo dla $a < 0$) oraz o $b$ wzdłuż osi $OY$ (w górę dla $b > 0$, w dół dla $b < 0$). Każdy punkt $(x_0, y_0)$ wykresu $f$ przechodzi w punkt $(x_0 + a,\; y_0 + b)$ wykresu $g$.'
 ```
 
 Zobacz ten ruch schematycznie na jednym punkcie kontrolnym i całym wykresie:
@@ -210,7 +235,13 @@ done: Gotowe – wykres przesunięty!
 
 ## Co się zmienia po przesunięciu, a co nie?
 
-Przesunięcie wykresu o wektor $\vec{u} = [a, b]$ działa na własności funkcji jak precyzyjny mechanizm zegarowy. Warto wiedzieć z góry, co się przesuwa razem z wykresem, a gdzie czyha pułapka.
+Przesunięcie wykresu o wektor $\vec{u} = [a, b]$ zmienia własności funkcji w bardzo przewidywalny sposób. Zanim spojrzysz na tabelę, przypomnijmy krótko, na której osi odczytujemy każdą własność:
+- **dziedzina ($D_f$)** – zbiór dozwolonych argumentów na osi poziomej $OX$,
+- **zbiór wartości ($ZW_f$)** – zbiór wszystkich wyników na osi pionowej $OY$,
+- **przedział monotoniczności** – fragment osi $OX$, na którym funkcja stale rośnie albo stale maleje,
+- **miejsce zerowe** – taki argument $x$ na osi $OX$, dla którego wartość funkcji wynosi zero ($f(x) = 0$); to pojedyncza liczba, a nie cały punkt $(x, 0)$.
+
+Ruch poziomy o $a$ przesuwa własności leżące na osi $OX$, a ruch pionowy o $b$ – własności leżące na osi $OY$:
 
 | Własność funkcji $f$ | Jak zmienia się dla $g(x) = f(x - a) + b$? | Od czego zależy zmiana? |
 | :--- | :--- | :--- |
@@ -372,7 +403,7 @@ parts:
         why: 'Wzór $f$ mówi: „podnieś do kwadratu i odejmij $1$”. Teraz funkcja dostaje $x - 2$, więc do kwadratu idzie cały nawias. Odjęcie $4$ dotyczy całego wyniku.'
       - eq: 'g(x) = \bigl((x - 2)^2 - 1\bigr) - 4'
         op: 'Redukujemy wyrazy wolne: $-1 - 4 = -5$'
-        why: 'Nawiasu $(x - 2)^2$ nie rozwijamy – w postaci kanonicznej od razu widać wierzchołek.'
+        why: 'Nawiasu $(x - 2)^2$ nie rozwijamy – zostawiamy postać kanoniczną $a(x - p)^2 + q$, z której od razu widać współrzędne wierzchołka $(p, q)$.'
     final: 'g(x) = (x - 2)^2 - 5'
   - label: 'b) wierzchołek'
     task: 'W_f(0,\; -1)'
@@ -486,8 +517,8 @@ questions:
 
 ## Podsumowanie
 
-- **Różnica między „w środku” a „na zewnątrz”:** liczba $+b$ poza funkcją zmienia gotowy wynik $y$ (zgodnie ze znakiem: $+b$ w górę, $-b$ w dół), a liczba $-a$ przy argumencie $x$ wymaga kompensacji (pozornie na przekór znakowi: $x - a$ w prawo o $a$, $x + a$ w lewo o $a$).
+- **Różnica między „w środku” a „na zewnątrz”:** liczba $+b$ poza funkcją zmienia gotowy wynik $y$ zgodnie ze znakiem ($+b$ w górę, $-b$ w dół). Liczba $-a$ przy argumencie $x$ działa odwrotnie do znaku: $x - a$ przesuwa w prawo o $a$, a $x + a$ w lewo o $a$.
 - **Wektor przesunięcia:** wykres funkcji $g(x) = f(x - a) + b$ powstaje z wykresu $y = f(x)$ przez przesunięcie o wektor $\vec{u} = [a, b]$.
 - **Reguła na punkt:** każdy punkt $(x_0, y_0)$ wykresu $f$ przechodzi na punkt $(x_0 + a,\; y_0 + b)$ wykresu $g$.
 - **Rozdzielenie osi:** przesunięcie poziome ($a$) zmienia dziedzinę i przedziały monotoniczności, a przesunięcie pionowe ($b$) zmienia zbiór wartości.
-- **Uwaga na miejsca zerowe:** przesunięcie wyłącznie poziome ($b = 0$) przesuwa miejsca zerowe o $a$, natomiast przy przesunięciu pionowym ($b \neq 0$) miejsca zerowe i nawet ich liczba mogą się całkowicie zmienić.
+- **Uwaga na miejsca zerowe:** przesunięcie wyłącznie poziome ($b = 0$) przesuwa miejsca zerowe o $a$. Przy przesunięciu pionowym ($b \neq 0$) miejsca zerowe i nawet ich liczba mogą się całkowicie zmienić.

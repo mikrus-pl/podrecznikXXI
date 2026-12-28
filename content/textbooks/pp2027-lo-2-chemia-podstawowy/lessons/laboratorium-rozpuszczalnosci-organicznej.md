@@ -13,11 +13,31 @@ keywords: [podobne rozpuszcza podobne, rozpuszczalnik polarny, rozpuszczalnik ni
 
 ## Mit „nienawiści” wody do oleju: co tu się TAK NAPRAWDĘ dzieje?
 
-Każdy, kto choć raz w życiu próbował zmyć tłusty sos z patelni samą zimną wodą albo usunąć plamę z żywicy na dłoniach, zna potoczne wyjaśnienie: „woda i tłuszcz się odpychają, bo woda nienawidzi oleju”. Problem w tym, że z punktu widzenia fizyki i chemii to wyjaśnienie jest **fałszywe**!
+Kto choć raz próbował zmyć tłusty sos z patelni zimną wodą albo usunąć żywicę z dłoni, zna potoczne hasło: „woda i tłuszcz się odpychają”. Z punktu widzenia chemii to wyjaśnienie jest jednak **fałszywe** – samotna cząsteczka wody i samotna cząsteczka heksanu wcale od siebie nie uciekają, lecz słabo się przyciągają.
 
-Gdyby położyć jedną samotną cząsteczkę wody obok jednej cząsteczki heksanu w próżni, wcale by od siebie nie uciekły – wręcz przeciwnie, działałoby między nimi słabe przyciąganie elektrostatyczne. Skoro więc woda wcale nie odpycha cząsteczek niepolarnych, dlaczego olej i heksan zawsze oddzielają się od wody w osobną warstwę?
+Skoro woda nie odpycha tłuszczu, dlaczego olej i benzyna zawsze tworzą osobną warstwę? W tym laboratorium sprawdzisz doświadczalnie regułę „podobne rozpuszcza podobne” na sześciu substancjach w wodzie i **benzynie ekstrakcyjnej** (niepolarnym rozpuszczalniku będącym mieszaniną lekkich ciekłych alkanów). Nauczysz się bezpiecznie pracować z rozpuszczalnikami organicznymi i przewidywać rozpuszczalność z samego wzoru.
 
-Sekret nie tkwi w „nienawiści” wody do heksanu, lecz w **ogromnej „miłości” cząsteczek wody do samych siebie**!
+```recap
+title: Zanim zaczniesz – odśwież polarność i model drobinowy roztworu
+prompt: Jeśli potrzebujesz szybkiego przypomnienia fragmentów polarnych i niepolarnych, budowy dipola wody lub modelu rozpuszczania, otwórz wybraną kartę.
+tabs:
+  - label: Fragmenty polarne i niepolarne
+    text: 'Grupy $-\text{OH}$ i $-\text{COOH}$ tworzą bieguny $\delta^+$ i $\delta^-$ (część hydrofilowa), a łańcuchy $\text{C}-\text{C}$ i $\text{C}-\text{H}$ są niepolarne (część hydrofobowa).'
+    link: /lekcja/pp2027-lo-2-chemia-podstawowy/fragmenty-polarne-i-niepolarne
+    linkLabel: Wróć do fragmentów polarnych i niepolarnych
+  - label: Woda jako dipol
+    text: 'Cząsteczka wody ($\text{H}_2\text{O}$) jest silnym dipolem: ma ujemny biegun $\delta^-$ na atomie tlenu i dodatnie bieguny $\delta^+$ na atomach wodoru.'
+    link: /lekcja/pp2027-lo-1-chemia-podstawowy/elektroujemnosc-polaryzacja-i-dipol
+    linkLabel: Wróć do elektroujemności i dipola
+  - label: Model drobinowy roztworu
+    text: 'Podczas rozpuszczania kryształu jego cząsteczki nie znikają – odrywają się od siebie i rozkładają równomiernie między cząsteczkami rozpuszczalnika.'
+    link: /lekcja/pp2026-sp-8-chemia/model-drobinowy-roztworu
+    linkLabel: Przypomnij sobie model drobinowy roztworu
+```
+
+Sekret rozdzielania się wody i oleju tkwi w **silnym przyciąganiu cząsteczek wody do siebie nawzajem**. Cząsteczki wody ($\text{H}_2\text{O}$) są silnymi **dipolami** (mają trwały biegun dodatni $\delta^+$ na wodorach i ujemny $\delta^-$ na tlenie). Między sąsiednimi cząsteczkami wody powstaje gęsta sieć silnych przyciągań zwanych **wiązaniami wodorowymi** (przyciąganie między wodorem $\delta^+$ jednej cząsteczki a tlenem $\delta^-$ sąsiedniej – nie myl ich z mocnymi wiązaniami kowalencyjnymi wewnątrz cząsteczki!).
+
+Zobacz tę sieć wiązań wodorowych w dużym powiększeniu:
 
 ```scene
 model: chemia/krysztal-jonowy-vs-molekularny
@@ -54,14 +74,18 @@ parts:
     text: 'Lód topi się w $0^\circ\text{C}$, woda wrze w $100^\circ\text{C}$ – w obu przemianach cząsteczki zostają całe.'
 ```
 
-Cząsteczki wody ($\text{H}_2\text{O}$) są silnymi dipolami i tworzą między sobą gęstą, trójwymiarową sieć bardzo mocnych przyciągań zwanych **wiązaniami wodorowymi** (dodatni biegun $\delta^+$ wodoru jednej cząsteczki przyciąga ujemny biegun $\delta^-$ tlenu sąsiadki). Wyobraź sobie zatłoczoną salę balową, w której tancerze mocno trzymają się za ręce. Co się stanie, gdy na środek spróbuje wejść ktoś, kto nie ma rąk, za które można go złapać (niepolarna cząsteczka heksanu)?
+Co się dzieje, gdy między połączone cząsteczki wody spróbuje wejść niepolarna cząsteczka heksanu?
 
 1. Żeby wpuścić heksan między cząsteczki wody, trzeba **rozerwać** silne wiązania wodorowe między cząsteczkami $\text{H}_2\text{O}$.
-2. Heksan nie ma żadnych grup $-\text{OH}$ ani $-\text{COOH}$, więc **nie oddaje w zamian żadnych silnych wiązań**.
-3. Cząsteczki wody musiałyby ustawić się wokół intruza w sztywną, uporządkowaną „klatkę”, tracąc swobodę ruchu.
-4. Dlatego znacznie korzystniej energetycznie jest, gdy cząsteczki wody **chwytają się z powrotem za ręce ze sobą i wypychają niepolarne cząsteczki heksanu na zewnątrz** – poza swoją sieć!
+2. Heksan nie ma grup $-\text{OH}$ ani $-\text{COOH}$, więc **nie tworzy w zamian żadnych wiązań wodorowych**.
+3. Dlatego energetycznie korzystniej jest, gdy cząsteczki wody łączą się z powrotem ze sobą i **wypychają niepolarny heksan poza swoją sieć**.
 
-A co się dzieje w drugą stronę – dlaczego cukier (glukoza lub sacharoza) świetnie rozpuszcza się w wodzie, ale leży nietknięty na dnie probówki z benzyną ekstrakcyjną?
+A dlaczego cukier (glukoza lub sacharoza) świetnie rozpuszcza się w wodzie, ale leży nietknięty w benzynie ekstrakcyjnej?
+
+- **W wodzie:** cząsteczka glukozy ma aż pięć polarnych grup $-\text{OH}$. Rozrywa wiązania woda–woda, ale **od razu tworzy w ich miejsce równie silne wiązania wodorowe glukoza–woda**, więc kryształ rozpada się w roztworze.
+- **W benzynie ekstrakcyjnej:** niepolarne alkany przyciągają się bardzo słabo. Nie mają dość siły, by oderwać cząsteczki glukozy sklejone w krysztale wiązaniami wodorowymi. Za to niepolarny heksan czy ksylen bez oporu miesza się z podobnymi do siebie alkanami benzyny.
+
+Obejrzyj ten mechanizm na modelu drobinowym:
 
 ```scene
 model: chemia/roztwor-i-rozpuszczalnosc
@@ -99,9 +123,6 @@ parts:
     text: 'Liczba cząsteczek cukru jest taka sama przed rozpuszczeniem i po nim.'
 ```
 
-- **W wodzie:** cząsteczka glukozy ma aż pięć polarnych „rąk” ($-\text{OH}$). Gdy wchodzi między cząsteczki wody, wprawdzie rozrywa wiązania woda–woda, ale **natychmiast tworzy w ich miejsce równie silne wiązania wodorowe glukoza–woda**. Bilans się opłaca, więc kryształ rozpada się na pojedyncze cząsteczki i znika w roztworze!
-- **W benzynie ekstrakcyjnej (mieszaninie lekkich ciekłych alkanów):** cząsteczki rozpuszczalnika są niepolarne i trzymają się siebie tylko bardzo słabymi siłami. Kiedy wrzucisz do nich kryształ glukozy lub kwasu cytrynowego, słabe cząsteczki alkanów **nie mają dość siły**, aby oderwać od siebie cząsteczki glukozy, które w krysztale są mocno posklejane wiązaniami wodorowymi! Natomiast niepolarny heksan czy ksylen nie ma żadnych wiązań wodorowych, więc jego cząsteczki bez trudu wsuwają się między podobne do siebie cząsteczki benzyny.
-
 ```text
   WODA (rozpuszczalnik polarny)          BENZYNA EKSTRAKCYJNA (niepolarne alkany)
 
@@ -120,41 +141,46 @@ parts:
 ```callout
 kind: definicja
 title: Reguła „podobne rozpuszcza podobne”
-text: 'Substancje o budowie **polarnej** (zawierające liczne grupy polarne, np. $-\text{OH}$ lub $-\text{COOH}$, albo związki jonowe) dobrze rozpuszczają się w **rozpuszczalnikach polarnych** (np. wodzie), ponieważ mogą tworzyć z nimi silne oddziaływania elektrostatyczne i wiązania wodorowe. Substancje **niepolarne** (np. węglowodory) dobrze rozpuszczają się w **rozpuszczalnikach niepolarnych** (np. benzynie ekstrakcyjnej), gdzie słabe oddziaływania rozpuszczalnik–rozpuszczalnik łatwo ustępują miejsca podobnym oddziaływaniom z cząsteczką rozpuszczaną.'
+text: 'Substancje **polarne** (z licznymi grupami $-\text{OH}$ lub $-\text{COOH}$, albo związki jonowe) dobrze rozpuszczają się w **rozpuszczalnikach polarnych** (np. wodzie), tworząc z nimi wiązania wodorowe. Substancje **niepolarne** (np. węglowodory) dobrze rozpuszczają się w **rozpuszczalnikach niepolarnych** (np. benzynie ekstrakcyjnej), gdzie słabe oddziaływania między cząsteczkami łatwo się ze sobą wymieniają.'
 ```
 
 ## Planowanie doświadczenia: sześć substancji i Twoje hipotezy
 
-W dzisiejszym laboratorium sprawdzisz działanie reguły „podobne rozpuszcza podobne” na sześciu powszechnie znanych związkach organicznych. Zanim otworzysz pierwszą butelkę z odczynnikiem, przeanalizuj budowę każdego z nich i **zapisz w zeszycie własne hipotezy** (w wodzie oraz w benzynie ekstrakcyjnej):
+W tym laboratorium sprawdzisz regułę „podobne rozpuszcza podobne” na sześciu substancjach organicznych. Zanim zaczniesz, przeanalizuj ich wzory i zapisz własne **hipotezy badawcze** (uzasadnione przewidywania wyniku doświadczenia, które za chwilę zweryfikujesz):
 
-1. **Glukoza** ($\text{C}_6\text{H}_{12}\text{O}_6$) – biały proszek krystaliczny, cukier prosty: ma $6$ atomów $\text{C}$ i aż **$5$ grup $-\text{OH}$** (oraz atom tlenu w pierścieniu).
-2. **Sacharoza** ($\text{C}_{12}\text{H}_{22}\text{O}_{11}$) – zwykły cukier spożywczy (dwucukier): na $12$ atomów $\text{C}$ przypada aż **$8$ grup $-\text{OH}$**!
-3. **Kwas cytrynowy** ($\text{C}_6\text{H}_8\text{O}_7$, czyli $\text{HOOC}-\text{CH}_2-\text{C(OH)(COOH)}-\text{CH}_2-\text{COOH}$) – białe kryształki znane z kuchni: na $6$ atomów $\text{C}$ ma **$3$ grupy $-\text{COOH}$** oraz **$1$ grupę $-\text{OH}$** (czyli $4$ silne grupy polarne!).
-4. **Heksan** ($\text{C}_6\text{H}_{14}$) – bezbarwna, lotna ciecz: prosty alkan zbudowany wyłącznie z niepolarnych wiązań $\text{C}-\text{C}$ i $\text{C}-\text{H}$.
-5. **Ksylen** (dimetylobenzen, $\text{C}_6\text{H}_4(\text{CH}_3)_2$) – bezbarwna ciecz o charakterystycznym zapachu rozpuszczalnika do farb: pierścień benzenowy i dwie grupy metylowe ($-\text{CH}_3$), zero atomów tlenu.
-6. **Mentol** ($\text{C}_{10}\text{H}_{20}\text{O}$) – bezbarwne igiełkowate kryształki o silnym, odświeżającym zapachu mięty: pierścień cykloheksanowy z rozgałęzionymi podstawnikami węglowodorowymi (**$10$ atomów $\text{C}$**) i **tylko $1$ grupą $-\text{OH}$**!
+1. **Glukoza** ($\text{C}_6\text{H}_{12}\text{O}_6$) – cukier prosty: ma $6$ atomów $\text{C}$ i aż **$5$ grup $-\text{OH}$** (oraz tlen w pierścieniu).
+2. **Sacharoza** ($\text{C}_{12}\text{H}_{22}\text{O}_{11}$) – zwykły cukier spożywczy: na $12$ atomów $\text{C}$ przypada aż **$8$ grup $-\text{OH}$**.
+3. **Kwas cytrynowy** ($\text{C}_6\text{H}_8\text{O}_7$, czyli $\text{HOOC}-\text{CH}_2-\text{C(OH)(COOH)}-\text{CH}_2-\text{COOH}$) – kryształki z kuchni: ma $6$ atomów $\text{C}$, **$3$ grupy $-\text{COOH}$** i **$1$ grupę $-\text{OH}$**.
+4. **Heksan** ($\text{C}_6\text{H}_{14}$) – bezbarwna, **lotna** (łatwo parująca) ciecz: alkan zbudowany wyłącznie z niepolarnych wiązań $\text{C}-\text{C}$ i $\text{C}-\text{H}$.
+5. **Ksylen** (dimetylobenzen, $\text{C}_6\text{H}_4(\text{CH}_3)_2$) – ciecz o zapachu rozpuszczalnika do farb: pierścień benzenowy i dwie grupy $-\text{CH}_3$, zero atomów tlenu.
+6. **Mentol** ($\text{C}_{10}\text{H}_{20}\text{O}$) – bezbarwne kryształki o zapachu mięty: pierścień cykloheksanowy z rozgałęzieniami (**$10$ atomów $\text{C}$**) i **tylko $1$ grupa $-\text{OH}$**.
 
 ```callout
 kind: wskazowka
 title: Pułapka dla krytycznego myślenia – uważaj na mentol!
-text: 'Zanim postawisz hipotezę dla **mentolu**, nie patrz wyłącznie na to, że „ma grupę $-\text{OH}$”. Przypomnij sobie zasadę przeciągania liny z poprzedniej lekcji: w mentolu na **jedną** małą grupę hydroksylową przypada aż **$10$ atomów węgla** w masywnym pierścieniu i dwóch łańcuchach bocznych! Jak myślisz – czy jedna grupa $-\text{OH}$ udźwignie tak wielki niepolarny bagaż w wodzie?'
+text: 'Zanim postawisz hipotezę dla **mentolu**, nie patrz wyłącznie na obecność grupy $-\text{OH}$. W mentolu na jedną grupę hydroksylową przypada aż **$10$ atomów węgla** w masywnym pierścieniu i dwóch bocznych łańcuchach. Zastanów się: czy jedna grupa $-\text{OH}$ udźwignie tak duży niepolarny bagaż w wodzie?'
 ```
 
 ## Bezpieczeństwo (BHP) i wyposażenie stanowiska
 
-W tym laboratorium po raz pierwszy na chemii organicznej pracujesz z lotnymi rozpuszczalnikami niepolarnymi. Wymagają one bezwzględnej dyscypliny.
+W tym laboratorium pracujesz z lotnymi, **łatwopalnymi** rozpuszczalnikami niepolarnymi. Wymagają one ścisłej dyscypliny.
 
 ```callout
 kind: uwaga
 title: Obowiązkowe zasady BHP przy pracy z benzyną ekstrakcyjną, heksanem i ksylenem
-text: 'Pracuj w **okularach ochronnych**, fartuchu i **rękawiczkach nitrylowych**. **Benzyna ekstrakcyjna, heksan i ksylen są wysoce łatwopalne i bardzo lotne** – ich pary są cięższe od powietrza, mogą przemieszczać się po stole i zapalić nawet od odległej iskry lub gorącej płyty grzejnej! Dlatego: **(1)** w całej pracowni obowiązuje **bezwzględny zakaz używania otwartego ognia** (palników, zapałek, zapalniczek); **(2)** doświadczenie prowadź **pod wyciągiem (dygestorium)** lub przy włączonej wentylacji w małej skali (tylko ok. $2\text{ cm}^3$ rozpuszczalnika na probówkę); **(3)** natychmiast zakręcaj butelki po pobraniu cieczy, aby nie wdychać drażniących par (zwłaszcza ksylenu i heksanu); **(4)** **NIGDY nie wylewaj benzyny ekstrakcyjnej, heksanu, ksylenu ani ich mieszanin do zlewu** – po zakończeniu ćwiczenia zlej je do wyraźnie opisanej butli na **odpady organiczne niehalogenowane**.'
+text: |
+  Pracuj w **okularach ochronnych**, fartuchu i **rękawiczkach nitrylowych**. Benzyna ekstrakcyjna, heksan i ksylen są bardzo lotne i łatwopalne, a ich pary mogą zapalić się nawet od odległej iskry.
+  1. W całej pracowni obowiązuje **bezwzględny zakaz otwartego ognia** (palników, zapałek, zapalniczek).
+  2. Pracuj pod **dygestorium** (szafą z wyciągiem odprowadzającym pary) w małej skali – tylko ok. $2\text{ cm}^3$ rozpuszczalnika na probówkę.
+  3. Natychmiast zakręcaj butelki po pobraniu cieczy, aby nie wdychać drażniących par.
+  4. **Nigdy nie wylewaj benzyny, heksanu ani ksylenu do zlewu** – zlej je do butli na **odpady organiczne niehalogenowane** (zużyte substancje organiczne bez atomów $\text{F}, \text{Cl}, \text{Br}, \text{I}$).
 ```
 
 ### Szkło, sprzęt i odczynniki (na zespół 2–3-osobowy)
 
-- **Sprzęt:** statyw z $12$ czystymi, **całkowicie suchymi** probówkami (ważne: w probówkach z benzyną nawet kropla wody ze zmywania zafałszuje obserwację!), marker do szkła, $6$ małych łyżeczek/szpatułek (osobna do każdej substancji stałej), czyste pipety Pasteura do cieczy, zlewka lub butla na odpady organiczne pod wyciągiem.
+- **Sprzęt:** statyw z $12$ czystymi, **całkowicie suchymi** probówkami (kropla wody w probówce z benzyną zafałszuje wynik), marker do szkła, $6$ małych szpatułek, czyste **pipety Pasteura** (cienkie zakraplacze do cieczy), butla na odpady organiczne pod wyciągiem.
 - **Rozpuszczalniki:** woda destylowana ($\text{H}_2\text{O}$), benzyna ekstrakcyjna (mieszanina lekkich alkanów $\text{C}_5-\text{C}_7$).
-- **Badane substancje (6):** glukoza, sacharoza, kwas cytrynowy (ciała stałe); heksan, ksylen (ciecze); mentol (ciało stałe).
+- **Badane substancje (6):** glukoza, sacharoza, kwas cytrynowy, mentol (ciała stałe); heksan, ksylen (ciecze).
 
 ## Przebieg doświadczenia krok po kroku
 
@@ -172,7 +198,7 @@ steps:
     text: 'Dodaj po bardzo małej porcji (tyle, ile zmieści się na samym czubku szpatułki – ok. $0{,}1\text{ g}$) glukozy do **1W** i **1B**, sacharozy do **2W** i **2B**, kwasu cytrynowego do **3W** i **3B** oraz po $2$–$3$ drobne kryształki mentolu do **6W** i **6B**. Zbyt duża ilość proszku utrudni ocenę, czy substancja się rozpuszcza!'
   - icon: '🧪'
     title: 'Dodanie substancji ciekłych (probówki 4 i 5)'
-    text: 'Pod wyciągiem dodaj czystymi pipetami po ok. $1\text{ cm}^3$ heksanu do **4W** i **4B** oraz po ok. $1\text{ cm}^3$ ksylenu do **5W** i **5B**. Zwróć uwagę na to, czy powstaje granica faz (dwie warstwy) i która warstwa znajduje się wyżej.'
+    text: 'Pod wyciągiem dodaj czystymi pipetami po ok. $1\text{ cm}^3$ heksanu do **4W** i **4B** oraz po ok. $1\text{ cm}^3$ ksylenu do **5W** i **5B**. Sprawdź, czy powstaje wyraźna **granica faz** (linia oddzielająca dwie niemieszające się warstwy) i która warstwa pływa wyżej.'
   - icon: '🔄'
     title: 'Wstrząsanie i rejestracja obserwacji'
     text: 'Delikatnie wymieszaj zawartość każdej probówki (stukając palcem w jej dół lub używając czystej bagietki – nie zatykaj wylotu probówki palcem!). Odczekaj ok. $1$–$2$ minuty i zapisz w tabeli **dokładne obserwacje** (klarowny roztwór / nierozpuszczone kryształki / dwie wyraźne warstwy).'
@@ -206,10 +232,10 @@ Porównaj swoje obserwacje z wynikami wzorcowymi dla wszystkich dwunastu probów
 
 Dobra dokumentacja laboratoryjna zawsze rozdziela cztery warstwy rozumowania naukowego:
 
-1. **Pytanie badawcze i hipoteza z uzasadnieniem:** nie pisz samego „glukoza się rozpuści”, lecz dopisz *dlaczego* („ponieważ ma $5$ polarnych grup $-\text{OH}$ zdolnych do tworzenia wiązań wodorowych z wodą”).
-2. **Suche obserwacje makroskopowe:** zapisuj wyłącznie to, co widzisz w probówce (np. „kryształki zniknęły, ciecz jest bezbarwna i klarowna” albo „utworzyły się dwie bezbarwne warstwy, ciecz badana pływa u góry”) – bez wpisywania tu słów „polarny” ani „wiązania wodorowe”.
+1. **Pytanie badawcze i hipoteza z uzasadnieniem:** nie pisz samego „glukoza się rozpuści”, lecz dopisz *dlaczego* („ma $5$ polarnych grup $-\text{OH}$ tworzących wiązania wodorowe z wodą”).
+2. **Suche obserwacje makroskopowe:** zapisuj wyłącznie to, co widać w probówce (np. „kryształki zniknęły, ciecz jest klarowna” albo „powstały dwie warstwy”) – bez wpisywania tu słów „polarny” ani „wiązania wodorowe”.
 3. **Wnioski na poziomie cząsteczek:** dopiero tutaj łączysz obserwację z budową substancji i regułą „podobne rozpuszcza podobne”.
-4. **Weryfikacja hipotezy i analiza błędów:** zaznacz uczciwie, czy Twoja pierwotna hipoteza dla wszystkich $6$ substancji (zwłaszcza mentolu!) się potwierdziła, czy wymagała korekty pod wpływem doświadczenia – w nauce poprawienie hipotezy na podstawie eksperymentu to sukces, a nie porażka!
+4. **Weryfikacja hipotezy i analiza błędów:** zaznacz, czy pierwotna hipoteza dla wszystkich $6$ substancji (zwłaszcza mentolu) się potwierdziła. Poprawienie hipotezy na podstawie doświadczenia jest w nauce sukcesem.
 
 ## Myśl jak badacz – zadania laboratoryjne
 
@@ -224,7 +250,7 @@ answer: 'Cząsteczka wody ($\text{H}_2\text{O}$) jest całkowicie polarna – je
 title: 'Zadanie 2: Zaprojektuj rozdział mieszaniny białych kryształków'
 prompt: 'Na stole laboratoryjnym pomieszały się przypadkiem dwa białe proszki: **sacharoza** i **mentol**. Zaproponuj prosty, bezpieczny schemat doświadczenia (krok po kroku), który pozwoli rozdzielić tę mieszaninę na dwa czyste składniki, wykorzystując wiedzę z dzisiejszego laboratorium.'
 hint: 'Dodaj taki rozpuszczalnik, który rozpuści TYLKO jeden składnik, a drugi pozostawi w postaci stałej – potem przypomnij sobie dwie podstawowe metody rozdziału mieszanin: sączenie i krystalizację/odparowanie.'
-answer: '1. Do zlewki z mieszaniną sacharozy i mentolu dodaj **wodę destylowaną** i dokładnie zamieszaj – sacharoza rozpuści się całkowicie, a nierozpuszczalny mentol pozostanie w postaci stałych kryształków. 2. Przeprowadź **sączenie** przez lejek z bibułą filtracyjną: na sączku zostanie czysty **mentol** (należy go wysuszyć na powietrzu w temperaturze pokojowej, ponieważ łatwo sublimuje/topi się już w $42^\circ\text{C}$). 3. Przesącz (wodny roztwór sacharozy) odparuj delikatnie, aby odzyskać czystą **sacharozę**. *(Wersja alternatywna pod wyciągiem: użycie benzyny ekstrakcyjnej – rozpuści się mentol, na sączku zostanie sacharoza, a z przesączu odparuje się benzynę pod wyciągiem z dala od ognia – jednak metoda z wodą jest bezpieczniejsza!)*'
+answer: '1. Do zlewki z mieszaniną sacharozy i mentolu dodaj **wodę destylowaną** i dokładnie zamieszaj – sacharoza rozpuści się całkowicie, a nierozpuszczalny mentol pozostanie jako stałe kryształki. 2. Przeprowadź **sączenie** (oddzielenie ciała stałego od cieczy na bibule filtracyjnej): na sączku zostanie czysty **mentol** (susz go na powietrzu w temperaturze pokojowej, bo topi się już w $42^\circ\text{C}$ i łatwo **sublimuje**, czyli przechodzi prosto w parę). 3. **Przesącz** (klarowny wodny roztwór sacharozy, który przeszedł przez sączek) delikatnie odparuj, aby odzyskać czystą **sacharozę**.'
 ```
 
 ```match
@@ -250,7 +276,7 @@ questions:
         feedback: 'Obie cząsteczki są elektrycznie obojętne, a pomiędzy wodą i heksanem działa nawet słabe przyciąganie – kluczowa jest ogromna przewaga siły wiązań woda–woda!'
       - text: 'Heksan ma większą gęstość niż woda, dlatego nie może się w niej rozpuścić.'
         feedback: 'Po pierwsze gęstość nie decyduje o rozpuszczalności, a po drugie heksan ma MNIEJSZĄ gęstość niż woda ($0{,}66\text{ g/cm}^3 < 1{,}00\text{ g/cm}^3$), dlatego pływa po wierzchu.'
-    explanation: 'Zjawisko rozdziału faz wynika z energetycznego i entropowego bilansu sieci wiązań wodorowych wody – woda „woli” wiązać się ze sobą niż wpuszczać niepolarne cząsteczki, które nie oferują w zamian wiązań wodorowych.'
+    explanation: 'Rozdział warstw wynika z bilansu energetycznego sieci wiązań wodorowych wody – woda „woli” wiązać się ze sobą niż wpuszczać niepolarne cząsteczki, które nie oferują nowych wiązań wodorowych.'
   - question: 'Która z poniższych par substancji zachowa się w ten sam sposób: NIE rozpuści się w wodzie, ale rozpuści się w benzynie ekstrakcyjnej?'
     options:
       - text: 'ksylen i mentol'

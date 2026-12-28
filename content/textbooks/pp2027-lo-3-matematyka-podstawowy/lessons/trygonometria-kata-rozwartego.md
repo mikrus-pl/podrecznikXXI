@@ -13,24 +13,52 @@ keywords: [trygonometria, kąt rozwarty, układ współrzędnych, sinus, cosinus
 
 ## Kąt 120° nie mieści się w trójkącie prostokątnym – więc jak policzyć jego cosinus?
 
-W młodszych klasach funkcje trygonometryczne poznaje się w **trójkącie prostokątnym**: sinus kąta ostrego to stosunek przyprostokątnej naprzeciwko do przeciwprostokątnej, cosinus to stosunek przyprostokątnej przyległej do przeciwprostokątnej, a tangens to iloraz przyprostokątnych. Ta definicja ma jednak poważne ograniczenie. Ponieważ suma kątów w trójkącie wynosi $180^\circ$, a jeden kąt ma już $90^\circ$, to oba pozostałe kąty muszą być **ostre** – mniejsze niż $90^\circ$.
+W młodszych klasach funkcje trygonometryczne poznaje się w **trójkącie prostokątnym**: sinus to stosunek przyprostokątnej naprzeciwko do przeciwprostokątnej, cosinus – przyprostokątnej przyległej do przeciwprostokątnej, a tangens – iloraz przyprostokątnych. Ponieważ suma kątów w trójkącie wynosi $180^\circ$, a jeden kąt jest **prosty** ($90^\circ$), oba pozostałe muszą być **ostre** (mniejsze niż $90^\circ$).
 
-W trójkącie prostokątnym po prostu **nie da się narysować** kąta $120^\circ$, $135^\circ$ ani $150^\circ$. A mimo to konstruktor dachu o rozwartym kącie kalenicowym, geodeta mierzący działkę o kształcie trójkąta rozwartokątnego albo programista obracający postać w grze 3D bez przerwy potrzebują wartości $\sin 120^\circ$, $\cos 150^\circ$ czy $\operatorname{tg} 135^\circ$. Co więcej, gdy wpiszesz w kalkulator naukowy (w trybie stopni) $\cos 120^\circ$, ekran bez wahania wyświetli **$-0{,}5$**.
+W trójkącie prostokątnym nie zmieścisz **kąta rozwartego** (większego niż $90^\circ$ i mniejszego niż $180^\circ$), na przykład $120^\circ$, $135^\circ$ czy $150^\circ$. A mimo to konstruktor dachu, geodeta mierzący działkę czy programista grafiki 3D ciągle potrzebują wartości $\sin 120^\circ$ albo $\cos 150^\circ$. Na tej lekcji rozszerzymy trygonometrię na wszystkie kąty od $0^\circ$ do $180^\circ$, wyjaśnimy ujemny znak cosinusa i otworzymy drogę do pól dowolnych trójkątów oraz twierdzenia cosinusów.
 
-Skąd w ogóle wziął się ten **znak minus**, skoro długości boków trójkąta nigdy nie są ujemne? Aby to zobaczyć na własne oczy, nie potrzebujesz żadnej magicznej sztuczki – wystarczy przenieść kąt z papierowego trójkąta do **układu współrzędnych**.
+```recap
+title: Zanim zaczniesz – przypomnij sobie trygonometrię kąta ostrego i układ współrzędnych
+prompt: Wybierz kartę, aby odświeżyć pojęcia, na których oprzemy nową definicję.
+tabs:
+  - label: Trygonometria kąta ostrego
+    text: 'W trójkącie prostokątnym dla kąta ostrego $\alpha$: $\sin\alpha = \frac{a}{c}$ (naprzeciw przez przeciwprostokątną), $\cos\alpha = \frac{b}{c}$ (przyległa przez przeciwprostokątną) oraz $\operatorname{tg}\alpha = \frac{a}{b}$.'
+    link: /lekcja/pp2027-lo-1-matematyka-podstawowy/t-iv-2
+    linkLabel: Wróć do trygonometrii kąta ostrego
+  - label: Układ współrzędnych i odległość
+    text: 'Punkt $P = (x, y)$ ma odległość $r = \sqrt{x^2 + y^2}$ od początku układu $O = (0, 0)$. Osie dzielą płaszczyznę na ćwiartki: w I ćwiartce $x > 0, y > 0$, a w II ćwiartce $x < 0, y > 0$.'
+    link: /lekcja/pp2027-lo-3-matematyka-podstawowy/symetrie-odleglosc-i-srodek-odcinka
+    linkLabel: Wróć do układu współrzędnych
+  - label: Trójkąty podobne
+    text: 'W trójkątach podobnych o takich samych kątach odpowiednie boki są proporcjonalne. Dlatego stosunki boków zależą wyłącznie od kąta, a nie od wielkości trójkąta.'
+    link: /lekcja/pp2027-lo-1-matematyka-podstawowy/t-iv-1
+    linkLabel: Wróć do trójkątów podobnych
+```
+
+Skąd w kalkulatorze bierze się $\cos 120^\circ = -0{,}5$, skoro długości boków trójkąta nigdy nie są ujemne? Zobaczysz to od razu, gdy przeniesiemy kąt do **układu współrzędnych** – płaszczyzny z osią poziomą $OX$ i pionową $OY$.
 
 ## Pomysł genialny w swej prostocie: przeprowadzka do układu współrzędnych
 
-Ustawmy dowolny kąt $\alpha$ z przedziału $[0^\circ; 180^\circ]$ zawsze w dokładnie ten sam, uporządkowany sposób:
+Ustawmy dowolny kąt $\alpha$ z przedziału $[0^\circ; 180^\circ]$ zawsze w dokładnie ten sam sposób:
 
 1. Wierzchołek kąta przypinamy w początku układu współrzędnych $O = (0, 0)$.
 2. Pierwsze (początkowe) ramię kładziemy wzdłuż **dodatniej półosi $OX$** (w prawo).
-3. Drugie (końcowe) ramię obracamy wokół środka $O$ **przeciwnie do ruchu wskazówek zegara** dokładnie o kąt $\alpha$.
-4. Na tym drugim ramieniu wybieramy **dowolny punkt $P = (x, y)$** różny od $(0, 0)$ i mierzymy jego odległość $r$ od początku układu. Z twierdzenia Pitagorasa odległość ta wynosi:
+3. Drugie (końcowe) ramię obracamy wokół środka $O$ **przeciwnie do ruchu wskazówek zegara** o kąt $\alpha$.
+4. Na drugim ramieniu wybieramy **dowolny punkt $P = (x, y)$** różny od $(0, 0)$ i mierzymy jego odległość $r$ od początku układu. Z twierdzenia Pitagorasa wynosi ona:
 
 $$
 r = \sqrt{x^2 + y^2} > 0
 $$
+
+Teraz definiujemy trzy funkcje trygonometryczne za pomocą współrzędnych $(x, y)$ i odległości $r$:
+
+$$
+\sin\alpha = \frac{y}{r}, \qquad \cos\alpha = \frac{x}{r}, \qquad \operatorname{tg}\alpha = \frac{y}{x} \quad (\text{dla } x \neq 0)
+$$
+
+Dla kąta ostrego ($0^\circ < \alpha < 90^\circ$) punkt $P$ leży w **I ćwiartce** (prawa górna część układu, gdzie $x > 0$ i $y > 0$). Wtedy $x$ to długość przyprostokątnej przyległej, $y$ – przyprostokątnej naprzeciwko, a $r$ – przeciwprostokątnej. Stara definicja z trójkąta prostokątnego zostaje więc bez zmian, ale nowa działa także wtedy, gdy ramię przechodzi do **II ćwiartki** (lewa górna część układu, gdzie $x < 0$ i $y > 0$).
+
+Szczególnie wygodny jest wybór punktu w odległości $r = 1$, czyli na **górnym półokręgu jednostkowym** (górnej połowie okręgu o środku $(0, 0)$ i promieniu $1$). Wtedy dzielenie przez $r = 1$ niczego nie zmienia, więc $\cos\alpha = x$ oraz $\sin\alpha = y$. Zobacz to w scenie poniżej – zmieniaj kąt $\alpha$ oraz odległość $r$ i sprawdź, że ilorazy pozostają stałe.
 
 ```scene
 model: matematyka/trygonometria-polokregu-0-180
@@ -83,8 +111,6 @@ parts:
     text: 'Mierzony od dodatniej półosi $OX$ przeciwnie do ruchu wskazówek zegara.'
 ```
 
-Zauważ, że dla kąta ostrego ($0^\circ < \alpha < 90^\circ$) punkt $P$ leży w I ćwiartce, więc $x > 0$ jest dokładnie długością przyprostokątnej przyległej, $y > 0$ jest długością przyprostokątnej naprzeciwko kąta, a $r$ jest przeciwprostokątną! Stara definicja z trójkąta prostokątnego zostaje więc zachowana co do joty – ale nowa działa także wtedy, gdy ramię przekroczy pionową oś $OY$ i wejdzie do **II ćwiartki**!
-
 ```text
     I cwiartka: 0° < alpha < 90°          II cwiartka: 90° < alpha < 180°
          (x > 0, y > 0)                        (x < 0, y > 0)
@@ -135,7 +161,7 @@ parts:
 result: 'Wszystkie trzy ilorazy zależą **wyłącznie od miary kąta $\alpha$**, a nigdy od tego, jak daleko od początku układu wybierzesz punkt $P$.'
 ```
 
-Jeśli dodatkowo wybierzesz punkt w odległości $r = 1$ (czyli na **górnym półokręgu jednostkowym** o promieniu $1$), dzieje się coś jeszcze piękniejszego: $\cos\alpha = x$ i $\sin\alpha = y$ – wartości sinusa i cosinusa stają się po prostu współrzędnymi punktu na okręgu jednostkowym! Od razu stąd widać, dlaczego w całym przedziale $[0^\circ; 180^\circ]$ sinus nigdy nie spada poniżej $0$, a cosinus zmienia się od $1$ aż do $-1$.
+Na górnym półokręgu jednostkowym ($r = 1$) wartości sinusa i cosinusa to po prostu współrzędne punktu $P = (\cos\alpha;\ \sin\alpha)$. Od razu stąd widać, że w przedziale $[0^\circ; 180^\circ]$ sinus nigdy nie spada poniżej $0$, a cosinus maleje od $1$ aż do $-1$.
 
 ```callout
 kind: definicja
@@ -145,7 +171,25 @@ text: 'Niech kąt $\alpha \in [0^\circ; 180^\circ]$ (spotkasz czasem także zapi
 
 ## Co się zmienia po przekroczeniu 90°? Zagadka znaku minus
 
-Teraz na chłopski rozum widać odpowiedź na tytułowe pytanie całej lekcji. Wyobraź sobie ruchome ramię (jak wskazówka radaru) zamocowane w punkcie $(0, 0)$, które startuje skierowane w prawo ($\alpha = 0^\circ$) i powoli obraca się **przeciwnie do ruchu wskazówek zegara** aż do położenia płaskiego ($\alpha = 180^\circ$). Prześledź tę podróż krok po kroku!
+Teraz od razu widać odpowiedź na pytanie z początku lekcji. Wyobraź sobie ruchome ramię zamocowane w punkcie $(0, 0)$, które startuje skierowane w prawo ($\alpha = 0^\circ$) i obraca się **przeciwnie do ruchu wskazówek zegara** aż do **kąta półpełnego** ($\alpha = 180^\circ$, gdy oba ramiona tworzą linię prostą). Prześledź tę podróż krok po kroku, a potem sprawdź ją w interaktywnej scenie.
+
+```steps
+title: Podróż wskazówki od 0° do 180°
+steps:
+  - icon: ↗️
+    title: 'I ćwiartka ($0^\circ < \alpha < 90^\circ$): oba kroki na plusie'
+    text: 'Punkt $P = (x, y)$ leży na prawo od osi $OY$ ($x > 0$) i nad osią $OX$ ($y > 0$). Odległość $r$ od środka jest zawsze dodatnia ($r > 0$). Dlatego wszystkie trzy ilorazy są dodatnie: $\sin\alpha > 0$, $\cos\alpha > 0$ i $\operatorname{tg}\alpha > 0$.'
+  - icon: ↖️
+    title: 'Przekroczenie $90^\circ$ (II ćwiartka: $90^\circ < \alpha < 180^\circ$): $x$ przechodzi na minus!'
+    text: 'Gdy ramię mija pionową oś $OY$ i pochyla się w lewo, punkt $P$ nadal jest **nad osią $OX$** ($y > 0$), ale znajduje się już **na lewo od osi $OY$**, więc jego współrzędna pozioma jest ujemna ($x < 0$). Odległość $r > 0$ pozostaje dodatnia.'
+  - icon: ➕
+    title: Dlaczego sinus kąta rozwartego jest nadal dodatni?
+    text: 'Bo $\sin\alpha = \frac{y}{r}$. Licznik $y > 0$ (jesteśmy nad osią $OX$) i mianownik $r > 0$ (odległość jest zawsze dodatnia). Plus podzielony przez plus daje **plus**!'
+  - icon: ➖
+    title: Dlaczego cosinus i tangens kąta rozwartego są ujemne?
+    text: 'Bo $\cos\alpha = \frac{x}{r}$ (minus przez plus daje **minus**!) oraz $\operatorname{tg}\alpha = \frac{y}{x}$ (plus przez minus daje **minus**!). Cała tajemnica znaku minus bierze się wyłącznie z tego, że punkt $P$ przekroczył oś $OY$ i ma ujemne $x$!'
+done: Teraz znaki w I i II ćwiartce wynikają wprost z rysunku!
+```
 
 ```scene
 model: matematyka/trygonometria-polokregu-0-180
@@ -202,24 +246,6 @@ parts:
     text: 'Przyciski ustawiają $0^\circ$, $90^\circ$ i $180^\circ$ – ramię leży wtedy na osi.'
 ```
 
-```steps
-title: Podróż wskazówki od 0° do 180°
-steps:
-  - icon: ↗️
-    title: 'I ćwiartka ($0^\circ < \alpha < 90^\circ$): oba kroki na plusie'
-    text: 'Punkt $P = (x, y)$ leży na prawo od osi $OY$ ($x > 0$) i nad osią $OX$ ($y > 0$). Odległość $r$ od środka jest zawsze dodatnia ($r > 0$). Dlatego wszystkie trzy ilorazy są dodatnie: $\sin\alpha > 0$, $\cos\alpha > 0$ i $\operatorname{tg}\alpha > 0$.'
-  - icon: ↖️
-    title: 'Przekroczenie $90^\circ$ (II ćwiartka: $90^\circ < \alpha < 180^\circ$): $x$ przechodzi na minus!'
-    text: 'Gdy ramię mija pionową oś $OY$ i pochyla się w lewo, punkt $P$ nadal jest **nad osią $OX$** ($y > 0$), ale znajduje się już **na lewo od osi $OY$**, więc jego współrzędna pozioma jest ujemna ($x < 0$). Odległość $r > 0$ pozostaje dodatnia.'
-  - icon: ➕
-    title: Dlaczego sinus kąta rozwartego jest nadal dodatni?
-    text: 'Bo $\sin\alpha = \frac{y}{r}$. Licznik $y > 0$ (jesteśmy nad osią $OX$) i mianownik $r > 0$ (odległość jest zawsze dodatnia). Plus podzielony przez plus daje **plus**!'
-  - icon: ➖
-    title: Dlaczego cosinus i tangens kąta rozwartego są ujemne?
-    text: 'Bo $\cos\alpha = \frac{x}{r}$ (minus przez plus daje **minus**!) oraz $\operatorname{tg}\alpha = \frac{y}{x}$ (plus przez minus daje **minus**!). Cała tajemnica znaku minus bierze się wyłącznie z tego, że punkt $P$ przekroczył oś $OY$ i ma ujemne $x$!'
-done: Teraz znaki w I i II ćwiartce wynikają wprost z rysunku!
-```
-
 | Przedział kąta $\alpha$ | Położenie punktu $P(x, y)$ | Znak $x$ | Znak $y$ | $\sin\alpha = \frac{y}{r}$ | $\cos\alpha = \frac{x}{r}$ | $\operatorname{tg}\alpha = \frac{y}{x}$ |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
 | $0^\circ < \alpha < 90^\circ$ (kąt ostry) | I ćwiartka | $+$ | $+$ | $+$ | $+$ | $+$ |
@@ -253,9 +279,9 @@ $$
 \cos 90^\circ = \frac{0}{1} = 0
 $$
 
-A co z $\operatorname{tg} 90^\circ$? Trzeba by policzyć $\frac{y}{x} = \frac{1}{0}$ – **dzielenie przez zero jest niewykonalne**, dlatego **$\operatorname{tg} 90^\circ$ nie istnieje**! Intuicyjnie widać, co się dzieje: gdy kąt zbliża się do $90^\circ$ od lewej strony ($89^\circ$, $89{,}9^\circ$, $89{,}99^\circ$), współrzędna $x$ maleje niemal do zera i $\operatorname{tg}\alpha$ rośnie bez granic do $+\infty$, a tuż za $90^\circ$ ($90{,}01^\circ$) przeskakuje nagle na gigantyczne liczby ujemne. W samym $90^\circ$ istnieje przepaść.
+A co z $\operatorname{tg} 90^\circ$? Trzeba by policzyć $\frac{y}{x} = \frac{1}{0}$ – **dzielenie przez zero jest niewykonalne**, dlatego **$\operatorname{tg} 90^\circ$ nie istnieje**. Gdy kąt zbliża się do $90^\circ$ od lewej ($89^\circ$, $89{,}9^\circ$), współrzędna $x$ maleje niemal do zera i $\operatorname{tg}\alpha$ rośnie bez granic. Tuż za $90^\circ$ ($90{,}01^\circ$) tangens przeskakuje na ogromne liczby ujemne.
 
-**Dla $\alpha = 180^\circ$:** drugie ramię leży na ujemnej półosi $OX$. Bierzemy punkt $P = (-1, 0)$, więc $x = -1$, $y = 0$, $r = 1$:
+**Dla $\alpha = 180^\circ$ (kąt półpełny):** drugie ramię leży na ujemnej półosi $OX$. Bierzemy punkt $P = (-1, 0)$, więc $x = -1$, $y = 0$, $r = 1$:
 
 $$
 \sin 180^\circ = \frac{0}{1} = 0
@@ -277,16 +303,16 @@ text: 'Częsty błąd na sprawdzianach: $\cos 90^\circ = 0$ (bo $\frac{0}{1} = 0
 
 ## Lustrzane odbicie w osi OY: wzory redukcyjne dla kątów przyległych
 
-Czy musisz osobno uczyć się na pamięć nowej tabelki dla $120^\circ$, $135^\circ$ i $150^\circ$? Absolutnie nie! Spójrz jeszcze raz na rysunek układu współrzędnych i porównaj dowolny kąt ostry $\alpha$ z jego **kątem przyległym** $180^\circ - \alpha$ (np. $60^\circ$ i $120^\circ$, albo $30^\circ$ i $150^\circ$).
+Czy musisz osobno uczyć się na pamięć nowej tabelki dla $120^\circ$, $135^\circ$ i $150^\circ$? Nie – wystarczą **kąty przyległe**, czyli dwa kąty o wspólnym ramieniu, których suma wynosi dokładnie $180^\circ$ (na przykład $60^\circ$ i $120^\circ$ albo $30^\circ$ i $150^\circ$).
 
-Ponieważ razem te kąty dają półpełne $180^\circ$, ramię kąta $180^\circ - \alpha$ jest dokładnym **lustrzanym odbiciem** ramienia kąta $\alpha$ względem pionowej osi $OY$! Jeśli na ramieniu kąta $\alpha$ w odległości $r$ leży punkt $P = (x, y)$, to po drugiej stronie osi $OY$ w tej samej odległości $r$ leży punkt $P' = (-x, y)$.
+Ponieważ kąty $\alpha$ oraz $180^\circ - \alpha$ dopełniają się do półpełnego $180^\circ$, ramię kąta $180^\circ - \alpha$ jest **lustrzanym odbiciem** ramienia kąta $\alpha$ względem pionowej osi $OY$. Jeśli na ramieniu kąta $\alpha$ leży punkt $P = (x, y)$, to po drugiej stronie osi $OY$ w tej samej odległości $r$ leży punkt $P' = (-x, y)$.
 
 Porównaj współrzędne obu punktów:
 - wysokość $y$ jest **dokładnie taka sama**,
 - odległość $r$ jest **dokładnie taka sama**,
-- jedynie pierwsza współrzędna $x$ zamieniła się na liczbę przeciwną $-x$!
+- jedynie pierwsza współrzędna $x$ zamieniła się na liczbę przeciwną $-x$.
 
-Stąd natychmiast wynikają trzy **wzory redukcyjne dla kątów przyległych**:
+Stąd wynikają trzy **wzory redukcyjne** (wzory sprowadzające funkcje kąta rozwartego do znanego kąta ostrego):
 
 $$
 \sin(180^\circ - \alpha) = \frac{y}{r} = \sin\alpha
@@ -385,7 +411,7 @@ pairs:
 
 ```reveal
 title: 'Zadanie 1: Punkt w II ćwiartce i jedynka trygonometryczna'
-prompt: 'Na końcowym ramieniu kąta $\alpha \in [0^\circ; 180^\circ]$ leży punkt $P = (-5, 12)$. Oblicz $\sin\alpha$, $\cos\alpha$ oraz $\operatorname{tg}\alpha$, a następnie sprawdź rachunkiem, czy dla tego kąta rozwartego nadal zachodzi równość $\sin^2\alpha + \cos^2\alpha = 1$.'
+prompt: 'Na końcowym ramieniu kąta $\alpha \in [0^\circ; 180^\circ]$ leży punkt $P = (-5, 12)$. Oblicz $\sin\alpha$, $\cos\alpha$ oraz $\operatorname{tg}\alpha$, a następnie sprawdź rachunkiem, czy dla tego kąta rozwartego nadal zachodzi jedynka trygonometryczna $\sin^2\alpha + \cos^2\alpha = 1$.'
 hint: 'Oblicz najpierw $r = \sqrt{x^2 + y^2}$. Pamiętaj, że $(-5)^2 = 25$ (kwadrat liczby ujemnej jest dodatni), ale w samym cosinusie i tangensie używasz ujemnego $x = -5$.'
 parts:
   - label: 'a) $\sin\alpha$, $\cos\alpha$ i $\operatorname{tg}\alpha$'

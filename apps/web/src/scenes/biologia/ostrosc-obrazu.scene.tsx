@@ -1,3 +1,4 @@
+import { Material } from "../kit/Material";
 import { useScene } from "../kit/context";
 import { plansza, szereg, tekst, kolo, linia, blekit, roz, zloto } from "../kit/Plansza";
 
@@ -22,6 +23,7 @@ export default function OstroscObrazu() {
   const rozbieznosc = (wartosc * 4) / 10;
   const blad = rozbieznosc - wypuklosc / 10;
   const rozmycie = Math.abs(blad) * wysokosc;
+  const poczatek = wysokosc * (1 - ((soczewka - 28) * rozbieznosc) / odstep);
   const wynik =
     blad === 0
       ? "Ostro · jeden punkt na siatkówce"
@@ -34,20 +36,35 @@ export default function OstroscObrazu() {
     <>
       {tekst(soczewka, 85, "soczewka", blekit)}
       {tekst(425, 85, "siatkówka", roz)}
-      <ellipse
-        cx={soczewka}
-        cy="190"
-        rx={17 + 3.1 * wypuklosc}
-        ry="87"
-        fill="#204b63"
-        stroke={blekit}
-        strokeWidth="3"
-      />
+      {linia(28, 190, siatkowka, 190, "#63627c", 1.5, "6 7")}
+      <Material rodzaj="walec" barwy={["#1b577a", "#143347", "#3088a6"]}>
+        {(szklo) => (
+          <ellipse
+            cx={soczewka}
+            cy="190"
+            rx={17 + 3.1 * wypuklosc}
+            ry="87"
+            fill={szklo}
+            stroke={blekit}
+            strokeWidth="3"
+          />
+        )}
+      </Material>
       {linia(siatkowka, 111, siatkowka, 269, roz, 7)}
-      {kolo(siatkowka, 190, Math.max(4, rozmycie), zloto + "50")}
+      {/* Przy zbyt wypukłej soczewce brzegi wiązki krzyżują się przed siatkówką. */}
+      <path
+        d={`M28 ${190 - poczatek}L${soczewka} ${190 - wysokosc}L${siatkowka} ${190 - wysokosc * blad}
+          V${190 + wysokosc * blad}L${soczewka} ${190 + wysokosc}L28 ${190 + poczatek}Z`}
+        fill={zloto}
+        fillOpacity=".14"
+      />
+      <Material rodzaj="walec" barwy={["#ffb94b00", "#ffe192", "#ffb94b00"]}>
+        {(swiatlo) => <ellipse cx={siatkowka} cy="190" rx="14" ry={rozmycie + 11} fill={swiatlo} />}
+      </Material>
+      {blad < 0 && kolo(soczewka + odstep / (1 - blad), 190, 5, "#fff3c0")}
       {szereg(2, (i) => {
         const h = i ? wysokosc : -wysokosc;
-        const yStart = 190 + h * (1 - ((soczewka - 28) * rozbieznosc) / odstep);
+        const yStart = 190 + (i ? poczatek : -poczatek);
         return (
           <>
             {linia(28, yStart, soczewka, 190 + h, zloto)}

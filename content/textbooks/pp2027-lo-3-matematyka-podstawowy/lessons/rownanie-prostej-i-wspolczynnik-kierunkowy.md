@@ -13,15 +13,46 @@ keywords: [równanie prostej, współczynnik kierunkowy, wyraz wolny, prosta pio
 
 ## Co oznacza znak drogowy „nachylenie 10%” i co ma wspólnego z równaniem prostej?
 
-Gdy jedziesz górską szosą i mijasz żółty trójkąt z napisem **„10%”**, dostajesz bardzo konkretną informację matematyczną: na każde $100\text{ m}$ przejechane w poziomie droga wspina się o $10\text{ m}$ w pionie. Stosunek przyrostu wysokości do przesunięcia w poziomie wynosi:
+Gdy jedziesz górską szosą i mijasz żółty trójkąt z napisem **„10%”**, dostajesz konkretną informację matematyczną: na każde $100\text{ m}$ przejechane w poziomie droga wspina się o $10\text{ m}$ w pionie. Stosunek przyrostu wysokości do przesunięcia w poziomie wynosi:
 
 $$
 \frac{10\text{ m}}{100\text{ m}} = 0{,}1
 $$
 
-Dokładnie tym samym – miarą **stromości schodów** – jest współczynnik kierunkowy $a$ w równaniu prostej $y = ax + b$! Zamiast patrzeć na to równanie jak na zbiór abstrakcyjnych liter, rozłóżmy je na prosty obraz geometryczny, który od razu pokazuje, jak prosta leży w układzie współrzędnych.
+Taka sama prosta zależność pojawia się w fizyce (droga w ruchu jednostajnym), ekonomii (koszt abonamentu plus cena za minutę) i grafice komputerowej (krawędzie figur na ekranie). Na tej lekcji nauczysz się czytać równanie prostej jak mapę, pisać równanie prostej przez dwa punkty oraz wyznaczać punkt przecięcia dwóch prostych.
+
+```recap
+title: Zanim zaczniesz – przypomnij sobie układ współrzędnych, funkcje i układy równań
+prompt: Wybierz kartę, aby odświeżyć pojęcia, na których oprzemy dzisiejsze rachunki.
+tabs:
+  - label: Układ współrzędnych
+    text: 'Każdy punkt na płaszczyźnie ma adres $(x, y)$: pierwsza współrzędna $x$ (odcięta) określa położenie poziome, a druga $y$ (rzędna) określa wysokość.'
+    link: /lekcja/pp2027-lo-3-matematyka-podstawowy/symetrie-odleglosc-i-srodek-odcinka
+    linkLabel: Wróć do układu współrzędnych
+  - label: Funkcja i jej wykres
+    text: 'Funkcja przyporządkowuje każdemu argumentowi $x$ dokładnie jedną wartość $y$. Dlatego żadna pionowa linia nie może być wykresem funkcji.'
+    link: /lekcja/pp2027-lo-1-matematyka-podstawowy/funkcja-i-jej-wykres
+    linkLabel: Wróć do funkcji i wykresu
+  - label: Układy równań
+    text: 'Rozwiązaniem układu dwóch równań z niewiadomymi $x$ i $y$ jest para liczb spełniająca oba równania jednocześnie – geometrycznie to współrzędne punktu przecięcia prostych.'
+    link: /lekcja/pp2027-lo-1-matematyka-podstawowy/t-ii-5
+    linkLabel: Wróć do układów równań
+```
 
 ## Co NAPRAWDĘ oznaczają liczby w równaniu y = ax + b?
+
+Prosta na płaszczyźnie to zbiór wszystkich punktów $(x, y)$, których współrzędne spełniają jeden stały warunek. Zapis $y = ax + b$ nazywamy **postacią kierunkową równania prostej**. Występują w nim tylko dwie liczby – i każda pełni jedną konkretną rolę:
+
+- **Wyraz wolny $b$** to **wysokość startu** na osi pionowej $OY$. Gdy wstawisz $x = 0$, dostajesz $y = a \cdot 0 + b$, czyli $y = b$ – prosta zawsze przecina oś $OY$ dokładnie w punkcie $(0, b)$.
+- **Współczynnik kierunkowy $a$** to **nachylenie (stromość) prostej**. Mówi dokładnie, o ile zmienia się współrzędna $y$, kiedy przesuwasz się po osi $x$ o **$1$ jednostkę w prawo**.
+
+Znak liczby $a$ od razu zdradza kierunek prostej:
+
+- gdy $a > 0$, z każdym krokiem w prawo idziesz **w górę** (prosta rosnąca),
+- gdy $a < 0$, z każdym krokiem w prawo schodzisz **w dół** (prosta malejąca),
+- gdy $a = 0$, wysokość wcale się nie zmienia – dostajesz **prostą poziomą** o równaniu $y = b$.
+
+Przetestuj teraz rolę obu liczb na żywo, przesuwając suwaki $a$ i $b$ w scenie poniżej.
 
 ```scene
 model: matematyka/wykres-funkcji
@@ -69,11 +100,6 @@ parts:
     text: 'Przeciągnij go po osi $x$ – odczytasz wartość funkcji.'
 ```
 
-Prosta na płaszczyźnie to zbiór wszystkich punktów $(x, y)$, które spełniają pewien stały warunek łączący ich współrzędne. W postaci kierunkowej $y = ax + b$ występują tylko dwie liczby – i każda ma jedno, bardzo namacalne zadanie:
-
-- **Wyraz wolny $b$** to **wysokość startu** na osi pionowej $OY$. Gdy wstawisz $x = 0$, otrzymujesz $y = a \cdot 0 + b$, czyli $y = b$ – prosta zawsze przecina oś $OY$ dokładnie w punkcie $(0, b)$.
-- **Współczynnik kierunkowy $a$** to **stromość prostej** – mówi dokładnie, o ile zmienia się współrzędna $y$, kiedy przesuwasz się po osi $x$ o **$1$ jednostkę w prawo**.
-
 ```text
                           y ^            * B(x_B, y_B)
                             |          / |
@@ -87,13 +113,13 @@ Prosta na płaszczyźnie to zbiór wszystkich punktów $(x, y)$, które spełnia
                          /  | O(0,0)
 ```
 
-Dlaczego dla dowolnych dwóch punktów $A = (x_A, y_A)$ i $B = (x_B, y_B)$ leżących na tej samej niepionowej prostej ($x_A \neq x_B$) współczynnik kierunkowy wynosi:
+Dlaczego dla dowolnych dwóch punktów $A = (x_A, y_A)$ i $B = (x_B, y_B)$ na tej samej niepionowej prostej ($x_A \neq x_B$) współczynnik kierunkowy wynosi:
 
 $$
 a = \frac{y_B - y_A}{x_B - x_A}
 $$
 
-Możesz to zobaczyć na dwa sposoby – obrazem i rachunkiem. **Obrazem**: prosta ma wszędzie jednakowe nachylenie; przechodząc z $A$ do $B$, pokonujesz w poziomie $\Delta x = x_B - x_A$, a w pionie $\Delta y = y_B - y_A$, więc ich iloraz to zmiana wysokości na **jeden krok w prawo** (z poprzedniego rozdziału pamiętasz też, że ten iloraz równa się $\operatorname{tg}\alpha$). **Rachunkiem** – zobacz trzy krótkie kroki wyprowadzenia:
+Możesz to zobaczyć obrazem i rachunkiem. **Obrazem**: prosta ma wszędzie jednakowe nachylenie. Przechodząc z $A$ do $B$, pokonujesz w poziomie $\Delta x = x_B - x_A$, a w pionie $\Delta y = y_B - y_A$, więc ich iloraz to zmiana wysokości na jeden krok w prawo (co w trygonometrii odpowiada $\operatorname{tg}\alpha$). **Rachunkiem** – zobacz trzy krótkie kroki wyprowadzenia:
 
 ```derivation
 title: 'Wyprowadzenie wzoru na współczynnik kierunkowy'
@@ -112,12 +138,8 @@ steps:
     op: 'Dzielimy obie strony przez $x_B - x_A$'
     why: 'Wolno, bo prosta nie jest pionowa: $x_A \neq x_B$, więc $x_B - x_A \neq 0$. Dla prostej pionowej byłoby to dzielenie przez zero – i wzór nie działa.'
 final: 'a = \frac{y_B - y_A}{x_B - x_A}'
-result: 'Współczynnik kierunkowy każdej niepionowej prostej to iloraz różnicy rzędnych przez różnicę odciętych.'
+result: 'Współczynnik kierunkowy każdej niepionowej prostej to iloraz różnicy drugich współrzędnych (rzędnych $y$) przez różnicę pierwszych współrzędnych (odciętych $x$).'
 ```
-
-- Gdy $a > 0$, z każdym krokiem w prawo idziesz **w górę** (prosta rosnąca).
-- Gdy $a < 0$, z każdym krokiem w prawo schodzisz **w dół** (prosta malejąca).
-- Gdy $a = 0$, wysokość wcale się nie zmienia (prosta **pozioma**: $y = b$).
 
 ## Wyjątek, o którym nie wolno zapomnieć: prosta pionowa x = c
 
@@ -150,7 +172,7 @@ text: 'Każdą **prostą niepionową** można zapisać w **postaci kierunkowej**
 
 ## Jak wyznaczyć prostą przez dwa punkty i sprawdzić współliniowość?
 
-Przez każde dwa różne punkty na płaszczyźnie przechodzi dokładnie jedna prosta. Zobacz uporządkowany przepis, dzięki któremu wyznaczysz jej równanie bez żadnej pomyłki:
+Przez każde dwa różne punkty na płaszczyźnie przechodzi dokładnie jedna prosta. Gdy trzy lub więcej punktów leży na jednej wspólnej prostej, nazywamy je **punktami współliniowymi**. Zobacz uporządkowany przepis, dzięki któremu wyznaczysz równanie prostej bez pomyłki:
 
 ```steps
 title: Wyznaczanie równania prostej przez dwa punkty A(x_A, y_A) i B(x_B, y_B)
@@ -209,6 +231,15 @@ result: 'Prosta $AB$ ma równanie **$y = -2x + 1$**, a ponieważ punkt $C = (1, 
 
 ## Punkt przecięcia dwóch prostych – geometria spotyka algebrę
 
+Co to znaczy w języku współrzędnych, że dwie proste $k$ i $l$ przecinają się w punkcie $P = (x, y)$? Dokładnie tyle, że ten punkt **leży jednocześnie na prostej $k$ i na prostej $l$**, więc jego współrzędne spełniają **oba równania naraz**. Szukanie punktu przecięcia dwóch prostych to więc **rozwiązanie układu ich równań**.
+
+Układ równań dwóch prostych może dać dokładnie jeden z trzech wyników:
+- **układ oznaczony** (jedno rozwiązanie $(x, y)$) – proste przecinają się w jednym punkcie,
+- **układ sprzeczny** (fałszywa równość, np. $0 = 5$, zero rozwiązań) – proste są równoległe i rozłączne,
+- **układ nieoznaczony** (równość zawsze prawdziwa, np. $0 = 0$, nieskończenie wiele rozwiązań) – proste się pokrywają.
+
+W scenie poniżej proste zapisano w równoważnej **postaci ogólnej** $a \cdot x + b \cdot y = c$, dzięki której można pokazać również prostą pionową (gdy współczynnik przy $y$ wynosi $0$). Zobacz wszystkie trzy przypadki na rysunku, a potem prześledź przykład rachunkowy.
+
 ```scene
 model: matematyka/dwie-proste
 title: Dwie proste – jeden punkt, żaden albo nieskończenie wiele
@@ -250,10 +281,6 @@ parts:
     name: Rachunek
     text: 'Rodzaj układu: jeden punkt wspólny, sprzeczny (proste równoległe) albo nieoznaczony (ta sama prosta).'
 ```
-
-Co to znaczy w języku współrzędnych, że dwie proste $k$ i $l$ przecinają się w pewnym punkcie $P = (x, y)$? Dokładnie tyle, że ten jeden punkt **leży jednocześnie na prostej $k$ i na prostej $l$** – więc jego współrzędne $x$ oraz $y$ spełniają **oba równania w tym samym czasie**!
-
-Dlatego szukanie punktu przecięcia dwóch prostych to dokładnie **rozwiązanie układu ich równań**.
 
 ```derivation
 title: 'Przykład 2: Punkt przecięcia prostych'

@@ -13,17 +13,51 @@ keywords: [pole trójkąta, pole równoległoboku, pole rombu, jedynka trygonome
 
 ## Działka bez kąta prostego – jak policzyć pole, gdy wysokość spada do rzeki?
 
-Wyobraź sobie pracę geodety, który ma wyznaczyć pole trójkątnej działki leżącej nad zakolem rzeki. Bez trudu zmierzył taśmą dwa boki działki ($a = 40\text{ m}$ oraz $b = 30\text{ m}$) i teodolitem odczytał kąt między nimi ($\gamma = 120^\circ$). Kłopot w tym, że trójkąt jest **rozwartokątny**: jeśli opuścisz wysokość z wierzchołka na przedłużenie boku $a$, ta wysokość wpadnie poza działkę, prosto do rzeki!
+Wyobraź sobie pracę geodety, który ma wyznaczyć pole trójkątnej działki nad zakolem rzeki. Taśmą zmierzył dwa boki działki ($a = 40\text{ m}$ oraz $b = 30\text{ m}$), a **teodolitem** (przyrządem geodezyjnym do pomiaru kątów) odczytał kąt między nimi: $\gamma = 120^\circ$. Ponieważ ten kąt jest większy niż $90^\circ$, działka ma kształt **trójkąta rozwartokątnego** – wysokość opuszczona na przedłużenie boku $a$ spada poza działkę, prosto do rzeki.
 
-Czy naprawdę trzeba wchodzić z miarką do wody? Nie! Wystarczy jeden niezwykle poręczny wzór:
+Czy trzeba wchodzić z miarką do wody? Nie – na tej lekcji wyprowadzisz uniwersalny wzór na pole trójkąta i równoległoboku, nauczysz się wyznaczać brakujące funkcje trygonometryczne z jednej danej (bez gubienia znaku minus!) i połączysz tangens kąta z nachyleniem prostej.
 
-$$
-P = \frac{1}{2} a b \sin\gamma
-$$
-
-Ale zaraz – **dlaczego** ten sam wzór działa zarówno dla kąta ostrego, prostego, jak i rozwartego? Rozłóżmy to na czynniki pierwsze!
+```recap
+title: Zanim zaczniesz – przypomnij sobie trygonometrię 0°–180° i własności figur
+prompt: Wybierz kartę, aby odświeżyć wiadomości potrzebne do obliczeń geometrycznych.
+tabs:
+  - label: Trygonometria kątów 0°–180°
+    text: 'Dla kąta rozwartego ($90^\circ < \alpha < 180^\circ$) sinus jest dodatni, a cosinus i tangens są ujemne. Kąty przyległe mają ten sam sinus: $\sin(180^\circ - \alpha) = \sin\alpha$.'
+    link: /lekcja/pp2027-lo-3-matematyka-podstawowy/trygonometria-kata-rozwartego
+    linkLabel: Wróć do trygonometrii kąta rozwartego
+  - label: Kąty w czworokątach
+    text: 'W równoległoboku i rombie sąsiednie kąty sumują się do $180^\circ$, a kąty przeciwległe są równe. W trapezie do $180^\circ$ sumują się kąty przy jednym ramieniu.'
+    link: /lekcja/pp2026-lo-1-matematyka-podstawowy/katy-i-przekatne-czworokatow
+    linkLabel: Wróć do kątów czworokątów
+  - label: Równanie prostej
+    text: 'Prostą niepionową opisuje równanie $y = ax + b$, gdzie współczynnik kierunkowy $a$ określa nachylenie, a wyraz wolny $b$ to miejsce przecięcia z osią $OY$.'
+    link: /lekcja/pp2027-lo-3-matematyka-podstawowy/rownanie-prostej-i-wspolczynnik-kierunkowy
+    linkLabel: Wróć do równania prostej
+```
 
 ## Głębokie „dlaczego?”: wysokość trójkąta rozwartokątnego i wzory na pola
+
+Podstawowy wzór na pole trójkąta to $P = \frac{1}{2} a \cdot h$, gdzie $h$ jest wysokością opuszczoną na bok $a$ (lub jego przedłużenie). Punkt, w którym wysokość opada pod kątem prostym na podstawę, nazywamy **spodkiem wysokości**. Zobacz, jak wyrazić $h$ przez drugi bok $b$ i kąt $\gamma$ między bokami $a$ i $b$:
+
+- **Gdy kąt $\gamma$ jest ostry ($0^\circ < \gamma < 90^\circ$)**: wysokość $h$ leży wewnątrz trójkąta i z bokiem $b$ tworzy trójkąt prostokątny, więc $\frac{h}{b} = \sin\gamma$, czyli $h = b\sin\gamma$.
+- **Gdy kąt $\gamma$ jest prosty ($\gamma = 90^\circ$)**: bok $b$ jest wysokością, a wzór się zgadza, bo $\sin 90^\circ = 1$, więc $h = b$ i $P = \frac{1}{2}ab$.
+- **Gdy kąt $\gamma$ jest rozwarty ($90^\circ < \gamma < 180^\circ$)**: spodek wysokości $D$ leży na przedłużeniu boku $a$ **poza trójkątem**. W zewnętrznym trójkącie prostokątnym $BDC$ kąt przy $C$ jest **kątem przyległym** do $\gamma$ (czyli ma miarę $180^\circ - \gamma$), a kąty przyległe mają ten sam sinus: $\sin(180^\circ - \gamma) = \sin\gamma$.
+
+```text
+              B
+              |\  ` . _
+              | \       ` . _
+              |  \  b         ` . _
+            h |   \                 ` . _
+              |    \                      ` . _
+              |     \                           ` . _
+              |180°-g\   gamma (kat rozwarty)         ` . _
+              +.......C-------------------------------------A
+              D                          a
+      (spodek wysokosci poza trojkatem)
+```
+
+W każdym z trzech przypadków wysokość wynosi dokładnie $h = b\sin\gamma$, więc pole trójkąta daje jeden uniwersalny wzór $P = \frac{1}{2} a b \sin\gamma$. Sprawdź to na żywo w scenie poniżej, zmieniając kąt $\gamma$ od ostrego aż po rozwarty.
 
 ```scene
 model: matematyka/trygonometria-polokregu-0-180
@@ -89,26 +123,6 @@ parts:
     text: 'Przeciągnij go po łuku – zmieni się kąt $\gamma$, a długość $b$ zostanie.'
 ```
 
-Każdy zna podstawowy wzór na pole trójkąta: $P = \frac{1}{2} a \cdot h$, gdzie $h$ to wysokość opuszczona na bok $a$ (lub na jego przedłużenie). Zobacz, jak wyraża się wysokość $h$ przez drugi bok $b$ i kąt $\gamma$ między bokami $a$ i $b$:
-
-- **Gdy kąt $\gamma$ jest ostry ($0^\circ < \gamma < 90^\circ$)**: wysokość $h$ leży wewnątrz trójkąta i z bokiem $b$ tworzy trójkąt prostokątny. Mamy $\frac{h}{b} = \sin\gamma$, czyli $h = b\sin\gamma$.
-- **Gdy kąt $\gamma$ jest prosty ($\gamma = 90^\circ$)**: sam bok $b$ jest wysokością! Zgadza się ze wzorem, bo $\sin 90^\circ = 1$, więc $h = b$, a $P = \frac{1}{2}ab$.
-- **Gdy kąt $\gamma$ jest rozwarty ($90^\circ < \gamma < 180^\circ$)**: wysokość $h$ spada na przedłużenie boku $a$ **na zewnątrz** trójkąta! Spójrz na schemat poniżej: w zewnętrznym trójkącie prostokątnym $BDC$ kąt ostry przy wierzchołku $C$ jest **kątem przyległym** do $\gamma$, czyli ma miarę $180^\circ - \gamma$!
-
-```text
-              B
-              |\  ` . _
-              | \       ` . _
-              |  \  b         ` . _
-            h |   \                 ` . _
-              |    \                      ` . _
-              |     \                           ` . _
-              |180°-g\   gamma (kat rozwarty)         ` . _
-              +.......C-------------------------------------A
-              D                          a
-      (spodek wysokosci poza trojkatem)
-```
-
 ```derivation
 title: 'Wyprowadzenie: wysokość i pole trójkąta rozwartokątnego'
 intro: 'W zewnętrznym trójkącie prostokątnym $BDC$ kąt ostry przy wierzchołku $C$ wynosi $180^\circ - \gamma$, przyprostokątna naprzeciwko to wysokość $h$, a przeciwprostokątna to bok $b$.'
@@ -128,13 +142,13 @@ final: 'P = \frac{1}{2} a \cdot h = \frac{1}{2} a b \sin\gamma'
 result: 'Jeden wspólny wzór **$P = \frac{1}{2} a b \sin\gamma$** działa bez żadnych wyjątków dla każdego kąta $\gamma \in (0^\circ; 180^\circ)$.'
 ```
 
-A skąd się bierze wzór na pole **równoległoboku** o bokach $a, b$ i kącie $\alpha$ między nimi? Przekątna dzieli równoległobok na **dwa przystające trójkąty** o bokach $a, b$ i kącie $\alpha$. Stąd:
+A skąd bierze się wzór na pole **równoległoboku** (czworokąta o dwóch parach boków równoległych) o bokach $a, b$ i kącie $\alpha$ między nimi? Przekątna dzieli go na **dwa przystające trójkąty** (identyczne pod względem kształtu i wymiarów) o bokach $a, b$ i kącie $\alpha$. Stąd:
 
 $$
 P_{\text{równoległoboku}} = 2 \cdot \frac{1}{2} a b \sin\alpha = a b \sin\alpha
 $$
 
-W szczególnym przypadku, gdy $a = b$ (czyli mamy **romb**), dostajemy $P_{\text{rombu}} = a^2\sin\alpha$. I nie ma żadnego znaczenia, czy użyjesz kąta ostrego $\alpha$, czy rozwartego $180^\circ - \alpha$ – ich sinusy są identyczne!
+W szczególnym przypadku, gdy $a = b$ (czyli mamy **romb** – równoległobok o wszystkich bokach równych), dostajemy $P_{\text{rombu}} = a^2\sin\alpha$. Nie ma znaczenia, czy użyjesz kąta ostrego $\alpha$, czy rozwartego $180^\circ - \alpha$, bo ich sinusy są identyczne.
 
 ```callout
 kind: definicja
@@ -164,7 +178,40 @@ result: 'Pole działki wynosi dokładnie **$300\sqrt{3}\text{ m}^2$** (około **
 
 ## Skąd się bierze jedynka trygonometryczna i gdzie czyha pułapka znaku?
 
-Często w zadaniu nie znasz miary kąta w stopniach, ale znasz wartość **jednej** funkcji trygonometrycznej (na przykład wiesz, że $\sin\alpha = \frac{5}{13}$), a potrzebujesz dwóch pozostałych ($\cos\alpha$ i $\operatorname{tg}\alpha$). Do gry wchodzą dwie podstawowe **tożsamości trygonometryczne** – sprawdźmy, dlaczego działają one również dla kątów rozwartych!
+Często w zadaniu nie znasz miary kąta w stopniach, ale znasz wartość **jednej** funkcji (np. $\sin\alpha = \frac{5}{13}$), a potrzebujesz dwóch pozostałych ($\cos\alpha$ i $\operatorname{tg}\alpha$). Pomagają w tym **tożsamości trygonometryczne** – czyli równości prawdziwe dla każdego dopuszczalnego kąta $\alpha$, a nie tylko dla jednego wybranego rozwiązania.
+
+Najważniejsza z nich to **jedynka trygonometryczna**: $\sin^2\alpha + \cos^2\alpha = 1$, a druga wyraża tangens jako iloraz: $\operatorname{tg}\alpha = \frac{\sin\alpha}{\cos\alpha}$ (dla $\alpha \neq 90^\circ$). Sprawdźmy najpierw ich krótkie wyprowadzenie dla każdego kąta od $0^\circ$ do $180^\circ$, a potem zobaczmy na rysunku, dlaczego ten sam sinus może odpowiadać dwóm różnym kątom.
+
+```derivation
+title: 'Wyprowadzenie: jedynka trygonometryczna i tangens dla α ∈ [0°; 180°]'
+intro: 'Dla dowolnego punktu $P = (x, y)$ na ramieniu kąta $\alpha \in [0^\circ; 180^\circ]$ w odległości $r = \sqrt{x^2 + y^2} > 0$ zachodzi z twierdzenia Pitagorasa $x^2 + y^2 = r^2$ (nawet gdy $x < 0$, bo kwadrat liczby ujemnej jest dodatni).'
+parts:
+  - label: 'Tożsamość 1: jedynka trygonometryczna'
+    task: '\sin^2\alpha + \cos^2\alpha = 1'
+    idea: 'Zapisujemy sinus i cosinus z definicji ($\frac{y}{r}$ i $\frac{x}{r}$), a potem korzystamy z twierdzenia Pitagorasa $x^2 + y^2 = r^2$.'
+    steps:
+      - eq: '\sin^2\alpha + \cos^2\alpha = \left(\frac{y}{r}\right)^2 + \left(\frac{x}{r}\right)^2'
+        op: 'Podnosimy ułamki do kwadratu'
+        why: 'Ułamek do kwadratu to kwadrat licznika przez kwadrat mianownika: $\left(\frac{y}{r}\right)^2 = \frac{y}{r} \cdot \frac{y}{r} = \frac{y^2}{r^2}$.'
+      - eq: '\sin^2\alpha + \cos^2\alpha = \frac{y^2}{r^2} + \frac{x^2}{r^2}'
+        op: 'Dodajemy na wspólnej kresce ułamkowej'
+        why: 'Oba ułamki mają ten sam mianownik $r^2$, więc dodajemy same liczniki.'
+      - eq: '\sin^2\alpha + \cos^2\alpha = \frac{y^2 + x^2}{r^2}'
+        op: 'Wstawiamy $x^2 + y^2 = r^2$'
+        why: 'To twierdzenie Pitagorasa dla trójkąta o przyprostokątnych $\lvert x \rvert$, $\lvert y \rvert$ i przeciwprostokątnej $r$. Działa także w II ćwiartce: $x$ jest wtedy ujemne, ale $x^2$ już nie.'
+    final: '\sin^2\alpha + \cos^2\alpha = \frac{r^2}{r^2} = 1'
+  - label: 'Tożsamość 2: tangens jako iloraz (dla $\alpha \neq 90^\circ$)'
+    task: '\operatorname{tg}\alpha = \frac{\sin\alpha}{\cos\alpha}'
+    idea: 'Gdy $\alpha \neq 90^\circ$, punkt nie leży na osi $OY$, więc $x \neq 0$ i $\cos\alpha \neq 0$ – wolno dzielić przez cosinus. Wstawiamy definicje i upraszczamy piętrowy ułamek.'
+    steps:
+      - eq: '\frac{\sin\alpha}{\cos\alpha} = \frac{\frac{y}{r}}{\frac{x}{r}}'
+        op: 'Dzielenie przez ułamek zamieniamy na mnożenie przez odwrotność'
+        why: 'Dzielić przez $\frac{x}{r}$ to mnożyć przez $\frac{r}{x}$ – tak samo jak dzielenie przez $\frac{1}{2}$ to mnożenie przez $2$.'
+      - eq: '\frac{\sin\alpha}{\cos\alpha} = \frac{y}{r} \cdot \frac{r}{x}'
+        op: 'Skracamy $r > 0$'
+    final: '\frac{\sin\alpha}{\cos\alpha} = \frac{y}{x} = \operatorname{tg}\alpha'
+result: 'Obie tożsamości – **$\sin^2\alpha + \cos^2\alpha = 1$** oraz **$\operatorname{tg}\alpha = \frac{\sin\alpha}{\cos\alpha}$** (dla $\alpha \neq 90^\circ$) – obowiązują w całym przedziale $[0^\circ; 180^\circ]$.'
+```
 
 ```scene
 model: matematyka/trygonometria-polokregu-0-180
@@ -209,37 +256,6 @@ parts:
   - id: tangens
     name: tg α = y/x
     text: 'Znak tangensa to znak $x$ – ujemny dla kąta rozwartego.'
-```
-
-```derivation
-title: 'Wyprowadzenie: jedynka trygonometryczna i tangens dla α ∈ [0°; 180°]'
-intro: 'Dla dowolnego punktu $P = (x, y)$ na ramieniu kąta $\alpha \in [0^\circ; 180^\circ]$ w odległości $r = \sqrt{x^2 + y^2} > 0$ zachodzi z twierdzenia Pitagorasa $x^2 + y^2 = r^2$ (nawet gdy $x < 0$, bo kwadrat liczby ujemnej jest dodatni).'
-parts:
-  - label: 'Tożsamość 1: jedynka trygonometryczna'
-    task: '\sin^2\alpha + \cos^2\alpha = 1'
-    idea: 'Zapisujemy sinus i cosinus z definicji ($\frac{y}{r}$ i $\frac{x}{r}$), a potem korzystamy z twierdzenia Pitagorasa $x^2 + y^2 = r^2$.'
-    steps:
-      - eq: '\sin^2\alpha + \cos^2\alpha = \left(\frac{y}{r}\right)^2 + \left(\frac{x}{r}\right)^2'
-        op: 'Podnosimy ułamki do kwadratu'
-        why: 'Ułamek do kwadratu to kwadrat licznika przez kwadrat mianownika: $\left(\frac{y}{r}\right)^2 = \frac{y}{r} \cdot \frac{y}{r} = \frac{y^2}{r^2}$.'
-      - eq: '\sin^2\alpha + \cos^2\alpha = \frac{y^2}{r^2} + \frac{x^2}{r^2}'
-        op: 'Dodajemy na wspólnej kresce ułamkowej'
-        why: 'Oba ułamki mają ten sam mianownik $r^2$, więc dodajemy same liczniki.'
-      - eq: '\sin^2\alpha + \cos^2\alpha = \frac{y^2 + x^2}{r^2}'
-        op: 'Wstawiamy $x^2 + y^2 = r^2$'
-        why: 'To twierdzenie Pitagorasa dla trójkąta o przyprostokątnych $\lvert x \rvert$, $\lvert y \rvert$ i przeciwprostokątnej $r$. Działa także w II ćwiartce: $x$ jest wtedy ujemne, ale $x^2$ już nie.'
-    final: '\sin^2\alpha + \cos^2\alpha = \frac{r^2}{r^2} = 1'
-  - label: 'Tożsamość 2: tangens jako iloraz (dla $\alpha \neq 90^\circ$)'
-    task: '\operatorname{tg}\alpha = \frac{\sin\alpha}{\cos\alpha}'
-    idea: 'Gdy $\alpha \neq 90^\circ$, punkt nie leży na osi $OY$, więc $x \neq 0$ i $\cos\alpha \neq 0$ – wolno dzielić przez cosinus. Wstawiamy definicje i upraszczamy piętrowy ułamek.'
-    steps:
-      - eq: '\frac{\sin\alpha}{\cos\alpha} = \frac{\frac{y}{r}}{\frac{x}{r}}'
-        op: 'Dzielenie przez ułamek zamieniamy na mnożenie przez odwrotność'
-        why: 'Dzielić przez $\frac{x}{r}$ to mnożyć przez $\frac{r}{x}$ – tak samo jak dzielenie przez $\frac{1}{2}$ to mnożenie przez $2$.'
-      - eq: '\frac{\sin\alpha}{\cos\alpha} = \frac{y}{r} \cdot \frac{r}{x}'
-        op: 'Skracamy $r > 0$'
-    final: '\frac{\sin\alpha}{\cos\alpha} = \frac{y}{x} = \operatorname{tg}\alpha'
-result: 'Obie tożsamości – **$\sin^2\alpha + \cos^2\alpha = 1$** oraz **$\operatorname{tg}\alpha = \frac{\sin\alpha}{\cos\alpha}$** (dla $\alpha \neq 90^\circ$) – obowiązują w całym przedziale $[0^\circ; 180^\circ]$.'
 ```
 
 W klasie III pojawia się jednak **kluczowa pułapka**, której nie było w trójkącie prostokątnym! Gdy znasz $\sin\alpha$ i wyliczasz z jedynki trygonometrycznej na przykład $\cos^2\alpha = \frac{144}{169}$, to równanie kwadratowe ma **DWA** rozwiązania:
@@ -328,9 +344,9 @@ result: 'Pole rombu wynosi **$32\text{ cm}^2$**, a jego wysokość **$h = 4\text
 
 ## Pomost do geometrii analitycznej: dlaczego a = tg α?
 
-W kolejnych lekcjach zajmiesz się prostymi w układzie współrzędnych zapisanymi równaniem $y = ax + b$. Okazuje się, że trygonometria kątów od $0^\circ$ do $180^\circ$ ma z nimi bezpośredni, niezwykły związek!
+W geometrii analitycznej opisujemy proste niepionowe równaniem $y = ax + b$, gdzie $a$ to **współczynnik kierunkowy** (nachylenie prostej), a $b$ to **wyraz wolny** (punkt przecięcia z osią $OY$). Okazuje się, że trygonometria kątów od $0^\circ$ do $180^\circ$ wiąże się z tym nachyleniem bezpośrednio.
 
-Oznaczmy przez $\alpha \in [0^\circ; 180^\circ)$ kąt nachylenia prostej $y = ax + b$ do **dodatniej półosi $OX$** (mierzony przeciwnie do ruchu wskazówek zegara, od osi $OX$ w stronę górnej części prostej; dla prostych poziomych przyjmujemy $\alpha = 0^\circ$, dlatego nie dopisujemy już kąta $180^\circ$, który daje dokładnie tę samą prostą poziomą).
+Oznaczmy przez $\alpha \in [0^\circ; 180^\circ)$ **kąt nachylenia prostej** do dodatniej półosi $OX$, mierzony przeciwnie do ruchu wskazówek zegara w stronę górnej części prostej. Dla prostych poziomych przyjmujemy $\alpha = 0^\circ$ (nie dopisujemy $180^\circ$, bo daje tę samą prostą).
 
 ```derivation
 title: 'Skąd bierze się równość a = tg α również dla kąta rozwartego?'
@@ -348,11 +364,12 @@ final: 'a = \operatorname{tg}\alpha'
 result: 'Dla każdej prostej niepionowej zachodzi **$a = \operatorname{tg}\alpha$**.'
 ```
 
-Sprawdź, jak cudownie zgadzają się tu znaki z obu działów matematyki!
+Sprawdź, jak dokładnie zgadzają się tu znaki z obu działów matematyki:
+
 - Gdy prosta **rośnie** ($a > 0$), punkt $P$ leży w I ćwiartce ($x > 0, y > 0$), więc kąt nachylenia $\alpha$ jest **ostry** ($0^\circ < \alpha < 90^\circ$) i $\operatorname{tg}\alpha > 0$.
 - Gdy prosta jest **pozioma** ($a = 0$), kąt nachylenia wynosi $\alpha = 0^\circ$ i $\operatorname{tg} 0^\circ = 0$.
-- Gdy prosta **opada** ($a < 0$), punkt $P$ z $y > 0$ leży w II ćwiartce ($x < 0, y > 0$), więc kąt nachylenia $\alpha$ jest **rozwarty** ($90^\circ < \alpha < 180^\circ$) i $\operatorname{tg}\alpha < 0$!
-- A gdy prosta jest **pionowa** ($\alpha = 90^\circ$)? Wtedy $\operatorname{tg} 90^\circ$ **nie istnieje** – i dokładnie dlatego prostej pionowej nie da się zapisać wzorem $y = ax + b$!
+- Gdy prosta **opada** ($a < 0$), punkt $P$ z $y > 0$ leży w II ćwiartce ($x < 0, y > 0$), więc kąt nachylenia $\alpha$ jest **rozwarty** ($90^\circ < \alpha < 180^\circ$) i $\operatorname{tg}\alpha < 0$.
+- A gdy prosta jest **pionowa** ($\alpha = 90^\circ$), wartość $\operatorname{tg} 90^\circ$ **nie istnieje** – dlatego prostej pionowej nie zapiszesz wzorem $y = ax + b$.
 
 ```derivation
 title: 'Przykład 3: Prosta nachylona pod kątem rozwartym'

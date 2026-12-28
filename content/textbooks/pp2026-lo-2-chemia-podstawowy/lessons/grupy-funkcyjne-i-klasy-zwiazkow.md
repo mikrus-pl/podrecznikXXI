@@ -13,10 +13,56 @@ keywords: [grupa funkcyjna, wiązanie wielokrotne, pierścień benzenowy, deloka
 
 ## Jeden atom tlenu, a zupełnie inny świat
 
-Postawmy obok siebie dwie małe cząsteczki zbudowane z dwóch atomów węgla: **etan** ($\text{CH}_3-\text{CH}_3$) i **etanol** ($\text{CH}_3-\text{CH}_2-\text{OH}$). Różni je zaledwie jeden atom tlenu wsunięty między węgiel a wodór! A jednak to dwa zupełnie różne światy:
-- **Etan** jest bezwonnym gazem (wrze w $-89^\circ\text{C}$), nie rozpuszcza się w wodzie, a w temperaturze pokojowej prawie z niczym nie reaguje.
-- **Etanol** jest cieczą (wrze w $+78^\circ\text{C}$ – aż o $167^\circ\text{C}$ wyżej!), miesza się z wodą w każdym stosunku i służy jako rozpuszczalnik oraz środek dezynfekujący.
-- Gdyby na końcu tego samego dwuwęglowego szkieletu zamienić atomy wodoru na układ $-\text{COOH}$, powstałby **kwas octowy** ($\text{CH}_3-\text{COOH}$) – ostra, kwaśna ciecz barwiąca papierek wskaźnikowy na czerwono!
+Gaz w domowej kuchence, płyn do dezynfekcji rąk, ocet z kuchni i owocowy aromat zmywacza do paznokci mają bardzo podobne szkielety z atomów węgla. Mimo to różnią się zapachem, smakiem, stanem skupienia i reakcjami. Zobacz to na przykładzie dwóch małych cząsteczek o dwóch atomach węgla: **etanu** ($\text{CH}_3-\text{CH}_3$) i **etanolu** ($\text{CH}_3-\text{CH}_2-\text{OH}$).
+
+- **Etan** to bezwonny gaz (wrze w $-89^\circ\text{C}$), który nie rozpuszcza się w wodzie i prawie z niczym nie reaguje.
+- **Etanol** ma tylko jeden dodatkowy atom tlenu, a jest cieczą (wrze w $+78^\circ\text{C}$), miesza się z wodą i dezynfekuje skórę.
+- Po zastąpieniu końca łańcucha układem $-\text{COOH}$ powstaje **kwas octowy** ($\text{CH}_3-\text{COOH}$) – ostra, kwaśna ciecz z domowego octu.
+
+Ta lekcja pokaże, jak po jednym charakterystycznym fragmencie wzoru natychmiast rozpoznać klasę i charakter związku – także w prawdziwych lekach i substancjach naturalnych.
+
+```recap
+title: Zanim zaczniesz – odśwież wzory organiczne i polaryzację wiązań
+prompt: Jeśli potrzebujesz szybkiego przypomnienia czterowartościowości węgla, czterech rodzajów wzorów lub różnicy elektroujemności, otwórz wybraną kartę.
+tabs:
+  - label: Teoria strukturalna i cztery wzory
+    text: 'W związkach organicznych węgiel tworzy $4$ wiązania, tlen $2$, a wodór i halogeny po $1$. We wzorze szkieletowym heteroatomy (np. $\text{O}$, $\text{Cl}$) zawsze wpisujemy jawnie.'
+    link: /lekcja/pp2026-lo-2-chemia-podstawowy/teoria-strukturalna-i-wzory-organiczne
+    linkLabel: Wróć do teorii strukturalnej i wzorów
+  - label: Elektroujemność i bieguny wiązań
+    text: 'Gdy różnica elektroujemności $\Delta E$ przekracza $0{,}4$, wiązanie jest spolaryzowane: silniejszy atom zyskuje ładunek cząstkowy $\delta^-$, a słabszy $\delta^+$.'
+    link: /lekcja/pp2026-lo-1-chemia-podstawowy/elektroujemnosc-polaryzacja-i-dipol
+    linkLabel: Wróć do elektroujemności i polaryzacji
+  - label: Alkany z podstawówki
+    text: 'Metan, etan, propan i butan to węglowodory nasycone zbudowane wyłącznie z wiązań pojedynczych $\text{C}-\text{C}$ i $\text{C}-\text{H}$.'
+    link: /lekcja/pp2026-sp-8-chemia/alkany-budowa-i-modele
+    linkLabel: Przypomnij sobie budowę alkanów
+```
+
+## Głębokie „dlaczego?”: leniwy szkielet i aktywna „końcówka robocza”
+
+Jak drobna grupka dwóch lub trzech atomów zmienia zapach, temperaturę wrzenia i reaktywność całej cząsteczki? Zajrzyj na poziom elektronów i **polaryzacji wiązań** (nierównomiernego przesunięcia wspólnej pary elektronów ku jednemu z atomów). W nasyconym **szkielecie węglowodorowym** (zbudowanym z samego węgla i wodoru, np. w etanie) występują wyłącznie dwa wiązania:
+
+- W wiązaniu $\text{C}-\text{C}$ oba atomy są identyczne ($\Delta E = 0$), więc para elektronowa leży pośrodku.
+- W wiązaniu $\text{C}-\text{H}$ różnica elektroujemności ($E_{\text{C}} = 2{,}55$, $E_{\text{H}} = 2{,}20$) wynosi zaledwie $\Delta E = 0{,}35$, więc wiązanie jest praktycznie **niespolaryzowane**.
+- Żaden atom w takim szkielecie nie ma też **wolnych par elektronowych** (par elektronów walencyjnych niezaangażowanych w wiązania).
+
+Dla wody i innych **reagentów** (substancji uczestniczących w reakcji) taki łańcuch jest gładki i elektrycznie obojętny. Nie ma na nim wyraźnych biegunów, za które można się zaczepić. Dawni chemicy nazwali te węglowodory **parafinami** (od łac. *parum affinis* – „o małym powinowactwie”, czyli chemicznie mało aktywnymi).
+
+Wszystko zmienia się, gdy do szkieletu doczepimy **grupę funkcyjną** (fragment z silnie elektroujemnym atomem, np. tlenem) albo wprowadzimy **wiązanie wielokrotne** ($\text{C}=\text{C}$, $\text{C}\equiv\text{C}$):
+
+1. **Pojawiają się bieguny elektryczne i wolne pary elektronowe.** Atom tlenu ($E_{\text{O}} = 3{,}44$) mocno ściąga elektrony od węgla i wodoru, tworząc **ładunki cząstkowe** $\delta^-$ (nadmiar ładunku ujemnego) i $\delta^+$ (niedobór). Cząsteczka zaczyna przyciągać wodę i sąsiednie cząsteczki oraz łatwiej reaguje.
+2. **Pojawia się dostępna chmura elektronowa w wiązaniach wielokrotnych.** W wiązaniu podwójnym ($\text{C}=\text{C}$) lub potrójnym ($\text{C}\equiv\text{C}$) dodatkowe elektrony tworzą **chmurę elektronową** (obszar, w którym poruszają się elektrony) rozłożoną nad i pod linią między jądrami. Łatwiej ją rozerwać i przyłączyć nowe atomy.
+
+Łańcuch węglowodorowy działa jak **rączka narzędzia**, a **grupa funkcyjna** jak jego **końcówka robocza**. Niezależnie od długości rączki o charakterze związku decyduje właśnie ta końcówka.
+
+```callout
+kind: definicja
+title: Grupa funkcyjna i podstawnik
+text: '**Grupa funkcyjna** to mały, aktywny fragment złożony z atomu lub kilku atomów doczepiony do szkieletu węglowego – **nie jest** to osobna, samodzielna cząsteczka. To ona decyduje o przynależności związku do klasy oraz o jego kluczowych właściwościach (np. $-\text{OH}$, $-\text{COOH}$, $-\text{COO}-$). **Podstawnik** to atom lub grupa atomów (np. $-\text{Cl}$, $-\text{CH}_3$) zastępująca atom wodoru przy łańcuchu lub pierścieniu węglowym.'
+```
+
+Zobacz teraz na rysunku, jak jedna taka podmiana – zastąpienie skrajnego wodoru grupą $-\text{OH}$ – zmienia gazowy etan w ciekły etanol.
 
 ```scene
 model: chemia/alkany-i-alkohole
@@ -74,41 +120,18 @@ parts:
     text: 'Stan skupienia w $20^\circ\text{C}$ i temperatura wrzenia. Różnica między etanem a etanolem to aż $167^\circ\text{C}$.'
 ```
 
-Jak to możliwe, że drobna grupka dwóch lub trzech atomów całkowicie zmienia zapach, temperaturę wrzenia, rozpuszczalność i reaktywność całej cząsteczki?
-
-## Głębokie „dlaczego?”: leniwy szkielet i aktywna „końcówka robocza”
-
-Zajrzyjmy pod powierzchnię cząsteczki – na poziom elektronów i polaryzacji wiązań. W typowym nasyconym łańcuchu węglowodorowym (takim jak etan czy heksan) mamy wyłącznie dwa rodzaje wiązań: $\text{C}-\text{C}$ oraz $\text{C}-\text{H}$.
-- W wiązaniu $\text{C}-\text{C}$ oba atomy są jednakowe ($\Delta E = 0$) – para elektronowa leży idealnie pośrodku.
-- W wiązaniu $\text{C}-\text{H}$ różnica elektroujemności ($E_{\text{C}} = 2{,}55$, $E_{\text{H}} = 2{,}20$) wynosi zaledwie $\Delta E = 0{,}35$ – wiązanie jest praktycznie **niespolaryzowane**.
-- Ponadto w pojedynczych wiązaniach wszystkie elektrony są mocno „uwięzione” dokładnie między jądrami atomów, a żaden atom nie ma wolnych par elektronowych.
-
-Dla innych cząsteczek taki łańcuch węglowodorowy wygląda jak **gładka, śliska, niepolarna kula z wosku**: nie ma na niej ani biegunów $\delta^+$ i $\delta^-$, ani wolnych elektronów, za które mogłaby się „zaczepić” cząsteczka wody albo inny reagent. Nic dziwnego, że dawni chemicy nazwali takie węglowodory **parafinami** (od łac. *parum affinis* – „o małym powinowactwie”, czyli chemicznie leniwymi)!
-
-Wszystko zmienia się w chwili, gdy do tego leniwego szkieletu wprowadzimy **grupę funkcyjną** (np. z silnie elektroujemnym tlenem lub halogenem) albo **wiązanie wielokrotne** ($\text{C}=\text{C}$, $\text{C}\equiv\text{C}$):
-1. **Pojawiają się bieguny elektryczne i wolne pary elektronowe.** Atom tlenu ($E_{\text{O}} = 3{,}44$) mocno ściąga elektrony od węgla ($2{,}55$) i wodoru ($2{,}20$), tworząc wyraźne bieguny $\delta^-$ i $\delta^+$. Cząsteczka zyskuje „uchwyty elektrostatyczne” – zaczyna przyciągać wodę, tworzyć silne oddziaływania międzycząsteczkowe i łatwo wchodzić w reakcje chemiczne.
-2. **Pojawia się łatwiej dostępna chmura elektronów w wiązaniach wielokrotnych.** W wiązaniu podwójnym ($\text{C}=\text{C}$) i potrójnym ($\text{C}\equiv\text{C}$) pierwsze wiązanie leży mocno na linii między jądrami, ale drugie (i trzecie) tworzy chmurę elektronową rozłożoną *ponad i poniżej* osi wiązania. Tę „wystającą” chmurę elektronową znacznie łatwiej rozerwać i przyłączyć w jej miejsce nowe atomy!
-
-Na chłopski rozum: łańcuch węglowodorowy jest jak **trzonek lub rączka narzędzia**, natomiast **grupa funkcyjna** to **końcówka robocza** (młotek, śrubokręt, pędzel). Niezależnie od tego, czy rączka ma $2$, czy $6$ atomów węgla, o rodzaju narzędzia i jego „charakterze” decyduje właśnie końcówka robocza!
-
-```callout
-kind: definicja
-title: Grupa funkcyjna i podstawnik
-text: '**Grupa funkcyjna** to atom lub charakterystyczna grupa atomów w cząsteczce związku organicznego, która decyduje o jego przynależności do określonej klasy związków oraz o jego kluczowych właściwościach fizycznych i chemicznych (np. $-\text{OH}$, $-\text{COOH}$, $-\text{COO}-$). **Podstawnik** to atom lub grupa atomów (np. $-\text{Cl}$, $-\text{CH}_3$), która zastępuje atom wodoru przy łańcuchu lub pierścieniu węglowym.'
-```
-
 ## Klasy węglowodorów: pojedyncze, wielokrotne i niezwykły pierścień benzenowy
 
-Zacznijmy od **węglowodorów**, czyli związków zbudowanych wyłącznie z węgla i wodoru. Dzielimy je na cztery główne rodziny w zależności od tego, jakie wiązania łączą atomy węgla.
+Zacznijmy od **węglowodorów**, czyli związków zbudowanych wyłącznie z węgla i wodoru. Dzielimy je na cztery główne rodziny zależnie od wiązań łączących atomy węgla.
 
-### 1. Alkany – punkt odniesienia (same wiązania pojedyncze)
-Wszystkie wiązania węgiel–węgiel są **pojedyncze** ($\text{C}-\text{C}$). Są to węglowodory **nasycone** – atomy węgla mają przyłączoną maksymalną możliwą liczbę atomów wodoru. Przykłady: metan ($\text{CH}_4$, główny składnik gazu ziemnego), propan i butan (gaz w butlach turystycznych), oktan (składnik benzyny).
+### 1. Alkany – same wiązania pojedyncze
+Wszystkie wiązania węgiel–węgiel są **pojedyncze** ($\text{C}-\text{C}$). Są to węglowodory **nasycone**, czyli mające maksymalną możliwą liczbę atomów wodoru. Przykłady to metan ($\text{CH}_4$, główny składnik gazu ziemnego), propan i butan (gaz w butlach) oraz oktan (składnik benzyny).
 
 ### 2. Alkeny – wiązanie podwójne (C=C)
-Zawierają w cząsteczce co najmniej jedno **wiązanie podwójne między dwoma atomami węgla ($\text{C}=\text{C}$)**. To węglowodory **nienasycone** – dodatkowe wiązanie czyni je znacznie bardziej reaktywnymi niż alkany (łatwo przyłączają np. wodór czy brom, odbarwiając brunatną wodę bromową). Przykład: **eten** ($\text{CH}_2=\text{CH}_2$), naturalny gaz wydzielany przez dojrzewające banany i jabłka oraz główny surowiec do produkcji folii polietylenowej.
+Zawierają co najmniej jedno **wiązanie podwójne między dwoma atomami węgla ($\text{C}=\text{C}$)**. To węglowodory **nienasycone**, czyli uboższe w wodór i bardziej reaktywne niż alkany. Łatwo przyłączają nowe atomy i odbarwiają brunatną **wodę bromową** (wodny roztwór bromu używany w laboratorium do wykrywania wiązań wielokrotnych). Przykładem jest **eten** ($\text{CH}_2=\text{CH}_2$) – gaz dojrzewających owoców i surowiec do produkcji folii polietylenowej.
 
 ### 3. Alkiny – wiązanie potrójne (C≡C)
-Zawierają co najmniej jedno **wiązanie potrójne między dwoma atomami węgla ($\text{C}\equiv\text{C}$)**. Są jeszcze silniej nienasycone i bardzo reaktywne. Przykład: **etyn** ($\text{CH}\equiv\text{CH}$), znany jako acetylen – gaz stosowany w palnikach spawalniczych, którego płomień osiąga temperaturę ponad $3000^\circ\text{C}$.
+Zawierają co najmniej jedno **wiązanie potrójne między dwoma atomami węgla ($\text{C}\equiv\text{C}$)**. Są silnie nienasycone i bardzo reaktywne. Najprostszy alkin to **etyn** ($\text{CH}\equiv\text{CH}$), zwany acetylenem – gaz w palnikach spawalniczych o temperaturze płomienia ponad $3000^\circ\text{C}$.
 
 ```text
   Alkan (etan)          Alken (eten)          Alkin (etyn)
@@ -116,17 +139,18 @@ Zawierają co najmniej jedno **wiązanie potrójne między dwoma atomami węgla 
   same C-C              wiazanie C=C          wiazanie C===C
 ```
 
-### 4. Węglowodory aromatyczne – pierścień benzenowy (i jego sekret!)
-Najprostszym przedstawicielem tej klasy jest **benzen** o wzorze sumarycznym $\text{C}_6\text{H}_6$. Ma sześć atomów węgla połączonych w płaski sześciokąt, a do każdego węgla przyłączony jest jeden atom wodoru.
+### 4. Węglowodory aromatyczne – pierścień benzenowy i jego sekret
+Najprostszym przedstawicielem tej klasy jest **benzen** o wzorze $\text{C}_6\text{H}_6$. Ma sześć atomów węgla połączonych w płaski sześciokąt i po jednym atomie wodoru przy każdym węglu.
 
-Aby zachować czterowartościowość węgla, XIX-wieczny chemik Friedrich Kekulé narysował benzen z **trzema naprzemiennymi wiązaniami podwójnymi**. Tu jednak przyroda sprawiła fizykom i chemikom wielką niespodziankę! Gdy zmierzono dokładne odległości między atomami, okazało się, że:
+Aby zachować czterowartościowość węgla, Friedrich Kekulé narysował benzen z **trzema naprzemiennymi wiązaniami podwójnymi**. Pomiary odległości między atomami (w **pikometrach**, $1\text{ pm} = 10^{-12}\text{ m}$) przyniosły jednak niespodziankę:
+
 - zwykłe wiązanie pojedyncze $\text{C}-\text{C}$ ma długość **$154\text{ pm}$**,
-- zwykłe wiązanie podwójne $\text{C}=\text{C}$ jest wyraźnie krótsze i ma długość **$134\text{ pm}$**,
-- natomiast w benzenie **wszystkie sześć wiązań węgiel–węgiel ma dokładnie identyczną długość: $139\text{ pm}$!**
+- zwykłe wiązanie podwójne $\text{C}=\text{C}$ jest krótsze i ma długość **$134\text{ pm}$**,
+- w benzenie **wszystkie sześć wiązań węgiel–węgiel ma identyczną długość: $139\text{ pm}$**.
 
-**Głębokie „dlaczego?”:** Jak to możliwe, że w benzenie nie ma ani krótszych wiązań podwójnych, ani dłuższych pojedynczych? Ponieważ sześć elektronów tworzących te trzy „dodatkowe” wiązania **nie siedzi na stałe między trzema wybranymi parami atomów węgla**. Zamiast tego rozlewają się równomiernie po całym pierścieniu jak wspólny pierścieniowy obłok ponad i poniżej płaszczyzny sześciokąta! Nazywamy to **delokalizacją elektronów** (chmurą zdelokalizowanych elektronów).
+**Głębokie „dlaczego?”:** Sześć elektronów z tych trzech „dodatkowych” wiązań nie siedzi na stałe między wybranymi parami atomów węgla. Rozlewają się one równomiernie po całym pierścieniu jako wspólny obłok nad i pod płaszczyzną sześciokąta. Zjawisko to nazywamy **delokalizacją elektronów**.
 
-Dzięki delokalizacji pierścień benzenowy zyskuje wyjątkową stabilność energetyczną – w przeciwieństwie do zwykłych alkenów **nie odbarwia łatwo wody bromowej** i niechętnie rozrywa swój pierścień. Aby pokazać tę równocenność wszystkich sześciu wiązań, w nowoczesnych wzorach szkieletowych rysujemy sześciokąt z **kółkiem w środku** (choć spotkasz też zapis Kekulégo z trzema naprzemiennymi kreskami – pamiętaj, że oznacza on dokładnie ten sam zdelokalizowany pierścień!).
+Dzięki delokalizacji **pierścień benzenowy** jest wyjątkowo trwały i nie odbarwia łatwo wody bromowej. W nowoczesnych wzorach rysujemy go jako sześciokąt z **kółkiem w środku** (choć starszy zapis Kekulégo z trzema naprzemiennymi kreskami oznacza tę samą strukturę).
 
 ```text
   Zapis Kekulego         Zapis ze zdelokalizowana      UWAGA! To NIE jest benzen:
@@ -143,16 +167,18 @@ Dzięki delokalizacji pierścień benzenowy zyskuje wyjątkową stabilność ene
 
 ## Podstawniki halogenowe i trzy kluczowe grupy tlenowe
 
-Gdy w łańcuchu lub pierścieniu węglowodorowym zastąpimy atom wodoru atomem halogenu albo grupą zawierającą tlen, wchodzimy w świat pochodnych węglowodorów. Poznaj cztery najważniejsze z nich.
+Gdy w łańcuchu lub pierścieniu węglowodorowym zastąpimy wodór atomem halogenu albo grupą z tlenem, otrzymujemy **pochodne węglowodorów**. Oto cztery najważniejsze klasy.
 
 ### 1. Podstawniki halogenowe (–F, –Cl, –Br, –I)
-Atomy pierwiastków 17. grupy (fluoru, chloru, bromu lub jodu) zastępują jeden lub więcej atomów wodoru przy atomach węgla. Ze względu na wysoką elektroujemność halogenów wiązanie $\text{C}-\text{X}$ jest spolaryzowane ($\text{C}^{\delta+}-\text{Cl}^{\delta-}$). Halogenki organiczne występują m.in. jako rozpuszczalniki (np. chloroform $\text{CHCl}_3$), gazy chłodnicze oraz tworzywa o wyjątkowej odporności (np. teflon bogaty w wiązania $\text{C}-\text{F}$).
+Atomy **halogenów** (pierwiastków 17. grupy: fluoru, chloru, bromu lub jodu) zastępują jeden lub więcej atomów wodoru przy węglu. Wiązanie $\text{C}-\text{X}$ jest spolaryzowane ($\text{C}^{\delta+}-\text{Cl}^{\delta-}$). Halogenki organiczne służą jako rozpuszczalniki (np. chloroform $\text{CHCl}_3$), gazy chłodnicze i odporne tworzywa (teflon z wiązaniami $\text{C}-\text{F}$).
 
 ### 2. Alkohole – grupa hydroksylowa (–OH)
-**Grupa hydroksylowa ($-\text{OH}$)** połączona z **nasyconym** atomem węgla (czyli takim, który tworzy same wiązania pojedyncze) nadaje związkowi charakter **alkoholu**. Silnie spolaryzowane wiązanie $\text{O}^{\delta-}-\text{H}^{\delta+}$ sprawia, że cząsteczki krótkich alkoholi (metanolu, etanolu, glicerolu) świetnie przyciągają wodę i rozpuszczają się w niej. Przykłady: **etanol** ($\text{CH}_3-\text{CH}_2-\text{OH}$), **glicerol** w kremach nawilżających (ma aż trzy grupy $-\text{OH}$!), **mentol** nadający chłodzący zapach mięcie pieprzowej.
+**Grupa hydroksylowa ($-\text{OH}$)** połączona z **nasyconym** atomem węgla (tworzącym same wiązania pojedyncze) nadaje związkowi charakter **alkoholu**. Uwaga: nie jest to wolny jon wodorotlenkowy $\text{OH}^-$ z zasad takich jak $\text{NaOH}$, lecz kowalencyjnie związany fragment cząsteczki.
+
+Silnie spolaryzowane wiązanie $\text{O}^{\delta-}-\text{H}^{\delta+}$ sprawia, że krótkie alkohole świetnie rozpuszczają się w wodzie. Przykłady to **etanol** ($\text{CH}_3-\text{CH}_2-\text{OH}$), **glicerol** z trzema grupami $-\text{OH}$ w kremach nawilżających oraz **mentol** nadający zapach mięcie pieprzowej.
 
 ### 3. Kwasy karboksylowe – grupa karboksylowa (–COOH)
-Przyjrzyj się budowie **grupy karboksylowej ($-\text{COOH}$)** na czynniki pierwsze:
+Przyjrzyj się budowie **grupy karboksylowej ($-\text{COOH}$)**:
 
 ```text
             O
@@ -162,10 +188,10 @@ Przyjrzyj się budowie **grupy karboksylowej ($-\text{COOH}$)** na czynniki pier
             OH
 ```
 
-Jeden atom węgla jest tu połączony **podwójnie z jednym atomem tlenu ($=\text{O}$)** oraz **pojedynczo z grupą $-\text{OH}$**. Dlaczego traktujemy cały ten zespół jako **jedną** grupę funkcyjną (karboksylową), a nie „alkohol z doczepionym tlenem”? Ponieważ silnie elektroujemny tlen z wiązania $\text{C}=\text{O}$ dodatkowo odciąga elektrony od sąsiedniego wiązania $\text{O}-\text{H}$. Osłabia to więź tlen–wodór na tyle, że w wodzie cząsteczka potrafi **odłączyć kation wodoru ($\text{H}^+$)** – stąd kwaśny smak i odczyn kwasów organicznych! Przykłady: **kwas octowy** w occie kuchennym, **kwas mrówkowy** w jadzie mrówek i pokrzywie, **kwas cytrynowy** w owocach cytrusowych.
+Jeden atom węgla łączy się tu **podwójnie z tlenem ($=\text{O}$)** oraz **pojedynczo z grupą $-\text{OH}$**. Traktujemy ten układ jako **jedną** grupę, a nie alkohol z dodatkowym tlenem. Podwójnie związany tlen dodatkowo odciąga elektrony z wiązania $\text{O}-\text{H}$, więc w wodzie cząsteczka może odłączyć **kation wodoru ($\text{H}^+$)** – stąd kwaśny smak i odczyn kwasów organicznych. Przykłady to **kwas octowy** (ocet), **kwas mrówkowy** (jad mrówek i pokrzywa) oraz **kwas cytrynowy** (owoce cytrusowe).
 
 ### 4. Estry – grupa estrowa (–COO–)
-Porównaj teraz grupę karboksylową z **grupą estrową ($-\text{COO}-$)**! Różnica polega na zamianie jednego jedynego atomu wodoru na **drugi łańcuch węglowy ($\text{R}'$)**:
+Porównaj grupę karboksylową z **grupą estrową ($-\text{COO}-$)**. Jedyną różnicą jest zastąpienie atomu wodoru przy tlenie **drugim łańcuchem węglowym ($\text{R}'$)**:
 
 ```text
             O
@@ -175,7 +201,9 @@ Porównaj teraz grupę karboksylową z **grupą estrową ($-\text{COO}-$)**! Ró
             O - R'
 ```
 
-Zobacz, co ta jedna zamiana robi między cząsteczkami: porównaj kwas octowy i ester o tej samej masie cząsteczkowej (mrówczan metylu, $60\text{ u}$).
+Ta jedna zamiana wywołuje ogromną różnicę między cząsteczkami. W kwasie octowym wodór z wiązania $\text{O}-\text{H}$ tworzy z tlenem sąsiedniej cząsteczki silne przyciąganie zwane **wiązaniem wodorowym** (mostkiem wodorowym). W estrze nie ma wiązania $\text{O}-\text{H}$, więc cząsteczki słabiej się przyciągają i łatwo parują – mają dużą **lotność** (łatwość przechodzenia cieczy w parę).
+
+Zobacz tę różnicę na żywo dla kwasu octowego i estru o identycznej masie cząsteczkowej ($60\text{ u}$).
 
 ```scene
 model: chemia/wiazania-wodorowe-i-wrzenie
@@ -221,7 +249,7 @@ parts:
     text: 'Masa cząsteczkowa policzona z atomów, liczba wiązań $\text{O}-\text{H}$ w jednej cząsteczce i liczba mostków wodorowych widocznych na rysunku.'
 ```
 
-Ta jedna zamiana wywołuje spektakularny efekt! Skoro nie ma już wiązania $\text{O}-\text{H}$, związek traci kwaśny odczyn i ostry, drażniący zapach kwasu, a cząsteczki słabiej się ze sobą sklejają i łatwiej parują. W rezultacie krótkie estry są **lotnymi, pięknie pachnącymi cieczami**, odpowiadającymi za naturalne aromaty owoców i kwiatów (np. octan etylu ma owocowy zapach, typowy dla zmywacza do paznokci, maślan etylu pachnie ananasem, a octan pentylu – bananami i gruszkami). Długie estry glicerolu i kwasów tłuszczowych budują z kolei **tłuszcze** roślinne i zwierzęce!
+Skoro ester nie ma już wiązania $\text{O}-\text{H}$, traci kwaśny odczyn i drażniący zapach kwasu. Jego cząsteczki łatwo przechodzą w parę, więc krótkie estry to **lotne, pachnące ciecze** tworzące aromaty owoców (np. octan etylu ma zapach zmywacza do paznokci, maślan etylu pachnie ananasem, a octan pentylu – bananami). Długie estry glicerolu i **kwasów tłuszczowych** (długołańcuchowych kwasów karboksylowych) budują z kolei **tłuszcze** roślinne i zwierzęce.
 
 ```callout
 kind: uwaga
@@ -293,9 +321,12 @@ Sprawdźmy nasz algorytm na dwóch najsłynniejszych lekach przeciwbólowych św
       pierscien benzenowy
 ```
 
-Popatrz na **aspirynę** powyżej – jaki wspaniały przykład! Na jednym pierścieniu benzenowym siedzą obok siebie dwie różne grupy tlenowe:
-- u góry: $-\text{C}(=\text{O})-\text{OH}$, czyli **grupa karboksylowa** (zakończona wodorem!),
-- na dole po prawej: $-\text{O}-\text{C}(=\text{O})-\text{CH}_3$, gdzie tlen łączy węgiel z pierścienia z węglem grupy $\text{C}=\text{O}$ – to **grupa estrowa**! (Właśnie dzięki „przykryciu” pierwotnej grupy $-\text{OH}$ grupą estrową aspiryna znacznie mniej drażni żołądek niż surowy kwas salicylowy z kory wierzby!).
+Popatrz na **aspirynę** powyżej. Na jednym pierścieniu benzenowym siedzą obok siebie dwie różne grupy tlenowe:
+
+- u góry: $-\text{C}(=\text{O})-\text{OH}$, czyli **grupa karboksylowa** (zakończona wodorem),
+- na dole po prawej: $-\text{O}-\text{C}(=\text{O})-\text{CH}_3$, czyli **grupa estrowa**, w której tlen łączy pierścień z węglem grupy $\text{C}=\text{O}$.
+
+Właśnie dzięki zastąpieniu dawnej grupy $-\text{OH}$ grupą estrową aspiryna znacznie mniej drażni żołądek niż surowy **kwas salicylowy** z kory wierzby.
 
 ## Poćwicz rozpoznawanie grup i klas związków
 
@@ -415,8 +446,8 @@ questions:
 
 ## Podsumowanie
 
-- **Szkielet węglowodorowy** (wiązania $\text{C}-\text{C}$ i $\text{C}-\text{H}$) jest niepolarny i chemicznie mało reaktywny; o zapachu, rozpuszczalności, temperaturze wrzenia i reakcjach cząsteczki decyduje przede wszystkim **grupa funkcyjna** lub **wiązanie wielokrotne**.
+- **Szkielet węglowodorowy** (wiązania $\text{C}-\text{C}$ i $\text{C}-\text{H}$) jest niepolarny i mało reaktywny. O zapachu, rozpuszczalności, temperaturze wrzenia i reakcjach cząsteczki decyduje przede wszystkim **grupa funkcyjna** lub **wiązanie wielokrotne**.
 - **Węglowodory** dzielimy na: **alkany** (same wiązania pojedyncze $\text{C}-\text{C}$), **alkeny** ($\text{C}=\text{C}$), **alkiny** ($\text{C}\equiv\text{C}$) oraz **węglowodory aromatyczne** (płaski **pierścień benzenowy** ze zdelokalizowaną chmurą $6$ elektronów i równymi wiązaniami długości $139\text{ pm}$).
 - **Podstawniki halogenowe** to atomy $-\text{F}, -\text{Cl}, -\text{Br}, -\text{I}$ przyłączone do atomu węgla.
-- **Trzy główne grupy tlenowe** odróżnisz po sąsiedztwie tlenu: **hydroksylowa** ($-\text{OH}$ przy nasyconym węglu $\to$ **alkohole**), **karboksylowa** ($-\text{C}(=\text{O})-\text{OH}$ zakończona wodorem $\to$ **kwasy karboksylowe**) oraz **estrowa** ($-\text{C}(=\text{O})-\text{O}-$ wciśnięta między dwa węgle $\to$ **estry**).
-- W cząsteczkach leków i substancji z natury (takich jak ibuprofen, aspiryna czy kwas oleinowy) może występować jednocześnie kilka poznanych elementów strukturalnych.
+- **Trzy główne grupy tlenowe** odróżnisz po sąsiedztwie tlenu: **hydroksylowa** ($-\text{OH}$ przy nasyconym węglu $\to$ **alkohole**), **karboksylowa** ($-\text{C}(=\text{O})-\text{OH}$ zakończona wodorem $\to$ **kwasy karboksylowe**) oraz **estrowa** ($-\text{C}(=\text{O})-\text{O}-$ między dwoma węglami $\to$ **estry**).
+- W lekach i substancjach naturalnych (takich jak ibuprofen, aspiryna czy kwas oleinowy) może występować kilka poznanych elementów naraz.

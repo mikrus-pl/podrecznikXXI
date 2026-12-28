@@ -12,24 +12,47 @@ keywords: [nierówność liniowa, równanie kwadratowe, wyróżnik delta, układ
 
 ## Trzy codzienne zagadki, trzy narzędzia algebry
 
-Spójrz na trzy zupełnie zwyczajne sytuacje z życia:
+Spójrz na trzy zupełnie zwyczajne sytuacje z życia, budżetu i projektowania:
 1. Masz w portfelu $80\ \text{zł}$. Chcesz kupić bilet na koncert za $32\ \text{zł}$ oraz kilka paczek przekąsek po $6\ \text{zł}$. Ile maksymalnie paczek możesz kupić? To prowadzi do **nierówności liniowej**: $32 + 6x \le 80$.
 2. Chcesz ogrodzić prostokątną rabatę o powierzchni $24\ \text{m}^2$, przy czym jeden jej bok ma być o $2\ \text{m}$ dłuższy od drugiego. To prowadzi do **równania kwadratowego**: $x(x + 2) = 24$.
 3. Kupujesz w kinie $2$ bilety normalne i $3$ ulgowe za $104\ \text{zł}$, a tydzień później $1$ normalny i $2$ ulgowe za $60\ \text{zł}$. Ile kosztuje każdy rodzaj biletu? To prowadzi do **układu dwóch równań liniowych**.
 
-W tej lekcji opanujesz wszystkie trzy narzędzia w przejrzysty, uporządkowany sposób – tak, żeby w zadaniach natychmiast widzieć, po którą metodę sięgnąć.
+Te trzy narzędzia są fundamentem obliczeń w ekonomii, fizyce, budownictwie i informatyce. W tej lekcji uporządkujesz je krok po kroku – tak, aby w każdym zadaniu od razu rozpoznać najszybszą metodę rozwiązania.
 
-```callout
-kind: wskazowka
-title: Potrzebujesz szybkiej rozgrzewki z nawiasami, ułamkami albo pierwiastkami?
-text: 'Rozwiązywanie równań i układów często wymaga sprawnego mnożenia nawiasów, skracania ułamków i liczenia pierwiastków z delty. W razie potrzeby zajrzyj najpierw na minutę do lekcji [Nawiasy, kolejność działań i ułamki bez paniki](/lekcja/pp2026-lo-1-matematyka-podstawowy/podstawy-nawiasy-i-kolejnosc) lub [Potęgi, pierwiastki i łączenie wszystkiego w jednym wzorze](/lekcja/pp2026-lo-1-matematyka-podstawowy/podstawy-potegi-i-pierwiastki).'
+```recap
+title: Zanim zaczniesz – trzy umiejętności, na których opiera się ta lekcja
+tabs:
+  - label: Przedziały liczbowe na osi
+    text: |
+      Zbiór rozwiązań nierówności liniowej zapisujemy jako przedział: przy $<$ i $>$ stawiamy nawias okrągły, przy $\le$ i $\ge$ nawias ostry $\langle \ \rangle$, a przy $\pm\infty$ zawsze okrągły.
+    link: /lekcja/pp2026-lo-1-matematyka-podstawowy/t-i-5
+  - label: Wyłączanie czynnika i różnica kwadratów
+    text: |
+      Niepełne równania kwadratowe rozwiązujesz w kilka sekund przez wyłączenie $x$ przed nawias albo ze wzoru $a^2 - b^2 = (a - b)(a + b)$.
+    link: /lekcja/pp2026-lo-1-matematyka-podstawowy/t-ii-4
+  - label: Nawiasy, ułamki i pierwiastki
+    text: |
+      W równaniach i układach przydaje się sprawne wymnażanie nawiasów, skracanie ułamków oraz liczenie pierwiastków kwadratowych (np. $\sqrt{\Delta}$).
+    link: /lekcja/pp2026-lo-1-matematyka-podstawowy/podstawy-potegi-i-pierwiastki
 ```
 
 ## Nierówności liniowe i zasada odwróconego znaku
 
-Nierówność liniową (taką, w której niewiadoma $x$ występuje najwyżej w pierwszej potędze) rozwiązujemy niemal identycznie jak równanie: przenosimy wyrazy z $x$ na jedną stronę, liczby na drugą, a na końcu dzielimy przez współczynnik przy $x$.
+**Nierówność liniowa** to nierówność, w której niewiadoma $x$ występuje najwyżej w pierwszej potędze (nie ma $x^2$, pierwiastka z $x$ ani $x$ w mianowniku). Rozwiązujemy ją niemal identycznie jak równanie: przenosimy wyrazy z $x$ na jedną stronę, liczby na drugą, a na końcu dzielimy przez **współczynnik** (liczbę stojącą przy niewiadomej $x$).
 
-Jest jednak **jedna kluczowa różnica**: gdy mnożysz lub dzielisz obie strony nierówności przez **liczbę ujemną**, znak nierówności **odwraca się w przeciwną stronę**!
+Jest jednak **jedna kluczowa różnica**: gdy mnożysz lub dzielisz obie strony nierówności przez **liczbę ujemną**, znak nierówności **odwraca się w przeciwną stronę**! Dlaczego? Sprawdź na najprostszym przykładzie liczbowym:
+
+$$
+2 < 5
+$$
+
+Pomnóż obie strony przez $-1$. Po lewej dostajesz $-2$, po prawej $-5$. Która z tych liczb leży bardziej na prawo na osi liczbowej? Oczywiście $-2$! Zatem:
+
+$$
+-2 > -5
+$$
+
+Mnożenie przez liczbę ujemną działa jak lustrzane odbicie całej osi liczbowej wokół zera – to, co było bardziej na lewo, ląduje bardziej na prawo. Zobacz to działanie na interaktywnej osi.
 
 ```scene
 model: matematyka/dwie-proste
@@ -92,16 +115,6 @@ parts:
     text: 'Pełna kropka i nawias $\langle\ \rangle$ – kraniec należy do zbioru ($\le$, $\ge$). Pusta kropka i nawias $(\ )$ – nie należy ($<$, $>$).'
 ```
 
-Dlaczego tak się dzieje? Sprawdź to na najprostszym przykładzie liczbowym:
-$$
-2 < 5
-$$
-Pomnóż teraz obie strony przez $-1$. Po lewej dostajesz $-2$, po prawej $-5$. Która z tych liczb leży bardziej na prawo na osi liczbowej? Oczywiście $-2$! Zatem:
-$$
--2 > -5
-$$
-Mnożenie przez liczbę ujemną działa jak lustrzane odbicie całej osi liczbowej wokół zera – to, co było bardziej na lewo, ląduje bardziej na prawo!
-
 ### Przykład z zapisem odpowiedzi jako przedziału
 
 ```derivation
@@ -129,13 +142,15 @@ text: 'Jeśli dostajesz nierówność $3x \le -12$, to dzielisz przez **dodatni�
 
 ## Równania kwadratowe: najpierw sprytne skróty, potem wyróżnik Δ
 
-Równanie kwadratowe w postaci ogólnej wygląda tak:
+**Równanie kwadratowe** to równanie, w którym najwyższą potęgą niewiadomej jest kwadrat ($x^2$). Zapis uporządkowany z zerem po prawej stronie nazywamy **postacią ogólną**:
 
 $$
 ax^2 + bx + c = 0 \qquad (\text{gdzie } a \neq 0)
 $$
 
-Zanim bez zastanowienia zaczniesz liczyć deltę, spójrz przez dwie sekundy na równanie. Jeśli brakuje w nim wyrazu wolnego ($c = 0$) albo wyrazu z $x$ ($b = 0$), masz do czynienia z **równaniem niepełnym**, które rozwiązuje się w 5 sekund bez żadnych wzorów!
+Dlaczego wymagamy $a \neq 0$? Ponieważ dla $a = 0$ wyraz $ax^2$ znika i zostaje zwykłe równanie liniowe. Liczby $a, b$ to współczynniki przy $x^2$ i $x$, a liczba $c$ bez żadnej litery to **wyraz wolny**.
+
+Zanim zaczniesz liczyć deltę, spójrz przez dwie sekundy na równanie. Jeśli brakuje w nim wyrazu wolnego ($c = 0$) albo wyrazu z $x$ ($b = 0$), masz do czynienia z **równaniem niepełnym**, które rozwiązuje się w 5 sekund bez żadnych wzorów! (Gdy brakuje rozwiązań rzeczywistych, zapisujemy $x \in \emptyset$, gdzie $\emptyset$ oznacza **zbiór pusty**, czyli brak jakichkolwiek rozwiązań.)
 
 ### Dwa sprytne skróty dla równań niepełnych
 
@@ -201,11 +216,26 @@ result: 'Równanie $2x^2 + 8 = 0$ **nie ma rozwiązań rzeczywistych**.'
 
 ### Pełne równanie kwadratowe i wyróżnik Δ
 
-Gdy wszystkie trzy współczynniki $a, b, c$ są różne od zera, na scenę wchodzi **wyróżnik równania kwadratowego** oznaczany grecką literą **delta** ($\Delta$):
+Gdy wszystkie trzy współczynniki $a, b, c$ są różne od zera, obliczamy **wyróżnik równania kwadratowego**, oznaczany grecką literą **delta** ($\Delta$):
 
 $$
 \Delta = b^2 - 4ac
 $$
+
+Uwaga: sama $\Delta$ **nie jest rozwiązaniem $x$**! To liczba pomocnicza, która „wyróżnia” trzy przypadki i od razu mówi, ile rozwiązań (nazywanych też **pierwiastkami równania** – nie mylić z pierwiastkiem kwadratowym $\sqrt{\ }$) ma nasze równanie.
+
+Dlaczego $\Delta$ decyduje o liczbie rozwiązań? Ponieważ we wzorze na $x$ pojawia się **$\sqrt{\Delta}$**:
+- gdy $\Delta > 0$, pierwiastek istnieje i jest dodatni – dostajemy dwa różne rozwiązania (z minusem i z plusem przed $\sqrt{\Delta}$),
+- gdy $\Delta = 0$, mamy $\sqrt{0} = 0$, więc oba wzory dają tę samą jedną liczbę (nazywaną **rozwiązaniem podwójnym**),
+- gdy $\Delta < 0$, pierwiastek kwadratowy z liczby ujemnej nie istnieje w liczbach rzeczywistych – brak rozwiązań ($x \in \emptyset$).
+
+| wartość wyróżnika Δ | liczba rozwiązań w R | wzory na rozwiązania |
+|---|---|---|
+| $\Delta > 0$ | dwa różne rozwiązania | $x_1 = \frac{-b - \sqrt{\Delta}}{2a}, \quad x_2 = \frac{-b + \sqrt{\Delta}}{2a}$ |
+| $\Delta = 0$ | jedno rozwiązanie (podwójne) | $x_0 = \frac{-b}{2a}$ |
+| $\Delta < 0$ | brak rozwiązań rzeczywistych | $x \in \emptyset$ |
+
+To samo widać na rysunku! Wykres wyrażenia $y = ax^2 + bx + c$ ma kształt łuku zwanego **parabolą**. Punkty, w których parabola przecina poziomą oś $x$ (czyli tam, gdzie $y = 0$), nazywamy **miejscami zerowymi** – to dokładnie rozwiązania równania $ax^2 + bx + c = 0$. Zobacz w interaktywnej scenie, jak zmiana $a, b, c$ zmienia $\Delta$ i przesuwa parabolę względem osi $x$.
 
 ```scene
 model: matematyka/parabola-i-delta
@@ -262,17 +292,6 @@ parts:
     text: 'Na niej czytamy rozwiązania: tam, gdzie wykres ma wartość $0$.'
 ```
 
-Dlaczego $\Delta$ decyduje o liczbie rozwiązań? Ponieważ we wzorze na $x$ pojawia się **$\sqrt{\Delta}$**:
-- gdy $\Delta > 0$, pierwiastek istnieje i jest dodatni – dostajemy dwa różne rozwiązania (z plusem i z minusem przed $\sqrt{\Delta}$),
-- gdy $\Delta = 0$, mamy $\sqrt{0} = 0$, więc plus i minus dają ten sam wynik – jedno rozwiązanie,
-- gdy $\Delta < 0$, pierwiastek kwadratowy z liczby ujemnej nie istnieje w liczbach rzeczywistych – brak rozwiązań!
-
-| wartość wyróżnika Δ | liczba rozwiązań w R | wzory na rozwiązania |
-|---|---|---|
-| $\Delta > 0$ | dwa różne rozwiązania | $x_1 = \frac{-b - \sqrt{\Delta}}{2a}, \quad x_2 = \frac{-b + \sqrt{\Delta}}{2a}$ |
-| $\Delta = 0$ | jedno rozwiązanie (podwójne) | $x_0 = \frac{-b}{2a}$ |
-| $\Delta < 0$ | brak rozwiązań rzeczywistych | $x \in \emptyset$ |
-
 ```derivation
 title: 'Przykład – równanie kwadratowe z wyróżnikiem $\Delta$'
 intro: 'Rozwiązujemy równanie $2x^2 - 5x - 3 = 0$. Po prawej stronie stoi zero, więc odczytujemy współczynniki: $a = 2$, $b = -5$, $c = -3$.'
@@ -306,10 +325,10 @@ parts:
 
 ## Układy dwóch równań liniowych
 
-Układ dwóch równań z dwiema niewiadomymi $x$ i $y$ to po prostu dwa warunki, które muszą być spełnione **jednocześnie**. Najwygodniej rozwiązywać go jedną z dwóch klasycznych metod:
+**Układ dwóch równań liniowych** z dwiema niewiadomymi $x$ i $y$ to dwa warunki połączone klamrą, które muszą być prawdziwe **jednocześnie** dla jednej pary liczb $(x, y)$. Najwygodniej rozwiązywać go jedną z dwóch metod:
 
 ### 1. Metoda podstawiania
-Wybieraj ją wtedy, gdy przy którejś niewiadomej stoi sam współczynnik $1$ albo $-1$ (łatwo ją wyznaczyć bez ułamków!).
+Polega na wyznaczeniu jednej niewiadomej z jednego równania i wstawieniu otrzymanego wyrażenia do drugiego równania. Wybieraj ją wtedy, gdy przy którejś niewiadomej stoi współczynnik $1$ albo $-1$ (unikniesz wtedy ułamków!).
 
 ```derivation
 title: 'Przykład – układ równań metodą podstawiania'
@@ -349,7 +368,7 @@ final: '(x, y) = (3, 2)'
 ```
 
 ### 2. Metoda przeciwnych współczynników
-Wybieraj ją wtedy, gdy przy jednej z niewiadomych łatwo uzyskać liczby przeciwne (np. $+2y$ i $-2y$). Po dodaniu równań stronami ta niewiadoma natychmiast znika!
+Polega na uzyskaniu liczb przeciwnych przy jednej z niewiadomych (np. $+3y$ i $-3y$), a następnie **dodaniu równań stronami** (dodajemy do siebie obie lewe strony i osobno obie prawe strony). Ta niewiadoma natychmiast się znosi i zostaje równanie z jedną literą!
 
 ```derivation
 title: 'Przykład – układ równań metodą przeciwnych współczynników'
@@ -386,7 +405,15 @@ Gdyby przeciwne współczynniki nie były gotowe od razu, wystarczy pomnożyć j
 
 ### Trzy możliwe zakończenia układu równań
 
-Każde równanie liniowe z dwiema niewiadomymi opisuje **prostą** w układzie współrzędnych. Dlatego dla układu dwóch takich równań możliwe są dokładnie trzy sytuacje:
+W **układzie współrzędnych** (na płaszczyźnie z dwiema prostopadłymi osiami $x$ i $y$) każde równanie liniowe z dwiema niewiadomymi opisuje **prostą**. Rozwiązaniem układu są punkty wspólne obu prostych, więc możliwe są dokładnie trzy sytuacje:
+
+| rodzaj układu | co wychodzi w rachunkach? | liczba rozwiązań | obraz geometryczny dwóch prostych |
+|---|---|---|---|
+| **oznaczony** | konkretna para liczb, np. $x = 3, y = 2$ | dokładnie **jedna** para $(x, y)$ | proste przecinają się w jednym punkcie |
+| **nieoznaczony** | **tożsamość** (równość zawsze prawdziwa), np. $0 = 0$ | **nieskończenie wiele** par | obie proste całkowicie się pokrywają |
+| **sprzeczny** | równość fałszywa (sprzeczność), np. $0 = 5$ | **brak** rozwiązań ($\emptyset$) | proste są równoległe i **rozłączne** (bez punktów wspólnych) |
+
+Zobacz te trzy układy dwóch prostych na interaktywnym wykresie.
 
 ```scene
 model: matematyka/dwie-proste
@@ -435,12 +462,6 @@ parts:
     name: Układ współrzędnych
     text: 'Te same jednostki na obu osiach – nachylenia prostych są prawdziwe.'
 ```
-
-| rodzaj układu | co wychodzi w rachunkach? | liczba rozwiązań | obraz geometryczny dwóch prostych |
-|---|---|---|---|
-| **oznaczony** | konkretna para liczb, np. $x = 3, y = 2$ | dokładnie **jedna** para $(x, y)$ | proste przecinają się w jednym punkcie |
-| **nieoznaczony** | równość zawsze prawdziwa (tożsamość), np. $0 = 0$ | **nieskończenie wiele** par | obie proste całkowicie się pokrywają |
-| **sprzeczny** | równość fałszywa, np. $0 = 5$ | **brak** rozwiązań ($\emptyset$) | proste są równoległe i rozłączne |
 
 ## Ćwiczenia praktyczne
 

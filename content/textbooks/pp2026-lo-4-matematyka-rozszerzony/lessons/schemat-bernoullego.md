@@ -13,9 +13,9 @@ keywords: [schemat Bernoullego, próba Bernoullego, sukces, porażka, niezależn
 
 ## Test na chybił trafił
 
-Test ma $4$ pytania zamknięte, każde z czterema odpowiedziami, z których dokładnie jedna jest poprawna. Rozwiązujesz test bez przygotowania i zaznaczasz wszystkie odpowiedzi losowo. Jaka jest szansa, że trafisz **dokładnie dwie** poprawne odpowiedzi? A **co najmniej jedną**?
+Test ma $4$ pytania zamknięte, a każde z nich daje cztery odpowiedzi, z których dokładnie jedna jest poprawna. Jeśli zaznaczasz odpowiedzi losowo, jaka jest szansa, że trafisz **dokładnie dwie** poprawne odpowiedzi, a jaka – że **co najmniej jedną**?
 
-Każde pytanie to osobna, taka sama próba: trafienie z prawdopodobieństwem $\frac{1}{4}$, pudło z prawdopodobieństwem $\frac{3}{4}$. Wynik jednego pytania nie wpływa na inne. Takie powtarzane próby mają własną nazwę i własny wzór.
+Ten sam schemat powtarza się wszędzie wokół nas: w kontroli jakości wadliwych części w fabryce, badaniach skuteczności leków, testach A/B w internecie oraz zadaniach maturalnych. Każde pytanie to osobna, identyczna próba – trafienie ma szansę $\frac{1}{4}$, pudło $\frac{3}{4}$, a wynik jednej próby nie wpływa na kolejne. Gdy prób jest $10$ lub $100$, rysowanie drzewa staje się niewykonalne; **schemat Bernoullego** daje jeden szybki wzór na dowolną liczbę takich prób.
 
 ```recap
 title: Zanim zaczniesz – odśwież kombinacje, niezależność i zdarzenie przeciwne
@@ -41,16 +41,22 @@ tabs:
 kind: definicja
 title: Próba i schemat Bernoullego
 text: |
-  **Próba Bernoullego** to doświadczenie o dwóch możliwych wynikach: **sukces** z prawdopodobieństwem $p$ ($0 < p < 1$) oraz **porażka** z prawdopodobieństwem $q = 1 - p$.
+  **Próba Bernoullego** to pojedyncze doświadczenie o dokładnie dwóch możliwych wynikach: **sukces** z prawdopodobieństwem $p$ ($0 < p < 1$) oraz **porażka** z prawdopodobieństwem $q = 1 - p$.
 
-  **Schemat Bernoullego** to $n$ ($n \ge 1$) **niezależnych** powtórzeń tej samej próby Bernoullego – z tym samym prawdopodobieństwem sukcesu $p$ w każdym powtórzeniu. Liczbę sukcesów w $n$ próbach oznaczamy $S_n$.
+  **Schemat Bernoullego** to $n$ ($n \ge 1$) **niezależnych** powtórzeń tej samej próby Bernoullego – z identycznym prawdopodobieństwem sukcesu $p$ w każdej próbie. Liczbę sukcesów w $n$ próbach oznaczamy $S_n$.
 ```
 
-„Sukces” to tylko nazwa wyniku, który liczymy – może nim być trafienie, szóstka na kostce albo wadliwa żarówka. Ważne są dwa założenia: próby są niezależne, a $p$ się nie zmienia.
+W rachunku prawdopodobieństwa słowo **sukces** nie oznacza niczego dobrego ani pożądanego. To tylko umowna etykieta zdarzenia, które zliczamy (np. trafienie odpowiedzi, szóstka na kostce, ale też wadliwa żarówka z linii produkcyjnej), a **porażka** to każdy pozostały wynik. Kluczowe są dwa warunki: próby muszą być **niezależne** (wynik wcześniejszej próby nie zmienia szans w kolejnych), a prawdopodobieństwo $p$ musi być stałe.
 
 ## Skąd wzór
 
-Zacznij od drzewa. Każde rozgałęzienie to jedna próba: w lewo sukces ($p$), w prawo porażka ($q$). Ścieżka od góry do liścia to jeden możliwy przebieg wszystkich prób.
+Aby zrozumieć wzór Bernoullego, zacznij od drzewa probabilistycznego. Każde rozgałęzienie to jedna próba: w lewo sukces ($p$), w prawo porażka ($q$). Jedna ścieżka od góry do liścia opisuje jeden konkretny ciąg wyników wszystkich $n$ prób.
+
+Na wzór składają się dwa proste elementy:
+1. Ponieważ próby są niezależne, **każda** ścieżka zawierająca dokładnie $k$ sukcesów i $n - k$ porażek ma takie samo prawdopodobieństwo: iloczyn $p^k q^{n-k}$.
+2. Różnych ścieżek z $k$ sukcesami jest tyle, ile sposobów wybrania dokładnie $k$ prób spośród $n$, w których ma wypaść sukces (bez względu na kolejność). Tę liczbę zapisujemy **symbolem Newtona** $\binom{n}{k} = \frac{n!}{k!(n - k)!}$.
+
+Przetestuj działanie obu składników na interaktywnym drzewie poniżej.
 
 ```scene
 model: matematyka/schemat-bernoullego

@@ -11,17 +11,21 @@ goals:
 keywords: [monotoniczność, funkcja rosnąca, funkcja malejąca, dowód z definicji, znak różnicy, funkcja wymierna]
 ---
 
-## Wykres może zmylić
+## Dlaczego wykres nie wystarcza do badania monotoniczności
 
-Narysuj w programie wykres funkcji $f(x) = x^3 - 0{,}01x$ dla $x$ od $-2$ do $2$. Wygląda jak wykres funkcji rosnącej. Ale policz dwie wartości:
+W fizyce, inżynierii i ekonomii często chcemy mieć stuprocentową pewność, że jedna wielkość zawsze rośnie lub zawsze maleje wraz z drugą. Taką własność funkcji nazywamy **monotonicznością** – funkcja jest monotoniczna w przedziale, gdy w całym tym przedziale zachowuje jeden stały kierunek zmian (stale rośnie albo stale maleje), bez ukrytych załamań.
+
+Pewność co do monotoniczności gwarantuje na przykład, że krzywa kalibracji czujnika nie daje dwóch różnych wyników dla tej samej wartości pomiaru. W dalszej matematyce pozwala ona dowodzić, że równanie ma co najwyżej jedno rozwiązanie, oraz przygotowuje do analizy funkcji za pomocą pochodnych.
+
+Dlaczego nie wystarczy spojrzeć na wykres? Narysuj w programie wykres funkcji $f(x) = x^3 - 0{,}01x$ dla $x$ od $-2$ do $2$. Na ekranie linia wygląda jak wykres funkcji stale rosnącej. Policz jednak dwie konkretne wartości:
 
 $$
 f(-0{,}05) = -0{,}000125 + 0{,}0005 = 0{,}000375, \qquad f(0) = 0
 $$
 
-Mamy $-0{,}05 < 0$, a mimo to $f(-0{,}05) > f(0)$. Na krótkim przedziale wokół zera wartości funkcji $f$ maleją – tak nieznacznie, że na wykresie sporządzonym dla $x \in \langle -2, 2 \rangle$ spadek jest niewidoczny.
+Mamy $-0{,}05 < 0$, a mimo to $f(-0{,}05) > f(0)$. Na krótkim przedziale wokół zera wartości funkcji $f$ maleją – tak nieznacznie, że na rysunku dla $x \in \langle -2, 2 \rangle$ ten spadek jest zupełnie niewidoczny.
 
-Wykres podpowiada, ale nie dowodzi. Rysunek pokazuje skończenie wiele punktów i ma ograniczoną dokładność. Żeby mieć pewność, że dla każdej pary argumentów z przedziału większemu argumentowi odpowiada większa wartość funkcji, potrzebny jest dowód algebraiczny dla dowolnych argumentów.
+Wykres dobrze podpowiada, ale niczego nie dowodzi, ponieważ pokazuje skończenie wiele punktów z ograniczoną dokładnością. Aby mieć pewność, że dla każdej pary argumentów z przedziału większemu argumentowi odpowiada większa wartość funkcji, potrzebujemy **dowodu algebraicznego** dla dowolnych argumentów.
 
 ```recap
 title: Zanim zaczniesz – odśwież fundamenty do dowodu monotoniczności
@@ -47,7 +51,7 @@ tabs:
 kind: definicja
 title: Funkcja rosnąca i malejąca w przedziale
 text: |
-  Niech przedział $A$ będzie zawarty w dziedzinie funkcji $f$.
+  Niech przedział $A$ będzie zawarty w **dziedzinie** funkcji $f$ (czyli w zbiorze wszystkich argumentów $x$, dla których wzór funkcji ma sens liczbowy).
 
   Funkcja $f$ jest **rosnąca** w przedziale $A$, gdy dla dowolnych $x_1, x_2 \in A$:
 
@@ -78,7 +82,9 @@ done: Rozumiem
 
 ## Dowód dla funkcji wymiernej
 
-Wykażemy, że funkcja $f(x) = \frac{x - 1}{x + 2}$ (o dziedzinie $D = \mathbb{R} \setminus \{-2\}$) jest monotoniczna w przedziale $(-\infty, -2)$. Zanim zaczniesz rachunek, zobacz, jak zachowuje się znak różnicy dla kilku par argumentów.
+**Funkcja wymierna** to funkcja zapisana jako iloraz dwóch wielomianów, czyli ułamek ze zmienną $x$ w mianowniku. Z jej dziedziny zawsze wykluczamy liczby zerujące mianownik.
+
+Wykażemy, że funkcja $f(x) = \frac{x - 1}{x + 2}$ (o dziedzinie $D = \mathbb{R} \setminus \{-2\}$) jest monotoniczna w przedziale $(-\infty, -2)$. Liczba $-2$ rozcina jej wykres na dwie osobne gałęzie – pionowa prosta $x = -2$ to **asymptota pionowa**, czyli graniczna linia, do której wykres zbliża się dowolnie blisko, lecz nigdy jej nie przecina. Zanim przejdziesz do rachunku, sprawdź na wykresie, jak zachowuje się znak różnicy dla kilku par argumentów.
 
 ```scene
 model: matematyka/monotonicznosc-z-definicji
@@ -166,12 +172,14 @@ result: 'Funkcja $f$ jest **rosnąca** w przedziale $(-\infty, -2)$, a więc jes
 ```callout
 kind: uwaga
 title: Rosnąca w dwóch przedziałach to nie to samo co rosnąca w ich sumie
-text: 'Funkcja $f(x) = \frac{x - 1}{x + 2}$ rośnie w $(-\infty, -2)$ i rośnie w $(-2, +\infty)$, ale **nie** jest rosnąca w zbiorze $(-\infty, -2) \cup (-2, +\infty)$. Kontrprzykład: $-3 < 0$, a $f(-3) = 4 > f(0) = -\frac{1}{2}$. Przyczynę tej zmiany znaku wyjaśnia postać różnicy z dowodu: gdy argumenty $x_1$ i $x_2$ leżą po przeciwnych stronach asymptoty $x = -2$, czynniki $x_1 + 2$ oraz $x_2 + 2$ mają przeciwne znaki, więc mianownik jest ujemny.'
+text: 'Funkcja $f(x) = \frac{x - 1}{x + 2}$ rośnie w $(-\infty, -2)$ i rośnie w $(-2, +\infty)$, ale **nie** jest rosnąca w zbiorze $(-\infty, -2) \cup (-2, +\infty)$. Do obalenia tego przypuszczenia wystarczy jeden **kontrprzykład** (konkretna para liczb przecząca regule): $-3 < 0$, a $f(-3) = 4 > f(0) = -\frac{1}{2}$. Przyczynę widać we wzorze z dowodu: gdy $x_1$ i $x_2$ leżą po przeciwnych stronach asymptoty $x = -2$, czynniki $x_1 + 2$ i $x_2 + 2$ mają przeciwne znaki, więc mianownik jest ujemny.'
 ```
 
 ## Inne funkcje, ta sama metoda
 
-Tę metodę możesz zastosować do wielomianów, funkcji wymiernych oraz funkcji pierwiastkowych – wszędzie tam, gdzie różnicę $f(x_2) - f(x_1)$ da się przekształcić do iloczynu lub ilorazu czynników o stałych znakach. Zwykle jednym z tych czynników jest $x_2 - x_1$, ponieważ dla $x_1 = x_2$ różnica $f(x_2) - f(x_1)$ wynosi zero.
+Tę samą metodę zastosujesz do wielomianów, funkcji wymiernych oraz funkcji pierwiastkowych (zawierających pierwiastek ze zmiennej, np. $\sqrt{x}$). Działa ona wszędzie tam, gdzie różnicę $f(x_2) - f(x_1)$ da się zapisać jako iloczyn lub iloraz czynników o stałych znakach. Zwykle jednym z tych czynników jest $(x_2 - x_1)$, ponieważ dla $x_1 = x_2$ różnica $f(x_2) - f(x_1)$ wynosi zero.
+
+Poniżej porównasz dwie znane krzywe: parabolę (wykres funkcji kwadratowej $f(x) = x^2 - 4x$) oraz **hiperbolę** (dwugałęziowy wykres funkcji $f(x) = \frac{2}{x}$, rozdzielony asymptotą w zerze).
 
 ```scene
 model: matematyka/monotonicznosc-z-definicji

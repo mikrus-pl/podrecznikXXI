@@ -13,21 +13,40 @@ keywords: [elektroujemność, fragment polarny, fragment niepolarny, hydrofilowo
 
 ## Dlaczego spirytus znika w wodzie, a heksan-1-ol odmawia współpracy?
 
-Wyobraź sobie dwie szklanki napełnione wodą. Do pierwszej wlewasz łyżkę etanolu ($\text{C}_2\text{H}_5\text{OH}$) – w ułamku sekundy obie ciecze łączą się w idealnie klarowny, jednorodny roztwór. Do drugiej wlewasz łyżkę heksan-1-olu ($\text{C}_6\text{H}_{13}\text{OH}$) – cieczy należącej do dokładnie tej samej klasy alkoholi, wyposażonej w dokładnie tę samą grupę $-\text{OH}$. A jednak zamiast się rozpuścić, heksan-1-ol niemal w całości wypływa na wierzch jako osobna, oleista warstwa!
+Wlewasz do szklanki wody łyżkę etanolu ($\text{C}_2\text{H}_5\text{OH}$) i od razu powstaje klarowny, jednorodny roztwór. Wlewasz do drugiej szklanki łyżkę heksan-1-olu ($\text{C}_6\text{H}_{13}\text{OH}$) – alkoholu z dokładnie tą samą grupą $-\text{OH}$ – a ciecz wypływa na wierzch jako oleista warstwa. Podobnie zachowują się kwasy: **kwas octowy** ($\text{CH}_3\text{COOH}$) miesza się z wodą w każdym stosunku, a **kwas stearynowy** ($\text{C}_{17}\text{H}_{35}\text{COOH}$) ze świec wcale się w niej nie rozpuszcza.
 
-Jak to możliwe, że dwa alkohole z identyczną grupą funkcyjną zachowują się wobec wody jak dwa zupełnie inne światy? I dlaczego kwas octowy ($\text{CH}_3\text{COOH}$) miesza się z wodą bez ograniczeń, tworząc zwykły ocet kuchenny, podczas gdy kwas stearynowy ($\text{C}_{17}\text{H}_{35}\text{COOH}$) – również kwas karboksylowy – tworzy w temperaturze pokojowej biały, woskowaty proszek, po którym woda spływa jak po świeczce?
+Większość cząsteczek organicznych ma **dwie twarze** – część przyciągającą wodę i część, która od wody stroni. Zrozumienie tej równowagi pozwala z samego wzoru przewidywać, jak leki, witaminy, mydła i składniki żywności zachowają się w wodzie, tłuszczu i ludzkich komórkach.
 
-Odpowiedź kryje się we wnętrzu każdej cząsteczki organicznej. Większość z nich ma bowiem **dwie twarze** – część lubiącą wodę i część, która od wody stroni. O tym, jak substancja zachowa się w probówce, kuchni albo ludzkiej komórce, decyduje to, która z tych dwóch twarzy wygra wewnętrzne przeciąganie liny.
+```recap
+title: Zanim zaczniesz – odśwież elektroujemność i grupy funkcyjne
+prompt: Jeśli potrzebujesz szybkiego przypomnienia polaryzacji wiązań, grup tlenowych lub nazewnictwa alkoholi i kwasów, otwórz odpowiednią kartę.
+tabs:
+  - label: Elektroujemność i dipol
+    text: 'Elektroujemność w skali Paulinga określa, jak mocno atom przyciąga wspólną parę elektronów. Duża różnica elektroujemności ($\Delta E > 0{,}4$) daje wiązanie spolaryzowane.'
+    link: /lekcja/pp2026-lo-1-chemia-podstawowy/elektroujemnosc-polaryzacja-i-dipol
+    linkLabel: Wróć do elektroujemności i polaryzacji
+  - label: Grupy funkcyjne –OH i –COOH
+    text: 'Grupa hydroksylowa ($-\text{OH}$) w alkoholach i grupa karboksylowa ($-\text{COOH}$) w kwasach zawierają silnie elektroujemny tlen, który nadaje cząsteczce bieguny.'
+    link: /lekcja/pp2026-lo-2-chemia-podstawowy/grupy-funkcyjne-i-klasy-zwiazkow
+    linkLabel: Wróć do grup funkcyjnych i klas związków
+  - label: Nazwy alkoholi i kwasów
+    text: 'Długość łańcucha węglowego rozpoznasz po rdzeniu nazwy (np. et- to $2\text{ C}$, but- to $4\text{ C}$, heks- to $6\text{ C}$).'
+    link: /lekcja/pp2026-lo-2-chemia-podstawowy/nazewnictwo-systematyczne-i-zwyczajowe
+    linkLabel: Wróć do nazewnictwa IUPAC
+```
 
 ## Głębokie „dlaczego?”: jak elektroujemność dzieli cząsteczkę na dwie strefy
 
-Żeby nie zgadywać, lecz naprawdę rozumieć, co się dzieje w środku cząsteczki, trzeba zajrzeć do chmury elektronów tworzących wiązania kowalencyjne. Pamiętasz pojęcie **elektroujemności** ze skali Paulinga – to miara tego, jak mocno jądro danego atomu przyciąga ku sobie wspólną parę elektronową.
+Aby zrozumieć, co dzieje się wewnątrz cząsteczki, zajrzyj do **chmury elektronowej** (obszaru, w którym poruszają się wspólne elektrony wiązania). **Elektroujemność ($E$)** w skali Paulinga mówi, jak mocno atom przyciąga wspólną parę elektronów.
 
-W zdecydowanej większości związków organicznych spotykamy trzy główne pierwiastki: **węgiel ($\text{C}$)**, **wodór ($\text{H}$)** i **tlen ($\text{O}$)**. Spójrz na ich elektroujemności w skali Paulinga:
-
+W większości związków organicznych spotykamy trzy główne pierwiastki:
 - wodór ($\text{H}$): $E_{\text{H}} = 2{,}20$,
 - węgiel ($\text{C}$): $E_{\text{C}} = 2{,}55$,
 - tlen ($\text{O}$): $E_{\text{O}} = 3{,}44$.
+
+O rozkładzie ładunku w wiązaniu decyduje **różnica elektroujemności ($\Delta E$)** obu atomów. Gdy $\Delta E$ nie przekracza $0{,}4$, chmura elektronowa leży niemal pośrodku i wiązanie jest **niespolaryzowane**. Gdy $\Delta E$ jest większa niż $0{,}4$, silniejszy atom ściąga elektrony ku sobie i powstaje **wiązanie spolaryzowane** z **ładunkami cząstkowymi** $\delta^-$ (lekki nadmiar ładunku ujemnego) oraz $\delta^+$ (lekki niedobór). Uwaga: $\delta^+$ i $\delta^-$ to tylko ułamki ładunku, a nie pełne jony – para elektronów wciąż pozostaje wspólna.
+
+Zobacz tę różnicę w trzech najważniejszych wiązaniach związków organicznych:
 
 ```scene
 model: chemia/wiazanie-kowalencyjne-i-dipol
@@ -78,7 +97,7 @@ parts:
     text: 'Do $0{,}4$ wiązanie uznajemy za niespolaryzowane, między $0{,}4$ a $1{,}7$ za spolaryzowane.'
 ```
 
-Policzmy teraz różnice elektroujemności ($\Delta E$) dla każdego typu wiązania, które buduje alkohole i kwasy karboksylowe. Liczby nie kłamią – natychmiast ujawniają przepaść między dwoma światami wewnątrz jednej cząsteczki:
+Policzmy dokładnie $\Delta E$ dla wiązań budujących alkohole i kwasy karboksylowe:
 
 | Wiązanie | Obliczenie $\Delta E$ | Co dzieje się z chmurą elektronową? | Charakter wiązania |
 | :---: | :---: | :--- | :--- |
@@ -88,7 +107,32 @@ Policzmy teraz różnice elektroujemności ($\Delta E$) dla każdego typu wiąza
 | $\text{C}=\text{O}$ | $3{,}44 - 2{,}55 = 0{,}89$ | Tlen ściąga obie pary elektronowe ($\text{C}^{\delta+}=\text{O}^{\delta-}$) | Silnie spolaryzowane |
 | $\text{O}-\text{H}$ | $3{,}44 - 2{,}20 = 1{,}24$ | Ogromna asymetria! Elektron ucieka od wodoru do tlenu ($\text{O}^{\delta-}-\text{H}^{\delta+}$) | Bardzo silnie spolaryzowane |
 
-Zatrzymajmy się na chwilę przy tych dwóch światach.
+W ten sposób w jednej cząsteczce powstają dwie zupełnie różne strefy:
+
+- **Fragment niepolarny (hydrofobowy):** w łańcuchu węglowodorowym są same wiązania $\text{C}-\text{C}$ ($\Delta E = 0{,}00$) i $\text{C}-\text{H}$ ($\Delta E = 0{,}35$). Ładunek rozkłada się równomiernie, więc **dipol** wody (cząsteczka $\text{H}_2\text{O}$ mająca trwały biegun dodatni $\delta^+$ i ujemny $\delta^-$) nie ma się tam czego chwycić elektrostatycznie.
+- **Fragment polarny (hydrofilowy):** w grupach $-\text{OH}$ i $-\text{COOH}$ atom tlenu ($E_{\text{O}} = 3{,}44$) mocno ściąga elektrony od węgla i wodoru. Powstają trwałe bieguny $\delta^-$ i $\delta^+$, które silnie przyciągają dipole wody.
+
+```text
+  FRAGMENT NIEPOLARNY (hydrofobowy)       FRAGMENT POLARNY (hydrofilowy)
+  wiazania C-C (dE=0,00) i C-H (dE=0,35)  silne bieguny od atomow tlenu (dE=0,89 i 1,24)
+
+      H   H   H                                          O (delta-)
+      |   |   |                                         //
+  H - C - C - C -  ...                           ... - C (delta+)   (grupa karboksylowa
+      |   |   |                                         \            ma AZ DWA atomy tlenu!)
+      H   H   H                                          O - H
+                                                     (delta-)(delta+)
+  rownomierna chmura elektronow,
+  brak trwalych biegunow
+```
+
+```callout
+kind: definicja
+title: Fragment polarny (hydrofilowy) i fragment niepolarny (hydrofobowy)
+text: '**Fragment polarny (hydrofilowy**, z gr. *hydor* – woda, *philos* – lubiący) to część cząsteczki z silnie spolaryzowanymi wiązaniami (szczególnie w grupach $-\text{OH}$ i $-\text{COOH}$), niosąca wyraźne ładunki $\delta^+$ i $\delta^-$ przyciągające wodę. **Fragment niepolarny (hydrofobowy**, z gr. *phobos* – unikanie; inaczej **lipofilowy**, czyli lubiący tłuszcze) to część węglowodorowa z wiązaniami $\text{C}-\text{C}$ i $\text{C}-\text{H}$ o równomiernym rozkładzie ładunku.'
+```
+
+Zobacz w prostym doświadczeniu, jak na naelektryzowaną pałeczkę reaguje ciecz zbudowana z dipoli (woda), a jak ciecz całkowicie niepolarna (np. heksan lub olej):
 
 ```scene
 model: chemia/wiazanie-kowalencyjne-i-dipol
@@ -130,38 +174,14 @@ parts:
     text: 'Dipole wody obracają się biegunem $\delta^+$ (wodorami) do pałeczki. Drobiny niepolarne nie mają biegunów, więc układają się bezładnie.'
 ```
 
-W łańcuchu węglowodorowym (np. $-\text{CH}_2-\text{CH}_2-\text{CH}_3$) są wyłącznie wiązania $\text{C}-\text{C}$ ($\Delta E = 0{,}00$) i $\text{C}-\text{H}$ ($\Delta E = 0{,}35$). Chmura elektronowa okrywa taki łańcuch gładko i równomiernie – nigdzie nie gromadzi się wyraźny nadmiar ani niedobór ładunku. Cząsteczka wody (silny dipol $\text{H}^{\delta+}-\text{O}^{\delta-}-\text{H}^{\delta+}$) nie ma się tam czego „chwycić” elektrostatycznie! Dlatego łańcuch węglowodorowy nazywamy **fragmentem niepolarnym (hydrofobowym)**.
-
-Tymczasem na końcu cząsteczki, w grupie hydroksylowej ($-\text{OH}$) lub karboksylowej ($-\text{COOH}$), siedzi „elektronowy odkurzacz” – atom tlenu ($E_{\text{O}} = 3{,}44$). Ściąga on elektrony zarówno od sąsiedniego węgla, jak i – z jeszcze większą siłą ($\Delta E = 1{,}24$) – od malutkiego atomu wodoru. Powstają trwałe, silne bieguny elektryczne: ujemny $\delta^-$ na atomie tlenu i dodatni $\delta^+$ na atomie wodoru (oraz na węglu połączonym z tlenem). To prawdziwe elektrostatyczne „zaczepy”, dzięki którym ta część cząsteczki świetnie oddziałuje z dipolami wody! Dlatego nazywamy ją **fragmentem polarnym (hydrofilowym)**.
-
-```text
-  FRAGMENT NIEPOLARNY (hydrofobowy)       FRAGMENT POLARNY (hydrofilowy)
-  wiazania C-C (dE=0,00) i C-H (dE=0,35)  silne bieguny od atomow tlenu (dE=0,89 i 1,24)
-
-      H   H   H                                          O (delta-)
-      |   |   |                                         //
-  H - C - C - C -  ...                           ... - C (delta+)   (grupa karboksylowa
-      |   |   |                                         \            ma AZ DWA atomy tlenu!)
-      H   H   H                                          O - H
-                                                     (delta-)(delta+)
-  rownomierna chmura elektronow,
-  brak trwalych biegunow
-```
-
-```callout
-kind: definicja
-title: Fragment polarny (hydrofilowy) i fragment niepolarny (hydrofobowy)
-text: '**Fragment polarny (hydrofilowy**, z gr. *hydor* – woda, *philos* – lubiący) to część cząsteczki zawierająca silnie spolaryzowane wiązania (w szczególności grupy $-\text{OH}$ i $-\text{COOH}$), na których występują wyraźne ładunki cząstkowe $\delta^+$ i $\delta^-$, umożliwiające silne oddziaływanie z cząsteczkami wody. **Fragment niepolarny (hydrofobowy**, z gr. *phobos* – unikanie; inaczej **lipofilowy**, czyli lubiący tłuszcze) to część węglowodorowa (łańcuch lub pierścień zbudowany z wiązań $\text{C}-\text{C}$ i $\text{C}-\text{H}$), o równomiernym rozkładzie ładunku elektrycznego.'
-```
-
 ## Dwie grupy polarne pod lupą: –OH kontra –COOH
 
-Nie każda polarna „główka” ma jednak taką samą siłę przyciągania wody. Porównaj dokładnie grupę hydroksylową ($-\text{OH}$) z grupą karboksylową ($-\text{COOH}$):
+Nie każda polarna „główka” przyciąga wodę z taką samą siłą. Porównaj grupę hydroksylową ($-\text{OH}$) z grupą karboksylową ($-\text{COOH}$):
 
-- W grupie **$-\text{OH}$** pracuje **jeden** atom tlenu, tworząc dwa spolaryzowane wiązania ($\text{C}^{\delta+}-\text{O}^{\delta-}-\text{H}^{\delta+}$). Cząsteczka ma tu dwa główne punkty oddziaływania z wodą: tlen (przyciąga dodatnie wodory wody) oraz wodór (przyciąga ujemne tleny wody).
-- W grupie **$-\text{COOH}$** pracują aż **dwa** atomy tlenu przy jednym atomie węgla: jeden połączony podwójnie ($\text{C}=\text{O}$), a drugi tworzący grupę $-\text{OH}$. To podwójnie wzmocniona strefa polarna! Co więcej, tlen karbonylowy ($\text{C}=\text{O}$) dodatkowo wyciąga gęstość elektronową z sąsiedniego wiązania $\text{O}-\text{H}$, dzięki czemu wodór w grupie karboksylowej ma jeszcze silniejszy ładunek $\delta^+$ (i w wodzie może się nawet odłączać jako kation $\text{H}^+$ w procesie dysocjacji słabego kwasu).
+- W grupie **$-\text{OH}$** pracuje **jeden** atom tlenu, tworząc dwa spolaryzowane wiązania ($\text{C}^{\delta+}-\text{O}^{\delta-}-\text{H}^{\delta+}$). Tlen przyciąga dodatnie wodory wody, a wodór przyciąga ujemne tleny wody.
+- W grupie **$-\text{COOH}$** pracują aż **dwa** atomy tlenu przy jednym węglu: jeden w wiązaniu podwójnym $\text{C}=\text{O}$ (tzw. **tlen karbonylowy**), a drugi w grupie $-\text{OH}$. Tlen karbonylowy dodatkowo odciąga elektrony z wiązania $\text{O}-\text{H}$, więc wodór ma jeszcze silniejszy ładunek $\delta^+$. W wodzie część cząsteczek odłącza ten wodór jako kation $\text{H}^+$ – to **dysocjacja słabego kwasu** (częściowy rozpad cząsteczek kwasu na jony).
 
-Praktyczny efekt tego wzmocnienia zobaczysz natychmiast w tabeli rozpuszczalności: przy czterech atomach węgla alkohol (butan-1-ol) ma już wyraźnie ograniczoną rozpuszczalność w wodzie, natomiast kwas karboksylowy (kwas butanowy) nadal miesza się z wodą bez żadnych ograniczeń!
+Praktyczny efekt zobaczysz od razu przy czterech atomach węgla: alkohol (butan-1-ol) rozpuszcza się w wodzie już w ograniczony sposób, a kwas butanowy nadal miesza się z wodą bez ograniczeń.
 
 ## Przeciąganie liny wewnątrz jednej cząsteczki
 
@@ -205,7 +225,7 @@ Spójrz na twarde dane eksperymentalne (temperatura $20^\circ\text{C}$) – wida
 ```callout
 kind: ciekawostka
 title: Jak cząsteczki o „dwóch twarzach” budują Twoje komórki i myją ręce?
-text: 'Obecność wyraźnej polarnej główki i długiego niepolarnego ogona (tzw. budowa **amfifilowa**) to jeden z najbardziej genialnych wynalazków natury i chemii. Kiedy myjesz zatłuszczone ręce **mydłem** (solą kwasu tłuszczowego, np. stearynianem sodu $\text{C}_{17}\text{H}_{35}\text{COONa}$), niepolarne ogony wbijają się w kropelkę tłuszczu, a polarne główki wystają na zewnątrz w stronę wody, tworząc kuliste **micele**, które woda łatwo spłukuje. Dokładnie ta sama zasada trzyma w całości **błony wszystkich Twoich komórek** – budują je fosfolipidy ułożone ogonami do środka, a polarnymi główkami w stronę wody wewnątrz i na zewnątrz komórki!'
+text: 'Połączenie polarnej główki i długiego niepolarnego ogona (tzw. budowa **amfifilowa**) ma kluczowe znaczenie w przyrodzie. Gdy myjesz ręce **mydłem** (np. stearynianem sodu $\text{C}_{17}\text{H}_{35}\text{COONa}$), niepolarne ogony wnikają w kroplę tłuszczu, a polarne główki zwracają się ku wodzie. Powstają kuliste skupiska zwane **micelami**, które woda łatwo spłukuje. Podobnie **fosfolipidy** (tłuszcze z polarną główką) budują **błony komórkowe** – ich ogony chowają się do środka, a główki stykają się z wodą.'
 ```
 
 ## Trening analizy: jak wskazywać fragmenty polarne i niepolarne?
@@ -343,7 +363,7 @@ questions:
 ## Podsumowanie
 
 - **Niepolarny (hydrofobowy)** fragment cząsteczki organicznej to łańcuch lub pierścień węglowodorowy: w wiązaniach $\text{C}-\text{C}$ ($\Delta E = 0{,}00$) i $\text{C}-\text{H}$ ($\Delta E = 0{,}35$) chmura elektronowa rozkłada się niemal równomiernie.
-- **Polarny (hydrofilowy)** fragment cząsteczki tworzą przede wszystkim grupy z bardzo elektroujemnym tlenem ($E_{\text{O}} = 3{,}44$) – w szczególności **grupa hydroksylowa ($-\text{OH}$)** i jeszcze silniej polarna **grupa karboksylowa ($-\text{COOH}$)**, w których powstają wyraźne bieguny $\delta^-$ i $\delta^+$.
-- Wiązanie podwójne $\text{C}=\text{C}$ również ma $\Delta E = 0{,}00$ i **pozostaje fragmentem niepolarnym**.
-- O charakterze całej cząsteczki decyduje **bilans (przeciąganie liny)**: krótkie alkohole (metanol, etanol, propan-1-ol) i krótkie kwasy (do butanowego) mieszają się z wodą bez ograniczeń, natomiast długie ogony (heksan-1-ol, kwas stearynowy) sprawiają, że dominuje charakter hydrofobowy.
+- **Polarny (hydrofilowy)** fragment cząsteczki tworzą grupy z silnie elektroujemnym tlenem ($E_{\text{O}} = 3{,}44$) – zwłaszcza **grupa hydroksylowa ($-\text{OH}$)** i jeszcze silniej polarna **grupa karboksylowa ($-\text{COOH}$)**.
+- Wiązanie podwójne $\text{C}=\text{C}$ ma $\Delta E = 0{,}00$ i **pozostaje fragmentem niepolarnym**.
+- O charakterze całej cząsteczki decyduje **równowaga między główką a ogonem**. Krótkie alkohole (do propan-1-olu) i kwasy (do butanowego) mieszają się z wodą bez ograniczeń, a długie ogony (heksan-1-ol, kwas stearynowy) nadają przewagę charakteru hydrofobowego.
 - Nawet cząsteczka z dłuższym szkieletem może być świetnie rozpuszczalna w wodzie, jeśli ma **wiele grup polarnych** – tak jak glukoza ($5$ grup $-\text{OH}$ na $6$ atomów węgla).

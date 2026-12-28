@@ -17,13 +17,35 @@ W całym rozdziale o powietrzu bez przerwy przeskakiwaliśmy między trzema pozi
 2. **Poziom symboliczny** – zapisy $\text{K}^2\text{L}^6$, wzory kropkowe i kreskowe, ładunki $\delta^+$ i $\delta^-$, równania otrzymywania gazów oraz pierwszego etapu dysocjacji kwasów.
 3. **Poziom makroskopowy** – to, co widzisz w probówce i za oknem: dlaczego azot chroni żywność, dlaczego $\text{H}_2$ „szczeka”, jak $\text{CO}_2$ gasi płomień i zakwasza oceany oraz dlaczego pył $\text{PM}_{2{,}5}$ szkodzi sercu i płucom.
 
-Zanim podejdziesz do sprawdzianu, zbierzmy cały dział na jednej przejrzystej mapie i przetestujmy wszystkie kluczowe umiejętności!
+Zanim podejdziesz do sprawdzianu, zbierzmy cały dział na jednej przejrzystej mapie. Taki przegląd pozwala utrwalić kluczowe wzory i równania, wyłapać najczęstsze pułapki i spokojnie przejść do kolejnego rozdziału o związkach jonowych oraz stechiometrii.
+
+```recap
+title: 'Szybki powrót do lekcji z tego rozdziału'
+prompt: 'Jeśli podczas powtórki któryś temat wymaga głębszego odświeżenia, przejdź bezpośrednio do właściwej lekcji.'
+tabs:
+  - label: 'Powietrze i konfiguracje powłokowe'
+    text: 'Skład suchego powietrza, źródła naturalne i antropogeniczne, powłoki $\text{K, L, M}$ oraz odczyt liczby elektronów walencyjnych z numeru grupy.'
+    link: /lekcja/pp2026-lo-1-chemia-podstawowy/sklad-powietrza-i-konfiguracje
+    linkLabel: 'Wróć do lekcji o składzie powietrza'
+  - label: 'Wiązanie kowalencyjne i wzory Lewisa'
+    text: 'Dublet i oktet gazów szlachetnych, uwspólnianie par elektronowych, krotność wiązań oraz wolne pary elektronowe w sześciu cząsteczkach.'
+    link: /lekcja/pp2026-lo-1-chemia-podstawowy/wiazanie-kowalencyjne-i-wzory-elektronowe
+    linkLabel: 'Wróć do lekcji o wiązaniu kowalencyjnym'
+  - label: 'Elektroujemność i dipol wody'
+    text: 'Skala Paulinga ($\Delta E$), polaryzacja wiązań oraz kształt kątowy dipola $\text{H}_2\text{O}$ w porównaniu z liniowym, niepolarnym $\text{CO}_2$.'
+    link: /lekcja/pp2026-lo-1-chemia-podstawowy/elektroujemnosc-polaryzacja-i-dipol
+    linkLabel: 'Wróć do lekcji o dipolu wody'
+  - label: 'Kwaśne opady i pyły zawieszone'
+    text: 'Równania powstawania i dysocjacji $\text{H}_2\text{CO}_3$ oraz $\text{H}_2\text{SO}_3$, zakwaszanie oceanów, a także frakcje pyłów $\text{PM}_{10}$ i $\text{PM}_{2{,}5}$.'
+    link: /lekcja/pp2026-lo-1-chemia-podstawowy/kwasne-opady-i-zakwaszanie-oceanow
+    linkLabel: 'Wróć do lekcji o kwaśnych opadach'
+```
 
 ## Część 1: Skład powietrza, powłoki i elektrony walencyjne
 
-- **Suche powietrze:** $\text{N}_2$ ($\approx 78\%$), $\text{O}_2$ ($\approx 21\%$), $\text{Ar}$ ($\approx 0{,}93\%$), $\text{CO}_2$ ($\approx 0{,}04\%$) + zmienna para wodna $\text{H}_2\text{O}_{(\text{g})}$ oraz składniki śladowe i zanieczyszczenia ($\text{He}$, $\text{Ne}$, $\text{Kr}$, $\text{Xe}$, $\text{CH}_4$, $\text{H}_2$, $\text{O}_3$, $\text{SO}_2$, $\text{NO}_x$).
+- **Suche powietrze:** główne składniki to $\text{N}_2$ ($\approx 78\%$), $\text{O}_2$ ($\approx 21\%$), $\text{Ar}$ ($\approx 0{,}93\%$) i $\text{CO}_2$ ($\approx 0{,}04\%$). Towarzyszą im zmienna para wodna $\text{H}_2\text{O}_{(\text{g})}$ oraz gazy śladowe i zanieczyszczenia ($\text{He, Ne, Kr, Xe, CH}_4, \text{H}_2, \text{O}_3, \text{SO}_2, \text{NO}_x$).
 - **Numer okresu** = liczba zajętych powłok elektronowych ($\text{K, L, M}$).
-- **Liczba elektronów walencyjnych:** w grupach 1 i 2 równa numerowi grupy ($1, 2$); w grupach 13–17 równa numerowi grupy minus $10$ ($3, 4, 5, 6, 7$); w grupie 18 wynosi $8$ (wyjątek: hel $\text{He}$ ma $2$).
+- **Liczba elektronów walencyjnych:** w grupach 1 i 2 jest równa numerowi grupy ($1, 2$), a w grupach 13–17 wynosi numer grupy minus $10$ ($3$–$7$). W grupie 18 wynosi $8$ (z wyjątkiem helu $\text{He}$, który ma $2$ elektrony).
 
 **Konfiguracje wszystkich 8 pierwiastków powietrza w jednym wierszu pamięci:**
 $\text{H}: \text{K}^1$ | $\text{He}: \text{K}^2$ | $\text{C}: \text{K}^2\text{L}^4$ | $\text{N}: \text{K}^2\text{L}^5$ | $\text{O}: \text{K}^2\text{L}^6$ | $\text{Ne}: \text{K}^2\text{L}^8$ | $\text{S}: \text{K}^2\text{L}^8\text{M}^6$ | $\text{Ar}: \text{K}^2\text{L}^8\text{M}^8$.
@@ -118,7 +140,7 @@ pairs:
 
 ## Część 3: Wszystkie obowiązkowe równania rozdziału w jednym miejscu
 
-Przed sprawdzianem upewnij się, że potrafisz zapisać z pamięci – z poprawnie dobranymi współczynnikami – wszystkie **9 kluczowych równań** tego rozdziału:
+Przed sprawdzianem upewnij się, że potrafisz zapisać z pamięci – z poprawnymi współczynnikami – wszystkie **9 kluczowych równań** tego rozdziału. Pamiętaj, że **katalizator** (substancja przyspieszająca reakcję, która sama się nie zużywa, jak $\text{MnO}_2$) zapisujemy zawsze nad strzałką, a w pierwszym etapie dysocjacji kwasu odłącza się dokładnie jeden kation $\text{H}^+$.
 
 ```scene
 model: chemia/gazy-powietrza-lab

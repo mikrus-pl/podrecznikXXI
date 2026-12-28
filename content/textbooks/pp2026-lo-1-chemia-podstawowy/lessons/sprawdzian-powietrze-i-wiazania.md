@@ -11,7 +11,31 @@ keywords: [sprawdzian, powietrze, konfiguracja elektronowa, wiązanie kowalencyj
 
 ## Zasady pracy ze sprawdzianem
 
-Ten sprawdzian obejmuje cały rozdział o powietrzu, wiązaniach kowalencyjnych i chemii środowiska i jest zaplanowany na **45 minut** samodzielnej pracy. Podczas rozwiązywania możesz korzystać z układu okresowego pierwiastków oraz tabeli elektroujemności w skali Paulinga (najważniejsze wartości podano bezpośrednio przy zadaniach).
+Chemia atmosfery i wiązań kowalencyjnych tłumaczy zjawiska, które widzisz każdego dnia: od składu powietrza i działania dipola wody po rozpoznawanie gazów w pracowni, kwaśne opady oraz smog pyłowy. Ten sprawdzian jest zaplanowany na **45 minut** samodzielnej pracy i sprawdza wszystkie umiejętności z tego rozdziału.
+
+Rzetelne rozwiązanie zestawu pokaże, które zagadnienia opanowano już pewnie, a które warto szybko uzupełnić przed kolejnym działem o związkach jonowych i stechiometrii. Podczas pracy możesz korzystać z układu okresowego pierwiastków oraz tabeli elektroujemności w skali Paulinga (najważniejsze wartości podano przy zadaniach).
+
+```recap
+title: 'Zanim zaczniesz – szybkie przypomnienie przed sprawdzianem'
+prompt: 'Jeśli chcesz rzucić okiem na najważniejsze reguły przed startem lub po sprawdzeniu wyniku, otwórz wybraną kartę.'
+tabs:
+  - label: 'Pełna powtórka rozdziału'
+    text: 'Zestawienie 8 konfiguracji pierwiastków powietrza, 6 wzorów elektronowych, 9 obowiązkowych równań oraz najczęstszych pułapek sprawdzianowych.'
+    link: /lekcja/pp2026-lo-1-chemia-podstawowy/powtorka-powietrze-i-wiazania
+    linkLabel: 'Wróć do powtórki rozdziału'
+  - label: 'Wiązania kowalencyjne i wzory Lewisa'
+    text: 'Wiązania pojedyncze, podwójne i potrójne powstają przez uwspólnianie par elektronowych, a pozostałe elektrony walencyjne tworzą wolne pary.'
+    link: /lekcja/pp2026-lo-1-chemia-podstawowy/wiazanie-kowalencyjne-i-wzory-elektronowe
+    linkLabel: 'Wróć do lekcji o wzorach elektronowych'
+  - label: 'Polaryzacja wiązań i dipol wody'
+    text: 'O polarności całej cząsteczki decyduje nie tylko $\Delta E$ wiązań, lecz także jej kształt: kątowe $\text{H}_2\text{O}$ jest dipolem, a liniowe $\text{CO}_2$ jest niepolarne.'
+    link: /lekcja/pp2026-lo-1-chemia-podstawowy/elektroujemnosc-polaryzacja-i-dipol
+    linkLabel: 'Wróć do lekcji o dipolu wody'
+  - label: 'Kwaśne opady i pyły PM'
+    text: 'Tlenki $\text{SO}_2$ i $\text{CO}_2$ z wodą tworzą kwasy dysocjujące stopniowo, a pyły $\text{PM}_{2{,}5}$ ($\le 2{,}5\ \mu\text{m}$) mogą przenikać do krwiobiegu.'
+    link: /lekcja/pp2026-lo-1-chemia-podstawowy/kwasne-opady-i-zakwaszanie-oceanow
+    linkLabel: 'Wróć do lekcji o kwaśnych opadach'
+```
 
 ```callout
 kind: wskazowka

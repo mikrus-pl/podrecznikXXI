@@ -14,13 +14,32 @@ keywords: [równanie wymierne, dziedzina równania, dzielenie przez zero, mnoże
 
 ## Rowerzysta pod wiatr i pułapka ułamka z iksem
 
-Wyobraź sobie wycieczkę rowerową w wietrzny dzień. Wiatr wieje ze stałą prędkością $5\text{ km/h}$. Z tą samą siłą w nogach pokonujesz $20\text{ km}$ pod wiatr (czyli z prędkością $v - 5$) w dokładnie takim samym czasie, w jakim z wiatrem (z prędkością $v + 5$) przejeżdżasz $30\text{ km}$. Skoro czas to droga przez prędkość, dostajesz równanie:
+W fizyce, chemii, ekonomii i codziennym planowaniu często porównujemy ilorazy – na przykład czas podróży (droga podzielona przez prędkość), stężenie roztworu albo wydajność maszyn. Tak powstają **wyrażenia wymierne**, czyli ułamki, w których niewiadoma występuje w mianowniku (na dole ułamka).
+
+Wyobraź sobie wycieczkę rowerową w wietrzny dzień. Wiatr wieje ze stałą prędkością $5\text{ km/h}$. Z tą samą siłą w nogach pokonujesz $20\text{ km}$ pod wiatr (z prędkością $v - 5$) w takim samym czasie, w jakim z wiatrem (z prędkością $v + 5$) przejeżdżasz $30\text{ km}$. Skoro czas to droga przez prędkość, otrzymujesz równanie:
 
 $$
 \frac{20}{v - 5} = \frac{30}{v + 5}
 $$
 
-To klasyczne **równanie wymierne** – czyli równanie, w którym niewiadoma pojawia się w **mianowniku ułamka**. W fizyce, chemii, ekonomii i codziennych proporcjach spotkasz je na każdym kroku. Ale w takich równaniach kryje się jedna groźna mina: niewiadoma w mianowniku może dla pewnych liczb zmienić mianownik w **zero**. Zanim policzymy prędkość rowerzysty, zajrzyjmy pod maskę i sprawdźmy, dlaczego zero w mianowniku to absolutny zakaz wjazdu.
+To klasyczne **równanie wymierne** – równanie, w którym niewiadoma pojawia się w mianowniku ułamka. Umiejętność jego rozwiązywania pozwala pewnie obliczać prędkości, stężenia i proporcje bez ryzyka przyjęcia fałszywego wyniku. Zanim jednak policzymy prędkość rowerzysty, sprawdźmy, dlaczego zero w mianowniku to absolutny zakaz.
+
+```recap
+title: Zanim zaczniesz – trzy umiejętności, z których korzysta ta lekcja
+tabs:
+  - label: Wyrażenia wymierne i ich dziedzina
+    text: |
+      Wyrażenie wymierne to iloraz dwóch wielomianów, w którym mianownik może zależeć od zmiennej $x$. Zawsze wykluczamy wartości $x$, dla których mianownik jest równy zero.
+    link: /lekcja/pp2026-lo-2-matematyka-podstawowy/mnozenie-i-dzielenie-wyrazen-wymiernych
+  - label: Równania liniowe i kwadratowe
+    text: |
+      Po usunięciu ułamków równanie wymierne sprowadza się do równania liniowego lub kwadratowego ($ax^2 + bx + c = 0$), które rozwiązujemy za pomocą wyróżnika $\Delta = b^2 - 4ac$.
+    link: /lekcja/pp2026-lo-1-matematyka-podstawowy/t-ii-5
+  - label: Równanie sprzeczne i zbiór pusty
+    text: |
+      Równanie, którego nie spełnia żadna liczba rzeczywista, nazywamy **równaniem sprzecznym**. Jego zbiór rozwiązań to **zbiór pusty**, oznaczany symbolem $\emptyset$.
+    link: /lekcja/pp2026-lo-1-matematyka-podstawowy/rownania-sprzeczne-i-tozsamosciowe
+```
 
 ## Głębokie „dlaczego?”: czemu NAPRAWDĘ nie wolno dzielić przez zero?
 
@@ -40,7 +59,7 @@ Na przykład $\frac{6}{2} = 3$, ponieważ $2 \cdot 3 = 6$. Teraz wstaw w miejsce
 2. **Zero przez zero, czyli $\frac{0}{0} = k$:**
    Tu definicja daje $0 \cdot k = 0$. Z pozoru świetnie, ale pomyśl chwilę: ta równość jest prawdziwa dla **każdej** liczby $k$! Zarówno $0 \cdot 2 = 0$, jak i $0 \cdot 5 = 0$. Gdyby uznać $\frac{0}{0}$ za zwykłą liczbę, trzeba by przyznać, że jednocześnie $\frac{0}{0} = 2$ oraz $\frac{0}{0} = 5$, co natychmiast pozwalałoby „udowodnić” sprzeczność $2 = 5$. Cała arytmetyka runęłaby jak domek z kart!
 
-Właśnie dlatego zapis z zerem w mianowniku **nie ma żadnego sensu liczbowego**. Gdy rozwiązujesz równanie z niewiadomą w mianowniku, Twoim pierwszym ruchem jest zawsze wyznaczenie **dziedziny równania ($D$)** – czyli zbioru wszystkich liczb rzeczywistych, dla których żaden mianownik nie staje się zerem.
+Właśnie dlatego zapis z zerem w mianowniku **nie ma żadnego sensu liczbowego**. Gdy rozwiązujesz równanie z niewiadomą w mianowniku, Twoim pierwszym ruchem jest zawsze wyznaczenie **dziedziny równania ($D$)**. To zbiór wszystkich liczb rzeczywistych, dla których żaden mianownik nie staje się zerem – czyli lista liczb dopuszczonych do podstawienia (jeszcze **nie** samo rozwiązanie równania).
 
 ```callout
 kind: definicja
@@ -110,7 +129,7 @@ result: 'Ten sam sposób daje w A rozwiązanie $x = 3$, a w B równanie sprzeczn
 
 ### Przypadek 2: skąd się bierze „mnożenie na krzyż”?
 
-Dla równania $\frac{A}{B} = \frac{C}{D}$ często słyszy się hasło „pomnóż na krzyż: $A \cdot D = C \cdot B$”. To żadna czarna magia – zobacz, co naprawdę robimy pod spodem, gdy z dziedziny wiemy już, że $B \neq 0$ oraz $D \neq 0$:
+Równość dwóch ułamków $\frac{A}{B} = \frac{C}{D}$ nazywamy **proporcją**. Często słyszy się wtedy hasło „pomnóż na krzyż: $A \cdot D = C \cdot B$”. To nie jest mechaniczna sztuczka bez uzasadnienia – zobacz, co robimy pod spodem, gdy z dziedziny wiemy już, że $B \neq 0$ oraz $D \neq 0$:
 
 ```derivation
 title: 'Skąd się bierze mnożenie na krzyż'
@@ -128,6 +147,36 @@ result: 'Pamiętaj o dwóch zasadach: **zawsze bierz wielowyrazowe liczniki i mi
 ```
 
 ## Żelazny 4-krokowy rytuał
+
+Po pomnożeniu równania na krzyż pozbywamy się ułamków, ale czasami pojawia się fałszywy kandydat na rozwiązanie. Liczbę, która wychodzi z poprawnych rachunków po usunięciu ułamków, ale nie należy do dziedziny równania wyjściowego (bo zeruje jego mianownik), nazywamy **pierwiastkiem obcym**. Taki wynik trzeba bezwzględnie odrzucić.
+
+Aby nigdy nie stracić punktów na równaniu wymiernym, trzymaj się zawsze tej samej kolejności czterech kroków:
+
+```text
+  [1. DZIEDZINA]  -->  [2. NA KRZYZ]  -->  [3. ROZWIAZ]  -->  [4. KONFRONTACJA]
+   mianowniki != 0     usun ulamki         liniowe lub         czy kandydat
+   zapisz zbior D      (w nawiasach!)      kwadratowe          nalezy do D?
+```
+
+```steps
+title: Cztery kroki bezbłędnego rozwiązywania równań wymiernych
+steps:
+  - icon: 1️⃣
+    title: Wyznacz dziedzinę równania (D)
+    text: 'Wypisz wszystkie mianowniki zawierające niewiadomą, przyrównaj je do zera (lub zapisz warunek $\neq 0$) i wyrzuć zakazane liczby ze zbioru $\mathbb{R}$. Zrób to **zanim** cokolwiek pomnożysz albo skrócisz!'
+  - icon: 2️⃣
+    title: Pozbądź się ułamków
+    text: 'Dla równania $\frac{W_1(x)}{V_1(x)} = \frac{W_2(x)}{V_2(x)}$ pomnóż na krzyż: $W_1(x) \cdot V_2(x) = W_2(x) \cdot V_1(x)$. (Jeśli po prawej stronie stoi zwykła liczba, np. $2$, zapisz ją jako ułamek $\frac{2}{1}$; a jeśli stoi tam $0$, po prostu przyrównaj licznik do zera: $W_1(x) = 0$.) Zawsze pamiętaj o nawiasach!'
+  - icon: 3️⃣
+    title: Rozwiąż otrzymane równanie wielomianowe
+    text: 'Wymnóż nawiasy, przenieś wszystko na jedną stronę i zredukuj wyrazy podobne. Otrzymasz równanie liniowe albo kwadratowe – rozwiąż je, wyznaczając wszystkich kandydatów na rozwiązanie.'
+  - icon: 4️⃣
+    title: Konfrontacja z dziedziną – odrzuć pierwiastki obce!
+    text: 'Sprawdź **każdego** otrzymanego kandydata, czy należy do dziedziny $D$. Jeśli jakaś liczba została wykluczona w kroku 1, musisz ją skreślić – to **pierwiastek obcy**!'
+done: Rytuał opanowany!
+```
+
+Zobacz ten czterokrokowy proces na osi liczbowej – liczby wykluczone z dziedziny tworzą w niej „dziurki”, przez które przechodzi test każdego kandydata.
 
 ```scene
 model: matematyka/iloczyn-rowny-zero-i-dziedzina
@@ -193,32 +242,6 @@ parts:
   - id: przyciski
     name: Przyciski
     text: '„Dalej” i „Wstecz” prowadzą przez cztery kroki rytuału.'
-```
-
-Aby nigdy nie stracić punktów na równaniu wymiernym, trzymaj się zawsze dokładnie tej samej kolejności działań:
-
-```text
-  [1. DZIEDZINA]  -->  [2. NA KRZYZ]  -->  [3. ROZWIAZ]  -->  [4. KONFRONTACJA]
-   mianowniki != 0     usun ulamki         liniowe lub         czy kandydat
-   zapisz zbior D      (w nawiasach!)      kwadratowe          nalezy do D?
-```
-
-```steps
-title: Cztery kroki bezbłędnego rozwiązywania równań wymiernych
-steps:
-  - icon: 1️⃣
-    title: Wyznacz dziedzinę równania (D)
-    text: 'Wypisz wszystkie mianowniki zawierające niewiadomą, przyrównaj je do zera (lub zapisz warunek $\neq 0$) i wyrzuć zakazane liczby ze zbioru $\mathbb{R}$. Zrób to **zanim** cokolwiek pomnożysz albo skrócisz!'
-  - icon: 2️⃣
-    title: Pozbądź się ułamków
-    text: 'Dla równania $\frac{W_1(x)}{V_1(x)} = \frac{W_2(x)}{V_2(x)}$ pomnóż na krzyż: $W_1(x) \cdot V_2(x) = W_2(x) \cdot V_1(x)$. (Jeśli po prawej stronie stoi zwykła liczba, np. $2$, zapisz ją jako ułamek $\frac{2}{1}$; a jeśli stoi tam $0$, po prostu przyrównaj licznik do zera: $W_1(x) = 0$.) Zawsze pamiętaj o nawiasach!'
-  - icon: 3️⃣
-    title: Rozwiąż otrzymane równanie wielomianowe
-    text: 'Wymnóż nawiasy, przenieś wszystko na jedną stronę i zredukuj wyrazy podobne. Otrzymasz równanie liniowe albo kwadratowe – rozwiąż je, wyznaczając wszystkich kandydatów na rozwiązanie.'
-  - icon: 4️⃣
-    title: Konfrontacja z dziedziną – odrzuć pierwiastki obce!
-    text: 'Sprawdź **każdego** otrzymanego kandydata, czy należy do dziedziny $D$. Jeśli jakaś liczba została wykluczona w kroku 1, musisz ją skreślić – to **pierwiastek obcy**!'
-done: Rytuał opanowany!
 ```
 
 ## Trzy przykłady od rozgrzewki po klasyczną pułapkę
@@ -338,7 +361,7 @@ result: 'Jedynym rozwiązaniem równania jest **$x = 6$**. Liczba $3$ wyszła z 
 
 ```callout
 kind: ciekawostka
-title: Skąd wziął się „pasażer na gapę” x = 3 w przykładzie 3?
+title: Skąd wziął się pierwiastek obcy x = 3 w przykładzie 3?
 text: |
   Zauważ, że drugi mianownik to $2x - 6 = 2(x - 3)$. Oba mianowniki dzieliły się przez $(x - 3)$!
 

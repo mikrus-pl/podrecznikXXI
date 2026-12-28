@@ -13,24 +13,40 @@ keywords: [optymalizacja, funkcja kwadratowa, dziedzina praktyczna, modelowanie 
 
 ## Złoty środek między „za mało” a „za dużo”
 
-Wyobraź sobie, że organizujesz szkolny festiwal filmowy. Jeśli ustalisz cenę biletu na $0\text{ zł}$, sala pęknie w szwach, ale przychód wyniesie $0\text{ zł}$. Jeśli ustalisz cenę na $500\text{ zł}$, nikt nie kupi biletu – przychód znowu wyniesie $0\text{ zł}$! Gdzieś pomiędzy darmowym wejściem a absurdalnie drogim biletem kryje się cena, przy której przychód osiąga swój szczyt.
+Wyobraź sobie, że organizujesz szkolny festiwal filmowy i chcesz uzyskać jak największy **przychód** (czyli łączną kwotę ze sprzedaży biletów przed odjęciem kosztów; w odróżnieniu od **zysku**, który jest przychodem pomniejszonym o koszty). Jeśli ustalisz cenę biletu na $0\text{ zł}$, sala zapełni się do ostatniego miejsca, ale przychód wyniesie $0\text{ zł}$. Jeśli ustalisz cenę na $500\text{ zł}$, nikt nie kupi biletu i przychód znów wyniesie $0\text{ zł}$.
 
-Dokładnie tak samo działa ogrodzenie ogródka z ustalonej rolki siatki o długości $60\text{ m}$. Jeśli zrobisz ogródek o szerokości $1\text{ m}$, będzie przypominał wąski korytarz i da znikome pole. Jeśli zrobisz szerokość $29\text{ m}$, nie zostanie prawie nic na długość – pole znowu będzie mikroskopijne. Gdzieś pośrodku leży kształt, który z tej samej siatki wyciska największą powierzchnię.
+Dokładnie tak samo działa ogrodzenie ogródka z rolki siatki o długości $60\text{ m}$. Ogródek o szerokości $1\text{ m}$ jest zbyt wąski i daje małe pole, a ogródek o szerokości $29\text{ m}$ zostawia niemal zerową długość. Szukanie najlepszego możliwego wyniku przy danych ograniczeniach (największego pola, największego przychodu albo najmniejszego kosztu) nazywamy **optymalizacją**. Na tej lekcji nauczysz się wyznaczać taki wynik dokładnie, zamiast zgadywać metodą prób i błędów.
 
-Szukanie najlepszego możliwego wyniku przy danych ograniczeniach (największego pola, największego przychodu, najmniejszego kosztu, najmniejszej sumy kwadratów) nazywamy **optymalizacją**.
+```recap
+title: Zanim zaczniesz – szybkie przypomnienie
+prompt: W zadaniach optymalizacyjnych szukamy największej lub najmniejszej wartości funkcji kwadratowej na wybranym przedziale. Jeśli potrzebujesz odświeżyć wzór na wierzchołek lub monotoniczność paraboli, otwórz wybraną zakładkę.
+tabs:
+  - label: Wierzchołek paraboli
+    text: 'Dla funkcji kwadratowej $f(x) = ax^2 + bx + c$ pierwsza współrzędna wierzchołka wynosi $p = -\frac{b}{2a}$ (lub $p = \frac{x_1 + x_2}{2}$ z miejsc zerowych). Drugą współrzędną obliczysz jako $q = f(p)$.'
+    link: /lekcja/pp2027-lo-2-matematyka-podstawowy/funkcja-kwadratowa-trzy-postacie-paraboli
+    linkLabel: Wróć do trzech postaci funkcji kwadratowej
+  - label: Monotoniczność paraboli
+    text: 'Dla $a < 0$ parabola rośnie do wierzchołka $x = p$, a za nim maleje (w $p$ ma maksimum). Dla $a > 0$ maleje do wierzchołka, a za nim rośnie (w $p$ ma minimum).'
+    link: /lekcja/pp2027-lo-2-matematyka-podstawowy/wlasnosci-funkcji-kwadratowej-z-wykresu-i-wzoru
+    linkLabel: Wróć do własności funkcji kwadratowej
+  - label: Przedziały i część wspólna
+    text: 'Kilka ograniczeń z treści zadania (np. $x > 0$ oraz $60 - 2x \le 20$) łączymy częścią wspólną przedziałów, aby otrzymać dziedzinę praktyczną zadania.'
+    link: /lekcja/pp2027-lo-2-matematyka-podstawowy/dzialania-na-przedzialach
+    linkLabel: Wróć do działań na przedziałach
+```
 
-## Głębokie dlaczego: skąd w optymalizacji ciągle bierze się parabola?
+## Dlaczego w optymalizacji tak często pojawia się parabola?
 
-Dlaczego akurat funkcja kwadratowa jest najprostszym i najskuteczniejszym narzędziem inżyniera oraz ekonomisty? Spójrz pod maskę zjawiska „przeciągania liny” między dwoma czynnikami:
+Funkcja kwadratowa pojawia się naturalnie wszędzie tam, gdzie dwa czynniki działają w przeciwnych kierunkach:
 
-- W **geometrii** pole prostokąta to iloczyn: $\text{szerokość} \times \text{długość}$. Przy ograniczonej długości siatki, gdy jeden wymiar rośnie jak $x$, drugi musi maleć jak $(S - k \cdot x)$. Ich iloczyn to $x(S - kx) = -kx^2 + Sx$ – funkcja kwadratowa z $a = -k < 0$ (ramiona w dół!), więc ma wyraźny **szczyt w wierzchołku**!
-- W **ekonomii** przychód to iloczyn: $\text{cena} \times \text{liczba klientów}$. Gdy podnosisz cenę o $x$ progów, cena rośnie liniowo $(c_0 + k_1 x)$, ale liczba klientów spada liniowo $(n_0 - k_2 x)$ (i odwrotnie: gdy obniżasz cenę o $(c_0 - k_1 x)$, liczba klientów rośnie o $(n_0 + k_2 x)$). W obu przypadkach iloczyn daje ujemny wyraz $-k_1 k_2 x^2$ – znowu $a < 0$, znowu parabola z **maksymalnym przychodem dokładnie w wierzchołku**!
-- W **problemach minimalizacji** (np. najmniejsza suma kwadratów dwóch liczb o stałej sumie) dodajemy kwadraty dwóch wielkości: $x^2 + (S - x)^2 = 2x^2 - 2Sx + S^2$. Tutaj $a = 2 > 0$ (ramiona w górę!), więc parabola ma najniższą dolinę – **minimum w wierzchołku**!
+- W **geometrii** pole prostokąta to iloczyn $\text{szerokość} \times \text{długość}$. Przy stałej długości siatki wzrost jednego boku ($x$) wymusza spadek drugiego ($S - kx$). Ich iloczyn $x(S - kx) = -kx^2 + Sx$ ma ujemny współczynnik $a = -k < 0$, więc ramiona paraboli idą w dół i jej wierzchołek wyznacza największe pole.
+- W **ekonomii** przychód to iloczyn $\text{cena} \times \text{liczba klientów}$. Podwyżka ceny zwiększa pierwszy czynnik jak $(c_0 + k_1 x)$, lecz jednocześnie zmniejsza liczbę klientów jak $(n_0 - k_2 x)$. Iloczyn daje ujemny wyraz $-k_1 k_2 x^2$ (czyli $a < 0$), więc największy przychód wypada w wierzchołku paraboli.
+- W **zadaniach na najmniejszą wartość** (np. najmniejsza suma kwadratów dwóch liczb o stałej sumie) dodajemy dwa kwadraty: $x^2 + (S - x)^2 = 2x^2 - 2Sx + S^2$. Tutaj współczynnik $a = 2 > 0$ kieruje ramiona w górę, więc wierzchołek paraboli wyznacza wartość najmniejszą.
 
 ```callout
 kind: definicja
 title: Model optymalizacyjny z funkcją kwadratową
-text: 'Rozwiązanie zadania optymalizacyjnego polega na zapisaniu szukanej wielkości jako funkcji jednej zmiennej $f(x) = ax^2 + bx + c$, określeniu **dziedziny praktycznej $D$** wynikającej z warunków rzeczywistych zadania oraz znalezieniu największej (gdy $a < 0$) lub najmniejszej (gdy $a > 0$) wartości funkcji $f$ w zbiorze $D$.'
+text: '**Model matematyczny** zadania optymalizacyjnego składa się z trzech elementów: wybranej zmiennej $x$, **funkcji celu** $f(x) = ax^2 + bx + c$ (wzoru opisującego szukaną wielkość) oraz **dziedziny praktycznej $D$** (zbioru wartości $x$ mających sens w realnej sytuacji zadania). Celem jest znalezienie **ekstremum** funkcji $f$ w zbiorze $D$ – czyli jej wartości największej (**maksimum**) lub najmniejszej (**minimum**).'
 ```
 
 ## Pięć żelaznych kroków w każdym zadaniu optymalizacyjnym
@@ -46,13 +62,13 @@ steps:
     text: 'Użyj ograniczenia podanego w zadaniu (np. całkowitej długości siatki lub wpływu podwyżki na liczbę klientów), aby pozbyć się drugiej niewiadomej.'
   - icon: '3'
     title: Wyznacz dziedzinę praktyczną D
-    text: 'Zapisz wszystkie warunki z rzeczywistości: długości muszą być dodatnie ($> 0$), liczba klientów nieujemna ($\ge 0$), wymiary nie mogą przekraczać dostępnego miejsca (np. długości ściany).'
+    text: 'Zapisz wszystkie warunki z rzeczywistości: długości muszą być dodatnie ($> 0$), liczba klientów nieujemna ($\ge 0$), a wymiary nie mogą przekraczać dostępnego miejsca (np. długości ściany).'
   - icon: '4'
     title: Zbuduj funkcję celu f(x) i sprawdź wierzchołek p
-    text: 'Oblicz $p = -\frac{b}{2a}$ i sprawdź dwie rzeczy: czy kierunek ramion daje szukane ekstremum ($a < 0$ dla maksimum, $a > 0$ dla minimum) oraz **czy $p$ należy do dziedziny $D$**! Jeśli $p \notin D$, ekstremum szukasz na krańcu przedziału $D$.'
+    text: 'Oblicz $p = -\frac{b}{2a}$ i sprawdź dwie rzeczy: czy kierunek ramion daje szukane ekstremum ($a < 0$ dla maksimum, $a > 0$ dla minimum) oraz **czy $p$ należy do dziedziny $D$**. Jeśli $p \notin D$, najlepszy wynik leży na krańcu przedziału $D$ najbliższym wierzchołkowi.'
   - icon: '5'
     title: Przeczytaj ponownie pytanie i napisz pełną odpowiedź
-    text: 'Sprawdź, o co dokładnie pytają w zadaniu: o samą zmienną $x$, o wymiary lub nową cenę, czy o wartość największą/najmniejszą $f(p)$? Nie zapomnij o jednostkach!'
+    text: 'Sprawdź, o co dokładnie pyta zadanie: o samą zmienną $x$, o wymiary lub nową cenę, czy o wartość największą lub najmniejszą $f(p)$. Zawsze dopisz jednostki.'
 done: Schemat optymalizacji gotowy!
 ```
 
@@ -159,7 +175,7 @@ steps:
   - label: 'Funkcja pola'
     eq: 'P(x) = x(60 - 2x)'
     op: 'Wymnażamy nawias'
-    why: 'Postać ogólna pokazuje $a = -2$ i $b = 60$. Ujemne $a$ oznacza ramiona w dół – parabola ma szczyt, a nie dołek.'
+    why: 'Postać ogólna pokazuje $a = -2$ i $b = 60$. Ujemne $a$ oznacza ramiona w dół – parabola ma punkt najwyższy, a nie najniższy.'
   - eq: 'P(x) = -2x^2 + 60x'
     op: 'Liczymy pierwszą współrzędną wierzchołka $p = -\frac{b}{2a}$'
     why: 'Parabola z ramionami w dół rośnie aż do wierzchołka, a potem maleje – największa wartość jest właśnie tam.'
@@ -240,7 +256,7 @@ steps:
     op: 'Redukujemy $x^2 + x^2 = 2x^2$ i porządkujemy według potęg $x$'
   - eq: 'S(x) = 2x^2 - 40x + 400'
     op: 'Liczymy $p = -\frac{b}{2a}$'
-    why: '$a = 2 > 0$ – ramiona w górę, parabola ma „dołek”, a jego dno to wierzchołek.'
+    why: '$a = 2 > 0$ oznacza ramiona skierowane w górę, więc wierzchołek paraboli jest jej najniższym punktem.'
   - eq: 'p = -\frac{-40}{2 \cdot 2} = 10'
     op: 'Druga liczba to $20 - 10 = 10$; liczymy $S(10)$'
 final: 'S(10) = 10^2 + 10^2 = 200'
@@ -430,7 +446,7 @@ questions:
 
 ## Podsumowanie
 
-- **Skąd parabola w praktyce:** iloczyn wielkości rosnącej i malejącej liniowo (np. szerokość $\times$ długość albo cena $\times$ liczba klientów) daje parabolę z $a < 0$ i maksimum w wierzchołku; suma kwadratów daje parabolę z $a > 0$ i minimum w wierzchołku.
+- **Skąd parabola w praktyce:** iloczyn wielkości rosnącej i malejącej liniowo (np. szerokość $\times$ długość albo cena $\times$ liczba klientów) daje parabolę z $a < 0$ i maksimum w wierzchołku. Suma kwadratów daje parabolę z $a > 0$ i minimum w wierzchołku.
 - **Pięć kroków bez pudła:** wybór zmiennej $x$ → wyrażenie pozostałych wielkości przez $x$ → wyznaczenie dziedziny praktycznej $D$ → zbudowanie $f(x)$ i wyznaczenie $p$ → pełna odpowiedź na pytanie z treści.
 - **Dziedzina praktyczna jest obowiązkowa:** długości muszą być dodatnie, liczby sztuk nieujemne, a ograniczenia zewnętrzne (np. długość ściany czy limit produkcji) mogą wyciąć wierzchołek z dziedziny.
 - **Gdy $p \notin D$:** wierzchołek jest nieosiągalny, a najlepszy wynik wypada na tym krańcu dziedziny $D$, który leży najbliżej wierzchołka.

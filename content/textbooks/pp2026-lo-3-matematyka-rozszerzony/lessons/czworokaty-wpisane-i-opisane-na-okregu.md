@@ -13,20 +13,21 @@ keywords: [czworokąt wpisany w okrąg, czworokąt opisany na okręgu, kąty prz
 
 ## Dlaczego każdy trójkąt pasuje do obu okręgów, a czworokąt już nie?
 
-Na dowolnym trójkącie zawsze można opisać okrąg (przez trzy niewspółliniowe punkty przechodzi dokładnie jeden okrąg) i w dowolny trójkąt zawsze można wpisać okrąg (trzy dwusieczne kątów zawsze spotykają się w jednym punkcie). Gdy jednak dodamy **czwarty wierzchołek** lub **czwarty bok**, ta swoboda znika.
+W inżynierii, architekturze i projektowaniu CAD często trzeba dopasować element czworokątny do okrągłej oprawy albo umieścić okrągłą uszczelkę wewnątrz czworokątnej ramy. Na dowolnym trójkącie zawsze można opisać okrąg (przez trzy punkty nieleżące na jednej prostej przechodzi dokładnie jeden okrąg). W dowolny trójkąt zawsze da się też wpisać okrąg, ponieważ trzy proste dzielące jego kąty na pół (dwusieczne) spotykają się w jednym punkcie.
 
-Wyobraź sobie dwa proste eksperymenty z codziennymi figurami:
-- Weź **romb** o kątach $60^\circ,\, 120^\circ,\, 60^\circ,\, 120^\circ$. Okrąg przechodzący przez oba wierzchołki rozwarte ($120^\circ$) i jeden wierzchołek ostry ($60^\circ$) jest opisany na trójkącie równobocznym. Czwarty wierzchołek (drugi kąt ostry $60^\circ$) leży wtedy dokładnie dwa razy dalej od środka tego okręgu niż wynosi promień okręgu, więc znajduje się daleko poza okręgiem. Na niekwadratowym rombie **nie da się opisać okręgu**.
-- Weź teraz **prostokąt** o bokach $4\text{ cm}$ i $10\text{ cm}$. Jeśli włożysz do środka koło dotykające górnego i dolnego boku, jego średnica musi wynosić dokładnie $4\text{ cm}$. Takie koło może dotknąć co najwyżej jednego z pionowych boków, a do drugiego zabraknie mu jeszcze $6\text{ cm}$! W niekwadratowy prostokąt **nie da się wpisać okręgu**.
+Gdy jednak dodamy **czwarty wierzchołek** lub **czwarty bok**, ta pełna swoboda znika. Zobacz to na dwóch prostych przykładach z codziennymi figurami:
 
-Powstają więc dwa kluczowe pytania planimetrii: **jaki dokładny warunek muszą spełniać kąty czworokąta, aby wszystkie cztery wierzchołki leżały na jednym okręgu**, oraz **jaki dokładny warunek muszą spełniać długości boków czworokąta, aby wszystkie cztery boki były styczne do jednego okręgu**? Obie odpowiedzi okażą się zaskakująco krótkie, a jednocześnie potężne w zadaniach obliczeniowych i dowodowych.
+- Weź **romb** o kątach $60^\circ,\, 120^\circ,\, 60^\circ,\, 120^\circ$. Okrąg przechodzący przez oba wierzchołki rozwarte ($120^\circ$) i jeden wierzchołek ostry ($60^\circ$) jest opisany na trójkącie równobocznym. Czwarty wierzchołek (drugi kąt ostry $60^\circ$) leży wtedy dokładnie dwa razy dalej od środka niż wynosi promień tego okręgu. Na niekwadratowym rombie **nie da się opisać okręgu**.
+- Weź teraz **prostokąt** o bokach $4\text{ cm}$ i $10\text{ cm}$. Jeśli włożysz do środka koło dotykające górnego i dolnego boku, jego średnica musi wynosić dokładnie $4\text{ cm}$. Takie koło może dotknąć co najwyżej jednego z pionowych boków, a do drugiego zabraknie mu jeszcze $6\text{ cm}$. W niekwadratowy prostokąt **nie da się wpisać okręgu**.
+
+Powstają więc dwa kluczowe pytania geometrii płaskiej (planimetrii). Po pierwsze: jaki warunek muszą spełniać kąty czworokąta, aby wszystkie cztery wierzchołki leżały na jednym okręgu? Po drugie: jaki warunek muszą spełniać długości boków czworokąta, aby wszystkie cztery boki dotykały jednego okręgu? Odpowiedzi na oba pytania otwierają drogę do szybkiego wyznaczania kątów, przekątnych, pól oraz do zwięzłych dowodów geometrycznych.
 
 ```recap
 title: Zanim zaczniesz – przypomnij sobie kąty w okręgu i styczne
 prompt: Wybierz kartę, aby odświeżyć własności okręgu z poziomu podstawowego, z których wynikają oba dzisiejsze twierdzenia.
 tabs:
   - label: Kąty wpisane, środkowe i odcinki stycznych
-    text: 'Kąt wpisany w okrąg jest równy połowie kąta środkowego opartego na tym samym łuku. Ponadto dwa odcinki stycznych poprowadzone do okręgu z jednego punktu leżącego na zewnątrz tego okręgu mają równe długości, a promień poprowadzony do punktu styczności jest prostopadły do stycznej.'
+    text: 'Kąt wpisany ma wierzchołek na okręgu, a kąt środkowy ma wierzchołek w środku okręgu; kąt wpisany jest równy połowie kąta środkowego opartego na tym samym łuku. Ponadto dwa odcinki stycznych poprowadzone z jednego punktu spoza okręgu są równe, a promień do punktu styczności jest prostopadły do stycznej.'
     link: /lekcja/pp2026-lo-1-matematyka-podstawowy/t-iv-4
     linkLabel: Wróć do okręgu i stycznych
   - label: Trygonometria kątów dopełniających się do 180° (suplementarnych)
@@ -43,9 +44,11 @@ tabs:
 
 ## Czworokąt wpisany w okrąg: warunek sumy przeciwległych kątów
 
-Czworokąt wypukły nazywamy **wpisanym w okrąg**, jeśli wszystkie cztery jego wierzchołki $A, B, C, D$ leżą na jednym okręgu (mówimy wtedy także, że okrąg jest opisany na tym czworokącie, a punkty $A, B, C, D$ są **współokręgowe**).
+W całej lekcji zajmujemy się **czworokątami wypukłymi**, czyli takimi, które nie mają „wgniecenia” do środka (każdy ich kąt wewnętrzny jest mniejszy od $180^\circ$). Czworokąt wypukły nazywamy **wpisanym w okrąg**, jeśli wszystkie cztery jego wierzchołki $A, B, C, D$ leżą na jednym okręgu. Mówimy wtedy również, że okrąg jest **opisany na czworokącie**, a punkty $A, B, C, D$ są **współokręgowe** (leżą na wspólnym okręgu).
 
-Przypomnij sobie w obrazie, co dzieje się z kątem wpisanym, gdy jego wierzchołek przechodzi na drugą stronę cięciwy.
+Nie myl tej sytuacji z czworokątem opisanym na okręgu: tutaj okrąg otacza czworokąt z zewnątrz i przechodzi przez jego wierzchołki, a nie leży w środku. Kluczową rolę odegrają **kąty przeciwległe**, czyli kąty przy wierzchołkach leżących naprzeciwko siebie ($A$ i $C$ oraz $B$ i $D$).
+
+Zanim przejdziemy do dowodu, przypomnij sobie dwa pojęcia na okręgu. **Cięciwa** to odcinek łączący dwa punkty okręgu, który dzieli ten okrąg na dwa **łuki** (fragmenty brzegu okręgu). **Kąt wpisany** ma wierzchołek na okręgu, a **kąt środkowy** ma wierzchołek w środku okręgu; zobacz w poniższej scenie, co dzieje się z kątem wpisanym, gdy jego wierzchołek przechodzi na drugą stronę cięciwy.
 
 ```scene
 model: matematyka/kat-wpisany
@@ -117,7 +120,7 @@ final: '\beta + \delta = 360^\circ - (\alpha + \gamma) = 360^\circ - 180^\circ =
 result: 'W każdym czworokącie wypukłym wpisanym w okrąg sumy miar przeciwległych kątów są równe i wynoszą po $180^\circ$. Stąd przydatna własność kąta zewnętrznego: kąt przyległy do kąta $\gamma$ ma miarę $180^\circ - \gamma$, czyli jest dokładnie równy kątowi wewnętrznemu $\alpha$ przy przeciwległym wierzchołku $A$.'
 ```
 
-Co szczególnie cenne w dowodach geometrycznych, to twierdzenie działa **w obie strony**: jeśli w czworokącie wypukłym $ABCD$ zdołasz wykazać, że $\alpha + \gamma = 180^\circ$ (wystarczy jedna para przeciwległych kątów, gdyż suma drugiej pary wynosi wtedy automatycznie $360^\circ - 180^\circ = 180^\circ$), to masz pełną gwarancję, że przez wszystkie cztery wierzchołki $A, B, C, D$ przechodzi jeden okrąg.
+Co szczególnie cenne w dowodach geometrycznych, to twierdzenie działa **w obie strony** – jest **warunkiem koniecznym i dostatecznym**. Warunek konieczny oznacza, że w każdym czworokącie wpisanym w okrąg suma przeciwległych kątów musi wynosić $180^\circ$. Warunek dostateczny oznacza coś odwrotnego: jeśli w czworokącie wypukłym wykażesz równość $\alpha + \gamma = 180^\circ$, masz pełną gwarancję, że przez wszystkie cztery wierzchołki przechodzi jeden okrąg. (Druga para kątów daje wtedy automatycznie $360^\circ - 180^\circ = 180^\circ$.)
 
 ```callout
 kind: definicja
@@ -132,7 +135,7 @@ text: |
   Ponadto w czworokącie wpisanym w okrąg kąty wpisane oparte na tym samym boku (np. $\angle ABD$ i $\angle ACD$, oparte na cięciwie $AD$) są równe.
 ```
 
-Zobacz, jak warunek $\beta + \delta = 180^\circ$ w niesamowity sposób współpracuje z twierdzeniem cosinusów z poprzedniej lekcji! Ponieważ $\delta = 180^\circ - \beta$, zachodzi $\cos\delta = -\cos\beta$. Jeśli poprowadzimy przekątną $AC$, możemy zapisać jej kwadrat na dwa sposoby – w trójkącie $\triangle ABC$ oraz w trójkącie $\triangle ADC$ – i wyznaczyć zarówno kąty czworokąta, jak i długość jego przekątnej!
+Zobacz, jak warunek $\beta + \delta = 180^\circ$ współpracuje z **twierdzeniem cosinusów**, które w dowolnym trójkącie wiąże długości dwóch boków i kąt między nimi z długością trzeciego boku. Ponieważ $\delta = 180^\circ - \beta$, zachodzi $\cos\delta = -\cos\beta$. Poprowadzenie przekątnej $AC$ pozwala zapisać jej kwadrat na dwa sposoby – w trójkącie $\triangle ABC$ i w trójkącie $\triangle ADC$ – i wyznaczyć zarówno kąty czworokąta, jak i długość przekątnej.
 
 ```derivation
 title: 'Przykład 1: Kąty i przekątna czworokąta wpisanego w okrąg'
@@ -174,9 +177,9 @@ result: 'Sprawdzenie w drugim trójkącie $\triangle ADC$: po podstawieniu $\cos
 
 ## Czworokąt opisany na okręgu: warunek równości sum przeciwległych boków
 
-Przejdźmy do drugiej sytuacji. Czworokąt wypukły $ABCD$ nazywamy **opisanym na okręgu** (lub mówimy, że okrąg jest wpisany w czworokąt), jeśli wszystkie cztery boki czworokąta są styczne do tego samego okręgu.
+Przejdźmy do drugiej sytuacji, w której okrąg znajduje się **wewnątrz** czworokąta. **Styczna do okręgu** to prosta mająca z okręgiem dokładnie jeden punkt wspólny, zwany punktem styczności. Czworokąt wypukły $ABCD$ nazywamy **opisanym na okręgu** (a okrąg **wpisanym w czworokąt**), jeśli wszystkie cztery boki czworokąta są styczne do tego samego okręgu.
 
-Przypomnij sobie w obrazie, dlaczego dwa odcinki stycznych poprowadzone z jednego punktu są równe – każdy wierzchołek czworokąta opisanego na okręgu jest właśnie takim punktem.
+Dla każdego punktu spoza okręgu możemy poprowadzić dwie styczne; fragmenty od tego punktu do punktów styczności nazywamy **odcinkami stycznych**. Zobacz w poniższej scenie, dlaczego dwa odcinki stycznych poprowadzone z jednego wierzchołka zawsze mają równe długości.
 
 ```scene
 model: matematyka/kat-wpisany
@@ -293,8 +296,8 @@ Podobnie jak w przypadku warunku kątowego, twierdzenie to działa **w obie stro
 title: Przypomnij sobie pole trapezu i twierdzenie Pitagorasa przed kolejnym przykładem
 prompt: Otwórz zakładkę, jeśli chcesz odświeżyć zależności używane w zadaniach z trapezami opisanymi na okręgu.
 tabs:
-  - label: Pole figury i wysokości z trygonometrią
-    text: 'Pole trapezu o podstawach $a, c$ i wysokości $h$ wynosi $P = \frac{a + c}{2} \cdot h$. Jeśli w trapez wpisano okrąg o promieniu $r$, to promienie poprowadzone do punktów styczności na obu równoległych podstawach są do nich prostopadłe i leżą na jednej prostej, więc wysokość trapezu jest równa dokładnie średnicy okręgu: $h = 2r$.'
+  - label: Pole trapezu i twierdzenie Pitagorasa
+    text: 'Pole trapezu o podstawach $a, c$ i wysokości $h$ wynosi $P = \frac{a + c}{2} \cdot h$, a w trójkącie prostokątnym suma kwadratów przyprostokątnych równa się kwadratowi przeciwprostokątnej (twierdzenie Pitagorasa). W trapezie opisanym na okręgu promienie do punktów styczności na obu podstawach leżą na jednej prostej, więc wysokość trapezu wynosi dokładnie tyle co średnica: $h = 2r$.'
     link: /lekcja/pp2026-lo-3-matematyka-podstawowy/trygonometria-w-obliczeniach-geometrycznych
     linkLabel: Wróć do obliczeń geometrycznych
   - label: Jak to się łączy z dzisiejszym tematem?
@@ -548,7 +551,7 @@ questions:
 ## Podsumowanie
 
 - Na czworokącie wypukłym można **opisać okrąg** wtedy i tylko wtedy, gdy sumy miar jego przeciwległych kątów wynoszą $180^\circ$ ($\alpha + \gamma = \beta + \delta = 180^\circ$).
-- Warunek $\beta + \delta = 180^\circ$ w czworokącie wpisanym w okrąg daje $\cos\delta = -\cos\beta$, co w połączeniu z twierdzeniem cosinusów pozwala wyznaczać kąty i przekątne czworokąta z samych długości boków.
-- W czworokąt wypukły można **wpisać okrąg** wtedy i tylko wtedy, gdy sumy długości jego przeciwległych boków są równe ($a + c = b + d$), co wynika z równości odcinków stycznych poprowadzonych z każdego wierzchołka.
-- Pole czworokąta opisanego na okręgu o promieniu $r$ wynosi $P = p \cdot r$, gdzie połowa obwodu $p$ jest równa sumie jednej pary przeciwległych boków ($p = a + c$).
-- Wśród typowych czworokątów **zawsze wpisany** w okrąg jest prostokąt i trapez równoramienny (każdy trapez wpisany w okrąg musi być równoramienny!), natomiast **zawsze opisany** na okręgu jest romb i deltoid wypukły; oba okręgi posiada każdy kwadrat.
+- W czworokącie wpisanym w okrąg zachodzi $\cos\delta = -\cos\beta$. W połączeniu z twierdzeniem cosinusów pozwala to wyznaczać kąty i przekątne z samych długości boków.
+- W czworokąt wypukły można **wpisać okrąg** wtedy i tylko wtedy, gdy sumy długości jego przeciwległych boków są równe ($a + c = b + d$). Wynika to z równości odcinków stycznych z każdego wierzchołka.
+- Pole czworokąta opisanego na okręgu o promieniu $r$ wynosi $P = p \cdot r$, gdzie połowa obwodu $p$ równa się sumie jednej pary przeciwległych boków ($p = a + c$).
+- **Zawsze wpisane** w okrąg są prostokąt i trapez równoramienny (każdy trapez wpisany w okrąg jest równoramienny). **Zawsze opisane** na okręgu są romb i deltoid wypukły, a kwadrat ma oba okręgi.

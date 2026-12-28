@@ -12,12 +12,34 @@ keywords: [sprawdzian, związki jonowe, dysocjacja, strącanie osadów, równani
 
 ## Instrukcja pracy ze sprawdzianem
 
-Przed Tobą pełny sprawdzian z rozdziału **„Związki jonowe – roztwory, strącanie osadów i stechiometria”**. Cały zestaw odpowiada 45-minutowej pracy klasowej i pozwala zdobyć maksymalnie **36 punktów**.
+Roztwory związków jonowych, reakcje strąceniowe i bilans masowy są codziennym narzędziem w analizie jakości wody, farmacji oraz syntezie laboratoryjnej. Przed Tobą pełny sprawdzian z rozdziału **„Związki jonowe – roztwory, strącanie osadów i stechiometria”**, zaplanowany na **45 minut** (maksymalnie **36 punktów**).
 
-Aby wynik rzetelnie pokazał stan Twojej wiedzy:
+Samodzielne przejście przez test i zadania obliczeniowe pozwoli precyzyjnie ocenić gotowość do kolejnych działów chemii, w których pojawią się metale, reakcje redoks oraz ogniwa. Aby wynik rzetelnie pokazał stan Twojej wiedzy:
 1. Wykonaj bez podglądania notatek **Część I** (dopasowanie i porządkowanie – $6\ \text{pkt}$).
-2. Rozwiąż **w zeszycie** siedem zadań otwartych z **Części II** ($21\ \text{pkt}$), zapisując pełne równania, jednostki i tok obliczeń – dopiero potem odsłoń wzorcowe rozwiązania i uczciwie policz zdobyte punkty.
+2. Rozwiąż **w zeszycie** siedem zadań otwartych z **Części II** ($21\ \text{pkt}$), zapisując pełne równania, jednostki i tok obliczeń – dopiero potem odsłoń wzorcowe rozwiązania i policz punkty.
 3. Na koniec rozwiąż 9-pytaniowy test z **Części III** ($9\ \text{pkt}$) i sprawdź swój poziom w tabeli samooceny.
+
+```recap
+title: 'Zanim zaczniesz – szybkie przypomnienie przed sprawdzianem'
+prompt: 'Jeśli przed sprawdzianem lub po sprawdzeniu wyniku chcesz odświeżyć wybrane zagadnienie, otwórz odpowiednią kartę.'
+tabs:
+  - label: 'Pełna powtórka rozdziału'
+    text: 'Sześć filarów działu w jednym miejscu: dysocjacja dipolowa, tabela rozpuszczalności, hydraty, proporcje masowe, $c_p$ i wydajność $W$.'
+    link: /lekcja/pp2027-lo-1-chemia-podstawowy/powtorka-zwiazki-jonowe-i-stechiometria
+    linkLabel: 'Wróć do powtórki rozdziału'
+  - label: 'Reakcje strąceniowe i barwy osadów'
+    text: 'Krzyżowanie jonów w tabeli rozpuszczalności (R, T, N), barwy jonów i osadów oraz zapis równań jonowych skróconych bez jonów widzów.'
+    link: /lekcja/pp2027-lo-1-chemia-podstawowy/tabela-rozpuszczalnosci-i-stracanie
+    linkLabel: 'Wróć do lekcji o reakcjach strąceniowych'
+  - label: 'Stężenie procentowe i wydajność'
+    text: 'Wzory $c_p = \frac{m_s}{m_r} \cdot 100\%$ ($m_r = m_s + m_{\text{wody}}$) oraz $W = \frac{m_{\text{rzecz}}}{m_{\text{teor}}} \cdot 100\%$ z analizą strat i błędów.'
+    link: /lekcja/pp2027-lo-1-chemia-podstawowy/stezenie-procentowe-i-wydajnosc
+    linkLabel: 'Wróć do lekcji o stężeniu i wydajności'
+  - label: 'Planowanie syntezy i izolacja'
+    text: 'Dobór dekantacji, sączenia z przemywaniem albo odparowania i krystalizacji do wydzielania czystego produktu z mieszaniny poreakcyjnej.'
+    link: /lekcja/pp2027-lo-1-chemia-podstawowy/planowanie-syntezy-i-rozdzial-mieszanin
+    linkLabel: 'Wróć do lekcji o izolacji produktu'
+```
 
 ```callout
 kind: wskazowka

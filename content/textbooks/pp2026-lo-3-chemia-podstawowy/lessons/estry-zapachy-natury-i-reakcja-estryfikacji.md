@@ -13,31 +13,51 @@ keywords: [estry, grupa estrowa, reakcja estryfikacji, hydroliza estru, kataliza
 
 ## Od zjełczałego masła do soczystego ananasa
 
-Wyobraź sobie dwie butelki stojące obok siebie na laboratoryjnym stole. Odkręcasz pierwszą: wewnątrz znajduje się **kwas masłowy** (butanowy, $\text{C}_3\text{H}_7\text{COOH}$). Natychmiast cofasz głowę – pachnie okropnie, jak stare, zjełczałe masło zmieszane z potem. Odkręcasz drugą: **etanol** ($\text{C}_2\text{H}_5\text{OH}$) – ostry, drażniący, dobrze znany z płynu do dezynfekcji.
+Zapach dojrzałej gruszki, świeżego ananasa, owocowych żelków czy bezacetonowego zmywacza do paznokci powstaje dzięki jednej rodzinie związków organicznych – **estrom**. Aby zobaczyć, jak powstają, wyobraź sobie dwie butelki na stole w pracowni chemicznej.
 
-A teraz dzieje się chemiczna magia. Mieszasz obie ciecze w probówce, dodajesz ostrożnie kilka kropli stężonego kwasu siarkowego(VI), łagodnie ogrzewasz przez kilka minut w łaźni wodnej, a potem wlewasz mieszaninę do zlewki z zimną wodą. Nieprzyjemny odór znika bez śladu. Nad powierzchnią wody unosi się słodki, intensywny zapach **dojrzałego ananasa**!
+Pierwsza zawiera **kwas masłowy** (butanowy, $\text{C}_3\text{H}_7\text{COOH}$), który pachnie ostro i nieprzyjemnie – jak zjełczałe masło. W drugiej znajduje się **etanol** ($\text{C}_2\text{H}_5\text{OH}$), znany z ostrej woni płynu do dezynfekcji.
 
-Z dwóch nieprzyjemnie lub ostro pachnących cieczy powstał zupełnie nowy związek – **ester** (w tym słynnym pokazie to maślan etylu, który ma 6 atomów węgla; za chwilę poznasz też całą rodzinę mniejszych estrów o zapachu jabłek, gruszek i rumu). Jak to w ogóle możliwe, że te same atomy węgla, wodoru i tlenu, połączone w nieco inny sposób, całkowicie zmieniają swoje właściwości – z odstraszającego kwasu robią ulubiony aromat owocowy?
+Gdy zmieszasz obie ciecze, dodasz kilka kropli stężonego kwasu siarkowego(VI), łagodnie ogrzejesz probówkę w łaźni wodnej i wlejesz zawartość do zimnej wody, przykry zapach znika. Nad powierzchnią wody unosi się słodki zapach **dojrzałego ananasa**!
 
-## Co tu się tak naprawdę dzieje? Sekret zapachu i lotności
+Powstał nowy związek – **ester** (maślan etylu o $6$ atomach węgla; w tej lekcji poznasz też mniejsze estry o zapachu jabłek, gruszek i rumu). Jak te same atomy węgla, wodoru i tlenu potrafią całkowicie zmienić zapach i właściwości cieczy?
 
-Aby rozwikłać tę zagadkę, nie wystarczy zapamiętać nazwy nowej grupy związków. Trzeba zajrzeć między cząsteczki – i w głąb naszego nosa.
+## Czym jest ester i skąd bierze się jego zapach oraz lotność?
 
-Kiedy kwas karboksylowy ($\text{R}_1-\text{COOH}$) spotyka alkohol ($\text{R}_2-\text{OH}$), z cząsteczki kwasu odrywa się grupa $-\text{OH}$, a z cząsteczki alkoholu atom wodoru $-\text{H}$. Te dwa fragmenty łączą się w cząsteczkę wody ($\text{H}_2\text{O}$), a pozostałe części spinają się ze sobą **grupą estrową** ($-\text{COO}-$).
+```recap
+title: Przypomnienie – grupy funkcyjne, wiązania wodorowe i izomeria
+tabs:
+  - label: Grupy funkcyjne
+    text: |
+      Grupa funkcyjna to stały fragment atomów przyłączony do łańcucha węglowego (np. $-\text{OH}$ w alkoholach, $-\text{COOH}$ w kwasach, $-\text{COO}-$ w estrach). To ona decyduje o właściwościach całej cząsteczki.
+    link: /lekcja/pp2026-lo-2-chemia-podstawowy/grupy-funkcyjne-i-klasy-zwiazkow
+  - label: Wiązania wodorowe i wrzenie
+    text: |
+      Cząsteczki z wiązaniem $\text{O}-\text{H}$ przyciągają się silnymi wiązaniami wodorowymi, więc trudniej parują i mają wysoką temperaturę wrzenia. Bez wiązań wodorowych ciecz staje się znacznie bardziej lotna.
+    link: /lekcja/pp2026-lo-2-chemia-podstawowy/wiazania-wodorowe-i-wlasciwosci-fizyczne
+  - label: Izomeria konstytucyjna
+    text: |
+      Izomery konstytucyjne to różne związki o tym samym wzorze sumarycznym, ale innym ułożeniu atomów w cząsteczce. U estrów zmiana miejsca grupy $-\text{COO}-$ daje zupełnie inny zapach.
+    link: /lekcja/pp2026-lo-2-chemia-podstawowy/izomeria-konstytucyjna
+```
 
-Spójrz, co znika w tej jednej chwili: **znika każde wiązanie $\text{O}-\text{H}$**! A to właśnie wiązanie $\text{O}-\text{H}$ było „klejem”, który trzymał cząsteczki kwasów i alkoholi mocno przy sobie.
+Kiedy cząsteczka kwasu karboksylowego ($\text{R}_1-\text{COOH}$) spotyka cząsteczkę alkoholu ($\text{R}_2-\text{OH}$), z kwasu odłącza się grupa $-\text{OH}$, a z alkoholu atom wodoru $-\text{H}$. Te dwa fragmenty łączą się w cząsteczkę wody ($\text{H}_2\text{O}$). Pozostałe części spinają się ze sobą przez **grupę estrową** ($-\text{COO}-$), tworząc **ester**.
 
-1. **Dlaczego ester paruje znacznie chętniej niż kwas (wysoka lotność)?**
-   W kwasie karboksylowym i w alkoholu atom wodoru jest przyłączony bezpośrednio do silnie elektroujemnego atomu tlenu ($\text{O}^{\delta-}-\text{H}^{\delta+}$). Sąsiednie cząsteczki przyciągają się więc mocnymi **wiązaniami wodorowymi** – jak małe magnesy. Aby taka ciecz mogła wyparować i dolecieć do naszego nosa, trzeba te przyciągania rozerwać.
-   W cząsteczce estru ($\text{R}_1-\text{COO}-\text{R}_2$) **nie ma już ani jednego atomu wodoru związanego z tlenem**. Wszystkie wodory siedzą przy atomach węgla. Cząsteczki estru nie potrafią więc tworzyć wiązań wodorowych między sobą! Trzymają się siebie o wiele słabiej i bardzo chętnie uciekają w powietrze jako pary. Spójrz na zdumiewające liczby:
+Spójrz, co znika w tej reakcji: **znika każde wiązanie $\text{O}-\text{H}$**. Właśnie ten jeden detal tłumaczy dwie uderzające właściwości estrów.
+
+1. **Dlaczego ester ma wysoką lotność (łatwo paruje)?**
+   **Lotność** to łatwość, z jaką ciecz przechodzi w parę. W kwasach karboksylowych i alkoholach polarne wiązania $\text{O}^{\delta-}-\text{H}^{\delta+}$ łączą sąsiednie cząsteczki mocnymi **wiązaniami wodorowymi** (silnymi przyciąganiami między osobnymi cząsteczkami).
+
+   W cząsteczce estru ($\text{R}_1-\text{COO}-\text{R}_2$) żaden atom wodoru nie jest już połączony z tlenem. Cząsteczki estru nie tworzą więc wiązań wodorowych między sobą, słabiej się przyciągają i bardzo łatwo ulatują w powietrze jako pary. Porównaj temperatury wrzenia:
    - **kwas octowy** ($\text{CH}_3\text{COOH}$, masa cząsteczkowa $60\text{ u}$) wrze w **$118^\circ\text{C}$**,
    - **etanol** ($\text{C}_2\text{H}_5\text{OH}$, masa cząsteczkowa $46\text{ u}$) wrze w **$78{,}4^\circ\text{C}$**,
-   - **octan etylu** ($\text{CH}_3\text{COOC}_2\text{H}_5$, masa cząsteczkowa aż **$88\text{ u}$**) wrze już w **$77{,}1^\circ\text{C}$**!
-   Mimo że cząsteczka octanu etylu jest prawie dwukrotnie cięższa od cząsteczki etanolu i wyraźnie cięższa od kwasu octowego, paruje łatwiej niż oba substraty razem wzięte – bo straciła „klej” w postaci wiązań wodorowych!
+   - **octan etylu** ($\text{CH}_3\text{COOC}_2\text{H}_5$, masa aż **$88\text{ u}$**) wrze już w **$77{,}1^\circ\text{C}$**!
+
+   Mimo że cząsteczka octanu etylu jest cięższa od obu substratów, paruje łatwiej niż one – straciła bowiem wiązania wodorowe między swoimi cząsteczkami.
 
 2. **Dlaczego zapach zmienia się ze „zepsutego masła” w „dojrzały owoc”?**
-   W górnej części jamy nosowej znajduje się nabłonek węchowy z setkami rodzajów białkowych **receptorów węchowych**. Działają one jak precyzyjne zamki, które rozpoznają **kształt przestrzenny i rozkład ładunków elektrycznych** przylatującej cząsteczki.
-   Cząsteczka kwasu masłowego ma na końcu silnie polarną, kwaśną główkę $-\text{COOH}$, która pasuje do receptorów alarmujących mózg: „uwaga, zepsuty tłuszcz, nie jedz tego!”. Gdy ta główka zamienia się w obojętny, otoczony z obu stron grupami węglowodorowymi mostek estrowy $-\text{COO}-$, cząsteczka zyskuje zupełnie inną geometrię i przestaje być kwasowa. Nie pasuje już do receptorów ostrzegawczych – zamiast tego wpasowuje się w zupełnie inny zestaw receptorów, które mózg odczytuje jako słodki, owocowy sygnał dojrzałego pokarmu.
+   W górnej części nosa pracują białkowe **receptory węchowe** – wyspecjalizowane czujniki, które rozpoznają dokładny kształt przestrzenny i rozkład ładunków przylatującej cząsteczki.
+
+   Kwas masłowy ma na końcu silnie polarną, kwaśną grupę $-\text{COOH}$, która uruchamia w mózgu sygnał ostrzegawczy przed zepsutym tłuszczem. Po zmianie tej grupy w obojętny mostek estrowy $-\text{COO}-$ cząsteczka zyskuje zupełnie inny kształt i pobudza inne receptory – mózg rozpoznaje je jako słodki, owocowy zapach.
 
 ```text
   Dlaczego ester jest lotniejszy od kwasu i alkoholu?
@@ -63,7 +83,9 @@ text: '**Estry kwasów karboksylowych** to związki organiczne o wzorze ogólnym
 
 ## Reakcja estryfikacji: dlaczego jest odwracalna i po co dodajemy H₂SO₄?
 
-Zobacz na wzorach strukturalnych, które wiązania pękają, a które powstają.
+Przemianę kwasu karboksylowego i alkoholu w ester oraz wodę nazywamy **reakcją estryfikacji**. Jest ona **reakcją odwracalną**: nowo powstała woda potrafi rozbijać cząsteczki estru z powrotem na wyjściowy kwas i alkohol (ten proces odwrotny nazywamy **hydrolizą estru**).
+
+Aby reakcja zachodziła szybko i dawała dużo estru, dodaje się stężony kwas siarkowy(VI) – pełni on funkcję **katalizatora** (substancji przyspieszającej reakcję, lecz niezużywanej w jej trakcie) oraz wiąże powstającą wodę. Zobacz teraz na wzorach strukturalnych, które wiązania pękają, a które powstają.
 
 ```scene
 model: chemia/estryfikacja-kwas-i-alkohol
@@ -134,13 +156,13 @@ parts:
     text: 'Zapis ze strzałką w obie strony, nazwa estru i bilans atomów.'
 ```
 
-Przemianę kwasu karboksylowego i alkoholu w ester oraz wodę nazywamy **reakcją estryfikacji**. Jej ogólny zapis wygląda następująco:
+Ogólny zapis **reakcji estryfikacji** wygląda następująco:
 
 $$
 \text{R}_1-\text{COOH} + \text{R}_2-\text{OH} \xrightleftharpoons[\text{hydroliza}]{\text{H}_2\text{SO}_4\text{ (stęż.)},\ T} \text{R}_1-\text{COO}-\text{R}_2 + \text{H}_2\text{O}
 $$
 
-Przyjrzyj się uważnie, które wiązania pękają, a które powstają. Doświadczenia z użyciem atomów izotopu tlenu $^{18}\text{O}$ pokazały precyzyjnie, że woda tworzy się z grupy $-\text{OH}$ pochodzącej z **kwasu** oraz atomu wodoru $-\text{H}$ z grupy hydroksylowej **alkoholu** (gdy tlen alkoholu „oznaczono” cięższym izotopem $^{18}\text{O}$, cały ten cięższy tlen wbudowywał się w ester, a nie w wodę):
+Które dokładnie atomy tworzą wodę? Sprawdzono to za pomocą cięższego **izotopu** tlenu $^{18}\text{O}$ (odmiany tlenu o większej masie jądra, działającej jak znacznik). Gdy w ten sposób oznaczono tlen alkoholu, trafiał on w całości do estru – dowodzi to, że woda powstaje z grupy $-\text{OH}$ **kwasu** i atomu $-\text{H}$ **alkoholu**:
 
 ```text
       Kwas karboksylowy          Alkohol                Ester            Woda
@@ -154,21 +176,21 @@ Przyjrzyj się uważnie, które wiązania pękają, a które powstają. Doświad
                  H2O
 ```
 
-Dlaczego jednak w równaniu zamiast zwykłej strzałki $\to$ piszemy **strzałkę podwójną $\rightleftharpoons$**? Ponieważ reakcja estryfikacji jest **odwracalna**!
+Dlaczego zamiast zwykłej strzałki $\to$ piszemy **strzałkę podwójną $\rightleftharpoons$**? Ponieważ reakcja estryfikacji biegnie jednocześnie w obie strony (jest **odwracalna**).
 
-Wyobraź sobie ruch na dwukierunkowej drodze. Gdy kwas i alkohol tworzą ester oraz wodę (reakcja w prawo – **estryfikacja**), nowo powstałe cząsteczki wody wcale nie stoją bezczynnie. Zderzają się z cząsteczkami estru, rozrywają wiązanie estrowe i odtwarzają wyjściowy kwas oraz alkohol (reakcja w lewo – **hydroliza estru**). Bez żadnej pomocy reakcja zatrzymuje się mniej więcej w połowie drogi (w stanie równowagi chemicznej) – w naczyniu pływa mieszanina nieprzereagowanych substratów i produktów.
+Gdy kwas i alkohol tworzą ester oraz wodę (**estryfikacja** w prawo), cząsteczki wody zderzają się z estrem i rozkładają go z powrotem na kwas i alkohol (**hydroliza estru** w lewo). Bez dodatkowej pomocy układ zatrzymuje się w **stanie równowagi chemicznej** – obie reakcje biegną wtedy równie szybko, a w naczyniu zostaje mieszanina substratów i produktów.
 
-Właśnie dlatego do mieszaniny dodajemy **stężony kwas siarkowy(VI)** ($\text{H}_2\text{SO}_4\text{ (stęż.)}$) oraz delikatnie ją ogrzewamy (np. w łaźni wodnej, aby lotny alkohol i ester nie odparowały ani nie zapaliły się od płomienia palnika). Stężony $\text{H}_2\text{SO}_4$ wykonuje tu **dwie kluczowe prace jednocześnie**:
+Dlatego do mieszaniny dodajemy **stężony kwas siarkowy(VI)** ($\text{H}_2\text{SO}_4\text{ (stęż.)}$) i delikatnie ją ogrzewamy w łaźni wodnej (aby lotny alkohol i ester nie zapaliły się od płomienia). Stężony $\text{H}_2\text{SO}_4$ wykonuje tu **dwie prace naraz**:
 
-1. **Działa jako katalizator:** jony $\text{H}^+$ z kwasu siarkowego(VI) przyłączają się przejściowo do atomu tlenu w grupie $\text{C}=\text{O}$ kwasu karboksylowego. Wzmacnia to dodatni ładunek cząstkowy na atomie węgla, dzięki czemu cząsteczka alkoholu atakuje go znacznie szybciej. Bez katalizatora reakcja ciągnęłaby się dniami; z nim trwa zaledwie kilka minut.
-2. **Działa jako środek odwadniający (higroskopijny):** stężony kwas siarkowy(VI) niezwykle łapczywie wiąże powstające cząsteczki wody. Kiedy usuwamy wodę ze strefy reakcji, odbieramy „amunicję” reakcji odwrotnej (hydrolizie). Dzięki temu równowaga przesuwa się w prawo i powstaje znacznie więcej pachnącego estru!
+1. **Działa jako katalizator:** jony $\text{H}^+$ z kwasu siarkowego(VI) chwilowo przyłączają się do tlenu w grupie $\text{C}=\text{O}$ kwasu karboksylowego i ułatwiają cząsteczce alkoholu połączenie się z węglem. Bez katalizatora reakcja trwałaby dniami; z nim zajmuje kilka minut.
+2. **Działa jako środek odwadniający (higroskopijny):** stężony kwas siarkowy(VI) chłonie i silnie wiąże powstającą wodę. Gdy ubywa wody, słabnie reakcja odwrotna (hydroliza), więc równowaga przesuwa się w prawo i powstaje znacznie więcej estru.
 
 ## Jak zapisać równanie i nazwać ester? Instrukcja krok po kroku
 
-Nazwa każdego estru składa się dokładnie z **dwóch wyrazów** i działa jak dowód osobisty cząsteczki – od razu zdradza, z jakiego kwasu i jakiego alkoholu ester powstał:
+Nazwa każdego estru składa się dokładnie z **dwóch wyrazów** – od razu zdradza, z jakiego kwasu i jakiego alkoholu ester powstał:
 
 - **Pierwszy wyraz** pochodzi od **kwasu karboksylowego** i ma końcówkę **-an** (np. kwas metanowy/mrówkowy → **metanian / mrówczan**, kwas etanowy/octowy → **etanian / octan**, kwas propanowy → **propanian**, kwas butanowy/masłowy → **butanian / maślan**).
-- **Drugi wyraz** pochodzi od **alkoholu** – to nazwa jego grupy węglowodorowej w dopełniaczu (np. metanol → **metylu**, etanol → **etylu**, propan-1-ol → **propylu**, butan-1-ol → **butylu**).
+- **Drugi wyraz** pochodzi od **alkoholu** – to nazwa jego **grupy alkilowej** (fragmentu węglowodorowego bez grupy $-\text{OH}$) w dopełniaczu, np. metanol → **metylu**, etanol → **etylu**, propan-1-ol → **propylu**, butan-1-ol → **butylu**.
 
 ```callout
 kind: uwaga
@@ -220,12 +242,12 @@ $$
 
 **Przykład 3 (odwrotny): Nazwij ester o wzorze $\text{HCOOC}_2\text{H}_5$ i wskaż substraty, z których powstał.**
 
-1. Rozcinamy wzór w myśli **między obydwoma atomami tlenu** grupy $-\text{COO}-$ (dokładniej: między $\text{C}=\text{O}$ a $-\text{O}-$): lewa część to $\text{HCO}-$ ($1$ atom węgla → kwas mrówkowy/metanowy, $\text{HCOOH}$), prawa część to $-\text{OC}_2\text{H}_5$ ($2$ atomy węgla → etanol, $\text{C}_2\text{H}_5\text{OH}$).
+1. Rozcinamy wzór w myśli **między atomami tlenu** grupy $-\text{COO}-$ (między $\text{C}=\text{O}$ a $-\text{O}-$). Lewa część to $\text{HCO}-$ ($1$ atom węgla → kwas mrówkowy, $\text{HCOOH}$), a prawa to $-\text{OC}_2\text{H}_5$ ($2$ atomy węgla → etanol, $\text{C}_2\text{H}_5\text{OH}$).
 2. Nazwa estru: **metanian etylu (mrówczan etylu)** (razem $1 + 2 = 3$ atomy C).
 
 ## Przegląd estrów do 5 atomów węgla: zapachy i zastosowania
 
-Zestawmy najważniejsze estry zawierające od $2$ do $5$ atomów węgla. Zwróć uwagę na trzy ostatnie wiersze tabeli – każdy z tych trzech związków ma dokładnie **ten sam wzór sumaryczny $\text{C}_5\text{H}_{10}\text{O}_2$**, ale różne ułożenie grupy estrowej w łańcuchu! Są to **izomery konstytucyjne**, a mimo identycznej liczby atomów pachną zupełnie inaczej – jak gruszka, ananas albo jabłko!
+Zestawmy najważniejsze estry zawierające od $2$ do $5$ atomów węgla. Zwróć uwagę na trzy ostatnie wiersze tabeli: każdy z tych związków ma dokładnie **ten sam wzór sumaryczny $\text{C}_5\text{H}_{10}\text{O}_2$**, lecz inne położenie grupy estrowej w łańcuchu. Są to **izomery konstytucyjne**, a mimo identycznej liczby atomów pachną jak różne owoce: gruszka, ananas albo jabłko!
 
 | Nazwa zwyczajowa (i systematyczna) | Wzór półstrukturalny | Liczba atomów C | Substraty | Zapach i najważniejsze zastosowania |
 | :--- | :--- | :---: | :--- | :--- |
@@ -241,8 +263,8 @@ Zestawmy najważniejsze estry zawierające od $2$ do $5$ atomów węgla. Zwróć
 
 Właściwości fizyczne krótkich estrów wynikają wprost z ich budowy:
 - **Gęstość mniejsza od wody:** typowe estry mają gęstość ok. $0{,}88\text{–}0{,}93\text{ g/cm}^3$ (dla octanu etylu $\rho \approx 0{,}90\text{ g/cm}^3$, podczas gdy woda ma $1{,}00\text{ g/cm}^3$).
-- **Słaba rozpuszczalność w wodzie (malejąca ze wzrostem łańcucha):** ponieważ estry nie mają grupy $-\text{OH}$ i zawierają dwa niepolarne fragmenty węglowodorowe, octan etylu rozpuszcza się w wodzie już tylko słabo (ok. 8 g w 100 g wody), a dłuższe estry jeszcze słabiej – nadmiar estru tworzy na jej powierzchni oddzielną, pachnącą, oleistą warstwę. Właśnie dlatego po doświadczeniu wylewa się mieszaninę poreakcyjną do zimnej wody: nieprzereagowany kwas, alkohol i $\text{H}_2\text{SO}_4$ rozpuszczają się w wodzie i toną w głębi zlewki, a lekki ester wypływa na wierzch, uwalniając czysty zapach!
-- **Znakomite rozpuszczalniki organiczne:** lekka polarność grupy $\text{C}=\text{O}$ połączona z niepolarnymi łańcuchami sprawia, że octan etylu znakomicie rozpuszcza żywice, lakiery do paznokci, tłuszcze, kleje, a nawet kofeinę (w przemyśle spożywczym używa się go do wypłukiwania kofeiny z ziaren kawy bezkofeinowej, bo po podgrzaniu łatwo i czysto odparowuje).
+- **Słaba rozpuszczalność w wodzie:** brak grupy $-\text{OH}$ i obecność dwóch niepolarnych łańcuchów sprawiają, że octan etylu rozpuszcza się w wodzie słabo (ok. $8\text{ g}$ w $100\text{ g}$ wody), a dłuższe estry niemal wcale. Po wylaniu mieszaniny poreakcyjnej do zimnej wody kwas, alkohol i $\text{H}_2\text{SO}_4$ rozpuszczają się w wodzie, a lekki ester wypływa na wierzch jako pachnąca warstwa.
+- **Znakomite rozpuszczalniki organiczne:** lekka polarność grupy $\text{C}=\text{O}$ i niepolarne łańcuchy pozwalają octanowi etylu rozpuszczać żywice, lakiery do paznokci, tłuszcze i kleje. Używa się go także do wypłukiwania kofeiny z ziaren kawy bezkofeinowej, bo po podgrzaniu czysto odparowuje.
 
 ```callout
 kind: ciekawostka

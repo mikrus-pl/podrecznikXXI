@@ -20,7 +20,36 @@ Odpowiedź kryje się w jednym z najbardziej genialnych mechanizmów chemii – 
 
 ## Głębokie „dlaczego?”: jak działa polimeryzacja addycyjna?
 
-Zanim przeczytasz wyjaśnienie, zobacz tę reakcję na czterech cząsteczkach etenu.
+```recap
+title: Przypomnienie – alkeny, wiązania podwójne i oddziaływania międzycząsteczkowe
+tabs:
+  - label: Alkeny i wiązanie C=C
+    text: |
+      Alkeny to węglowodory nienasycone zawierające wiązanie podwójne $\text{C}=\text{C}$. Słabsza składowa tego wiązania łatwo otwiera się w reakcjach przyłączania (addycji) oraz polimeryzacji.
+    link: /lekcja/pp2026-lo-2-chemia-podstawowy/alkeny-addycja-i-polimeryzacja
+  - label: Wiązania σ i π
+    text: |
+      W wiązaniu podwójnym jedna para elektronów tworzy mocne wiązanie na osi między atomami ($\sigma$), a druga słabsze, bardziej odsłonięte wiązanie ($\pi$), które otwiera się jako pierwsze.
+    link: /lekcja/pp2026-lo-1-chemia-podstawowy/bloki-s-p-wiazania-sigma-pi-i-alotropia
+  - label: Oddziaływania międzycząsteczkowe
+    text: |
+      Długie niepolarne łańcuchy przyciągają się siłami van der Waalsa. Im dłuższy łańcuch, tym większa powierzchnia styku i tym twardszy, mniej lotny staje się materiał.
+    link: /lekcja/pp2027-lo-2-chemia-podstawowy/wiazania-wodorowe-i-wlasciwosci-fizyczne
+```
+
+Spójrz na cząsteczkę etenu: $\text{CH}_2=\text{CH}_2$. Pomiędzy dwoma atomami węgla leży **wiązanie podwójne** złożone z dwóch wspólnych par elektronowych, ale te dwa wiązania **nie są równe**:
+- pierwsza para tworzy mocne, trwałe wiązanie na linii łączącej jądra obu atomów węgla;
+- **druga para tworzy wiązanie słabsze i bardziej odsłonięte**, które łatwo otworzyć.
+
+Gdy w reaktorze pojawi się odpowiedni bodziec – **katalizator** (substancja przyspieszająca reakcję) lub **inicjator** (cząsteczka uruchamiająca start łańcucha) – w pierwszej cząsteczce słabsze wiązanie otwiera się. Uwolnione elektrony łączą się z sąsiednią cząsteczką etenu, ta otwiera swoje wiązanie i chwyta kolejną.
+
+W ułamku sekundy z małych cząsteczek wyjściowych (**monomerów**) powstaje jeden gigantyczny łańcuch – **polimer**, złożony z tysięcy jednakowych, powtarzających się klocków zwanych **merami**. Zastąpienie słabszej części wiązania $\text{C}=\text{C}$ mocnymi wiązaniami pojedynczymi $-\text{C}-\text{C}-$ obniża energię układu, więc polimer jest bardzo trwały.
+
+W tej reakcji **nie powstaje żaden produkt uboczny**: wszystkie atomy monomerów w całości wchodzą do łańcucha. Dlatego nazywamy ją **polimeryzacją addycyjną** (od łac. *additio* – dodawanie).
+
+A dlaczego z gazu robi się ciało stałe? Cząsteczka polietylenu zawiera nie $2$, lecz nawet $50\,000$ atomów węgla. Tak długie łańcuchy splatają się ze sobą i silnie przyciągają sumą **sił van der Waalsa** (słabych przyciągań działających między stykającymi się niepolarnymi powierzchniami).
+
+Zobacz teraz tę przemianę na czterech cząsteczkach etenu i innych monomerów.
 
 ```scene
 model: chemia/polimeryzacja-addycyjna
@@ -89,12 +118,6 @@ parts:
     text: 'Liczone z rysunku: ile jest osobnych cząsteczek, ile wiązań podwójnych i ile atomów razem.'
 ```
 
-Spójrz na cząsteczkę etenu: $\text{CH}_2=\text{CH}_2$. Pomiędzy dwoma atomami węgla znajduje się **wiązanie podwójne**. Z lekcji o wiązaniach chemicznych wiesz, że dwie kreski to dwie wspólne pary elektronowe, ale **nie są one równe**:
-- pierwsza para tworzy mocne, trwałe wiązanie leżące dokładnie na linii łączącej jądra atomów węgla;
-- **druga para tworzy wiązanie słabsze i bardziej odsłonięte** – elektrony znajdują się nad i pod osią cząsteczki, dlatego łatwo je „ruszyć”.
-
-Wyobraź sobie rząd ludzi stojących obok siebie, z których każda osoba trzyma własne dłonie splecione przed sobą (zamknięte podwójne wiązanie). Gdy pojawia się bodziec (w chemii: **katalizator** albo **inicjator**, często wraz z odpowiednią temperaturą i ciśnieniem), pierwsza osoba rozplata jedną parę rąk – jej „słabsze wiązanie” się otwiera! Wyciąga wolną dłoń do sąsiada, ten robi to samo i chwyta kolejną osobę… W ułamku sekundy jak efekt domina powstaje gigantyczny łańcuch złożony z **dziesiątek tysięcy** połączonych ze sobą ogniw! Dlaczego łańcuch nie rozpada się z powrotem na osobne cząsteczki? Ponieważ zamiana słabszego „dodatkowego” wiązania w wiązaniu podwójnym ($\text{C}=\text{C}$) na dwa mocne wiązania pojedyncze z sąsiadami ($-\text{C}-\text{C}-$) obniża energię układu i czyni polimer znacznie trwalszym.
-
 ```text
   Monomery (osobne czasteczki z wiazaniem podwojnym C=C):
 
@@ -116,10 +139,6 @@ Wyobraź sobie rząd ludzi stojących obok siebie, z których każda osoba trzym
        H   H   H   H   H   H
 ```
 
-Zauważ dwie niesamowite rzeczy:
-1. W tej reakcji **nie powstaje żaden produkt uboczny** – wszystkie atomy z cząsteczek wyjściowych w całości wchodzą w skład łańcucha (stąd nazwa **polimeryzacja addycyjna**, od łac. *additio* – dodawanie).
-2. Dlaczego z gazu robi się ciało stałe? Bo cząsteczka polietylenu nie ma już $2$ atomów węgla, lecz np. $50\,000$! Tak długie łańcuchy plączą się ze sobą jak kilometrowe nitki makaronu i oddziałują gigantyczną sumą sił międzycząsteczkowych van der Waalsa.
-
 ```callout
 kind: definicja
 title: Monomer, mer, polimer i stopień polimeryzacji
@@ -132,9 +151,9 @@ text: |
 
 ## Jak z wzoru polimeru błyskawicznie odzyskać wzór monomeru?
 
-To jedna z najważniejszych praktycznych umiejętności w chemii tworzyw. Jeśli dostaniesz fragment łańcucha polimeru addycyjnego – nawet takiego, którego nazwy jeszcze nie znasz – zawsze możesz cofnąć reakcję w głowie i zapisać jego monomer.
+To jedna z najważniejszych umiejętności w chemii tworzyw. W polimeryzacji addycyjnej nic nie odpada, a wiązanie podwójne $\text{C}=\text{C}$ tylko otwiera się na sąsiednie cząsteczki. Możesz więc cofnąć ten proces w myśli: wycinasz jeden mer i zamykasz jego końce z powrotem w $\text{C}=\text{C}$.
 
-Najpierw zobacz ten algorytm na rysunku.
+Zobacz ten prosty schemat na rysunku.
 
 ```scene
 model: chemia/polimeryzacja-addycyjna
@@ -204,18 +223,22 @@ result: 'Monomerem pleksi (PMMA) jest **metakrylan metylu**. Kontrola czterowart
 
 ## Wielka szóstka polimerów addycyjnych: jak podstawnik zmienia wszystko?
 
-Wszystkie sześć najważniejszych polimerów addycyjnych ma dokładnie ten sam, prosty szkielet: pojedyncze wiązania $-\text{C}-\text{C}-\text{C}-\text{C}-$. Skąd więc biorą się aż tak gigantyczne różnice między miękką folią, twardą rurą, nieprzywierającym teflonem i przezroczystym szkłem akrylowym? **Decydują o tym podstawniki przyczepione z boku łańcucha!**
+Wszystkie sześć najważniejszych polimerów addycyjnych ma dokładnie ten sam szkielet: pojedyncze wiązania $-\text{C}-\text{C}-\text{C}-\text{C}-$. O ogromnych różnicach między miękką folią, twardą rurą, teflonem i szkłem akrylowym decydują **podstawniki** – atomy lub grupy atomów przyłączone z boku łańcucha zamiast atomów wodoru.
 
 ### 1. PE – polietylen
-Powstaje z **etenu** ($\text{CH}_2=\text{CH}_2$), więc wzdłuż łańcucha ma wyłącznie małe atomy wodoru: $[-\text{CH}_2-\text{CH}_2-]_n$. Jest lekki (pływa po wodzie!), odporny na kwasy i zasady, ale ma dwie różne „twarze” zależne od architektury łańcuchów:
+Powstaje z **etenu** ($\text{CH}_2=\text{CH}_2$), więc wzdłuż łańcucha ma wyłącznie małe atomy wodoru: $[-\text{CH}_2-\text{CH}_2-]_n$. Jest lekki (pływa po wodzie!), odporny na kwasy i zasady, ale ma dwie odmiany zależne od kształtu łańcuchów:
 - **HDPE** (polietylen dużej gęstości) – długie, **nierozgałęzione** łańcuchy, które układają się ciasno jak ołówki w pudełku. Jest sztywny, twardy i wytrzymały (nakrętki, kanistry, butelki po chemii gospodarczej, rury wodociągowe).
 - **LDPE** (polietylen małej gęstości) – łańcuchy mają liczne boczne **rozgałęzienia**, więc nie mogą się ciasno upakować. Materiał jest miękki, giętki i łatwo rozciągliwy (folie spożywcze, worki, reklamówki).
 
 ### 2. PP – polipropylen
-Powstaje z **propenu** ($\text{CH}_2=\text{CH}-\text{CH}_3$). Co drugi atom węgla ma boczną grupę metylową ($-\text{CH}_3$). Te drobne „wypustki” utrudniają swobodne ślizganie się i topnienie łańcuchów, dzięki czemu PP ma wyższą temperaturę topnienia (ok. $160\text{–}170^\circ\text{C}$) niż PE (ok. $110\text{–}135^\circ\text{C}$) i jest bardziej sztywny, a jednocześnie niezwykle odporny na wielokrotne zginanie. Stąd z PP robi się **pojemniki do kuchenki mikrofalowej**, **strzykawki** (znoszą sterylizację gorącą parą!), zderzaki samochodowe, liny żeglarskie oraz nakrętki szamponów z „żywym zawiasem” (zginają się tysiące razy bez pękania).
+Powstaje z **propenu** ($\text{CH}_2=\text{CH}-\text{CH}_3$). Co drugi atom węgla ma boczną grupę metylową ($-\text{CH}_3$), która utrudnia ślizganie się łańcuchów i podnosi temperaturę topnienia (ok. $160\text{–}170^\circ\text{C}$ wobec ok. $110\text{–}135^\circ\text{C}$ dla PE).
+
+PP jest sztywniejszy od PE i niezwykle odporny na wielokrotne zginanie. Robi się z niego **pojemniki do mikrofalówki**, **strzykawki** (znoszą sterylizację parą), zderzaki, liny oraz nakrętki szamponów z „żywym zawiasem”.
 
 ### 3. PCW (PVC) – poli(chlorek winylu)
-Powstaje z **chloroetenu** (chlorku winylu, $\text{CH}_2=\text{CHCl}$). Tutaj co drugi węgiel trzyma silnie elektroujemny atom **chloru**. Wiązanie $\text{C}-\text{Cl}$ jest **polarne** ($\text{C}^{\delta+}-\text{Cl}^{\delta-}$), więc sąsiednie łańcuchy przyciągają się jak małe magnesy (oddziaływania dipol–dipol)! Efekt? Czysty PCW jest bardzo twardy i sztywny – idealny na **rury kanalizacyjne**, **ramy okienne** i płyty winylowe. Dopiero po dodaniu substancji zmiękczających (tzw. plastyfikatorów) robi się z niego elastyczne izolacje kabli czy węże ogrodowe. Uwaga na bezpieczeństwo: obecność chloru sprawia, że PCW jest trudnopalny, ale w silnym pożarze wydziela bardzo toksyczny, żrący chlorowodór ($\text{HCl}$).
+Powstaje z **chloroetenu** (chlorku winylu, $\text{CH}_2=\text{CHCl}$). Co drugi atom węgla ma tu silnie elektroujemny atom **chloru**, więc wiązanie $\text{C}-\text{Cl}$ jest **polarne** ($\text{C}^{\delta+}-\text{Cl}^{\delta-}$). Sąsiednie łańcuchy przyciągają się elektrycznie (**oddziaływania dipol–dipol**), przez co czysty PCW jest twardy i sztywny – idealny na **rury kanalizacyjne** i **ramy okienne**.
+
+Po dodaniu **plastyfikatorów** (substancji rozluźniających i zmiękczających tworzywo) powstają z niego elastyczne izolacje kabli i węże ogrodowe. Obecność chloru czyni PCW trudnopalnym, lecz w silnym pożarze uwalnia on toksyczny, żrący chlorowodór ($\text{HCl}$).
 
 ### 4. PTFE – politetrafluoroetylen (teflon)
 Powstaje z **tetrafluoroetenu** ($\text{CF}_2=\text{CF}_2$), w którym wszystkie cztery atomy wodoru zastąpiono atomami **fluoru**: $[-\text{CF}_2-\text{CF}_2-]_n$.
@@ -223,16 +246,20 @@ Powstaje z **tetrafluoroetenu** ($\text{CF}_2=\text{CF}_2$), w którym wszystkie
 ```callout
 kind: ciekawostka
 title: 'Głębokie „dlaczego?”: czemu jajecznica nie przywiera do teflonu?'
-text: 'Wiązanie $\text{C}-\text{F}$ należy do **najsilniejszych wiązań pojedynczych** w chemii organicznej – dzięki temu PTFE jest odporny na niemal wszystkie żrące kwasy i temperatury aż do ok. $260^\circ\text{C}$. Co jednak odpowiada za jego legendarną śliskość? Atomy fluoru szczelnie owijają łańcuch węglowy w symetryczną „zbroję”, a gigantyczna elektroujemność fluoru ($3{,}98$) przytrzymuje elektrony tak ciasno przy jądrach, że chmura elektronowa prawie w ogóle się nie odkształca! W rezultacie powierzchnia teflonu nie tworzy wiązań wodorowych z wodą i generuje znikome siły van der Waalsa z tłuszczami – żadna cząsteczka nie ma się o co „zaczepić”!'
+text: 'Wiązanie $\text{C}-\text{F}$ należy do **najsilniejszych wiązań pojedynczych** w chemii organicznej – dlatego PTFE jest odporny na żrące kwasy i temperatury aż do ok. $260^\circ\text{C}$. Atomy fluoru szczelnie osłaniają łańcuch i bardzo ciasno trzymają swoje elektrony, przez co powierzchnia teflonu nie tworzy wiązań wodorowych z wodą i generuje znikome siły van der Waalsa z tłuszczami.'
 ```
 
-Zastosowania PTFE to nie tylko powłoki patelni, ale także taśmy uszczelniające gwinty w hydraulice, niezwykle śliskie łożyska bez smaru, powłoki aparatury chemicznej (odporne nawet na stężone kwasy) oraz wodoodporne, oddychające membrany w kurtkach górskich (typu Gore-Tex).
+PTFE stosuje się na powłoki patelni oraz taśmy uszczelniające w hydraulice. Powstają z niego także śliskie łożyska bez smaru, odporna aparatura chemiczna i wodoodporne, oddychające membrany w kurtkach górskich (np. Gore-Tex).
 
 ### 5. PS – polistyren
-Powstaje ze **styrenu** (fenyloetenu, $\text{CH}_2=\text{CH}-\text{C}_6\text{H}_5$). Bocznym podstawnikiem jest tu duży, sztywny **pierścień benzenowy**. Takie masywne „tarcze” wzdłuż łańcucha uniemożliwiają mu łatwe zginanie, dlatego lity polistyren jest twardy, przezroczysty, ale dość kruchy (pudełka na płyty, obudowy, jednorazowe kubki, zabawki). Gdy jednak w trakcie produkcji spieni się go gazem (np. pentanem), powstaje **styropian** – materiał złożony w ok. $98\%$ z powietrza uwięzionego w zamkniętych pęcherzykach! Ponieważ nieruchome powietrze świetnie izoluje ciepło i amortyzuje wstrząsy, styropian stał się podstawą ociepleń budynków i opakowań chroniących elektronikę.
+Powstaje ze **styrenu** (fenyloetenu, $\text{CH}_2=\text{CH}-\text{C}_6\text{H}_5$). Bocznym podstawnikiem jest tu duży, sztywny **pierścień benzenowy** ($-\text{C}_6\text{H}_5$ – płaski pierścień sześciu atomów węgla), który utrudnia zginanie łańcucha. Lity polistyren jest twardy, przezroczysty i dość kruchy (pudełka, kubki, obudowy).
+
+Po spienieniu gazem (np. pentanem) powstaje **styropian**, złożony w ok. $98\%$ z nieruchomego powietrza w zamkniętych pęcherzykach. Ponieważ powietrze świetnie izoluje ciepło i amortyzuje wstrząsy, styropian służy do ociepleń budynków i pakowania elektroniki.
 
 ### 6. PMMA – poli(metakrylan metylu) (pleksi, szkło akrylowe)
-Powstaje z **metakrylanu metylu** ($\text{CH}_2=\text{C}(\text{CH}_3)\text{COOCH}_3$). Dwa niesymetryczne, dość duże podstawniki przy tym samym atomie węgla ($-\text{CH}_3$ oraz grupa estrowa $-\text{COOCH}_3$) sprawiają, że łańcuchy nie potrafią ułożyć się w regularne kryształy – polimer pozostaje całkowicie **bezpostaciowy (amorficzny)**. Dzięki temu promienie światła nie rozpraszają się na granicach mikroskopijnych kryształków: PMMA przepuszcza aż ok. **$92\%$ światła widzialnego** (więcej niż zwykłe szkło okienne!), jest przy tym dwukrotnie lżejszy i znacznie bardziej odporny na rozbicie. Wykorzystuje się go na szyby kabin samolotów, reflektory samochodowe, wielkie ściany akwariów oceanicznych, ekrany akustyczne przy autostradach oraz soczewki wewnątrzgałkowe w okulistyce.
+Powstaje z **metakrylanu metylu** ($\text{CH}_2=\text{C}(\text{CH}_3)\text{COOCH}_3$). Dwa niesymetryczne podstawniki przy tym samym węglu ($-\text{CH}_3$ i grupa estrowa $-\text{COOCH}_3$) blokują układanie się łańcuchów w regularne kryształy – polimer pozostaje **amorficzny (bezpostaciowy)**.
+
+Brak kryształków sprawia, że światło nie rozprasza się wewnątrz materiału: PMMA przepuszcza aż ok. **$92\%$ światła** (więcej niż zwykłe szkło), a jest dwukrotnie lżejszy i odporniejszy na stłuczenie. Używa się go na szyby lotnicze, reflektory, ściany wielkich akwariów, ekrany akustyczne i soczewki wewnątrzgałkowe.
 
 ### Zestawienie wielkiej szóstki
 
@@ -357,4 +384,5 @@ questions:
 - **Polimeryzacja addycyjna** polega na łączeniu tysięcy małych cząsteczek z wiązaniem podwójnym (**monomerów**) w długi łańcuch (**polimer**) złożony z powtarzających się **merów** bez powstawania jakiegokolwiek produktu ubocznego.
 - Aby ze wzoru polimeru $[-\text{CH}_2-\text{CHX}-]_n$ odzyskać wzór monomeru, wyodrębniamy mer, usuwamy wiązania zewnętrzne i zamykamy je w wiązanie podwójne $\text{C}=\text{C}$: $\text{CH}_2=\text{CHX}$.
 - Mimo wspólnego szkieletu węglowego $-\text{C}-\text{C}-$, właściwości tworzyw dramatycznie zależą od **podstawników** i upakowania łańcuchów:
-  - **PE** (LDPE miękki / HDPE sztywny), **PP** (wyższa $T_t$, odporny na zginanie), **PCW** (polarne $\text{C}-\text{Cl}$ zwiększają sztywność), **PTFE** (niezwykle mocne wiązania $\text{C}-\text{F}$, minimalne przywieranie), **PS** (sztywne pierścienie benzenowe, baza styropianu), **PMMA** (amorficzne, krystalicznie przezroczyste szkło akrylowe).
+  - **PE** (LDPE miękki, HDPE sztywny), **PP** (wyższa $T_t$, odporny na zginanie) i **PCW** (polarne wiązania $\text{C}-\text{Cl}$ zwiększają sztywność).
+  - **PTFE** (mocne wiązania $\text{C}-\text{F}$, brak przywierania), **PS** (pierścienie benzenowe, baza styropianu) i **PMMA** (amorficzne, przezroczyste szkło akrylowe).

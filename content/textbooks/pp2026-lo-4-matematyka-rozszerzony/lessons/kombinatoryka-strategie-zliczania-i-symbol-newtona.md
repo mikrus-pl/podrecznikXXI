@@ -13,12 +13,14 @@ keywords: [kombinatoryka, strategie zliczania, permutacje, silnia, wariacje bez 
 
 ## Dwa pytania zamiast wkuwania nazw wzorów
 
-Wyobraź sobie pięcioro finalistów szkolnego konkursu programistycznego: Anię, Bartka, Celinę, Dawida i Ewę. Komisja musi podjąć dwie bardzo podobne decyzje, które jednak prowadzą do zupełnie różnych liczb możliwości:
+Zliczanie możliwości bez wypisywania ich po kolei jest podstawą kryptografii (siła haseł), informatyki (testowanie konfiguracji), planowania grafików oraz rachunku prawdopodobieństwa. Na maturze rozszerzonej niemal każde trudniejsze zadanie probabilistyczne zaczyna się od poprawnego policzenia liczby zdarzeń.
 
-1. **Decyzja pierwsza – rozdanie podium (1., 2. i 3. miejsce):** na ile sposobów można przyznać kolejno złoty, srebrny i brązowy medal trojgu spośród pięciorga finalistów?
-   Z reguły mnożenia (metody pudełek) na pierwsze miejsce mamy $5$ kandydatów, na drugie zostają $4$ osoby, a na trzecie $3$ osoby – łącznie $5 \cdot 4 \cdot 3 = 60$ możliwych układów podium. Trójka `(Ania – złoto, Bartek – srebro, Celina – brąz)` to **zupełnie inny wynik** niż `(Celina – złoto, Ania – srebro, Bartek – brąz)`.
-2. **Decyzja druga – wybór trzyosobowej delegacji bez podziału na role:** na ile sposobów można wybrać trzyosobowy zespół spośród tych samych pięciorga finalistów, jeżeli wszyscy członkowie delegacji jadą na obóz na dokładnie takich samych prawach?
-   Tym razem trójki `(Ania, Bartek, Celina)` oraz `(Celina, Ania, Bartek)` oznaczają **tę samą delegację**! Każda wybrana trzyosobowa grupa mogła ustawić się na podium na $3 \cdot 2 \cdot 1 = 6$ różnych sposobów. Zatem w liczbie $60$ każdą delegację policzyliśmy sześciokrotnie – prawdziwa liczba różnych delegacji wynosi $\frac{60}{6} = 10$.
+Zobacz na jednym przykładzie, dlaczego samo wkuwanie nazw wzorów nie działa. Wyobraź sobie pięcioro finalistów szkolnego konkursu programistycznego: Anię, Bartka, Celinę, Dawida i Ewę. Komisja podejmuje dwie podobne decyzje o zupełnie różnych wynikach:
+
+1. **Decyzja pierwsza – rozdanie podium (1., 2. i 3. miejsce):** na ile sposobów można przyznać kolejno złoty, srebrny i brązowy medal trojgu finalistom? Z reguły mnożenia na pierwsze miejsce mamy $5$ kandydatów, na drugie $4$, a na trzecie $3$ – łącznie $5 \cdot 4 \cdot 3 = 60$ układów. Zestaw `(Ania – złoto, Bartek – srebro, Celina – brąz)` to **inny wynik** niż `(Celina – złoto, Ania – srebro, Bartek – brąz)`.
+2. **Decyzja druga – wybór trzyosobowej delegacji bez podziału na role:** na ile sposobów można wybrać trzyosobowy zespół na dokładnie takich samych prawach? Teraz trójki `(Ania, Bartek, Celina)` oraz `(Celina, Ania, Bartek)` oznaczają **tę samą delegację**. Każda wybrana trójka mogła stanąć na podium na $3 \cdot 2 \cdot 1 = 6$ sposobów, więc w liczbie $60$ każdą delegację policzyliśmy sześciokrotnie – różnych delegacji jest $\frac{60}{6} = 10$.
+
+Te dwa schematy mają swoje nazwy, które za chwilę poznasz dokładnie. Wybór z ważną kolejnością (podium) nazywamy **wariacją**, a wybór samego składu bez kolejności (delegacja) to **kombinacja**, zapisywana **symbolem Newtona** $\binom{5}{3}$. Iloczyn kolejnych liczb $3 \cdot 2 \cdot 1$ zapisujemy krótko symbolem **silni** $3!$. Zobacz związek między liczbą podiów ($60$) a liczbą delegacji ($10$) na poniższej scenie.
 
 ```scene
 model: matematyka/trojkat-pascala-i-wybory
@@ -93,24 +95,24 @@ tabs:
 
 Kiedy liczy się porządek elementów (np. ustawienie osób w kolejce, utworzenie hasła, rozdanie różnych funkcji), reguła mnożenia prowadzi do trzech naturalnych schematów:
 
-1. **Permutacje bez powtórzeń (ustawiamy w rzędzie wszystkie $n$ różnych elementów):**
+1. **Permutacje bez powtórzeń (ustawiamy w rzędzie wszystkie $n$ różnych elementów – nikogo nie odrzucamy, tylko zmieniamy kolejność):**
    Na pierwsze miejsce mamy $n$ możliwości, na drugie $n - 1$, na trzecie $n - 2$, aż na ostatnie zostaje $1$ element. Ten iloczyn kolejnych liczb naturalnych od $1$ do $n$ zapisujemy krótko symbolem **silni** $n!$:
 
    $$
    P_n = n! = 1 \cdot 2 \cdot 3 \cdot \ldots \cdot n \qquad (\text{dla } n \ge 1)
    $$
 
-   Na przykład $5! = 1 \cdot 2 \cdot 3 \cdot 4 \cdot 5 = 120$. Dlaczego matematycy przyjmują dodatkowo umowę **$0! = 1$**? Z dwóch powodów: po pierwsze, pusty zbiór $0$ książek można ustawić na półce na dokładnie **jeden** sposób (zostawiając półkę pustą); po drugie, zależność $(n - 1)! = \frac{n!}{n}$ zastosowana dla $n = 1$ daje $0! = \frac{1!}{1} = 1$, dzięki czemu wszystkie wzory z silniami działają bez wyjątków dla $k = 0$ oraz $k = n$.
+   Na przykład $5! = 1 \cdot 2 \cdot 3 \cdot 4 \cdot 5 = 120$. Dlaczego matematycy przyjmują dodatkowo umowę **$0! = 1$**? Po pierwsze, pusty zbiór $0$ książek można ustawić na półce na dokładnie **jeden** sposób (zostawiając półkę pustą). Po drugie, zależność $(n - 1)! = \frac{n!}{n}$ daje dla $n = 1$ równość $0! = \frac{1!}{1} = 1$, dzięki czemu wszystkie wzory z silniami działają bez wyjątków także dla $k = 0$ oraz $k = n$.
 
 2. **Wariacje bez powtórzeń (wybieramy $k$ różnych elementów spośród $n$ i ustawiamy je w kolejności, $1 \le k \le n$):**
-   Wypełniamy $k$ kolejnych pudełek bez powtarzania elementów, tak jak przy podium dla $3$ osób z $5$: $5 \cdot 4 \cdot 3$. Aby zapisać ten iloczyn zwarcie z użyciem silni, domnażamy go przez brakujący „ogon” $(n - k)!$ i jednocześnie dzielimy przez ten sam czynnik $(n - k)!$ (przyjmując $V_n^0 = 1$ dla pustego wyboru, wzór z silniami obejmuje też przypadek brzegowy $k = 0$):
+   Wypełniamy $k$ kolejnych pudełek bez powtarzania elementów, tak jak przy podium dla $3$ osób z $5$: $5 \cdot 4 \cdot 3$. Aby zapisać ten iloczyn zwarcie z użyciem silni, domnażamy go przez brakujący „ogon” $(n - k)!$ i dzielimy przez ten sam czynnik $(n - k)!$. Przyjmując umowę $V_n^0 = 1$, ten wzór obejmuje także pusty wybór $k = 0$:
 
    $$
    V_n^k = n(n - 1)\cdots(n - k + 1) = \frac{n!}{(n - k)!}
    $$
 
-3. **Wariacje z powtórzeniami (wybieramy $k$ elementów spośród $n$ w kolejności, elementy mogą się powtarzać; $k$ może być nawet większe od $n$):**
-   W każdym z $k$ pudełek mamy pełny zestaw $n$ opcji (jak w kodzie PIN lub w $k$-krotnym rzucie kostką):
+3. **Wariacje z powtórzeniami (wybieramy $k$ elementów spośród $n$ w kolejności, gdy każdy element można wybrać wielokrotnie):**
+   Tutaj liczba pozycji $k$ może być nawet większa niż liczba dostępnych znaków $n$. W każdym z $k$ pudełek mamy pełny zestaw $n$ opcji – tak jak w kodzie PIN albo przy $k$-krotnym rzucie kostką:
 
    $$
    \overline{V}_n^k = \underbrace{n \cdot n \cdot \ldots \cdot n}_{k\text{ czynników}} = n^k
@@ -128,7 +130,9 @@ text: |
   | **Nie** ($0 \le k \le n$) | **Nie** | Kombinacja bez powtórzeń | $C_n^k = \binom{n}{k} = \frac{n!}{k!(n - k)!}$ | Delegacja $3$-osobowa z $5$: $\binom{5}{3} = 10$ |
 ```
 
-W zadaniach z ustawianiem w szeregu często pojawiają się ograniczenia sąsiedztwa: „te osoby muszą stać obok siebie” albo „żadne dwie osoby z tej grupy nie mogą stać obok siebie”. Zobacz dwie niezwykle skuteczne strategie: **metodę jednego bloku** oraz **metodę przerw (luk)**.
+W zadaniach z ustawianiem w szeregu często pojawiają się warunki sąsiedztwa: „te osoby muszą stać obok siebie” albo „żadne dwie nie mogą stać obok siebie”. Rozwiązują je dwie proste strategie:
+- **Metoda jednego bloku:** sklejamy osoby wymagające sąsiedztwa w jeden wspólny obiekt, ustawiamy go z resztą grupy, a na końcu mnożymy przez przestawienia wewnątrz bloku.
+- **Metoda przerw (luk):** najpierw ustawiamy elementy bez ograniczeń, a elementy rozdzielane wstawiamy po jednym w przerwy między nimi i na końcach szeregu.
 
 ```derivation
 title: 'Przykład 1: Strategia bloku i strategia przerw'
@@ -159,7 +163,7 @@ result: 'Wszystkie trzy dziewczęta stoją obok siebie w $720$ ustawieniach, a �
 
 ## Gdy kolejność nie ma znaczenia: kombinacje i symbol Newtona
 
-Wróćmy teraz do wyboru podzbioru bez uwzględniania kolejności. Liczbę wszystkich $k$-elementowych podzbiorów wybranego zbioru $n$-elementowego oznaczamy **symbolem Newtona** $\binom{n}{k}$ (czytamy: „$n$ po $k$”). Zobacz formalne wyprowadzenie jego wzoru z tej samej idei dzielenia przez zbędne przestawienia, którą odkryliśmy na początku lekcji.
+Wróćmy do wyboru podzbioru bez uwzględniania kolejności, czyli **kombinacji bez powtórzeń**. Liczbę wszystkich $k$-elementowych podzbiorów zbioru $n$-elementowego oznaczamy **symbolem Newtona** $\binom{n}{k}$ (czytamy: „$n$ po $k$”). Nazwa upamiętnia Isaaca Newtona, który wykorzystywał te liczby w rozwinięciu potęgi dwumianu $(a + b)^n$. Zobacz wyprowadzenie jego wzoru z pomysłu dzielenia przez zbędne przestawienia.
 
 ```derivation
 title: 'Przykład 2: Wzór na symbol Newtona i szybkie skracanie'
@@ -190,6 +194,30 @@ parts:
       - eq: '\binom{10}{3} = 10 \cdot 3 \cdot 4'
     final: '\binom{10}{3} = 120'
 ```
+
+Symbol Newtona ma dwie niezwykle użyteczne własności – obie wynikają z prostego liczenia, bez żadnej algebry:
+
+1. **Symetria symbolu Newtona:**
+
+   $$
+   \binom{n}{k} = \binom{n}{n - k}
+   $$
+
+   Dlaczego wybór $7$ osób z $10$-osobowej grupy jest tak samo liczny jak wybór $3$ osób ($\binom{10}{7} = \binom{10}{3} = 120$)? Ponieważ wskazanie $7$ osób, które **jadą** na wycieczkę, jednoznacznie wyznacza $3$ osoby, które **zostają**. Wartości brzegowe wynoszą zawsze $\binom{n}{0} = 1$, $\binom{n}{n} = 1$ (dla $n \ge 0$) oraz $\binom{n}{1} = n$ (dla $n \ge 1$).
+
+2. **Tożsamość Pascala:**
+
+   $$
+   \binom{n}{k} = \binom{n - 1}{k - 1} + \binom{n - 1}{k} \qquad \text{dla } 1 \le k \le n - 1
+   $$
+
+   Wyróżnij w $n$-osobowej klasie jedną osobę – na przykład Anię. Każdy $k$-osobowy zespół należy do jednego z dwóch **rozłącznych przypadków** (nie mogą zajść jednocześnie):
+   - **Ania jest w zespole:** dobieramy $k - 1$ osób z pozostałych $n - 1$ na $\binom{n - 1}{k - 1}$ sposobów.
+   - **Ani nie ma w zespole:** wybieramy wszystkie $k$ osób z pozostałych $n - 1$ na $\binom{n - 1}{k}$ sposobów.
+
+   Reguła dodawania daje wprost sumę po prawej stronie.
+
+Z tej reguły powstaje **trójkąt Pascala** (nazwany od XVII-wiecznego francuskiego matematyka Blaise'a Pascala). Jest to tablica liczb ułożonych w wierszach: na brzegach stoją jedynki, a każda liczba w środku jest sumą dwóch liczb bezpośrednio nad nią. Sprawdź symetrię i tożsamość Pascala na interaktywnym trójkącie poniżej.
 
 ```scene
 model: matematyka/trojkat-pascala-i-wybory
@@ -248,23 +276,7 @@ parts:
     text: 'Pokazuje kolejną z $\binom{n}{k}$ dróg.'
 ```
 
-Symbol Newtona ma dwie niezwykłe własności, które nie wymagają żadnej magii algebraicznej – każda z nich ma prostą historię kombinatoryczną:
-
-1. **Symetria symbolu Newtona:**
-
-   $$
-   \binom{n}{k} = \binom{n}{n - k}
-   $$
-
-   Dlaczego wybór $7$ osób z $10$-osobowej grupy jest dokładnie tak samo liczny jak wybór $3$ osób ($\binom{10}{7} = \binom{10}{3} = 120$)? Ponieważ każda decyzja o wskazaniu $7$ osób, które **jadą** na wycieczkę, automatycznie wyznacza dokładnie $3$ osoby, które **zostają** w szkole! Wartości brzegowe wynoszą zawsze $\binom{n}{0} = 1$, $\binom{n}{n} = 1$ (dla $n \ge 0$) oraz $\binom{n}{1} = n$ (dla $n \ge 1$).
-
-2. **Tożsamość Pascala (z której powstaje trójkąt Pascala):**
-
-   $$
-   \binom{n}{k} = \binom{n - 1}{k - 1} + \binom{n - 1}{k} \qquad \text{dla } 1 \le k \le n - 1
-   $$
-
-   Skąd bierze się ta suma? Wyróżnij w $n$-osobowej klasie jedną konkretną osobę – na przykład Anię. Każdy $k$-osobowy zespół należy do dokładnie jednego z dwóch rozłącznych przypadków: albo **Ania jest w zespole** (wtedy dobieramy brakujących $k - 1$ osób z pozostałych $n - 1$, czyli $\binom{n - 1}{k - 1}$ sposobów), albo **Ani nie ma w zespole** (wtedy wybieramy wszystkie $k$ osób z pozostałych $n - 1$, czyli $\binom{n - 1}{k}$ sposobów). Reguła dodawania daje dokładnie prawą stronę równości!
+Przy warunkach typu „co najmniej jeden” zamiast żmudnego zliczania wielu wariantów często pomaga **metoda dopełnienia** – liczymy wszystkie możliwe układy i odejmujemy te, które nie spełniają warunku. Zobacz poniżej, przed jakim pułapkowym błędem chroni ta strategia.
 
 ```callout
 kind: uwaga
@@ -273,7 +285,7 @@ text: |
   **Zadanie:** Spośród $5$ kobiet i $6$ mężczyzn wybieramy $4$-osobową komisję (bez ról), w której musi być **co najmniej jedna kobieta**.
 
   - **Błędne rozumowanie:** „Najpierw wybiorę jedną kobietę na $\binom{5}{1} = 5$ sposobów, a potem dobiorę dowolne $3$ osoby z pozostałych $10$ osób na $\binom{10}{3} = 120$ sposobów, co daje $5 \cdot 120 = 600$ komisji.”
-  - **Dlaczego wynik $600$ jest ewidentnie błędny?** Wszystkich $4$-osobowych komisji z $11$ osób jest zaledwie $\binom{11}{4} = 330$ – wynik $600$ jest niemal dwa razy większy niż cała przestrzeń możliwości! Powód błędu: każdą komisję mającą np. dwie kobiety (Anię i Basię) policzono **podwójnie** – raz, gdy Ania była „tą wybraną na starcie”, a Basia trafiła z puli $10$ pozostałych, i drugi raz z zamienionymi rolami (a komisje z trzema lub czterema kobietami policzono odpowiednio trzy- i czterokrotnie)!
+  - **Dlaczego wynik $600$ jest ewidentnie błędny?** Wszystkich $4$-osobowych komisji z $11$ osób jest zaledwie $\binom{11}{4} = 330$ – wynik $600$ przekracza całą przestrzeń możliwości! Każdą komisję z dwiema kobietami (np. Anią i Basią) policzono podwójnie: raz z Anią wybraną na starcie, a drugi raz z Basią. Komisje z trzema lub czterema kobietami policzono odpowiednio trzy- i czterokrotnie.
   - **Poprawne strategie (obie dają wynik $315$):**
     1. **Metoda dopełnienia:** wszystkie komisje minus komisje złożone z samych mężczyzn: $\binom{11}{4} - \binom{6}{4} = 330 - 15 = 315$.
     2. **Podział na rozłączne przypadki** według dokładnej liczby kobiet ($1, 2, 3$ lub $4$): $\binom{5}{1}\binom{6}{3} + \binom{5}{2}\binom{6}{2} + \binom{5}{3}\binom{6}{1} + \binom{5}{4}\binom{6}{0} = 100 + 150 + 60 + 5 = 315$.
@@ -496,4 +508,4 @@ questions:
 - **Związek między wariacjami a kombinacjami:** wariacje bez powtórzeń $V_n^k = \frac{n!}{(n - k)!}$ liczą wybory uporządkowane, a kombinacje $\binom{n}{k} = \frac{n!}{k!(n - k)!}$ powstają przez podzielenie wariacji przez $k!$, czyli usunięcie wszystkich przestawień tej samej grupy.
 - **Własności symbolu Newtona:** symetria $\binom{n}{k} = \binom{n}{n - k}$ (dla $0 \le k \le n$) drastycznie skraca rachunki, wartości brzegowe to $\binom{n}{0} = \binom{n}{n} = 1$ (bo $0! = 1$), a tożsamość Pascala $\binom{n}{k} = \binom{n - 1}{k - 1} + \binom{n - 1}{k}$ (dla $1 \le k \le n - 1$) rozbija wybór podzbioru względem jednego wyróżnionego elementu.
 - **Metody dla zadań z ograniczeniami:** używaj **metody bloku** (gdy elementy muszą stać razem), **metody przerw** (gdy żadne dwa wybrane elementy nie mogą sąsiadować) oraz **metody dopełnienia** lub **rozłącznych przypadków** przy zwrocie „co najmniej jeden”.
-- **Zawsze pilnuj nadliczbowego zliczania:** nigdy nie mieszaj w jednym iloczynie wyboru „pierwszego przedstawiciela grupy” z dobieraniem z reszty tej samej grupy bez ról – sprawdzaj też, czy Twój wynik nie przekracza liczby wszystkich możliwych wyborów bez ograniczeń.
+- **Zawsze pilnuj nadliczbowego zliczania:** nigdy nie mieszaj w jednym iloczynie wyboru „pierwszego przedstawiciela grupy” z dobieraniem z reszty tej samej grupy bez ról. Kontroluj też, czy wynik nie przekracza liczby wszystkich wyborów bez ograniczeń.

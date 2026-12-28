@@ -20,7 +20,28 @@ Spójrz na trzy obrazy, które każdego dnia przewijają się przez reklamy, fil
 
 Wokół używek narosło mnóstwo haseł marketingowych i obiegowych mitów. Zamiast moralizować albo straszyć ogólnikami, podejdźmy do sprawy jak chemicy i neurobiolodzy: **sprawdźmy, co konkretna cząsteczka robi w ludzkim mózgu i wątrobie**.
 
+```recap
+title: Przypomnienie – alkohole, grupy funkcyjne i działanie leków
+tabs:
+  - label: Etanol i utlenianie w wątrobie
+    text: |
+      Etanol ($\text{C}_2\text{H}_5\text{OH}$) jest w wątrobie utleniany przez enzymy. Toksyczność alkoholi wynika nie tylko z samej cząsteczki, lecz przede wszystkim z jej produktów przemian (metabolitów).
+    link: /lekcja/pp2026-lo-3-chemia-podstawowy/alkohole-w-zyciu-i-toksycznosc
+  - label: Kształt cząsteczki i receptory
+    text: |
+      Grupy funkcyjne i kształt przestrzenny związku organicznego decydują o tym, do jakiego białka lub receptora cząsteczka potrafi się przyłączyć.
+    link: /lekcja/pp2026-lo-2-chemia-podstawowy/rozpoznawanie-grup-w-lekach-i-naturze
+  - label: Dawka, metabolity i interakcje
+    text: |
+      Dla skutków w organizmie kluczowa jest dawka substancji czynnej, sposób jej rozkładu w wątrobie oraz możliwe interakcje z lekami (np. paracetamolem).
+    link: /lekcja/pp2026-lo-3-chemia-podstawowy/leki-i-czytanie-ulotek
+```
+
 ### Jak cząsteczki sterują mózgiem? Zasada „zamka i klucza”
+
+Komórki nerwowe (neurony) komunikują się ze sobą w miejscach styku zwanych **synapsami** za pomocą chemicznych posłańców – **neuroprzekaźników** (takich jak adenozyna, acetylocholina, dopamina, GABA czy glutaminian). Każdy neuroprzekaźnik ma ścisły kształt przestrzenny i działa jak **klucz**, który pasuje do białkowego **zamka – receptora** na błonie kolejnego neuronu.
+
+**Substancje psychoaktywne** (związki chemiczne zmieniające pracę mózgu, nastrój, uwagę lub zachowanie) ingerują w ten system na trzy sposoby: **blokują zamek**, **udają naturalny klucz** albo **rozregulowują czułość zamków** hamujących i pobudzających. Zobacz najpierw na modelu, jak działa zwykła synapsa bez żadnych używek.
 
 ```scene
 model: biologia/synapsa
@@ -66,10 +87,6 @@ parts:
     text: 'Odbiera sygnał, gdy receptory są zajęte.'
 ```
 
-Komórki nerwowe (neurony) komunikują się ze sobą w miejscach zwanych **synapsami** za pomocą cząsteczek chemicznych – **neuroprzekaźników** (takich jak adenozyna, acetylocholina, dopamina, GABA czy glutaminian). Każdy neuroprzekaźnik ma ściśle określony kształt przestrzenny i działa jak **klucz**, który pasuje do odpowiedniego białkowego **zamka – receptora** na błonie kolejnego neuronu.
-
-**Substancje psychoaktywne** zawarte w używkach potrafią ingerować w ten system na trzy sposoby: mogą **zablokować zamek** (nie wpuszczając prawdziwego klucza), **udawać naturalny klucz** i uruchamiać receptor zbyt mocno albo **rozregulować czułość zamków** hamujących i pobudzających.
-
 ## 1. Kofeina – zatyczka na kontrolkę zmęczenia
 
 ### Głębokie „dlaczego?”: kofeina nie dodaje ani odrobiny energii!
@@ -94,7 +111,8 @@ A teraz popatrz na kofeinę: jej szkielet cząsteczkowy ma kształt uderzająco 
 
 Jakie są tego konsekwencje?
 - **Pożyczona czujność i „zjazd kofeinowy”:** Gdy kofeina zatyka receptory, adenozyna nie znika – dalej się produkuje i czeka w kolejce. Kiedy enzymy wątrobowe w końcu rozłożą kofeinę, cała skumulowana adenozyna naraz zalewa odblokowane receptory. Zamiast trwałej energii pojawia się nagłe, ciężkie zmęczenie.
-- **Czas półtrwania $5$–$6\text{ h}$ – dlaczego popołudniowa kawa psuje sen głęboki?** Czas półtrwania ($t_{1/2}$) to czas, po którym organizm usuwa dopiero **połowę** przyjętej dawki. Jeśli przyjmiemy $t_{1/2} = 5{,}5\text{ h}$ (typowo w granicach $5$–$6\text{ h}$) i o godzinie 17:00 wypijesz dużą puszkę napoju energetycznego ($500\text{ ml}$ o zawartości $32\text{ mg}/100\text{ ml}$, czyli $160\text{ mg}$ kofeiny), to o 22:30 we krwi nadal krąży **$80\text{ mg}$ kofeiny** – równowartość mocnego espresso! Nawet jeśli uda Ci się zasnąć, kofeina spłyca fazę **snu głębokiego**, w której mózg utrwala pamięć i usuwa zbędne metabolity. Rano budzisz się bez poczucia regeneracji i sięgasz po kolejną dawkę – wpadasz w błędne koło.
+- **Czas półtrwania $5$–$6\text{ h}$ – dlaczego popołudniowa kawa psuje sen?** Czas półtrwania ($t_{1/2}$) to czas, po którym organizm usuwa połowę przyjętej dawki. Przy $t_{1/2} = 5{,}5\text{ h}$ duża puszka napoju energetycznego ($160\text{ mg}$ kofeiny) wypita o 17:00 zostawia o 22:30 aż **$80\text{ mg}$ kofeiny** we krwi (równowartość mocnego espresso).
+- **Spłycenie snu głębokiego:** Nawet jeśli zaśniesz, krążąca kofeina skraca fazę snu głębokiego, w której mózg utrwala pamięć. Rano budzisz się bez pełnej regeneracji i znów sięgasz po kofeinę.
 
 ```callout
 kind: wskazowka
@@ -106,13 +124,13 @@ text: 'Europejski Urząd ds. Bezpieczeństwa Żywności (EFSA) wskazuje, że u m
 
 ### Głębokie „dlaczego?”: jak działa nikotyna w 7 sekund?
 
-Podczas zaciągania się dymem lub aerozolem **nikotyna ($\text{C}_{10}\text{H}_{14}\text{N}_2$)** wchłania się przez pęcherzyki płucne do krwi i dociera do mózgu w zaledwie **7–10 sekund** – szybciej niż po zastrzyku dożylnym (bo krew z płuc płynie żyłą płucną prosto do lewej części serca i stamtąd tętnicami bezpośrednio do mózgu, omijając krążenie żylne i wątrobę!). Tam działa jak podrobiony klucz: naśladuje naturalny neuroprzekaźnik **acetylocholinę** i pobudza tzw. nikotynowe receptory cholinergiczne.
+Podczas zaciągania się dymem lub aerozolem **nikotyna ($\text{C}_{10}\text{H}_{14}\text{N}_2$)** wchłania się przez pęcherzyki płucne do krwi i dociera do mózgu już w **7–10 sekund**. Dzieje się tak dlatego, że krew z płuc płynie prosto do lewej części serca i stamtąd bezpośrednio tętnicami do mózgu, omijając wątrobę. W mózgu nikotyna działa jak podrobiony klucz: naśladuje naturalny neuroprzekaźnik **acetylocholinę** i pobudza receptory cholinergiczne.
 
 To pobudzenie uruchamia lawinę w dwóch układach naraz:
-1. **Układ nagrody w mózgu:** gwałtowny wyrzut **dopaminy** daje krótkotrwałe uczucie ulgi, skupienia lub „kopa”. Ponieważ skok jest błyskawiczny i krótki, mózg uczy się błyskawicznie kojarzyć czynność z nagrodą – dlatego nikotyna należy do **najsilniej uzależniających substancji znanych nauce**. Z czasem neurony dostosowują się do jej obecności: rozwija się **tolerancja** (do tego samego efektu potrzeba coraz więcej nikotyny), a po 30–60 minutach od ostatniej dawki pojawia się **głód nikotynowy** – niepokój, rozdrażnienie i spadek koncentracji. Kolejna dawka nie poprawia już sprawności ponad normę – tylko chwilowo likwiduje głód, który sama wywołała!
-2. **Układ krążenia:** nikotyna stymuluje wydzielanie **adrenaliny**, co przyspiesza bicie serca, podnosi ciśnienie tętnicze i **zwęża naczynia krwionośne** (niedotlenienie tkanek, przyspieszone uszkodzenie śródbłonka naczyń).
+1. **Układ nagrody w mózgu:** gwałtowny wyrzut **dopaminy** (neuroprzekaźnika wzmacniającego nawyki i poczucie nagrody) daje krótkotrwałą ulgę. Ponieważ skok jest błyskawiczny, szybko rozwija się **uzależnienie** (utrata kontroli nad sięganiem po substancję) oraz **tolerancja** – organizm przyzwyczaja się do nikotyny i do podobnego efektu potrzebuje coraz większej dawki. Po 30–60 minutach pojawia się **głód nikotynowy** (niepokój, rozdrażnienie, spadek skupienia), który kolejna dawka tylko chwilowo ucisza.
+2. **Układ krążenia:** nikotyna pobudza wydzielanie **adrenaliny**, co przyspiesza bicie serca, podnosi ciśnienie tętnicze i **zwęża naczynia krwionośne** (niedotlenienie tkanek, przyspieszone uszkodzenie ścian naczyń).
 
-Szczególnie wrażliwy jest **rozwijający się mózg młodych ludzi** (kora przedczołowa dojrzewa mniej więcej do 25. roku życia): regularna ekspozycja na nikotynę utrwala niekorzystne połączenia nerwowe odpowiedzialne za kontrolę impulsów, koncentrację i większą podatność na uzależnienia w przyszłości.
+Szczególnie wrażliwy jest **rozwijający się mózg młodych ludzi** (**kora przedczołowa** – obszar odpowiedzialny za planowanie i kontrolę impulsów – dojrzewa mniej więcej do 25. roku życia). Regularny kontakt z nikotyną utrwala niekorzystne połączenia nerwowe i zwiększa podatność na uzależnienia w dorosłości.
 
 ### Papierosy, e-papierosy i saszetki nikotynowe – twarde porównanie faktów
 
@@ -134,22 +152,26 @@ Wniosek naukowy jest jednoznaczny: **mniejsza liczba substancji smolistych nie c
 - **wzmacnia układ GABA** (główny neuroprzekaźnik hamujący, czyli „pedał hamulca” mózgu),
 - **tłumi układ glutaminianowy** (główny neuroprzekaźnik pobudzający, czyli „pedał gazu”).
 
-Dlaczego więc po małej dawce alkoholu człowiek często czuje się odważniejszy i bardziej rozmowny? Bo kora przedczołowa – obszar odpowiedzialny za samokontrolę, ocenę konsekwencji i hamulce społeczne – zostaje **przyhamowana jako pierwsza**! Złudne poczucie rozluźnienia jest w rzeczywistości pierwszym objawem wyłączania kontroli, a nie pobudzenia. W miarę wzrostu stężenia etanolu we krwi spada czas reakcji, pogarsza się równowaga (hamowanie móżdżku), pojawia się bełkotliwa mowa, zaniki pamięci („urwany film” przez blokadę zapisu wspomnień w hipokampie), a w bardzo wysokim stężeniu dochodzi do śmiertelnego porażenia ośrodka oddechowego.
+Dlaczego więc po małej dawce alkoholu człowiek często czuje się odważniejszy i bardziej rozmowny? Ponieważ **kora przedczołowa** (obszar odpowiadający za samokontrolę i ocenę konsekwencji) zostaje **przyhamowana jako pierwsza**. Złudne poczucie rozluźnienia to początek wyłączania kontroli, a nie pobudzenie.
+
+W miarę wzrostu stężenia etanolu we krwi wydłuża się czas reakcji, pogarsza równowaga i pojawia bełkotliwa mowa. Zablokowanie zapisu wspomnień w hipokampie wywołuje zaniki pamięci („urwany film”), a bardzo wysokie stężenie grozi śmiertelnym porażeniem ośrodka oddechowego.
 
 ### Co dzieje się z etanolem w wątrobie? Pułapka aldehydu octowego
 
-Wątroba traktuje etanol jak truciznę, którą trzeba jak najszybciej unieszkodliwić. Robi to w dwóch etapach enzymatycznego utleniania (w obu etapach komórki zużywają koenzym utleniający $\text{NAD}^+$):
+Wątroba traktuje etanol jak truciznę i rozkłada go w dwóch etapach **utleniania** prowadzonego przez białkowe **enzymy** (w obu etapach komórki zużywają pomocniczą cząsteczkę utleniającą $\text{NAD}^+$):
 
 $$
 \text{CH}_3\text{CH}_2\text{OH} \xrightarrow{\text{ADH}} \text{CH}_3\text{CHO} \xrightarrow{\text{ALDH}} \text{CH}_3\text{COOH}
 $$
 
 1. Enzym **dehydrogenaza alkoholowa (ADH)** utlenia etanol do **aldehydu octowego (etanalu, $\text{CH}_3\text{CHO}$)**.
-2. Enzym **dehydrogenaza aldehydowa (ALDH)** utlenia aldehyd octowy do **kwasu octowego ($\text{CH}_3\text{COOH}$)**, który komórki dalej spalają do $\text{CO}_2$ i $\text{H}_2\text{O}$.
+2. Enzym **dehydrogenaza aldehydowa (ALDH)** utlenia aldehyd octowy do **kwasu octowego ($\text{CH}_3\text{COOH}$)**, który komórki spalają dalej do $\text{CO}_2$ i $\text{H}_2\text{O}$.
 
-I tu kryje się chemiczne sedno szkodliwości alkoholu: **produkt pośredni – aldehyd octowy – jest znacznie bardziej toksyczny niż sam etanol!** Jako bardzo reaktywny aldehyd wiąże się bezpośrednio z białkami i uszkadza nić DNA, wywołując mutacje (dlatego Międzynarodowa Agencja Badań nad Rakiem IARC zalicza etanol do **grupy 1 czynników rakotwórczych** – udowodniony związek m.in. z nowotworami jamy ustnej, przełyku, wątroby, jelita grubego i piersi!). Co więcej, masowe zużycie $\text{NAD}^+$ podczas rozkładu alkoholu zaburza spalanie tłuszczów w wątrobie (prowadząc do jej stłuszczenia), a nagromadzenie aldehydu octowego (obok odwodnienia i zaburzenia snu) odpowiada za ból głowy i mdłości następnego dnia.
+Sedno szkodliwości alkoholu tkwi w pierwszym produkcie przemian (**metabolicie**): **aldehyd octowy jest znacznie bardziej toksyczny niż etanol**. Jako bardzo reaktywny związek łączy się z białkami i uszkadza DNA, wywołując mutacje. Dlatego Międzynarodowa Agencja Badań nad Rakiem (IARC) zalicza etanol do **grupy 1 czynników rakotwórczych (kancerogenów)** – z udowodnionym związkiem m.in. z nowotworami jamy ustnej, przełyku, wątroby, jelita grubego i piersi.
 
-Długoterminowo regularne spożywanie alkoholu prowadzi do stłuszczenia, zapalenia i nieodwracalnej marskości wątroby, nadciśnienia, zaburzeń rytmu serca, depresji, zaniku tkanki nerwowej oraz ciężkiego uzależnienia fizycznego.
+Co więcej, zużycie $\text{NAD}^+$ zaburza spalanie tłuszczów i prowadzi do stłuszczenia wątroby, a nagromadzony aldehyd octowy (obok odwodnienia) odpowiada za ból głowy i mdłości następnego dnia.
+
+Długoterminowo regularne picie alkoholu prowadzi do zapalenia i marskości wątroby, nadciśnienia, zaburzeń rytmu serca, zaniku tkanki nerwowej i ciężkiego uzależnienia fizycznego.
 
 ```callout
 kind: uwaga

@@ -13,7 +13,23 @@ keywords: [optymalizacja, funkcja celu, zmienna decyzyjna, dziedzina modelu, eks
 
 ## Dlaczego wierzchołek paraboli przestaje wystarczać?
 
-Wyobraź sobie, że pracujesz w dziale projektowym firmy produkującej opakowania. Masz do dyspozycji kwadratowy arkusz sztywnej tektury o wymiarach $12\text{ dm} \times 12\text{ dm}$. Chcesz wyciąć z każdego z czterech narożników identyczny kwadrat o boku $x$, a następnie zagiąć cztery pozostałe paski w górę, tworząc otwarte pudełko (bez wieczka). Jaką długość boku $x$ należy wyciąć, aby pudełko miało **największą możliwą objętość**?
+Inżynierowie, architekci i ekonomiści codziennie rozwiązują zadania **optymalizacyjne** – czyli szukają najlepszej możliwej wartości (największej pojemności, najmniejszego zużycia surowca albo najniższego kosztu) w granicach realnych ograniczeń. Na maturze rozszerzonej zadanie optymalizacyjne z pochodną należy do najwyżej punktowanych zadań otwartych.
+
+Zobacz ten mechanizm na konkretnym projekcie opakowania. Masz kwadratowy arkusz sztywnej tektury o wymiarach $12\text{ dm} \times 12\text{ dm}$. Z każdego z czterech narożników wycinasz identyczny kwadrat o boku $x$, a pozostałe paski zaginasz w górę, tworząc otwarte pudełko.
+
+Z obu końców każdego boku arkusza ubywa po $x\text{ dm}$, więc dno pudełka jest kwadratem o boku $12 - 2x$, a wysokość wynosi $x$. Objętość pudełka opisuje więc **funkcja celu** – czyli wzór wielkości, którą chcemy zmaksymalizować – zapisana jako $V(x) = x(12 - 2x)^2$. Ponieważ oba wymiary muszą być dodatnie ($x > 0$ i $12 - 2x > 0$), **dziedziną praktyczną (dziedziną modelu)** jest przedział otwarty $(0, 6)$, a nie całe $\mathbb{R}$.
+
+| Długość cięcia $x$ | Bok dna $12 - 2x$ | Objętość pudełka $V(x)$ |
+|---|---|---|
+| $1\text{ dm}$ | $10\text{ dm}$ | $1 \cdot 10^2 = 100\text{ dm}^3$ |
+| $2\text{ dm}$ | $8\text{ dm}$ | $2 \cdot 8^2 = 128\text{ dm}^3$ |
+| $3\text{ dm}$ | $6\text{ dm}$ | $3 \cdot 6^2 = 108\text{ dm}^3$ |
+| $4\text{ dm}$ | $4\text{ dm}$ | $4 \cdot 4^2 = 64\text{ dm}^3$ |
+| $6\text{ dm}$ | $0\text{ dm}$ | $6 \cdot 0^2 = 0\text{ dm}^3$ |
+
+Widać wyraźny kompromis: zbyt małe cięcie $x$ daje płytką tackę, a zbyt duże niszczy dno. Na poziomie podstawowym funkcję celu dało się zapisać jako funkcję kwadratową i wystarczał wierzchołek paraboli $p = -\frac{b}{2a}$.
+
+Po wymnożeniu nawiasu nasza objętość ma jednak postać $V(x) = 4x^3 - 48x^2 + 144x$ – to **wielomian trzeciego stopnia**, a przy minimalizowaniu blachy na zbiornik pojawią się **funkcje wymierne** typu $\frac{128}{a}$. Wzór na wierzchołek paraboli tu nie działa. Dopiero **pochodna** pokazuje, gdzie funkcja rośnie ($V'(x) > 0$), gdzie maleje ($V'(x) < 0$) i gdzie osiąga szczyt. Przetestuj ten kompromis na scenie poniżej.
 
 ```scene
 model: matematyka/optymalizacja-puszka-i-pole
@@ -70,19 +86,7 @@ parts:
     text: 'Wymiary pudełka, objętość i – po włączeniu – wartość pochodnej.'
 ```
 
-Zanim użyjemy pochodnej, sprawdźmy kilka konkretnych cięć liczbowo! Jeśli wycinamy po $x\text{ dm}$ z obu końców każdego boku arkusza, to dno pudełka jest kwadratem o boku $(12 - 2x)\text{ dm}$, a wysokość ścianek wynosi $x\text{ dm}$. Objętość pudełka wyraża się więc wzorem $V(x) = x(12 - 2x)^2$.
-
-| Długość cięcia $x$ | Bok dna $12 - 2x$ | Objętość pudełka $V(x)$ |
-|---|---|---|
-| $1\text{ dm}$ | $10\text{ dm}$ | $1 \cdot 10^2 = 100\text{ dm}^3$ |
-| $2\text{ dm}$ | $8\text{ dm}$ | $2 \cdot 8^2 = 128\text{ dm}^3$ |
-| $3\text{ dm}$ | $6\text{ dm}$ | $3 \cdot 6^2 = 108\text{ dm}^3$ |
-| $4\text{ dm}$ | $4\text{ dm}$ | $4 \cdot 4^2 = 64\text{ dm}^3$ |
-| $6\text{ dm}$ | $0\text{ dm}$ | $6 \cdot 0^2 = 0\text{ dm}^3$ |
-
-Widać wyraźny kompromis: zbyt małe cięcie $x$ daje bardzo płytką tackę, a zbyt duże cięcie $x$ niemal całkowicie niszczy dno pudełka. Na poziomie podstawowym w każdym zadaniu optymalizacyjnym dostawaliśmy funkcję kwadratową, więc wystarczyło podstawić współczynniki do wzoru na wierzchołek paraboli $p = -\frac{b}{2a}$. Tymczasem po wymnożeniu nawiasu nasza funkcja objętości ma postać $V(x) = 4x^3 - 48x^2 + 144x$ – to **wielomian trzeciego stopnia**, a przy minimalizowaniu ilości blachy na zbiornik o zadanej pojemności pojawiają się **funkcje wymierne** ze składnikiem typu $\frac{128}{a}$. Wzór na wierzchołek paraboli tu w ogóle nie działa!
-
-Dopiero **pochodna** daje uniwersalne narzędzie do rozwiązywania zadań optymalizacyjnych – ale samo obliczenie $f'(x) = 0$ to za mało. Równie ważne jest poprawne **zbudowanie modelu**, dokładne określenie **dziedziny** wynikającej z rzeczywistości, ścisła **weryfikacja ekstremum globalnego** (również na krańcach przedziału domkniętego!) oraz krytyczna ocena, jak bardzo idealizacja matematyczna pasuje do realnego problemu.
+Samo obliczenie $f'(x) = 0$ nie wystarcza jednak do pełnego rozwiązania. Trzeba też zbudować poprawny model, wyznaczyć realistyczną dziedzinę, udowodnić wartość największą lub najmniejszą w całej dziedzinie oraz ocenić uproszczenia modelu.
 
 ```recap
 title: Zanim zaczniesz – przypomnij sobie optymalizację kwadratową, bryły i podobieństwo
@@ -106,7 +110,12 @@ tabs:
 
 ## Sześć kroków od problemu praktycznego do zweryfikowanego optimum
 
-Dobrze rozwiązane zadanie optymalizacyjne przypomina raport inżynierski: czytelnik musi dokładnie widzieć, co oznacza zmienna, skąd wynikają ograniczenia, dlaczego znaleziony punkt jest najlepszy w całej dziedzinie i jakie są granice stosowalności modelu.
+Zanim ułożysz schemat, rozróżnij cztery pojęcia używane w każdym zadaniu optymalizacyjnym:
+- **Zmienna decyzyjna** to wielkość, którą możemy swobodnie dobrać w projekcie (np. bok wycinanego kwadratu $x$). **Więzy** to równania z treści zadania, które wiążą pozostałe niewiadome z tą zmienną.
+- **Punkt stacjonarny** to argument $x_0$, w którym pochodna wynosi zero ($f'(x_0) = 0$), czyli styczna do wykresu jest pozioma.
+- **Ekstremum lokalne** to największa lub najmniejsza wartość jedynie w bliskim sąsiedztwie danego punktu. **Ekstremum globalne** to absolutnie największa lub najmniejsza wartość w całej dziedzinie modelu – punkt stacjonarny wskazuje dopiero kandydata na ekstremum lokalne, a nie gotowe rozwiązanie.
+
+Dobrze rozwiązane zadanie przypomina raport inżynierski: pokazuje dokładnie zmienną, ograniczenia, dowód najlepszej wartości w całej dziedzinie oraz granice modelu.
 
 ```steps
 title: Kompletny schemat rozwiązywania zadań optymalizacyjnych
@@ -184,7 +193,13 @@ result: 'Pudełko ma największą objętość dla cięcia o boku $x = 2\text{ dm
 
 ## Model wymierny: minimalny koszt materiału przy ustalonej objętości
 
-W wielu problemach technicznych objętość jest z góry narzucona, a naszym celem jest **minimalizacja zużycia materiału** (czyli pola powierzchni). Rozważ otwarty zbiornik na deszczówkę (bez pokrywy) w kształcie graniastosłupa prawidłowego czworokątnego o boku podstawy $a$ i wysokości $h$. Zbiornik musi pomieścić dokładnie $V = 32\text{ m}^3$ wody.
+W wielu problemach technicznych objętość jest z góry narzucona, a naszym celem jest **minimalizacja zużycia materiału** (czyli pola powierzchni). Rozważ otwarty zbiornik na deszczówkę (bez pokrywy) o kwadratowym dnie boku $a$ i wysokości $h$, który musi pomieścić dokładnie $V = 32\text{ m}^3$ wody.
+
+Sprawdź najpierw dwa skrajne projekty liczbowo:
+- Szerokie dno ($a = 8\text{ m}$) daje wysokość $h = \frac{32}{64} = 0{,}5\text{ m}$. Samo dno zajmuje $64\text{ m}^2$ blachy, a cztery ściany $16\text{ m}^2$ – łącznie $80\text{ m}^2$.
+- Wąski komin ($a = 1\text{ m}$) wymaga wysokości aż $h = 32\text{ m}$. Cztery ściany pochłaniają wtedy $128\text{ m}^2$ blachy, czyli z dnem aż $129\text{ m}^2$.
+
+Najtańszy projekt leży gdzieś pomiędzy skrajnościami. W ostatnich krokach poniższej sceny zobaczysz też, co się dzieje, gdy taras ogranicza bok dna do **przedziału domkniętego** (zawierającego oba końce) – wtedy idealny punkt stacjonarny może wypaść poza dozwolony zakres.
 
 ```scene
 model: matematyka/optymalizacja-puszka-i-pole
@@ -241,11 +256,7 @@ parts:
     text: 'Wymiary, pole dna, pole ścian i ich suma.'
 ```
 
-Zauważmy najpierw fizyczny sens kompromisu na dwóch skrajnych projektach:
-- Gdy zrobimy bardzo szerokie dno ($a = 8\text{ m}$), wysokość wyniesie zaledwie $h = \frac{32}{64} = 0{,}5\text{ m}$, ale samo dno pochłonie $64\text{ m}^2$ blachy, a cztery ściany boczne kolejne $16\text{ m}^2$ – łącznie $80\text{ m}^2$.
-- Gdy zrobimy wąski komin ($a = 1\text{ m}$), wysokość wzrośnie aż do $h = 32\text{ m}$, więc cztery ściany boczne pochłoną aż $128\text{ m}^2$ blachy – łącznie z dnem aż $129\text{ m}^2$!
-
-Gdzie leży najtańszy projekt pośredni? Zbudujmy funkcję celu jednej zmiennej i znajdźmy dokładne minimum.
+Zbudujmy teraz funkcję celu jednej zmiennej i znajdźmy dokładne minimum.
 
 ```derivation
 title: 'Przykład 2: Zbiornik z najmniejszej ilości blachy'
@@ -294,11 +305,11 @@ result: 'Najmniej blachy zużyje zbiornik o dnie $4\text{ m} \times 4\text{ m}$ 
 
 ## Przedział domknięty i krańce dziedziny – kiedy punkt stacjonarny nie wystarcza?
 
-W realnych projektach zmienna decyzyjna rzadko może przyjmować dowolnie duże wartości. Wyobraź sobie, że nasz zbiornik na deszczówkę z Przykładu 2 musi zmieścić się na wąskim tarasie, gdzie bok podstawy $a$ może wynosić co najmniej $2\text{ m}$ (ze względu na stabilność), ale **nie więcej niż $3\text{ m}$** (bo dalej stoi ściana budynku). Dziedziną modelu staje się wtedy **przedział domknięty** $a \in \langle 2, 3 \rangle$.
+W realnych projektach zmienna decyzyjna rzadko może rosnąć bez ograniczeń. Wyobraź sobie, że nasz zbiornik musi zmieścić się na wąskim tarasie. Ze względu na stabilność bok podstawy $a$ musi wynosić co najmniej $2\text{ m}$, a ściana budynku ogranicza go do co najwyżej $3\text{ m}$. Dziedziną modelu staje się wtedy **przedział domknięty** $a \in \langle 2, 3 \rangle$ (czyli przedział zawierający oba swoje końce, w przeciwieństwie do przedziału otwartego).
 
-Spójrz, co dzieje się w tej sytuacji! Wyliczony wcześniej punkt stacjonarny $a = 4\text{ m}$ leży **poza przedziałem** $\langle 2, 3 \rangle$. W całym przedziale $\langle 2, 3 \rangle$ pochodna $P'(a) = \frac{2(a^3 - 64)}{a^2}$ jest ujemna, więc funkcja $P(a)$ cały czas maleje od $P(2) = 68\text{ m}^2$ do $P(3) = 9 + \frac{128}{3} = 51\frac{2}{3}\text{ m}^2$. Najlepsze dopuszczalne rozwiązanie znajduje się więc na **prawym krańcu przedziału** $a = 3\text{ m}$, mimo że pochodna w punkcie $a = 3$ wcale nie jest równa zeru!
+Wyliczony wcześniej punkt stacjonarny $a = 4\text{ m}$ leży **poza tym przedziałem**. W całym przedziale $\langle 2, 3 \rangle$ pochodna $P'(a) = \frac{2(a^3 - 64)}{a^2}$ jest ujemna, więc funkcja $P(a)$ stale maleje od $P(2) = 68\text{ m}^2$ do $P(3) = 51\frac{2}{3}\text{ m}^2$. Najlepsze dopuszczalne rozwiązanie leży więc na **prawym krańcu przedziału** $a = 3\text{ m}$, mimo że pochodna nie wynosi tam zera.
 
-Jeszcze ciekawsza sytuacja zachodzi wtedy, gdy punkt stacjonarny **leży wewnątrz** przedziału domkniętego $\langle a, b \rangle$, ale mimo to wartość na jednym z krańców okazuje się jeszcze większa (lub mniejsza). Porządkuje to niezwykle praktyczna reguła wynikająca z twierdzenia Weierstrassa.
+Nawet gdy punkt stacjonarny leży wewnątrz przedziału domkniętego $\langle a, b \rangle$, wartość na jednym z krańców bywa jeszcze lepsza. Porządkuje to **twierdzenie Weierstrassa** (nazwane od XIX-wiecznego niemieckiego matematyka Karla Weierstrassa), które gwarantuje istnienie wartości największej i najmniejszej dla każdej funkcji ciągłej na przedziale domkniętym.
 
 ```callout
 kind: zapamietaj
@@ -575,7 +586,7 @@ questions:
       $$
 
       Wartością największą w przedziale $\langle 0, 3 \rangle$ jest $36$ (osiągane na prawym krańcu $x = 3$).
-  - question: 'Rolnik wygradza prostokątny wybieg o powierzchni $100\text{ m}^2$ przylegający jednym bokiem do długiego, istniejącego muru (siatka potrzebna jest więc tylko na trzy boki: dwa boki o długości $x$ prostopadłe do muru i jeden bok o długości $y$ równoległy do muru). Który wzór poprawnie opisuje długość potrzebnej siatki $L(x)$?'
+  - question: 'Rolnik wygradza prostokątny wybieg o polu $100\text{ m}^2$, przylegający jednym bokiem do długiego muru. Siatka staje więc tylko na trzech bokach: dwóch o długości $x$ prostopadłych do muru i jednym długości $y$ równoległym do muru. Który wzór opisuje długość siatki $L(x)$?'
     options:
       - text: '$L(x) = 2x + \frac{200}{x}$'
         feedback: 'Ten wzór zlicza siatkę aż na cztery boki ($2x + 2y$), zapominając, że jeden bok o długości $y$ zastępuje istniejący mur.'
@@ -601,7 +612,7 @@ questions:
 
 ## Podsumowanie
 
-- **Budowa modelu przed rachunkiem różniczkowym:** zanim policzysz pierwszą pochodną, jasno określ zmienną decyzyjną, wykorzystaj więzy z treści do zapisania funkcji celu jednej zmiennej oraz wyznacz realistyczną dziedzinę $D$ (wszystkie wymiary dodatnie, uwzględnienie ewentualnych ograniczeń górnych).
+- **Budowa modelu przed rachunkiem różniczkowym:** zanim policzysz pochodną, nazwij zmienną decyzyjną i zapisz funkcję celu jednej zmiennej za pomocą więzów z treści. Zawsze wyznacz też realistyczną dziedzinę $D$ (dodatnie wymiary i ewentualne ograniczenia górne).
 - **Uniwersalność pochodnej:** pochodna pozwala optymalizować nie tylko funkcje kwadratowe, lecz także wielomiany wyższych stopni (np. objętości brył) oraz funkcje wymierne (np. minimalne pole powierzchni lub koszt przy ustalonej objętości).
 - **Obowiązkowa weryfikacja ekstremum globalnego:** równanie $f'(x_0) = 0$ wskazuje jedynie kandydatów. Pełne rozwiązanie wymaga zbadania znaku pochodnej $f'(x)$ w całej dziedzinie $D$, aby udowodnić, że w $x_0$ funkcja naprawdę osiąga wartość największą albo najmniejszą.
 - **Pułapka przedziału domkniętego:** jeżeli dziedzina modelu jest przedziałem domkniętym $\langle a, b \rangle$, porównuj zawsze wartości funkcji we wszystkich punktach stacjonarnych z $(a, b)$ ORAZ w obu krańcach $a$ i $b$ – optimum może wypaść na krańcu!

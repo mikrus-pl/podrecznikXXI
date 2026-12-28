@@ -13,11 +13,35 @@ keywords: [recykling, mikroplastik, termoplasty, duroplasty, kody tworzyw, downc
 
 ## Paradoks lasu: dlaczego jabłko znika w miesiąc, a butelka w pół tysiąclecia?
 
-Gdy na leśnej ścieżce zostanie ogryzek jabłka albo kawałek papieru, po kilku tygodniach lub miesiącach nie ma po nich śladu – bakterie i grzyby rozkładają je do dwutlenku węgla, wody i próchnicy. Tymczasem porzucona obok nakrętka z polipropylenu, butelka po płynie z polietylenu albo butelka po napoju z PET może przeleżeć w ziemi **setki lat**.
+Gdy na leśnej ścieżce zostanie ogryzek jabłka albo kartka papieru, po kilku tygodniach lub miesiącach nie ma po nich śladu – bakterie i grzyby rozkładają je do dwutlenku węgla, wody i próchnicy. Tymczasem porzucona nakrętka z polipropylenu, butelka z polietylenu albo butelka z PET może leżeć w ziemi **setki lat**.
 
-Na pierwszy rzut oka brzmi to dziwnie: przecież zarówno jabłko i papier (zbudowany z polimeru naturalnego – celulozy!), jak i plastik składają się głównie z atomów węgla i wodoru! Dlaczego mikroorganizmy zjadają celulozę, skrobię i białka bez żadnego problemu, a przed większością plastików są niemal bezradne?
+Brzmi to zaskakująco, bo jabłko, papier (zbudowany z naturalnego polimeru – celulozy) i plastik składają się głównie z węgla i wodoru. Zrozumienie, skąd bierze się ta różnica, pomoże Ci mądrze segregować odpady, czytać kody na opakowaniach i oceniać etykiety „bio”.
 
 ## Głębokie „dlaczego?”: chemiczna zbroja plastiku i narodziny mikroplastiku
+
+```recap
+title: Przypomnienie – polimery addycyjne, polarność i celuloza
+tabs:
+  - label: Polimery addycyjne (PE, PP, PCW, PS)
+    text: |
+      Polimery addycyjne powstają przez otwarcie wiązań podwójnych $\text{C}=\text{C}$ i zbudowane są z długich łańcuchów pojedynczych wiązań $\text{C}-\text{C}$.
+    link: /lekcja/pp2027-lo-3-chemia-podstawowy/polimery-addycyjne-od-monomeru-do-plastiku
+  - label: Fragmenty polarne i niepolarne
+    text: |
+      Długie łańcuchy węglowodorowe są niepolarne i hydrofobowe (odpychają wodę). Polarne wiązania z tlenem lub azotem ułatwiają kontakt z wodą i enzymami.
+    link: /lekcja/pp2027-lo-2-chemia-podstawowy/fragmenty-polarne-i-niepolarne
+  - label: Polimery naturalne – celuloza
+    text: |
+      Celuloza to naturalny polimer zbudowany z reszt glukozy połączonych wiązaniami z udziałem tlenu, które enzymy grzybów i bakterii potrafią rozkładać.
+    link: /lekcja/pp2026-lo-3-chemia-podstawowy/cukry-zlozone-skrobia-i-celuloza
+```
+
+Rozkład materii organicznej przez bakterie i grzyby nazywamy **biodegradacją**. Przeprowadzają ją **enzymy** – wyspecjalizowane białka działające w środowisku wodnym jak molekularne nożyczki, które rozcinają łańcuchy w reakcji **hydrolizy** (rozkładu wiązań z udziałem wody).
+
+- **Polimery naturalne** (celuloza, skrobia, białka) mają w łańcuchach polarne wiązania z atomami tlenu lub azotu (np. wiązania estrowe, peptydowe, glikozydowe). Mikroorganizmy przez miliardy lat ewolucji wykształciły enzymy umiejące je przecinać.
+- **Typowe polimery addycyjne** (PE, PP, PS, PCW) tworzą długie, nasycone łańcuchy z bardzo trwałych wiązań $-\text{C}-\text{C}-$ i $-\text{C}-\text{H}$ (w PCW także $\text{C}-\text{Cl}$). Są **hydrofobowe** (odpychają wodę, w której pracują enzymy) i nie mają wiązań z tlenem lub azotem, o które enzym mógłby się zaczepić.
+
+Zobacz teraz na modelu, z jakich dokładnie wiązań zbudowany jest łańcuch typowego plastiku.
 
 ```scene
 model: chemia/polimeryzacja-addycyjna
@@ -69,20 +93,15 @@ parts:
     text: 'Po reakcji nie zostaje ani jedno wiązanie podwójne.'
 ```
 
-Rozkład materii organicznej przez bakterie i grzyby (**biodegradacja**) to precyzyjna robota **enzymów** – wyspecjalizowanych białek działających jak molekularne nożyczki. Aby enzym mógł przeciąć łańcuch polimerowy, musi mieć się czego „chwycić”.
-
-- **Polimery naturalne** (celuloza, skrobia, białka, tłuszcze) mają w swoich łańcuchach polarne wiązania zawierające atomy tlenu lub azotu (np. wiązania estrowe, peptydowe czy glikozydowe). Mikroorganizmy przez **miliardy lat ewolucji** udoskonaliły enzymy zdolne rozcinać te wiązania z udziałem wody (hydroliza).
-- **Typowe polimery addycyjne** (PE, PP, PS, PCW) to niezwykle długie, **nasycone łańcuchy** złożone z bardzo mocnych wiązań $-\text{C}-\text{C}-$ i $-\text{C}-\text{H}$ – w PE, PP i PS całkowicie **niepolarne**, a w PCW dodatkowo z polarnymi wiązaniami $\text{C}-\text{Cl}$. Odpychają wodę (są hydrofobowe), w której pracują enzymy, i nie mają „punktów zaczepienia” – wiązań z tlenem lub azotem, które enzymy umieją rozcinać. Ludzkość produkuje je masowo zaledwie od połowy XX wieku (kilku dekad) – dla ewolucji to ułamek mrugnięcia okiem.
-
-Co więc dzieje się z porzuconym plastikiem w przyrodzie? Nie znika! Pod wpływem promieniowania ultrafioletowego (UV) ze słońca, tlenu z powietrza, zmian temperatury i tarcia o piasek czy skały tworzywo staje się kruche i rozpada się fizycznie na coraz drobniejsze okruchy – aż powstaje **mikroplastik**.
+Co dzieje się więc z plastikiem porzuconym w środowisku? Nie znika! Pod wpływem promieniowania ultrafioletowego (UV) ze słońca, tlenu z powietrza, zmian temperatury i tarcia tworzywo staje się kruche i kruszy się na coraz mniejsze okruchy – aż powstaje **mikroplastik**.
 
 ```callout
 kind: definicja
 title: Mikroplastik
-text: '**Mikroplastik** to stałe cząstki tworzyw sztucznych o wymiarach mniejszych niż **$5\text{ mm}$** (nierozpuszczalne w wodzie). Dzielimy go na **pierwotny** (celowo wyprodukowany w małym rozmiarze lub uwalniany bezpośrednio podczas użytkowania – np. włókna poliestrowe z prania odzieży, pył ze ścierających się opon samochodowych, granulat przemysłowy) oraz **wtórny** (powstały z kruszenia większych odpadów plastikowych pod wpływem słońca, fal i tarcia).'
+text: '**Mikroplastik** to nierozpuszczalne w wodzie cząstki tworzyw sztucznych mniejsze niż **$5\text{ mm}$**. Dzielimy go na **pierwotny** (celowo drobny albo uwalniany przy użytkowaniu, np. włókna z prania syntetycznych ubrań, pył z opon, granulat) oraz **wtórny** (powstały przez kruszenie większych odpadów plastikowych pod wpływem słońca, fal i tarcia).'
 ```
 
-Dlaczego mikroplastik jest kłopotliwy dla ekosystemów? Ponieważ niepolarne okruchy plastiku pływające w wodzie działają jak gąbka przyciągająca inne niepolarne zanieczyszczenia (np. pestycydy, węglowodory). Drobne organizmy wodne mylą je z planktonem, zjadają, a cząstki wraz z zaadsorbowanymi związkami wędrują w górę łańcucha pokarmowego – także na nasze talerze.
+Dlaczego mikroplastik szkodzi ekosystemom? Niepolarne okruchy plastiku przyciągają na swojej powierzchni (**adsorbują**) inne niepolarne zanieczyszczenia z wody, np. pestycydy. Drobne zwierzęta wodne mylą je z planktonem i zjadają, a okruchy wraz z zanieczyszczeniami trafiają dalej w górę łańcucha pokarmowego.
 
 ## Termoplasty kontra duroplasty: które tworzywa można przetopić?
 
@@ -141,25 +160,27 @@ done: Teraz wiesz, dlaczego czysta segregacja i unikanie mieszanek ma tak duże 
 
 ### Trzy drogi zagospodarowania odpadów z tworzyw
 
-1. **Recykling mechaniczny** (opisany wyżej) – najtańszy i najmniej energochłonny, ale wymaga **czystego, jednorodnego** termoplastu. Dlaczego nie da się po prostu stopić razem PE i PET? Ponieważ różne polimery są wobec siebie **niemieszalne jak olej i woda** – ich długie, odmiennie zbudowane łańcuchy nie potrafią się ze sobą swobodnie wymieszać na poziomie cząsteczkowym i tworzą osobne fazy! Zamiast gładkiego plastiku powstaje krucha, rozwarstwiająca się mieszanka bezwartościowa technicznie.
-2. **Recykling chemiczny (surowcowy)** – pod wpływem wysokiej temperatury bez dostępu tlenu (**piroliza**) albo specjalnych odczynników długie łańcuchy rozbija się z powrotem na krótkie cząsteczki (monomery lub tzw. olej pirolityczny). Z nich rafineria może zbudować zupełnie „nowy” polimer o pierwotnej jakości! To szansa dla trudnych, zabrudzonych lub wielowarstwowych odpadów, jednak technologia jest wciąż droga i energochłonna.
-3. **Odzysk energetyczny** – spalanie odpadów nienadających się do recyklingu w nowoczesnych spalarniach (w temperaturze powyżej $850^\circ\text{C}$ z wielostopniowym oczyszczaniem spalin) w celu produkcji prądu i ciepła. Lepsze niż składowanie, ale bezpowrotnie niszczy cenny surowiec i uwalnia $\text{CO}_2$.
+1. **Recykling mechaniczny** (przetwarzanie fizyczne bez zmiany budowy chemicznej łańcucha – opisane wyżej) jest najtańszy i najmniej energochłonny, ale wymaga **czystego, jednorodnego** termoplastu. Różne polimery, np. PE i PET, są wobec siebie niemieszalne jak olej i woda, więc ich wspólne stopienie daje kruchy, bezwartościowy materiał.
+2. **Recykling chemiczny (surowcowy)** – pod wpływem wysokiej temperatury bez dostępu tlenu (**piroliza**) albo odpowiednich odczynników długie łańcuchy rozbija się chemicznie z powrotem na krótkie cząsteczki (monomery lub olej pirolityczny). Pozwala to odbudować polimer o pierwotnej jakości, lecz proces jest drogi i energochłonny.
+3. **Odzysk energetyczny** – spalanie odpadów nienadających się do recyklingu w nowoczesnych spalarniach (powyżej $850^\circ\text{C}$, z wielostopniowym oczyszczaniem spalin) dla produkcji prądu i ciepła. To lepsze niż składowanie, ale bezpowrotnie niszczy surowiec i uwalnia $\text{CO}_2$.
 
 ```callout
 kind: uwaga
 title: Nigdy nie pal plastiku w domowym piecu ani w ognisku!
-text: 'Domowy piec ma zbyt niską temperaturę spalania i nie posiada przemysłowych filtrów spalin. Podczas spalania tworzyw w takich warunkach powstają skrajnie toksyczne i rakotwórcze **dioksyny i furany**, czarny pył (sadza), tlenek węgla ($\text{CO}$), a z PCW także żrący gazowy chlorowodór ($\text{HCl}$), który niszczy drogi oddechowe i komin.'
+text: 'Domowy piec ma zbyt niską temperaturę i brak przemysłowych filtrów spalin. Spalanie tworzyw w takich warunkach wytwarza skrajnie toksyczne, rakotwórcze **dioksyny i furany** (groźne związki chloroorganiczne), sadzę, tlenek węgla ($\text{CO}$), a z PCW także żrący gazowy chlorowodór ($\text{HCl}$).'
 ```
 
 ## Biopolimery i pułapka „zielonych” etykiet
 
-Na kubkach w kawiarniach coraz częściej widnieją napisy „bioplastik” albo „100% z roślin”. Chemik zawsze zadaje tu dwa osobne pytania:
-1. **Z czego zrobiono ten polimer?** (z ropy czy z roślin – *bio-based*?)
+Na kubkach w kawiarniach często widnieją napisy „bioplastik” albo „100% z roślin”. W praktyce **biopolimer** może oznaczać dwie zupełnie różne cechy, więc chemik zawsze zadaje dwa osobne pytania:
+1. **Z czego zrobiono ten polimer?** (z ropy czy z surowców roślinnych – *bio-based*?)
 2. **Czy mikroorganizmy potrafią go rozłożyć?** (*biodegradowalny* czy nie?)
 
-To **nie jest to samo**! Na przykład tzw. **bio-PE** produkuje się z etanolu z trzciny cukrowej (zamienianego w eten i polimeryzowanego), ale jego gotowe łańcuchy $[-\text{CH}_2-\text{CH}_2-]_n$ są w $100\%$ identyczne z polietylenem z ropy naftowej – w naturze **nie rozkładają się szybciej ani o dzień**!
+To **nie jest to samo**. Na przykład **bio-PE** produkuje się z etanolu z trzciny cukrowej (przerobionego na eten). Jego gotowe łańcuchy $[-\text{CH}_2-\text{CH}_2-]_n$ są jednak identyczne z polietylenem z ropy naftowej, więc w naturze **nie rozkładają się szybciej ani o dzień**.
 
-Z kolei popularny **PLA (polilaktyd)** powstaje z kwasu mlekowego z fermentacji roślin i ma w łańcuchu wiązania estrowe, dzięki czemu jest **biodegradowalny**. Uwaga jednak na haczyk: szybki rozkład PLA zachodzi dopiero w **kompostowni przemysłowej** (temperatura ok. $55\text{–}60^\circ\text{C}$, wysoka wilgotność, odpowiednie bakterie – dopiero powyżej ok. $55^\circ\text{C}$ łańcuchy PLA miękną i wpuszczają wodę oraz enzymy w głąb struktury). Wyrzucony do zimnego morza, lasu czy przydomowego kompostownika przetrwa całe lata, a wrzucony przez pomyłkę do żółtego worka z butelkami PET potrafi popsuć całą partię recyklingu!
+Z kolei popularny **PLA (polilaktyd)** powstaje z kwasu mlekowego z fermentacji roślin i zawiera w łańcuchu wiązania estrowe, więc jest **biodegradowalny**. Szybki rozkład PLA zachodzi jednak dopiero w **kompostowni przemysłowej** (temperatura ok. $55\text{–}60^\circ\text{C}$, wysoka wilgotność i odpowiednie bakterie, bo dopiero wtedy łańcuchy PLA miękną i wpuszczają wodę oraz enzymy).
+
+Wyrzucony do zimnego morza, lasu albo przydomowego kompostownika PLA przetrwa lata. Co gorsza, wrzucony pomyłkowo do żółtego worka z butelkami PET potrafi popsuć całą partię recyklingu.
 
 ```callout
 kind: ciekawostka
@@ -180,7 +201,7 @@ Skoro nawet najlepszy recykling wymaga energii i ma ograniczenia, co działa naj
 ### Szybka ściągawka świadomej segregacji w praktyce
 
 Dlaczego małe nawyki naprawdę pomagają sortowniom?
-- **Zostawiaj przytwierdzone nakrętki na zgniecionych butelkach:** nowoczesne sortownie rozdrabniają całość na płatki i bez wysiłku rozdzielają ciężki PET od lekkiego HDPE/PP w wannie z wodą (flotacja!), natomiast luźne, małe nakrętki dawniej gubiły się w środowisku i na sitach sortowni.
+- **Zostawiaj przytwierdzone nakrętki na zgniecionych butelkach:** nowoczesne sortownie rozdrabniają całość na płatki i łatwo rozdzielają ciężki PET od lekkiego HDPE/PP w wodzie (flotacja). Luźne nakrętki gubiły się wcześniej w środowisku i na sitach.
 - **Unikaj czarnych tacek i opakowań wielowarstwowych (`07`):** sadza używana jako czarny barwnik pochłania promieniowanie podczerwone czujników optycznych (NIR) – sortownia staje się wobec nich „ślepa”! Z kolei zgrzane razem warstwy plastiku i aluminium (np. torebki po chipsach) nie dają się łatwo rozdzielić mechanicznie.
 - **Opróżniaj, ale nie marnuj gorącej wody na szorowanie:** wystarczy dokładnie opróżnić kubek lub butelkę z resztek napoju czy jogurtu – zakłady recyklingu i tak myją rozdrobnione płatki w zamkniętym obiegu wody.
 

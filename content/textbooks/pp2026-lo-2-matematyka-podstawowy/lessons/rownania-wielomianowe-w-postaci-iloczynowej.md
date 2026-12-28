@@ -12,17 +12,36 @@ goals:
 keywords: [równanie wielomianowe, postać iloczynowa, własność zerowego iloczynu, wyłączanie jednomianu, pierwiastek równania, pierwiastek trzeciego stopnia]
 ---
 
-## Potwór siódmego stopnia, którego pokonasz w pamięci
+## Równanie siódmego stopnia, które rozwiążesz w pamięci
 
-Spójrz na poniższe równanie:
+Równania z wyższymi potęgami niewiadomej pojawiają się przy projektowaniu objętości zbiorników, opisie torów ruchu w fizyce, modelowaniu krzywych w grafice komputerowej i szukaniu punktów równowagi w ekonomii. Wyrażenie będące sumą potęg zmiennej $x$ pomnożonych przez liczby nazywamy **wielomianem**, a najwyższą potęgę $x$ – jego **stopniem**.
+
+Spójrz na poniższe równanie wielomianowe:
 
 $$
 (x - 3)(2x + 5)(x^2 - 7)(x^3 + 8) = 0
 $$
 
-Gdyby wymnożyć wszystkie nawiasy po lewej stronie, powstałby gigantyczny wielomian siódmego stopnia ($2x^7 - x^6 - \dots$), na który nie istnieje żaden uniwersalny wzór na „deltę”. A mimo to za kilka minut rozwiążesz to równanie w pół minuty, niemal bez liczenia na brudno!
+Gdyby wymnożyć wszystkie nawiasy po lewej stronie, powstałby rozbudowany wielomian siódmego stopnia ($2x^7 - x^6 - \dots$). Dla takich równań nie istnieje uniwersalny wzór podobny do wyróżnika $\Delta$ z równań kwadratowych.
 
-Sekret tkwi w dwóch rzeczach: po lewej stronie stoi **iloczyn** (czyli mnożenie nawiasów), a po prawej stronie stoi absolutnie wyjątkowa liczba – **zero**.
+Mimo to za kilka minut znajdziesz wszystkie **pierwiastki tego równania** (czyli liczby, które po podstawieniu za $x$ dają prawdę – uwaga: „pierwiastek równania” to jego rozwiązanie, a nie znak pierwiastkowania $\sqrt{\phantom{x}}$). Sekret tkwi w dwóch rzeczach: po lewej stronie stoi **postać iloczynowa** (czyste mnożenie nawiasów bez luźnego dodawania na zewnątrz), a po prawej stronie stoi **zero**.
+
+```recap
+title: Zanim zaczniesz – trzy umiejętności, z których korzysta ta lekcja
+tabs:
+  - label: Wyłączanie czynnika przed nawias
+    text: |
+      Wyłączanie wspólnego czynnika (np. $3x^2$) przed nawias to rozdzielność mnożenia czytana od końca. Zamienia sumę lub różnicę w iloczyn bez utraty żadnych rozwiązań.
+    link: /lekcja/pp2026-lo-1-matematyka-podstawowy/t-ii-1
+  - label: Potęgi i pierwiastki
+    text: |
+      Pierwiastek kwadratowy $\sqrt{a}$ dla $a \ge 0$ daje liczbę nieujemną, której kwadrat to $a$. Pierwiastek trzeciego stopnia $\sqrt[3]{b}$ istnieje dla każdej liczby rzeczywistej $b$, także ujemnej.
+    link: /lekcja/pp2026-lo-1-matematyka-podstawowy/potegi-i-pierwiastki
+  - label: Działania na wielomianach
+    text: |
+      Wielomian to suma **jednomianów**, czyli pojedynczych wyrazów postaci $a \cdot x^n$ (np. $2x^4$, $-9x^2$, $7$). Stopień wielomianu wyznacza najwyższa występująca w nim potęga zmiennej $x$.
+    link: /lekcja/pp2026-lo-2-matematyka-podstawowy/dzialania-na-wielomianach
+```
 
 ## Głębokie „dlaczego?”: supermoc zera (i czemu ta sztuczka NIE działa dla piątki!)
 
@@ -58,6 +77,10 @@ text: |
 ```
 
 ### Rozgrzewka: czynniki liniowe i stała przed nawiasami
+
+Zacznijmy od najprostszego rodzaju nawiasu – **czynnika liniowego**, czyli wyrażenia pierwszego stopnia postaci $ax + b$ (np. $x - 3$ albo $2x + 5$), w którym niewiadoma występuje tylko w pierwszej potędze. Jeśli przed nawiasami stoi zwykła niezerowa liczba (tzw. **stała**, np. $-4$), nigdy nie będzie ona zerem, więc nie dodaje żadnego rozwiązania.
+
+Każdy nawias liniowy przyrównujesz osobno do zera i zbierasz wszystkie otrzymane liczby w jeden zbiór rozwiązań. Zobacz to na interaktywnym modelu i w przykładzie poniżej.
 
 ```scene
 model: matematyka/iloczyn-rowny-zero-i-dziedzina
@@ -149,13 +172,13 @@ result: 'Każda z tych liczb zeruje jeden nawias, a przez to cały iloczyn: $x \
 
 ## Śmiertelna pułapka: wyłączanie jednomianu zamiast dzielenia przez x!
 
-A co zrobić, gdy równanie **nie jest** jeszcze zapisane jako iloczyn, na przykład:
+Często równanie **nie jest** jeszcze zapisane jako iloczyn, na przykład:
 
 $$
 x^4 - 9x^2 = 0
 $$
 
-W tym miejscu wielu uczniów wpada w najsłynniejszą pułapkę algebry szkolnej. Kusi, żeby przenieść $9x^2$ na prawą stronę ($x^4 = 9x^2$) i **podzielić obie strony przez $x^2$**, dostając $x^2 = 9$, czyli tylko $x = -3$ i $x = 3$.
+W takim zapisie występują **jednomiany**, czyli pojedyncze składniki złożone z liczby i potęgi zmiennej (tutaj $x^4$ oraz $-9x^2$). Wielu uczniów wpada wtedy w klasyczną pułapkę: przenosi $9x^2$ na prawą stronę ($x^4 = 9x^2$) i **dzieli obie strony przez $x^2$**, otrzymując $x^2 = 9$, czyli tylko $x = -3$ oraz $x = 3$.
 
 **STOP! Co właśnie poszło nie tak?** Podstaw $x = 0$ do oryginalnego równania:
 
@@ -163,7 +186,7 @@ $$
 0^4 - 9 \cdot 0^2 = 0
 $$
 
-Liczba $0$ **jest pełnoprawnym rozwiązaniem**, a dzieląc równanie przez $x^2$, po cichu je zamordowaliśmy! Dlaczego? Bo nie wolno dzielić przez zero – dzieląc przez $x^2$, nieświadomie zakładamy, że $x^2 \neq 0$, czyli wyrzucamy $x = 0$ ze zbioru możliwych odpowiedzi.
+Liczba $0$ **jest pełnoprawnym rozwiązaniem**, a dzieląc równanie przez $x^2$, po cichu je zgubiliśmy! Dlaczego? Nie wolno dzielić przez zero. Dzieląc przez $x^2$, nieświadomie zakładamy, że $x^2 \neq 0$, czyli wyrzucamy $x = 0$ ze zbioru możliwych odpowiedzi.
 
 **Żelazna zasada:** nigdy nie dziel równania przez wyrażenie zawierające niewiadomą! Zamiast tego przenieś wszystko na jedną stronę i **wyłącz największy wspólny jednomian przed nawias**.
 
@@ -202,6 +225,19 @@ result: 'Równanie ma **trzy** rozwiązania: $x \in \{-3,\; 0,\; 3\}$. Po dziele
 ```
 
 ## Czynnik x² − a = 0: trzy oblicza kwadratu
+
+W naszym równaniu pojawił się czynnik postaci $x^2 - a = 0$ (dla liczby całkowitej $a$, choć ta sama zasada działa dla dowolnej liczby rzeczywistej). Przenosząc $a$ na prawą stronę, pytamy po prostu:
+
+$$
+x^2 = a
+$$
+
+**Co tu się naprawdę dzieje?** Kwadrat $x^2 = x \cdot x$ mnoży liczbę przez siebie:
+- liczba dodatnia razy dodatnia daje wynik dodatni ($3 \cdot 3 = 9$),
+- liczba ujemna razy ujemna **też** daje wynik dodatni ($(-3) \cdot (-3) = 9$),
+- zero razy zero daje zero ($0 \cdot 0 = 0$).
+
+W zbiorze liczb rzeczywistych kwadrat $x^2$ jest **zawsze nieujemny** ($x^2 \ge 0$). Dlatego liczba rozwiązań równania $x^2 - a = 0$ zależy wyłącznie od znaku liczby $a$. Przesuń suwak $a$ na wykresie paraboli $y = x^2$ i sprawdź wszystkie trzy przypadki.
 
 ```scene
 model: matematyka/iloczyn-rowny-zero-i-dziedzina
@@ -243,26 +279,13 @@ parts:
     text: 'Zapis rozwiązań i ich liczba.'
 ```
 
-W naszym równaniu pojawił się czynnik postaci $x^2 - a = 0$ (gdzie $a$ jest liczbą całkowitą, choć cała zasada działa dla dowolnej liczby rzeczywistej $a$). Przerzucając $a$ na prawą stronę, pytamy po prostu:
-
-$$
-x^2 = a
-$$
-
-**Co tu się naprawdę dzieje?** Kwadrat $x^2 = x \cdot x$ mnoży liczbę przez samą siebie:
-- liczba dodatnia razy dodatnia daje wynik dodatni ($3 \cdot 3 = 9$),
-- liczba ujemna razy ujemna **też** daje wynik dodatni ($(-3) \cdot (-3) = 9$),
-- zero razy zero daje zero ($0 \cdot 0 = 0$).
-
-W zbiorze liczb rzeczywistych $x^2$ jest **zawsze nieujemne** ($x^2 \ge 0$). Dlatego liczba rozwiązań równania $x^2 - a = 0$ zależy wyłącznie od znaku liczby $a$:
-
 | przypadek | jak wygląda czynnik | równanie $x^2 = a$ | rozwiązania rzeczywiste | przykłady |
 |---|---|---|---|---|
 | **$a > 0$** | znak **minus** w nawiasie ($x^2 - 9$, $x^2 - 5$) | $x^2$ równe liczbie dodatniej | **dwa** rozwiązania: $x = -\sqrt{a}$ lub $x = \sqrt{a}$ | $x^2 - 9 = 0 \iff x = -3 \text{ lub } x = 3$; $x^2 - 5 = 0 \iff x = -\sqrt{5} \text{ lub } x = \sqrt{5}$ |
 | **$a = 0$** | samo $x^2$ | $x^2 = 0$ | **jedno** rozwiązanie: $x = 0$ | $x^2 = 0 \iff x = 0$ |
 | **$a < 0$** | znak **plus** w nawiasie ($x^2 + 4$, $x^2 + 1$) | $x^2$ równe liczbie ujemnej | **brak** rozwiązań rzeczywistych ($\emptyset$) | $x^2 + 4 = 0 \iff x^2 = -4$ (sprzeczność!) |
 
-Zwróć uwagę na przykład $x^2 - 5 = 0$: liczba $a = 5$ nie jest kwadratem liczby całkowitej, ale wciąż jest dodatnia! Rozwiązaniami są dwie liczby niewymierne: $x = -\sqrt{5}$ oraz $x = \sqrt{5}$ (można to też zobaczyć ze wzoru na różnicę kwadratów, który daje postać iloczynową $(x - \sqrt{5})(x + \sqrt{5}) = 0$).
+Zwróć uwagę na przykład $x^2 - 5 = 0$: liczba $a = 5$ nie jest kwadratem liczby całkowitej, ale wciąż jest dodatnia! Rozwiązaniami są dwie **liczby niewymierne** (takie, których nie da się zapisać jako zwykłego ułamka dwóch liczb całkowitych): $x = -\sqrt{5}$ oraz $x = \sqrt{5}$. Tę samą odpowiedź daje rozkład ze wzoru na różnicę kwadratów: $(x - \sqrt{5})(x + \sqrt{5}) = 0$.
 
 ```callout
 kind: uwaga
@@ -280,6 +303,39 @@ text: |
 ```
 
 ## Czynnik x³ − b = 0: dlaczego trzecia potęga ZAWSZE daje jedno rozwiązanie?
+
+Teraz podnieśmy stawkę do trzeciej potęgi: $x^3 - b = 0$, czyli:
+
+$$
+x^3 = b
+$$
+
+gdzie $b$ jest dowolną liczbą całkowitą (a nawet dowolną liczbą rzeczywistą). Czy znak plusa w nawiasie (na przykład $x^3 + 8 = 0$) oznacza tu brak rozwiązań? **Zdecydowanie NIE!**
+
+### Głębokie „dlaczego?”: potęga nieparzysta zachowuje znak!
+
+Przy drugiej potędze dwa minusy znosiły się nawzajem ($(-2) \cdot (-2) = +4$). Przy **trzeciej potędze** mnożymy **trzy** czynniki: dwa pierwsze dają wynik dodatni ($+4$), a trzeci czynnik ujemny z powrotem odwraca znak:
+
+$$
+(-2)^3 = (+4) \cdot (-2)
+$$
+
+$$
+(-2)^3 = -8
+$$
+
+Trzeci minus zostaje! Zobacz, co to oznacza dla wszystkich liczb rzeczywistych:
+- liczba dodatnia podniesiona do sześcianu daje liczbę **dodatnią** ($2^3 = 8$),
+- zero do sześcianu daje **zero** ($0^3 = 0$),
+- liczba ujemna do sześcianu daje liczbę **ujemną** ($(-2)^3 = -8$).
+
+Im większą liczbę $x$ podstawisz, tym większa jest wartość $x^3$. Wartości $x^3$ ściśle rosną od $-\infty$ do $+\infty$ i każdą możliwą liczbę $b$ mijają dokładnie **raz**. Dlatego dla **każdej** liczby rzeczywistej $b$ równanie $x^3 - b = 0$ (czyli $x^3 = b$) ma **dokładnie jedno** rozwiązanie rzeczywiste – **pierwiastek trzeciego stopnia** z $b$ (czyli jedyną liczbę, której sześcian daje $b$):
+
+$$
+x = \sqrt[3]{b}
+$$
+
+Zobacz to teraz na wykresie funkcji $y = x^3$ i sprawdź, że pozioma prosta $y = b$ zawsze przecina krzywą dokładnie w jednym punkcie.
 
 ```scene
 model: matematyka/iloczyn-rowny-zero-i-dziedzina
@@ -316,37 +372,6 @@ parts:
     name: Rozwiązania
     text: 'Zapis rozwiązań i ich liczba.'
 ```
-
-Teraz podnieśmy stawkę do trzeciej potęgi: $x^3 - b = 0$, czyli:
-
-$$
-x^3 = b
-$$
-
-gdzie $b$ jest dowolną liczbą całkowitą (a właściwie dowolną liczbą rzeczywistą). Czy tu też znak plusa w nawiasie (na przykład $x^3 + 8 = 0$) oznacza brak rozwiązań? **Zdecydowanie NIE!**
-
-### Głębokie „dlaczego?”: potęga nieparzysta zachowuje znak!
-
-Przy drugiej potędze dwa minusy znosiły się nawzajem ($(-2) \cdot (-2) = +4$). Przy **trzeciej potędze** mamy **trzy** czynniki: dwa pierwsze dają wynik dodatni ($+4$), a trzeci czynnik ujemny z powrotem odwraca znak:
-
-$$
-(-2)^3 = (+4) \cdot (-2)
-$$
-
-$$
-(-2)^3 = -8
-$$
-
-Trzeci minus zostaje! Zobacz, co to oznacza dla wszystkich liczb rzeczywistych:
-- liczba dodatnia podniesiona do sześcianu daje liczbę **dodatnią** ($2^3 = 8$),
-- zero do sześcianu daje **zero** ($0^3 = 0$),
-- liczba ujemna do sześcianu daje liczbę **ujemną** ($(-2)^3 = -8$).
-
-Ponadto im większą liczbę $x$ wstawisz, tym większa jest wartość $x^3$ – wartości $x^3$ ściśle rosną od $-\infty$ do $+\infty$ i każdą możliwą liczbę $b$ mijają dokładnie **jeden raz**. Dlatego dla **KAŻDEJ** liczby rzeczywistej $b$ równanie $x^3 - b = 0$ (czyli $x^3 = b$) ma **dokładnie jedno** rozwiązanie rzeczywiste:
-
-$$
-x = \sqrt[3]{b}
-$$
 
 Zobacz cztery kluczowe przykłady (zwróć szczególną uwagę na brak znaku „$\pm$”!):
 

@@ -13,19 +13,34 @@ keywords: [pochodna funkcji, iloraz różnicowy, prędkość chwilowa, styczna d
 
 ## Jak zmierzyć prędkość w jednej, pojedynczej chwili?
 
-Wyobraź sobie pociąg ruszający ze stacji po prostym torze. Droga przebyta przez ten pociąg (w metrach) po upływie $t$ sekund od startu dana jest wzorem:
+Prędkościomierz w aucie, tempo reakcji chemicznej, szybkość rozprzestrzeniania się epidemii i zmiana kosztów produkcji – wszystkie te wielkości opisują szybkość zmian w jednej, konkretnej chwili. Na maturze rozszerzonej to pojęcie otwiera drogę do wyznaczania stycznych, badania wzrostu i spadku funkcji oraz zadań optymalizacyjnych.
+
+Zobacz, skąd bierze się problem, na przykładzie pociągu ruszającego po prostym torze. Przebyta droga (w metrach) po upływie $t$ sekund wynosi:
 
 $$
 s(t) = 2t^2
 $$
 
-Obliczenie **średniej prędkości** pociągu między pierwszą a trzecią sekundą ruchu (od chwili $t_1 = 1\text{ s}$ do chwili $t_2 = 3\text{ s}$) nie sprawia żadnego problemu – dzielimy przyrost drogi przez czas trwania tego etapu:
+**Prędkość średnia** mierzy tempo zmiany na całym przedziale czasu – na przykład od $t_1 = 1\text{ s}$ do $t_2 = 3\text{ s}$ dzielimy przyrost drogi przez czas trwania ruchu:
 
 $$
 v_{\text{śr}} = \frac{s(3) - s(1)}{3 - 1} = \frac{18 - 2}{2} = 8\text{ m/s}
 $$
 
-A teraz postawmy pytanie, które przez wieki wprawiało w zakłopotanie fizyków i matematyków: **jaką dokładnie prędkość pokazuje prędkościomierz w jednej, konkretnej chwili $t_0 = 1\text{ s}$?** Jeśli spróbujesz wstawić do wzoru na prędkość średnią zerowy odstęp czasu $\Delta t = 0$, to w czasie równym zero pociąg przebywa zerową drogę $\Delta s = 0$, więc dostajesz pozbawiony sensu zapis $\frac{0}{0}$! Zwykła arytmetyka potrafi mierzyć średnie tempo zmian na przedziale, ale nie radzi sobie z pojedynczą chwilą.
+A jaką prędkość pokazuje prędkościomierz w pojedynczej chwili $t_0 = 1\text{ s}$? Gdy wstawisz zerowy odstęp czasu $\Delta t = 0$, pociąg przebywa zerową drogę $\Delta s = 0$ i dostajesz bezsensowne $\frac{0}{0}$. Zwykła arytmetyka potrafi liczyć tylko średnie na odcinku czasu, a nie wartość w jednej chwili.
+
+Zamiast wstawiać zero, zmierzmy prędkość średnią na coraz krótszych przedziałach $[1;\; 1 + h]$ dla malejącego przyrostu czasu $h$:
+
+| Przedział czasu $[1;\; 1 + h]$ | Przyrost czasu $h$ | Przyrost drogi $s(1 + h) - s(1)$ | Średnia prędkość $\frac{s(1 + h) - s(1)}{h}$ |
+|---|---|---|---|
+| $[1;\; 2]$ | $1\text{ s}$ | $8 - 2 = 6\text{ m}$ | $6\text{ m/s}$ |
+| $[1;\; 1{,}1]$ | $0{,}1\text{ s}$ | $2{,}42 - 2 = 0{,}42\text{ m}$ | $4{,}2\text{ m/s}$ |
+| $[1;\; 1{,}01]$ | $0{,}01\text{ s}$ | $2{,}0402 - 2 = 0{,}0402\text{ m}$ | $4{,}02\text{ m/s}$ |
+| $[1;\; 1{,}001]$ | $0{,}001\text{ s}$ | $2{,}004002 - 2 = 0{,}004002\text{ m}$ | $4{,}002\text{ m/s}$ |
+
+Im krótsze okno czasu $h$ bierzemy, tym bliżej liczby **$4\text{ m/s}$** stabilizuje się średnia prędkość. Tę granicę prędkości średnich przy $h \to 0$ nazywamy **prędkością chwilową** – a w matematyce **pochodną funkcji** $s(t)$ w punkcie $t_0 = 1$.
+
+Na wykresie drogi ułamek $\frac{s(1 + h) - s(1)}{h}$ jest jednocześnie nachyleniem prostej przez dwa punkty wykresu, zwanej **sieczną**. Gdy okno czasu $h$ kurczy się do zera, sieczna obraca się ku jednej granicznej prostej – **stycznej** do wykresu. Zobacz to na scenie poniżej.
 
 ```scene
 model: matematyka/sieczna-do-stycznej-pochodna
@@ -84,17 +99,6 @@ parts:
     text: 'Współrzędne punktów i iloraz różnicowy liczony na bieżąco.'
 ```
 
-Sprawdźmy jednak, co się dzieje, gdy będziemy mierzyć prędkość średnią na coraz krótszych odcinkach czasu zaczynających się w chwili $t_0 = 1\text{ s}$, czyli na przedziałach $[1;\; 1 + h]$ dla malejącego przyrostu czasu $h$:
-
-| Przedział czasu $[1;\; 1 + h]$ | Przyrost czasu $h$ | Przyrost drogi $s(1 + h) - s(1)$ | Średnia prędkość $\frac{s(1 + h) - s(1)}{h}$ |
-|---|---|---|---|
-| $[1;\; 2]$ | $1\text{ s}$ | $8 - 2 = 6\text{ m}$ | $6\text{ m/s}$ |
-| $[1;\; 1{,}1]$ | $0{,}1\text{ s}$ | $2{,}42 - 2 = 0{,}42\text{ m}$ | $4{,}2\text{ m/s}$ |
-| $[1;\; 1{,}01]$ | $0{,}01\text{ s}$ | $2{,}0402 - 2 = 0{,}0402\text{ m}$ | $4{,}02\text{ m/s}$ |
-| $[1;\; 1{,}001]$ | $0{,}001\text{ s}$ | $2{,}004002 - 2 = 0{,}004002\text{ m}$ | $4{,}002\text{ m/s}$ |
-
-Zobacz tę niezwykłą regularność! Im krótsze okno pomiarowe $h$ bierzemy, tym bliżej liczby **$4\text{ m/s}$** stabilizuje się średnia prędkość pociągu. Tę właśnie granicę średnich prędkości przy $h \to 0$ nazywamy **prędkością chwilową** – a w matematyce **pochodną funkcji** $s(t)$ w punkcie $t_0 = 1$. Co więcej, za chwilę przekonasz się, że dokładnie ta sama granica wyznacza nachylenie prostej stycznej do wykresu funkcji!
-
 ```recap
 title: Zanim zaczniesz – przypomnij sobie współczynnik kierunkowy i tangens kąta
 prompt: Otwórz wybraną kartę, aby odświeżyć wiedzę o prostych i trygonometrii z poziomu podstawowego.
@@ -117,7 +121,7 @@ tabs:
 
 ## Iloraz różnicowy i definicja pochodnej funkcji w punkcie
 
-Uogólnijmy teraz nasz rachunek dla pociągu na dowolną funkcję $f$, określoną w pewnym otoczeniu ustalonego punktu $x_0$. Wybierzmy niewielki, niezerowy przyrost argumentu $h \neq 0$ (taki, aby punkt $x_0 + h$ nadal leżał w tym otoczeniu), dzięki czemu otrzymujemy drugi argument $x_0 + h$. Wartość funkcji zmienia się wówczas o różnicę $f(x_0 + h) - f(x_0)$.
+Uogólnijmy nasz rachunek na dowolną funkcję $f$, określoną w pewnym **otoczeniu** punktu $x_0$ (czyli na krótkim przedziale otwartym zawierającym $x_0$). Wybierzmy mały, niezerowy przyrost argumentu $h \neq 0$, dla którego punkt $x_0 + h$ nadal leży w tym otoczeniu. Wartość funkcji zmienia się wówczas o różnicę $f(x_0 + h) - f(x_0)$.
 
 Iloraz przyrostu wartości funkcji do przyrostu argumentu:
 
@@ -125,7 +129,7 @@ $$
 \frac{f(x_0 + h) - f(x_0)}{h}
 $$
 
-nazywamy **ilorazem różnicowym** funkcji $f$ w punkcie $x_0$ (dla przyrostu $h$). Oznacza on **średnią szybkość zmian** funkcji $f$ między argumentem $x_0$ a argumentem $x_0 + h$. Gdy podstawimy $x = x_0 + h$ (wtedy $h = x - x_0$), ten sam iloraz różnicowy przyjmuje równoważną postać $\frac{f(x) - f(x_0)}{x - x_0}$.
+nazywamy **ilorazem różnicowym** funkcji $f$ w punkcie $x_0$ dla przyrostu $h$. Oznacza on **średnią szybkość zmian** funkcji na odcinku między $x_0$ a $x_0 + h$ – to jeszcze nie jest pochodna, bo nie przeszliśmy do granicy. Po podstawieniu $x = x_0 + h$ ($h = x - x_0$) ma on równoważną postać $\frac{f(x) - f(x_0)}{x - x_0}$.
 
 ```callout
 kind: definicja
@@ -140,7 +144,7 @@ text: |
   Jeśli ta skończona granica istnieje, mówimy, że funkcja $f$ jest **różniczkowalna w punkcie $x_0$**. Gdy pochodna istnieje w każdym punkcie pewnego zbioru $D'$, przyporządkowanie $x \mapsto f'(x)$ tworzy nową funkcję zwaną **funkcją pochodną** (lub krótko: pochodną funkcji $f$).
 ```
 
-Zauważ, że dla każdej funkcji ciągłej w punkcie $x_0$ (a tylko takie funkcje mogą mieć w tym punkcie pochodną) przy $h \to 0$ stajemy przed symbolem nieoznaczonym $\left[\frac{0}{0}\right]$ – ponieważ zarówno licznik $f(x_0 + h) - f(x_0)$, jak i mianownik $h$ dążą wtedy do zera. Właśnie po to w poprzedniej lekcji ćwiczyliśmy usuwanie symbolu $\left[\frac{0}{0}\right]$! Sprawdźmy algebraicznie, że prędkość chwilowa naszego pociągu w chwili $t_0 = 1\text{ s}$ rzeczywiście wynosi dokładnie $4\text{ m/s}$.
+Dla każdej funkcji ciągłej w punkcie $x_0$ (a tylko takie mogą mieć tam pochodną) przy $h \to 0$ pojawia się **symbol nieoznaczony $\left[\frac{0}{0}\right]$**. Zarówno licznik $f(x_0 + h) - f(x_0)$, jak i mianownik $h$ dążą wtedy do zera. Właśnie po to w poprzedniej lekcji ćwiczyliśmy usuwanie symbolu $\left[\frac{0}{0}\right]$! Sprawdźmy algebraicznie, że prędkość chwilowa pociągu w chwili $t_0 = 1\text{ s}$ wynosi dokładnie $4\text{ m/s}$.
 
 ```derivation
 title: 'Przykład 1: Prędkość chwilowa pociągu z definicji pochodnej'
@@ -170,6 +174,32 @@ result: 'Prędkość chwilowa pociągu dokładnie po jednej sekundzie ruchu wyno
 ```
 
 ## Interpretacja geometryczna: od siecznej do stycznej
+
+Spójrzmy na ten sam ułamek $\frac{f(x_0 + h) - f(x_0)}{h}$ oczami geometrii. Na wykresie funkcji $f$ zaznaczamy dwa punkty: nieruchomy punkt $P = (x_0,\; f(x_0))$ oraz sąsiedni punkt $Q = (x_0 + h,\; f(x_0 + h))$. Prosta przechodząca przez dwa punkty wykresu $P$ i $Q$ nazywa się **sieczną**.
+
+Ze wzoru na współczynnik kierunkowy prostej przez dwa punkty nachylenie siecznej $PQ$ wynosi:
+
+$$
+a_{PQ} = \frac{f(x_0 + h) - f(x_0)}{(x_0 + h) - x_0} = \frac{f(x_0 + h) - f(x_0)}{h}
+$$
+
+To dokładnie ten sam iloraz różnicowy, który przed chwilą opisywał średnią prędkość. Zobacz w czterech krokach, jak sieczna zamienia się w **styczną**, której współczynnik kierunkowy równa się tangensowi jej **kąta nachylenia** $\alpha$ (kąta od $0^\circ$ do $180^\circ$ mierzonego przeciwnie do wskazówek zegara od prawej półosi $Ox$).
+
+```steps
+title: Jak sieczna zamienia się w styczną?
+steps:
+  - title: Wybieramy punkt startowy i sąsiada
+    text: 'Na wykresie funkcji $f$ ustalamy punkt $P = (x_0,\; f(x_0))$ oraz drugi punkt $Q = (x_0 + h,\; f(x_0 + h))$ odsunięty poziomo o $h$.'
+  - title: Prowadzimy prostą sieczną przez P i Q
+    text: 'Współczynnik kierunkowy siecznej $PQ$ jest równy ilorazowi różnicowemu $a_{PQ} = \frac{f(x_0 + h) - f(x_0)}{h}$.'
+  - title: Zbliżamy punkt Q do punktu P wzdłuż wykresu
+    text: 'Gdy zmniejszamy przyrost $h$ do zera ($h \to 0$), punkt $Q$ ślizga się po wykresie coraz bliżej punktu $P$, a sieczna obraca się wokół punktu $P$.'
+  - title: Otrzymujemy położenie graniczne – styczną
+    text: 'Graniczne położenie siecznej to **prosta styczna** do wykresu funkcji $f$ w punkcie $P$. Jej współczynnik kierunkowy jest równy pochodnej: $a_{\text{stycznej}} = f''(x_0) = \operatorname{tg} \alpha$.'
+done: Rozumiem geometryczny sens pochodnej!
+```
+
+Przetestuj ten obrót siecznej w styczną na paraboli poniżej.
 
 ```scene
 model: matematyka/sieczna-do-stycznej-pochodna
@@ -224,30 +254,6 @@ parts:
   - id: odczyt
     name: Rachunek
     text: 'Iloraz różnicowy dla bieżącego $h$, a po włączeniu stycznej – wartość pochodnej i kąt.'
-```
-
-Spójrzmy teraz na dokładnie ten sam ułamek $\frac{f(x_0 + h) - f(x_0)}{h}$ oczami geometrii. Na wykresie funkcji $f$ zaznaczamy dwa punkty: nieruchomy punkt $P = (x_0,\; f(x_0))$ oraz sąsiedni punkt $Q = (x_0 + h,\; f(x_0 + h))$. Prosta przechodząca przez punkty $P$ i $Q$ przecina wykres funkcji w co najmniej dwóch punktach $P$ i $Q$ i nazywa się **sieczną**.
-
-Jaki jest współczynnik kierunkowy tej siecznej $PQ$? Ze wzoru na współczynnik kierunkowy prostej przechodzącej przez dwa punkty otrzymujemy:
-
-$$
-a_{PQ} = \frac{f(x_0 + h) - f(x_0)}{(x_0 + h) - x_0} = \frac{f(x_0 + h) - f(x_0)}{h}
-$$
-
-To **dokładnie ten sam iloraz różnicowy**, który przed chwilą opisywał średnią prędkość! Zobaczmy w czterech krokach, co dzieje się z prostą sieczną $PQ$, gdy przyrost $h$ maleje do zera.
-
-```steps
-title: Jak sieczna zamienia się w styczną?
-steps:
-  - title: Wybieramy punkt startowy i sąsiada
-    text: 'Na wykresie funkcji $f$ ustalamy punkt $P = (x_0,\; f(x_0))$ oraz drugi punkt $Q = (x_0 + h,\; f(x_0 + h))$ odsunięty poziomo o $h$.'
-  - title: Prowadzimy prostą sieczną przez P i Q
-    text: 'Współczynnik kierunkowy siecznej $PQ$ jest równy ilorazowi różnicowemu $a_{PQ} = \frac{f(x_0 + h) - f(x_0)}{h}$.'
-  - title: Zbliżamy punkt Q do punktu P wzdłuż wykresu
-    text: 'Gdy zmniejszamy przyrost $h$ do zera ($h \to 0$), punkt $Q$ ślizga się po wykresie coraz bliżej punktu $P$, a sieczna obraca się wokół punktu $P$.'
-  - title: Otrzymujemy położenie graniczne – styczną
-    text: 'Graniczne położenie siecznej to **prosta styczna** do wykresu funkcji $f$ w punkcie $P$. Jej współczynnik kierunkowy jest równy pochodnej: $a_{\text{stycznej}} = f''(x_0) = \operatorname{tg} \alpha$.'
-done: Rozumiem geometryczny sens pochodnej!
 ```
 
 Znak pochodnej $f'(x_0)$ natychmiast przekłada się na kształt wykresu w punkcie $x_0$:
@@ -351,6 +357,14 @@ final: 'f''(x) = -\frac{1}{x^2}'
 result: 'Zgodność z wykresem: dla każdego $x \neq 0$ liczba $-\frac{1}{x^2}$ jest ujemna – i rzeczywiście obie gałęzie hiperboli $y = \frac{1}{x}$ stale opadają.'
 ```
 
+Czy każda funkcja o nieprzerwanym wykresie ma pochodną w każdym punkcie? **Nie!** Rozważ funkcję $g(x) = \lvert x \rvert$ w punkcie $x_0 = 0$. Jej wykres składa się z dwóch półprostych spotykających się w punkcie $(0,\; 0)$ w ostrym załamaniu (w kształcie litery V).
+
+Ponieważ $g(0 + h) - g(0) = \lvert h \rvert$, obliczmy osobno granice jednostronne ilorazu różnicowego $\frac{\lvert h \rvert}{h}$:
+- Dla $h > 0$ ($h \to 0^+$) mamy $\lvert h \rvert = h$, więc iloraz wynosi $\frac{h}{h} = 1$ i granica prawostronna jest równa $1$.
+- Dla $h < 0$ ($h \to 0^-$) mamy $\lvert h \rvert = -h$, więc iloraz wynosi $\frac{-h}{h} = -1$ i granica lewostronna jest równa $-1$.
+
+Granice jednostronne ilorazu różnicowego są różne ($-1 \neq 1$), więc funkcja $g(x) = \lvert x \rvert$ **nie ma pochodnej w punkcie $x_0 = 0$**. Z lewej strony wykres ma nachylenie $-1$, z prawej $+1$, więc w ostrym załamaniu nie da się położyć jednej stycznej. Zobacz ten przeskok na scenie poniżej.
+
 ```scene
 model: matematyka/sieczna-do-stycznej-pochodna
 title: Ostre załamanie – sieczna przeskakuje
@@ -392,11 +406,7 @@ parts:
     text: 'Iloraz różnicowy $\frac{\lvert h \rvert}{h}$: zawsze $1$ albo $-1$.'
 ```
 
-Czy każda funkcja o nieprzerwanym wykresie ma pochodną w każdym punkcie? **Nie!** Rozważ funkcję $g(x) = \lvert x \rvert$ w punkcie $x_0 = 0$. Jej wykres składa się z dwóch półprostych spotykających się w początku układu współrzędnych w ostrym wierzchołku (przypominającym literę V). Ponieważ $g(0 + h) - g(0) = \lvert h \rvert - 0 = \lvert h \rvert$, obliczmy osobno granice jednostronne ilorazu różnicowego $\frac{\lvert h \rvert}{h}$ w punkcie $x_0 = 0$:
-- dla argumentów po prawej stronie ($h \to 0^+$, czyli $h > 0$) zachodzi $\lvert h \rvert = h$, więc iloraz różnicowy upraszcza się do ułamka $\frac{h}{h} = 1$, skąd granica prawostronna wynosi $1$,
-- dla argumentów po lewej stronie ($h \to 0^-$, czyli $h < 0$) zachodzi $\lvert h \rvert = -h$, więc iloraz różnicowy upraszcza się do ułamka $\frac{-h}{h} = -1$, skąd granica lewostronna wynosi $-1$.
-
-Granice jednostronne ilorazu różnicowego są różne ($-1 \neq 1$), więc granica obustronna nie istnieje – funkcja $g(x) = \lvert x \rvert$ **nie ma pochodnej w punkcie $x_0 = 0$**. Geometrycznie widać powód jak na dłoni: z lewej strony wykres ma stałe nachylenie $-1$, z prawej stałe nachylenie $+1$, więc w ostrym „załamaniu” w punkcie $(0,\; 0)$ nie da się jednoznacznie położyć jednej stycznej.
+Pochodna nie istnieje także wtedy, gdy wykres ma **styczną pionową** – czyli prostą pionową, której nachylenie ucieka do nieskończoności i nie daje skończonego współczynnika kierunkowego.
 
 ```callout
 kind: uwaga

@@ -12,9 +12,33 @@ keywords: [sprawdzian, metale, metaloidy, wiązanie metaliczne, jony proste, sto
 
 ## Instrukcja pracy i punktacja
 
-Sprawdzian trwa **45 minut** i składa się z dwóch części:
-- **Część I – Test wyboru (9 pytań, 9 punktów):** sprawdza precyzję posługiwania się pojęciami, wzorami i regułami tego rozdziału z natychmiastową informacją zwrotną.
-- **Część II – Zadania otwarte z kluczem odpowiedzi (8 zadań, 26 punktów):** zapisz najpierw swoje pełne rozwiązania (wraz z równaniami i uzasadnieniami) na kartce lub w zeszycie, a dopiero potem odsłoń rozwiązanie i policz punkty.
+Właściwości metali, reakcje utleniania-redukcji i ogniwa galwaniczne stoją za działaniem domowej instalacji elektrycznej, korozją konstrukcji oraz pracą każdej baterii i akumulatora. Ten sprawdzian trwa **45 minut** i pozwala sprawdzić opanowanie całego działu przed kolejnymi tematami o bilansie redoks, sile elektromotorycznej i ochronie przed korozją.
+
+Zestaw składa się z dwóch części (łącznie **35 punktów**):
+- **Część I – Test wyboru (9 pytań, 9 punktów):** sprawdza precyzję posługiwania się pojęciami, wzorami i regułami z natychmiastową informacją zwrotną.
+- **Część II – Zadania otwarte z kluczem odpowiedzi (8 zadań, 26 punktów):** zapisz najpierw pełne rozwiązania (z równaniami i uzasadnieniami) na kartce lub w zeszycie. Dopiero potem odsłoń klucz i policz zdobyte punkty.
+
+```recap
+title: 'Zanim zaczniesz – szybkie przypomnienie przed sprawdzianem'
+prompt: 'Jeśli przed startem lub po sprawdzeniu wyników chcesz odświeżyć konkretny temat, otwórz wybraną kartę.'
+tabs:
+  - label: 'Pełna powtórka rozdziału'
+    text: 'Zestawienie trendów okresowych, wiązania metalicznego, stopni utlenienia, szeregu elektrochemicznego oraz zasady działania ogniw.'
+    link: /lekcja/pp2026-lo-1-chemia-podstawowy/powtorka-metale-i-ogniwa
+    linkLabel: 'Wróć do powtórki rozdziału'
+  - label: 'Wiązanie metaliczne i przewodnictwo'
+    text: 'Sieć dodatnich kationów w morzu swobodnych elektronów wyjaśnia przewodnictwo elektryczne i cieplne, kowalność, ciągliwość i połysk metali.'
+    link: /lekcja/pp2026-lo-1-chemia-podstawowy/wiazanie-metaliczne-i-przewodnictwo
+    linkLabel: 'Wróć do lekcji o wiązaniu metalicznym'
+  - label: 'Jony proste i stopnie utlenienia'
+    text: 'Pierwiastek w stanie wolnym ma stopień utlenienia $0$, a w jonie prostym równy jego ładunkowi. Reduktor oddaje elektrony i ulega utlenieniu.'
+    link: /lekcja/pp2026-lo-1-chemia-podstawowy/jony-proste-i-stopien-utlenienia
+    linkLabel: 'Wróć do lekcji o stopniach utlenienia'
+  - label: 'Ogniwo Volty i przepływ ładunków'
+    text: 'Anoda (`-`) to bardziej aktywny metal (utlenianie), katoda (`+`) to miejsce redukcji. Elektrony płyną drutem od anody do katody, a w roztworze wędrują jony.'
+    link: /lekcja/pp2026-lo-1-chemia-podstawowy/laboratorium-ogniwo-volty
+    linkLabel: 'Wróć do laboratorium o ogniwie Volty'
+```
 
 ```callout
 kind: wskazowka

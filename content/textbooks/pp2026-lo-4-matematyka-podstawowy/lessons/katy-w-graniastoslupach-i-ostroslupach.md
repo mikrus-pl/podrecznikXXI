@@ -13,17 +13,36 @@ keywords: [stereometria, rzut prostokątny, kąt między odcinkiem a płaszczyzn
 
 ## Dlaczego oczy w stereometrii potrafią oszukać?
 
-Wyobraź sobie, że patrzysz na zdjęcie namiotu w kształcie piramidy albo rysujesz w zeszycie zwykły sześcian. Na płaskiej kartce kąt prosty w podstawie sześcianu wygląda jak kąt $60^\circ$ albo $120^\circ$, a równe krawędzie wydają się mieć różne długości. Kartka ma tylko dwa wymiary, więc perspektywa nieustannie zniekształca kąty z przestrzeni 3D.
+**Stereometria** to dział geometrii badający figury trójwymiarowe (bryły) – w przeciwieństwie do planimetrii, która zajmuje się płaskimi figurami na kartce. Korzysta z niej każdy architekt projektujący dach, inżynier budujący konstrukcje stalowe i twórca grafiki 3D, a na maturze stereometria wraca w zadaniach otwartych za wysokie punkty.
 
-Właśnie przez to złudzenie większość osób na sprawdzianach wpada w jedną i tę samą pułapkę: kiedy w zadaniu pojawia się pytanie o **kąt nachylenia ściany bocznej ostrosłupa do podstawy**, ręka odruchowo zaznacza kąt przy **krawędzi bocznej** na brzegu rysunku. Wygląda tam bardzo ładnie i wyraźnie – ale to **zupełnie inny kąt**!
+Gdy rysujesz na płaskiej kartce sześcian albo piramidę, perspektywa zniekształca prawdziwe kąty z przestrzeni 3D. Kąt prosty w podstawie sześcianu wygląda na rysunku jak $60^\circ$ albo $120^\circ$, a równe krawędzie wydają się mieć różne długości.
 
-W tej lekcji poznasz jedną, niezawodną zasadę, która rozbraja każdą pułapkę widzenia przestrzennego: metodę **rzutu prostokątnego** i **„wyciągania” płaskiego trójkąta prostokątnego z bryły 3D**. Od tej chwili przestaniesz zgadywać z rysunku i zaczniesz widzieć kąty w przestrzeni tak wyraźnie jak na płaskiej kartce.
+Przez to złudzenie wiele osób wpada na sprawdzianach w tę samą pułapkę. Gdy zadanie pyta o **kąt nachylenia ściany bocznej ostrosłupa do podstawy**, ręka odruchowo zaznacza kąt przy **krawędzi bocznej** na brzegu rysunku – a to zupełnie inny kąt!
+
+W tej lekcji poznasz niezawodną metodę **rzutu prostokątnego** i **„wyciągania” płaskiego trójkąta prostokątnego z bryły 3D**. Dzięki niej przestaniesz zgadywać z rysunku i odblokujesz pewne rozwiązywanie zadań o kątach w przestrzeni.
+
+```recap
+title: Zanim zaczniesz – narzędzia z planimetrii potrzebne w 3D
+prompt: Każde zadanie ze stereometrii sprowadzamy do płaskiego trójkąta prostokątnego. Jeśli chcesz odświeżyć trygonometrię, własności kwadratu albo podział wysokości trójkąta równobocznego, otwórz odpowiednią zakładkę.
+tabs:
+  - label: Sinus, cosinus i tangens kąta ostrego
+    text: 'W trójkącie prostokątnym tangens kąta ostrego to stosunek przyprostokątnej naprzeciw kąta do przyprostokątnej przy kącie, a sinus i cosinus łączą przyprostokątne z przeciwprostokątną.'
+    link: /lekcja/pp2026-lo-1-matematyka-podstawowy/t-iv-2
+  - label: Przekątne kwadratu i prostokąta
+    text: 'Przekątna kwadratu o boku $a$ ma długość $a\sqrt{2}$, a w prostokącie o bokach $a$ i $b$ długość przekątnej wyznaczamy z twierdzenia Pitagorasa: $d = \sqrt{a^2 + b^2}$.'
+    link: /lekcja/pp2026-lo-1-matematyka-podstawowy/katy-i-przekatne-czworokatow
+  - label: Środek trójkąta równobocznego
+    text: 'Środkowe (i wysokości) trójkąta równobocznego o boku $a$ mają długość $h_p = \frac{a\sqrt{3}}{2}$ i dzielą się w środku trójkąta w stosunku $2 : 1$, licząc od wierzchołka.'
+    link: /lekcja/pp2026-lo-2-matematyka-podstawowy/srodkowe-i-dwusieczna-w-trojkacie
+```
 
 ## Głębokie „dlaczego?”: Słońce w zenicie i złota zasada rzutu prostokątnego
 
-Wyobraź sobie pochylony maszt albo drabinę opartą o ziemię. Jeśli zapytasz: *„pod jakim kątem maszt jest nachylony do ziemi?”*, to od razu poczujesz intuicyjnie, o który kąt chodzi. Ale spójrz na to precyzyjnie: przez punkt, w którym maszt dotyka ziemi, przechodzi nieskończenie wiele prostych leżących na płaszczyźnie ziemi! Z każdą z nich maszt tworzy inny kąt – od ostrego (w stronę, w którą się pochyla) aż po $90^\circ$ (z prostą poprzeczną) i rozwarty (z tyłu za masztem). Który z tych wszystkich kątów jest „tym właściwym”?
+Wyobraź sobie pochylony maszt albo drabinę opartą o ziemię. Gdy pytasz, pod jakim kątem maszt jest nachylony do ziemi, od razu czujesz intuicyjnie, o co chodzi. Spójrz jednak precyzyjnie: przez punkt styku masztu z ziemią przechodzi nieskończenie wiele prostych leżących na podłożu.
 
-Zastosuj obraz **Słońca stojącego dokładnie w zenicie** (prosto nad głową, pod kątem $90^\circ$ do płaszczyzny ziemi). Z górnego końca masztu spuść w myślach pion z ciężarkiem – promień padający prostopadle do płaszczyzny. Miejsce, w którym ciężarek dotknie ziemi, to **rzut prostokątny** górnego punktu (spodek wysokości). Cień całego masztu na ziemi to **rzut prostokątny odcinka na płaszczyznę**.
+Z każdą z tych prostych maszt tworzy inny kąt – od ostrego z przodu, przez $90^\circ$ z prostą poprzeczną, aż po rozwarty z tyłu. Który z tych wszystkich kątów mierzy prawdziwe nachylenie masztu do płaszczyzny ziemi?
+
+Zastosuj obraz **Słońca stojącego dokładnie w zenicie** (prosto nad głową, pod kątem $90^\circ$ do ziemi). Z górnego końca masztu opuść odcinek prostopadły do płaszczyzny podłoża. Punkt, w którym ten pion dotyka płaszczyzny, nazywamy **spodkiem wysokości** (albo **rzutem prostokątnym** tego punktu), a cień całego masztu na ziemi to **rzut prostokątny odcinka na płaszczyznę**.
 
 ```text
           B (górny koniec odcinka)
@@ -71,11 +90,30 @@ Spójrz na klasyk maturalny w sześcianie: jaki jest kąt między **przekątną 
                         Trójkąt AB1D1 jest RÓWNOBOCZNY -> kąt wynosi 60°!
 ```
 
-To samo działa w prostopadłościanie dla przekątnej ściany i krawędzi podstawy: przesuwasz krawędź równolegle do ściany albo na sąsiedni wierzchołek i od razu widzisz płaski trójkąt (najczęściej prostokątny lub równoramienny), z którego wyliczasz kąt z twierdzenia Pitagorasa, cosinusów albo trygonometrii!
+To samo działa w prostopadłościanie dla przekątnej ściany i krawędzi podstawy. Przesuwasz krawędź równolegle do ściany albo na sąsiedni wierzchołek i od razu widzisz płaski trójkąt (zwykle prostokątny lub równoramienny), z którego wyliczasz szukany kąt.
 
 ## Kąt między odcinkiem a ścianą w graniastosłupie prostym
 
-Zobacz, jak błyskawicznie działa zasada pionowego cienia w prostopadłościanie (i w szczególności w graniastosłupie prawidłowym czworokątnym, którego podstawą jest kwadrat o boku $a$, a wysokością jest krawędź boczna $H$).
+Zanim spojrzysz na model 3D, upewnij się, że dokładnie rozróżniasz dwa pojęcia:
+
+- **Graniastosłup prosty** to bryła mająca dwie identyczne (przystające), równoległe podstawy oraz krawędzie boczne stojące **prostopadle** do tych podstaw (dlatego każda ściana boczna jest prostokątem, a wysokość bryły $H$ jest równa krawędzi bocznej).
+- **Graniastosłup prawidłowy** to szczególny graniastosłup prosty, którego podstawa jest **wielokątem foremnym** (ma wszystkie boki i kąty równe). Na przykład **graniastosłup prawidłowy czworokątny** ma w podstawie kwadrat (a nie dowolny prostokąt!), a trójkątny – trójkąt równoboczny.
+
+Dla tej samej przekątnej bryły $AC_1 = D$ w graniastosłupie prawidłowym czworokątnym istnieją dwa klasyczne, ale **różne** kąty:
+
+1. **Kąt $\alpha$ między przekątną graniastosłupa $AC_1$ a płaszczyzną podstawy $ABCD$:**
+   - Punkt $A$ leży już w podstawie.
+   - Z punktu $C_1$ opuszczamy pion prostopadły do podstawy – trafia on w wierzchołek $C$, bo krawędź boczna $CC_1$ stoi pionowo.
+   - Rzutem przekątnej $AC_1$ na podstawę jest więc **przekątna podstawy** $AC = d$.
+   - Wyciągamy z bryły płaski trójkąt prostokątny $ACC_1$ z kątem prostym przy $C$: jego przyprostokątne to $d$ i $H$, a przeciwprostokątna to $D$.
+
+2. **Kąt $\gamma$ między tą samą przekątną $AC_1$ a ścianą boczną $ABB_1A_1$:**
+   - Punkt $A$ leży już w ścianie bocznej $ABB_1A_1$.
+   - Teraz „ziemią” staje się pionowa ściana $ABB_1A_1$. Opuszczamy odcinek prostopadły z $C_1$ na tę ścianę – trafia on w $B_1$, bo krawędź $C_1B_1$ jest prostopadła zarówno do $A_1B_1$, jak i do $B_1B$.
+   - Rzutem przekątnej $AC_1$ na ścianę boczną jest **przekątna ściany bocznej** $AB_1$.
+   - Wyciągamy płaski trójkąt prostokątny $AB_1C_1$ z kątem prostym przy $B_1$: jego przyprostokątne to krawędź podstawy $B_1C_1$ i przekątna ściany $AB_1$, a przeciwprostokątna to wciąż $AC_1 = D$.
+
+Sprawdź oba trójkąty na interaktywnym modelu 3D poniżej:
 
 ```scene
 model: matematyka/przekroje-graniastoslupa-i-ostroslupa
@@ -140,20 +178,6 @@ parts:
     text: 'Długości zapisane dokładnie, z przybliżeniem, i miara kąta liczona z modelu.'
 ```
 
-Mamy tu dwa klasyczne, ale **różne** kąty dla tej samej przekątnej bryły $AC_1 = D$:
-
-1. **Kąt $\alpha$ między przekątną graniastosłupa $AC_1$ a płaszczyzną podstawy $ABCD$:**
-   - Punkt $A$ już leży w podstawie.
-   - Z punktu $C_1$ opuszczamy pion prostopadły do podstawy – trafia on dokładnie w wierzchołek $C$ (bo krawędź boczna $CC_1$ w graniastosłupie prostym jest prostopadła do podstawy!).
-   - Rzutem przekątnej $AC_1$ na podstawę jest więc **przekątna podstawy** $AC = d$.
-   - Wyciągamy z bryły płaski trójkąt prostokątny $ACC_1$ z kątem prostym przy $C$: jego przyprostokątne to $d$ i $H$, a przeciwprostokątna to $D$.
-
-2. **Kąt $\gamma$ między tą samą przekątną $AC_1$ a ścianą boczną $ABB_1A_1$:**
-   - Punkt $A$ już leży w ścianie bocznej $ABB_1A_1$.
-   - Teraz „ziemią” staje się pionowa ściana $ABB_1A_1$! Opuszczamy odcinek prostopadły z $C_1$ na tę ścianę – trafia on dokładnie w $B_1$ (bo krawędź $C_1B_1$ jest prostopadła zarówno do $A_1B_1$, jak i do $B_1B$).
-   - Rzutem przekątnej $AC_1$ na ścianę boczną jest **przekątna ściany bocznej** $AB_1$.
-   - Wyciągamy płaski trójkąt prostokątny $AB_1C_1$ z kątem prostym przy $B_1$: jego przyprostokątne to krawędź podstawy $B_1C_1 = b$ (w kwadracie $a$) i przekątna ściany $AB_1$, a przeciwprostokątna to wciąż $AC_1 = D$.
-
 ```text
   Graniastosłup 3D:                  Wyciągnięte trójkąty 2D:
 
@@ -176,7 +200,29 @@ text: 'W trójkącie $AB_1C_1$ kąt prosty leży przy wierzchołku **$B_1$**, mi
 
 ## Pułapka nr 1 w stereometrii: krawędź boczna czy ściana boczna ostrosłupa?
 
-Teraz przechodzimy do najważniejszego rozróżnienia w całym rozdziale. Rozważmy **ostrosłup prawidłowy** (jego podstawa jest wielokątem foremnym – np. kwadratem lub trójkątem równobocznym – a spodek wysokości $O$ leży dokładnie w środku podstawy).
+Teraz przechodzimy do najważniejszego rozróżnienia w całym rozdziale. **Ostrosłup prawidłowy** to bryła mająca jedną podstawę będącą wielokątem foremnym (np. kwadratem lub trójkątem równobocznym), w której **spodek wysokości** $O$ leży dokładnie w geometrycznym środku podstawy. Wszystkie jego ściany boczne to przystające trójkąty równoramienne (a nie prostokąty jak w graniastosłupie).
+
+### 1. Kąt nachylenia krawędzi bocznej do podstawy (α)
+
+Krawędź boczna $SA$ to **odcinek**, więc stosujemy wprost zasadę cienia:
+
+- Punkt $A$ leży na podstawie, a pion z wierzchołka $S$ pada na środek podstawy $O$ ($SO = H$).
+- Cieniem krawędzi bocznej $SA$ na podstawie jest odcinek $OA$ – czyli **promień okręgu opisanego na podstawie** $R$ (odległość od środka wielokąta do jego wierzchołka).
+- Wyciągnięty trójkąt prostokątny to $\triangle SOA$: przyprostokątne $H$ i $R$, przeciwprostokątna $b = SA$ (krawędź boczna).
+
+### 2. Kąt dwuścienny między ścianą boczną a podstawą (β) – analogia otwartego laptopa!
+
+A co wtedy, gdy pytamy o kąt między **dwiema płaszczyznami** (ścianą boczną a podstawą)? Taki kąt nazywamy **kątem dwuściennym**.
+
+Wyobraź sobie **otwartego laptopa** leżącego na biurku. Zawias ekranu to wspólna krawędź obu płaszczyzn – w ostrosłupie jest nią **krawędź podstawy** $BC$. Aby zmierzyć kątomierzem nachylenie ekranu do klawiatury, musisz przyłożyć kątomierz **prostopadle do zawiasu**. Ukośne przyłożenie dałoby zbyt mały, nieprawdziwy wynik.
+
+W ostrosłupie prawidłowym robimy dokładnie to samo:
+
+- Prowadzimy wysokość ściany bocznej $SM = h_b$ (zwaną też **apotemą ściany bocznej**) prostopadle do krawędzi podstawy $BC$. Ponieważ ściana boczna $\triangle BCS$ jest trójkątem równoramiennym ($SB = SC$), wysokość $h_b$ trafia dokładnie w **środek $M$ krawędzi $BC$**.
+- Odcinek poprowadzony w podstawie ze środka $O$ prostopadle do boku $BC$ także trafia w środek $M$. Jego długość to **promień okręgu wpisanego w podstawę** $r = OM$ (odległość od środka wielokąta do środka boku – krótsza niż $R$!).
+- Wyciągnięty trójkąt prostokątny to $\triangle SOM$: przyprostokątne $H$ i $r$, przeciwprostokątna $h_b = SM$ (wysokość ściany bocznej, a nie krawędź boczna $b$!).
+
+Porównaj oba trójkąty na modelu 3D poniżej i sprawdź, dlaczego ściana boczna jest zawsze bardziej stroma niż krawędź boczna:
 
 ```scene
 model: matematyka/przekroje-graniastoslupa-i-ostroslupa
@@ -245,26 +291,6 @@ parts:
     name: Rachunek
     text: 'Miara kąta i twierdzenie Pitagorasa dla podświetlonego trójkąta.'
 ```
-
-### 1. Kąt nachylenia krawędzi bocznej do podstawy (α)
-
-Krawędź boczna $SA$ to **odcinek**. Stosujemy więc wprost zasadę cienia:
-- Punkt $A$ leży na podstawie.
-- Pion z wierzchołka $S$ pada na środek podstawy $O$ ($SO = H$).
-- Cieniem krawędzi bocznej $SA$ na podstawie jest odcinek $OA$ – czyli **promień okręgu opisanego na podstawie** $R$ (odległość od środka wielokąta do jego wierzchołka!).
-- Wyciągnięty trójkąt prostokątny to $\triangle SOA$: przyprostokątne $H$ i $R$, przeciwprostokątna $b = SA$ (krawędź boczna).
-
-### 2. Kąt dwuścienny między ścianą boczną a podstawą (β) – analogia otwartego laptopa!
-
-A co wtedy, gdy pytamy o kąt między **dwiema płaszczyznami** (ścianą boczną a podstawą)?
-
-Wyobraź sobie **otwartego laptopa** (albo książkę) leżącego na biurku. Zawias ekranu to krawędź wspólna obu płaszczyzn – w ostrosłupie jest nią **krawędź podstawy** $AB$. Jeśli chcesz zmierzyć kątomierzem, pod jakim kątem odchylony jest ekran od klawiatury, to jak przyłożysz kątomierz? **Dokładnie prostopadle do zawiasu!** Gdyby przyłożyć kątomierz ukośnie względem zawiasu, zmierzony kąt byłby za mały i nic nie mówiłby o prawdziwym nachyleniu ekranu.
-
-Dokładnie tak samo definiuje się **kąt dwuścienny** w ostrosłupie:
-- Wybierasz punkt na krawędzi podstawy $BC$ i prowadzisz z niego **dwie półproste prostopadłe do $BC$**: jedną po ścianie bocznej, drugą po podstawie.
-- W ostrosłupie prawidłowym ściana boczna $\triangle BCS$ jest **trójkątem równoramiennym** ($SB = SC$), więc wysokość ściany bocznej $SM = h_b$ (prostopadła do $BC$) spada dokładnie na **środek $M$ krawędzi $BC$**!
-- A odcinek poprowadzony w podstawie ze środka $O$ prostopadle do boku $BC$ również trafia w sam **środek $M$**! Jego długość to **promień okręgu wpisanego w podstawę** $r = OM$ (odległość od środka wielokąta do środka boku).
-- Wyciągnięty trójkąt prostokątny to $\triangle SOM$: przyprostokątne $H$ i $r$, przeciwprostokątna $h_b = SM$ (wysokość ściany bocznej).
 
 ```text
   Ostrosłup prawidłowy czworokątny:    DWA RÓŻNE trójkąty prostokątne!
@@ -561,7 +587,7 @@ questions:
 
 ## Podsumowanie
 
-- **Przesunięcie równoległe (kąt między odcinkami):** jeśli dwa odcinki w przestrzeni są skośne (nie przecinają się i nie są równoległe), przesuń jeden z nich równolegle aż do wspólnego wierzchołka – wtedy od razu zobaczysz płaski trójkąt z szukanym kątem.
+- **Przesunięcie równoległe (kąt między odcinkami):** gdy dwa odcinki w przestrzeni są skośne (nie przecinają się i nie są równoległe), przesuń jeden równolegle do wspólnego wierzchołka. Od razu zobaczysz płaski trójkąt z szukanym kątem.
 - **Zasada cienia (rzutu prostokątnego):** kąt między odcinkiem a płaszczyzną to kąt między tym odcinkiem a jego rzutem prostokątnym na płaszczyznę – zawsze daje to płaski trójkąt prostokątny.
 - **Zasada otwartego laptopa (kąt dwuścienny):** kąt między dwiema płaszczyznami mierzymy wyłącznie za pomocą dwóch półprostych **prostopadłych do ich wspólnej krawędzi**.
 - **W ostrosłupie prawidłowym istnieją dwa zupełnie różne trójkąty prostokątne:** trójkąt krawędzi bocznej $(H, R, b)$ daje kąt $\alpha$, a trójkąt ściany bocznej $(H, r, h_b)$ daje kąt $\beta$, przy czym zawsze $\beta > \alpha$.

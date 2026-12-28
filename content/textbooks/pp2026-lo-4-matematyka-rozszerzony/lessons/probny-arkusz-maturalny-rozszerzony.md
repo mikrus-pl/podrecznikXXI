@@ -24,7 +24,9 @@ keywords:
 
 ## Zanim otworzysz arkusz: zasady rozszerzonej próby generalnej
 
-Przed Tobą kompaktowy próbny arkusz maturalny z matematyki na poziomie rozszerzonym, zaplanowany na **90 minut** samodzielnej pracy w warunkach egzaminacyjnych. Arkusz składa się z **12 zadań** (6 zadań zamkniętych po $1\ \text{pkt}$ oraz 6 wieloetapowych zadań otwartych za łączne $24\ \text{pkt}$), co daje maksymalnie **30 punktów**. Zestaw obejmuje cały przekrój tematyczny szkoły średniej i celowo sprawdza punkty zapalne matury rozszerzonej: warunki zbieżności, nielegalne dzielenie przez funkcje lub wyrażenia ze zmienną, znak pochodnej w dziedzinie modelu oraz precyzyjny język dowodu.
+Przed Tobą kompaktowy próbny arkusz maturalny z matematyki na poziomie rozszerzonym, zaplanowany na **90 minut** pracy w warunkach egzaminacyjnych. Takie bezpieczne podejście przed majem pozwala spokojnie przetestować tempo, sprawdzić odporność na stres i wykryć drobne luki, zanim zaważą na wyniku.
+
+Arkusz zawiera **12 zadań** – 6 zamkniętych po $1\ \text{pkt}$ oraz 6 wieloetapowych zadań otwartych za $24\ \text{pkt}$ – czyli łącznie **30 punktów**. Zestaw przekrojowo weryfikuje najczęstsze pułapki matury rozszerzonej: warunki zbieżności, dzielenie przez wyrażenia ze zmienną, znak pochodnej w dziedzinie oraz pełny zapis dowodu. Zdobędziesz tu rzetelną diagnozę i gotowy plan ostatnich powtórek.
 
 ```callout
 kind: wskazowka
@@ -36,10 +38,10 @@ text: 'Przygotuj kartki w kratkę, długopis, linijkę, prosty kalkulator oraz *
 |---|---|---|---|
 | Część I – zamknięte | Zadania 1–6 | Logarytmy z zamianą podstawy, nierówność wielomianowa, szereg geometryczny, twierdzenie cosinusów, kombinatoryka, styczna z pochodnej | $6\ \text{pkt}$ (po $1\ \text{pkt}$) |
 | Część II – otwarte | Zadanie 7 | Wieloetapowy dowód algebraicznej nierówności z sześcianami | $3\ \text{pkt}$ |
-| Część II – otwarte | Zadanie 8 | Równanie trygonometryczne w mierze łukowej | $3\ \text{pkt}$ |
-| Część II – otwarte | Zadanie 9 | Równanie kwadratowe z parametrem, wzory Viète'a i nierówność wymierna | $4\ \text{pkt}$ |
+| Część II – otwarte | Zadanie 8 | Równanie trygonometryczne w mierze łukowej (w radianach) | $3\ \text{pkt}$ |
+| Część II – otwarte | Zadanie 9 | Równanie kwadratowe z parametrem, wzory Viète'a (suma i iloczyn pierwiastków) i nierówność wymierna | $4\ \text{pkt}$ |
 | Część II – otwarte | Zadanie 10 | Okrąg, prosta styczna z parametrem i punkt styczności | $4\ \text{pkt}$ |
-| Część II – otwarte | Zadanie 11 | Optymalizacja z pochodną i ocena adekwatności modelu | $4\ \text{pkt}$ |
+| Część II – otwarte | Zadanie 11 | Optymalizacja z pochodną i ocena adekwatności modelu (ograniczenia praktyczne wzoru) | $4\ \text{pkt}$ |
 | Część II – otwarte | Zadanie 12 | Finał: przekrój graniastosłupa prostego (A) oraz prawdopodobieństwo całkowite i reguła Bayesa (B) | $6\ \text{pkt}$ ($3 + 3$) |
 | **Razem** | **12 zadań** | **Cały przekrój matury rozszerzonej** | **$30\ \text{pkt}$** |
 
@@ -539,9 +541,9 @@ Zsumuj wszystkie zdobyte punkty (maksymalnie $30\ \text{pkt}$) i przelicz je na 
 | $0\text{–}7\ \text{pkt}$ | $0\%\text{–}23\%$ | Potrzeba systematycznego uporządkowania bloków od podstaw | Zamiast rzucać się na pełne arkusze, przerób osobno bloki: logarytmy i wielomiany, trygonometrię, analityczną i pochodną |
 
 Przeanalizuj każdy utracony punkt według mapy powtórek:
-- **Błędy w zadaniach 1, 2, 3, 6, 9, 11** – wróć do *Powtórki przed maturą rozszerzoną cz. 1* (zamiana podstawy logarytmu, nierówności wielomianowe i wymierne, zbieżność szeregu, parametr z wzorami Viète'a, styczna i optymalizacja z pochodną).
-- **Błędy w zadaniach 4, 5, 8, 10, 12** – wróć do *Powtórki przed maturą rozszerzoną cz. 2* (twierdzenie cosinusów, kombinatoryka, równania trygonometryczne, odległość punktu od prostej i okrąg, przekroje brył oraz reguła Bayesa).
-- **Błędy w zadaniu 7** – wróć do lekcji *Wieloetapowe dowody matematyczne* (wykorzystanie założeń, zwijanie do kwadratu, kompletność uzasadnienia).
+- **Błędy w zadaniach 1, 2, 3, 6, 9, 11** – wróć do *Powtórki przed maturą rozszerzoną cz. 1*. Odśwież zamianę podstawy logarytmu, nierówności wielomianowe i wymierne, zbieżność szeregu, wzory Viète'a oraz optymalizację z pochodną.
+- **Błędy w zadaniach 4, 5, 8, 10, 12** – wróć do *Powtórki przed maturą rozszerzoną cz. 2*. Przećwicz twierdzenie cosinusów, kombinatorykę, równania trygonometryczne, okrąg, przekroje brył oraz regułę Bayesa.
+- **Błędy w zadaniu 7** – wróć do lekcji *Wieloetapowe dowody matematyczne*. Skup się na wykorzystaniu założeń, zwijaniu do kwadratu i kompletności uzasadnienia.
 
 ```steps
 title: 'Strategia na maturę rozszerzoną – cztery żelazne nawyki'
@@ -557,7 +559,7 @@ steps:
     text: 'W zadaniach otwartych na poziomie rozszerzonym egzaminator ocenia poprawność logiki: nie dziel przez $\sin x$ ani przez $(m + 4)$, pokazuj zmianę znaku pochodnej $P''(x)$, a w dowodzie zapisuj wyraźnie, z jakiego faktu korzystasz na końcu.'
   - icon: 4
     title: 'Ostatnie 15 minut przeznacz na kontrolę brzegów i odpowiedzi'
-    text: 'Sprawdź na konkretnej liczbie z otrzymanego przedziału, czy nierówność z parametrem naprawdę zachodzi, podstaw punkt styczności do obu równań i upewnij się, że odpowiadasz dokładnie na zadane pytanie (np. wymiary oraz pole, a nie sam bok $x$).'
+    text: 'Sprawdź na konkretnej liczbie z otrzymanego przedziału, czy nierówność z parametrem naprawdę zachodzi, podstaw punkt styczności do obu równań i upewnij się, że odpowiadasz dokładnie na zadane pytanie (np. wymiary oraz pole, a nie wyłącznie bok $x$).'
 done: 'Masz w ręku sprawdzoną strategię – teraz każdy kolejny arkusz będzie tylko szybszy i spokojniejszy!'
 ```
 

@@ -13,26 +13,48 @@ keywords: [przedział liczbowy, oś liczbowa, suma przedziałów, część wspó
 
 ## Kiedy Maja i Kuba mogą porozmawiać?
 
-Wyobraź sobie dwoje znajomych, którzy próbują zgrać swoje plany popołudniowe:
+Z zakresem dopuszczalnych wartości spotykasz się codziennie: w kalendarzu przy umawianiu spotkania, w parametrach sprzętu elektronicznego (np. bezpieczna temperatura pracy od $0^\circ\text{C}$ do $40^\circ\text{C}$) albo w filtrze cen w sklepie internetowym. W matematyce taki ciągły fragment osi liczbowej nazywamy **przedziałem liczbowym**.
 
-- **Maja** może rozmawiać od godziny 14:00 do 18:00 (obie granice włącznie). Zapiszemy jej czas (w godzinach) jako przedział $A = [14; 18]$.
-- **Kuba** ma wolne od godziny 16:00 (włącznie), ale dokładnie o 20:00 musi już wyjść na trening, więc sama dwudziesta odpada. Jego czas to przedział $B = [16; 20)$.
+**Przedział liczbowy** to zbiór wszystkich **liczb rzeczywistych** (czyli wszystkich liczb, które mają swój punkt na osi: całkowitych, ułamków oraz liczb takich jak $\sqrt{2}$ czy $\pi$) leżących między dwiema granicami. Nawias kwadratowy `[` lub `]` oznacza **kraniec domknięty** (granica należy do przedziału), a nawias okrągły `(` lub `)` oznacza **kraniec otwarty** (granica nie należy do przedziału). Opanowanie działań na przedziałach pozwoli Ci później zapisywać rozwiązania nierówności i dziedziny funkcji.
 
-Od razu pojawiają się trzy naturalne pytania, z którymi codziennie stykamy się przy planowaniu:
+```recap
+title: Zanim zaczniesz – szybkie przypomnienie
+prompt: Jeśli potrzebujesz odświeżyć zapis przedziałów, oznaczenia zbiorów albo nierówności liniowe, otwórz wybraną zakładkę.
+tabs:
+  - label: Przedziały na osi liczbowej
+    text: 'Przedział przedstawia nieskończenie wiele liczb między dwoma krańcami. Kółko zamalowane oznacza, że kraniec należy do przedziału (nawias kwadratowy), a kółko puste – że nie należy (nawias okrągły).'
+    link: /lekcja/pp2027-lo-1-matematyka-podstawowy/t-i-5
+    linkLabel: Wróć do przedziałów na osi liczbowej (klasa I)
+  - label: Symbole zbiorów
+    text: 'Znak $\in$ oznacza „należy do zbioru”, a $\notin$ – „nie należy do zbioru”. Symbolem $\mathbb{R}$ oznaczamy zbiór wszystkich liczb rzeczywistych, a $\mathbb{Z}$ – zbiór liczb całkowitych.'
+    link: /lekcja/pp2027-lo-1-matematyka-podstawowy/podstawy-znaki-i-wzory
+    linkLabel: Wróć do słownika języka matematyki (klasa I)
+  - label: Nierówności liniowe
+    text: 'Rozwiązaniem nierówności liniowej z jedną niewiadomą (np. $2x - 4 \le 6$) jest przedział liczbowy. Przy mnożeniu lub dzieleniu nierówności przez liczbę ujemną jej zwrot się odwraca.'
+    link: /lekcja/pp2027-lo-1-matematyka-podstawowy/t-ii-5
+    linkLabel: Wróć do nierówności liniowych (klasa I)
+```
 
-1. **Kiedy dostępna jest choć jedna z tych osób** (Maja albo Kuba)? Od 14:00 do samej 20:00, bez godziny 20:00: $[14; 20)$.
-2. **Kiedy mogą porozmawiać wspólnie** (Maja i Kuba jednocześnie)? Od 16:00 do 18:00 włącznie: $[16; 18]$.
-3. **Kiedy wolna jest wyłącznie Maja** (Maja ma czas, ale Kuba jeszcze nie)? Od 14:00 do 16:00 – ale ostrożnie! O równej 16:00 Kuba już ma czas, więc tę jedną chwilę trzeba wyrzucić. Zostaje $[14; 16)$.
+Zobaczmy, jak te pojęcia działają na przykładzie planowania spotkania:
 
-Właśnie bez jednego wzoru udało się wykonać **sumę**, **część wspólną** i **różnicę** przedziałów. Teraz rozłożymy ten mechanizm na czynniki pierwsze, żeby działał niezawodnie również wtedy, gdy przedziały są ujemne, otwarte albo sięgają do nieskończoności.
+- **Maja** może rozmawiać od godziny 14:00 do 18:00 włącznie. Jej dostępność zapiszemy jako przedział domknięty $A = [14; 18]$.
+- **Kuba** ma wolne od godziny 16:00 włącznie, ale o równej 20:00 zaczyna trening, więc godzina 20:00 już nie należy do jego czasu wolnego. Zapisujemy to jako przedział $B = [16; 20)$.
 
-## Dlaczego oś liczbowa bije na głowę wypisywanie liczb?
+Z tego jednego przykładu wynikają trzy naturalne pytania:
 
-Gdy działasz na małych zbiorach skończonych, takich jak $\{1, 2, 3\}$ i $\{2, 3, 4\}$, możesz po prostu wskazywać palcem wspólne elementy. Przy przedziałach ten sposób zupełnie nie działa.
+1. **Kiedy dostępna jest choć jedna z tych osób** (Maja lub Kuba)? Od 14:00 do 20:00 bez samej dwudziestej: $[14; 20)$. To **suma przedziałów**.
+2. **Kiedy mogą porozmawiać wspólnie** (Maja i Kuba jednocześnie)? Od 16:00 do 18:00 włącznie: $[16; 18]$. To **część wspólna przedziałów**.
+3. **Kiedy wolna jest wyłącznie Maja** (Maja ma czas, ale Kuba jeszcze nie)? Od 14:00 do 16:00 bez samej 16:00, ponieważ o 16:00 Kuba jest już wolny: $[14; 16)$. To **różnica przedziałów**.
 
-Przedział $[1; 4]$ to **nieskończenie wiele liczb rzeczywistych**. Należą do niego nie tylko $1, 2, 3, 4$, ale również $1{,}5$, $\sqrt{2}$, $\pi$, $3{,}999$ oraz $3{,}999999$. Co więcej, w przedziale otwartym $(1; 4)$ **nie istnieje „największa liczba przed czwórką”**! Gdyby ktoś zaproponował $3{,}9999$, zawsze możesz wziąć średnią arytmetyczną $\frac{3{,}9999 + 4}{2} = 3{,}99995$, która jest jeszcze bliżej czwórki, a nadal mniejsza od niej.
+Bez jednego wzoru wykonaliśmy wszystkie trzy działania na przedziałach. Teraz przełożymy tę intuicję na niezawodną metodę rysunkową, która zadziała także dla liczb ujemnych i przedziałów nieskończonych.
 
-Skoro nie da się wypisać elementów po przecinku, potrzebujesz obrazu, który pokazuje nieskończenie wiele liczb naraz. Takim obrazem jest **oś liczbowa**, na której każdy przedział ma dokładnie określone końce:
+## Dlaczego oś liczbowa zastępuje wypisywanie liczb?
+
+Gdy pracujesz na małych zbiorach skończonych, takich jak $\{1, 2, 3\}$ i $\{2, 3, 4\}$, możesz po prostu wypisać elementy po przecinku i wskazać te wspólne. W przypadku przedziałów taki sposób jest niemożliwy.
+
+Przedział $[1; 4]$ zawiera **nieskończenie wiele liczb rzeczywistych**. Należą do niego nie tylko liczby całkowite $1, 2, 3, 4$, lecz także $1{,}5$, $\sqrt{2}$, $\pi$ oraz $3{,}999999$. Co więcej, w przedziale otwartym $(1; 4)$ **nie istnieje „największa liczba mniejsza od $4$”**. Jeśli ktoś zaproponuje $3{,}9999$, możesz obliczyć **średnią arytmetyczną** (czyli połowę sumy dwóch liczb, leżącą dokładnie pośrodku między nimi): $\frac{3{,}9999 + 4}{2} = 3{,}99995$. Ta liczba leży jeszcze bliżej czwórki, a nadal jest od niej mniejsza.
+
+Skoro nie da się wypisać elementów przedziału po przecinku, korzystamy z **osi liczbowej** – prostej, na której każdej liczbie rzeczywistej odpowiada dokładnie jeden punkt. Każdy przedział ma na niej wyraźnie zaznaczone krańce:
 
 | zapis przedziału | kółko na lewym końcu | kółko na prawym końcu | które liczby należą? |
 |---|---|---|---|
@@ -83,20 +105,20 @@ steps:
     text: 'Tylko tam, gdzie są oba piętra naraz: $A \cap B = [1; 4]$. I $1$, i $4$ należą do obu zbiorów.'
     focus: wynik
     state: { lewyA: -3, prawyA: 4, lewyADomkniety: false, prawyADomkniety: true, lewyB: 1, prawyB: 7, lewyBDomkniety: true, prawyBDomkniety: false, dzialanie: czesc }
-  - title: 'Różnica A \ B – nożyczki'
-    text: 'Z piętra $A$ wycinamy wszystko, pod czym leży $B$. Zostaje $(-3; 1)$ – jedynka wypadła, bo należy do $B$.'
+  - title: 'Różnica A \ B – usuwanie części wspólnej'
+    text: 'Ze zbioru $A$ usuwamy wszystkie liczby należące do $B$. Zostaje $(-3; 1)$ – jedynka odpada, ponieważ należy do $B$.'
     focus: wynik
     state: { lewyA: -3, prawyA: 4, lewyADomkniety: false, prawyADomkniety: true, lewyB: 1, prawyB: 7, lewyBDomkniety: true, prawyBDomkniety: false, dzialanie: roznica }
   - title: 'Kolejność ma znaczenie'
-    text: '$B \setminus A = (4; 7)$ – teraz wycinamy z $B$ wszystko, nad czym leży $A$, łącznie z czwórką.'
+    text: '$B \setminus A = (4; 7)$ – teraz ze zbioru $B$ usuwamy wszystko, co należy do $A$, łącznie z czwórką.'
     focus: wynik
     state: { lewyA: -3, prawyA: 4, lewyADomkniety: false, prawyADomkniety: true, lewyB: 1, prawyB: 7, lewyBDomkniety: true, prawyBDomkniety: false, dzialanie: roznica-ba }
   - title: 'Przypadek 1: kraniec domknięty w B'
-    text: '$[-2; 6] \setminus [3; 8]$: trójka należy do $B$, więc nożyczki ją zabierają – $[-2; 3)$.'
+    text: '$[-2; 6] \setminus [3; 8]$: trójka należy do $B$, więc zostaje usunięta z wyniku – otrzymujemy $[-2; 3)$.'
     focus: wynik
     state: { lewyA: -2, prawyA: 6, lewyADomkniety: true, prawyADomkniety: true, lewyB: 3, prawyB: 8, lewyBDomkniety: true, prawyBDomkniety: true, dzialanie: roznica }
   - title: 'Przypadek 2: kraniec otwarty w B'
-    text: 'Zmieniamy jeden nawias: $B = (3; 8]$. Trójki w $B$ nie ma, więc zostaje w wyniku – $[-2; 3]$. Przełącz „Lewy kraniec B należy” i patrz na trójkę.'
+    text: 'Zmieniamy jeden nawias: $B = (3; 8]$. Trójki nie ma w $B$, więc zostaje w wyniku – otrzymujemy $[-2; 3]$. Przełącz „Lewy kraniec B należy” i obserwuj liczbę $3$.'
     focus: wynik
     state: { lewyA: -2, prawyA: 6, lewyADomkniety: true, prawyADomkniety: true, lewyB: 3, prawyB: 8, lewyBDomkniety: false, prawyBDomkniety: true, dzialanie: roznica }
   - title: Wycinanie ze środka
@@ -131,18 +153,18 @@ Spójrz na rysunek dla $A = (-3; 4]$ oraz $B = [1; 7)$ i przejdź krok po kroku 
 ```steps
 title: Jak odczytać trzy działania z jednego rysunku?
 steps:
-  - icon: 🥣
+  - icon: '1'
     title: 'Suma przedziałów: $A \cup B$'
-    text: 'Znak $\cup$ przypomina miskę, do której wrzucamy wszystko z obu zbiorów. Skanujesz oś od lewej do prawej i bierzesz każdy punkt, gdzie jest **przynajmniej jedno piętro** (górne, dolne albo oba naraz). Na rysunku piętra ciągną się bez przerwy od $-3$ (bez $-3$) aż do $7$ (bez $7$), więc $A \cup B = (-3; 7)$.'
-  - icon: 🌉
+    text: 'Symbol $\cup$ oznacza połączenie obu zbiorów. Skanujesz oś od lewej do prawej i bierzesz każdy punkt, w którym występuje **przynajmniej jedno piętro** (górne, dolne albo oba). Na rysunku piętra ciągną się bez przerwy od $-3$ do $7$ bez obu krańców, więc $A \cup B = (-3; 7)$.'
+  - icon: '2'
     title: 'Część wspólna (iloczyn): $A \cap B$'
-    text: 'Znak $\cap$ przypomina bramkę – przechodzą przez nią wyłącznie liczby z przepustką do obu zbiorów. Bierzesz miejsca, gdzie nad i pod osią są **oba piętra jednocześnie**. Na rysunku oba piętra nakładają się od $1$ (włącznie, bo $1 \in A$ i $1 \in B$) do $4$ (włącznie, bo $4 \in A$ i $4 \in B$). Wynik: $A \cap B = [1; 4]$.'
-  - icon: ✂️
+    text: 'Symbol $\cap$ oznacza wybór wyłącznie wspólnych elementów. Bierzesz te fragmenty osi, na których występują **oba piętra jednocześnie**. Na rysunku oba piętra nakładają się od $1$ włącznie ($1 \in A$ i $1 \in B$) do $4$ włącznie ($4 \in A$ i $4 \in B$), więc $A \cap B = [1; 4]$.'
+  - icon: '3'
     title: 'Różnica przedziałów: $A \setminus B$'
-    text: 'Znak $\setminus$ działa jak nożyczki: zaczynasz wyłącznie od górnego piętra ($A$) i **wycinasz wszystko, pod czym leży dolne piętro ($B$)**. Z przedziału $(-3; 4]$ odcinamy kawałek od $1$ w prawo. Zostaje $(-3; 1)$ – jedynka też wyleciała, bo należała do $B$!'
-  - icon: 🔄
+    text: 'Symbol $\setminus$ oznacza usunięcie ze zbioru $A$ wszystkich liczb należących do $B$. Zaczynasz od górnego piętra ($A$) i odrzucasz fragment, pod którym leży dolne piętro ($B$). Z przedziału $(-3; 4]$ usuwamy liczby od $1$ w prawo, więc zostaje $(-3; 1)$ – jedynka odpada, ponieważ należy do $B$.'
+  - icon: '4'
     title: 'Uwaga na kolejność: $B \setminus A$'
-    text: 'Teraz zaczynasz od dolnego piętra ($B = [1; 7)$) i wycinasz to, co ma nad sobą piętro $A$. Odcinamy lewą część aż do $4$ włącznie (bo $4 \in A$). Zostaje $(4; 7)$. Jak widać, $A \setminus B \neq B \setminus A$!'
+    text: 'Teraz zaczynasz od dolnego piętra ($B = [1; 7)$) i usuwasz fragment, nad którym leży piętro $A$. Odrzucamy lewą część aż do $4$ włącznie, ponieważ $4 \in A$. Zostaje $(4; 7)$, co pokazuje, że $A \setminus B \neq B \setminus A$.'
 done: Z jednego rysunku odczytujesz wszystkie cztery zbiory!
 ```
 
@@ -152,54 +174,54 @@ title: Trzy podstawowe działania na zbiorach (i przedziałach)
 text: |
   Dla dowolnych zbiorów $A$ i $B$:
   - **Suma** $A \cup B$ to zbiór wszystkich liczb, które należą do $A$ **lub** do $B$ (czyli do co najmniej jednego z nich).
-  - **Część wspólna (iloczyn)** $A \cap B$ to zbiór wszystkich liczb, które należą do $A$ **i jednocześnie** do $B$.
+  - **Część wspólna**, zwana też **iloczynem zbiorów** $A \cap B$, to zbiór wszystkich liczb, które należą do $A$ **i jednocześnie** do $B$. Uwaga: iloczyn zbiorów nie oznacza mnożenia liczb, tylko wybór ich wspólnych elementów.
   - **Różnica** $A \setminus B$ to zbiór wszystkich liczb, które należą do $A$, **ale nie należą** do $B$.
 ```
 
 ## Największa pułapka: dlaczego przy różnicy nawias się odwraca?
 
-Tu powstaje większość błędów na sprawdzianach i maturze. Kiedy obliczasz $A \setminus B$, na granicy wycinanego przedziału $B$ dzieje się coś pozornie dziwnego: **nawias domknięty zamienia się w otwarty, a otwarty w domknięty**. Nie ucz się tego jak magicznej regułki – zobacz, co tu się naprawdę dzieje!
+Tu powstaje większość błędów na sprawdzianach i maturze. Gdy obliczasz $A \setminus B$, na granicy odejmowanego przedziału $B$ **nawias domknięty zamienia się w otwarty, a otwarty w domknięty**. Nie musisz uczyć się tej zasady na pamięć – wystarczy zrozumieć, co dzieje się z jedną liczbą graniczną.
 
-Zrób **test jednej liczby granicznej**: zadaj sobie dwa pytania o punkt na styku cięcia.
+Wykonaj **test jednej liczby granicznej**: sprawdź, czy punkt na granicy cięcia należy do $A$ oraz czy należy do $B$.
 
-### Przypadek 1: Wycinasz przedział z końcem domkniętym
+### Przypadek 1: Odejmujesz przedział z końcem domkniętym
 
 ```derivation
 title: 'Różnica przedziałów – przypadek 1 (koniec domknięty w $B$)'
 intro: 'Wyznaczamy różnicę $A \setminus B$ dla przedziałów $A = [-2; 6]$ oraz $B = [3; 8]$, stosując test liczby granicznej $3$.'
 task: '[-2; 6] \setminus [3; 8]'
-idea: 'Różnica $A \setminus B$ to liczby, które należą do $A$, ale **nie** należą do $B$ – jak wycinanie nożyczkami. Z $A$ odcinamy wszystko od $3$ w prawo, a los samej liczby granicznej $3$ rozstrzyga nawias w $B$.'
+idea: 'Różnica $A \setminus B$ zawiera liczby należące do $A$, których nie ma w $B$. Ze zbioru $A$ usuwamy wszystkie liczby od $3$ w prawo, a los samej liczby $3$ rozstrzyga nawias w $B$.'
 steps:
   - eq: '3 \in [-2; 6] \quad \text{oraz} \quad 3 \in [3; 8]'
-    note: 'Trójka leży w zbiorze $A$, a jednocześnie należy do wycinanego zbioru $B$ (nawias kwadratowy).'
+    note: 'Trójka leży w zbiorze $A$, a jednocześnie należy do odejmowanego zbioru $B$ (nawias kwadratowy).'
     op: 'Usuwamy liczbę $3$ – przy niej nawias otwarty'
-    why: 'Do różnicy wchodzą tylko te liczby z $A$, których nie ma w $B$. Trójka jest w $B$, więc nożyczki ją zabierają. Wynik dochodzi dowolnie blisko trójki, ale jej nie zawiera – to właśnie mówi nawias okrągły.'
+    why: 'Do różnicy wchodzą wyłącznie te liczby z $A$, których nie ma w $B$. Trójka należy do $B$, więc zostaje usunięta. Wynik dochodzi dowolnie blisko trójki, ale jej nie zawiera – to właśnie oznacza nawias okrągły.'
 final: '[-2; 6] \setminus [3; 8] = [-2; 3)'
-result: 'Koniec domknięty w wycinanym zbiorze $B$ zamienia się w otwarty: $A \setminus B = [-2; 3)$.'
+result: 'Koniec domknięty w odejmowanym zbiorze $B$ zamienia się w otwarty: $A \setminus B = [-2; 3)$.'
 ```
 
-### Przypadek 2: Wycinasz przedział z końcem otwartym
+### Przypadek 2: Odejmujesz przedział z końcem otwartym
 
-Zmieńmy w zbiorze $B$ tylko jeden nawias! Niech $A = [-2; 6]$, ale teraz $B = (3; 8]$.
+Zmieńmy w zbiorze $B$ tylko jeden nawias. Niech $A = [-2; 6]$, ale teraz $B = (3; 8]$.
 
 ```derivation
 title: 'Różnica przedziałów – przypadek 2 (koniec otwarty w $B$)'
 intro: 'Wyznaczamy różnicę $A \setminus B$ dla przedziałów $A = [-2; 6]$ oraz $B = (3; 8]$.'
 task: '[-2; 6] \setminus (3; 8]'
-idea: 'W zbiorze $B$ zmienił się tylko nawias przy liczbie $3$. Znowu odcinamy z $A$ wszystko, co należy do $B$, i sprawdzamy, czy $B$ może zabrać samą trójkę.'
+idea: 'W zbiorze $B$ zmienił się tylko nawias przy liczbie $3$. Znowu usuwamy z $A$ wszystko, co należy do $B$, i sprawdzamy los samej trójki.'
 steps:
   - eq: '3 \in [-2; 6] \quad \text{oraz} \quad 3 \notin (3; 8]'
     note: 'W $B = (3; 8]$ przy trójce stoi nawias otwarty, więc trójka nie należy do $B$.'
     op: 'Zostawiamy liczbę $3$ – przy niej nawias domknięty'
-    why: 'Zbiór $B$ nie zabierze liczby, której sam nie zawiera. Wycinamy wszystko na prawo od trójki ($3{,}0001$, $3{,}5$, $4$ itd.), ale sama liczba $3$ zostaje nietknięta.'
+    why: 'Skoro trójki nie ma w zbiorze $B$, odejmowanie zbioru $B$ nie może jej usunąć. Znikają wszystkie liczby większe od trójki ($3{,}0001$, $3{,}5$, $4$ itd.), ale sama liczba $3$ zostaje w wyniku.'
 final: '[-2; 6] \setminus (3; 8] = [-2; 3]'
-result: 'Koniec otwarty w wycinanym zbiorze $B$ zamienia się w domknięty: $A \setminus B = [-2; 3]$.'
+result: 'Koniec otwarty w odejmowanym zbiorze $B$ zamienia się w domknięty: $A \setminus B = [-2; 3]$.'
 ```
 
 ```callout
 kind: uwaga
 title: Sprawdź też, czy liczba w ogóle była w A!
-text: 'Odwrócenie nawiasu z $B$ dotyczy wyłącznie punktu, który najpierw należał do $A$. Jeżeli dany kraniec w ogóle nie należał do $A$ (np. w $(-2; 6) \setminus (-5; -2)$ na końcu $-2$ w wycinanym zbiorze $B$ stoi nawias otwarty, ale sama liczba $-2$ i tak nie należy do $A$), to $-2$ nie może nagle pojawić się w wyniku – dostajemy nadal $(-2; 6)$, bo w różnicy $A \setminus B$ mogą zostać wyłącznie elementy, które były w $A$ od samego początku!'
+text: 'Odwrócenie nawiasu z $B$ dotyczy wyłącznie punktu, który najpierw należał do $A$. W różnicy $(-2; 6) \setminus (-5; -2)$ liczba $-2$ ma w $B$ nawias otwarty, ale i tak nie należy do $A$. Nie może więc pojawić się w wyniku – dostajemy nadal $(-2; 6)$, ponieważ w $A \setminus B$ mogą zostać wyłącznie elementy obecne w $A$.'
 ```
 
 ## Przypadki szczególne, które warto zobaczyć na osi
@@ -223,13 +245,13 @@ Rozważ przedziały $A = (-\infty; 3]$ oraz $B = [3; +\infty)$.
 - **Różnica** $A \setminus B = (-\infty; 3)$ – trójka należy do $B$, więc zostaje wycięta.
 
 A co się zmieni, jeśli otworzymy trójkę w $A$, czyli weźmiemy $C = (-\infty; 3)$ oraz $B = [3; +\infty)$?
-- $C \cup B = \mathbb{R}$ – w $C$ nie ma trójki, ale w $B$ już jest, więc suma nadal pokrywa całą oś!
-- $C \cap B = \emptyset$ – nie ma ani jednej wspólnej liczby (zbiór pusty).
-- Gdyby oba przedziały były otwarte przy trójce, $(-\infty; 3) \cup (3; +\infty)$, to trójka nie należy do żadnego z nich – na osi zostaje jednoliczbowa dziura, co zapisujemy jako $\mathbb{R} \setminus \{3\}$.
+- $C \cup B = \mathbb{R}$ – w $C$ nie ma trójki, ale w $B$ już jest, więc suma nadal pokrywa całą oś.
+- $C \cap B = \emptyset$ – nie ma ani jednej wspólnej liczby. Symbol $\emptyset$ oznacza **zbiór pusty**, czyli zbiór niezawierający żadnego elementu (nie jest to liczba $0$).
+- Gdy oba przedziały są otwarte przy trójce, $(-\infty; 3) \cup (3; +\infty)$, trójka nie należy do żadnego z nich. Na osi zostaje pojedynczy brakujący punkt, co zapisujemy jako $\mathbb{R} \setminus \{3\}$.
 
 ### 2. Przedziały rozłączne (zero wspólnych punktów)
 
-Niech $A = [-5; -1)$ oraz $B = (2; 6]$.
+**Przedziały rozłączne** to takie dwa przedziały, które nie mają ani jednej wspólnej liczby. Rozważmy $A = [-5; -1)$ oraz $B = (2; 6]$.
 
 ```text
   A:     *=============o
@@ -260,13 +282,13 @@ parts:
     steps:
       - eq: '0 \in [-4; 5] \quad \text{oraz} \quad 0 \notin (0; 2]'
         op: 'Zero zostaje – lewy kawałek kończy się nawiasem domkniętym'
-        why: 'Zero należy do $A$, a do wycinanego $B$ nie (nawias okrągły), więc nożyczki go nie zabierają.'
+        why: 'Zero należy do $A$, a do odejmowanego zbioru $B$ nie (nawias okrągły), więc zostaje w wyniku.'
     final: '[-4; 0]'
   - label: 'Prawy koniec cięcia: $x = 2$'
     steps:
       - eq: '2 \in [-4; 5] \quad \text{oraz} \quad 2 \in (0; 2]'
         op: 'Dwójka wypada – prawy kawałek zaczyna się nawiasem otwartym'
-        why: 'Dwójka należy do wycinanego $B$ (nawias kwadratowy), więc znika z wyniku. Prawy kawałek zaczyna się tuż za nią i biegnie do $5$ włącznie.'
+        why: 'Dwójka należy do odejmowanego zbioru $B$ (nawias kwadratowy), więc zostaje usunięta. Prawy kawałek zaczyna się tuż za nią i biegnie do $5$ włącznie.'
     final: '(2; 5]'
 result: 'Wynik to suma obu kawałków: $[-4; 5] \setminus (0; 2] = [-4; 0] \cup (2; 5]$. Na jednym przykładzie zadziałały oba przypadki odwracania nawiasu: w $0$ nawias się zamknął, a w $2$ otworzył.'
 ```
@@ -328,8 +350,8 @@ parts:
   - label: '$A \setminus B$'
     steps:
       - eq: '1 \in (-\infty; 5) \quad \text{oraz} \quad 1 \in [1; +\infty)'
-        op: 'Z $A$ odcinamy wszystko od $1$ w prawo'
-        why: 'Jedynka należy do $B$, więc nożyczki ją zabierają – wynik kończy się tuż przed nią, z nawiasem okrągłym.'
+        op: 'Z $A$ usuwamy wszystkie liczby od $1$ w prawo'
+        why: 'Jedynka należy do $B$, więc zostaje usunięta – wynik kończy się tuż przed nią, z nawiasem okrągłym.'
     final: 'A \setminus B = (-\infty; 1)'
   - label: '$B \setminus A$'
     steps:
@@ -349,19 +371,19 @@ parts:
     steps:
       - eq: '-1 \in [-3; 6] \quad \text{oraz} \quad -1 \in [-1; 2)'
         op: 'Minus jeden wypada – lewy kawałek kończy się nawiasem otwartym'
-        why: 'Liczba $-1$ należy do wycinanego zbioru $B$ (nawias kwadratowy), więc nożyczki ją zabierają.'
+        why: 'Liczba $-1$ należy do odejmowanego zbioru $B$ (nawias kwadratowy), więc zostaje usunięta z wyniku.'
     final: '[-3; -1)'
   - label: 'Prawy koniec cięcia: $x = 2$'
     steps:
       - eq: '2 \in [-3; 6] \quad \text{oraz} \quad 2 \notin [-1; 2)'
         op: 'Dwójka zostaje – prawy kawałek zaczyna się nawiasem domkniętym'
-        why: 'Liczba $2$ nie należy do $B$ (nawias okrągły), więc nożyczki jej nie zabierają.'
+        why: 'Liczba $2$ nie należy do $B$ (nawias okrągły), więc zostaje w wyniku.'
     final: '[2; 6]'
   - label: 'Liczby całkowite w $A \setminus B$'
     steps:
       - eq: 'A \setminus B = [-3; -1) \cup [2; 6]'
-        op: 'Wypisujemy liczby całkowite z obu kawałków'
-        why: 'Z $[-3; -1)$ bierzemy $-3$ i $-2$ – bez $-1$, bo nawias otwarty. Z $[2; 6]$ bierzemy $2, 3, 4, 5, 6$ – oba końce domknięte.'
+        op: 'Wypisujemy liczby całkowite ($\mathbb{Z}$) z obu kawałków'
+        why: 'Liczby całkowite to liczby bez części ułamkowej ($\dots, -2, -1, 0, 1, 2, \dots$). Z $[-3; -1)$ bierzemy $-3$ i $-2$ (bez $-1$), a z $[2; 6]$ bierzemy $2, 3, 4, 5, 6$.'
     final: '(A \setminus B) \cap \mathbb{Z} = \{-3, -2, 2, 3, 4, 5, 6\}'
 result: 'Różnica wynosi $A \setminus B = [-3; -1) \cup [2; 6]$. Należy do niej dokładnie $7$ liczb całkowitych: $-3, -2, 2, 3, 4, 5, 6$.'
 ```

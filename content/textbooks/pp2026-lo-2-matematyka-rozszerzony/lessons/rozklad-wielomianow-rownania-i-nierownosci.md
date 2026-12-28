@@ -21,13 +21,15 @@ $$
 
 Chcemy odpowiedzieć na dwa pytania: dla jakiej produkcji firma wychodzi dokładnie na zero ($W(x) = 0$) oraz dla jakich wielkości produkcji osiąga dodatni zysk ($W(x) > 0$)?
 
-Dla równania kwadratowego wystarczyłby wyróżnik $\Delta$, ale tutaj pojawia się trzecia potęga $x^3$, a w bardziej złożonych modelach nawet czwarta potęga $x^4$. Gdyby jednak udało się zapisać wielomian $W(x)$ jako iloczyn czynników liniowych:
+Dla równania kwadratowego wystarczyłby wyróżnik $\Delta$, ale tutaj pojawia się trzecia potęga $x^3$, a w bardziej złożonych modelach nawet $x^4$. Gdyby jednak zapisać wielomian $W(x)$ w **postaci iloczynowej** (czyli jako iloczyn prostych czynników liniowych):
 
 $$
 W(x) = (x - 1)(x + 2)(x - 3)
 $$
 
-to oba pytania stają się natychmiast przejrzyste. Z postaci iloczynowej odczytujesz wszystkie miejsca zerowe wielomianu $W(x)$ ($x = 1$, $x = -2$, $x = 3$) i dokładnie określasz, na których przedziałach cały iloczyn jest dodatni, a na których ujemny. Dzisiejsza lekcja pokazuje, jak samodzielnie rozłożyć wielomian do czwartego stopnia na czynniki i jak wykorzystać ten rozkład w równaniach oraz nierównościach wielomianowych i wymiernych.
+oba pytania stają się natychmiast przejrzyste. Z postaci iloczynowej odczytujesz od razu **miejsca zerowe** (pierwiastki) wielomianu ($x = 1$, $x = -2$, $x = 3$) i dokładnie określasz przedziały, na których cały iloczyn jest dodatni lub ujemny.
+
+Ten sam schemat badania znaków wielomianów i ułamków algebraicznych służy w ekonomii do wyznaczania progów rentowności, w fizyce do analizy równowagi i stabilności, a w dalszej matematyce do badania pochodnych funkcji. W tej lekcji nauczysz się rozkładać wielomiany do czwartego stopnia na czynniki oraz rozwiązywać równania i nierówności wielomianowe i wymierne.
 
 ```recap
 title: Zanim zaczniesz – przypomnij sobie fundamenty z zakresu podstawowego
@@ -116,7 +118,7 @@ result: 'Wielomian $W(x)$ ma trzy pierwiastki całkowite: $-2$, $1$ oraz $3$. Ws
 
 ## Wyłączanie wspólnego czynnika i grupowanie wyrazów w wielomianach do czwartego stopnia
 
-Testowanie dzielników wyrazu wolnego jest niezawodne, lecz przy dużym wyrazie wolnym bywa czasochłonne. Zanim zaczniesz podstawiać kolejne dzielniki, sprawdź, czy kolejne pary wyrazów nie skrywają tego samego dwumianu!
+Testowanie **dzielników wyrazu wolnego** (czyli liczb całkowitych dzielących bez reszty składnik bez zmiennej $x$) jest niezawodne, lecz przy dużym wyrazie wolnym bywa czasochłonne. Zanim zaczniesz podstawiać kolejne dzielniki, sprawdź **grupowanie wyrazów** – łączenie składników w pary i wyłączanie wspólnego czynnika z każdej pary tak, aby w obu nawiasach pojawił się ten sam dwumian.
 
 Spójrz na wielomian $P(x) = x^3 + 3x^2 - 4x - 12$. W pierwszej parze wyrazów ($x^3 + 3x^2$) drugi współczynnik jest trzy razy większy od pierwszego. W drugiej parze wyrazów ($-4x - 12$) liczba $-12$ również jest trzy razy większa od $-4$! Po wyłączeniu $x^2$ z pierwszej pary i $-4$ z drugiej pary z obu nawiasów wyłania się ten sam dwumian $(x + 3)$:
 
@@ -182,6 +184,21 @@ tabs:
   - label: Jak to się łączy z dzisiejszym tematem?
     text: 'Dla wielomianów trzeciego i czwartego stopnia zamiast paraboli szkicujemy uproszczony wykres znaków (tzw. metodę wężyka). O tym, czy linia przechodzi na drugą stronę osi $OX$, czy się od niej odbija, decyduje krotność pierwiastka.'
 ```
+
+### Dlaczego przy parzystej krotności znak się NIE zmienia?
+
+**Krotność pierwiastka** to wykładnik potęgi, z jaką odpowiadający mu czynnik $(x - r)$ występuje w pełnym rozkładzie wielomianu na czynniki – na przykład w zapisie $(x - 2)^2$ pierwiastek $x = 2$ ma krotność $2$ (jest pierwiastkiem podwójnym). Porównaj dwa czynniki w pobliżu ich miejsca zerowego $x = 2$: czynnik $(x - 2)^1$ (krotność nieparzysta, równa $1$) oraz czynnik $(x - 2)^2$ (krotność parzysta, równa $2$). Podstawmy dwie liczby leżące po przeciwnych stronach dwójki – najpierw $x = 2{,}1$, a potem $x = 1{,}9$:
+
+- dla czynnika $(x - 2)^1$: przy $x = 2{,}1$ otrzymujemy $+0{,}1 > 0$, a przy $x = 1{,}9$ otrzymujemy $-0{,}1 < 0$ – **znak zmienia się na przeciwny**,
+- dla czynnika $(x - 2)^2$: przy $x = 2{,}1$ otrzymujemy $(+0{,}1)^2 = +0{,}01 > 0$, a przy $x = 1{,}9$ otrzymujemy $(-0{,}1)^2 = +0{,}01 > 0$ – **znak pozostaje dodatni** po obu stronach dwójki!
+
+Ponieważ parzysta potęga zamienia minus w plus, przejście zmiennej $x$ przez pierwiastek parzystokrotny nie zmienia znaku całego iloczynu – krzywa dotyka osi $OX$ i **odbija się** z powrotem na tę samą stronę. Z kolei potęga nieparzysta zachowuje znak ujemny, więc w pierwiastku nieparzystokrotnym krzywa **przebija** oś $OX$.
+
+### Dlaczego wykres znaków zaczynamy zawsze z prawej strony?
+
+**Wykres znaków** (zwany potocznie **wężykiem wielomianowym**) to uproszczony szkic krzywej, który zachowuje dokładne miejsca zerowe i znaki wielomianu, ale pomija skalę wysokości łuków. Dla bardzo dużej liczby dodatniej (na przykład $x = 1000$), większej od wszystkich pierwiastków wielomianu $W(x) = a_n (x - r_1)^{k_1} \dots (x - r_m)^{k_m}$, każda różnica $(x - r_i)$ jest dodatnia. O znaku wielomianu na prawo od największego pierwiastka decyduje więc wyłącznie **współczynnik wiodący** $a_n$ (liczba stojąca przy najwyższej potędze zmiennej $x$): startujemy **nad osią $OX$**, gdy $a_n > 0$, oraz **pod osią $OX$**, gdy $a_n < 0$.
+
+Przetestuj zmianę krotności pierwiastków oraz znaku współczynnika wiodącego na interaktywnym wykresie znaków.
 
 ```scene
 model: matematyka/fala-wielomianu-krotnosc
@@ -251,19 +268,6 @@ parts:
     text: 'Oś $x$ – na niej czytamy rozwiązanie.'
 ```
 
-### Dlaczego przy parzystej krotności znak się NIE zmienia?
-
-Porównaj dwa czynniki w pobliżu ich miejsca zerowego $x = 2$: czynnik $(x - 2)^1$ (krotność nieparzysta, równa $1$) oraz czynnik $(x - 2)^2$ (krotność parzysta, równa $2$). Podstawmy dwie liczby leżące po przeciwnych stronach dwójki – najpierw $x = 2{,}1$, a potem $x = 1{,}9$:
-
-- dla czynnika $(x - 2)^1$: przy $x = 2{,}1$ otrzymujemy $+0{,}1 > 0$, a przy $x = 1{,}9$ otrzymujemy $-0{,}1 < 0$ – **znak zmienia się na przeciwny**,
-- dla czynnika $(x - 2)^2$: przy $x = 2{,}1$ otrzymujemy $(+0{,}1)^2 = +0{,}01 > 0$, a przy $x = 1{,}9$ otrzymujemy $(-0{,}1)^2 = +0{,}01 > 0$ – **znak pozostaje dodatni** po obu stronach dwójki!
-
-Ponieważ parzysta potęga zamienia minus w plus, przejście zmiennej $x$ przez pierwiastek parzystokrotny nie zmienia znaku całego iloczynu – krzywa dotyka osi $OX$ i **odbija się** z powrotem na tę samą stronę. Z kolei potęga nieparzysta zachowuje znak ujemny, więc w pierwiastku nieparzystokrotnym krzywa **przebija** oś $OX$.
-
-### Dlaczego wykres znaków zaczynamy zawsze z prawej strony?
-
-Dla bardzo dużej liczby dodatniej (na przykład $x = 1000$), większej od wszystkich pierwiastków wielomianu rozłożonego na czynniki liniowe $W(x) = a_n (x - r_1)^{k_1} \dots (x - r_m)^{k_m}$, każda różnica $(x - r_i)$ jest dodatnia. O znaku całego wielomianu $W(x)$ na prawo od największego pierwiastka decyduje więc wyłącznie znak współczynnika wiodącego $a_n$: startujemy **nad osią $OX$**, gdy $a_n > 0$, oraz **pod osią $OX$**, gdy $a_n < 0$.
-
 ```derivation
 title: Nierówność wielomianowa z pierwiastkiem podwójnym
 task: 'x^4 - 3x^2 + 2x \le 0'
@@ -302,7 +306,7 @@ final: 'x \in [-2;\; 0] \cup \{1\}'
 ```callout
 kind: uwaga
 title: Nie zgub izolowanego punktu w nierówności nieostrej!
-text: 'Na powyższym rysunku po obu stronach liczby $x = 1$ wielomian przyjmuje wartości dodatnie, lecz w samym punkcie $x = 1$ jego wartość wynosi dokładnie $0$. W nierówności nieostrej ($\le 0$) punkt $x = 1$ spełnia warunek $0 \le 0$ i musi znaleźć się w odpowiedzi jako $\{1\}$. W nierówności ostrej ($< 0$) punkt $x = 1$ nie spełnia warunku $0 < 0$ i zostaje wyłącznie przedział $(-2;\; 0)$.'
+text: 'Na powyższym rysunku po obu stronach liczby $x = 1$ wielomian przyjmuje wartości dodatnie, lecz w samym punkcie $x = 1$ jego wartość wynosi $0$. W nierówności nieostrej ($\le 0$) taki **punkt izolowany** (pojedyncza liczba otoczona liczbami niespełniającymi nierówności) nadal spełnia warunek $0 \le 0$ i trafia do odpowiedzi jako $\{1\}$. W nierówności ostrej ($< 0$) warunek $0 < 0$ nie zachodzi, więc zostaje wyłącznie przedział $(-2;\; 0)$.'
 ```
 
 ## Równania i nierówności wymierne – dlaczego iloraz zamieniamy na iloczyn?
@@ -320,57 +324,6 @@ $$
 $$
 
 Liczba $-2$ spełnia nierówność wyjściową, a zniknęła z odpowiedzi! Dlaczego? Ponieważ dla $x = -2$ mianownik $x + 1$ jest **ujemny** (wynosi $-1$), a mnożenie nierówności przez liczbę ujemną odwraca znak nierówności z $>$ na $<$. Skoro przed rozwiązaniem nierówności nie znamy znaku mianownika $x + 1$, mnożenie przez mianownik prowadzi do błędnego wyniku.
-
-```scene
-model: matematyka/fala-wielomianu-krotnosc
-title: Wężyk ilorazu
-caption: 'Iloraz zmienia znak w zerach licznika i w zerach mianownika – tak samo jak iloczyn $P(x) \cdot Q(x)$. Zera mianownika (przerywane linie) zawsze mają puste kółko.'
-height: 460
-params: { tryb: znaki, przyklad: mianownik, nierownosc: '>', znak: '+' }
-controls:
-  - id: przyklad
-    label: Nierówność
-    type: choice
-    value: mianownik
-    options: [{ value: mianownik, label: '(x − 3)/(x + 1)' }, { value: wymierna, label: '(x − 2)(x + 2)/(x + 1)' }]
-  - id: nierownosc
-    label: Znak
-    type: choice
-    value: '>'
-    options: [{ value: '>', label: '> 0' }, { value: '≥', label: '≥ 0' }, { value: '<', label: '< 0' }, { value: '≤', label: '≤ 0' }]
-steps:
-  - title: Znak zmienia się także w −1
-    text: 'Dla $\frac{x - 3}{x + 1}$ wężyk przechodzi na drugą stronę osi w $3$ (zero licznika) i w $-1$ (zero mianownika).'
-    focus: wykres
-    state: { przyklad: mianownik, nierownosc: brak }
-  - title: Zgubiona liczba −2 wraca
-    text: 'Rozwiązanie $\frac{x - 3}{x + 1} > 0$ to $(-\infty;\; -1) \cup (3;\; +\infty)$ – razem z liczbą $-2$, którą gubi mnożenie przez mianownik.'
-    focus: rozwiazanie
-    state: { przyklad: mianownik, nierownosc: '>' }
-  - title: Licznik domyka, mianownik nigdy
-    text: 'W $\frac{(x - 2)(x + 2)}{x + 1} \ge 0$ zera licznika $-2$ i $2$ należą do rozwiązania, a $-1$ – nie, bo tam ułamek nie istnieje: $[-2;\; -1) \cup [2;\; +\infty)$.'
-    focus: pierwiastki
-    state: { przyklad: wymierna, nierownosc: '≥' }
-  - title: Twoja kolej
-    text: 'Zmień znak nierówności i sprawdź, które kółka się wypełniają. Przy $-1$ kółko zostaje puste zawsze.'
-    state: { przyklad: wymierna, nierownosc: '<' }
-parts:
-  - id: wzor
-    name: Nierówność wymierna
-    text: 'Licznik i mianownik w postaci iloczynowej.'
-  - id: wykres
-    name: Wężyk ilorazu
-    text: 'Schematyczny wykres: znaki i miejsca zerowe jak w ilorazie.'
-  - id: asymptota
-    name: Zero mianownika
-    text: 'Tu iloraz nie istnieje – przerywana linia i puste kółko.'
-  - id: pierwiastki
-    name: Punkty krytyczne
-    text: 'Zera licznika i mianownika z krotnościami.'
-  - id: rozwiazanie
-    name: Zbiór rozwiązań
-    text: 'Odcinki na osi i zapis zbioru.'
-```
 
 ### Bezpieczna zamiana: mnożenie przez kwadrat mianownika
 
@@ -422,6 +375,59 @@ steps:
     op: 'Dołączamy $-2$ i $2$, ale nie $-1$'
     why: 'Nierówność jest nieostra, więc liczby zerujące licznik (ułamek równy $0$) ją spełniają – nawias domknięty. Liczba $-1$ zeruje mianownik i leży poza dziedziną – nawias otwarty.'
 final: 'x \in [-2;\; -1) \cup [2;\; +\infty)'
+```
+
+Porównaj teraz na wykresie znaków obie nierówności wymierne – prostą $\frac{x - 3}{x + 1} > 0$ oraz przekształconą z powyższego przykładu $\frac{(x - 2)(x + 2)}{x + 1} \ge 0$.
+
+```scene
+model: matematyka/fala-wielomianu-krotnosc
+title: Wężyk ilorazu
+caption: 'Iloraz zmienia znak w zerach licznika i w zerach mianownika – tak samo jak iloczyn $P(x) \cdot Q(x)$. Zera mianownika (przerywane linie) zawsze mają puste kółko.'
+height: 460
+params: { tryb: znaki, przyklad: mianownik, nierownosc: '>', znak: '+' }
+controls:
+  - id: przyklad
+    label: Nierówność
+    type: choice
+    value: mianownik
+    options: [{ value: mianownik, label: '(x − 3)/(x + 1)' }, { value: wymierna, label: '(x − 2)(x + 2)/(x + 1)' }]
+  - id: nierownosc
+    label: Znak
+    type: choice
+    value: '>'
+    options: [{ value: '>', label: '> 0' }, { value: '≥', label: '≥ 0' }, { value: '<', label: '< 0' }, { value: '≤', label: '≤ 0' }]
+steps:
+  - title: Znak zmienia się także w −1
+    text: 'Dla $\frac{x - 3}{x + 1}$ wężyk przechodzi na drugą stronę osi w $3$ (zero licznika) i w $-1$ (zero mianownika).'
+    focus: wykres
+    state: { przyklad: mianownik, nierownosc: brak }
+  - title: Zgubiona liczba −2 wraca
+    text: 'Rozwiązanie $\frac{x - 3}{x + 1} > 0$ to $(-\infty;\; -1) \cup (3;\; +\infty)$ – razem z liczbą $-2$, którą gubi mnożenie przez mianownik.'
+    focus: rozwiazanie
+    state: { przyklad: mianownik, nierownosc: '>' }
+  - title: Licznik domyka, mianownik nigdy
+    text: 'W $\frac{(x - 2)(x + 2)}{x + 1} \ge 0$ zera licznika $-2$ i $2$ należą do rozwiązania, a $-1$ – nie, bo tam ułamek nie istnieje: $[-2;\; -1) \cup [2;\; +\infty)$.'
+    focus: pierwiastki
+    state: { przyklad: wymierna, nierownosc: '≥' }
+  - title: Twoja kolej
+    text: 'Zmień znak nierówności i sprawdź, które kółka się wypełniają. Przy $-1$ kółko zostaje puste zawsze.'
+    state: { przyklad: wymierna, nierownosc: '<' }
+parts:
+  - id: wzor
+    name: Nierówność wymierna
+    text: 'Licznik i mianownik w postaci iloczynowej.'
+  - id: wykres
+    name: Wężyk ilorazu
+    text: 'Schematyczny wykres: znaki i miejsca zerowe jak w ilorazie.'
+  - id: asymptota
+    name: Zero mianownika
+    text: 'Tu iloraz nie istnieje – przerywana linia i puste kółko.'
+  - id: pierwiastki
+    name: Punkty krytyczne
+    text: 'Zera licznika i mianownika z krotnościami.'
+  - id: rozwiazanie
+    name: Zbiór rozwiązań
+    text: 'Odcinki na osi i zapis zbioru.'
 ```
 
 W **równaniu wymiernym** postaci $\frac{P(x)}{Q(x)} = 0$ zasada dziedziny jest taka sama: najpierw zapisujesz warunek $Q(x) \neq 0$, potem przyrównujesz licznik do zera ($P(x) = 0$), a na końcu odrzucasz każdy pierwiastek licznika, który wypadł poza dziedzinę.
@@ -588,6 +594,6 @@ questions:
 
 - **Twierdzenie o pierwiastkach całkowitych** zawęża poszukiwanie całkowitych pierwiastków wielomianu o współczynnikach całkowitych wyłącznie do dzielników (dodatnich i ujemnych) jego niezerowego wyrazu wolnego $a_0$.
 - **Rozkład wielomianów do czwartego stopnia** zawsze rozpoczynaj od wyłączenia największego wspólnego czynnika przed nawias, a następnie sprawdzaj grupowanie wyrazów, wzory skróconego mnożenia i dzielniki wyrazu wolnego.
-- **Wykres znaków (metoda wężyka)** startuje z prawej strony nad osią $OX$ dla dodatniego współczynnika wiodącego (lub pod osią dla ujemnego): krzywa przebija oś $OX$ w pierwiastkach o krotności nieparzystej i odbija się od osi w pierwiastkach o krotności parzystej.
-- W **nierównościach nieostrych** ($\le 0$ lub $\ge 0$) sprawdzaj, czy punkt odbicia krzywej nie powinien zostać dopisany do wyniku jako punkt izolowany, a w **nierównościach ostrych** ($< 0$ lub $> 0$) – czy punktu odbicia nie trzeba z wyniku wykluczyć.
+- **Wykres znaków (metoda wężyka)** startuje z prawej strony nad osią $OX$ dla dodatniego współczynnika wiodącego (lub pod osią dla ujemnego). Krzywa przebija oś w pierwiastkach nieparzystokrotnych i odbija się w parzystokrotnych.
+- W **nierównościach nieostrych** ($\le 0$ lub $\ge 0$) sprawdzaj, czy punkt odbicia nie tworzy punktu izolowanego w wyniku. W **nierównościach ostrych** ($< 0$ lub $> 0$) punkt odbicia wykluczasz z odpowiedzi.
 - W **nierównościach wymiernych** nigdy nie mnożysz przez mianownik o nieznanym znaku: wyznaczasz dziedzinę, zerujesz prawą stronę, sprowadzasz lewą stronę do jednego ułamka $\frac{P(x)}{Q(x)}$, przechodzisz na iloczyn $P(x) \cdot Q(x)$ i zawsze wykluczasz z odpowiedzi miejsca zerowe mianownika.

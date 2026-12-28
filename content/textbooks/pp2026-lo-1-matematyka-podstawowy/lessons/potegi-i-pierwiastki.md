@@ -12,15 +12,31 @@ keywords: [potęga, wykładnik ujemny, wykładnik wymierny, pierwiastek stopnia 
 
 ## Dlaczego w ogóle istnieją dziwne wykładniki?
 
-```callout
-kind: wskazowka
-title: Chcesz na minutę odświeżyć podstawy?
-text: 'Jeśli czujesz, że nawiasy, znaki typu $(-2)^2$ kontra $-2^2$, ułamki albo samo znaczenie potęg i pierwiastków zdążyły wyparować z głowy – nie musisz udawać, że pamiętasz. Zajrzyj najpierw na chwilę do lekcji [Potęgi, pierwiastki i łączenie wszystkiego w jednym wzorze](/lekcja/pp2026-lo-1-matematyka-podstawowy/podstawy-potegi-i-pierwiastki) lub [Nawiasy, kolejność działań i ułamki bez paniki](/lekcja/pp2026-lo-1-matematyka-podstawowy/podstawy-nawiasy-i-kolejnosc). W każdej chwili możesz też najechać na podkreślone kropkami pojęcie w tekście, żeby zobaczyć jego krótką definicję.'
+W fizyce, biologii i finansach zwykłe potęgi naturalne szybko przestają wystarczać. Średnicę wirusa zapisuje się z ujemnym wykładnikiem ($10^{-7}\ \text{m}$), a odsetki naliczane za pół roku wymagają wykładnika ułamkowego ($1{,}05^{\frac{1}{2}}$).
+
+Gdy opanujesz wykładniki zerowe, ujemne i **wymierne** (czyli dające się zapisać jako ułamek zwykły $\frac{m}{n}$), zyskasz jeden wspólny język dla potęg i pierwiastków. To odblokowuje logarytmy, zapis naukowy liczb oraz sprawne porównywanie ogromnych wielkości bez kalkulatora.
+
+```recap
+title: Zanim zaczniesz – trzy fundamenty tej lekcji
+prompt: Jeśli potrzebujesz odświeżyć podstawy potęg, ułamków lub zapisu symbolicznego, otwórz wybraną kartę.
+tabs:
+  - label: Podstawa, wykładnik i znaki
+    text: 'W zapisie $a^n$ liczba $a$ to **podstawa** (co mnożymy), a $n$ to **wykładnik** (ile razy). Pamiętaj o pułapce: $(-2)^2 = 4$, ale $-2^2 = -4$, bo wykładnik działa tylko na to, co stoi bezpośrednio przed nim.'
+    link: /lekcja/pp2026-lo-1-matematyka-podstawowy/podstawy-potegi-i-pierwiastki
+    linkLabel: Wróć do podstaw potęg i pierwiastków
+  - label: Kolejność działań i odwrotność
+    text: 'Kreska ułamkowa i daszek pierwiastka działają jak ukryte nawiasy. **Odwrotność** liczby $a$ to $\frac{1}{a}$ (zamiana licznika z mianownikiem, bez zmiany znaku).'
+    link: /lekcja/pp2026-lo-1-matematyka-podstawowy/podstawy-nawiasy-i-kolejnosc
+    linkLabel: Wróć do nawiasów i ułamków
+  - label: Symbole we wzorach
+    text: 'Znak $\neq$ znaczy „różne od”, a **liczby rzeczywiste** ($\mathbb{R}$) to wszystkie liczby na osi liczbowej. Z kolei **liczby naturalne** to $1, 2, 3, \dots$'
+    link: /lekcja/pp2026-lo-1-matematyka-podstawowy/podstawy-znaki-i-wzory
+    linkLabel: Otwórz słownik znaków matematycznych
 ```
 
-W szkole podstawowej potęga $2^4$ oznaczała prosty skrót: pomnóż przez siebie cztery dwójki, czyli $2 \cdot 2 \cdot 2 \cdot 2 = 16$. Taka definicja działa świetnie dla liczb naturalnych, ale przestaje cokolwiek znaczyć, gdy w wykładniku pojawia się zero ($2^0$), liczba ujemna ($2^{-3}$) albo ułamek ($2^{\frac{1}{2}}$). Przecież nie da się „pomnożyć liczby przez siebie minus trzy razy” albo „pół raza”.
+W szkole podstawowej potęga $2^4$ była prostym skrótem: **podstawę** $2$ mnożymy przez siebie tyle razy, ile wskazuje **wykładnik** $4$, czyli $2 \cdot 2 \cdot 2 \cdot 2 = 16$. Taka definicja działa dla liczb naturalnych, ale traci sens dla $2^0$, $2^{-3}$ albo $2^{\frac{1}{2}}$ – nie da się pomnożyć liczby przez siebie „minus trzy razy” ani „pół raza”.
 
-Matematycy nie wymyślili tych wzorów po to, żeby utrudnić życie uczniom. Ustalili je w **jedyny możliwy sposób**, który sprawia, że najważniejsze prawo mnożenia potęg o tej samej podstawie działa zawsze bez żadnych wyjątków:
+Matematycy rozszerzyli definicję w **jedyny możliwy sposób**, który zachowuje najważniejsze prawo mnożenia potęg o tej samej podstawie bez żadnych wyjątków:
 
 $$
 a^m \cdot a^n = a^{m + n}
@@ -97,7 +113,10 @@ steps:
     text: 'Idźmy dalej w dół w tym samym ciągu i wciąż dzielmy przez $2$: $2^{-1} = \frac{1}{2}$, $2^{-2} = \frac{1}{4}$, $2^{-3} = \frac{1}{8}$. Zauważ kluczową rzecz: minus w wykładniku **nie zmienia znaku liczby na ujemny**, lecz **odwraca liczbę**. Zapis $2^{-3}$ daje dodatnią liczbę $\frac{1}{8}$, a nie $-8$.'
   - icon: ½
     title: Wykładnik ułamkowy ($a^{\frac{1}{n}} = \sqrt[n]{a}$)
-    text: 'Czym musi być liczba $9^{\frac{1}{2}}$, skoro chcemy zachować dodawanie wykładników? Gdy pomnożymy ją przez samą siebie, wykładniki dodadzą się do $1$, więc jej kwadrat wynosi $9$. Jedyną dodatnią liczbą, która podniesiona do kwadratu daje $9$, jest $\sqrt{9} = 3$. Dlatego wykładnik $\frac{1}{2}$ oznacza pierwiastek kwadratowy, wykładnik $\frac{1}{3}$ – pierwiastek sześcienny, a ogólnie $a^{\frac{m}{n}} = \sqrt[n]{a^m}$ (dla $a > 0$).'
+    text: |
+      Czym musi być $9^{\frac{1}{2}}$, żeby dodawanie wykładników nadal działało? Po pomnożeniu przez siebie wykładniki dają $\frac{1}{2} + \frac{1}{2} = 1$, więc kwadrat tej liczby wynosi $9$.
+
+      Jedyną dodatnią liczbą, której kwadrat to $9$, jest $\sqrt{9} = 3$. Dlatego wykładnik $\frac{1}{2}$ oznacza pierwiastek kwadratowy, $\frac{1}{3}$ – pierwiastek sześcienny, a ogólnie $a^{\frac{m}{n}} = \sqrt[n]{a^m}$ (dla $a > 0$).
 done: Teraz te wzory mają pełny sens!
 ```
 
@@ -137,10 +156,11 @@ text: |
 
 ## Pierwiastki z liczb ujemnych: kiedy istnieją, a kiedy nie?
 
-W liceum korzystamy z pierwiastków dowolnego stopnia $n \ge 2$. Tutaj czeka ważna różnica między stopniem **parzystym** a **nieparzystym**:
+W liceum korzystamy z pierwiastków dowolnego **stopnia** $n \ge 2$ – mała liczba $n$ w daszku ($\sqrt[n]{a}$) mówi, która potęga wyniku daje $a$. Kluczowa różnica zależy od tego, czy stopień jest parzysty ($2, 4, 6, \dots$), czy nieparzysty ($3, 5, 7, \dots$):
 
-- **Stopień parzysty** ($\sqrt{a}$, $\sqrt[4]{a}$, $\sqrt[6]{a}$): podniesienie dowolnej liczby rzeczywistej (zarówno dodatniej, jak i ujemnej) do potęgi parzystej daje wynik **nieujemny**. Na przykład $(-2)^2 = 4$ oraz $(-2)^4 = 16$. Dlatego w zbiorze liczb rzeczywistych **nie istnieje** pierwiastek parzystego stopnia z liczby ujemnej (np. $\sqrt{-9}$ nie ma sensu w liczbach rzeczywistych). Dodatkowo sam pierwiastek parzystego stopnia z liczby nieujemnej jest zawsze nieujemny: $\sqrt{9} = 3$, a nie $\pm 3$.
-- **Stopień nieparzysty** ($\sqrt[3]{a}$, $\sqrt[5]{a}$): podniesienie liczby ujemnej do potęgi nieparzystej daje liczbę **ujemną**, bo na przykład iloczyn $(-2) \cdot (-2) \cdot (-2)$ daje $-8$ (czyli $(-2)^3 = -8$). Dlatego pierwiastek stopnia nieparzystego z liczby ujemnej **istnieje** i jest liczbą ujemną:
+- **Stopień parzysty** ($\sqrt{a}$, $\sqrt[4]{a}$, $\sqrt[6]{a}$): parzysta potęga każdej liczby rzeczywistej jest **nieujemna** (dodatnia lub równa zero), np. $(-2)^2 = 4$ i $(-2)^4 = 16$. Dlatego w liczbach rzeczywistych **nie istnieje** pierwiastek parzystego stopnia z liczby ujemnej (np. $\sqrt{-9}$). Sam wynik jest zawsze nieujemny: $\sqrt{9} = 3$, nigdy $-3$.
+
+- **Stopień nieparzysty** ($\sqrt[3]{a}$, $\sqrt[5]{a}$): nieparzysta potęga liczby ujemnej jest **ujemna**, bo na przykład $(-2) \cdot (-2) \cdot (-2) = -8$. Dlatego pierwiastek stopnia nieparzystego z liczby ujemnej **istnieje** i jest ujemny:
 
 $$
 \sqrt[3]{-8} = -2 \qquad \text{oraz} \qquad \sqrt[5]{-32} = -2
@@ -149,7 +169,7 @@ $$
 ```callout
 kind: uwaga
 title: Najczęstszy błąd przy pierwiastkowaniu sumy
-text: 'Pierwiastek z iloczynu równa się iloczynowi pierwiastków ($\sqrt{a \cdot b} = \sqrt{a} \cdot \sqrt{b}$), ale ta reguła **nie działa dla dodawania ani odejmowania**! Sprawdź na prostym przykładzie: najpierw dodając pod daszkiem w $\sqrt{9 + 16}$, otrzymujemy $\sqrt{25} = 5$, podczas gdy rozdzielenie $\sqrt{9} + \sqrt{16}$ dałoby $3 + 4 = 7$. Zawsze najpierw wykonuj dodawanie lub odejmowanie pod pierwiastkiem.'
+text: 'Pierwiastek z **iloczynu** (wyniku mnożenia) równa się iloczynowi pierwiastków ($\sqrt{a \cdot b} = \sqrt{a} \cdot \sqrt{b}$), ale ta reguła **nie działa dla dodawania ani odejmowania**! Sprawdź na prostym przykładzie: $\sqrt{9 + 16} = \sqrt{25} = 5$, podczas gdy $\sqrt{9} + \sqrt{16} = 3 + 4 = 7$. Zawsze najpierw dodaj lub odejmij liczby pod pierwiastkiem.'
 ```
 
 ## Jak porównywać liczby zapisane potęgami i pierwiastkami?
@@ -312,7 +332,8 @@ questions:
 
 ## Podsumowanie
 
-- Potęgi o wykładnikach zerowym ($a^0 = 1$), ujemnym ($a^{-n} = \frac{1}{a^n}$) i ułamkowym ($a^{\frac{m}{n}} = \sqrt[n]{a^m}$) zostały zdefiniowane dokładnie tak, aby prawa działań na potęgach obowiązywały bez wyjątków.
-- Minus w wykładniku oznacza **odwrotność liczby**, a nie zmianę jej znaku na ujemny.
-- Pierwiastki stopnia **parzystego** istnieją w liczbach rzeczywistych tylko z liczb nieujemnych, natomiast pierwiastki stopnia **nieparzystego** istnieją również z liczb ujemnych.
-- Zamiana pierwiastków na potęgi o wykładnikach ułamkowych oraz sprowadzanie do wspólnej podstawy pozwala błyskawicznie upraszczać i porównywać skomplikowane wyrażenia.
+- Potęgi o wykładnikach zerowym ($a^0 = 1$), ujemnym ($a^{-n} = \frac{1}{a^n}$) i ułamkowym ($a^{\frac{m}{n}} = \sqrt[n]{a^m}$) zdefiniowano tak, aby prawa działań na potęgach działały bez wyjątków.
+- Minus w wykładniku oznacza **odwrotność liczby**, a nie zmianę znaku na ujemny.
+
+- Pierwiastki stopnia **parzystego** istnieją w liczbach rzeczywistych tylko dla liczb nieujemnych; pierwiastki stopnia **nieparzystego** działają też dla liczb ujemnych.
+- Zamiana pierwiastków na potęgi o wykładniku ułamkowym oraz sprowadzanie do wspólnej podstawy ułatwia upraszczanie i porównywanie wyrażeń.

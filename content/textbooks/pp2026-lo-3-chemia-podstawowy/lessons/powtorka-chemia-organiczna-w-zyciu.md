@@ -13,7 +13,30 @@ keywords: [paliwa, polimery addycyjne, alkohole, kwasy karboksylowe, estryfikacj
 
 ## Jedna opowieść o budowie cząsteczek – od stacji paliw po domową apteczkę
 
-Wszystko, czego udało Ci się nauczyć w tym roku z chemii organicznej w życiu człowieka, kręci się wokół jednej naczelnej zasady: **budowa cząsteczki decyduje o jej właściwościach i działaniu!** Wystarczy zmienić jeden atom węgla, dodać grupę $-\text{OH}$, wstawić jedno wiązanie podwójne *cis* albo złączyć tysiące małych ogniw w długi łańcuch – i dostajesz zupełnie inne zjawisko w skali makroskopowej.
+Cała tegoroczna chemia organiczna w życiu człowieka opiera się na jednej zasadzie: **budowa cząsteczki decyduje o jej właściwościach i działaniu**. Wystarczy zmienić jeden atom węgla, dołączyć grupę funkcyjną $-\text{OH}$, wstawić wiązanie podwójne *cis* albo połączyć tysiące ogniw w łańcuch – i powstaje zupełnie inna substancja.
+
+Ta powtórka zbiera w jedną mapę wszystko, co spotykasz od stacji paliw i kuchni po apteczkę. Pomoże Ci szybko powiązać mechanizmy i sprawdzić gotowość przed sprawdzianem.
+
+```recap
+title: Przypomnienie – szybki powrót do kluczowych tematów
+tabs:
+  - label: Grupy funkcyjne
+    text: |
+      Grupa funkcyjna to stały fragment atomów (np. $-\text{OH}$, $-\text{COOH}$, $-\text{COO}-$) przyłączony do łańcucha węglowego. To ona decyduje o reakcjach i rozpuszczalności związku.
+    link: /lekcja/pp2026-lo-2-chemia-podstawowy/grupy-funkcyjne-i-klasy-zwiazkow
+  - label: Wiązania wodorowe i polarność
+    text: |
+      Polarne grupy tworzą wiązania wodorowe z wodą i podnoszą temperaturę wrzenia. Długie, niepolarne łańcuchy węglowodorowe odpychają wodę i oddziałują siłami van der Waalsa.
+    link: /lekcja/pp2026-lo-2-chemia-podstawowy/wiazania-wodorowe-i-wlasciwosci-fizyczne
+  - label: Polimery addycyjne
+    text: |
+      Polimeryzacja addycyjna łączy małe cząsteczki z wiązaniem podwójnym (monomery) w długi łańcuch powtarzających się merów bez produktu ubocznego.
+    link: /lekcja/pp2026-lo-3-chemia-podstawowy/polimery-addycyjne-od-monomeru-do-plastiku
+  - label: Mydła i twarda woda
+    text: |
+      Aniony mydła otaczają kropelki tłuszczu w kuliste micele. W twardej wodzie jony $\text{Ca}^{2+}$ i $\text{Mg}^{2+}$ strącają je w postaci nierozpuszczalnego osadu.
+    link: /lekcja/pp2026-lo-3-chemia-podstawowy/mydla-surfaktanty-i-twarda-woda
+```
 
 Prześledź na jednej mapie cały łańcuch tematów z tego roku:
 
@@ -37,7 +60,7 @@ Prześledź na jednej mapie cały łańcuch tematów z tego roku:
                                       (woda vs tluszcz), enzymy COX i receptory w mozgu!
 ```
 
-Zanim przejdziesz do tabeli, przypomnij sobie dwa mechanizmy na modelach. Najpierw polimeryzacja.
+Zanim przejdziesz do tabeli, sprawdź dwa kluczowe mechanizmy na modelach. Najpierw **polimeryzacja addycyjna**: łączenie cząsteczek wyjściowych z wiązaniem podwójnym (**monomerów**) w łańcuch powtarzających się klocków (**merów**) bez produktu ubocznego.
 
 ```scene
 model: chemia/polimeryzacja-addycyjna
@@ -75,7 +98,7 @@ parts:
     text: 'Cząsteczki, wiązania podwójne i atomy – liczone z rysunku.'
 ```
 
-Teraz mydło i twarda woda.
+Teraz **mydło i twarda woda**: aniony mydła tworzą wokół tłuszczu kuliste **micele**, ale w twardej wodzie jony $\text{Ca}^{2+}$ i $\text{Mg}^{2+}$ strącają je jako nierozpuszczalny osad.
 
 ```scene
 model: chemia/cis-tluszcze-i-micele-mydla

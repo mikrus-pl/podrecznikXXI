@@ -1,18 +1,6 @@
+import { Naczynie } from "./Naczynie";
 import { useState } from "react";
-import {
-  model,
-  plansza,
-  szereg,
-  etykieta,
-  tekst,
-  krzywa,
-  prostokat,
-  szary,
-  zielen,
-  blekit,
-  roz,
-  zloto,
-} from "../kit/Plansza";
+import { model, plansza, szereg, etykieta, tekst, szary, zielen, blekit, roz, zloto } from "../kit/Plansza";
 import { Proba } from "./Proba";
 
 const tlenki = [
@@ -49,8 +37,7 @@ function Proby({ tlenek }: { tlenek: (typeof tlenki)[number] }) {
             return (
               <g transform={"translate(" + (136 + 248 * i) + " 0)"}>
                 {etykieta(0, 91, 178, i ? "NaOH" : "HCl", c)}
-                {krzywa("M-64 138V233H64V138", szary, 3)}
-                {prostokat(-60, 170, 120, 59, c + "30", 2)}
+                <Naczynie x={0} y={142} szerokosc={144} ciecz={["#152738", "#263e51", "#45768d"]} />
                 {tekst(0, 204, wzor, zloto, 23, 700)}
                 {tekst(0, 282, wyniki[i]!, znany && [kwas, zasada][i] ? zielen : szary, 24, 600)}
               </g>

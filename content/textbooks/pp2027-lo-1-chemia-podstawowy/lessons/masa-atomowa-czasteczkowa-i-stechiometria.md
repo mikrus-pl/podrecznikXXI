@@ -13,9 +13,27 @@ keywords: [unit, masa atomowa, masa cząsteczkowa, hydrat, stechiometria, stosun
 
 ## Jak policzyć atomy za pomocą zwykłej wagi?
 
-W laboratorium masz otrzymać dokładnie $4{,}0\ \text{g}$ czarnego tlenku miedzi(II) ($\text{CuO}$) w dwuetapowej syntezie: najpierw strącając wodorotlenek miedzi(II) z $\text{CuSO}_4$ i $\text{NaOH}$, a potem rozkładając go termicznie. Na stole stoi waga i słoiki z odczynnikami. Pojawia się bardzo konkretne pytanie: **ile gramów $\text{CuSO}_4$ oraz ile gramów $\text{NaOH}$ trzeba odważyć?**
+W pracowni chemicznej, w fabryce leków i przy produkcji materiałów nikt nie liczy pojedynczych atomów na sztuki. Gdy masz otrzymać dokładnie $4{,}0\ \text{g}$ czarnego tlenku miedzi(II) ($\text{CuO}$) z roztworów $\text{CuSO}_4$ i $\text{NaOH}$, na stole stoi waga i słoiki z odczynnikami. Pojawia się konkretne pytanie: **ile gramów $\text{CuSO}_4$ oraz ile gramów $\text{NaOH}$ trzeba odważyć?**
 
-Z równania reakcji wynika, że na każdą jedną jednostkę $\text{CuSO}_4$ przypadają dokładnie dwie jednostki $\text{NaOH}$. Nie możemy jednak liczyć pojedynczych jonów pęsetą – w zaledwie czterech gramach $\text{CuO}$ znajduje się ponad $3 \cdot 10^{22}$ jonów miedzi! Na szczęście w chemii potrafimy **liczyć atomy przez ważenie**. Jeśli znamy masy pojedynczych atomów z układu okresowego, to ich stały stosunek masowy przenosi się wprost na gramy na szalce wagi.
+W czterech gramach $\text{CuO}$ znajduje się ponad $3 \cdot 10^{22}$ jonów miedzi – nie sposób ich policzyć pęsetą. Na szczęście w chemii potrafimy **liczyć atomy przez ważenie**. Jeśli znamy masy pojedynczych atomów z układu okresowego, ich stały stosunek masowy przenosi się wprost na gramy na szalce wagi.
+
+```recap
+title: 'Zanim zaczniesz – szybkie przypomnienie'
+prompt: 'Ta lekcja zamienia wzory i równania reakcji w konkretne masy do odważenia na wadze. Otwórz wybraną zakładkę, jeśli chcesz odświeżyć wcześniejsze pojęcia.'
+tabs:
+  - label: 'Izotopy i budowa jądra (SP)'
+    text: 'Izotopy to odmiany atomów tego samego pierwiastka o tej samej liczbie protonów, ale różnej liczbie neutronów – dlatego różnią się masą.'
+    link: /lekcja/pp2026-sp-7-chemia/izotopy-i-zapis-jadra
+    linkLabel: 'Wróć do lekcji o izotopach (SP)'
+  - label: 'Wzory związków jonowych'
+    text: 'Indeks dolny we wzorze pokazuje liczbę jonów lub atomów danego pierwiastka, a nawias z indeksem mnoży całą grupę w nawiasie.'
+    link: /lekcja/pp2027-lo-1-chemia-podstawowy/wiazanie-jonowe-i-dysocjacja-dipolowa
+    linkLabel: 'Wróć do lekcji o wiązaniu jonowym'
+  - label: 'Bilansowanie równań i prawo zachowania masy (SP)'
+    text: 'W poprawnym równaniu reakcji liczba atomów każdego pierwiastka po obu stronach strzałki jest jednakowa, więc łączna masa substratów równa się masie produktów.'
+    link: /lekcja/pp2026-sp-8-chemia/bilansowanie-rownan-chemicznych
+    linkLabel: 'Wróć do bilansowania równań (SP)'
+```
 
 ## Unit i masa atomowa w układzie okresowym
 
@@ -24,15 +42,15 @@ Pojedyncze atomy są niewyobrażalnie lekkie – jeden atom wodoru ma masę oko�
 ```callout
 kind: definicja
 title: 'Unit (u) i masa atomowa'
-text: '**Unit ($1\ \text{u}$)** to jednostka masy atomowej równa $\frac{1}{12}$ masy atomu najpowszechniejszego izotopu węgla $^{12}\text{C}$ ($1\ \text{u} \approx 1{,}66 \cdot 10^{-24}\ \text{g}$). **Masa atomowa** pierwiastka podawana w układzie okresowym to wyrażona w unitach średnia ważona mas atomów wszystkich jego naturalnych izotopów.'
+text: '**Unit ($1\ \text{u}$)** to jednostka masy atomowej równa $\frac{1}{12}$ masy atomu najpowszechniejszego izotopu węgla $^{12}\text{C}$ ($1\ \text{u} \approx 1{,}66 \cdot 10^{-24}\ \text{g}$). **Masa atomowa** pierwiastka w układzie okresowym to wyrażona w unitach **średnia ważona** mas jego naturalnych **izotopów** (odmian tego samego pierwiastka o różnej liczbie neutronów). Uwzględnia ona, jak często każdy izotop występuje w przyrodzie.'
 ```
 
-To właśnie obecność różnych izotopów tłumaczy, dlaczego w układzie okresowym masy atomowe nie są liczbami całkowitymi. Na przykład naturalny chlor to mieszanina w przybliżeniu $75\%$ izotopu $^{35}\text{Cl}$ i $25\%$ izotopu $^{37}\text{Cl}$, dlatego jego średnia masa atomowa wynosi $35{,}45\ \text{u}$ – niemal dokładnie pośrodku między $35$ a $36$!
+Obecność różnych izotopów tłumaczy, dlaczego w układzie okresowym masy atomowe nie są liczbami całkowitymi. Naturalny chlor to mieszanina ok. $75\%$ izotopu $^{35}\text{Cl}$ i $25\%$ izotopu $^{37}\text{Cl}$, dlatego jego średnia masa atomowa wynosi $35{,}45\ \text{u}$ – blisko połowy między $35$ a $36$.
 
 ```callout
 kind: wskazowka
 title: 'Jak zaokrąglać masy atomowe i pilnować cyfr znaczących?'
-text: 'W obliczeniach szkolnych większość mas atomowych zaokrąglamy do najbliższej liczby całkowitej (np. $\text{H} = 1\ \text{u}$, $\text{O} = 16\ \text{u}$, $\text{Na} = 23\ \text{u}$), **ale dla pierwiastków o części dziesiętnej bliskiej $0{,}5$ zachowujemy pierwszą cyfrę po przecinku** – dotyczy to szczególnie chloru ($\text{Cl} = 35{,}5\ \text{u}$) oraz miedzi ($\text{Cu} = 63{,}5\ \text{u}$). Wynik końcowy zadania zaokrąglamy zgodnie z liczbą **cyfr znaczących** danych wejściowych (np. dla danej $4{,}0\ \text{g}$ podajemy $2$ cyfry znaczące, a dla $2{,}87\ \text{g}$ podajemy $3$ cyfry znaczące).'
+text: 'Większość mas atomowych zaokrąglamy w szkole do liczby całkowitej (np. $\text{H} = 1\ \text{u}$, $\text{O} = 16\ \text{u}$, $\text{Na} = 23\ \text{u}$), **ale dla wartości bliskich $0{,}5$ zachowujemy pierwszą cyfrę po przecinku** – zwłaszcza dla chloru ($\text{Cl} = 35{,}5\ \text{u}$) i miedzi ($\text{Cu} = 63{,}5\ \text{u}$). Wynik końcowy dopasowujemy do liczby **cyfr znaczących** danych (wszystkich cyfr od pierwszej różnej od zera, pokazujących dokładność pomiaru: np. $4{,}0\ \text{g}$ ma $2$ cyfry znaczące, a $2{,}87\ \text{g}$ ma $3$).'
 ```
 
 Oto podręczny wyciąg mas atomowych pierwiastków, z których najczęściej korzystamy w tym rozdziale:
@@ -53,7 +71,11 @@ Oto podręczny wyciąg mas atomowych pierwiastków, z których najczęściej kor
 
 ## Masa cząsteczkowa (masa wzoru) związków jonowych i hydratów
 
-Wiesz już z Lekcji 1, że związki jonowe tworzą sieć krystaliczną, a nie pojedyncze cząsteczki. Mimo to w praktyce szkolnej sumę mas atomowych wszystkich atomów występujących we wzorze związku nazywamy tradycyjnie **masą cząsteczkową** (ściślej: masą jednostki formalnej / masą wzoru).
+Wiesz już z początku tego rozdziału, że związki jonowe tworzą sieć krystaliczną, a nie pojedyncze cząsteczki. Mimo to sumę mas atomowych wszystkich atomów we wzorze związku nazywamy tradycyjnie **masą cząsteczkową** (ściślej: masą wzoru lub masą jednostki formalnej).
+
+Aby ją wyznaczyć, mnożymy masę atomową każdego pierwiastka przez liczbę jego atomów we wzorze i sumujemy wyniki. Indeks za nawiasem mnoży wszystkie atomy wewnątrz nawiasu. Z kolei w **hydratach** (solach uwodnionych, które w sieci kryształu wiążą cząsteczki tzw. **wody krystalizacyjnej**, np. $\text{CaSO}_4 \cdot 2\text{H}_2\text{O}$) kropka oznacza **dodanie** masy wody, a nie mnożenie.
+
+Zobacz na interaktywnej linijce mas, jak poszczególne atomy, nawiasy i woda krystalizacyjna składają się na masę całego wzoru.
 
 ```scene
 model: chemia/stechiometria-waga
@@ -101,7 +123,7 @@ parts:
     text: 'Suma mas wszystkich atomów we wzorze – masa cząsteczkowa (ściślej: masa wzoru) w unitach.'
 ```
 
-Jak ją obliczyć? Mnożymy masę atomową każdego pierwiastka przez liczbę jego atomów we wzorze i sumujemy wyniki. Zwróć szczególną uwagę na **nawiasy** oraz na **hydraty** (sole uwodnione)!
+Przeanalizuj teraz pięć pełnych przykładów obliczeń krok po kroku – od prostych wzorów po nawiasy i hydraty.
 
 ### Przykłady obliczeń krok po kroku
 
@@ -180,11 +202,15 @@ text: 'Kropka we wzorze $\text{CuSO}_4 \cdot 5\text{H}_2\text{O}$ nie jest znaki
 
 ## Obliczenia stechiometryczne – ile substratów odważyć?
 
-**Stechiometria** to dział chemii zajmujący się zależnościami ilościowymi między substratami a produktami reakcji. Jej fundamentem jest prosta obserwacja: jeśli w reakcji jedna jednostka substancji A o masie $159{,}5\ \text{u}$ daje jedną jednostkę produktu C o masie $79{,}5\ \text{u}$, to dokładnie taki sam **stosunek masowy** obowiązuje dla miliardów jednostek ważonych w gramach:
+**Stechiometria** to dział chemii zajmujący się zależnościami ilościowymi między substratami a produktami reakcji. Opiera się na **prawie zachowania masy**: łączna masa substratów równa się łącznej masie produktów, bo atomy nie giną ani nie powstają z niczego. Kluczową rolę pełnią **współczynniki stechiometryczne** – duże liczby przed wzorami mówiące, ile jednostek danej substancji reaguje (w odróżnieniu od małych indeksów dolnych we wzorze).
+
+Zasada obliczeń jest prosta. Jeśli jedna jednostka substancji A ($159{,}5\ \text{u}$) daje jedną jednostkę produktu C ($79{,}5\ \text{u}$), to ten sam **stosunek masowy** obowiązuje dla miliardów jednostek ważonych w gramach:
 
 $$
 159{,}5\ \text{g}\ \text{substancji A} \longrightarrow 79{,}5\ \text{g}\ \text{produktu C}
 $$
+
+Sprawdź ten bilans na interaktywnej wadze reakcji – najpierw w unitach, a potem w gramach.
 
 ```scene
 model: chemia/stechiometria-waga

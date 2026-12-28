@@ -15,17 +15,43 @@ keywords: [twierdzenie Talesa, proste równoległe, ramiona kąta, proporcja, po
 
 Z ronda $O$ wychodzą dwie proste drogi. Przecinają je dwie równoległe ulice: bliższa w punktach $A$ i $A'$, dalsza w punktach $B$ i $B'$. Na pierwszej drodze od ronda do bliższej ulicy jest $300\ \text{m}$, a od bliższej ulicy do dalszej – $500\ \text{m}$. Na drugiej drodze od ronda do bliższej ulicy jest $450\ \text{m}$.
 
-Ile metrów dzieli obie ulice wzdłuż drugiej drogi? Nie trzeba tam iść z taśmą mierniczą. Wystarczy jedna proporcja – i to jest treść twierdzenia Talesa.
+Ile metrów dzieli obie ulice wzdłuż drugiej drogi? Nie trzeba tam iść z taśmą mierniczą. Wystarczy jedna **proporcja** (równość dwóch ilorazów) – i to jest sedno **twierdzenia Talesa**, nazwanego od starożytnego greckiego matematyka Talesa z Miletu (VI w. p.n.e.). Ta sama zasada służy w geodezji, budownictwie i grafice komputerowej do wyznaczania niedostępnych odległości, dzielenia odcinków na równe części oraz obliczania części przekątnych w trapezach.
 
-```callout
-kind: wskazowka
-title: Na czym się opieramy
-text: 'Twierdzenie Talesa wynika z podobieństwa trójkątów (cecha KK) i z kątów odpowiadających przy prostych równoległych. Podobieństwo przypomnisz sobie w lekcji [Trójkąty podobne w zadaniach](/lekcja/pp2026-lo-1-matematyka-podstawowy/t-iv-1).'
+```recap
+title: Zanim zaczniesz – trzy podstawy przydatne w tej lekcji
+tabs:
+  - label: Trójkąty podobne (cecha KK)
+    text: |
+      Dwa trójkąty o dwóch parach równych kątów są podobne – wszystkie ich odpowiadające boki zmieniają się w tej samej skali. Z tego właśnie wynika twierdzenie Talesa.
+    link: /lekcja/pp2026-lo-1-matematyka-podstawowy/t-iv-1
+  - label: Kąty przy prostych równoległych i w trapezie
+    text: |
+      Prosta przecinająca dwie proste równoległe tworzy równe kąty odpowiadające oraz równe kąty naprzemianległe. Przy przecięciu dwóch prostych równe są kąty wierzchołkowe.
+    link: /lekcja/pp2026-lo-1-matematyka-podstawowy/katy-i-przekatne-czworokatow
+  - label: Ułamki i mnożenie na krzyż
+    text: |
+      Proporcję $\frac{a}{b} = \frac{c}{d}$ rozwiązujemy przez mnożenie na krzyż ($a \cdot d = b \cdot c$) lub pomnożenie obu stron przez mianownik.
+    link: /lekcja/pp2026-lo-1-matematyka-podstawowy/podstawy-nawiasy-i-kolejnosc
 ```
 
 ## Proste równoległe tną ramiona kąta
 
-Drogi z ronda to ramiona kąta o wierzchołku $O$. Ulice to dwie proste równoległe $k$ i $l$. Na jednym ramieniu leżą punkty $O$, $A$, $B$, a na drugim – $O$, $A'$, $B'$.
+Ustalmy najpierw precyzyjne nazwy i oznaczenia. Drogi wychodzące z ronda to **ramiona kąta** (dwie półproste wychodzące z jednego punktu zwanego **wierzchołkiem** $O$). Ulice to dwie **proste równoległe** $k$ i $l$ (proste na płaszczyźnie, które nigdy się nie przecinają – piszemy $k \parallel l$).
+
+Na pierwszym ramieniu leżą punkty $O$, $A$, $B$, a na drugim odpowiadające im punkty $O$, $A'$, $B'$ (apostrof w $A'$, czytany „A prim”, oznacza po prostu bliźniaczy punkt na drugim ramieniu, a nie żadne działanie). Zapis $|OA|$ oznacza długość odcinka $OA$. Mówimy, że odcinki są **proporcjonalne**, gdy stosunek ich długości na jednym ramieniu jest równy stosunkowi odpowiadających odcinków na drugim ramieniu.
+
+```callout
+kind: definicja
+title: Twierdzenie Talesa
+text: |
+  Jeżeli ramiona kąta o wierzchołku $O$ przetniemy dwiema prostymi równoległymi – pierwszą w punktach $A$ i $A'$, drugą w punktach $B$ i $B'$ – to odcinki wyznaczone przez te proste na jednym ramieniu są proporcjonalne do odpowiednich odcinków na drugim ramieniu:
+
+  $$
+  \frac{|OA|}{|AB|} = \frac{|OA'|}{|A'B'|}, \qquad \frac{|OA|}{|OB|} = \frac{|OA'|}{|OB'|}
+  $$
+```
+
+Sprawdź tę zależność w interaktywnej scenie, przesuwając prostą $k$ równolegle do $l$.
 
 ```scene
 model: matematyka/tales-ramiona-kata
@@ -79,18 +105,9 @@ parts:
     text: 'Stosunki policzone z długości na rysunku. Równe są wyróżnione.'
 ```
 
-```callout
-kind: definicja
-title: Twierdzenie Talesa
-text: |
-  Jeżeli ramiona kąta o wierzchołku $O$ przetniemy dwiema prostymi równoległymi – pierwszą w punktach $A$ i $A'$, drugą w punktach $B$ i $B'$ – to odcinki wyznaczone przez te proste na jednym ramieniu są proporcjonalne do odpowiednich odcinków na drugim ramieniu:
-
-  $$
-  \frac{|OA|}{|AB|} = \frac{|OA'|}{|A'B'|}, \qquad \frac{|OA|}{|OB|} = \frac{|OA'|}{|OB'|}
-  $$
-```
-
 ### Dlaczego to prawda
+
+Kluczem są **kąty odpowiadające** – kąty leżące w tym samym położeniu względem dwóch prostych równoległych przeciętych trzecią prostą (ramieniem kąta). Przy prostych równoległych kąty odpowiadające są zawsze równe, a to natychmiast uruchamia podobieństwo trójkątów z cechy **KK** (dwa równe kąty):
 
 ```steps
 title: Z podobieństwa do proporcji Talesa
@@ -150,7 +167,17 @@ result: 'Błędna proporcja z $|AB| = 6$ dałaby $\frac{4}{6} \cdot 15 = 10$ –
 
 ## Układ klepsydry
 
-Proste równoległe mogą leżeć po **przeciwnych** stronach punktu $O$, w którym przecinają się dwie inne proste. Taki układ widać w trapezie: podstawy są równoległe, a przekątne przecinają się w punkcie $S$. Trójkąty przy podstawach wyglądają jak dwie połowy klepsydry.
+Proste równoległe mogą leżeć także po **przeciwnych** stronach punktu $O$, w którym przecinają się dwie inne proste. Taki układ widać w **trapezie**: jego równoległe podstawy $AB$ i $CD$ leżą po przeciwnych stronach punktu $S$, w którym przecinają się przekątne. Powstają dwa trójkąty stykające się wierzchołkiem jak dwie połówki klepsydry.
+
+Dlaczego te dwa trójkąty są zawsze podobne (cecha KK)? Kąty przy punkcie $S$ są **kątami wierzchołkowymi** (leżą naprzeciw siebie przy przecięciu dwóch prostych), więc są równe. Kąty przy podstawach są **kątami naprzemianległymi** (leżą po przeciwnych stronach przekątnej między prostymi równoległymi), więc też są równe!
+
+```callout
+kind: zapamietaj
+title: Twierdzenie Talesa w klepsydrze
+text: 'Dwie proste przecinają się w punkcie $O$, a dwie proste równoległe leżą po przeciwnych stronach $O$. Wtedy odcinki od $O$ na jednej prostej są proporcjonalne do odpowiednich odcinków od $O$ na drugiej prostej – tak samo jak na ramionach kąta.'
+```
+
+Zobacz, jak ten układ działa dla przekątnych trapezu w interaktywnej scenie.
 
 ```scene
 model: matematyka/tales-ramiona-kata
@@ -191,15 +218,9 @@ parts:
     text: 'Proporcja z podobieństwa i długości części przekątnej.'
 ```
 
-```callout
-kind: zapamietaj
-title: Twierdzenie Talesa w klepsydrze
-text: 'Jeżeli dwie proste przecinające się w punkcie $O$ przetniemy dwiema prostymi równoległymi leżącymi po przeciwnych stronach $O$, to odcinki od $O$ na jednej prostej są proporcjonalne do odpowiednich odcinków od $O$ na drugiej prostej – tak samo jak na ramionach kąta.'
-```
-
 ## Zastosowanie: podział odcinka na równe części
 
-Jak podzielić odcinek $AB$ na trzy równe części, jeśli linijka nie ma podziałki? Pomaga twierdzenie Talesa.
+Jak podzielić odcinek $AB$ na trzy równe części, jeśli linijka nie ma podziałki? Pomaga twierdzenie Talesa i pomocnicza **półprosta** (linia zaczynająca się w punkcie $A$ i biegnąca prosto bez końca w jedną stronę).
 
 ```steps
 title: Podział odcinka na trzy równe części

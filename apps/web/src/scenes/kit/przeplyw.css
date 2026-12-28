@@ -1,0 +1,25 @@
+.scena-impuls {
+  opacity: 0;
+  stroke-dasharray: 0.13 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .scena-impuls {
+    animation: scena-przeplyw 850ms ease-out;
+  }
+}
+
+@keyframes scena-przeplyw {
+  from {
+    opacity: 0;
+    stroke-dashoffset: 0.13;
+  }
+  20%,
+  75% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    stroke-dashoffset: -1;
+  }
+}

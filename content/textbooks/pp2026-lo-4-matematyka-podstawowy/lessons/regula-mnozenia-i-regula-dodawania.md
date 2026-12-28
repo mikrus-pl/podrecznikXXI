@@ -13,7 +13,26 @@ keywords: [kombinatoryka, reguła mnożenia, reguła dodawania, przypadki rozł�
 
 ## Ile trwa złamanie 4-cyfrowego PIN-u?
 
-Wyobraź sobie zgubiony telefon albo walizkę z szyfrowym zamkiem na **4 cyfry** (od $0$ do $9$). Ile różnych kodów PIN można ustawić, skoro cyfry mogą się powtarzać, a kod może zaczynać się nawet od zera (jak `0042` albo `0000`)?
+Zliczanie możliwości bez ręcznego wypisywania wszystkich wariantów to zadanie **kombinatoryki**. Te proste zasady decydują o bezpieczeństwie haseł i kodów PIN, pojemności systemów tablic rejestracyjnych oraz liczbie wariantów w informatyce, a na maturze stanowią fundament pod zadania z prawdopodobieństwa.
+
+W tej lekcji opanujesz dwie zdroworozsądkowe zasady zliczania – **regułę mnożenia** i **regułę dodawania** – oraz metodę „pudełek na cyfry”, dzięki której bez wkuwania wzorów policzysz nawet podchwytliwe liczby z zerem.
+
+```recap
+title: Zanim zaczniesz – trzy proste umiejętności w tle
+prompt: W kombinatoryce wystarczy sprawnie mnożyć, potęgować i precyzyjnie czytać zapis zbiorów. Otwórz kartę, jeśli chcesz odświeżyć notację.
+tabs:
+  - label: Symbole zbiorów matematycznych
+    text: 'Zapis $\{0, 2, 4, 6, 8\}$ oznacza konkretny zbiór cyfr parzystych; nawiasy klamrowe zbierają wszystkie dopuszczalne elementy.'
+    link: /lekcja/pp2026-lo-1-matematyka-podstawowy/podstawy-znaki-i-wzory
+  - label: Kolejność działań
+    text: 'Gdy łączymy kilka rozłącznych przypadków, najpierw mnożymy liczby możliwości wewnątrz każdego przypadku, a dopiero na końcu dodajemy wyniki.'
+    link: /lekcja/pp2026-lo-1-matematyka-podstawowy/podstawy-nawiasy-i-kolejnosc
+  - label: Potęgi o wykładniku naturalnym
+    text: 'Wielokrotne mnożenie tej samej liczby możliwości zapisujemy krótko jako potęgę, na przykład $10 \cdot 10 \cdot 10 \cdot 10 = 10^4 = 10\,000$.'
+    link: /lekcja/pp2026-lo-1-matematyka-podstawowy/podstawy-potegi-i-pierwiastki
+```
+
+Wyobraź sobie zgubiony telefon albo walizkę z zamkiem na **4 cyfry** (od $0$ do $9$). Ile różnych kodów PIN można ustawić, skoro cyfry mogą się powtarzać, a kod może zaczynać się od zera (jak `0042` albo `0000`)?
 
 Nie trzeba ich wypisywać na kartce. Na pierwszym miejscu możesz wpisać jedną z $10$ cyfr, na drugim jedną z $10$, na trzecim jedną z $10$ i na czwartym znowu jedną z $10$. Wszystkich kodów jest dokładnie:
 
@@ -91,7 +110,9 @@ Dla **każdej** z 3 koszulek masz dokładnie 4 pełne gałęzie ze spodniami. Za
 
 ### Dlaczego dodajemy? Bo wybierasz jedną z osobnych dróg!
 
-Teraz zmień sytuację. Chcesz dojechać do szkoły i na przystanku masz do wyboru **3 linie autobusowe** **albo** **2 linie tramwajowe**. Nie wsiadasz jednocześnie do autobusu **i** do tramwaju – wybierasz **jeden** pojazd, który dowiezie Cię na miejsce. Zbiór autobusów i zbiór tramwajów są od siebie całkowicie oddzielne (nie istnieje pojazd będący jednocześnie autobusem i tramwajem). Dlatego liczby możliwości po prostu **dodajesz**: $3 + 2 = 5$ sposobów dojazdu.
+Teraz zmień sytuację. Chcesz dojechać do szkoły i na przystanku masz do wyboru **3 linie autobusowe** **albo** **2 linie tramwajowe**. Nie wsiadasz jednocześnie do autobusu **i** do tramwaju – wybierasz **jeden** pojazd, który dowiezie Cię na miejsce.
+
+Zbiór autobusów i zbiór tramwajów to **przypadki rozłączne** – całkowicie się wykluczają (nie istnieje pojazd będący naraz autobusem i tramwajem, w przeciwieństwie do grup mających wspólną część). Dlatego liczby możliwości po prostu **dodajesz**: $3 + 2 = 5$ sposobów dojazdu.
 
 ```callout
 kind: definicja
@@ -139,7 +160,14 @@ Teraz zmierz się z klasycznym zadaniem, na którym potyka się zaskakująco wie
 
 > **Ile jest liczb 3-cyfrowych parzystych o różnych cyfrach?**
 
-Najpierw zobacz tę pułapkę na liczbach dwucyfrowych – w tabelce $10 \times 10$ widać je wszystkie naraz.
+Zanim obejrzysz interaktywną tabelkę, zobacz, **dlaczego naiwne jedno pudełko na końcu zawodzi**. Liczba jest parzysta, gdy jej ostatnia cyfra należy do zbioru $\{0, 2, 4, 6, 8\}$ (5 możliwości). Gdy wpiszesz $[5]$ w ostatnie pudełko (jedności) i przejdziesz do pierwszego pudełka (setki), trafiasz na zgrzyt:
+
+- Jeśli na końcu wylądowało **$0$**, to zero jest już wykorzystane, więc na początku wciąż masz **wszystkie $9$ cyfr** od $1$ do $9$.
+- Jeśli na końcu wylądowała jedna z cyfr **$2, 4, 6, 8$**, to na początku odpadają aż dwie cyfry (zero i cyfra z końca) – zostaje tylko **$8$ cyfr**!
+
+Liczba możliwości w pierwszym pudełku **zależy od tego, co wpadło do ostatniego pudełka**. Jedno mnożenie nie potrafi jednocześnie wpisać dziewiątki i ósemki. Wyjście jest proste: **rozbij zadanie na dwa rozłączne przypadki** (z zerem na końcu i bez zera na końcu) i połącz je regułą dodawania!
+
+Zobacz tę samą pułapkę na liczbach dwucyfrowych w tabelce $10 \times 10$ poniżej:
 
 ```scene
 model: matematyka/drzewko-i-tabelka-losowania
@@ -188,12 +216,7 @@ parts:
     text: 'Każde pole to jedna liczba. Kliknij przekreślone – scena powie, dlaczego odpada.'
 ```
 
-Spróbuj najpierw zobaczyć, **dlaczego naiwne jedno pudełko na końcu zawodzi**. Liczba jest parzysta, gdy jej ostatnia cyfra należy do zbioru $\{0, 2, 4, 6, 8\}$ (5 możliwości). W zadaniach z warunkami zaczynamy wypełniać pudełka od pozycji z najsilniejszym ograniczeniem. Gdy jednak wpiszesz $[5]$ w ostatnie pudełko (jedności) i przejdziesz do pierwszego pudełka (setki), trafiasz na zgrzyt:
-
-- Jeśli na końcu wylądowało **$0$**, to zero jest już wykorzystane. W pierwszym pudełku wciąż możesz użyć **wszystkich $9$ cyfr** od $1$ do $9$.
-- Jeśli na końcu wylądowała jedna z cyfr **$2, 4, 6, 8$**, to w pierwszym pudełku nie możesz użyć ani zera, ani tej wybranej cyfry z końca – zostaje więc tylko **$8$ cyfr**!
-
-Liczba możliwości w pierwszym pudełku **zależy od tego, co wpadło do ostatniego pudełka**. Jedno mnożenie nie potrafi jednocześnie wpisać i dziewiątki, i ósemki. Wyjście z pułapki jest genialne w swojej prostocie: **rozbij zbiór szukanych liczb na dwa całkowicie rozłączne przypadki** (reguła dodawania!), a w każdym z nich zastosuj regułę mnożenia.
+Teraz policz dokładnie nasze zadanie z liczbami 3-cyfrowymi:
 
 ```derivation
 title: 'Przykład – Liczby 3-cyfrowe parzyste o różnych cyfrach'

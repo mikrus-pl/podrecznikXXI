@@ -13,17 +13,17 @@ keywords: [funkcja logarytmiczna, asymptota pionowa, monotoniczność, symetria 
 
 ## Od pytania „ile będzie?” do pytania „po jakim czasie?”
 
-Wyobraź sobie hodowlę bakterii, w której liczba komórek podwaja się co godzinę. Jeśli na początku jest $1$ komórka, to po $t$ godzinach populacja wynosi $N = 2^t$. Tę zależność opisuje znana Ci funkcja wykładnicza: podajesz czas $t$, a wzór zwraca liczebność $N$.
+Wyobraź sobie hodowlę bakterii, w której liczba komórek podwaja się co godzinę. Jeśli na początku jest $1$ komórka, to po $t$ godzinach populacja wynosi $N = 2^t$. Tę zależność opisuje funkcja wykładnicza: podajesz czas $t$, a wzór zwraca liczebność $N$.
 
-W laboratorium znacznie częściej pada pytanie **odwrotne**: pod mikroskopem widzimy $N$ komórek – ile godzin upłynęło od startu hodowli? Aby odpowiedzieć na to pytanie, trzeba odwrócić potęgowanie, czyli użyć logarytmu:
+W laboratorium i technice równie często pada pytanie **odwrotne**: pod mikroskopem widzimy $N$ komórek – ile godzin upłynęło od startu? Aby odpowiedzieć, używamy **logarytmu** (wykładnika potęgi, do której trzeba podnieść podstawę, aby otrzymać daną liczbę):
 
 $$
 t = \log_2 N
 $$
 
-Gdy na wejście wpuszczamy dowolną dodatnią liczbę rzeczywistą $x > 0$, a na wyjściu otrzymujemy jej logarytm przy ustalonej podstawie $a > 0$ ($a \neq 1$), powstaje **funkcja logarytmiczna** $f(x) = \log_a x$.
+Ta sama zależność opisuje skalę decybeli w akustyce, skalę pH w chemii, skalę siły trzęsień ziemi oraz szybkość algorytmów wyszukiwania w informatyce. Gdy dla każdej dodatniej liczby rzeczywistej $x > 0$ przyporządkujemy jej logarytm przy ustalonej podstawie $a > 0$ ($a \neq 1$), otrzymujemy **funkcję logarytmiczną** $f(x) = \log_a x$ – jest ona **funkcją odwrotną** do funkcji wykładniczej $y = a^x$, czyli zamienia miejscami jej wejście i wyjście.
 
-W tej lekcji poznasz nie tylko kształt i własności funkcji logarytmicznej, ale także dwa przekształcenia lustrzane wykresów: odbicia względem osi $OX$ oraz osi $OY$. Przekonasz się przy tym o ścisłym połączeniu obu tematów – wykres funkcji logarytmicznej o podstawie $\frac{1}{a}$ (malejącej dla $a > 1$) jest **dokładnym odbiciem lustrzanym** wykresu funkcji o podstawie $a$ (rosnącej).
+W tej lekcji poznasz wykres i własności funkcji logarytmicznej oraz dwa przekształcenia lustrzane wykresów: odbicia względem osi $OX$ oraz osi $OY$. Przekonasz się, że wykres malejącej funkcji logarytmicznej o podstawie $\frac{1}{a}$ (dla $a > 1$) jest **dokładnym odbiciem lustrzanym** wykresu rosnącej funkcji o podstawie $a$.
 
 ```recap
 title: Zanim zaczniesz – przypomnij sobie funkcje i przesunięcia
@@ -53,6 +53,15 @@ Zamiast uczyć się własności funkcji logarytmicznej na pamięć, zbudujmy tab
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | $f(x) = \log_2 x$ | $-3$ | $-2$ | $-1$ | $0$ | $1$ | $2$ | $3$ |
 | $g(x) = \log_{\frac{1}{2}} x$ | $3$ | $2$ | $1$ | $0$ | $-1$ | $-2$ | $-3$ |
+
+Z obu wierszy tabeli natychmiast wynikają cztery kluczowe własności:
+
+1. **Tylko dodatnie argumenty:** w tabeli nie ma zera ani liczb ujemnych, ponieważ logarytm istnieje wyłącznie dla $x > 0$. Cały wykres leży po prawej stronie osi $OY$.
+2. **Wspólny punkt $(1, 0)$:** dla każdej dozwolonej podstawy $a$ zachodzi $a^0 = 1$, więc $\log_a 1 = 0$. Wykres każdej funkcji $y = \log_a x$ przecina oś $OX$ w punkcie $(1, 0)$.
+3. **Asymptota pionowa $x = 0$:** jest to pionowa prosta graniczna, do której wykres zbliża się dowolnie blisko, lecz nigdy jej nie przecina. Gdy $x$ zbliża się do zera ($\frac{1}{2}, \frac{1}{4}, \frac{1}{8}, \dots$), wartości $f(x) = \log_2 x$ spadają bez ograniczenia ($-1, -2, -3, \dots$), a wartości $g(x) = \log_{\frac{1}{2}} x$ rosną bez ograniczenia.
+4. **Dwa przeciwne kierunki monotoniczności:** dla $a = 2 > 1$ wartości funkcji stale rosną, a dla $a = \frac{1}{2} \in (0, 1)$ wartości stale maleją. Co więcej, dla każdego $x > 0$ zachodzi $g(x) = -f(x)$.
+
+Sprawdź wszystkie cztery własności na interaktywnym wykresie, przesuwając suwak podstawy $a$.
 
 ```scene
 model: matematyka/wykres-funkcji
@@ -111,13 +120,6 @@ parts:
     name: Oś y
     text: 'Zbiór wartości: wszystkie liczby rzeczywiste.'
 ```
-
-Z obu wierszy tabeli natychmiast wynikają cztery kluczowe własności:
-
-1. **Tylko dodatnie argumenty:** w tabeli nie ma zera ani liczb ujemnych, ponieważ logarytm istnieje wyłącznie dla $x > 0$. Cały wykres leży po prawej stronie osi $OY$.
-2. **Wspólny punkt $(1, 0)$:** dla każdej dozwolonej podstawy $a$ zachodzi $a^0 = 1$, więc $\log_a 1 = 0$. Wykres każdej funkcji $y = \log_a x$ przecina oś $OX$ w punkcie $(1, 0)$.
-3. **Asymptota pionowa $x = 0$:** gdy $x$ zbliża się do zera od prawej strony ($\frac{1}{2}, \frac{1}{4}, \frac{1}{8}, \frac{1}{1024}, \dots$), wartości funkcji $f(x) = \log_2 x$ spadają bez ograniczenia ($-1, -2, -3, -10, \dots$), a wartości $g(x) = \log_{\frac{1}{2}} x$ rosną bez ograniczenia. Krzywa zbliża się dowolnie blisko do osi $OY$, ale nigdy jej nie przecina.
-4. **Dwa przeciwne kierunki monotoniczności:** dla $a = 2 > 1$ wartości funkcji stale rosną, a dla $a = \frac{1}{2} \in (0, 1)$ wartości stale maleją. Co więcej, dla każdego $x > 0$ zachodzi $g(x) = -f(x)$.
 
 ```text
     y
@@ -198,6 +200,105 @@ result: 'Zbiorem rozwiązań nierówności $\log_{\frac{1}{3}}(2x - 5) > -2$ jes
 
 ## Symetrie wykresów względem osi OX i osi OY
 
+**Symetria osiowa** względem wybranej prostej to dokładne odbicie lustrzane wykresu po drugiej stronie tej prostej. W przeciwieństwie do **symetrii środkowej** względem początku układu $(0, 0)$ (która zmienia znaki obu współrzędnych naraz), odbicie względem jednej osi zmienia znak tylko jednej współrzędnej.
+
+Aby nigdy nie pomylić wzorów $y = -f(x)$ oraz $y = f(-x)$, prześledź los **jednego konkretnego punktu** $P = (4, 2)$ leżącego na wykresie funkcji $f(x) = \log_2 x$ (ponieważ $f(4) = 2$):
+
+1. **Funkcja $g(x) = -f(x)$:** dla tego samego argumentu $x = 4$ funkcja oblicza $f(4) = 2$, a potem zmienia znak wyniku na $-2$. Punkt $(4, 2)$ przenosi się na punkt $(4, -2)$ – pierwsza współrzędna pozostaje bez zmian, a druga zmienia znak. To jest **symetria osiowa względem osi $OX$**.
+2. **Funkcja $h(x) = f(-x)$:** pytamy, jaki argument $x$ trzeba wstawić do $f(-x)$, aby w nawiasie znowu pojawiła się liczba $4$? Musimy podstawić $x = -4$, ponieważ $-(-4) = 4$. Wtedy $h(-4)$ daje $f(4)$, czyli $2$. Punkt $(4, 2)$ przenosi się na punkt $(-4, 2)$ – druga współrzędna pozostaje bez zmian, a pierwsza zmienia znak. To jest **symetria osiowa względem osi $OY$**.
+
+```recap
+title: Powiązanie z symetriami punktów w geometrii analitycznej
+prompt: Przekształcenia wykresów y = −f(x) i y = f(−x) to dokładnie te same symetrie punktów, które znasz z układu współrzędnych.
+tabs:
+  - label: Symetrie punktu w układzie
+    text: 'Odbicie punktu $P = (x_0, y_0)$ względem osi $OX$ daje punkt $P'' = (x_0, -y_0)$. Odbicie tego samego punktu względem osi $OY$ daje punkt $P'''' = (-x_0, y_0)$.'
+    link: /lekcja/pp2026-lo-3-matematyka-podstawowy/symetrie-odleglosc-i-srodek-odcinka
+    linkLabel: Wróć do symetrii w układzie współrzędnych
+  - label: Jak to się łączy z wykresami funkcji?
+    text: 'Wykres funkcji to zbiór wszystkich punktów $(x, f(x))$. Odbicie każdego punktu względem osi $OX$ daje punkty $(x, -f(x))$, czyli wykres $y = -f(x)$. Odbicie każdego punktu względem osi $OY$ daje punkty $(-x, f(x))$, czyli wykres $y = f(-x)$.'
+```
+
+```callout
+kind: definicja
+title: Symetrie wykresu funkcji y = f(x) względem osi układu
+text: |
+  - Wykres funkcji $g(x) = -f(x)$ powstaje przez przekształcenie wykresu funkcji $y = f(x)$ w **symetrii osiowej względem osi $OX$**. Każdy punkt $(x_0, y_0)$ przechodzi w punkt $(x_0, -y_0)$.
+  - Wykres funkcji $h(x) = f(-x)$ powstaje przez przekształcenie wykresu funkcji $y = f(x)$ w **symetrii osiowej względem osi $OY$**. Każdy punkt $(x_0, y_0)$ przechodzi w punkt $(-x_0, y_0)$.
+```
+
+Sprawdź w tabeli, jak oba odbicia lustrzane zmieniają własności dowolnej funkcji $f$:
+
+| Własność funkcji $f$ | Funkcja $g(x) = -f(x)$ (symetria względem osi $OX$) | Funkcja $h(x) = f(-x)$ (symetria względem osi $OY$) |
+| :--- | :--- | :--- |
+| Obraz punktu $(x_0, y_0)$ | $(x_0,\; -y_0)$ | $(-x_0,\; y_0)$ |
+| Dziedzina $D$ | **Bez zmian** ($D_g = D_f$) | **Odbita względem $0$:** $x \in D_h \iff -x \in D_f$ |
+| Zbiór wartości $ZW$ | **Odbity względem $0$:** $y \in ZW_g \iff -y \in ZW_f$ | **Bez zmian** ($ZW_h = ZW_f$) |
+| Miejsca zerowe | **Bez zmian** (punkty na osi $OX$ są stałe) | **Przeciwne znaki:** $x_0 \mapsto -x_0$ |
+| Przecięcie z osią $OY$ (jeśli $0 \in D_f$) | Przeciwna druga współrzędna ($y$): $(0, y_0) \mapsto (0, -y_0)$ | **Bez zmian** (punkty na osi $OY$ są stałe) |
+| Monotoniczność | **Odwraca się** (rosnąca $\leftrightarrow$ malejąca) | **Odwraca się** na odbitym przedziale (rosnąca $\leftrightarrow$ malejąca) |
+
+Wzór na wykładnik w podstawie z poprzedniej lekcji wyjaśnia natychmiast, dlaczego wykresy $y = \log_2 x$ oraz $y = \log_{\frac{1}{2}} x$ są względem siebie symetryczne:
+
+```derivation
+title: Dlaczego wykres y = log₁/₂(x) jest odbiciem y = log₂(x) względem osi OX?
+task: '\log_{\frac{1}{2}} x = -\log_2 x'
+idea: 'Podstawę $\frac{1}{2}$ zapisujemy jako potęgę dwójki: $\frac{1}{2} = 2^{-1}$. Z poprzedniej lekcji $\log_{a^k} x = \frac{1}{k}\log_a x$ – gdy podstawę podnosimy do potęgi $k$, do tej samej liczby dochodzimy $k$ razy mniejszym wykładnikiem. Wyjdzie wzór $-f(x)$ dla $f(x) = \log_2 x$, a to odbicie wykresu względem osi $OX$.'
+steps:
+  - eq: '\log_{\frac{1}{2}} x = \log_{2^{-1}} x'
+    op: 'Stosujemy $\log_{a^k} x = \frac{1}{k}\log_a x$ dla $a = 2$ i $k = -1$'
+    why: 'Jeśli $(2^{-1})^y = x$, to $2^{-y} = x$ – wykładnik przy samej dwójce to $-y$. Logarytm o podstawie $2^{-1}$ jest więc liczbą przeciwną do logarytmu o podstawie $2$; to właśnie czynnik $\frac{1}{-1}$.'
+  - eq: '\log_{2^{-1}} x = \frac{1}{-1}\log_2 x'
+    op: 'Upraszczamy $\frac{1}{-1} = -1$'
+final: '\log_{\frac{1}{2}} x = -\log_2 x'
+result: 'Dla każdego $x > 0$ zachodzi $\log_{\frac{1}{2}} x = -\log_2 x$. Wykres funkcji $y = \log_{\frac{1}{2}} x$ powstaje zatem dokładnie przez odbicie wykresu $y = \log_2 x$ względem osi $OX$.'
+```
+
+Zwróć uwagę na funkcję $y = \log_2(-x)$. Zapis ten jest całkowicie poprawny: minus nie oznacza liczby ujemnej, lecz **liczbę przeciwną do $x$**. Warunek dziedziny brzmi $-x > 0$, czyli $x < 0$. Na przykład dla argumentu $x = -4$ liczba $-x$ wynosi $4$, więc wartość logarytmu wynosi $\log_2 4$, czyli $2$. Wykres $y = \log_2(-x)$ leży w całości po **lewej** stronie osi $OY$ jako odbicie wykresu $y = \log_2 x$ względem osi $OY$.
+
+Szczególną ostrożność zachowaj przy łączeniu symetrii względem osi $OY$ z przesunięciem poziomym. Prześledź taki przykład krok po kroku, a potem sprawdź oba lustra i przesunięcie w interaktywnej scenie.
+
+```derivation
+title: Kolejność przekształceń dla funkcji g(x) = log₂(−x + 3)
+intro: 'Wyznaczamy dziedzinę, asymptotę pionową, miejsce zerowe oraz kolejność przekształceń od wykresu $f(x) = \log_2 x$ do wykresu $g(x) = \log_2(-x + 3)$.'
+idea: 'Dziedzinę daje warunek „liczba logarytmowana dodatnia”. Kolejność przekształceń odczytamy, wyłączając minus przed nawias: $-x + 3 = -(x - 3)$ – wtedy widać odbicie względem osi $OY$ i przesunięcie. Na koniec sprawdzamy jeden punkt przez podstawienie.'
+parts:
+  - label: 'Dziedzina i asymptota'
+    task: '-x + 3 > 0'
+    steps:
+      - eq: '-x + 3 > 0'
+        op: 'Dodajemy $x$ do obu stron'
+        why: 'Liczba logarytmowana musi być dodatnia. Dodając $x$, unikamy dzielenia przez $-1$ i odwracania znaku.'
+      - eq: '3 > x'
+        op: 'Brzeg dziedziny wyznacza asymptotę pionową'
+        why: 'Gdy $x$ zbliża się do $3$, liczba $-x + 3$ zbliża się do $0$, a jej logarytm spada do $-\infty$ – wykres przylega do prostej $x = 3$.'
+    final: 'D_g = (-\infty,\; 3), \quad \text{asymptota: } x = 3'
+  - label: 'Przekształcenia'
+    task: 'g(x) = \log_2(-x + 3)'
+    steps:
+      - eq: 'g(x) = \log_2(-x + 3)'
+        op: 'Wyłączamy minus przed nawias w argumencie'
+        why: 'Zamiana $x$ na $-x$ to odbicie względem osi $OY$, a zamiana $x$ na $x - 3$ – przesunięcie o $3$ w prawo. Postać $-(x - 3)$ pokazuje, w jakiej kolejności je wykonać.'
+      - eq: 'g(x) = \log_2\bigl(-(x - 3)\bigr)'
+        op: 'Odczytujemy dwa przekształcenia wykresu $y = \log_2 x$'
+        why: 'Najpierw odbicie względem osi $OY$ daje $y = \log_2(-x)$. Potem w miejsce $x$ wstawiamy $x - 3$ i dostajemy $\log_2\bigl(-(x - 3)\bigr)$ – to przesunięcie o $3$ w prawo. Punkt $(-1, 0)$ przechodzi w $(2, 0)$, a asymptota $x = 0$ w $x = 3$.'
+    final: '\log_2 x \ \xrightarrow{\ OY\ }\ \log_2(-x) \ \xrightarrow{\ [3,\, 0]\ }\ \log_2\bigl(-(x - 3)\bigr)'
+  - label: 'Sprawdzenie miejsca zerowego'
+    task: 'g(2)'
+    steps:
+      - eq: 'g(2) = \log_2(-2 + 3) = \log_2 1'
+        op: '$\log_2 1 = 0$, bo $2^0 = 1$'
+        why: 'Wyszło zero – punkt $(2, 0)$ rzeczywiście leży na wykresie, więc kierunek przesunięcia jest dobry.'
+    final: 'g(2) = 0'
+result: 'Funkcja $g(x) = \log_2(-x + 3)$ ma dziedzinę $(-\infty, 3)$, zbiór wartości $\mathbb{R}$, asymptotę pionową $x = 3$ oraz miejsce zerowe $x_0 = 2$. Jej wykres powstaje z wykresu $y = \log_2 x$ przez odbicie względem osi $OY$, a następnie przesunięcie o $3$ jednostki w prawo.'
+```
+
+```callout
+kind: uwaga
+title: Pułapka kolejności w zapisie f(−x + 3)
+text: 'Jeśli najpierw przesuniesz wykres $y = \log_2 x$ o $3$ jednostki w prawo (dostając $\log_2(x - 3)$), a dopiero potem odbijesz go względem osi $OY$ (zamieniając $x$ na $-x$), otrzymasz $\log_2(-x - 3)$ – czyli **zupełnie inną funkcję**. Niezawodna kontrola: wyłącz minus przed nawias, $-x + 3 = -(x - 3)$, i sprawdź jeden wybrany punkt przez bezpośrednie podstawienie do wzoru docelowego.'
+```
+
 ```scene
 model: matematyka/wykres-funkcji
 title: Dwa lustra – odbicie względem OX i względem OY
@@ -255,106 +356,9 @@ parts:
     text: 'Punkt $(1, 0)$ i jego obraz.'
 ```
 
-Aby nigdy nie pomylić wzorów $y = -f(x)$ oraz $y = f(-x)$, prześledź los **jednego konkretnego punktu** $P = (4, 2)$ leżącego na wykresie funkcji $f(x) = \log_2 x$ (ponieważ $f(4) = 2$):
-
-1. **Funkcja $g(x) = -f(x)$:** dla tego samego argumentu $x = 4$ funkcja oblicza $f(4) = 2$, a potem zmienia znak wyniku na $-2$. Punkt $(4, 2)$ przenosi się na punkt $(4, -2)$ – pierwsza współrzędna pozostaje bez zmian, a druga zmienia znak. To jest **symetria osiowa względem osi $OX$**.
-2. **Funkcja $h(x) = f(-x)$:** pytamy, jaki argument $x$ trzeba wstawić do $f(-x)$, aby w nawiasie znowu pojawiła się liczba $4$? Musimy podstawić $x = -4$, ponieważ $-(-4) = 4$. Wtedy $h(-4)$ daje $f(4)$, czyli $2$. Punkt $(4, 2)$ przenosi się na punkt $(-4, 2)$ – druga współrzędna pozostaje bez zmian, a pierwsza zmienia znak. To jest **symetria osiowa względem osi $OY$**.
-
-```recap
-title: Powiązanie z symetriami punktów w geometrii analitycznej
-prompt: Przekształcenia wykresów y = −f(x) i y = f(−x) to dokładnie te same symetrie punktów, które znasz z układu współrzędnych.
-tabs:
-  - label: Symetrie punktu w układzie
-    text: 'Odbicie punktu $P = (x_0, y_0)$ względem osi $OX$ daje punkt $P'' = (x_0, -y_0)$. Odbicie tego samego punktu względem osi $OY$ daje punkt $P'''' = (-x_0, y_0)$.'
-    link: /lekcja/pp2026-lo-3-matematyka-podstawowy/symetrie-odleglosc-i-srodek-odcinka
-    linkLabel: Wróć do symetrii w układzie współrzędnych
-  - label: Jak to się łączy z wykresami funkcji?
-    text: 'Wykres funkcji to zbiór wszystkich punktów $(x, f(x))$. Odbicie każdego punktu względem osi $OX$ daje punkty $(x, -f(x))$, czyli wykres $y = -f(x)$. Odbicie każdego punktu względem osi $OY$ daje punkty $(-x, f(x))$, czyli wykres $y = f(-x)$.'
-```
-
-```callout
-kind: definicja
-title: Symetrie wykresu funkcji y = f(x) względem osi układu
-text: |
-  - Wykres funkcji $g(x) = -f(x)$ powstaje przez przekształcenie wykresu funkcji $y = f(x)$ w **symetrii osiowej względem osi $OX$**. Każdy punkt $(x_0, y_0)$ przechodzi w punkt $(x_0, -y_0)$.
-  - Wykres funkcji $h(x) = f(-x)$ powstaje przez przekształcenie wykresu funkcji $y = f(x)$ w **symetrii osiowej względem osi $OY$**. Każdy punkt $(x_0, y_0)$ przechodzi w punkt $(-x_0, y_0)$.
-```
-
-Sprawdź w tabeli, jak oba odbicia lustrzane zmieniają własności dowolnej funkcji $f$:
-
-| Własność funkcji $f$ | Funkcja $g(x) = -f(x)$ (symetria względem osi $OX$) | Funkcja $h(x) = f(-x)$ (symetria względem osi $OY$) |
-| :--- | :--- | :--- |
-| Obraz punktu $(x_0, y_0)$ | $(x_0,\; -y_0)$ | $(-x_0,\; y_0)$ |
-| Dziedzina $D$ | **Bez zmian** ($D_g = D_f$) | **Odbita względem $0$:** $x \in D_h \iff -x \in D_f$ |
-| Zbiór wartości $ZW$ | **Odbity względem $0$:** $y \in ZW_g \iff -y \in ZW_f$ | **Bez zmian** ($ZW_h = ZW_f$) |
-| Miejsca zerowe | **Bez zmian** (punkty na osi $OX$ są stałe) | **Przeciwne znaki:** $x_0 \mapsto -x_0$ |
-| Przecięcie z osią $OY$ (jeśli $0 \in D_f$) | Przeciwna rzędna: $(0, y_0) \mapsto (0, -y_0)$ | **Bez zmian** (punkty na osi $OY$ są stałe) |
-| Monotoniczność | **Odwraca się** (rosnąca $\leftrightarrow$ malejąca) | **Odwraca się** na odbitym przedziale (rosnąca $\leftrightarrow$ malejąca) |
-
-Wzór na wykładnik w podstawie z poprzedniej lekcji wyjaśnia natychmiast, dlaczego wykresy $y = \log_2 x$ oraz $y = \log_{\frac{1}{2}} x$ są względem siebie symetryczne:
-
-```derivation
-title: Dlaczego wykres y = log₁/₂(x) jest odbiciem y = log₂(x) względem osi OX?
-task: '\log_{\frac{1}{2}} x = -\log_2 x'
-idea: 'Podstawę $\frac{1}{2}$ zapisujemy jako potęgę dwójki: $\frac{1}{2} = 2^{-1}$. Z poprzedniej lekcji $\log_{a^k} x = \frac{1}{k}\log_a x$ – gdy podstawę podnosimy do potęgi $k$, do tej samej liczby dochodzimy $k$ razy mniejszym wykładnikiem. Wyjdzie wzór $-f(x)$ dla $f(x) = \log_2 x$, a to odbicie wykresu względem osi $OX$.'
-steps:
-  - eq: '\log_{\frac{1}{2}} x = \log_{2^{-1}} x'
-    op: 'Stosujemy $\log_{a^k} x = \frac{1}{k}\log_a x$ dla $a = 2$ i $k = -1$'
-    why: 'Jeśli $(2^{-1})^y = x$, to $2^{-y} = x$ – wykładnik przy samej dwójce to $-y$. Logarytm o podstawie $2^{-1}$ jest więc liczbą przeciwną do logarytmu o podstawie $2$; to właśnie czynnik $\frac{1}{-1}$.'
-  - eq: '\log_{2^{-1}} x = \frac{1}{-1}\log_2 x'
-    op: 'Upraszczamy $\frac{1}{-1} = -1$'
-final: '\log_{\frac{1}{2}} x = -\log_2 x'
-result: 'Dla każdego $x > 0$ zachodzi $\log_{\frac{1}{2}} x = -\log_2 x$. Wykres funkcji $y = \log_{\frac{1}{2}} x$ powstaje zatem dokładnie przez odbicie wykresu $y = \log_2 x$ względem osi $OX$.'
-```
-
-Zwróć uwagę na funkcję $y = \log_2(-x)$. Zapis ten jest całkowicie poprawny: minus nie oznacza liczby ujemnej, lecz **liczbę przeciwną do $x$**. Warunek dziedziny brzmi $-x > 0$, czyli $x < 0$. Na przykład dla argumentu $x = -4$ liczba $-x$ wynosi $4$, więc wartość logarytmu wynosi $\log_2 4$, czyli $2$. Wykres $y = \log_2(-x)$ leży w całości po **lewej** stronie osi $OY$ jako odbicie wykresu $y = \log_2 x$ względem osi $OY$.
-
-Szczególną ostrożność zachowaj przy łączeniu symetrii względem osi $OY$ z przesunięciem poziomym. Prześledź taki przykład krok po kroku.
-
-```derivation
-title: Kolejność przekształceń dla funkcji g(x) = log₂(−x + 3)
-intro: 'Wyznaczamy dziedzinę, asymptotę pionową, miejsce zerowe oraz kolejność przekształceń od wykresu $f(x) = \log_2 x$ do wykresu $g(x) = \log_2(-x + 3)$.'
-idea: 'Dziedzinę daje warunek „liczba logarytmowana dodatnia”. Kolejność przekształceń odczytamy, wyłączając minus przed nawias: $-x + 3 = -(x - 3)$ – wtedy widać odbicie względem osi $OY$ i przesunięcie. Na koniec sprawdzamy jeden punkt przez podstawienie.'
-parts:
-  - label: 'Dziedzina i asymptota'
-    task: '-x + 3 > 0'
-    steps:
-      - eq: '-x + 3 > 0'
-        op: 'Dodajemy $x$ do obu stron'
-        why: 'Liczba logarytmowana musi być dodatnia. Dodając $x$, unikamy dzielenia przez $-1$ i odwracania znaku.'
-      - eq: '3 > x'
-        op: 'Brzeg dziedziny wyznacza asymptotę pionową'
-        why: 'Gdy $x$ zbliża się do $3$, liczba $-x + 3$ zbliża się do $0$, a jej logarytm spada do $-\infty$ – wykres przylega do prostej $x = 3$.'
-    final: 'D_g = (-\infty,\; 3), \quad \text{asymptota: } x = 3'
-  - label: 'Przekształcenia'
-    task: 'g(x) = \log_2(-x + 3)'
-    steps:
-      - eq: 'g(x) = \log_2(-x + 3)'
-        op: 'Wyłączamy minus przed nawias w argumencie'
-        why: 'Zamiana $x$ na $-x$ to odbicie względem osi $OY$, a zamiana $x$ na $x - 3$ – przesunięcie o $3$ w prawo. Postać $-(x - 3)$ pokazuje, w jakiej kolejności je wykonać.'
-      - eq: 'g(x) = \log_2\bigl(-(x - 3)\bigr)'
-        op: 'Odczytujemy dwa przekształcenia wykresu $y = \log_2 x$'
-        why: 'Najpierw odbicie względem osi $OY$ daje $y = \log_2(-x)$. Potem w miejsce $x$ wstawiamy $x - 3$ i dostajemy $\log_2\bigl(-(x - 3)\bigr)$ – to przesunięcie o $3$ w prawo. Punkt $(-1, 0)$ przechodzi w $(2, 0)$, a asymptota $x = 0$ w $x = 3$.'
-    final: '\log_2 x \ \xrightarrow{\ OY\ }\ \log_2(-x) \ \xrightarrow{\ [3,\, 0]\ }\ \log_2\bigl(-(x - 3)\bigr)'
-  - label: 'Sprawdzenie miejsca zerowego'
-    task: 'g(2)'
-    steps:
-      - eq: 'g(2) = \log_2(-2 + 3) = \log_2 1'
-        op: '$\log_2 1 = 0$, bo $2^0 = 1$'
-        why: 'Wyszło zero – punkt $(2, 0)$ rzeczywiście leży na wykresie, więc kierunek przesunięcia jest dobry.'
-    final: 'g(2) = 0'
-result: 'Funkcja $g(x) = \log_2(-x + 3)$ ma dziedzinę $(-\infty, 3)$, zbiór wartości $\mathbb{R}$, asymptotę pionową $x = 3$ oraz miejsce zerowe $x_0 = 2$. Jej wykres powstaje z wykresu $y = \log_2 x$ przez odbicie względem osi $OY$, a następnie przesunięcie o $3$ jednostki w prawo.'
-```
-
-```callout
-kind: uwaga
-title: Pułapka kolejności w zapisie f(−x + 3)
-text: 'Jeśli najpierw przesuniesz wykres $y = \log_2 x$ o $3$ jednostki w prawo (dostając $\log_2(x - 3)$), a dopiero potem odbijesz go względem osi $OY$ (zamieniając $x$ na $-x$), otrzymasz $\log_2(-x - 3)$ – czyli **zupełnie inną funkcję**. Niezawodna kontrola: wyłącz minus przed nawias, $-x + 3 = -(x - 3)$, i sprawdź jeden wybrany punkt przez bezpośrednie podstawienie do wzoru docelowego.'
-```
-
 ## Eksploracja w narzędziu cyfrowym: hipotezy i kontrprzykłady
 
-Darmowy kalkulator graficzny (taki jak GeoGebra lub Desmos) pozwala w kilka sekund przetestować dziesiątki wykresów, odkryć nieoczywiste prawidłowości, postawić **hipotezę matematyczną** albo obalić fałszywe przypuszczenie jednym **kontrprzykładem**. Wykonaj poniższy czterostopniowy eksperyment.
+**Hipoteza matematyczna** to ogólne przypuszczenie wymagające dowodu, natomiast **kontrprzykład** to jeden konkretny przypadek, który to przypuszczenie obala. Darmowy kalkulator graficzny (taki jak GeoGebra lub Desmos) pozwala w kilka sekund przetestować dziesiątki wykresów, odkryć nieoczywiste prawidłowości albo błyskawicznie znaleźć kontrprzykład. Wykonaj poniższy czterostopniowy eksperyment.
 
 ```steps
 title: Laboratorium graficzne w GeoGebrze lub Desmosie (4 eksperymenty)
@@ -370,7 +374,7 @@ steps:
     text: 'Narysuj jednocześnie wykresy $y = \log_2 x$ oraz $y = \log_{10} x$. Wielu uczniów stawia hipotezę: *„Ponieważ $10 > 2$, wykres $\log_{10} x$ leży zawsze niżej niż wykres $\log_2 x$”*. Przybliż przedział $(0, 1)$! Odkryjesz kontrprzykład: dla $x = 0{,}5$ zachodzi $\log_{10} 0{,}5 \approx -0{,}30 > -1$, czyli $\log_{10} 0{,}5 > \log_2 0{,}5$. Krzywe przecinają się w punkcie $(1, 0)$ i zamieniają kolejnością wysokości.'
   - icon: '4'
     title: 'Kontrprzykład dla fałszywej hipotezy o dwóch symetriach'
-    text: 'Sprawdź przypuszczenie: *„Dla każdej funkcji $f$ odbicie względem osi $OX$ daje taki sam wykres jak odbicie względem osi $OY$, czyli $-f(x) = f(-x)$”*. Narysuj $y = -\log_2 x$ oraz $y = \log_2(-x)$ – wykresy leżą w zupełnie rozłącznych półpłaszczyznach! A dla jakich funkcji oba odbicia faktycznie się pokrywają? Sprawdź w programie $f(x) = x^3$ oraz $f(x) = 2x$ (to cecha funkcji nieparzystych).'
+    text: 'Sprawdź przypuszczenie: *„Dla każdej funkcji $f$ odbicie względem osi $OX$ daje taki sam wykres jak odbicie względem osi $OY$, czyli $-f(x) = f(-x)$”*. Narysuj $y = -\log_2 x$ oraz $y = \log_2(-x)$ – wykresy leżą w zupełnie rozłącznych półpłaszczyznach! A dla jakich funkcji oba odbicia faktycznie się pokrywają? Sprawdź w programie $f(x) = x^3$ oraz $f(x) = 2x$ – to cecha funkcji nieparzystych (takich, dla których $f(-x) = -f(x)$).'
 done: Eksperyment zakończony – wykres podsuwa hipotezy i kontrprzykłady, a dowód algebraiczny daje pewność!
 ```
 
@@ -593,6 +597,6 @@ questions:
 
 - **Własności funkcji logarytmicznej:** funkcja $f(x) = \log_a x$ ($a > 0$, $a \neq 1$) ma dziedzinę $(0, +\infty)$, zbiór wartości $\mathbb{R}$, jedyne miejsce zerowe $x_0 = 1$ i asymptotę pionową $x = 0$. Dla $a > 1$ jest rosnąca, a dla $0 < a < 1$ jest malejąca.
 - **Nierówności logarytmiczne:** zawsze zaczynaj od wyznaczenia dziedziny; przy opuszczaniu logarytmów o podstawie $a > 1$ zachowujesz zwrot nierówności, a przy podstawie $0 < a < 1$ zmieniasz zwrot na przeciwny.
-- **Dwie symetrie wykresów:** wzór $y = -f(x)$ odbija wykres względem osi $OX$ (zmienia znak $y$, zachowuje dziedzinę i miejsca zerowe), natomiast wzór $y = f(-x)$ odbija wykres względem osi $OY$ (zmienia znak $x$, zachowuje zbiór wartości i punkt przecięcia z osią $OY$).
+- **Dwie symetrie wykresów:** wzór $y = -f(x)$ odbija wykres względem osi $OX$ (zmienia znak $y$, zachowuje dziedzinę i miejsca zerowe). Wzór $y = f(-x)$ odbija wykres względem osi $OY$ (zmienia znak $x$, zachowuje zbiór wartości i punkt na osi $OY$).
 - **Most między tematami:** wykres malejącej funkcji logarytmicznej $y = \log_{\frac{1}{a}} x$ jest dokładnym odbiciem wykresu $y = \log_a x$ względem osi $OX$, ponieważ $\log_{\frac{1}{a}} x = -\log_a x$.
 - **Narzędzia cyfrowe i kontrprzykłady:** kalkulator graficzny pozwala badać zachowanie krzywych w zależności od parametru, stawiać hipotezy oraz wykrywać kontrprzykłady obalające fałszywe przypuszczenia.

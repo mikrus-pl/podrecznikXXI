@@ -13,25 +13,35 @@ keywords: [równanie sprzeczne, równanie tożsamościowe, tożsamość, nierów
 
 ## Trzy karnety do kina
 
-Kino proponuje trzy karnety miesięczne:
+W finansach, logistyce i programowaniu porównujemy różne oferty lub warunki, szukając punktu, w którym dwie opcje się zrównują. Zobacz taki przykład – kino proponuje trzy karnety miesięczne:
 
 - **A** – opłata $30\ \text{zł}$ i $15\ \text{zł}$ za każdy seans,
 - **B** – opłata $45\ \text{zł}$ i $15\ \text{zł}$ za każdy seans,
 - **C** – opłata równa cenie dwóch seansów i $15\ \text{zł}$ za każdy seans – razem $15\ \text{zł}$ razy (liczba seansów $+ 2$).
 
-Przy $x$ seansach w miesiącu zapłacisz: za karnet A $30 + 15x$, za B $45 + 15x$, a za C $15(x + 2)$.
+Przy $x$ seansach zapłacisz: za A $30 + 15x$, za B $45 + 15x$, a za C $15(x + 2)$. Kiedy A i B kosztują tyle samo? **Nigdy.** Kiedy A i C? **Zawsze.** Rozpoznanie takich sytuacji w rachunku i na wykresie chroni przed szukaniem nieistniejącego rozwiązania i odblokowuje równania z parametrem.
 
-Kiedy karnety A i B kosztują tyle samo? Kiedy A i C? Odpowiedzi są nietypowe: w pierwszym przypadku **nigdy**, w drugim – **zawsze**. Na tej lekcji zobaczysz, skąd to widać w rachunku i na wykresie.
-
-```callout
-kind: wskazowka
-title: Na czym się opieramy
-text: 'Potrzebne będą przekształcenia równań i nierówności liniowych (te same działania po obu stronach, odwracanie znaku przy dzieleniu przez liczbę ujemną) oraz zapis przedziałów. Przypomnisz je sobie w lekcji [Równania kwadratowe, nierówności liniowe i układy równań](/lekcja/pp2026-lo-1-matematyka-podstawowy/t-ii-5).'
+```recap
+title: Zanim zaczniesz – na czym opiera się ta lekcja
+prompt: Korzystamy tu z rozwiązywania równań i nierówności liniowych, wykresów prostych oraz zapisu zbiorów. Otwórz kartę, jeśli chcesz odświeżyć te narzędzia.
+tabs:
+  - label: Równania i nierówności liniowe
+    text: 'Równanie i nierówność przekształcamy, wykonując te same działania po obu stronach. Przy mnożeniu lub dzieleniu nierówności przez liczbę ujemną odwracamy jej znak.'
+    link: /lekcja/pp2026-lo-1-matematyka-podstawowy/t-ii-5
+    linkLabel: Wróć do równań i nierówności
+  - label: Wykres funkcji liniowej
+    text: 'Wzór $y = ax + b$ przedstawia na układzie współrzędnych prostą. Współczynnik $a$ przy $x$ określa jej nachylenie, a wyraz wolny $b$ (liczba bez $x$) – wysokość przecięcia z osią $y$.'
+    link: /lekcja/pp2026-lo-1-matematyka-podstawowy/funkcja-i-jej-wykres
+    linkLabel: Wróć do funkcji i jej wykresu
+  - label: Symbole zbiorów i nawiasy
+    text: 'Symbol $\emptyset$ oznacza **zbiór pusty** (brak elementów), a $\mathbb{R}$ – **zbiór wszystkich liczb rzeczywistych**. Minus przed nawiasem zmienia znak każdego wyrazu w środku.'
+    link: /lekcja/pp2026-lo-1-matematyka-podstawowy/podstawy-znaki-i-wzory
+    linkLabel: Otwórz słownik znaków matematycznych
 ```
 
 ## Gdy x znika z równania
 
-Zacznij od równania z karnetami A i B. Rozwiąż je tak jak każde równanie liniowe – i obserwuj, co zostanie.
+Zacznij od porównania karnetów A i B. To **równanie liniowe** – czyli równanie, w którym niewiadoma $x$ występuje najwyżej w pierwszej potędze (bez $x^2$ czy $\frac{1}{x}$). Rozwiąż je jak zwykle i zobacz, co zostanie.
 
 ```steps
 title: Karnet A kontra karnet B
@@ -41,26 +51,28 @@ steps:
   - text: 'Zostało zdanie $30 = 45$. Nie ma w nim już $x$ – więc jego prawdziwość **nie zależy** od liczby seansów.'
   - text: 'To zdanie jest fałszywe. Żadna liczba seansów nie wyrówna cen: karnet B jest zawsze o $15\ \text{zł}$ droższy.'
   - title: Wniosek
-    text: 'Równanie **nie ma rozwiązań**. Jego zbiór rozwiązań jest pusty: $\emptyset$.'
+    text: 'Równanie **nie ma rozwiązań**. Jego **zbiór rozwiązań** (zestaw liczb spełniających równanie) jest pusty: $\emptyset$.'
 done: Rozumiem
 ```
 
-Teraz karnety A i C. Po wymnożeniu nawiasu: $15(x + 2) = 15x + 30$. Równanie $30 + 15x = 15x + 30$ po odjęciu $15x$ daje $30 = 30$. Znów $x$ znika, ale tym razem zostaje zdanie **prawdziwe** – dla każdej liczby seansów. Karnety A i C to ta sama cena, tylko inaczej opisana.
+Teraz karnety A i C. Po wymnożeniu nawiasu mamy $15(x + 2) = 15x + 30$. Równanie $30 + 15x = 15x + 30$ po odjęciu $15x$ daje $30 = 30$. Znów $x$ znika, ale zostaje zdanie **prawdziwe** – dla każdej liczby seansów.
 
 ```callout
 kind: definicja
 title: Równanie sprzeczne i równanie tożsamościowe
 text: |
-  Równanie **sprzeczne** to równanie, które nie ma rozwiązań. Jego zbiór rozwiązań to zbiór pusty $\emptyset$.
+  Równanie **sprzeczne** nie ma żadnych rozwiązań. Jego zbiór rozwiązań to zbiór pusty $\emptyset$.
 
-  Równanie **tożsamościowe** (tożsamość) to równanie, które spełnia każda liczba rzeczywista. Jego zbiór rozwiązań to $\mathbb{R}$.
+  Równanie **tożsamościowe** (**tożsamość**) spełnia każda liczba rzeczywista – jego zbiór rozwiązań to $\mathbb{R}$. Uwaga: zapis $0 \cdot x = 0$ to tożsamość (pasuje każda liczba), a **nie** równanie o jednym rozwiązaniu $x = 0$!
 ```
 
-Oba rodzaje rozpoznasz tak samo: po uporządkowaniu równania $x$ znika z obu stron, bo po lewej i po prawej był ten sam współczynnik przy $x$. Zostaje zdanie bez niewiadomej. Fałszywe (np. $30 = 45$) oznacza równanie sprzeczne, prawdziwe (np. $30 = 30$) – tożsamościowe.
+Oba rodzaje rozpoznasz tak samo: po uporządkowaniu $x$ znika z obu stron, bo po lewej i po prawej stał ten sam **współczynnik przy $x$** (ta sama liczba mnożąca $x$). Zostaje zdanie bez niewiadomej – fałszywe (np. $30 = 45$) oznacza równanie sprzeczne, a prawdziwe (np. $30 = 30$) – tożsamościowe.
 
 ## Dwie strony równania jako dwie proste
 
 Każdą stronę równania liniowego można narysować jako prostą: lewą stronę $y = L(x)$, prawą $y = R(x)$. Rozwiązać równanie $L(x) = R(x)$ to znaleźć takie $x$, dla którego obie proste są na tej samej wysokości – czyli ich punkt wspólny.
+
+Gdy obie proste mają ten sam współczynnik przy $x$, nachylają się identycznie. Wtedy są albo **równoległe** (biegną w stałej odległości i nigdy się nie przecinają – brak rozwiązań), albo **pokrywają się** (leżą jedna na drugiej – nieskończenie wiele rozwiązań).
 
 ```scene
 model: matematyka/rownanie-obie-strony
@@ -124,7 +136,7 @@ text: |
   - $a = 0$ i $b = 0$ – zdanie $0 = 0$ jest prawdziwe: równanie **tożsamościowe**, $\mathbb{R}$; proste się pokrywają.
 ```
 
-Ten sam obraz znasz już z układów równań. Układ sprzeczny to dwie proste równoległe, a nieoznaczony – dwie proste, które się pokrywają. Pojedyncze równanie $L(x) = R(x)$ zachowuje się tak samo jak układ złożony z równań $y = L(x)$ i $y = R(x)$.
+Ten sam obraz znasz już z układów równań. Układ sprzeczny (bez rozwiązań) to dwie proste równoległe, a **układ nieoznaczony** (o nieskończenie wielu rozwiązaniach) – dwie proste pokrywające się. Pojedyncze równanie $L(x) = R(x)$ działa tak samo jak układ złożony z równań $y = L(x)$ i $y = R(x)$.
 
 ### Przykłady z porządkowaniem
 
@@ -225,7 +237,7 @@ parts:
 ```callout
 kind: uwaga
 title: Znak ostry czy nieostry?
-text: 'Gdy obie strony są takie same, wynik zależy od znaku. Nierówność $2x + 2 \ge 2x + 2$ jest tożsamościowa, a $2x + 2 > 2x + 2$ – sprzeczna. Zawsze sprawdzaj zdanie, które zostaje: $2 \ge 2$ jest prawdą, $2 > 2$ – fałszem.'
+text: '**Nierówność ostra** ($<$ lub $>$) wyklucza równość obu stron, a **nieostra** ($\le$ lub $\ge$) ją dopuszcza. Dlatego $2x + 2 \ge 2x + 2$ jest tożsamościowe ($2 \ge 2$ to prawda), a $2x + 2 > 2x + 2$ – sprzeczne ($2 > 2$ to fałsz).'
 ```
 
 ```derivation
@@ -421,7 +433,8 @@ questions:
 ## Podsumowanie
 
 - Gdy po uporządkowaniu równania lub nierówności liniowej $x$ znika, zostaje zdanie bez niewiadomej – o wyniku decyduje jego prawdziwość.
-- Zdanie fałszywe: równanie (nierówność) **sprzeczne**, zbiór rozwiązań $\emptyset$. Zdanie prawdziwe: **tożsamościowe**, zbiór rozwiązań $\mathbb{R}$.
-- Na wykresie obie strony to dwie proste. Sprzeczne równanie – proste równoległe, tożsamościowe – proste pokrywające się.
-- Przy nierówności o tożsamości lub sprzeczności decyduje też znak: $2 \ge 2$ jest prawdą, $2 > 2$ – fałszem.
+- Zdanie fałszywe oznacza przypadek **sprzeczny** ($\emptyset$), a prawdziwe – **tożsamościowy** ($\mathbb{R}$).
+
+- Na wykresie obie strony to dwie proste: sprzeczne równanie daje proste równoległe, a tożsamościowe – proste pokrywające się.
+- Przy nierówności pilnuj różnicy między znakiem nieostrym ($2 \ge 2$ – prawda) a ostrym ($2 > 2$ – fałsz).
 - Równanie $ax = b$ jest sprzeczne dla $a = 0$ i $b \neq 0$, a tożsamościowe dla $a = 0$ i $b = 0$.

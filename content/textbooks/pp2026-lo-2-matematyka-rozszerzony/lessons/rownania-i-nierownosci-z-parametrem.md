@@ -13,9 +13,9 @@ keywords: [równanie z parametrem, nierówność z parametrem, dyskusja liczby r
 
 ## Niewiadoma kontra parametr – pokrętło, które zmienia całe równanie
 
-W zwykłym równaniu masz jedną literę $x$ – **niewiadomą**, której szukasz. Gdy w równaniu pojawia się druga litera, najczęściej $m$ (albo $k$, $p$), pełni ona zupełnie inną rolę. Litera $m$ jest **parametrem**, czyli pokrętłem sterującym współczynnikami równania. Każde ustawienie pokrętła $m$ na konkretną liczbę rzeczywistą tworzy osobne równanie z niewiadomą $x$.
+W zwykłym równaniu masz jedną literę $x$ – **niewiadomą**, czyli liczbę, której wartości szukasz. Gdy w równaniu pojawia się druga litera, najczęściej $m$ (albo $k$, $p$), pełni ona zupełnie inną rolę. Litera $m$ jest **parametrem** – ustaloną liczbą sterującą współczynnikami równania (jak pokrętło regulacyjne), a nie drugą niewiadomą do wyznaczenia z jednego równania. Każde ustawienie parametru $m$ tworzy osobne równanie z niewiadomą $x$.
 
-Przekonaj się o tej zależności na prostym przykładzie:
+Taki zapis pojawia się codziennie w fizyce, elektronice i ekonomii – gdy pytamy, dla jakich wartości oporu, masy lub ceny modelowany układ ma stabilne rozwiązanie albo w ogóle nie dopuszcza rozwiązania. Przekonaj się o tym na prostym przykładzie:
 
 $$
 (m - 2)x = m^2 - 4
@@ -41,7 +41,7 @@ tabs:
     link: /lekcja/pp2026-lo-2-matematyka-podstawowy/wlasnosci-funkcji-kwadratowej-z-wykresu-i-wzoru
     linkLabel: Wróć do własności funkcji kwadratowej
   - label: Przypadki szczególne nierówności
-    text: 'Nierówność kwadratowa jest spełniona dla każdego $x \in \mathbb{R}$ tylko wtedy, gdy cała parabola leży po odpowiedniej stronie osi $OX$ – czyli gdy jej ramiona kierują się w tę stronę, a wyróżnik nie pozwala paraboli przebić osi $OX$.'
+    text: 'Nierówność kwadratowa zachodzi dla każdego $x \in \mathbb{R}$ tylko wtedy, gdy cała parabola leży po odpowiedniej stronie osi $OX$. Ramiona muszą kierować się w tę stronę, a wyróżnik nie może pozwalać paraboli przebić osi.'
     link: /lekcja/pp2026-lo-2-matematyka-podstawowy/nierownosci-kwadratowe
     linkLabel: Wróć do nierówności kwadratowych
   - label: Jak to się łączy z dzisiejszym tematem?
@@ -50,19 +50,19 @@ tabs:
 
 ## Równania i nierówności liniowe z parametrem – podział osi parametru
 
-Każde równanie liniowe z parametrem porządkujemy tak, aby wyrazy z niewiadomą $x$ stały po lewej stronie, a wyrazy bez niewiadomej $x$ po prawej stronie:
+Systematyczny podział wszystkich możliwych wartości parametru na przypadki wraz z podaniem rozwiązania w każdym z nich nazywamy **pełną dyskusją rozwiązań**. Każde równanie liniowe z parametrem porządkujemy tak, aby wyrazy z niewiadomą $x$ stały po lewej stronie, a wyrazy bez $x$ po prawej stronie:
 
 $$
 A(m) \cdot x = B(m)
 $$
 
 Rozważamy wtedy dokładnie **dwa główne przypadki** – osobno sprawdzamy, kiedy współczynnik $A(m)$ jest różny od zera, a osobno wszystkie konkretne liczby $m$, dla których $A(m) = 0$:
-1. Gdy $A(m) \neq 0$, dzielimy obie strony przez $A(m)$ i dostajemy równanie **oznaczone** (jedno rozwiązanie $x = \frac{B(m)}{A(m)}$).
+1. Gdy $A(m) \neq 0$, dzielimy obie strony przez $A(m)$ i dostajemy równanie **oznaczone** (mające dokładnie jedno rozwiązanie $x = \frac{B(m)}{A(m)}$).
 2. Gdy $A(m) = 0$, podstawiamy każdą taką wartość $m$ bezpośrednio do równania i sprawdzamy prawą stronę $B(m)$:
-   - jeśli $B(m) = 0$, otrzymujemy $0 \cdot x = 0$ – równanie **tożsamościowe** ($x \in \mathbb{R}$),
-   - jeśli $B(m) \neq 0$, otrzymujemy $0 \cdot x = B(m)$ – równanie **sprzeczne** ($x \in \emptyset$).
+   - jeśli $B(m) = 0$, otrzymujemy $0 \cdot x = 0$ – równanie **tożsamościowe** (prawdziwe dla każdej liczby rzeczywistej $x \in \mathbb{R}$),
+   - jeśli $B(m) \neq 0$, otrzymujemy $0 \cdot x = B(m)$ – równanie **sprzeczne** (niespełnione przez żadną liczbę, czyli $x \in \emptyset$).
 
-W **nierówności liniowej** $A(m) \cdot x > B(m)$ dochodzi jeszcze jeden obowiązkowy podział: ponieważ dzielenie przez liczbę ujemną odwraca znak nierówności, dzielimy oś parametru na **trzy** obszary: $A(m) > 0$ (znak bez zmian), $A(m) < 0$ (znak odwrócony) oraz $A(m) = 0$ (bezpośrednie podstawienie wartości $m$).
+W **nierówności liniowej** $A(m) \cdot x > B(m)$ dochodzi jeszcze jeden obowiązkowy podział, ponieważ dzielenie przez liczbę ujemną odwraca znak nierówności. Dzielimy więc oś parametru na **trzy** obszary: $A(m) > 0$ (znak bez zmian), $A(m) < 0$ (znak odwrócony) oraz $A(m) = 0$ (bezpośrednie podstawienie).
 
 ```derivation
 title: Pełna dyskusja rozwiązań równania liniowego z parametrem
@@ -110,7 +110,29 @@ $$
 (m - 1)x^2 + 2x + 1 = 0
 $$
 
-Gdyby polecenie brzmiało: „Wyznacz wszystkie wartości parametru $m$, dla których to równanie ma **dokładnie jedno** rozwiązanie”, wielu uczniów policzyłoby od razu wyróżnik $\Delta = 8 - 4m$ (z wyrażenia $2^2 - 4(m - 1)$) i z warunku $\Delta = 0$ podało wyłącznie odpowiedź $m = 2$.
+Gdyby polecenie brzmiało: „Wyznacz wszystkie wartości parametru $m$, dla których to równanie ma **dokładnie jedno** rozwiązanie”, wielu uczniów policzyłoby od razu **wyróżnik $\Delta = b^2 - 4ac$** (tutaj $\Delta = 8 - 4m$) i z warunku $\Delta = 0$ podało wyłącznie odpowiedź $m = 2$.
+
+Sprawdź jednak, co się dzieje, gdy pokrętło $m$ ustawisz na $m = 1$! Wyrażenie przy $x^2$ znika i równanie przestaje być kwadratowe – powstaje **przypadek liniowy**:
+
+$$
+\begin{aligned}
+0 \cdot x^2 + 2x + 1 &= 0 \\
+2x &= -1 \\
+x &= -\frac{1}{2}
+\end{aligned}
+$$
+
+Dla $m = 1$ równanie **również ma dokładnie jedno rozwiązanie**! Wyróżnik $\Delta$ nie mógł tego wykryć, ponieważ wzory z $\Delta$ dotyczą wyłącznie równań kwadratowych ($a \neq 0$).
+
+```callout
+kind: uwaga
+title: Czytaj jedno słowo w treści zadania – „równanie” czy „równanie kwadratowe”?
+text: |
+  - Jeśli w poleceniu napisano po prostu **„równanie”** lub **„nierówność”** (albo „równanie stopnia co najwyżej drugiego”), a parametr $m$ stoi przy $x^2$, **ZAWSZE sprawdź przypadek liniowy $a(m) = 0$ jako osobny krok!**
+  - Jeśli w poleceniu wyraźnie napisano **„równanie kwadratowe”** (albo pytamy o „dwa różne pierwiastki”), to już z definicji równania kwadratowego nakładamy na starcie warunek **$a(m) \neq 0$**.
+```
+
+Zobacz na wykresie, jak dla $m = 1$ parabola dosłownie prostuje się w prostą, a po drugiej stronie odwraca kierunek ramion.
 
 ```scene
 model: matematyka/parabola-z-parametrem-viete
@@ -169,26 +191,6 @@ parts:
     text: 'Kolor punktu osi to liczba rozwiązań dla tego $m$: zielony – dwa, fioletowy – jedno, różowy – zero.'
 ```
 
-Sprawdź jednak, co się dzieje, gdy pokrętło $m$ ustawisz na $m = 1$! Wyrażenie przy $x^2$ znika i zostaje równanie liniowe:
-
-$$
-\begin{aligned}
-0 \cdot x^2 + 2x + 1 &= 0 \\
-2x &= -1 \\
-x &= -\frac{1}{2}
-\end{aligned}
-$$
-
-Dla $m = 1$ równanie **również ma dokładnie jedno rozwiązanie**! Wyróżnik $\Delta$ nie mógł tego wykryć, ponieważ wzory z $\Delta$ dotyczą wyłącznie równań kwadratowych ($a \neq 0$). Dla $m = 1$ równanie przestało być kwadratowe i stało się liniowe.
-
-```callout
-kind: uwaga
-title: Czytaj jedno słowo w treści zadania – „równanie” czy „równanie kwadratowe”?
-text: |
-  - Jeśli w poleceniu napisano po prostu **„równanie”** lub **„nierówność”** (albo „równanie stopnia co najwyżej drugiego”), a parametr $m$ stoi przy $x^2$, **ZAWSZE sprawdź przypadek liniowy $a(m) = 0$ jako osobny krok!**
-  - Jeśli w poleceniu wyraźnie napisano **„równanie kwadratowe”** (albo pytamy o „dwa różne pierwiastki”), to już z definicji równania kwadratowego nakładamy na starcie warunek **$a(m) \neq 0$**.
-```
-
 Zobacz pełną analizę liczby rozwiązań równania, w którym wartość zerująca $a(m)$ leży dokładnie w środku przedziału dodatniej delty – pominięcie tego przypadku zepsułoby aż dwie odpowiedzi!
 
 ```derivation
@@ -225,6 +227,19 @@ result: 'Łączymy oba przypadki ($m = 1$ daje jedno rozwiązanie $x = 0$). Rów
 ## Nierówności z parametrem spełnione dla każdego x rzeczywistego
 
 Bardzo częstym zadaniem jest pytanie: „Dla jakich wartości parametru $m$ dana nierówność jest spełniona przez **każdą** liczbę rzeczywistą $x \in \mathbb{R}$?”. Zamiast zgadywać, wyobraź sobie wykres lewej strony nierówności względem osi $OX$.
+
+Jeśli $a(m) \neq 0$, lewa strona opisuje parabolę. Aby wykres tej paraboli w całości znajdował się **ściśle nad** osią $OX$ (dla **nierówności ostrej** $> 0$, wykluczającej wartość zero), muszą zachodzić jednocześnie dwa warunki geometryczne:
+1. Ramiona paraboli muszą być skierowane **w górę** ($a(m) > 0$) – parabola z ramionami skierowanymi w dół zawsze spada poniżej osi $OX$.
+2. Parabola nie może ani przecinać, ani dotykać osi $OX$, więc nie może mieć miejsc zerowych ($\Delta < 0$).
+
+Gdy w nierówności stoi znak **nieostry** $\ge 0$ (dopuszczający wartość zero), parabola może w jednym punkcie dotknąć osi $OX$ – wtedy warunek łagodnieje do $\Delta \le 0$. Zobacz te wszystkie warianty w tabeli, a następnie przetestuj je na wykresie.
+
+| Nierówność ma zachodzić dla każdego $x \in \mathbb{R}$ | Warunki w przypadku kwadratowym ($a \neq 0$) | Co sprawdzasz osobno dla $a(m) = 0$? |
+| :--- | :--- | :--- |
+| $ax^2 + bx + c > 0$ | $a > 0 \;\text{ oraz }\; \Delta < 0$ | Czy znika też wyraz z $x$ i zostaje prawdziwa nierówność stała (np. $4 > 0$)? Jeśli zostaje $bx + c > 0$ ($b \neq 0$), to nie zachodzi dla każdego $x \in \mathbb{R}$. |
+| $ax^2 + bx + c \ge 0$ | $a > 0 \;\text{ oraz }\; \Delta \le 0$ | Czy znika też wyraz z $x$ i zostaje prawdziwa nierówność stała (np. $0 \ge 0$)? Jeśli zostaje $bx + c \ge 0$ ($b \neq 0$), to nie zachodzi dla każdego $x \in \mathbb{R}$. |
+| $ax^2 + bx + c < 0$ | $a < 0 \;\text{ oraz }\; \Delta < 0$ | Czy znika też wyraz z $x$ i zostaje prawdziwa nierówność stała (np. $-3 < 0$)? Jeśli zostaje $bx + c < 0$ ($b \neq 0$), to nie zachodzi dla każdego $x \in \mathbb{R}$. |
+| $ax^2 + bx + c \le 0$ | $a < 0 \;\text{ oraz }\; \Delta \le 0$ | Czy znika też wyraz z $x$ i zostaje prawdziwa nierówność stała (np. $-3 \le 0$)? Jeśli zostaje $bx + c \le 0$ ($b \neq 0$), to nie zachodzi dla każdego $x \in \mathbb{R}$. |
 
 ```scene
 model: matematyka/parabola-z-parametrem-viete
@@ -274,19 +289,6 @@ parts:
     name: Oś parametru m
     text: 'Świecą te $m$, dla których nierówność zachodzi dla każdego $x$.'
 ```
-
-Jeśli $a(m) \neq 0$, lewa strona opisuje parabolę. Aby wykres tej paraboli w całości znajdował się **ściśle nad** osią $OX$ (dla nierówności $> 0$), muszą być spełnione jednocześnie dwa warunki geometryczne:
-1. Ramiona paraboli muszą być skierowane **w górę** ($a(m) > 0$) – parabola z ramionami skierowanymi w dół zawsze spada poniżej osi $OX$.
-2. Parabola nie może ani przecinać, ani dotykać osi $OX$, więc nie może mieć miejsc zerowych ($\Delta < 0$).
-
-Gdy w nierówności stoi znak nieostry $\ge 0$, parabola może w jednym punkcie dotknąć osi $OX$ – wtedy warunek łagodnieje do $\Delta \le 0$.
-
-| Nierówność ma zachodzić dla każdego $x \in \mathbb{R}$ | Warunki w przypadku kwadratowym ($a \neq 0$) | Co sprawdzasz osobno dla $a(m) = 0$? |
-| :--- | :--- | :--- |
-| $ax^2 + bx + c > 0$ | $a > 0 \;\text{ oraz }\; \Delta < 0$ | Czy znika też wyraz z $x$ i zostaje prawdziwa nierówność stała (np. $4 > 0$)? Jeśli zostaje $bx + c > 0$ ($b \neq 0$), to nie zachodzi dla każdego $x \in \mathbb{R}$. |
-| $ax^2 + bx + c \ge 0$ | $a > 0 \;\text{ oraz }\; \Delta \le 0$ | Czy znika też wyraz z $x$ i zostaje prawdziwa nierówność stała (np. $0 \ge 0$)? Jeśli zostaje $bx + c \ge 0$ ($b \neq 0$), to nie zachodzi dla każdego $x \in \mathbb{R}$. |
-| $ax^2 + bx + c < 0$ | $a < 0 \;\text{ oraz }\; \Delta < 0$ | Czy znika też wyraz z $x$ i zostaje prawdziwa nierówność stała (np. $-3 < 0$)? Jeśli zostaje $bx + c < 0$ ($b \neq 0$), to nie zachodzi dla każdego $x \in \mathbb{R}$. |
-| $ax^2 + bx + c \le 0$ | $a < 0 \;\text{ oraz }\; \Delta \le 0$ | Czy znika też wyraz z $x$ i zostaje prawdziwa nierówność stała (np. $-3 \le 0$)? Jeśli zostaje $bx + c \le 0$ ($b \neq 0$), to nie zachodzi dla każdego $x \in \mathbb{R}$. |
 
 Zobacz na konkretnym przykładzie, jak przypadek liniowy $a(m) = 0$ domyka przedział odpowiedzi!
 
@@ -346,7 +348,7 @@ text: |
   - **Między osobnymi przypadkami** (wystarczy, że działa jeden z rozłącznych wariantów – spójnik **„lub”**): wyznaczasz **sumę ($\cup$)**.
 ```
 
-Prześledź przykład, w którym spotykają się wszystkie umiejętności z całego działu: wyróżnik, dziedzina, wzory Viète'a oraz nierówność wymierna względem parametru $m$.
+Prześledź przykład, w którym spotykają się wszystkie umiejętności z całego działu: wyróżnik, dziedzina, wzory Viète'a oraz **nierówność wymierna** (nierówność z parametrem $m$ w mianowniku ułamka).
 
 ```derivation
 title: Parametr z warunkiem na sumę odwrotności pierwiastków
@@ -602,5 +604,5 @@ questions:
 - **Parametr $m$** steruje współczynnikami równania lub nierówności: każda konkretna wartość $m$ generuje osobne równanie z niewiadomą $x$.
 - W **równaniu liniowym** $A(m)x = B(m)$ zawsze rozdzielaj przypadek $A(m) \neq 0$ (jedno rozwiązanie) od miejsc zerowych $A(m) = 0$ (równanie tożsamościowe lub sprzeczne), a w **nierówności liniowej** rozdzielaj dodatkowo znaki $A(m) > 0$ i $A(m) < 0$.
 - W równaniu i nierówności **stopnia co najwyżej drugiego**, gdy parametr występuje przy $x^2$, **zawsze zaczynaj od przypadku liniowego $a(m) = 0$**, zanim sięgniesz po wyróżnik $\Delta$.
-- Nierówność kwadratowa zachodzi dla **każdego $x \in \mathbb{R}$** wtedy i tylko wtedy, gdy ramiona paraboli kierują się w odpowiednią stronę ($a > 0$ dla $> 0, \ge 0$ lub $a < 0$ dla $< 0, \le 0$), a wyróżnik spełnia $\Delta < 0$ (dla nierówności ostrej) lub $\Delta \le 0$ (dla nierówności nieostrej) – plus osobne sprawdzenie wartości parametru zerujących współczynnik przy $x^2$, czyli $a(m) = 0$.
+- Nierówność kwadratowa zachodzi dla **każdego $x \in \mathbb{R}$**, gdy ramiona paraboli kierują się w odpowiednią stronę ($a > 0$ dla $> 0, \ge 0$; $a < 0$ dla $< 0, \le 0$), a wyróżnik spełnia $\Delta < 0$ (nierówność ostra) lub $\Delta \le 0$ (nierówność nieostra). Pamiętaj też o osobnym sprawdzeniu przypadku $a(m) = 0$.
 - Zapamiętaj logikę zbiorów: **część wspólna ($\cap$)** dla warunków spełnianych jednocześnie wewnątrz jednego przypadku, **suma ($\cup$)** przy łączeniu wyników osobnych przypadków.

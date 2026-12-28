@@ -1,3 +1,4 @@
+import { Material } from "../kit/Material";
 import { useScene } from "../kit/context";
 import { plansza, szereg, kolo, linia, strzalka, prostokat, tlo, blekit, roz, zloto, szary } from "../kit/Plansza";
 export default function SiatkaFibryny() {
@@ -19,20 +20,22 @@ export default function SiatkaFibryny() {
     "Uszkodzenie naczynia",
     wniosek,
     <>
-      {prostokat(36, 96, 448, 148, "#421a33", 4)}
+      <Material rodzaj="pion" barwy={["#481931", "#732342", "#42152c"]}>
+        {(krew) => prostokat(36, 96, 448, 148, krew, 4)}
+      </Material>
       {linia(37, 94, 483, 94, roz, 14)}
       {szereg(2, (i) => linia(37 + 280 * i, 244, 203 + 280 * i, 244, roz, 14))}
-      {szereg(5, (i) => (
-        <ellipse
-          cx={89 + i * 85}
-          cy={141 + 30 * (i % 2)}
-          rx="28"
-          ry="15"
-          fill="#d94269"
-          stroke={roz}
-          strokeWidth="4"
-        />
-      ))}
+      <Material rodzaj="kula" barwy={["#f56882", "#bc2e59", "#701034"]}>
+        {(krwinka) =>
+          szereg(5, (i) => (
+            <g transform={`translate(${89 + i * 85} ${141 + 30 * (i % 2)}) rotate(${[8, -15, 17, -8, 4][i]})`}>
+              <ellipse rx="29" ry="17" fill={krwinka} stroke={roz} strokeWidth="2.5" />
+              <ellipse rx="14" ry="6.8" fill="#9c254b" />
+              <path d="M-14 1Q0 14 14 1" stroke="#f87d94" strokeWidth="2.6" fill="none" />
+            </g>
+          ))
+        }
+      </Material>
       {strzalka(50, 67, nacisk ? 465 : 203, 67, szary, nacisk ? 7 : 4)}
       {wartosc === 0
         ? strzalka(260, 198, 260, 291, roz, nacisk ? 10 : 4)

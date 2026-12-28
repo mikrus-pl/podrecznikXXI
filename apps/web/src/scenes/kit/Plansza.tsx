@@ -1,4 +1,5 @@
 import { Fragment, type ReactNode } from "react";
+import { Material } from "./Material";
 import { SvgStage } from "./Svg";
 import { useScene } from "./context";
 
@@ -112,16 +113,27 @@ export function pas(y: number, nazwa: string, udzial: number, c: string, opis: s
     </>
   );
 }
-export function blona(y: number) {
+export function blona(y: number, x = 30, liczbaPar = 23) {
   return (
-    <>
-      {prostokat(30, y - 15, 460, 30, "#25384f", 6)}
-      {szereg(23, (i) => (
-        <>
-          {kolo(40 + i * 20, y - 14, 7, blekit)}
-          {kolo(40 + i * 20, y + 14, 7, blekit)}
-        </>
-      ))}
-    </>
+    <g transform={`translate(${x} ${y})`}>
+      {prostokat(0, -15, 20 * liczbaPar, 30, "#192c43", 6)}
+      <Material rodzaj="kula" barwy={["#d2f9fc", blekit, "#2786a8"]}>
+        {(glowka) =>
+          szereg(liczbaPar, (i) => (
+            <g transform={`translate(${10 + i * 20} 0)`}>
+              <path
+                d="M-4 -9L-4 -5L-6 -2M4 -9V-2M-4 9V2M4 9L4 6L6 2"
+                stroke="#70b6cc"
+                strokeWidth="2.7"
+                strokeLinecap="round"
+                fill="none"
+              />
+              {kolo(0, -15, 7.5, glowka)}
+              {kolo(0, 15, 7.5, glowka)}
+            </g>
+          ))
+        }
+      </Material>
+    </g>
   );
 }

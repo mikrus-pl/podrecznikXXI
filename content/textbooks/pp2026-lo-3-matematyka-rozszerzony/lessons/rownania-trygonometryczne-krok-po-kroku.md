@@ -13,6 +13,23 @@ keywords: [równania trygonometryczne, serie rozwiązań, okresowość funkcji t
 
 ## Dlaczego równanie trygonometryczne ma nieskończenie wiele rozwiązań?
 
+W elektrotechnice, akustyce i astronomii nieustannie pytamy, **w jakich chwilach zjawisko cykliczne osiąga zadaną wartość** – na przykład kiedy napięcie prądu przemiennego sięga połowy maksimum albo kiedy satelita mija wybrany punkt orbity. Wyobraź sobie wagonik diabelskiego młyna o promieniu $1$, kręcący się jednostajnie wokół osi na wysokości $0$. Pozycję wagonika opisujemy kątem obrotu $x$ (w radianach), więc jego wysokość względem osi wynosi dokładnie $\sin x$.
+
+Zadaj sobie proste pytanie: **dla jakich kątów obrotu $x$ wagonik znajduje się na połowie maksymalnej wysokości nad osią**, czyli spełnia równanie $\sin x = \frac{1}{2}$? W trakcie jednego pełnego obrotu od $0$ do $2\pi$ wagonik osiąga tę wysokość **dwa razy**:
+
+- pierwszy raz podczas wznoszenia w pierwszej ćwiartce, dla kąta $x = \frac{\pi}{6}$ (czyli $30^\circ$),
+- drugi raz podczas opadania w drugiej ćwiartce, dla kąta $x = \pi - \frac{\pi}{6} = \frac{5\pi}{6}$ (czyli $150^\circ$).
+
+Koło jednak kręci się dalej. Po dodaniu (lub odjęciu) każdego pełnego obrotu $2\pi$ wagonik wraca dokładnie do obu tych miejsc. Zamiast dwóch pojedynczych liczb równanie $\sin x = \frac{1}{2}$ ma więc **dwie nieskończone serie rozwiązań** (czyli całe rodziny liczb zapisane jednym wzorem z całkowitym parametrem $k \in \mathbb{Z}$):
+
+$$
+x = \frac{\pi}{6} + 2k\pi \qquad \text{lub} \qquad x = \frac{5\pi}{6} + 2k\pi, \qquad k \in \mathbb{Z}
+$$
+
+To właśnie odróżnia równania trygonometryczne od równań kwadratowych. Funkcje $\sin x$, $\cos x$ i $\operatorname{tg} x$ cechuje **okresowość** – ich wartości powtarzają się dokładnie tak samo co stały odstęp zwany okresem ($2\pi$ dla sinusa i cosinusa, $\pi$ dla tangensa). Opanowanie równań trygonometrycznych daje pełną kontrolę nad wszystkimi seriami rozwiązań bez gubienia żadnej z nich i bez wpuszczania wartości spoza dziedziny.
+
+Zobacz tę zależność w interaktywnej scenie na okręgu jednostkowym i na wykresie sinusa naraz.
+
 ```scene
 model: matematyka/okrag-jednostkowy-i-sinusoida
 title: 'sin x = ½: dwa punkty na okręgu, nieskończenie wiele na wykresie'
@@ -59,22 +76,6 @@ parts:
     text: 'W jednym obrocie każdą wysokość z przedziału $(-1, 1)$ punkt osiąga dokładnie dwa razy.'
 ```
 
-Wyobraź sobie wagonik diabelskiego młyna, który kręci się ruchem jednostajnym wokół osi położonej na wysokości $0$. Wyobraź sobie także, że promień koła tego młyna wynosi $1$, a pozycję wagonika mierzymy kątem obrotu $x$ w radianach od poziomu osi w prawo. Wówczas położenie pionowe wagonika względem poziomu osi (dodatnie powyżej osi, ujemne poniżej osi) jest równe dokładnie $\sin x$.
-
-Zadaj sobie proste pytanie: **dla jakich kątów obrotu $x$ wagonik znajduje się na połowie maksymalnej wysokości nad osią**, czyli spełnia równanie $\sin x = \frac{1}{2}$?
-
-W trakcie jednego pełnego obrotu od $0$ do $2\pi$ wagonik osiąga tę wysokość **dwa razy**:
-- pierwszy raz podczas wznoszenia się w pierwszej ćwiartce, dla kąta $x = \frac{\pi}{6}$ (czyli $30^\circ$),
-- drugi raz podczas opadania w drugiej ćwiartce, dla kąta $x = \pi - \frac{\pi}{6}$, czyli $x = \frac{5\pi}{6}$ (czyli $150^\circ$).
-
-Koło jednak nie zatrzymuje się po jednym obrocie. Po dodaniu każdego kolejnego pełnego obrotu $2\pi$ (albo po cofnięciu się o $2\pi$ w przeciwną stronę) wagonik znów przechodzi dokładnie przez oba te punkty. Dlatego w zbiorze liczb rzeczywistych równanie $\sin x = \frac{1}{2}$ nie ma jednego ani dwóch rozwiązań – ma **dwie nieskończone serie rozwiązań**:
-
-$$
-x = \frac{\pi}{6} + 2k\pi \qquad \text{lub} \qquad x = \frac{5\pi}{6} + 2k\pi, \qquad k \in \mathbb{Z}
-$$
-
-To właśnie odróżnia równania trygonometryczne od równań liniowych czy kwadratowych. Równanie wielomianowe stopnia drugiego ma co najwyżej dwa pierwiastki, natomiast funkcje $\sin x$, $\cos x$ i $\operatorname{tg} x$ są **okresowe**, więc raz znalezione rozwiązanie powtarza się co pełny okres w nieskończoność. Główną trudnością w zadaniach maturalnych nie jest samo wyznaczenie jednego kąta z tabeli, lecz takie uporządkowanie rachunków, aby **nie zgubić żadnej serii rozwiązań** i nie dopuścić wartości spoza dziedziny.
-
 ```recap
 title: Zanim zaczniesz – przypomnij sobie wartości funkcji i rozkład na czynniki
 prompt: Wybierz kartę, aby odświeżyć podstawowe fakty potrzebne do rozwiązywania równań trygonometrycznych.
@@ -97,11 +98,20 @@ tabs:
 
 ## Elementarne równania trygonometryczne: sinus, cosinus i tangens
 
-Każde z trzech równań elementarnych – $\sin x = a$, $\cos x = a$ oraz $\operatorname{tg} x = a$ – ma własną geometrię na okręgu jednostkowym i na wykresie funkcji. Zrozumienie tej geometrii sprawia, że nie musisz uczyć się wzorów na pamięć.
+**Równanie elementarne** to najprostsza postać równania z jedną funkcją trygonometryczną i stałą po prawej stronie: $\sin x = a$, $\cos x = a$ lub $\operatorname{tg} x = a$. Każde z nich ma czytelną geometrię na okręgu jednostkowym, dzięki której nie musisz uczyć się wzorów na pamięć.
 
-Sprawdź najpierw **zbiór wartości** każdej funkcji:
-- Funkcje $\sin x$ i $\cos x$ przyjmują wyłącznie wartości z przedziału domkniętego $[-1;\, 1]$. Dlatego równanie $\sin x = \frac{3}{2}$ oraz równanie $\cos x = -1{,}2$ są **sprzeczne** – nie mają żadnych rozwiązań rzeczywistych.
-- Funkcja $\operatorname{tg} x$ przyjmuje **każdą** wartość rzeczywistą ($a \in \mathbb{R}$), ale ma ograniczoną dziedzinę: tangens nie istnieje dla kątów, dla których $\cos x = 0$, czyli dla $x = \frac{\pi}{2} + k\pi$ ($k \in \mathbb{Z}$).
+Sprawdź najpierw **zbiór wartości** (czyli wszystkie możliwe wyniki funkcji) oraz **dziedzinę** (czyli zbiór dozwolonych argumentów $x$, bez dzielenia przez zero):
+
+- Funkcje $\sin x$ i $\cos x$ przyjmują wyłącznie wartości z przedziału $[-1;\, 1]$. Dlatego równania $\sin x = \frac{3}{2}$ oraz $\cos x = -1{,}2$ są **sprzeczne** – nie mają żadnych rozwiązań rzeczywistych.
+- Funkcja $\operatorname{tg} x = \frac{\sin x}{\cos x}$ przyjmuje **każdą** wartość rzeczywistą ($a \in \mathbb{R}$), ale ma ograniczoną dziedzinę: nie istnieje tam, gdzie $\cos x = 0$, czyli dla $x = \frac{\pi}{2} + k\pi$ ($k \in \mathbb{Z}$).
+
+Teraz zobacz, ile serii rozwiązań powstaje w jednym okresie dla każdej z trzech funkcji:
+
+1. **Równanie $\sin x = a$ dla $a \in (-1;\, 1)$:** prosta pozioma $y = a$ przecina okrąg jednostkowy w dwóch punktach symetrycznych względem osi pionowej $OY$. Jeśli jeden kąt wynosi $x_0$, to drugi wynosi $\pi - x_0$, a okres sinusa to $2\pi$.
+2. **Równanie $\cos x = a$ dla $a \in (-1;\, 1)$:** prosta pionowa $x = a$ przecina okrąg jednostkowy w dwóch punktach symetrycznych względem osi poziomej $OX$. Jeśli jeden kąt wynosi $x_0$, to drugi wynosi $-x_0$, a okres cosinusa to $2\pi$.
+3. **Równanie $\operatorname{tg} x = a$ dla dowolnego $a \in \mathbb{R}$:** między sąsiednimi **asymptotami pionowymi** (pionowymi prostymi, do których wykres zbliża się bez końca, lecz ich nie przecina) tangens stale rośnie z okresem $\pi$. Wystarczy więc **jedna** seria $x = x_0 + k\pi$.
+
+Sprawdź teraz w interaktywnej scenie, jak zmiana liczby $a$ zmienia liczbę punktów przecięcia prostej z okręgiem – od dwóch serii, przez jedną serię w punkcie styczności, aż po brak rozwiązań.
 
 ```scene
 model: matematyka/okrag-jednostkowy-i-sinusoida
@@ -156,12 +166,6 @@ parts:
     name: Okrąg jednostkowy
     text: 'Dwa punkty przecięcia to dwie serie; punkt styczności – jedna; prosta poza okręgiem – brak rozwiązań.'
 ```
-
-Teraz spójrz, ile serii rozwiązań powstaje w jednym okresie głównym dla każdej funkcji:
-
-1. **Równanie $\sin x = a$ dla $a \in (-1;\, 1)$:** prosta pozioma $y = a$ przecina okrąg jednostkowy w dwóch punktach symetrycznych względem osi pionowej $OY$. Jeśli jeden kąt wynosi $x_0$, to drugi kąt leży po drugiej stronie osi $OY$ i wynosi $\pi - x_0$. Ponieważ okres podstawowy sinusa wynosi $2\pi$, do obu kątów dodajemy wielokrotności $2k\pi$.
-2. **Równanie $\cos x = a$ dla $a \in (-1;\, 1)$:** prosta pionowa $x = a$ przecina okrąg jednostkowy w dwóch punktach symetrycznych względem osi poziomej $OX$. Jeśli jeden kąt wynosi $x_0$, to drugi kąt jest jego odbiciem w dół i wynosi $-x_0$. Okres podstawowy cosinusa również wynosi $2\pi$, więc dodajemy $2k\pi$.
-3. **Równanie $\operatorname{tg} x = a$ dla dowolnego $a \in \mathbb{R}$:** funkcja tangens jest ściśle rosnąca w każdym przedziale między sąsiednimi asymptotami pionowymi, a jej okres podstawowy wynosi $\pi$. Dlatego w jednym okresie istnieje dokładnie **jedno** rozwiązanie $x_0$, więc wystarczy **jedna** seria postaci $x = x_0 + k\pi$.
 
 ```callout
 kind: definicja
@@ -227,7 +231,7 @@ pairs:
 
 ## Argument złożony i wyławianie rozwiązań z zadanego przedziału
 
-Co zrobić, gdy wewnątrz sinusa lub cosinusa zamiast samej litery $x$ znajduje się całe wyrażenie, na przykład $2x - \frac{\pi}{6}$? Najczęstszy błąd polega na wyznaczeniu jednego kąta, wyliczeniu $x$, a dopiero na samym końcu dopisaniu $+ 2k\pi$. Sprawdź na prostym przykładzie, dlaczego taka kolejność niszczy połowę rozwiązań!
+Z **argumentem złożonym** mamy do czynienia wtedy, gdy wewnątrz sinusa lub cosinusa zamiast samej litery $x$ stoi całe wyrażenie, na przykład $2x - \frac{\pi}{6}$. Najczęstszy błąd polega na wyliczeniu jednego kąta $x$, a dopiero potem dopisaniu $+ 2k\pi$. Sprawdź na prostym przykładzie, dlaczego taka kolejność gubi połowę rozwiązań.
 
 Rozważ równanie $\sin(2x) = 0$. Gdyby zapisać najpierw $2x = 0$, skąd $x = 0$, i dopiero potem dopisać okres sinusa $2k\pi$, otrzymalibyśmy $x = 2k\pi$ (czyli $0,\, 2\pi,\, 4\pi,\dots$). Tymczasem dla $x = \frac{\pi}{2}$ lewa strona daje $\sin\left(2 \cdot \frac{\pi}{2}\right) = \sin\pi = 0$, a dla $x = \pi$ daje $\sin(2\pi) = 0$! Okres funkcji $\sin(2x)$ skurczył się dwukrotnie, z $2\pi$ do $\pi$.
 
@@ -282,9 +286,12 @@ result: 'Sprawdzenie dla $x = \frac{7\pi}{6}$: argument $2 \cdot \frac{7\pi}{6} 
 
 ## Rozkład na czynniki, wzór na kąt podwojony i metoda podstawiania
 
-W zadaniach na poziomie rozszerzonym równanie rzadko zaczyna się od gotowej postaci $\sin x = a$. Zazwyczaj w jednym równaniu pojawiają się jednocześnie różne funkcje (na przykład $\sin(2x)$ i $\cos x$) albo różne potęgi funkcji (na przykład $\cos(2x)$ i $\sin x$). Naszym celem jest zawsze sprowadzenie równania do jednej z dwóch bezpiecznych sytuacji:
+W zadaniach rozszerzonych równanie rzadko ma od razu postać $\sin x = a$. Często łączą się w nim różne funkcje (np. $\sin(2x)$ i $\cos x$) albo różne potęgi (np. $\cos(2x)$ i $\sin x$). Pomagają tu **wzory na kąt podwojony**, które zamieniają funkcje kąta $2x$ na funkcje pojedynczego kąta $x$.
+
+Celem przekształceń jest sprowadzenie równania do jednej z dwóch bezpiecznych sytuacji:
+
 - **postać iloczynowa** $A(x) \cdot B(x) = 0$, która rozbija się na prostsze równania $A(x) = 0$ lub $B(x) = 0$;
-- **jedna funkcja tego samego argumentu** (na przykład samo $\sin x$), po czym wprowadzamy zmienną pomocniczą $t = \sin x$ z obowiązkowym warunkiem $t \in [-1;\, 1]$.
+- **jedna funkcja tego samego argumentu** (np. samo $\sin x$), gdzie stosujemy **metodę podstawiania** – zastępujemy $\sin x$ jedną literą $t$ (z warunkiem $t \in [-1;\, 1]$), aby rozwiązać zwykłe równanie kwadratowe.
 
 ```recap
 title: Przypomnij sobie równania kwadratowe i dziedzinę przed przekształceniami złożonymi
@@ -302,7 +309,9 @@ tabs:
     text: 'Gdy podstawisz $t = \sin x$ lub $t = \cos x$, otrzymasz zwykłe równanie kwadratowe. Pamiętaj jednak o dodatkowym sicie: każdą wartość $t$ leżącą poza przedziałem $[-1;\, 1]$ musisz odrzucić przed powrotem do niewiadomej $x$. Z kolei przy tangensie każdą wyliczoną serię sprawdzasz pod kątem dziedziny $\cos x \neq 0$.'
 ```
 
-Zanim przejdziemy do przykładu, zwróć uwagę na najgroźniejszą pułapkę w równaniach trygonometrycznych: **zakaz dzielenia obu stron przez funkcję zawierającą niewiadomą $x$**. Spójrz na równanie $\sin(2x) = \cos x$. Po zastosowaniu wzoru $\sin(2x) = 2\sin x \cos x$ dostajemy $2\sin x \cos x = \cos x$. Jeśli podzielisz obie strony przez $\cos x$, otrzymasz wyłącznie $2\sin x = 1$ i **bezpowrotnie stracisz całą nieskończoną serię rozwiązań spełniających $\cos x = 0$** (na przykład dla $x = \frac{\pi}{2}$ lewa strona wynosi $\sin\pi = 0$, a prawa strona wynosi $\cos\frac{\pi}{2} = 0$!). Zamiast dzielić, **zawsze przenoś wszystko na jedną stronę i wyłączaj wspólny czynnik przed nawias**.
+Zanim przejdziemy do przykładu, poznaj najgroźniejszą pułapkę w równaniach trygonometrycznych: **zakaz dzielenia obu stron przez funkcję z niewiadomą $x$**. Spójrz na równanie $\sin(2x) = \cos x$. Po zamianie $\sin(2x) = 2\sin x \cos x$ dostajemy $2\sin x \cos x = \cos x$.
+
+Jeśli podzielisz obie strony przez $\cos x$, zostanie tylko $2\sin x = 1$ i **stracisz całą serię rozwiązań dla $\cos x = 0$** (np. dla $x = \frac{\pi}{2}$ obie strony dają $0$). Zamiast dzielić, zawsze przenoś wszystko na jedną stronę i wyłączaj wspólny czynnik przed nawias.
 
 ```derivation
 title: 'Przykład 2: Sinus kąta podwojonego i rozkład na czynniki'
@@ -632,7 +641,7 @@ questions:
 ## Podsumowanie
 
 - Okresowość funkcji trygonometrycznych sprawia, że równania trygonometryczne w zbiorze $\mathbb{R}$ mają nieskończenie wiele rozwiązań zapisywanych w postaci **serii z parametrem $k \in \mathbb{Z}$**.
-- W równaniu elementarnym dla sinusa ($\sin x = a$, $a \in (-1;\, 1)$) zapisujemy dwie serie $x_0 + 2k\pi$ oraz $\pi - x_0 + 2k\pi$; dla cosinusa dwie serie $x_0 + 2k\pi$ oraz $-x_0 + 2k\pi$; dla tangensa jedną serię $x_0 + k\pi$ z zastrzeżeniem dziedziny $x \neq \frac{\pi}{2} + k\pi$.
+- W równaniu $\sin x = a$ ($a \in (-1;\, 1)$) zapisujemy dwie serie: $x_0 + 2k\pi$ i $\pi - x_0 + 2k\pi$, a dla cosinusa: $x_0 + 2k\pi$ i $-x_0 + 2k\pi$. Dla tangensa wystarczy jedna seria $x_0 + k\pi$ z dziedziną $x \neq \frac{\pi}{2} + k\pi$.
 - Gdy argument funkcji jest złożony (np. $2x - \frac{\pi}{6}$), najpierw zapisujemy serie z $+ 2k\pi$ (lub $+ k\pi$) dla **całego wyrażenia w nawiasie**, a dopiero potem wyznaczamy $x$, dzieląc również człon z $k\pi$.
 - Nigdy nie dziel obu stron równania przez $\sin x$ ani $\cos x$ – przenoś wszystkie wyrazy na jedną stronę i wyłączaj wspólny czynnik przed nawias, aby nie stracić nieskończonych serii rozwiązań.
 - W metodzie podstawiania ($t = \sin x$ lub $t = \cos x$) zawsze nakładaj warunek $t \in [-1;\, 1]$ i odrzucaj pierwiastki pomocnicze spoza tego przedziału przed powrotem do zmiennej $x$.

@@ -24,9 +24,11 @@ keywords:
 
 ## Mapa geometrii, trygonometrii i prawdopodobieństwa – jak wybrać pierwszy ruch?
 
-W drugiej połowie materiału matury rozszerzonej rzadko przegrywa się przez trudną algebrę. Znacznie częściej decyduje **pierwsza decyzja o sposobie zapisu problemu**: czy kąt rozbić wzorem na sumę kątów, czy trójkąt policzyć twierdzeniem cosinusów zamiast szukać nieistniejącego kąta prostego, czy położenie prostej względem okręgu sprawdzić wzorem na odległość $d(S, l)$ zamiast od razu wstawiać ułamki do równania kwadratowego, oraz czy w zadaniu z prawdopodobieństwa szukamy szansy skutku przy znanej przyczynie $P(A \mid H)$, czy odwrotnie – szansy przyczyny przy zaobserwowanym skutku $P(H \mid A)$.
+W drugiej połowie materiału matury rozszerzonej rzadko przegrywa się przez trudną algebrę. Znacznie częściej decyduje pierwszy wybór reprezentacji problemu: czy rozbić kąt wzorem sumy, czy użyć twierdzenia cosinusów zamiast szukać kąta prostego.
 
-Poniższa tabela porządkuje wszystkie cztery bloki tej części powtórki i pokazuje, po jakim sygnale natychmiast rozpoznać właściwe narzędzie.
+Podobnie jest dalej. Odległość punktu od prostej $d(S, l)$ rozstrzyga położenie prostej i okręgu szybciej niż układ równań, a w zadaniach z prawdopodobieństwa kluczowe jest rozróżnienie kierunku warunku: $P(A \mid H)$ wobec $P(H \mid A)$. Ta powtórka porządkuje sygnały w treści zadania, aby pierwszy ruch był zawsze trafny.
+
+Poniższa tabela zestawia wszystkie cztery bloki tej części powtórki wraz z ich głównymi pułapkami.
 
 | Blok tematyczny | Sygnał w treści zadania | Główne narzędzie | Typowa pułapka maturalna |
 |---|---|---|---|
@@ -77,9 +79,11 @@ tabs:
 
 ## Blok 1: Trygonometria dowolnego kąta, wzory sumy i równania trygonometryczne
 
-Na poziomie rozszerzonym funkcje sinus, cosinus i tangens przestają być ograniczone do trójkąta prostokątnego – są określone dla dowolnego kąta w stopniach lub radianach (gdzie $\pi\ \text{rad} = 180^\circ$), okresowe (okres podstawowy $2\pi$ dla sinusa i cosinusa oraz $\pi$ dla tangensa) i powiązane **wzorami redukcyjnymi** oraz **wzorami na funkcje sumy i różnicy kątów**.
+Na poziomie rozszerzonym funkcje trygonometryczne działają dla dowolnego kąta – w stopniach albo w **radianach** (miarze łukowej opartej na długości łuku okręgu o promieniu $1$, gdzie $\pi\ \text{rad} = 180^\circ$). Funkcje te są okresowe: **okres podstawowy** (najmniejszy dodatni krok powtarzania wykresu) wynosi $2\pi$ dla sinusa i cosinusa oraz $\pi$ dla tangensa. **Wzory redukcyjne** sprowadzają wartości dowolnego kąta do kąta ostrego z pierwszej ćwiartki.
 
-Dlaczego potrzebujemy specjalnych wzorów na $\sin(\alpha + \beta)$ i $\cos(\alpha + \beta)$ zamiast po prostu dodać wartości funkcji? Sprawdź na konkretnych kątach: $\sin(30^\circ + 60^\circ) = \sin 90^\circ = 1$, natomiast suma $\sin 30^\circ + \sin 60^\circ = \frac{1}{2} + \frac{\sqrt{3}}{2} \approx 1{,}37$, co przekracza $1$ i w ogóle nie może być sinusem żadnego kąta rzeczywistego! Wzory sumy ($\cos(\alpha + \beta) = \cos\alpha\cos\beta - \sin\alpha\sin\beta$, $\sin(\alpha + \beta) = \sin\alpha\cos\beta + \cos\alpha\sin\beta$, a w dziedzinie funkcji tangens $\operatorname{tg}(\alpha + \beta) = \frac{\operatorname{tg}\alpha + \operatorname{tg}\beta}{1 - \operatorname{tg}\alpha\operatorname{tg}\beta}$) rozwiązują ten problem i przy $\alpha = \beta$ natychmiast dają wzory kąta podwojonego.
+Dlaczego potrzebujemy osobnych wzorów na $\sin(\alpha + \beta)$ i $\cos(\alpha + \beta)$ zamiast prostego dodawania? Sprawdź na przykładzie: $\sin(30^\circ + 60^\circ) = 1$, natomiast $\sin 30^\circ + \sin 60^\circ = \frac{1 + \sqrt{3}}{2} \approx 1{,}37 > 1$, co nie może być sinusem żadnego kąta. Wzory sumy ($\cos(\alpha + \beta) = \cos\alpha\cos\beta - \sin\alpha\sin\beta$, $\sin(\alpha + \beta) = \sin\alpha\cos\beta + \cos\alpha\sin\beta$ i $\operatorname{tg}(\alpha + \beta) = \frac{\operatorname{tg}\alpha + \operatorname{tg}\beta}{1 - \operatorname{tg}\alpha\operatorname{tg}\beta}$) dają przy $\alpha = \beta$ także wzory kąta podwojonego.
+
+Równania trygonometryczne najłatwiej odczytać na **okręgu jednostkowym** (okręgu o środku w $(0, 0)$ i promieniu $1$). Druga współrzędna punktu na tym okręgu to sinus kąta, a pierwsza to cosinus – przetestuj to na scenie poniżej.
 
 ```scene
 model: matematyka/okrag-jednostkowy-i-sinusoida
@@ -173,11 +177,11 @@ parts:
 
 ## Blok 2: Planimetria syntetyczna, geometria analityczna i wektory
 
-W planimetrii syntetycznej cztery twierdzenia tworzą fundament niemal każdego dowodu i obliczenia:
-- **Twierdzenie Talesa i twierdzenie do niego odwrotne:** proste równoległe przecinające ramiona kąta wycinają na nich odcinki proporcjonalne – i odwrotnie, równość stosunków odpowiednich odcinków (na przykład $\frac{2}{3} = \frac{4}{6}$) dowodzi równoległości prostych.
-- **Twierdzenie o środkowych i o dwusiecznej:** środkowe każdego trójkąta przecinają się w jednym punkcie (środku ciężkości $G$), który dzieli każdą środkową w stosunku $2 : 1$ licząc od wierzchołka; z kolei dwusieczna kąta wewnętrznego dzieli bok przeciwległy proporcjonalnie do dwóch pozostałych boków (na przykład w trójkącie o bokach $6$ i $9$ dwusieczna kąta między nimi dzieli bok przeciwległy długości $10$ na odcinki o długościach $4$ i $6$).
-- **Twierdzenie sinusów, cosinusów oraz odwrotne do Pitagorasa:** w dowolnym trójkącie o bokach $a, b, c$ zachodzą $\frac{a}{\sin\alpha} = 2R$ oraz $c^2 = a^2 + b^2 - 2ab\cos\gamma$, a równość $a^2 + b^2 = c^2$ rozstrzyga, że kąt naprzeciwko boku $c$ jest prosty.
-- **Czworokąty związane z okręgiem:** w czworokącie **wpisanym** w okrąg sumy przeciwległych kątów wynoszą $180^\circ$ ($\alpha + \gamma = \beta + \delta = 180^\circ$), a w czworokącie **opisanym** na okręgu równe są sumy przeciwległych boków ($a + c = b + d$).
+W **planimetrii syntetycznej** (geometrii płaskiej bez układu współrzędnych) cztery grupy twierdzeń stanowią fundament niemal każdego zadania:
+- **Twierdzenie Talesa i twierdzenie odwrotne:** proste równoległe przecinające ramiona kąta wycinają na nich odcinki proporcjonalne. I odwrotnie – równość stosunków odpowiednich odcinków (np. $\frac{2}{3} = \frac{4}{6}$) dowodzi równoległości prostych.
+- **Środkowe i dwusieczna:** **środkowa** (odcinek od wierzchołka do środka przeciwległego boku) dzieli się w punkcie przecięcia $G$ w stosunku $2 : 1$ od wierzchołka. **Dwusieczna** (półprosta dzieląca kąt na połowy) dzieli przeciwległy bok proporcjonalnie do pozostałych boków (np. boki $6$ i $9$ dzielą bok długości $10$ na $4$ i $6$).
+- **Twierdzenie sinusów, cosinusów i odwrotne do Pitagorasa:** w dowolnym trójkącie zachodzą $\frac{a}{\sin\alpha} = 2R$ oraz $c^2 = a^2 + b^2 - 2ab\cos\gamma$. Równość $a^2 + b^2 = c^2$ dowodzi, że kąt naprzeciwko boku $c$ jest prosty.
+- **Czworokąty związane z okręgiem:** w czworokącie **wpisanym** w okrąg (wierzchołki leżą na okręgu) sumy przeciwległych kątów wynoszą $180^\circ$. W czworokącie **opisanym** na okręgu (boki są styczne do okręgu) równe są sumy przeciwległych boków ($a + c = b + d$).
 
 ```derivation
 title: 'Przykład 2: Twierdzenie cosinusów, dwusieczna i okrąg opisany'
@@ -220,7 +224,9 @@ parts:
     final: 'R = \frac{14\sqrt{3}}{3}'
 ```
 
-W geometrii analitycznej **równanie ogólne prostej** $Ax + By + C = 0$ opisuje każdą prostą na płaszczyźnie (również pionową) i daje natychmiastowy wzór na odległość punktu $S(x_0, y_0)$ od prostej $l$: $d(S, l) = \frac{\lvert Ax_0 + By_0 + C \rvert}{\sqrt{A^2 + B^2}}$. Zestawienie tej odległości z promieniem $r$ okręgu $(x - a)^2 + (y - b)^2 = r^2$ rozstrzyga położenie prostej i okręgu w jednym kroku, a wektory ($\overrightarrow{AB} = [x_B - x_A,\; y_B - y_A]$, długość $\lvert \vec{u} \rvert = \sqrt{u_x^2 + u_y^2}$) pozwalają elegancko sprawdzać długości cięciw, równoległość ($\vec{v} = k\vec{u}$) i przesunięcia figur.
+W **geometrii analitycznej** (geometrii w układzie współrzędnych) **równanie ogólne prostej** $Ax + By + C = 0$ opisuje każdą prostą – także pionową. Daje ono szybki wzór na odległość punktu $S(x_0, y_0)$ od prostej $l$: $d(S, l) = \frac{\lvert Ax_0 + By_0 + C \rvert}{\sqrt{A^2 + B^2}}$.
+
+Porównanie odległości $d(S, l)$ z promieniem $r$ okręgu $(x - a)^2 + (y - b)^2 = r^2$ w jednym kroku rozstrzyga, czy prosta jest sieczną, styczną, czy rozłączną. Z kolei **wektor** $\overrightarrow{AB} = [x_B - x_A,\; y_B - y_A]$ (skierowany odcinek opisany przesunięciem w poziomie i w pionie, o długości $\sqrt{u_x^2 + u_y^2}$) ułatwia liczenie długości **cięciw** (odcinków między dwoma punktami okręgu) i sprawdzanie równoległości ($\vec{v} = k\vec{u}$).
 
 ```scene
 model: matematyka/prosta-i-okrag-stycznosc
@@ -327,7 +333,9 @@ parts:
 
 ## Blok 3: Przekroje graniastosłupów prostych i ostrosłupów prawidłowych
 
-Kiedy płaszczyzna przecina bryłę w przestrzeni, nie musisz zgadywać kształtu przekroju „na oko”. Kieruj się jedną prostą zasadą geometryczną: **jeśli płaszczyzna przekroju przecina dwie ściany równoległe, to ślady cięcia na tych ścianach są odcinkami równoległymi**. Następnie wyjmij z bryły płaski **trójkąt prostokątny pomocniczy** (najczęściej zbudowany z wysokości bryły, odpowiedniego odcinka podstawy oraz wysokości przekroju) i przenieś obliczenia na płaszczyznę 2D.
+**Przekrój bryły** to figura płaska otrzymana po przecięciu bryły płaszczyzną, a **ślad płaszczyzny** na ścianie to odcinek wspólny tej płaszczyzny i ściany. Nie trzeba zgadywać kształtu przekroju „na oko”: **jeśli płaszczyzna przecina dwie ściany równoległe, to jej ślady na tych ścianach są równoległe**.
+
+Do obliczeń wyjmujemy z bryły płaski **trójkąt prostokątny pomocniczy** (często z **przekroju osiowego**, czyli przekroju przechodzącego przez wysokość bryły). Pamiętaj, że **kąt nachylenia przekroju do podstawy** wyznaczają dwa odcinki prostopadłe do wspólnej krawędzi – jeden w podstawie, a drugi w przekroju.
 
 ```scene
 model: matematyka/przekroje-graniastoslupa-i-ostroslupa
@@ -415,19 +423,23 @@ result: 'Przekrojem graniastosłupa jest trójkąt równoramienny $AB''C$ o polu
 
 ## Blok 4: Kombinatoryka, prawdopodobieństwo warunkowe, niezależność i reguła Bayesa
 
-W zadaniach kombinatorycznych zamiast zgadywać nazwę wzoru, zadaj sobie zawsze dwa proste pytania: **czy kolejność wybranych elementów ma znaczenie?** oraz **czy elementy mogą się powtarzać?** Zobacz różnicę na jednym zbiorze $10$ osób: wybór trzyosobowego zarządu z rozróżnieniem ról (prezes, wiceprezes, skarbnik) wymaga uwzględnienia kolejności bez powtórzeń i daje $10 \cdot 9 \cdot 8 = 720$ możliwości, natomiast wybór trzyosobowej delegacji bez podziału na funkcje ignoruje kolejność i wymaga podzielenia przez $3! = 6$, co daje symbol Newtona $\binom{10}{3} = 120$.
+W zadaniach kombinatorycznych zamiast zgadywać nazwę wzoru, zadaj dwa proste pytania: **czy kolejność wybranych elementów ma znaczenie?** oraz **czy elementy mogą się powtarzać?** Spośród $10$ osób trzyosobowy zarząd z różnymi rolami (prezes, wiceprezes, skarbnik) wybieramy z uwzględnieniem kolejności na $10 \cdot 9 \cdot 8 = 720$ sposobów. Trzyosobowa delegacja bez ról ignoruje kolejność, więc dzielimy przez $3! = 6$ i otrzymujemy symbol Newtona $\binom{10}{3} = 120$.
 
-W rachunku prawdopodobieństwa rozszerzonym dodatkowa informacja o zajściu zdarzenia $B$ ($P(B) > 0$) zawęża przestrzeń wyników z całej przestrzeni $\Omega$ wyłącznie do zbioru $B$, skąd pochodzi wzór na **prawdopodobieństwo warunkowe** $P(A \mid B) = \frac{P(A \cap B)}{P(B)}$. Gdy prawdopodobieństwo zajścia zdarzenia $A$ nie zmienia się pod wpływem wiedzy o zajściu $B$, mówimy o **niezależności zdarzeń**: $P(A \cap B) = P(A) \cdot P(B)$. Z kolei gdy doświadczenie przebiega dwuetapowo (najpierw realizuje się jedna z rozłącznych hipotez $H_1, H_2, \dots, H_k$ o dodatnich prawdopodobieństwach $P(H_i) > 0$ i sumujących się do $\Omega$, a potem zdarzenie $A$), **twierdzenie o prawdopodobieństwie całkowitym** sumuje wkład wszystkich gałęzi:
+W rachunku prawdopodobieństwa wiedza o zajściu zdarzenia $B$ ($P(B) > 0$) zawęża przestrzeń wyników do samego zbioru $B$. Stąd pochodzi **prawdopodobieństwo warunkowe** $P(A \mid B) = \frac{P(A \cap B)}{P(B)}$. Gdy wiedza o $B$ nie zmienia szansy $A$, zdarzenia są **niezależne**: zachodzi $P(A \cap B) = P(A) \cdot P(B)$.
+
+W doświadczeniach dwuetapowych najpierw zachodzi jedna z **rozłącznych hipotez** $H_1, \dots, H_k$ (wykluczających się przyczyn o dodatnich prawdopodobieństwach, które wyczerpują całą przestrzeń $\Omega$), a potem zdarzenie $A$. **Twierdzenie o prawdopodobieństwie całkowitym** sumuje wkład wszystkich gałęzi drzewka:
 
 $$
 P(A) = P(H_1)P(A \mid H_1) + P(H_2)P(A \mid H_2) + \dots + P(H_k)P(A \mid H_k)
 $$
 
-a **reguła Bayesa** (dla $P(A) > 0$) pozwala zapytać „wstecz” – skoro zaszedł już skutek $A$, to jaka część jego całkowitej szansy pochodziła z konkretnej gałęzi $H_i$:
+Z kolei **reguła Bayesa** (dla $P(A) > 0$) odwraca kierunek pytania: skoro zaszedł już skutek $A$, jaką jego część dała konkretna przyczyna $H_i$?
 
 $$
 P(H_i \mid A) = \frac{P(H_i) \cdot P(A \mid H_i)}{P(A)}
 $$
+
+Na poniższej scenie z testem medycznym występują dwa pojęcia z diagnostyki: **czułość testu** to odsetek chorych wykrytych wynikiem dodatnim, czyli $P(+ \mid C)$, a **swoistość testu** to odsetek zdrowych poprawnie uznanych za zdrowych, czyli $P(- \mid C')$. Zobacz, jak częstość choroby wpływa na wynik $P(C \mid +)$.
 
 ```scene
 model: matematyka/bayes-siatka-1000-pacjentow
@@ -738,8 +750,8 @@ questions:
 
 ## Podsumowanie
 
-- **W równaniach trygonometrycznych najpierw sprowadź wyrażenia do jednego argumentu i jednej funkcji:** wzory redukcyjne oraz wzory sumy i kąta podwojonego pozwalają rozwiązać równanie w mierze łukowej bez utraty pierwiastków (zawsze wyłączaj czynnik przed nawias zamiast dzielić przez funkcję).
-- **Dobór twierdzenia w planimetrii zależy od obiektu na rysunku:** proste równoległe to Tales, podział boku przez dwusieczną daje proporcję sąsiednich boków, środkowe dzielą się w stosunku $2 : 1$, dowolny trójkąt rozwiązują twierdzenia sinusów i cosinusów, a czworokąty na okręgu rozstrzygają sumy kątów lub sumy boków.
+- **W równaniach trygonometrycznych najpierw ujednolić argument i funkcję:** wzory redukcyjne, sumy oraz kąta podwojonego sprowadzają równanie do jednej niewiadomej. Zawsze wyłączaj czynnik przed nawias zamiast dzielić przez funkcję, aby nie stracić rozwiązań.
+- **Dobór twierdzenia w planimetrii zależy od obiektu na rysunku:** proste równoległe wskazują Talesa, dwusieczna daje proporcję boków, a środkowe dzielą się w stosunku $2 : 1$. Dowolny trójkąt rozwiązują sinusy i cosinusy, a czworokąty na okręgu – sumy kątów lub boków.
 - **W geometrii analitycznej odległość $d(S, l)$ i wektory skracają rachunki:** porównanie $d(S, l)$ z promieniem $r$ natychmiast klasyfikuje położenie prostej względem okręgu, a wektor $\overrightarrow{S_1 S_2}$ pozwala jednocześnie wyznaczyć odległość środków dwóch okręgów i sprawdzić równoległość kierunków.
 - **Przekroje brył zawsze sprowadzamy na płaszczyznę:** najpierw uzasadniamy kształt figury z równoległości śladów i odcinków łączących środki boków, a potem wyjmujemy trójkąt prostokątny z przekroju osiowego.
 - **W kombinatoryce i probabilistyce decyduje struktura doświadczenia:** najpierw sprawdź rolę kolejności i powtórzeń, odróżniaj niezależność ($P(A \cap B) = P(A)P(B)$) od wykluczania się, a przy odwracaniu prawdopodobieństwa warunkowego przechodź konsekwentnie od prawdopodobieństwa całkowitego do reguły Bayesa.

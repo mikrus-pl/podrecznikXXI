@@ -25,9 +25,9 @@ keywords:
 
 ## Mapa narzędzi klasy trzeciej – jak rozpoznać właściwą metodę na sprawdzianie?
 
-Podczas kartkówki z jednego działu od razu wiesz, czy masz szukać wzoru na kąt podwojony, czy równania okręgu. Na sprawdzianie rocznym i na maturze rozszerzonej zadania nie mają podpowiedzi w nagłówkach, a bardzo często jedno polecenie łączy dwa lub trzy działy naraz – na przykład okrąg z odległością punktu od prostej albo granicę ciągu ze zbieżnością szeregu geometrycznego.
+W realnych problemach technicznych – od geodezji i grafiki komputerowej po analizę fal czy procesów zbieżnych – zagadnienia nigdy nie mają nagłówka podpowiadającego gotowy wzór. Podobnie jest na sprawdzianie rocznym i na maturze rozszerzonej. Jedno polecenie często łączy dwa lub trzy działy naraz, na przykład okrąg z odległością punktu od prostej albo granicę ciągu z szeregiem geometrycznym.
 
-Dlatego najważniejszą umiejętnością powtórkową jest **błyskawiczne odczytanie sygnału w treści zadania** i uruchomienie właściwej metody bez wpadania w najczęstsze pułapki. Poniższa mapa porządkuje wszystkie cztery bloki klasy trzeciej.
+Dlatego najważniejszą umiejętnością powtórkową jest **błyskawiczne odczytanie sygnału w treści zadania** i dobranie właściwej metody bez wpadania w najczęstsze pułapki. Poniższa mapa porządkuje wszystkie cztery bloki klasy trzeciej i ułatwia szybki wybór pierwszego kroku.
 
 | Blok tematyczny | Sygnał w treści zadania | Główne narzędzie | Typowa pułapka |
 |---|---|---|---|
@@ -70,7 +70,9 @@ tabs:
 
 ## Blok 1: Trygonometria rozszerzona – radiany, wzory redukcyjne i równania
 
-W równaniach trygonometrycznych celem pierwszych dwóch kroków jest zawsze **sprowadzenie wszystkich wyrazów do jednego argumentu i jednej funkcji trygonometrycznej**. Zobacz, jak łączą się w jednym zadaniu wzór redukcyjny, wzór na cosinus kąta podwojonego oraz pilnowanie dziedziny zmiennej pomocniczej $t = \cos x$.
+W równaniach trygonometrycznych celem pierwszych dwóch kroków jest zawsze **sprowadzenie wszystkich wyrazów do jednego argumentu i jednej funkcji**. Wzory redukcyjne zamieniają funkcje kątów przesuniętych (np. $\frac{\pi}{2} - x$) na prostsze funkcje samego $x$, a wzory na kąt podwojony sprowadzają $2x$ do $x$.
+
+Gdy wprowadzasz zmienną pomocniczą $t = \cos x$ (lub $t = \sin x$), pamiętaj o jej **dziedzinie** $t \in [-1;\, 1]$ – sinus i cosinus są współrzędnymi punktu na okręgu o promieniu $1$, więc nie przekraczają tej granicy. Sprawdź w poniższej scenie, jak prosta pionowa $x = c$ na okręgu jednostkowym wyznacza wszystkie serie rozwiązań równania $\cos x = c$.
 
 ```scene
 model: matematyka/okrag-jednostkowy-i-sinusoida
@@ -179,7 +181,7 @@ result: 'Równanie ma w zbiorze $\mathbb{R}$ trzy serie rozwiązań: $x = \pi + 
 
 ## Blok 2: Planimetria – twierdzenia sinusów i cosinusów oraz czworokąt na okręgu
 
-W zadaniach z czworokątem wpisanym w okrąg bardzo skutecznym krokiem jest poprowadzenie **przekątnej**, która rozcina czworokąt na dwa trójkąty wpisane w ten sam okrąg. Dzięki temu w jednym zadaniu łączymy własność przeciwległych kątów czworokąta wpisanego, twierdzenie cosinusów i twierdzenie sinusów!
+W dowolnym trójkącie **twierdzenie cosinusów** wiąże długości wszystkich trzech boków z jednym kątem, natomiast **twierdzenie sinusów** łączy długość każdego boku z sinusem kąta naprzeciwko i średnicą okręgu opisanego ($2R$). W zadaniach z czworokątem wpisanym w okrąg bardzo skutecznym krokiem jest poprowadzenie **przekątnej**, która rozcina figurę na dwa trójkąty wpisane w ten sam okrąg. Dzięki temu w jednym zadaniu łączymy własność przeciwległych kątów z oboma twierdzeniami.
 
 ```callout
 kind: zapamietaj
@@ -237,7 +239,9 @@ parts:
 
 ## Blok 3: Ciągi rekurencyjne, granice ciągów i szereg geometryczny
 
-Pamiętaj o złotej parze faktów dla granic ciągów: dla każdej stałej $a > 0$ zachodzi $\lim_{n \to \infty} \frac{1}{n} = 0$ oraz $\lim_{n \to \infty} \sqrt[n]{a} = 1$. Z kolei przy szeregu geometrycznym $\sum_{n=1}^{\infty} a_1 q^{n-1}$ **zawsze przed użyciem wzoru na sumę sprawdź nierówność $\lvert q \rvert < 1$** – dla $\lvert q \rvert \ge 1$ szereg (przy $a_1 \neq 0$) jest rozbieżny i wzór daje fałszywy wynik!
+**Ciąg rekurencyjny** to ciąg określony przepisem wiążącym kolejny wyraz $a_{n+1}$ z poprzednim wyrazem $a_n$, a jego **monotoniczność** (czy stale rośnie, czy maleje) sprawdzamy znakiem różnicy $a_{n+1} - a_n$. W obliczeniach granic pamiętaj złotą parę faktów: dla każdej stałej $a > 0$ zachodzi $\lim_{n \to \infty} \frac{1}{n} = 0$ oraz $\lim_{n \to \infty} \sqrt[n]{a} = 1$.
+
+**Szereg geometryczny** $\sum_{n=1}^{\infty} a_1 q^{n-1}$ to nieskończona suma wyrazów ciągu geometrycznego. Zanim użyjesz wzoru na jego sumę $S = \frac{a_1}{1 - q}$, **zawsze sprawdź warunek zbieżności $\lvert q \rvert < 1$** – dla $\lvert q \rvert \ge 1$ i $a_1 \neq 0$ szereg jest rozbieżny i wzór daje fałszywy wynik.
 
 ```derivation
 title: 'Przykład przekrojowy 3: Granica ciągu jako iloraz szeregu geometrycznego'
@@ -313,7 +317,7 @@ parts:
 
 ## Blok 4: Geometria analityczna – prosta ogólna, okrąg i wektory
 
-Na koniec przeglądu połączmy równanie ogólne prostej, odległość punktu od prostej, równanie kanoniczne okręgu oraz wektor promienia w jednym eleganckim zadaniu!
+**Postać ogólna prostej** $Ax + By + C = 0$ opisuje każdą prostą (łącznie z pionową) i daje natychmiastowy wzór na odległość punktu od prostej. **Postać kanoniczna okręgu** $(x - a)^2 + (y - b)^2 = r^2$ od razu odsłania środek $S(a, b)$ i promień $r$, a **wektor** $\overrightarrow{AB} = [x_B - x_A,\; y_B - y_A]$ zapisuje dokładne przesunięcie od punktu $A$ do punktu $B$. Połączmy wszystkie te narzędzia w jednym zadaniu.
 
 ```derivation
 title: 'Przykład przekrojowy 4: Prosta styczna do okręgu i punkt styczności'
@@ -717,8 +721,8 @@ questions:
 
 ## Podsumowanie
 
-- **Trygonometria rozszerzona:** zamiana miar opiera się na relacji $\pi\ \text{rad} = 180^\circ$; w równaniach trygonometrycznych sprowadzaj wyrazy do jednej funkcji za pomocą wzorów redukcyjnych i kąta podwojonego, rozkładaj lewą stronę na czynniki zamiast dzielić przez funkcję zmiennej $x$ oraz zawsze zapisuj wszystkie serie rozwiązań z okresem.
-- **Planimetria zaawansowana:** w dowolnym trójkącie twierdzenie cosinusów wiąże trzy boki i kąt (z ujemnym cosinusem dla kąta rozwartego), a twierdzenie sinusów łączy boki z promieniem okręgu opisanego $2R$; w czworokącie wpisanym sumy przeciwległych kątów wynoszą $180^\circ$, a w opisanym równe są sumy przeciwległych boków.
-- **Ciągi, granice i szeregi:** dla rekurencji wyznaczaj początkowe wyrazy krok po kroku i badaj monotoniczność znakiem różnicy $a_{n+1} - a_n$; granice ilorazów wielomianów wyznaczaj przez dzielenie przez najwyższą potęgę $n$, pamiętając o $\frac{1}{n} \to 0$ oraz $\sqrt[n]{a} \to 1$, a wzór na sumę szeregu geometrycznego $S = \frac{a_1}{1 - q}$ stosuj wyłącznie po sprawdzeniu $\lvert q \rvert < 1$.
-- **Prosta ogólna, okrąg i wektory:** porównanie odległości $d(S, l)$ z promieniem $r$ rozstrzyga położenie prostej i okręgu, odległość środków $\lvert S_1 S_2 \rvert$ względem $r_1 \pm r_2$ rozstrzyga położenie dwóch okręgów, a rachunek wektorowy ($\overrightarrow{AB} = [x_B - x_A, y_B - y_A]$, $\lvert \vec{u} \rvert = \sqrt{u_x^2 + u_y^2}$, $\vec{v} = k\vec{u}$) błyskawicznie rozwiązuje zadania o przesunięciach i równoległości.
-- **Strategia egzaminacyjna:** zawsze zaczynaj od krótkiej kontroli założeń (dziedzina, znak kąta, warunek zbieżności $\lvert q \rvert < 1$, promień $r = \sqrt{r^2}$) – to one najczęściej decydują o pełnej punktacji.
+- **Trygonometria rozszerzona:** zamiana miar opiera się na relacji $\pi\ \text{rad} = 180^\circ$. W równaniach sprowadzaj wyrazy do jednej funkcji, rozkładaj na czynniki zamiast dzielić przez funkcję niewiadomej $x$ i zapisuj wszystkie serie z okresem.
+- **Planimetria zaawansowana:** twierdzenie cosinusów wiąże boki i kąt (cosinus kąta rozwartego jest ujemny), a twierdzenie sinusów łączy boki ze średnicą $2R$. W czworokącie wpisanym przeciwległe kąty dają $180^\circ$, a w opisanym równe są sumy przeciwległych boków.
+- **Ciągi, granice i szeregi:** monotoniczność rekurencji badaj znakiem $a_{n+1} - a_n$, a granice ilorazów wielomianów dziel przez najwyższą potęgę $n$ ($\frac{1}{n} \to 0$, $\sqrt[n]{a} \to 1$). Wzór $S = \frac{a_1}{1 - q}$ stosuj wyłącznie dla $\lvert q \rvert < 1$.
+- **Prosta ogólna, okrąg i wektory:** odległość $d(S, l)$ wobec $r$ rozstrzyga położenie prostej i okręgu, a $\lvert S_1 S_2 \rvert$ wobec $r_1 \pm r_2$ – dwóch okręgów. Wektory ($\overrightarrow{AB} = [x_B - x_A, y_B - y_A]$, $\vec{v} = k\vec{u}$) upraszczają przesunięcia i równoległość.
+- **Strategia egzaminacyjna:** zawsze zaczynaj od krótkiej kontroli założeń (dziedzina, znak kąta, warunek zbieżności $\lvert q \rvert < 1$, promień $r = \sqrt{r^2}$). To one najczęściej decydują o pełnej punktacji.

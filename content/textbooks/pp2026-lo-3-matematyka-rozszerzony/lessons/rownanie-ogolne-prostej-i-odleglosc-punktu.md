@@ -13,9 +13,9 @@ keywords: [równanie ogólne prostej, odległość punktu od prostej, proste ró
 
 ## Prosta pionowa, której nie potrafi zapisać równanie kierunkowe
 
-Dotąd prostą opisywało zwykle równanie kierunkowe $y = ax + b$. Wyobraź sobie jednak, że programujesz tor ruchu drona na mapie kartezjańskiej i chcesz zapisać prostą pionową przechodzącą przez punkty $P = (3;\; 1)$ oraz $Q = (3;\; 5)$. Każdy punkt na tej prostej ma pierwszą współrzędną równą $3$, niezależnie od wartości $y$, więc prostą tę opisuje równanie $x = 3$.
+Dotąd prostą opisywała **postać kierunkowa** $y = ax + b$, w której $a$ oznacza nachylenie prostej, a $b$ punkt przecięcia z osią $OY$. Wyobraź sobie jednak, że programujesz tor ruchu drona na mapie kartezjańskiej i musisz zapisać prostą pionową przez punkty $P = (3;\; 1)$ oraz $Q = (3;\; 5)$. Każdy punkt tej prostej ma pierwszą współrzędną równą $3$, więc opisuje ją równanie $x = 3$.
 
-Spróbuj zapisać równanie $x = 3$ w postaci kierunkowej $y = ax + b$. Ze wzoru na współczynnik kierunkowy otrzymujesz ułamek $a = \frac{5 - 1}{3 - 3}$, czyli dzielenie przez zero! Postać kierunkowa $y = ax + b$ **nie istnieje** dla żadnej prostej równoległej do osi $OY$. Co gorsza, znany warunek prostopadłości $a_1 \cdot a_2 = -1$ całkowicie zawodzi przy sprawdzaniu, czy prosta pozioma $y = 2$ (o współczynniku kierunkowym $a_1 = 0$) jest prostopadła do prostej pionowej $x = 3$ (która nie ma żadnego współczynnika kierunkowego $a_2$).
+Spróbuj zapisać $x = 3$ w postaci kierunkowej. Wzór na współczynnik kierunkowy daje $a = \frac{5 - 1}{3 - 3}$, czyli dzielenie przez zero – postać kierunkowa **nie istnieje** dla żadnej prostej pionowej. Co gorsza, znany warunek prostopadłości $a_1 \cdot a_2 = -1$ zawodzi dla prostej poziomej $y = 2$ ($a_1 = 0$) i pionowej $x = 3$ (brak $a_2$).
 
 Spójrz teraz, co się dzieje, gdy przeniesiesz wszystkie wyrazy na lewą stronę i dopuścisz współczynnik $0$ przy jednej ze zmiennych:
 
@@ -23,7 +23,7 @@ Spójrz teraz, co się dzieje, gdy przeniesiesz wszystkie wyrazy na lewą stron�
 - prosta pozioma $y = 2$ przyjmuje postać $0 \cdot x + 1 \cdot y - 2 = 0$;
 - prosta ukośna $y = 2x + 1$ przyjmuje postać $2x - y + 1 = 0$.
 
-Wszystkie trzy przypadki – bez najmniejszego wyjątku – mieszczą się w jednym uniwersalnym schemacie $Ax + By + C = 0$. Co więcej, ta właśnie symetryczna postać pozwoli Ci wyprowadzić natychmiastowy wzór na odległość dowolnego punktu od dowolnej prostej.
+Wszystkie trzy przypadki mieszczą się w jednym uniwersalnym zapisie $Ax + By + C = 0$, zwanym **postacią ogólną prostej**. Ta symetryczna forma odblokowuje natychmiastowy wzór na odległość punktu od prostej – używany w nawigacji GPS, sprawdzaniu kolizji i analizie okręgów.
 
 ```recap
 title: Zanim zaczniesz – przypomnij sobie narzędzia geometrii analitycznej z podstawy
@@ -49,8 +49,8 @@ tabs:
 
 Aby równanie $Ax + By + C = 0$ opisywało prostą na płaszczyźnie kartezjańskiej, **nie mogą jednocześnie wyzerować się oba współczynniki $A$ i $B$**. Dlaczego? Sprawdź oba przypadki, gdy $A = 0$ oraz $B = 0$:
 
-- jeśli dodatkowo $C \neq 0$ (na przykład $C = 5$), równanie przyjmuje postać $0 \cdot x + 0 \cdot y + 5 = 0$, czyli sprzeczność $5 = 0$, której nie spełnia żaden punkt płaszczyzny (zbiór pusty);
-- jeśli dodatkowo $C = 0$, równanie przyjmuje postać $0 \cdot x + 0 \cdot y + 0 = 0$, czyli tożsamość $0 = 0$, którą spełnia **każdy** punkt płaszczyzny (cała płaszczyzna, a nie jedna prosta).
+- jeśli dodatkowo $C \neq 0$ (np. $C = 5$), dostajemy $0 \cdot x + 0 \cdot y + 5 = 0$, czyli **sprzeczność** $5 = 0$. Nie spełnia jej żaden punkt płaszczyzny (zbiór pusty).
+- jeśli dodatkowo $C = 0$, dostajemy $0 \cdot x + 0 \cdot y + 0 = 0$, czyli **tożsamość** $0 = 0$. Spełnia ją każdy punkt – to cała płaszczyzna, a nie jedna prosta.
 
 Warunek „co najmniej jedna z liczb rzeczywistych $A$ i $B$ jest różna od zera” zapisujemy zwięźle jako $A^2 + B^2 > 0$ (ponieważ suma dwóch kwadratów liczb rzeczywistych jest zerem wyłącznie wtedy, gdy obie liczby są zerami).
 
@@ -80,11 +80,13 @@ Poniższa tabela porządkuje wszystkie szczególne przypadki równania ogólnego
 
 ## Wzajemne położenie dwóch prostych, równoległość i prostopadłość
 
-Zanim zapiszemy ogólne wzory, przetestuj trzy proste na konkretnych liczbach. Weź prostą $k_1: 3x - 4y + 5 = 0$ (po przekształceniu do postaci kierunkowej daje $y = \frac{3}{4}x + \frac{5}{4}$, więc jej współczynnik kierunkowy wynosi $\frac{3}{4}$):
+Dwie proste na płaszczyźnie mogą mieć jedno z trzech położeń. Mogą **przecinać się** w jednym punkcie (a w szczególnym przypadku być **prostopadłe**, czyli tworzyć kąt $90^\circ$). Mogą też być **równoległe i rozłączne** (ten sam kierunek, brak punktów wspólnych) albo **pokrywać się** (ta sama prosta zapisana innym równaniem).
 
-1. Prosta równoległa $k_2: 6x - 8y - 1 = 0$ ma współczynnik kierunkowy $\frac{6}{8}$ (po skróceniu $\frac{3}{4}$). Zauważ, że dla współczynników $A_1 = 3$ i $B_1 = -4$ oraz $A_2 = 6$ i $B_2 = -8$ wyrażenie $A_1 B_2 - A_2 B_1$ przyjmuje wartość $3 \cdot (-8) - 6 \cdot (-4)$, co po obliczeniu $-24 + 24$ daje dokładnie $0$.
-2. Prosta prostopadła $k_3: 4x + 3y - 2 = 0$ ma współczynnik kierunkowy $-\frac{4}{3}$ (iloczyn $\frac{3}{4} \cdot \left(-\frac{4}{3}\right)$ daje $-1$). Zauważ, że dla współczynników $A_1 = 3$ i $B_1 = -4$ oraz $A_2 = 4$ i $B_2 = 3$ wyrażenie $A_1 A_2 + B_1 B_2$ przyjmuje wartość $3 \cdot 4 + (-4) \cdot 3$, co po obliczeniu $12 - 12$ daje dokładnie $0$.
-3. Sprawdź teraz prostą pionową $x - 3 = 0$ ($A_1 = 1$ oraz $B_1 = 0$) i prostą poziomą $y - 2 = 0$ ($A_2 = 0$ oraz $B_2 = 1$). Wyrażenie $A_1 A_2 + B_1 B_2$ przyjmuje wartość $1 \cdot 0 + 0 \cdot 1$, czyli dokładnie $0$! Nowy warunek działa bezbłędnie również dla prostych pionowych i poziomych.
+Zanim zapiszemy ogólne wzory, przetestuj trzy proste na liczbach. Weź prostą $k_1: 3x - 4y + 5 = 0$ (w postaci kierunkowej $y = \frac{3}{4}x + \frac{5}{4}$, czyli $a_1 = \frac{3}{4}$):
+
+1. Prosta równoległa $k_2: 6x - 8y - 1 = 0$ ma współczynnik $a_2 = \frac{6}{8} = \frac{3}{4}$. Dla $A_1 = 3, B_1 = -4$ oraz $A_2 = 6, B_2 = -8$ wyrażenie $A_1 B_2 - A_2 B_1$ daje $3 \cdot (-8) - 6 \cdot (-4) = -24 + 24 = 0$.
+2. Prosta prostopadła $k_3: 4x + 3y - 2 = 0$ ma współczynnik $a_3 = -\frac{4}{3}$ (bo $\frac{3}{4} \cdot \left(-\frac{4}{3}\right) = -1$). Dla tych współczynników suma $A_1 A_2 + B_1 B_2$ daje $3 \cdot 4 + (-4) \cdot 3 = 12 - 12 = 0$.
+3. Sprawdź prostą pionową $x - 3 = 0$ ($A_1 = 1, B_1 = 0$) i poziomą $y - 2 = 0$ ($A_2 = 0, B_2 = 1$). Suma $A_1 A_2 + B_1 B_2$ wynosi $1 \cdot 0 + 0 \cdot 1 = 0$ – warunek działa także bez postaci kierunkowej!
 
 Wyprowadźmy oba warunki w pełnej ogólności.
 
@@ -231,58 +233,11 @@ pairs:
 
 ## Odległość punktu od prostej – skąd bierze się słynny wzór?
 
-Odległością punktu $P = (x_0;\; y_0)$ od prostej $k$ nazywamy długość **najkrótszego** odcinka łączącego punkt $P$ z prostą $k$, czyli długość odcinka $PP'$ prostopadłego do prostej $k$ (gdzie $P'$ jest rzutem prostokątnym punktu $P$ na prostą $k$).
+**Odległością punktu $P = (x_0;\; y_0)$ od prostej $k$** nazywamy długość najkrótszego odcinka łączącego punkt $P$ z tą prostą. Ten najkrótszy odcinek $PP'$ pada na prostą $k$ pod kątem prostym, a punkt $P'$ nazywamy **rzutem prostokątnym** punktu $P$ na prostą $k$.
 
-```scene
-model: matematyka/prosta-i-okrag-stycznosc
-title: 'Odległość punktu od prostej'
-caption: 'Odcinek PP′ jest prostopadły do k. Przełącznik „Trójkąt PMN” pokazuje trójkąt z wyprowadzenia: PM poziomo, PN pionowo do prostej k. Punkt P przeciągasz po kratkach.'
-height: 480
-params: { tryb: punkt, xmin: -5, xmax: 7, ymin: -5, ymax: 6 }
-controls:
-  - { id: px, label: 'P: pierwsza współrzędna', type: slider, min: -5, max: 7, step: 1, value: 2 }
-  - { id: py, label: 'P: druga współrzędna', type: slider, min: -5, max: 6, step: 1, value: -1 }
-  - { id: trojkat, label: 'Trójkąt PMN', type: toggle, value: false }
-steps:
-  - title: Najkrótsza droga do prostej
-    text: 'Z $P = (2, -1)$ do prostej $k: 3x - 4y + 7 = 0$ prowadzi wiele odcinków. Najkrótszy jest prostopadły – $PP^{\prime}$. Jego długość to odległość $d(P, k)$.'
-    focus: odleglosc
-    state: { A: 3, B: -4, C: 7, px: 2, py: -1, trojkat: false }
-  - title: Trójkąt z kratki
-    text: 'Z $P$ idziemy poziomo do $k$ (punkt $M$) i pionowo do $k$ (punkt $N$). Obie przyprostokątne mają w liczniku tę samą liczbę $L = \lvert 3 \cdot 2 - 4 \cdot (-1) + 7 \rvert = 17$: $\lvert PM \rvert = \frac{17}{3}$, $\lvert PN \rvert = \frac{17}{4}$.'
-    focus: trojkat
-    state: { A: 3, B: -4, C: 7, px: 2, py: -1, trojkat: true }
-  - title: Pole liczone dwa razy
-    text: '$\lvert PM \rvert \cdot \lvert PN \rvert = \lvert MN \rvert \cdot d$, a $\lvert MN \rvert = \frac{85}{12}$. Stąd $d = \frac{17}{5}$ – dokładnie $\frac{L}{\sqrt{A^2 + B^2}} = \frac{17}{\sqrt{25}}$.'
-    state: { A: 3, B: -4, C: 7, px: 2, py: -1, trojkat: true }
-  - title: Punkt na prostej
-    text: 'Dla $P = (-1, 1)$ licznik daje $\lvert -3 - 4 + 7 \rvert = 0$, więc $d = 0$ – punkt leży na prostej $k$.'
-    state: { A: 3, B: -4, C: 7, px: -1, py: 1, trojkat: false }
-  - title: Prosta pionowa
-    text: 'Dla $k: x - 3 = 0$ ($A = 1$, $B = 0$) i $P = (-1, 2)$ wzór daje $\frac{\lvert -1 - 3 \rvert}{\sqrt{1}} = 4$ – zwykłą odległość w poziomie. Punktu $N$ tu nie ma, bo pionowa droga z $P$ nigdy nie trafi w $k$.'
-    state: { A: 1, B: 0, C: -3, px: -1, py: 2, trojkat: true }
-  - title: Twoja kolej
-    text: 'Wróć do $k: 3x - 4y + 7 = 0$ i przeciągaj $P$. Policz w pamięci $d$ dla $P = (5, -2)$, zanim go tam postawisz.'
-    state: { A: 3, B: -4, C: 7, px: 2, py: -1, trojkat: false }
-parts:
-  - id: prosta
-    name: Prosta k
-    text: 'Zapisana w postaci ogólnej $Ax + By + C = 0$ – tylko wtedy wolno użyć wzoru na odległość.'
-  - id: punkt
-    name: Punkt P
-    text: 'Przeciągnij go po kratkach – $d$ liczy się na nowo.'
-  - id: odleglosc
-    name: Odległość d(P, k)
-    text: 'Długość odcinka $PP^{\prime}$ prostopadłego do $k$: $\frac{\lvert A x_0 + B y_0 + C \rvert}{\sqrt{A^2 + B^2}}$.'
-  - id: rzut
-    name: Rzut P′
-    text: 'Punkt prostej $k$ najbliższy $P$ – stopa prostopadłej.'
-  - id: trojkat
-    name: Trójkąt PMN
-    text: 'Przyprostokątne $\frac{L}{\lvert A \rvert}$ i $\frac{L}{\lvert B \rvert}$, przeciwprostokątna $MN$ leży na $k$, a $d$ to wysokość na $MN$.'
-```
+Bez osobnego wzoru wyznaczenie tej odległości wymagałoby trzech żmudnych etapów. Trzeba by napisać równanie prostej prostopadłej przez $P$, rozwiązać układ równań dla punktu $P'$ i na końcu policzyć długość $\lvert PP' \rvert$.
 
-Bez osobnego wzoru wyznaczenie odległości punktu $P$ od prostej $k$ wymagałoby trzech żmudnych etapów: wyznaczenia równania prostej prostopadłej przechodzącej przez $P$, rozwiązania układu dwóch równań w celu znalezienia punktu $P'$, a wreszcie obliczenia długości odcinka $\lvert PP' \rvert$. Zobacz, jak elegancko możemy skrócić te trzy etapy do jednego wzoru, wykorzystując zwykły trójkąt prostokątny o przyprostokątnych równoległych do osi układu współrzędnych!
+Można to jednak skrócić do jednego wzoru. Z punktu $P$ prowadzimy odcinek poziomy do prostej $k$ (do punktu $M$) oraz odcinek pionowy (do punktu $N$). Powstaje trójkąt prostokątny $\triangle PMN$, którego wysokością na przeciwprostokątną $MN$ jest szukana odległość $d = d(P, k)$.
 
 ```derivation
 title: Wzór na odległość punktu od prostej (metoda pola trójkąta)
@@ -351,6 +306,57 @@ text: |
   $$
   d(k_1, k_2) = \frac{\lvert C_2 - C_1 \rvert}{\sqrt{A^2 + B^2}}
   $$
+```
+
+Przetestuj teraz ten wzór i trójkąt $PMN$ w interaktywnej scenie – także dla punktu leżącego na prostej oraz dla prostej pionowej.
+
+```scene
+model: matematyka/prosta-i-okrag-stycznosc
+title: 'Odległość punktu od prostej'
+caption: 'Odcinek PP′ jest prostopadły do k. Przełącznik „Trójkąt PMN” pokazuje trójkąt z wyprowadzenia: PM poziomo, PN pionowo do prostej k. Punkt P przeciągasz po kratkach.'
+height: 480
+params: { tryb: punkt, xmin: -5, xmax: 7, ymin: -5, ymax: 6 }
+controls:
+  - { id: px, label: 'P: pierwsza współrzędna', type: slider, min: -5, max: 7, step: 1, value: 2 }
+  - { id: py, label: 'P: druga współrzędna', type: slider, min: -5, max: 6, step: 1, value: -1 }
+  - { id: trojkat, label: 'Trójkąt PMN', type: toggle, value: false }
+steps:
+  - title: Najkrótsza droga do prostej
+    text: 'Z $P = (2, -1)$ do prostej $k: 3x - 4y + 7 = 0$ prowadzi wiele odcinków. Najkrótszy jest prostopadły – $PP^{\prime}$. Jego długość to odległość $d(P, k)$.'
+    focus: odleglosc
+    state: { A: 3, B: -4, C: 7, px: 2, py: -1, trojkat: false }
+  - title: Trójkąt z kratki
+    text: 'Z $P$ idziemy poziomo do $k$ (punkt $M$) i pionowo do $k$ (punkt $N$). Obie przyprostokątne mają w liczniku tę samą liczbę $L = \lvert 3 \cdot 2 - 4 \cdot (-1) + 7 \rvert = 17$: $\lvert PM \rvert = \frac{17}{3}$, $\lvert PN \rvert = \frac{17}{4}$.'
+    focus: trojkat
+    state: { A: 3, B: -4, C: 7, px: 2, py: -1, trojkat: true }
+  - title: Pole liczone dwa razy
+    text: '$\lvert PM \rvert \cdot \lvert PN \rvert = \lvert MN \rvert \cdot d$, a $\lvert MN \rvert = \frac{85}{12}$. Stąd $d = \frac{17}{5}$ – dokładnie $\frac{L}{\sqrt{A^2 + B^2}} = \frac{17}{\sqrt{25}}$.'
+    state: { A: 3, B: -4, C: 7, px: 2, py: -1, trojkat: true }
+  - title: Punkt na prostej
+    text: 'Dla $P = (-1, 1)$ licznik daje $\lvert -3 - 4 + 7 \rvert = 0$, więc $d = 0$ – punkt leży na prostej $k$.'
+    state: { A: 3, B: -4, C: 7, px: -1, py: 1, trojkat: false }
+  - title: Prosta pionowa
+    text: 'Dla $k: x - 3 = 0$ ($A = 1$, $B = 0$) i $P = (-1, 2)$ wzór daje $\frac{\lvert -1 - 3 \rvert}{\sqrt{1}} = 4$ – zwykłą odległość w poziomie. Punktu $N$ tu nie ma, bo pionowa droga z $P$ nigdy nie trafi w $k$.'
+    state: { A: 1, B: 0, C: -3, px: -1, py: 2, trojkat: true }
+  - title: Twoja kolej
+    text: 'Wróć do $k: 3x - 4y + 7 = 0$ i przeciągaj $P$. Policz w pamięci $d$ dla $P = (5, -2)$, zanim go tam postawisz.'
+    state: { A: 3, B: -4, C: 7, px: 2, py: -1, trojkat: false }
+parts:
+  - id: prosta
+    name: Prosta k
+    text: 'Zapisana w postaci ogólnej $Ax + By + C = 0$ – tylko wtedy wolno użyć wzoru na odległość.'
+  - id: punkt
+    name: Punkt P
+    text: 'Przeciągnij go po kratkach – $d$ liczy się na nowo.'
+  - id: odleglosc
+    name: Odległość d(P, k)
+    text: 'Długość odcinka $PP^{\prime}$ prostopadłego do $k$: $\frac{\lvert A x_0 + B y_0 + C \rvert}{\sqrt{A^2 + B^2}}$.'
+  - id: rzut
+    name: Rzut P′
+    text: 'Punkt prostej $k$ najbliższy $P$ – stopa prostopadłej.'
+  - id: trojkat
+    name: Trójkąt PMN
+    text: 'Przyprostokątne $\frac{L}{\lvert A \rvert}$ i $\frac{L}{\lvert B \rvert}$, przeciwprostokątna $MN$ leży na $k$, a $d$ to wysokość na $MN$.'
 ```
 
 ```callout

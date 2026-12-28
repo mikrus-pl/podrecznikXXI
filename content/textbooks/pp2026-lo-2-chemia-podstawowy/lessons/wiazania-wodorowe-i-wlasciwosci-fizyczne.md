@@ -13,21 +13,70 @@ keywords: [wiązanie wodorowe, mostek wodorowy, siły van der Waalsa, siły dysp
 
 ## Zagadka trzech sąsiadów: gaz, płyn do dezynfekcji i gęsty syrop
 
-Postaw obok siebie trzy zupełnie zwyczajne substancje organiczne zbudowane z niewielkich cząsteczek:
+Gaz ziemny z kuchenki, płyn do dezynfekcji rąk, nawilżający krem z gliceryną i owocowy aromat zmywacza do paznokci dzieli ogromna różnica w stanie skupienia, gęstości i zapachu. Zobacz trzy małe związki organiczne ustawione obok siebie:
 
-- **etan** ($\text{C}_2\text{H}_6$, masa $30\text{ u}$) – w temperaturze pokojowej jest niewidzialnym **gazem**, który skrapla się dopiero przy mrozie **$-89^\circ\text{C}$**,
-- **etanol** ($\text{C}_2\text{H}_5\text{OH}$, masa $46\text{ u}$) – wystarczyło włożyć między węgiel a jeden wodór pojedynczy atom tlenu, a substancja stała się ruchliwą **cieczą** wrzącą dopiero w **$+78^\circ\text{C}$** (skok aż o $167^\circ\text{C}$!),
-- **glicerol** ($\text{HOCH}_2-\text{CH(OH)}-\text{CH}_2\text{OH}$, masa $92\text{ u}$) – ma trzy grupy $-\text{OH}$, przelewa się powoli jak gęsty, **lepki syrop** i wrze dopiero w oszałamiających **$+290^\circ\text{C}$**!
+- **etan** ($\text{C}_2\text{H}_6$, masa $30\text{ u}$) – w temperaturze pokojowej jest **gazem** i skrapla się dopiero w **$-89^\circ\text{C}$**,
+- **etanol** ($\text{C}_2\text{H}_5\text{OH}$, masa $46\text{ u}$) – ma tylko jeden atom tlenu więcej, a jest **cieczą** wrzącą w **$+78^\circ\text{C}$**,
+- **glicerol** ($\text{HOCH}_2-\text{CH(OH)}-\text{CH}_2\text{OH}$, masa $92\text{ u}$) – ma trzy grupy $-\text{OH}$, przelewa się jak **gęsty syrop** i wrze dopiero w **$+290^\circ\text{C}$**.
 
-Możesz pomyśleć: „A może etanol wrze wyżej niż etan po prostu dlatego, że jego cząsteczka jest cięższa ($46\text{ u}$ zamiast $30\text{ u}$)?”. To bardzo rozsądna hipoteza – sprawdźmy ją natychmiast na twardym teście!
+Czy decyduje tu po prostu większa masa cząsteczki? Sprawdź to na **eterze dimetylowym** ($\text{CH}_3-\text{O}-\text{CH}_3$), który ma **identyczny wzór $\text{C}_2\text{H}_6\text{O}$ i identyczną masę $46\text{ u}$** jak etanol, ale wrze już w **$-24^\circ\text{C}$** (ponad $100^\circ\text{C}$ niżej!). W tej lekcji poznasz siły działające między cząsteczkami – dzięki nim przewidzisz temperaturę wrzenia, lepkość i zapach dowolnego związku z samego wzoru.
 
-Istnieje związek o **dokładnie tym samym wzorze sumarycznym** ($\text{C}_2\text{H}_6\text{O}$) i **dokładnie tej samej masie** ($46\text{ u}$) co etanol – jego izomer zwany **eterem dimetylowym** ($\text{CH}_3-\text{O}-\text{CH}_3$). Różnica polega wyłącznie na tym, że w eterze atom tlenu siedzi w środku między dwoma węglami, więc żaden wodór nie jest połączony z tlenem. Jaka jest jego temperatura wrzenia? Zaledwie **$-24^\circ\text{C}$** – w temperaturze pokojowej to **gaz**!
-
-Ta sama masa ($46\text{ u}$), te same atomy, a różnica temperatury wrzenia wynosi ponad **$100^\circ\text{C}$** ($-24^\circ\text{C}$ kontra $+78^\circ\text{C}$)! Oznacza to, że między cząsteczkami etanolu i glicerolu działa jakaś potężna siła klejąca, której całkowicie brakuje w etanie i eterze dimetylowym. Zobaczmy, co to za klej.
+```recap
+title: Zanim zaczniesz – odśwież izomerię, grupy funkcyjne i polarność
+prompt: Jeśli potrzebujesz szybkiego przypomnienia izomerów etanolu, polarności wiązania O–H lub budowy kwasów i estrów, otwórz wybraną kartę.
+tabs:
+  - label: Fragmenty polarne i niepolarne
+    text: 'W wiązaniu $\text{O}-\text{H}$ różnica elektroujemności wynosi $1{,}24$: tlen zyskuje ładunek $\delta^-$, a wodór $\delta^+$. Wiązania $\text{C}-\text{C}$ i $\text{C}-\text{H}$ są niepolarne.'
+    link: /lekcja/pp2026-lo-2-chemia-podstawowy/fragmenty-polarne-i-niepolarne
+    linkLabel: Wróć do fragmentów polarnych i niepolarnych
+  - label: Izomeria konstytucyjna
+    text: 'Etanol ($\text{CH}_3\text{CH}_2\text{OH}$) i eter dimetylowy ($\text{CH}_3\text{O}\text{CH}_3$) mają ten sam wzór $\text{C}_2\text{H}_6\text{O}$, ale inną kolejność atomów i różnicę wrzenia ponad $100^\circ\text{C}$.'
+    link: /lekcja/pp2026-lo-2-chemia-podstawowy/izomeria-konstytucyjna
+    linkLabel: Wróć do izomerii konstytucyjnej
+  - label: Alkohole, kwasy i estry
+    text: 'Alkohole ($-\text{OH}$) i kwasy karboksylowe ($-\text{COOH}$) zawierają wiązanie $\text{O}-\text{H}$, natomiast estry ($-\text{COO}-$) nie mają wodoru przy tlenie.'
+    link: /lekcja/pp2026-lo-2-chemia-podstawowy/grupy-funkcyjne-i-klasy-zwiazkow
+    linkLabel: Wróć do grup funkcyjnych i klas związków
+```
 
 ## Głębokie „dlaczego?”: jak działa wiązanie wodorowe (mostek wodorowy)?
 
-Najpierw pamiętaj o fundamentalnej zasadzie fizyki zmian stanu skupienia: **gdy ciecz paruje lub wrze, NIE rozrywamy wiązań kowalencyjnych wewnątrz cząsteczek!** Para nad wrzącym etanolem to wciąż całe cząsteczki $\text{C}_2\text{H}_5\text{OH}$, a nie chmura osobnych atomów węgla, wodoru i tlenu. Aby ciecz zamieniła się w gaz, musimy dostarczyć tyle energii cieplnej, by pokonać **oddziaływania międzycząsteczkowe** – czyli oderwać całe sąsiednie cząsteczki jedną od drugiej.
+Najpierw zapamiętaj kluczową zasadę zmian stanu skupienia: **podczas parowania i wrzenia NIE rozrywamy wiązań kowalencyjnych wewnątrz cząsteczek**. Para nad wrzącym etanolem składa się nadal z całych cząsteczek $\text{C}_2\text{H}_5\text{OH}$. Ciepło służy wyłącznie do pokonania **oddziaływań międzycząsteczkowych** – sił przyciągających całe *sąsiednie* cząsteczki do siebie.
+
+W alkoholach i kwasach karboksylowych występuje wiązanie $\text{O}-\text{H}$. Tlen ($E_{\text{O}} = 3{,}44$) tak mocno ściąga elektron jedynego elektronu wodoru ($E_{\text{H}} = 2{,}20$), że małe dodatnie jądro wodoru (pojedynczy **proton**) zostaje odsłonięte i niesie silny ładunek $\delta^+$. Ten biegun $\delta^+$ mocno przyciąga **wolną parę elektronową** (nieużytą w wiązaniu parę elektronów) na ujemnym tlenie ($\delta^-$) *sąsiedniej* cząsteczki.
+
+Tak powstaje **wiązanie wodorowe** (zwane też **mostkiem wodorowym**). Zapisujemy je linią kropkowaną (`...`), aby nie pomylić go z wiązaniem kowalencyjnym (`-`) wewnątrz cząsteczki:
+
+```text
+  WIAZANIE WODOROWE W ETANOLU               ETER DIMETYLOWY (brak grupy -OH!)
+
+                (delta+)    (delta-)
+  CH3 - CH2 - O - H ........ :O - H              H3C - O - CH3
+           (delta-)           |
+                             CH2 - CH3      Brak wodoru przy tlenie ->
+                                            brak wiazan wodorowych miedzy
+  (1 "rzep" -OH na czasteczke ->            czasteczkami eteru!
+   wrze w +78 st. C, CIECZ)                 Wrze juz w -24 st. C (GAZ)!
+
+
+  PODWOJNY MOSTEK W KWASIE OCTOWYM (dimer z 2 wiazaniami wodorowymi!)
+
+                O ..... H - O
+              //              \
+     CH3 - C                    C - CH3
+              \              //
+                O - H ..... O
+```
+
+```callout
+kind: definicja
+title: Wiązanie wodorowe (mostek wodorowy)
+text: '**Wiązanie wodorowe** to silne oddziaływanie elektrostatyczne między wodorem ($\delta^+$) połączonym z bardzo elektroujemnym atomem (zwykle $\text{O}$ lub $\text{N}$) a wolną parą elektronową takiego atomu ($\delta^-$) z **sąsiedniej** cząsteczki – **nie jest** ono wiązaniem kowalencyjnym wewnątrz jednej cząsteczki. Jest kilkanaście razy słabsze od wiązania kowalencyjnego, ale ok. **$10$ razy silniejsze** od oddziaływań między cząsteczkami niepolarnymi.'
+```
+
+Dwie cząsteczki kwasu karboksylowego potrafią ustawić się naprzeciw siebie i spiąć aż dwoma mostkami wodorowymi naraz – taką trwałą parę nazywamy **dimerem**. Z kolei alkohole mające dwie lub więcej grup $-\text{OH}$ (tzw. **alkohole wielowodorotlenowe**, jak glikol czy glicerol) tworzą gęstą sieć mostków w wielu kierunkach.
+
+Prześledź teraz te różnice na żywo – porównaj etan, eter dimetylowy, etanol, ester, kwas octowy i glicerol w różnych temperaturach:
 
 ```scene
 model: chemia/wiazania-wodorowe-i-wrzenie
@@ -84,46 +133,13 @@ parts:
     text: 'Masa cząsteczkowa policzona z atomów, liczba wiązań $\text{O}-\text{H}$ w jednej cząsteczce i liczba mostków wodorowych widocznych na rysunku.'
 ```
 
-W alkoholach i kwasach karboksylowych występuje wiązanie $\text{O}-\text{H}$. Ponieważ tlen ma bardzo wysoką elektroujemność ($3{,}44$), a wodór niską ($2{,}20$), chmura elektronowa w wiązaniu $\text{O}-\text{H}$ jest drastycznie przesunięta na stronę tlenu ($\Delta E = 1{,}24$). Co z tego wynika dla atomu wodoru?
+Teraz zagadki glicerolu i kwasów karboksylowych stają się jasne:
 
-Atom wodoru ma w ogóle tylko jeden elektron – gdy tlen zabiera go niemal w całości ku sobie, maleńkie dodatnie jądro wodoru (pojedynczy proton!) zostaje mocno „odsłonięte” i niesie silny ładunek dodatni $\delta^+$. Ten skoncentrowany biegun $\delta^+$ z ogromną siłą przyciąga elektrostatycznie **wolną parę elektronową** na ujemnym atomie tlenu ($\delta^-$) z *sąsiedniej* cząsteczki!
+- **Etanol** ma **jedną** grupę $-\text{OH}$ ($T_{\text{wrz}} = +78^\circ\text{C}$).
+- **Etano-1,2-diol (glikol)** ma **dwie** grupy $-\text{OH}$ ($T_{\text{wrz}} = +197^\circ\text{C}$).
+- **Glicerol** ($\text{C}_3\text{H}_5(\text{OH})_3$) ma aż **trzy** grupy $-\text{OH}$ i tworzy trójwymiarową sieć mostków ($T_{\text{wrz}} = +290^\circ\text{C}$).
 
-Tak właśnie powstaje **wiązanie wodorowe** (zwane też **mostkiem wodorowym**). Zaznaczamy je linią kropkowaną (`...`), żeby odróżnić je od wiązania kowalencyjnego (`-`) wewnątrz cząsteczki:
-
-```text
-  WIAZANIE WODOROWE W ETANOLU               ETER DIMETYLOWY (brak grupy -OH!)
-
-                (delta+)    (delta-)
-  CH3 - CH2 - O - H ........ :O - H              H3C - O - CH3
-           (delta-)           |
-                             CH2 - CH3      Brak wodoru przy tlenie ->
-                                            brak wiazan wodorowych miedzy
-  (1 "rzep" -OH na czasteczke ->            czasteczkami eteru!
-   wrze w +78 st. C, CIECZ)                 Wrze juz w -24 st. C (GAZ)!
-
-
-  PODWOJNY MOSTEK W KWASIE OCTOWYM (dimer z 2 wiazaniami wodorowymi!)
-
-                O ..... H - O
-              //              \
-     CH3 - C                    C - CH3
-              \              //
-                O - H ..... O
-```
-
-```callout
-kind: definicja
-title: Wiązanie wodorowe (mostek wodorowy)
-text: '**Wiązanie wodorowe** to silne oddziaływanie elektrostatyczne między atomem wodoru ($\delta^+$) połączonym kowalencyjnie z bardzo elektroujemnym atomem (w związkach organicznych najczęściej z tlenem $\text{O}$ lub azotem $\text{N}$) a wolną parą elektronową takiego elektroujemnego atomu ($\delta^-$) z sąsiedniej cząsteczki. Wiązanie wodorowe jest kilkanaście razy słabsze od wiązania kowalencyjnego, ale ok. **$10$ razy silniejsze** od zwykłych oddziaływań między niepolarnymi cząsteczkami.'
-```
-
-Teraz zagadka glicerolu i kwasów karboksylowych staje się całkowicie przejrzysta!
-
-- **Etanol** ma **jedną** grupę $-\text{OH}$ – jego cząsteczki sczepiają się jak łańcuszek połączony pojedynczymi rzepami ($T_{\text{wrz}} = +78^\circ\text{C}$).
-- **Etano-1,2-diol (glikol)** ma **dwie** grupy $-\text{OH}$ – każda cząsteczka chwyta sąsiadki w dwóch miejscach ($T_{\text{wrz}} = +197^\circ\text{C}$).
-- **Glicerol** ($\text{C}_3\text{H}_5(\text{OH})_3$) ma aż **trzy** grupy $-\text{OH}$ – tworzy gęstą, trójwymiarową sieć mostków wodorowych! Oderwanie cząsteczki glicerolu z takiej sieci wymaga ogromnej energii cieplnej ($T_{\text{wrz}} = +290^\circ\text{C}$).
-
-A co z **estrami** i **kwasami karboksylowymi**? W grupie karboksylowej ($-\text{COOH}$) cząsteczka ma jednocześnie idealnego „dawcę” wodoru ($-\text{OH}$) oraz drugi tlen karbonylowy ($=\text{O}$) z wolnymi parami elektronowymi. Dzięki temu dwie cząsteczki kwasu octowego ustawiają się naprzeciw siebie i spinają jak dwa magnesy aż **podwójnym mostkiem wodorowym**, tworząc trwałą parę zwaną **dimerem** (część takich par utrzymuje się nawet tuż po przejściu w parę!). Zobacz niesamowity pojedynek trzech substancji o **dokładnie takiej samej masie cząsteczkowej $60\text{ u}$**:
+Porównaj teraz trzy związki o **dokładnie takiej samej masie cząsteczkowej $60\text{ u}$**:
 
 | Związek | Klasa | Wzór półstrukturalny | Masa | Wiązania wodorowe między własnymi cząsteczkami? | $T_{\text{wrz}}$ |
 | :--- | :--- | :--- | :---: | :--- | :---: |
@@ -139,17 +155,15 @@ $$
 
 ## Drugie „dlaczego?”: co trzyma razem niepolarny heksan i stałą parafinę?
 
-Mamy jeszcze jedną fascynującą zagadkę. Skoro **alkany** są całkowicie niepolarne i nie tworzą żadnych wiązań wodorowych, to dlaczego w temperaturze pokojowej:
+W **szeregu homologicznym alkanów** (ciągu związków tej samej klasy, gdzie każda kolejna cząsteczka jest dłuższa o jedną grupę $-\text{CH}_2-$) wszystkie cząsteczki są całkowicie niepolarne i nie tworzą wiązań wodorowych. Dlaczego mimo to w temperaturze pokojowej:
 
 - **metan** ($\text{CH}_4$, $16\text{ u}$) i **etan** ($\text{C}_2\text{H}_6$, $30\text{ u}$) są **gazami**,
 - **heksan** ($\text{C}_6\text{H}_{14}$, $86\text{ u}$) jest **cieczą** ($T_{\text{wrz}} = +69^\circ\text{C}$),
 - a **parafina** (mieszanina długich alkanów ok. $\text{C}_{20}-\text{C}_{30}$) jest **ciałem stałym**, z którego odlewamy świeczki?
 
-Skąd bierze się przyciąganie między całkowicie niepolarnymi cząsteczkami?
+Odpowiedź tkwi w ruchu chmury elektronowej. Elektrony nie stoją w miejscu – w konkretnym ułamku sekundy po jednej stronie cząsteczki może znaleźć się ich minimalnie więcej niż po drugiej.
 
-Odpowiedź tkwi w naturze chmury elektronowej. Elektrony w cząsteczce nie stoją nieruchomo – są w nieustannym ruchu. Wyobraź sobie wodę w wannie, która lekko faluje: chociaż średnio po obu stronach jest jej dokładnie tyle samo, w konkretnym ułamku sekundy po lewej stronie może się przypadkiem zebrać odrobina więcej elektronów niż po prawej!
-
-Na ten ułamek sekundy niepolarna cząsteczka staje się **chwilowym dipolem** ($\delta^-$ po jednej stronie, $\delta^+$ po drugiej). Ten chwilowy nadmiar ładunku natychmiast odpycha elektrony w sąsiedniej cząsteczce, wywołując w niej **dipol indukowany** – i przez ułamek sekundy obie cząsteczki się przyciągają! Po chwili chmura przesuwa się w inną stronę, ale znów synchronizuje się z sąsiadką. Te słabe, wszechobecne przyciągania nazywamy **siłami dyspersyjnymi** (głównym rodzajem **sił van der Waalsa**).
+Na ten ułamek sekundy niepolarna cząsteczka staje się **chwilowym dipolem** ($\delta^-$ z jednej strony, $\delta^+$ z drugiej). Odpycha on elektrony sąsiedniej cząsteczki, wywołując w niej **dipol indukowany** (wymuszony przez sąsiada) – i obie cząsteczki przyciągają się. Te słabe, ale wszechobecne przyciągania nazywamy **siłami dyspersyjnymi** – to główny rodzaj **sił van der Waalsa**.
 
 ```steps
 title: Dlaczego metan to gaz, heksan to ciecz, a parafina to ciało stałe?
@@ -235,10 +249,10 @@ Te same dwa mechanizmy – **wiązania wodorowe** i **siły van der Waalsa** –
 
 ### Dlaczego czujemy zapach benzyny i owocowych estrów, ale nie czujemy wosku?
 
-Aby Twój nos wyczuł zapach jakiejkolwiek substancji, jej pojedyncze cząsteczki muszą **oderwać się od cieczy lub ciała stałego (wyparować)**, unieść się w powietrzu i dotrzeć do receptorów węchowych w jamie nosowej. Łatwość przechodzenia substancji w parę nazywamy **lotnością** – a lotność jest tym większa, im **słabsze** są siły międzycząsteczkowe i im **niższa** temperatura wrzenia.
+Aby nos wyczuł zapach substancji, jej cząsteczki muszą **wyparować**, unieść się w powietrzu i dotrzeć do **receptorów węchowych** (wyspecjalizowanych komórek w nosie wykrywających zapachy). Łatwość przechodzenia substancji w parę nazywamy **lotnością**. Im słabsze są siły międzycząsteczkowe i im niższa temperatura wrzenia, tym większa lotność.
 
-- **Benzyna** (mieszanina lekkich alkanów ok. $\text{C}_5-\text{C}_8$) oraz **małe estry** (np. octan etylu – owocowy zapach, typowy dla zmywacza do paznokci, $T_{\text{wrz}} = 77^\circ\text{C}$, czy octan izopentylu – aromat gruszek i bananów) **nie tworzą wiązań wodorowych** między własnymi cząsteczkami i mają umiarkowane masy. Ich cząsteczki bez trudu odrywają się od powierzchni cieczy i wypełniają powietrze – stąd natychmiastowy, intensywny zapach!
-- **Stały wosk parafinowy** ($\text{C}_{20}-\text{C}_{30}$) albo **kwas stearynowy** ($\text{C}_{18}$) mają tak wielkie siły van der Waalsa, że w temperaturze pokojowej niemal żadna cząsteczka nie ma energii, by oderwać się w powietrze. Skoro cząsteczki nie dolatują do receptorów w nosie, stały wosk jest **praktycznie bezwonny** (dopiero po roztopieniu świeczki wysoka temperatura wyrywa część cząsteczek i pojawia się lekki zapach!).
+- **Benzyna** (lekkie alkany $\text{C}_5-\text{C}_8$) oraz **małe estry** (np. octan etylu ze zmywacza do paznokci, $T_{\text{wrz}} = 77^\circ\text{C}$, czy octan izopentylu o aromacie bananów) nie tworzą między sobą wiązań wodorowych. Łatwo parują i wypełniają powietrze intensywnym zapachem.
+- **Stały wosk parafinowy** ($\text{C}_{20}-\text{C}_{30}$) i **kwas stearynowy** ($\text{C}_{18}$) mają ogromne siły van der Waalsa. W temperaturze pokojowej niemal żadna cząsteczka nie odrywa się w powietrze, więc stały wosk jest **praktycznie bezwonny** (dopiero roztopienie świeczki uwalnia lekki zapach).
 
 ```callout
 kind: ciekawostka
@@ -320,7 +334,7 @@ questions:
 ## Podsumowanie
 
 - Podczas parowania i wrzenia **nie rozrywamy wiązań kowalencyjnych** w cząsteczkach – pokonujemy wyłącznie **oddziaływania międzycząsteczkowe**.
-- **Wiązanie wodorowe (mostek wodorowy)** powstaje między silnie dodatnim wodorem ($\delta^+$) z grupy $-\text{OH}$ lub $-\text{COOH}$ a wolną parą elektronową ujemnego tlenu ($\delta^-$) z sąsiedniej cząsteczki. Wyjaśnia gigantyczny skok temperatury wrzenia z etanu ($-89^\circ\text{C}$) i eteru dimetylowego ($-24^\circ\text{C}$) do etanolu ($+78^\circ\text{C}$), kwasu octowego ($+118^\circ\text{C}$, dimery) i glicerolu ($+290^\circ\text{C}$, trzy grupy $-\text{OH}$).
+- **Wiązanie wodorowe (mostek wodorowy)** łączy dodatni wodór ($\delta^+$) z grupy $-\text{OH}$ lub $-\text{COOH}$ z wolną parą elektronową tlenu ($\delta^-$) sąsiedniej cząsteczki. Wyjaśnia skok temperatury wrzenia z etanu ($-89^\circ\text{C}$) i eteru ($-24^\circ\text{C}$) do etanolu ($+78^\circ\text{C}$), kwasu octowego ($+118^\circ\text{C}$, dimery) i glicerolu ($+290^\circ\text{C}$).
 - W niepolarnych węglowodorach działają **siły dyspersyjne (van der Waalsa)** wywołane przez chwilowe i indukowane dipole falujących chmur elektronowych. Rosną wraz z długością łańcucha i powierzchnią styku – dlatego metan to gaz, heksan to ciecz, a parafina to ciało stałe.
 - **Lepkość** rośnie, gdy cząsteczki mocno „zahaczają się” wieloma wiązaniami wodorowymi (glicerol) albo długimi łańcuchami (oleje).
 - **Zapach** wymaga **lotności**: łatwo parujące małe estry i składniki benzyny pachną intensywnie, natomiast ciężki wosk parafinowy czy kwas stearynowy niemal nie parują w temperaturze pokojowej i są bezwonne.

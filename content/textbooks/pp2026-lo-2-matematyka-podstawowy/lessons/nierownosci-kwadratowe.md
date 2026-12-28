@@ -11,7 +11,35 @@ goals:
 keywords: [nierówność kwadratowa, wykres paraboli, wyróżnik delta, znak funkcji kwadratowej, przedziały liczbowe, zbiór pusty, przypadki szczególne]
 ---
 
-## Pułapka, w którą wpada prawie każdy na początku
+## Kiedy nierówność kwadratowa pojawia się w praktyce?
+
+Gdy rzucasz piłkę w górę, jej wysokość nad ziemią opisuje funkcja kwadratowa. Pytanie „w jakim przedziale czasu piłka znajduje się wyżej niż $5\text{ m}$?” prowadzi właśnie do **nierówności kwadratowej**. Dokładnie takie samo narzędzie pozwala wyznaczyć bezpieczny zakres prędkości przy danej drodze hamowania albo przedział cen biletów, przy którym organizator koncertu osiąga zysk zamiast straty.
+
+**Nierówność kwadratowa** to nierówność, którą po przeniesieniu wszystkich wyrazów na jedną stronę można zapisać jako $ax^2 + bx + c > 0$, $\ge 0$, $< 0$ albo $\le 0$, gdzie $a \neq 0$. Opanowanie jednej prostej metody graficznej pozwoli Ci rozwiązać każdą taką nierówność bez zgadywania i bez gubienia części rozwiązań.
+
+```recap
+title: Zanim zaczniesz – szybkie przypomnienie
+prompt: Rozwiązywanie nierówności kwadratowych łączy szkic paraboli, miejsca zerowe oraz zapis przedziałów liczbowych. Jeśli chcesz odświeżyć te podstawy, otwórz wybraną zakładkę.
+tabs:
+  - label: Trzy postacie paraboli
+    text: 'Wykres funkcji $f(x) = ax^2 + bx + c$ to parabola. Jej ramiona idą w górę dla $a > 0$ oraz w dół dla $a < 0$, a wyróżnik $\Delta = b^2 - 4ac$ określa liczbę miejsc zerowych.'
+    link: /lekcja/pp2026-lo-2-matematyka-podstawowy/funkcja-kwadratowa-trzy-postacie-paraboli
+    linkLabel: Wróć do trzech postaci funkcji kwadratowej
+  - label: Równania kwadratowe i nierówności
+    text: 'Równanie $ax^2 + bx + c = 0$ rozwiązujemy za pomocą delty lub rozkładu na czynniki. Mnożenie albo dzielenie nierówności przez liczbę ujemną zawsze odwraca jej zwrot.'
+    link: /lekcja/pp2026-lo-1-matematyka-podstawowy/t-ii-5
+    linkLabel: Wróć do równań kwadratowych i nierówności (klasa I)
+  - label: Przedziały liczbowe
+    text: 'Rozwiązanie nierówności kwadratowej zapisujemy zwykle jako przedział lub sumę przedziałów ($\cup$). Nawias kwadratowy włącza kraniec do zbioru, a nawias okrągły go wyklucza.'
+    link: /lekcja/pp2026-lo-2-matematyka-podstawowy/dzialania-na-przedzialach
+    linkLabel: Wróć do działań na przedziałach
+  - label: Wartość bezwzględna
+    text: 'Wartość bezwzględna $\lvert x \rvert$ to odległość liczby $x$ od zera na osi liczbowej. Zawsze jest nieujemna, a pierwiastek z kwadratu spełnia równość $\sqrt{x^2} = \lvert x \rvert$.'
+    link: /lekcja/pp2026-lo-2-matematyka-podstawowy/wartosc-bezwzgledna-jako-odleglosc
+    linkLabel: Wróć do wartości bezwzględnej
+```
+
+### Pułapka, w którą łatwo wpaść bez wykresu
 
 Spójrz na bardzo krótką nierówność:
 
@@ -19,17 +47,17 @@ $$
 x^2 > 9
 $$
 
-Pokusa jest ogromna: „wyciągam pierwiastek z obu stron i mam $x > 3$!”. Brzmi rozsądnie? Sprawdźmy więc liczbę $x = -5$:
+Łatwo ulec pokusie: „wyciągam pierwiastek z obu stron i otrzymuję $x > 3$”. Sprawdźmy jednak liczbę $x = -5$:
 
 $$
 (-5)^2 = 25 > 9
 $$
 
-Liczba $-5$ spełnia nierówność, podobnie jak $-4$, $-10$ czy $-100$, a wszystkie te liczby tajemniczo **zniknęły** z odpowiedzi $x > 3$! Skąd wziął się ten błąd? Z faktu, że $\sqrt{x^2} = \lvert x \rvert$, a nie samo $x$ – po spierwiastkowaniu dostajesz nierówność $\lvert x \rvert > 3$, która obejmuje także liczby ujemne leżące dalej niż $3$ od zera.
+Liczba $-5$ spełnia nierówność, podobnie jak $-4$, $-10$ czy $-100$, a wszystkie te liczby zniknęły z odpowiedzi $x > 3$. Błąd wynika stąd, że $\sqrt{x^2} = \lvert x \rvert$ (**wartość bezwzględna**, czyli odległość liczby $x$ od zera), a nie samo $x$. Po spierwiastkowaniu dostajemy więc $\lvert x \rvert > 3$, czyli wszystkie liczby leżące dalej niż $3$ od zera po obu jego stronach.
 
-Podobna katastrofa zdarza się przy nierówności $x^2 - 4x < 0$, gdy ktoś podzieli obie strony przez $x$ i napisze $x - 4 < 0$, czyli $x < 4$. Nie wolno dzielić nierówności przez niewiadomą $x$, bo nie wiesz, czy $x$ jest dodatnie (znak zostaje), ujemne (znak musi się odwrócić!), czy równe zero (dzielenie zakazane!). Dla $x = -2$ dostajemy $(-2)^2 - 4 \cdot (-2)$, co daje $4 + 8 = 12$, a ta liczba wcale nie jest mniejsza od zera!
+Podobny błąd powstaje w nierówności $x^2 - 4x < 0$, gdy podzielimy obie strony przez $x$ i zapiszemy $x - 4 < 0$, czyli $x < 4$. Nie wolno dzielić nierówności przez niewiadomą $x$, ponieważ nie znamy jej znaku. Dla dodatniego $x$ **zwrot nierówności** (kierunek znaku $<$ lub $>$) zostaje bez zmian, dla ujemnego musi się odwrócić, a dla $x = 0$ dzielenie jest zakazane. Dla $x = -2$ mamy $(-2)^2 - 4 \cdot (-2) = 12$, co nie jest mniejsze od zera.
 
-Jak rozwiązywać nierówności kwadratowe tak, żeby **nigdy** nie zgubić żadnego przedziału i nie zgadywać znaków? Wystarczy spojrzeć na nie oczami geometrii.
+Aby nigdy nie zgubić żadnego przedziału i nie zgadywać znaków, wystarczy zamienić nierówność na prosty szkic paraboli.
 
 ## Głębokie dlaczego: pytanie o wysokość nad poziomem morza
 
@@ -57,12 +85,12 @@ steps:
     text: 'Przy $x^2 - 9 \ge 0$ dochodzą same miejsca zerowe: $(-\infty; -3] \cup [3; +\infty)$. Zmienia się tylko rodzaj kółek.'
     focus: miejsca-zerowe
     state: { a: 1, b: 0, c: -9, znak: ">=" }
-  - title: 'Przykład 1: brzuch pod osią'
-    text: '$2x^2 - 5x - 3 \le 0$: ramiona w górę, miejsca zerowe $-\frac{1}{2}$ i $3$. Pod osią lub na niej jest tylko odcinek między nimi: $\left[-\frac{1}{2}; 3\right]$.'
+  - title: 'Przykład 1: fragment pod osią'
+    text: '$2x^2 - 5x - 3 \le 0$: ramiona w górę, miejsca zerowe $-\frac{1}{2}$ i $3$. Pod osią lub na niej leży tylko odcinek między nimi: $\left[-\frac{1}{2}; 3\right]$.'
     focus: rozwiazanie
     state: { a: 2, b: -5, c: -3, znak: "<=" }
   - title: 'Przykład 2: ramiona w dół'
-    text: '$-x^2 + 4x - 3 > 0$: teraz nad osią wystaje „garb” między $1$ a $3$, kółka puste – $(1; 3)$.'
+    text: '$-x^2 + 4x - 3 > 0$: teraz nad osią leży łuk między $1$ a $3$, kółka puste – otrzymujemy $(1; 3)$.'
     focus: rozwiazanie
     state: { a: -1, b: 4, c: -3, znak: ">" }
   - title: 'Przykład 3: bez dzielenia przez x'
@@ -107,13 +135,13 @@ $$
 ax^2 + bx + c > 0
 $$
 
-Po lewej stronie stoi wzór funkcji kwadratowej $f(x) = ax^2 + bx + c$, której wykresem jest parabola. Wartość $f(x)$ to po prostu **wysokość** punktu na wykresie (współrzędna $y$). Liczba $0$ po prawej stronie to **poziom morza** – pozioma oś $OX$ ($y = 0$).
+Po lewej stronie stoi wzór funkcji kwadratowej $f(x) = ax^2 + bx + c$, której wykresem jest parabola. Wartość $f(x)$ to **wysokość** punktu na wykresie (współrzędna $y$), a liczba $0$ po prawej stronie odpowiada poziomej osi $OX$ ($y = 0$). **Miejsca zerowe** funkcji to argumenty $x$, dla których parabola przecina oś $OX$ lub jej dotyka.
 
-Dlatego każda nierówność kwadratowa jest w gruncie rzeczy banalnym pytaniem o mapę terenu:
-- $f(x) > 0$: dla jakich $x$ parabola wisi **ściśle NAD** osią $OX$? (Miejsca zerowe nie należą do rozwiązania – zaznaczamy je **kółkiem otwartym**.)
-- $f(x) \ge 0$: dla jakich $x$ parabola jest **NAD osią $OX$ albo na niej leży**? (Miejsca zerowe należą – **kółko zamalowane**.)
-- $f(x) < 0$: dla jakich $x$ parabola zanurza się **ściśle POD** osią $OX$? (**Kółko otwarte**.)
-- $f(x) \le 0$: dla jakich $x$ parabola jest **POD osią $OX$ albo na niej leży**? (**Kółko zamalowane**.)
+Dlatego każda nierówność kwadratowa sprowadza się do prostego pytania geometrycznego:
+- **Nierówność ostra** $f(x) > 0$: dla jakich $x$ parabola leży **ściśle nad** osią $OX$? Miejsca zerowe nie należą do rozwiązania, więc zaznaczamy je **kółkiem otwartym**.
+- **Nierówność nieostra** $f(x) \ge 0$: dla jakich $x$ parabola leży **nad osią $OX$ albo na niej**? Miejsca zerowe należą do rozwiązania (**kółko zamalowane**).
+- **Nierówność ostra** $f(x) < 0$: dla jakich $x$ parabola leży **ściśle pod** osią $OX$? (**Kółko otwarte**.)
+- **Nierówność nieostra** $f(x) \le 0$: dla jakich $x$ parabola leży **pod osią $OX$ albo na niej**? (**Kółko zamalowane**.)
 
 Wróćmy z tą wiedzą do naszej zagadki $x^2 > 9$. Przenosimy $9$ na lewą stronę: $x^2 - 9 > 0$. Parabola $y = x^2 - 9$ ma ramiona w górę ($a = 1 > 0$) i przecina oś $OX$ w punktach $-3$ i $3$. Gdzie wisi nad osią $OX$? Na **dwóch** skrajnych skrzydłach: na lewo od $-3$ oraz na prawo od $3$! Od razu widać pełne rozwiązanie: $x \in (-\infty; -3) \cup (3; +\infty)$. Zero zgadywania!
 
@@ -179,17 +207,17 @@ title: 'Największy mit: „delta ujemna = brak rozwiązań”'
 text: 'To prawda dla **równania** kwadratowego ($ax^2 + bx + c = 0$ przy $\Delta < 0$ nie ma rozwiązań), ale **FAŁSZ** dla nierówności! Gdy $\Delta < 0$, parabola nie przecina osi $OX$, więc w całości leży albo nad nią, albo pod nią. Rozwiązaniem nierówności jest wtedy albo **zbiór pusty $\emptyset$**, albo **cały zbiór liczb rzeczywistych $\mathbb{R}$**! Dlatego rysunek jest obowiązkowy nawet przy ujemnej delcie.'
 ```
 
-1. **$(x - 3)^2 > 0$** – parabola z ramionami w górę dotyka osi $OX$ w $x_0 = 3$ (kółko otwarte). Czy dla $x = 3$ zachodzi $(3 - 3)^2 > 0$? Nie, bo $0 > 0$ to fałsz! Wszystkie pozostałe liczby pasują:
+1. **$(x - 3)^2 > 0$** – parabola z ramionami w górę dotyka osi $OX$ w jednym punkcie $x_0 = 3$ (to **punkt styczności**, w którym wykres spotyka oś bez jej przecinania). Ponieważ znak jest ostry, dla $x = 3$ mamy fałsz ($0 > 0$). Wszystkie pozostałe liczby spełniają nierówność:
    $$
    x \in \mathbb{R} \setminus \{3\} \quad \text{(czyli } x \in (-\infty; 3) \cup (3; +\infty)\text{)}
    $$
-   Dopiero dla nieostrej nierówności $(x - 3)^2 \ge 0$ punkt $3$ też pasuje i wtedy $x \in \mathbb{R}$.
+   Dopiero dla nieostrej nierówności $(x - 3)^2 \ge 0$ liczba $3$ również pasuje i otrzymujemy cały zbiór liczb rzeczywistych $x \in \mathbb{R}$.
 
-2. **$(x - 3)^2 \le 0$** – kwadrat nigdy nie jest ujemny (parabola nigdzie nie wchodzi pod oś $OX$), ale nierówność pozwala na **równość z zerem**! Jedynym miejscem, gdzie parabola dotyka osi, jest $x = 3$:
+2. **$(x - 3)^2 \le 0$** – kwadrat nigdy nie jest ujemny (parabola nigdzie nie schodzi pod oś $OX$), ale znak $\le$ dopuszcza **równość z zerem**. Jedynym punktem na osi jest $x = 3$, więc rozwiązaniem jest **zbiór jednoelementowy** (zbiór zawierający dokładnie jedną liczbę):
    $$
-   x = 3 \quad \text{(zbiór jednoelementowy } \{3\}\text{)}
+   x = 3 \quad \text{(zapisujemy: } x \in \{3\}\text{)}
    $$
-   Natomiast ostra nierówność $(x - 3)^2 < 0$ nie ma żadnych rozwiązań: $x \in \emptyset$.
+   Natomiast ostra nierówność $(x - 3)^2 < 0$ nie ma żadnych rozwiązań – otrzymujemy **zbiór pusty** $x \in \emptyset$ (zbiór bez żadnego elementu).
 
 3. **$x^2 + 5 < 0$** – tutaj $a = 1 > 0$, a wyróżnik wynosi $\Delta = 0^2 - 4 \cdot 1 \cdot 5 = -20$ (czyli $\Delta < 0$). Cała parabola wisi na wysokości co najmniej $5$ nad osią $OX$, więc nigdy nie schodzi poniżej zera:
    $$
@@ -220,7 +248,7 @@ steps:
     op: 'Teraz z plusem przed $\sqrt{\Delta}$'
   - eq: 'x_2 = \frac{5 + 7}{2 \cdot 2} = 3'
     op: 'Szkicujemy parabolę i odczytujemy, gdzie leży pod osią albo na niej'
-    why: 'Ramiona idą w górę ($a = 2 > 0$), więc pod osią jest tylko „dołek” między miejscami zerowymi. Znak $\le$ dopuszcza też zero – końce przedziału należą do rozwiązania (kółka zamalowane).'
+    why: 'Ramiona idą w górę ($a = 2 > 0$), więc pod osią leży wyłącznie odcinek między miejscami zerowymi. Znak $\le$ dopuszcza też zero – końce przedziału należą do rozwiązania (kółka zamalowane).'
 final: 'x \in \left[-\frac{1}{2};\; 3\right]'
 result: 'Kontrola: $x = 0$ leży w przedziale, a $2 \cdot 0^2 - 5 \cdot 0 - 3 = -3 \le 0$ – zgadza się.'
 ```
@@ -236,7 +264,7 @@ idea: 'Parabolę umiemy porównać tylko z osią $x$, czyli z zerem – dlatego 
 steps:
   - eq: '-x^2 + 4x > 3'
     op: 'Odejmujemy $3$ od obu stron'
-    why: 'Odjęcie tej samej liczby od obu stron nie zmienia zwrotu nierówności – jak zdjęcie tego samego odważnika z obu szalek. Po prawej zostaje zero, a pytanie brzmi: gdzie parabola leży nad osią $x$?'
+    why: 'Odjęcie tej samej liczby od obu stron nie zmienia zwrotu nierówności. Po prawej stronie zostaje zero, więc pytamy, gdzie parabola leży nad osią $x$.'
   - eq: '-x^2 + 4x - 3 > 0'
     note: 'Współczynniki: $a = -1 < 0$, $b = 4$, $c = -3$.'
     op: 'Liczymy deltę'
@@ -247,7 +275,7 @@ steps:
     op: 'Teraz z plusem przed $\sqrt{\Delta}$'
   - eq: 'x_2 = \frac{-4 + 2}{2 \cdot (-1)} = 1'
     op: 'Szkicujemy parabolę z ramionami w dół i odczytujemy, gdzie leży nad osią'
-    why: 'Przy $a = -1 < 0$ parabola jest „górką”: nad oś wystaje tylko jej środek, między $1$ a $3$. Znak $>$ jest ostry – w miejscach zerowych wartość wynosi $0$, a nie więcej, więc końce odpadają (kółka puste).'
+    why: 'Przy $a = -1 < 0$ ramiona paraboli idą w dół, więc nad osią leży wyłącznie łuk między $1$ a $3$. Znak $>$ jest ostry – w miejscach zerowych wartość wynosi $0$, więc końce odpadają (kółka puste).'
 final: 'x \in (1;\; 3)'
 result: 'Kontrola: dla $x = 2$ lewa strona wyjściowej nierówności to $-2^2 + 4 \cdot 2 = 4$, a $4 > 3$ – zgadza się.'
 ```
@@ -336,7 +364,7 @@ steps:
     op: 'Teraz z plusem przed $\sqrt{\Delta}$'
   - eq: 'x_2 = \frac{2 + 6}{2} = 4'
     op: 'Szkicujemy parabolę i odczytujemy, gdzie leży pod osią'
-    why: 'Ramiona w górę ($a = 1 > 0$) – pod osią jest tylko „dołek” między miejscami zerowymi. Znak $<$ jest ostry, więc same miejsca zerowe (wartość $0$) odpadają: kółka puste.'
+    why: 'Ramiona idą w górę ($a = 1 > 0$), więc pod osią leży wyłącznie fragment między miejscami zerowymi. Znak $<$ jest ostry, więc miejsca zerowe odpadają (kółka puste).'
 final: 'x \in (-2;\; 4)'
 result: 'Kontrola: dla $x = 0$ lewa strona to $0 \cdot (0 - 2) = 0$, a $0 < 8$ – zgadza się.'
 ```

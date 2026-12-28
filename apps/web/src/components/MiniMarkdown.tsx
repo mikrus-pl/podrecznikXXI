@@ -1,10 +1,10 @@
 import { useMemo, type ReactNode } from "react";
 import ReactMarkdown, { type Components } from "react-markdown";
-import { Link } from "react-router";
 import rehypeKatex from "rehype-katex";
 import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
 import { useGlossaryAnnotator } from "./GlossaryContext";
+import { MarkdownLink } from "./LessonPeekContext";
 
 const remarkPlugins = [remarkGfm, remarkMath];
 const rehypePlugins = [rehypeKatex];
@@ -31,17 +31,7 @@ export function MiniMarkdown({
           <table>{children}</table>
         </div>
       ),
-      a: ({ href, children }) => {
-        if (href?.startsWith("/")) {
-          return <Link to={href}>{children}</Link>;
-        }
-        const external = href?.startsWith("http");
-        return (
-          <a href={href} {...(external ? { target: "_blank", rel: "noreferrer" } : {})}>
-            {children}
-          </a>
-        );
-      },
+      a: MarkdownLink,
     }),
     [inline, annotate],
   );

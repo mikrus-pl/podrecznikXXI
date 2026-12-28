@@ -13,11 +13,11 @@ keywords: [twierdzenie cosinusów, twierdzenie sinusów, twierdzenie odwrotne do
 
 ## Jak zmierzyć odległość przez jezioro, gdy brakuje kąta prostego?
 
-Geodeta musi wyznaczyć szerokość jeziora między przystaniami $A$ i $B$, lecz nie może rozciągnąć taśmy mierniczej po powierzchni wody. Wybiera więc punkt obserwacyjny $C$ na brzegu, z którego bez przeszkód mierzy odległości do obu przystani: $\lvert CA \rvert = 300\text{ m}$ oraz $\lvert CB \rvert = 500\text{ m}$, a kątomierzem geodezyjnym wyznacza kąt między liniami celowania: $\angle ACB = 120^\circ$.
+W geodezji, nawigacji satelitarnej i budownictwie odległości mierzy się często bez możliwości przejścia w linii prostej. Wyobraź sobie **geodetę** (specjalistę od pomiarów terenu), który musi wyznaczyć szerokość jeziora między przystaniami $A$ i $B$. Z punktu obserwacyjnego $C$ na brzegu mierzy odległości $\lvert CA \rvert = 300\text{ m}$ oraz $\lvert CB \rvert = 500\text{ m}$, a kątomierzem wyznacza kąt między liniami celowania: $\angle ACB = 120^\circ$.
 
-W tym miejscu narzędzia z pierwszej klasy zatrzymują się przed ścianą. Trójkąt $\triangle ABC$ jest rozwartokątny – **nie ma w nim żadnego kąta prostego**, więc nie wolno zapisać równości $\lvert AB \rvert^2 = 300^2 + 500^2$, ani wprost użyć definicji sinusa czy cosinusa jako ilorazu przyprostokątnej i przeciwprostokątnej.
+W tym miejscu narzędzia z pierwszej klasy zatrzymują się przed ścianą. Trójkąt $\triangle ABC$ jest rozwartokątny i **nie ma żadnego kąta prostego**. Nie wolno więc zapisać $\lvert AB \rvert^2 = 300^2 + 500^2$ ani użyć prostych definicji sinusa czy cosinusa z trójkąta prostokątnego.
 
-Właśnie to ograniczenie pokonują dwa fundamenty planimetrii: **twierdzenie cosinusów** (będące dokładnym uogólnieniem twierdzenia Pitagorasa na dowolny trójkąt) oraz **twierdzenie sinusów** (wiążące długości boków i kąty trójkąta z promieniem okręgu opisanego). Z twierdzenia cosinusów niemal za darmo otrzymamy także **twierdzenie odwrotne do twierdzenia Pitagorasa**, które pozwala bez kątomierza rozstrzygnąć, czy dany trójkąt jest prostokątny, ostrokątny czy rozwartokątny.
+To ograniczenie znoszą dwa fundamenty planimetrii: **twierdzenie cosinusów** (uogólniające twierdzenie Pitagorasa na dowolny trójkąt) oraz **twierdzenie sinusów** (wiążące boki i kąty z **promieniem $R$ okręgu opisanego**, czyli okręgu przechodzącego przez wszystkie trzy wierzchołki trójkąta). Jako bonus otrzymamy **twierdzenie odwrotne do twierdzenia Pitagorasa**, które z samych długości boków rozstrzyga, czy trójkąt jest ostrokątny, prostokątny czy rozwartokątny.
 
 ```recap
 title: Zanim zaczniesz – przypomnij sobie kąty rozwarte i kąty w okręgu
@@ -40,6 +40,14 @@ tabs:
 ```
 
 ## Twierdzenie cosinusów: uogólniony Pitagoras dla każdego trójkąta
+
+Wyobraź sobie dwa sztywne patyki o długościach $a = 3$ oraz $b = 5$, połączone zawiasem w wierzchołku $C$ pod zmiennym kątem $\gamma$. Trzeci bok $c$ zamyka trójkąt między końcami patyków. Sprawdź, jak zmienia się kwadrat trzeciego boku $c^2$, gdy obracasz zawias:
+
+- Gdy zawias jest ustawiony pod **kątem prostym** ($\gamma = 90^\circ$), działa klasyczne twierdzenie Pitagorasa: $c^2 = 3^2 + 5^2$, czyli $c^2 = 34$. Zauważ, że $\cos 90^\circ = 0$.
+- Gdy **domykasz zawias** do kąta ostrego $\gamma = 60^\circ$, końce patyków zbliżają się do siebie, więc $c^2$ musi być **mniejsze** od $34$. Dokładna poprawka wynosi $-2 \cdot 3 \cdot 5 \cdot \cos 60^\circ = -15$, skąd $c^2 = 34 - 15 = 19$ ($c = \sqrt{19} \approx 4{,}36$).
+- Gdy **rozchylasz zawias** do kąta rozwartego $\gamma = 120^\circ$, końce patyków oddalają się od siebie, więc $c^2$ musi być **większe** od $34$. Ponieważ $\cos 120^\circ = -\frac{1}{2}$ jest ujemny, poprawka $-2 \cdot 3 \cdot 5 \cdot \left(-\frac{1}{2}\right)$ daje $+15$, skąd $c^2 = 34 + 15 = 49$ ($c = 7$)!
+
+To od razu rozwiązuje zagadkę geodety znad jeziora: po pomnożeniu wszystkich boków trójkąta $3, 5, 7$ przez $100\text{ m}$ odległość między przystaniami $A$ i $B$ wynosi dokładnie $700\text{ m}$. Przetestuj działanie tego zawiasu w interaktywnej scenie poniżej.
 
 ```scene
 model: matematyka/trojkat-sinusow-i-cosinusow
@@ -97,18 +105,11 @@ parts:
     text: 'O tyle $c^2$ różni się od $a^2 + b^2$. Jej znak mówi, czy kąt $\gamma$ jest ostry, prosty czy rozwarty.'
 ```
 
-Wyobraź sobie dwa sztywne patyki o długościach $a = 3$ oraz $b = 5$, połączone zawiasem w wierzchołku $C$ pod zmiennym kątem $\gamma$. Trzeci bok $c$ zamyka trójkąt między końcami patyków. Sprawdź, jak zmienia się kwadrat trzeciego boku $c^2$, gdy obracasz zawias:
-- Gdy zawias jest ustawiony pod **kątem prostym** ($\gamma = 90^\circ$), działa klasyczne twierdzenie Pitagorasa: $c^2 = 3^2 + 5^2$, czyli $c^2 = 34$. Zauważ, że $\cos 90^\circ = 0$.
-- Gdy **domykasz zawias** do kąta ostrego $\gamma = 60^\circ$, końce patyków zbliżają się do siebie, więc $c^2$ musi być **mniejsze** od $34$. Dokładna poprawka wynosi $-2 \cdot 3 \cdot 5 \cdot \cos 60^\circ = -15$, skąd $c^2 = 34 - 15$, czyli $c^2 = 19$ ($c = \sqrt{19} \approx 4{,}36$).
-- Gdy **rozchylasz zawias** do kąta rozwartego $\gamma = 120^\circ$, końce patyków oddalają się od siebie, więc $c^2$ musi być **większe** od $34$. Ponieważ $\cos 120^\circ = -\frac{1}{2}$ jest ujemny, poprawka $-2 \cdot 3 \cdot 5 \cdot \left(-\frac{1}{2}\right)$ daje $+15$, skąd $c^2 = 34 + 15$, czyli $c^2 = 49$ ($c = 7$)!
-
-To właśnie rozwiązuje zagadkę geodety znad jeziora: po pomnożeniu wszystkich boków trójkąta o bokach $3$, $5$, $7$ przez $100\text{ m}$ odległość między przystaniami $A$ i $B$ wynosi dokładnie $700\text{ m}$.
-
 ```callout
 kind: definicja
 title: Twierdzenie cosinusów
 text: |
-  W dowolnym trójkącie o bokach długości $a, b, c$ i kątach $\alpha, \beta, \gamma$ leżących odpowiednio naprzeciw boków $a, b, c$, kwadrat długości każdego boku jest równy sumie kwadratów długości pozostałych dwóch boków pomniejszonej o ich podwojony iloczyn i cosinus kąta między nimi:
+  Rozważ dowolny trójkąt o bokach $a, b, c$ i kątach $\alpha, \beta, \gamma$ leżących odpowiednio naprzeciw tych boków. Kwadrat długości dowolnego boku równa się sumie kwadratów pozostałych dwóch boków pomniejszonej o ich podwojony iloczyn i cosinus kąta między nimi:
 
   $$
   c^2 = a^2 + b^2 - 2ab\cos\gamma
@@ -177,9 +178,11 @@ result: 'Kąt $\beta$ naprzeciw boku $7\text{ cm}$ ma dokładnie $60^\circ$. Twi
 
 ## Twierdzenie odwrotne do twierdzenia Pitagorasa i rozpoznawanie rodzaju trójkąta
 
-Starożytni egipscy mierniczowie potrafili wytyczyć idealny kąt prosty na polu po wylewach Nilu za pomocą zwykłej zamkniętej liny z dwunastoma równymi węzłami. Rozciągali linę tak, aby boki trójkąta liczyły $3$, $4$ i $5$ odstępów, i wiedzieli, że między bokami $3$ i $4$ powstaje kąt $90^\circ$. Zauważ jednak uważnie: samo twierdzenie Pitagorasa mówi tylko „jeśli trójkąt jest prostokątny, to $a^2 + b^2 = c^2$”. Gwarancję działania w **przeciwną stronę** daje dopiero **twierdzenie odwrotne do twierdzenia Pitagorasa**!
+Starożytni egipscy mierniczowie wytyczali kąt prosty na polach nad Nilem za pomocą zamkniętej liny z dwunastoma równymi węzłami. Rozciągali linę w trójkąt o bokach $3$, $4$ i $5$ odstępów, uzyskując kąt $90^\circ$ między bokami $3$ i $4$.
 
-Dzięki twierdzeniu cosinusów nie tylko udowodnimy twierdzenie odwrotne w czterech przejrzystych krokach, lecz jednocześnie zyskamy pełny test pozwalający sklasyfikować **każdy** trójkąt jako ostrokątny, prostokątny lub rozwartokątny wyłącznie na podstawie długości jego boków.
+Zauważ ważną różnicę logiczną: zwykłe twierdzenie Pitagorasa mówi tylko „jeśli trójkąt jest prostokątny, to $a^2 + b^2 = c^2$”. **Twierdzenie odwrotne** zamienia miejscami założenie i tezę: pozwala z samej równości $a^2 + b^2 = c^2$ wywnioskować, że kąt naprzeciw boku $c$ jest prosty!
+
+Dzięki twierdzeniu cosinusów udowodnimy twierdzenie odwrotne w czterech krokach. Zyskamy też pełny test klasyfikujący **każdy** trójkąt (ostrokątny, prostokątny lub rozwartokątny) wyłącznie na podstawie długości jego boków.
 
 ```derivation
 title: 'Dowód: twierdzenie odwrotne do twierdzenia Pitagorasa'
@@ -201,14 +204,14 @@ steps:
     op: 'Szukamy kąta trójkąta o cosinusie $0$'
     why: 'Kąt trójkąta leży między $0^\circ$ a $180^\circ$. Cosinus to pierwsza współrzędna punktu na okręgu jednostkowym – na tym przedziale jest zerem tylko na osi $OY$, czyli dla kąta $90^\circ$.'
 final: '\gamma = 90^\circ'
-result: 'Jeżeli w trójkącie $a^2 + b^2 = c^2$, to kąt naprzeciw boku $c$ jest prosty, więc trójkąt jest prostokątny. To samo twierdzenie da się udowodnić bez trygonometrii: buduje się pomocniczy trójkąt prostokątny o przyprostokątnych $a, b$ i korzysta z cechy przystawania BBB.'
+result: 'Jeżeli w trójkącie $a^2 + b^2 = c^2$, to kąt naprzeciw boku $c$ jest prosty, więc trójkąt jest prostokątny. To samo twierdzenie da się udowodnić bez trygonometrii: buduje się pomocniczy trójkąt prostokątny o przyprostokątnych $a, b$ i korzysta z cechy przystawania BBB (trójkąty o trzech parach równych boków są identyczne).'
 ```
 
 ```callout
 kind: definicja
 title: Twierdzenie odwrotne do Pitagorasa i test rodzaju trójkąta
 text: |
-  Niech $a, b, c$ będą długościami boków trójkąta (spełniającymi nierówność trójkąta $a + b > c$), przy czym **$c$ jest najdłuższym bokiem** ($a \le c$ oraz $b \le c$). Ponieważ największy kąt $\gamma$ leży zawsze naprzeciw najdłuższego boku $c$, a $\cos\gamma = \frac{a^2 + b^2 - c^2}{2ab}$, zachodzą trzy równoważności:
+  Niech $a, b, c$ będą długościami boków trójkąta, spełniającymi **nierówność trójkąta** (warunek istnienia trójkąta: suma dwóch krótszych boków jest większa od najdłuższego, czyli $a + b > c$). Zakładamy, że **$c$ jest najdłuższym bokiem** ($a \le c$ oraz $b \le c$). Ponieważ największy kąt $\gamma$ leży naprzeciw boku $c$, a $\cos\gamma = \frac{a^2 + b^2 - c^2}{2ab}$, zachodzą trzy równoważności:
 
   - $a^2 + b^2 > c^2$ (wtedy $\cos\gamma > 0$, więc największy kąt $\gamma$ jest mniejszy od $90^\circ$, a tym bardziej pozostałe dwa kąty są ostre) – trójkąt jest **ostrokątny**,
   - $a^2 + b^2 = c^2$ (wtedy $\cos\gamma = 0$, więc $\gamma = 90^\circ$) – trójkąt jest **prostokątny** (twierdzenie odwrotne do twierdzenia Pitagorasa),
@@ -288,7 +291,11 @@ parts:
     text: '$\frac{a}{\sin\alpha} = \frac{b}{\sin\beta} = \frac{c}{\sin\gamma} = 2R$.'
 ```
 
-Skąd bierze się związek ze średnicą $2R$ w dowolnym trójkącie $\triangle ABC$? Opisz okrąg o promieniu $R$ na trójkącie $\triangle ABC$ i poprowadź średnicę $BD$ o długości $2R$. Jeśli kąt $\alpha = \angle BAC$ jest ostry, to kąt wpisany $\angle BDC$ jest oparty na tym samym łuku $BC$, więc także ma miarę $\alpha$. Ponieważ kąt $\angle BCD$ jest oparty na średnicy $BD$, trójkąt $\triangle BCD$ jest **prostokątny** przy wierzchołku $C$. W tym trójkącie prostokątnym $\sin\alpha = \frac{\lvert BC \rvert}{\lvert BD \rvert}$, czyli $\sin\alpha = \frac{a}{2R}$, skąd po przekształceniu dostajemy $\frac{a}{\sin\alpha} = 2R$. Gdy kąt $\alpha$ jest prosty ($\alpha = 90^\circ$), sam bok $BC$ jest średnicą okręgu o długości $a = 2R$, a ponieważ $\sin 90^\circ = 1$, równość $\frac{a}{\sin 90^\circ} = 2R$ również zachodzi. Gdy kąt $\alpha$ jest rozwarty, punkt $D$ leży po przeciwnej stronie cięciwy $BC$, a kąt $\angle BDC$ wynosi $180^\circ - \alpha$; ponieważ $\sin(180^\circ - \alpha) = \sin\alpha$, wynik pozostaje dokładnie ten sam!
+Skąd bierze się związek ze średnicą $2R$ w dowolnym trójkącie $\triangle ABC$? Opisz na nim okrąg o promieniu $R$ i poprowadź średnicę $BD$ o długości $2R$. Jeśli kąt $\alpha = \angle BAC$ jest ostry, to **kąt wpisany** $\angle BDC$ (kąt o wierzchołku leżącym na okręgu) jest oparty na tym samym łuku $BC$, więc też ma miarę $\alpha$.
+
+Kąt $\angle BCD$ jest oparty na średnicy $BD$, dlatego trójkąt $\triangle BCD$ jest **prostokątny** przy wierzchołku $C$. Z definicji sinusa w tym trójkącie zachodzi $\sin\alpha = \frac{\lvert BC \rvert}{\lvert BD \rvert} = \frac{a}{2R}$, skąd po przekształceniu dostajemy $\frac{a}{\sin\alpha} = 2R$.
+
+Ten sam wynik działa w dwóch pozostałych przypadkach. Gdy $\alpha = 90^\circ$, sam bok $BC$ jest średnicą ($a = 2R$), a $\sin 90^\circ = 1$, więc $\frac{a}{\sin 90^\circ} = 2R$. Gdy $\alpha$ jest rozwarty, punkt $D$ leży po przeciwnej stronie **cięciwy** $BC$ (odcinka łączącego dwa punkty okręgu), a kąt $\angle BDC$ wynosi $180^\circ - \alpha$ – ponieważ $\sin(180^\circ - \alpha) = \sin\alpha$, równość nie ulega zmianie!
 
 ```callout
 kind: definicja
@@ -584,7 +591,7 @@ questions:
 ## Podsumowanie
 
 - **Twierdzenie cosinusów** ($c^2 = a^2 + b^2 - 2ab\cos\gamma$) uogólnia twierdzenie Pitagorasa na dowolny trójkąt: pozwala obliczyć trzeci bok z dwóch boków i kąta między nimi oraz jednoznacznie wyznaczyć cosinus dowolnego kąta z trzech znanych boków.
-- **Twierdzenie odwrotne do twierdzenia Pitagorasa** gwarantuje, że jeśli $a^2 + b^2 = c^2$, to kąt naprzeciw boku $c$ jest prosty; w ogólności dla najdłuższego boku $c$ znak różnicy $a^2 + b^2 - c^2$ rozstrzyga, czy trójkąt jest ostrokątny ($>$), prostokątny ($=$) czy rozwartokątny ($<$).
+- **Twierdzenie odwrotne do twierdzenia Pitagorasa** gwarantuje, że jeśli $a^2 + b^2 = c^2$, to kąt naprzeciw boku $c$ jest prosty. Dla najdłuższego boku $c$ znak różnicy $a^2 + b^2 - c^2$ rozstrzyga, czy trójkąt jest ostrokątny ($>$), prostokątny ($=$) czy rozwartokątny ($<$).
 - **Twierdzenie sinusów** ($\frac{a}{\sin\alpha} = \frac{b}{\sin\beta} = \frac{c}{\sin\gamma} = 2R$) łączy pary „bok – kąt naprzeciw” z podwojonym promieniem okręgu opisanego na trójkącie.
 - Podczas wyznaczania nieznanego kąta z twierdzenia sinusów zawsze sprawdzaj **oba kąty** z przedziału $(0^\circ;\, 180^\circ)$ dające tę samą wartość sinusa (kąt ostry $\gamma$ i kąt rozwarty $180^\circ - \gamma$), bo zadanie może dopuszczać dwa różne trójkąty.
 - Dobór narzędzia wynika z danych: dwa boki i kąt między nimi albo trzy boki kierują do twierdzenia cosinusów, natomiast znana para „bok – kąt naprzeciw” lub promień $R$ kierują do twierdzenia sinusów.

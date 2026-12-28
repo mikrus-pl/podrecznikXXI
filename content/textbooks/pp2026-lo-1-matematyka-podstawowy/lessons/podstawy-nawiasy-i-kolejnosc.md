@@ -11,28 +11,28 @@ goals:
 keywords: [kolejność działań, nawias, minus przed nawiasem, ułamek, wspólny mianownik, odwrotność, wyrażenie algebraiczne]
 ---
 
-## Powrót bez żadnego wstydu
+## Po co w ogóle wracać do podstaw?
 
-Dodawanie i mnożenie pamięta prawie każdy. Prawdziwe kłopoty zaczynają się wtedy, gdy w jednym zapisie spotykają się jednocześnie nawiasy, minus przed nawiasem, kreska ułamkowa i mnożenie. W szkole często zakłada się, że „to już dawno było”, więc uczniowie krępują się zapytać i po prostu zgadują.
+Kolejność działań, nawiasy i ułamki pojawiają się wszędzie tam, gdzie liczy się cokolwiek z wzoru – w arkuszach kalkulacyjnych, kodzie programów, fizyce, chemii i przy zwykłym liczeniu rabatów. Jeden źle postawiony nawias albo błędnie skrócony ułamek potrafi całkowicie zmienić wynik obliczeń.
 
-Ten rozdział istnieje dokładnie po to, żeby można było **wrócić tutaj w dowolnej chwili** z trudniejszej lekcji, spokojnie sprawdzić podstawy i poczuć pewny grunt pod nogami.
+W szkole często zakłada się, że te zasady każdy już zna, więc łatwo zacząć zgadywać zamiast liczyć pewnie. Ta lekcja porządkuje wszystkie reguły od zera i odblokowuje spokojną pracę z każdym wzorem w liceum – możesz tu wrócić w dowolnym momencie.
 
 ## Dlaczego w ogóle istnieje kolejność działań?
 
-Spójrz na proste wyrażenie:
+Spójrz na proste **wyrażenie** (czyli zapis z liczb i znaków działań, który ma jedną konkretną wartość):
 
 $$
 2 + 3 \cdot 4
 $$
 
-Gdyby liczyć po prostu od lewej do prawej, wyszłoby $(2 + 3) \cdot 4 = 20$. Gdyby najpierw pomnożyć, wyjdzie $2 + 12 = 14$. Dwie różne odpowiedzi na to samo pytanie to w matematyce katastrofa – więc ludzie musieli ustalić jedną wspólną zasadę.
+Gdyby liczyć po prostu od lewej do prawej, wyszłoby $(2 + 3) \cdot 4 = 20$. Gdyby najpierw pomnożyć, wyjdzie $2 + 12 = 14$. Dwie różne odpowiedzi na to samo pytanie to w matematyce katastrofa – więc ustalono jedną wspólną zasadę.
 
-Ta zasada nie jest jednak przypadkowa. Pomyśl o tym jak o **poziomach pakowania**:
+Ta zasada nie jest przypadkowa. Pomyśl o działaniach jak o **poziomach pakowania**:
 
-- **Mnożenie to skrócone dodawanie:** zapis $3 \cdot 4$ jest po prostu paczką oznaczającą $4 + 4 + 4$.
+- **Mnożenie to skrócone dodawanie:** zapis $3 \cdot 4$ jest paczką oznaczającą $4 + 4 + 4$.
 - **Potęgowanie to skrócone mnożenie:** zapis $2^3$ jest jeszcze ciaśniej spakowaną paczką oznaczającą $2 \cdot 2 \cdot 2$.
 
-Kiedy liczysz wartość wyrażenia, musisz najpierw **rozpakować najciaśniejsze paczki**, zanim zaczniesz wszystko dodawać i odejmować. Właśnie stąd bierze się **kolejność działań**:
+Kiedy obliczasz wartość wyrażenia, musisz najpierw **rozpakować najciaśniejsze paczki**, zanim zaczniesz wszystko dodawać i odejmować. Właśnie stąd bierze się **kolejność działań**:
 
 ```steps
 title: Cztery piętra kolejności działań (zawsze od góry do dołu)
@@ -42,10 +42,10 @@ steps:
     text: 'Nawias to wyraźny rozkaz: **„zatrzymaj się, najpierw policz to w środku”**. Jeśli są nawiasy w nawiasach, zaczynasz od najbardziej wewnętrznego.'
   - icon: 2️⃣
     title: 'Potęgi i pierwiastki'
-    text: 'Rozpakowujemy najciaśniejsze paczki (np. $3^2 = 9$, $\sqrt{16} = 4$). O pułapkach z potęgami i znakami przeczytasz dokładnie w kolejnej lekcji.'
+    text: 'Rozpakowujemy najciaśniejsze paczki, np. $3^2 = 3 \cdot 3 = 9$ oraz pierwiastek $\sqrt{16} = 4$ (bo $4 \cdot 4 = 16$). O potęgach i pierwiastkach przeczytasz dokładnie w kolejnej lekcji.'
   - icon: 3️⃣
     title: 'Mnożenie i dzielenie – od lewej do prawej'
-    text: 'Mnożenie i dzielenie są **równie ważne**! Nie jest tak, że mnożenie zawsze wygrywa z dzieleniem. W zapisie $12 : 3 \cdot 2$ najpierw dzielisz ($12 : 3 = 4$), a dopiero potem mnożysz ($4 \cdot 2 = 8$).'
+    text: 'Mnożenie i dzielenie są **równie ważne**! Mnożenie nie wygrywa z dzieleniem. W zapisie $12 : 3 \cdot 2$ najpierw dzielisz ($12 : 3 = 4$), a dopiero potem mnożysz ($4 \cdot 2 = 8$).'
   - icon: 4️⃣
     title: 'Dodawanie i odejmowanie – od lewej do prawej'
     text: 'Dodawanie i odejmowanie także są **równie ważne**. W zapisie $10 - 6 + 2$ najpierw odejmujesz ($10 - 6 = 4$), a potem dodajesz ($4 + 2 = 6$).'
@@ -101,9 +101,9 @@ parts:
 
 ## Po co są nawiasy i dlaczego minus przed nawiasem jest tak zdradliwy?
 
-Nawias pełni dwie proste role: zmienia kolejność liczenia (każe coś policzyć wcześniej) oraz **pakuje całe wyrażenie w jedną całość**.
+Nawias pełni dwie proste role: zmienia kolejność liczenia (każe policzyć coś wcześniej) oraz **pakuje kilka składników (wyrazów) w jedną całość**. Składnik lub wyraz to pojedynczy element oddzielony znakiem plus albo minus.
 
-Jeśli przed nawiasem stoi liczba (np. $3(x + 2)$), to mnoży ona **każdy** składnik w środku paczki:
+Jeśli przed nawiasem stoi liczba (np. $3(x + 2)$), to mnoży ona **każdy** składnik w środku paczki (nazywamy to **rozdzielnością mnożenia** względem dodawania):
 
 $$
 3 \cdot (x + 2) = 3x + 6
@@ -115,9 +115,9 @@ $$
 10 - (4 - 1)
 $$
 
-Jeśli najpierw policzysz środek nawiasu, od razu widzisz poprawny wynik: $4 - 1 = 3$, więc $10 - 3 = 7$. A co się stanie, jeśli chcesz najpierw **opuścić nawias** (bo w środku są litery, na przykład $10 - (x - 1)$)?
+Jeśli najpierw policzysz środek nawiasu, od razu widzisz poprawny wynik: $4 - 1 = 3$, więc $10 - 3 = 7$. Gdy w środku są litery (np. $10 - (x - 1)$), musisz **opuścić nawias** bez wcześniejszego wyliczenia środka.
 
-Znak **minus przed nawiasem oznacza mnożenie całego nawiasu przez $-1$**:
+Znak **minus przed nawiasem oznacza mnożenie całego nawiasu przez $-1$**, czyli zamianę każdego wyrazu w środku na **liczbę przeciwną** (tę samą liczbę ze zmienionym znakiem: plus na minus, minus na plus):
 
 $$
 -(x - 1) = -x + 1
@@ -191,13 +191,13 @@ text: '**Plus przed nawiasem** niczego nie zmienia – możesz po prostu zdjąć
 
 ## Kreska ułamkowa to ukryty nawias!
 
-To druga najczęstsza pułapka w liceum. Spójrz na ułamek:
+W każdym ułamku górna liczba (nad kreską) to **licznik**, a dolna liczba (pod kreską) to **mianownik**. Spójrz na ułamek:
 
 $$
 \frac{6 + 4}{2}
 $$
 
-Nie ma tu napisanych nawiasów, ale długa kreska ułamkowa **działa dokładnie jak nawias wokół całego licznika i całego mianownika**:
+Nie widać tu nawiasów, ale długa kreska ułamkowa **działa dokładnie jak nawias wokół całego licznika i całego mianownika**:
 
 ```derivation
 title: 'Przykład – kreska ułamkowa jako ukryty nawias'
@@ -214,10 +214,10 @@ steps:
 final: '\frac{6 + 4}{2} = 5'
 ```
 
-Właśnie dlatego **NIE WOLNO** skracać pojedynczego składnika w dodawaniu ani odejmowaniu! Jeśli ktoś „skróci” $6$ z $2$ i dostanie $3 + 4 = 7$, popełnia poważny błąd, bo podzielił przez $2$ tylko szóstkę, a czwórkę zostawił bez dzielenia.
+Właśnie dlatego **NIE WOLNO skracać** (czyli dzielić góry i dołu przez tę samą liczbę) pojedynczego składnika w **sumie** (wyniku dodawania) ani w różnicy! Kto „skróci” $6$ z $2$ i napisze $3 + 4 = 7$, podzielił przez $2$ tylko szóstkę, a czwórkę pominął.
 
-- **W mnożeniu skracać wolno:** w ułamku $\frac{6 \cdot 4}{2}$ cała góra to jedna paczka iloczynu, więc skrócenie $6$ przez $2$ daje $3 \cdot 4 = 12$.
-- **W dodawaniu dzielisz KAŻDY składnik:** ułamek $\frac{6 + 4}{2}$ rozbija się na sumę $\frac{6}{2} + \frac{4}{2}$, czyli $3 + 2 = 5$.
+- **W iloczynie (wyniku mnożenia) skracać wolno:** w ułamku $\frac{6 \cdot 4}{2}$ cała góra to jedno mnożenie, więc skrócenie $6$ przez $2$ daje $3 \cdot 4 = 12$.
+- **W sumie dzielisz KAŻDY składnik:** ułamek $\frac{6 + 4}{2}$ rozbija się na sumę $\frac{6}{2} + \frac{4}{2}$, czyli $3 + 2 = 5$.
 
 ```scene
 model: matematyka/kolejnosc-dzialan
@@ -258,12 +258,14 @@ parts:
 
 ## Cztery działania na ułamkach w jednej pigułce
 
-Ułamek $\frac{a}{b}$ oznacza dwie rzeczy naraz: **kawałki całości** (mianownik $b$ mówi, jak duże są kawałki, a licznik $a$, ile ich bierzemy) oraz **dzielenie** $a : b$. Dzięki temu każda zasada działań na ułamkach staje się logiczna:
+Ułamek $\frac{a}{b}$ oznacza dwie rzeczy naraz: **kawałki całości** (mianownik $b$ mówi, na ile równych części podzielono całość, a licznik $a$ – ile ich bierzemy) oraz **dzielenie** $a : b$.
+
+Przed tabelą zapamiętaj dwa kluczowe pojęcia. **Odwrotność** ułamka to ułamek odwrócony „do góry nogami”, czyli z zamienionym licznikiem i mianownikiem (odwrotność $\frac{3}{8}$ to $\frac{8}{3}$ – bez zmiany znaku!). **Liczba całkowita** to liczba bez części ułamkowej, np. $-3$, $0$ czy $5$.
 
 | działanie | jak liczymy | dlaczego to działa | przykład |
 |---|---|---|---|
-| **dodawanie i odejmowanie** | sprowadzamy do **wspólnego mianownika**, potem dodajemy lub odejmujemy same liczniki | nie dodasz bezpośrednio ćwiartek do trzecich części, bo mają różne rozmiary – musisz pociąć je na jednakowe kawałki | $\frac{1}{2} + \frac{1}{3}$: po sprowadzeniu do mianownika $6$ mamy $\frac{3}{6} + \frac{2}{6} = \frac{5}{6}$ |
-| **mnożenie** | licznik razy licznik, mianownik razy mianownik (warto najpierw skrócić na krzyż) | $\frac{1}{2} \cdot \frac{1}{3}$ to po prostu połowa z jednej trzeciej, czyli jedna szósta | $\frac{2}{3} \cdot \frac{3}{5} = \frac{2}{5}$ |
+| **dodawanie i odejmowanie** | sprowadzamy do **wspólnego mianownika** (tego samego dołu), potem dodajemy lub odejmujemy liczniki | nie dodasz ćwiartek do trzecich części, bo mają różne rozmiary – musisz pociąć je na jednakowe kawałki | $\frac{1}{2} + \frac{1}{3}$: po sprowadzeniu do mianownika $6$ mamy $\frac{3}{6} + \frac{2}{6} = \frac{5}{6}$ |
+| **mnożenie** | licznik razy licznik, mianownik razy mianownik (warto najpierw **skrócić na krzyż**, czyli podzielić licznik jednego ułamka i mianownik drugiego przez tę samą liczbę) | $\frac{1}{2} \cdot \frac{1}{3}$ to po prostu połowa z jednej trzeciej, czyli jedna szósta | $\frac{2}{3} \cdot \frac{3}{5} = \frac{2}{5}$ |
 | **dzielenie** | mnożymy pierwszy ułamek przez **odwrotność** drugiego | pytanie $6 : \frac{1}{2}$ znaczy: „ile połówek zmieści się w $6$ całościach?” – mieści się ich $6 \cdot 2 = 12$! | $\frac{3}{4} : \frac{3}{8}$: zamieniamy na iloczyn $\frac{3}{4} \cdot \frac{8}{3} = 2$ |
 | **liczba całkowita z ułamkiem** | zapisz liczbę $k$ jako $\frac{k}{1}$ | każda liczba całkowita to ułamek o mianowniku $1$ | $5 \cdot \frac{2}{3}$: zapisujemy jako $\frac{5}{1} \cdot \frac{2}{3} = \frac{10}{3}$ |
 
@@ -282,7 +284,7 @@ pairs:
 title: 'Zadanie 1: Opuszczanie nawiasu z minusem i liczbą'
 prompt: 'Uprość wyrażenie $5x - 2(x - 3) - (4 - x)$.'
 hint: 'Zwróć uwagę na oba minusy przed nawiasami: w pierwszym mnożysz cały nawias przez $-2$, a w drugim przez $-1$.'
-idea: 'Liczba przed nawiasem mnoży **każdy** wyraz w środku – razem ze swoim znakiem. Przed pierwszym nawiasem stoi więc $-2$, a przed drugim sam minus, czyli $-1$. Po opuszczeniu nawiasów łączymy wyrazy podobne: osobno te z $x$, osobno same liczby.'
+idea: 'Liczba przed nawiasem mnoży **każdy** wyraz w środku – razem ze swoim znakiem. Przed pierwszym nawiasem stoi $-2$, a przed drugim sam minus, czyli $-1$. Po opuszczeniu nawiasów łączymy **wyrazy podobne** (wyrazy z tą samą literą): osobno te z $x$, osobno same liczby.'
 steps:
   - eq: '5x - 2(x - 3) - (4 - x)'
     op: 'Mnożymy każdy wyraz pierwszego nawiasu przez $-2$'
@@ -350,7 +352,7 @@ questions:
       - text: '$14$'
         correct: true
       - text: '$18{,}5$'
-        feedback: 'Nie mnożymy $4 \cdot 2$ przed dzieleniem! Dzielenie i mnożenie mają ten sam priorytet i wykonujemy je od lewej do prawej: $12 : 4 = 3$, potem $3 \cdot 2 = 6$, i na końcu $20 - 6 = 14$.'
+        feedback: 'Nie mnożymy $4 \cdot 2$ przed dzieleniem! Dzielenie i mnożenie mają to samo pierwszeństwo i wykonujemy je od lewej do prawej: $12 : 4 = 3$, potem $3 \cdot 2 = 6$, i na końcu $20 - 6 = 14$.'
       - text: '$4$'
         feedback: 'Najpierw wykonujemy dzielenie i mnożenie, a dopiero na końcu odejmujemy od $20$.'
   - question: 'Który zapis jest równy wyrażeniu $a - (b - c)$?'
@@ -381,6 +383,7 @@ questions:
 
 - **Kolejność działań** wynika z rozpakowywania coraz ściślejszych paczek: nawiasy → potęgi i pierwiastki → mnożenie i dzielenie (od lewej do prawej) → dodawanie i odejmowanie (od lewej do prawej).
 - **Minus przed nawiasem** zmienia znak każdego wyrazu w środku na przeciwny.
-- **Kreska ułamkowa działa jak ukryty nawias** dla całego licznika i całego mianownika – w sumie nie wolno skracać tylko jednego składnika.
-- Dodając ułamki, szukasz wspólnego mianownika; mnożąc, mnożysz góra z górą i dół z dołem; dzieląc, mnożysz przez odwrotność.
-- Wszystko jasne? Czas na kolejny krok: przejdź do lekcji [Potęgi, pierwiastki i łączenie wszystkiego w jednym wzorze](/lekcja/pp2026-lo-1-matematyka-podstawowy/podstawy-potegi-i-pierwiastki).
+- **Kreska ułamkowa** działa jak ukryty nawias dla licznika i mianownika – w sumie nie wolno skracać jednego składnika.
+
+- W ułamkach: przy dodawaniu szukasz wspólnego mianownika, przy mnożeniu mnożysz góra z górą i dół z dołem, a przy dzieleniu mnożysz przez odwrotność.
+- Wszystko jasne? Przejdź do lekcji [Potęgi, pierwiastki i łączenie wszystkiego w jednym wzorze](/lekcja/pp2026-lo-1-matematyka-podstawowy/podstawy-potegi-i-pierwiastki).

@@ -13,9 +13,28 @@ keywords: [graniastosłup prosty, ostrosłup prawidłowy, objętość ostrosłup
 
 ## Zagadka z piaskiem: dlaczego ostrosłup mieści jedną trzecią, a nie połowę?
 
-Wyobraź sobie dwa puste naczynia o **identycznej kwadratowej podstawie** i **dokładnie tej samej wysokości**: jedno w kształcie pudełka (graniastosłupa), a drugie w kształcie ostrosłupa. Kiedy na płaskiej kartce wpisujesz trójkąt w prostokąt o tej samej podstawie i wysokości, trójkąt zajmuje dokładnie **połowę** pola prostokąta ($P = \frac{1}{2} a h$).
+Obliczanie pojemności zbiorników, dobór wymiarów pudełek, szacowanie ilości blachy czy zadania otwarte na maturze opierają się na dwóch podstawowych miarach brył. **Objętość ($V$)** mierzy, ile przestrzeni mieści się **wewnątrz** bryły (w jednostkach sześciennych, np. $\text{cm}^3$), natomiast **pole powierzchni całkowitej ($P_c$)** to suma pól wszystkich ścian **na zewnątrz** bryły (pole jej rozłożonej **siatki**, w jednostkach kwadratowych, np. $\text{cm}^2$).
 
-Nic dziwnego, że wiele osób oczekuje w 3D tego samego wyniku – połowy! Jeśli jednak napełnisz ostrosłup piaskiem i przesypiesz go do pudełka, po dwóch przesypaniach pudełko wciąż będzie dalekie od pełnego. Zapełni się po brzegi dopiero za **trzecim razem**! Skąd w przestrzeni 3D bierze się tajemniczy czynnik $\frac{1}{3}$ zamiast $\frac{1}{2}$?
+W tej lekcji zrozumiesz, skąd biorą się wzory na objętość i pole **wielościanów** (brył ograniczonych płaskimi wielokątami, takich jak graniastosłupy i ostrosłupy), oraz nauczysz się łączyć je z trygonometrią i twierdzeniem Pitagorasa.
+
+```recap
+title: Zanim zaczniesz – trzy filary tej lekcji
+prompt: Pola i objętości wielościanów z trygonometrią korzystają z wyciągania trójkątów prostokątnych z brył 3D, funkcji trygonometrycznych oraz jedynki trygonometrycznej. Otwórz wybraną kartę, aby odświeżyć podstawy.
+tabs:
+  - label: Kąty w graniastosłupach i ostrosłupach
+    text: 'Kąt krawędzi bocznej z podstawą leży w trójkącie z odcinkiem $R$, a kąt ściany bocznej – w trójkącie z odcinkiem $r$ i wysokością ściany $h_b$.'
+    link: /lekcja/pp2026-lo-4-matematyka-podstawowy/katy-w-graniastoslupach-i-ostroslupach
+  - label: Sinus, cosinus i tangens kąta ostrego
+    text: 'Dla kątów $30^\circ$, $45^\circ$ i $60^\circ$ funkcje trygonometryczne pozwalają z jednego boku i kąta wyznaczyć pozostałe boki trójkąta prostokątnego.'
+    link: /lekcja/pp2026-lo-1-matematyka-podstawowy/t-iv-2
+  - label: Jedynka trygonometryczna
+    text: 'Zależność $\sin^2\alpha + \cos^2\alpha = 1$ pozwala obliczyć dokładny cosinus z danego sinusa (lub odwrotnie) bez szukania miary kąta w stopniach.'
+    link: /lekcja/pp2026-lo-3-matematyka-podstawowy/trygonometria-w-obliczeniach-geometrycznych
+```
+
+Zacznijmy od doświadczenia z dwoma pustymi naczyniami o **identycznej kwadratowej podstawie** i **tej samej wysokości**: jedno ma kształt pudełka (graniastosłupa), a drugie – ostrosłupa. Na płaskiej kartce trójkąt wpisany w prostokąt o tej samej podstawie i wysokości zajmuje dokładnie **połowę** jego pola ($P = \frac{1}{2} a h$).
+
+Nic dziwnego, że wiele osób oczekuje w 3D połowy! Jeśli jednak napełnisz ostrosłup piaskiem i przesypiesz go do pudełka, zapełni się ono po brzegi dopiero za **trzecim razem**. Skąd w przestrzeni 3D bierze się ułamek $\frac{1}{3}$ zamiast $\frac{1}{2}$? Sprawdź to na modelu:
 
 ```scene
 model: matematyka/przekroje-graniastoslupa-i-ostroslupa
@@ -77,9 +96,10 @@ Nie musisz wierzyć na słowo ani używać rachunku całkowego – wystarczy jed
 
 Weź sześcian o krawędzi $a$ i zaznacz jego dokładny geometryczny środek $O$ (punkt przecięcia przekątnych bryły). Teraz połącz ten środek $O$ odcinkami ze wszystkimi $8$ wierzchołkami sześcianu. Co się stało z wnętrzem sześcianu?
 
-Sześcian rozpadł się idealnie, bez żadnej szczeliny i bez nakładania się, na **sześć przystających (identycznych) ostrosłupów prawidłowych czworokątnych**! Każdy z nich:
-- opiera się na jednej z $6$ ścian sześcianu (podłoga, sufit, przód, tył, lewa i prawa ściana), więc jego pole podstawy wynosi $P_p = a^2$,
-- ma wspólny wierzchołek w środku $O$, więc jego wysokość to dokładnie **połowa krawędzi sześcianu**: $H = \frac{a}{2}$!
+Sześcian rozpadł się idealnie, bez żadnej szczeliny i bez nakładania się, na **sześć przystających (identycznych) ostrosłupów prawidłowych czworokątnych**. Każdy z nich ma dwie ważne cechy:
+
+- opiera się na jednej z $6$ ścian sześcianu (podłodze, suficie lub czterech ścianach bocznych), więc jego pole podstawy wynosi $P_p = a^2$,
+- ma wierzchołek w środku $O$, więc jego wysokość to dokładnie **połowa krawędzi sześcianu**: $H = \frac{a}{2}$.
 
 ```text
           +-------------+
@@ -122,25 +142,25 @@ final: 'V_{\text{ostrosłupa}} = \frac{1}{3} P_p \cdot H'
 result: 'Objętość ostrosłupa wynosi dokładnie $\frac{1}{3}$ iloczynu pola podstawy i wysokości – czyli jedną trzecią objętości graniastosłupa o tej samej podstawie i tej samej wysokości.'
 ```
 
-Ten sam wynik daje drugi słynny podział sześcianu o krawędzi $a$: jeśli wybierzesz **jeden narożnik** sześcianu jako wspólny wierzchołek i połączysz go z trzema ścianami, które nie stykają się z tym narożnikiem (podłogą, tylną ścianą i prawą ścianą), sześcian rozpadnie się dokładnie na **trzy przystające ostrosłupy skośne** o podstawie $P_p = a^2$ i wysokości $H = a$:
+Ten sam wynik daje drugi słynny podział sześcianu o krawędzi $a$. Wybierz **jeden narożnik** sześcianu jako wspólny wierzchołek i połącz go z trzema ścianami, które nie stykają się z tym narożnikiem (podłogą, tylną i prawą ścianą). Sześcian rozpada się wtedy na **trzy przystające ostrosłupy skośne** o podstawie $P_p = a^2$ i wysokości $H = a$:
 
 $$
 3 \cdot V_{\text{skośnego}} = a^3
 $$
 
-Dzieląc obie strony przez $3$ i zapisując $a^3 = a^2 \cdot a = P_p \cdot H$, otrzymujemy dokładnie ten sam wzór:
+Dzieląc obie strony przez $3$ i zapisując $a^3 = a^2 \cdot a = P_p \cdot H$, otrzymujemy ten sam wzór:
 
 $$
 V_{\text{skośnego}} = \frac{1}{3} P_p \cdot H
 $$
 
-A dlaczego ten wzór działa dla **każdego** ostrosłupa – niezależnie od kształtu podstawy i tego, czy jest prosty, czy pochylony? Z powodu **zasady Cavalieriego**: wyobraź sobie wysoki stos cienkich kart do gry. Jeśli przesuniesz karty w bok, tworząc pochyloną wieżę, objętość stosu nie zmieni się ani o milimetr, ponieważ każdy poziomy przekrój na tej samej wysokości zachowuje to samo pole!
+Dlaczego ten wzór działa dla **każdego** ostrosłupa – prostego i pochylonego, o dowolnej podstawie? Odpowiada za to **zasada Cavalieriego**. Wyobraź sobie stos cienkich kart do gry: gdy przesuniesz karty w bok w pochyloną wieżę, objętość stosu nie zmienia się, bo każdy poziomy przekrój na tej samej wysokości zachowuje to samo pole.
 
-A dlaczego w 2D mamy $\frac{1}{2}$, a w 3D już $\frac{1}{3}$? W płaskim trójkącie szerokość maleje w stronę wierzchołka tylko w **jednym** wymiarze. W ostrosłupie przekrój kurczy się jednocześnie w **dwóch** wymiarach (w szerokości i w głębokości), więc w połowie wysokości pole przekroju wynosi już nie $\frac{1}{2}$, lecz tylko $\frac{1}{4}$ pola podstawy – ostrosłup jest więc znacznie „szczuplejszy” przy czubku niż trójkąt!
+A dlaczego w 2D pojawia się $\frac{1}{2}$, a w 3D już $\frac{1}{3}$? W płaskim trójkącie szerokość maleje w stronę wierzchołka tylko w **jednym** wymiarze. W ostrosłupie przekrój kurczy się jednocześnie w szerokości i w głębokości, więc w połowie wysokości ma już tylko $\frac{1}{4}$ pola podstawy – ostrosłup jest znacznie „szczuplejszy” przy czubku niż trójkąt.
 
 ## Przekątna prostopadłościanu: twierdzenie Pitagorasa dwa razy pod rząd
 
-Skąd bierze się słynny wzór na najdłuższą przekątną prostopadłościanu (na przykład na najdłuższy kij, który zmieści się w zamkniętym pudełku o wymiarach $a$, $b$, $c$)?
+**Przekątna prostopadłościanu** ($D$) to najdłuższy odcinek biegnący przez wnętrze bryły i łączący dwa najbardziej oddalone wierzchołki (jak najdłuższy kij mieszczący się w zamkniętym pudełku o wymiarach $a$, $b$, $c$). Nie leży ona w żadnej ścianie – dlatego wyznaczamy ją w dwóch krokach: najpierw przekątną podłogi $d$, a potem pionowy trójkąt prostokątny z $d$ i wysokością $c$. Zobacz to w przestrzeni:
 
 ```scene
 model: matematyka/przekroje-graniastoslupa-i-ostroslupa
@@ -288,6 +308,10 @@ done: Ten pięciokrokowy schemat rozwiązuje niemal każde zadanie maturalne z w
 
 ### Przykład 1: Graniastosłup prawidłowy trójkątny z kątem 60°
 
+**Zadanie:** Przekątna ściany bocznej graniastosłupa prawidłowego trójkątnego ma długość $d_b = 8$ i tworzy z krawędzią podstawy kąt $\alpha = 60^\circ$. Oblicz objętość $V$ oraz pole powierzchni całkowitej $P_c$ tego graniastosłupa.
+
+Najpierw obejrzyj wyciągnięty trójkąt na ścianie bocznej w modelu 3D, a potem prześledź rachunek krok po kroku:
+
 ```scene
 model: matematyka/przekroje-graniastoslupa-i-ostroslupa
 title: Przekątna ściany bocznej i kąt 60°
@@ -330,8 +354,6 @@ parts:
     name: Rachunek
     text: 'Twierdzenie Pitagorasa i miara kąta dla trójkąta na ścianie.'
 ```
-
-**Zadanie:** Przekątna ściany bocznej graniastosłupa prawidłowego trójkątnego ma długość $d_b = 8$ i tworzy z krawędzią podstawy kąt $\alpha = 60^\circ$. Oblicz objętość $V$ oraz pole powierzchni całkowitej $P_c$ tego graniastosłupa.
 
 ```derivation
 title: 'Przykład 1: Graniastosłup prawidłowy trójkątny z kątem 60°'
@@ -386,6 +408,10 @@ result: 'Objętość wynosi $V = 48$, a pole powierzchni całkowitej $P_c = 56\s
 
 ### Przykład 2: Ostrosłup prawidłowy czworokątny z danym cosinusem kąta
 
+**Zadanie:** W ostrosłupie prawidłowym czworokątnym wysokość ściany bocznej ma długość $h_b = 15$, a cosinus kąta $\beta$ nachylenia ściany bocznej do podstawy wynosi $\cos\beta = \frac{3}{5}$. Oblicz objętość $V$ i pole powierzchni całkowitej $P_c$ ostrosłupa.
+
+Poniższa scena pozwala obejrzeć oba trójkąty ostrosłupa używane w Przykładzie 2 i w kolejnym Przykładzie 3:
+
 ```scene
 model: matematyka/przekroje-graniastoslupa-i-ostroslupa
 title: Od kąta do pola i objętości ostrosłupa
@@ -438,8 +464,6 @@ parts:
     name: Rachunek
     text: 'Twierdzenie Pitagorasa albo kolejne wiersze rachunku pól i objętości.'
 ```
-
-**Zadanie:** W ostrosłupie prawidłowym czworokątnym wysokość ściany bocznej ma długość $h_b = 15$, a cosinus kąta $\beta$ nachylenia ściany bocznej do podstawy wynosi $\cos\beta = \frac{3}{5}$. Oblicz objętość $V$ i pole powierzchni całkowitej $P_c$ ostrosłupa.
 
 ```derivation
 title: 'Przykład 2: Ostrosłup prawidłowy czworokątny z danym cosinusem'

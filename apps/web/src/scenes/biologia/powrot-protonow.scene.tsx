@@ -1,10 +1,10 @@
+import { Przeplyw } from "../kit/Przeplyw";
 import {
   plansza,
   model,
   szereg,
   tekst,
   kolo,
-  strzalka,
   prostokat,
   blona,
   bialy,
@@ -47,7 +47,7 @@ export default model(0, 2, (etap, { przeciek }) => {
         const y = i < uGory ? 79 + Math.floor(j / 5) * 29 : 258 + Math.floor(j / 5) * 30;
         return kolo(x, y, 10, zloto);
       })}
-      {etap === 1 && strzalka(trasa, 86, trasa, 200, zloto, 6)}
+      {etap === 1 && <Przeplyw key={trasa} x={trasa} od={86} doY={200} kolor={zloto} grubosc={6} />}
       {tekst(274, 302, "macierz", blekit)}
     </>,
     "Nad błoną " + uGory + " protonów, pod nią " + (12 - uGory) + ".",

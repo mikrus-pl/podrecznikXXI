@@ -13,23 +13,40 @@ keywords: [substancja czynna, zobojętnianie, adsorpcja, węgiel aktywny, witami
 
 ## Magiczna tabletka? Nie – czysta chemia i fizyka!
 
-Otwórz w myślach domową apteczkę. Na jednej półce stoją obok siebie białe tabletki do ssania na zgagę, czarne kapsułki z węglem, przezroczyste kulki z witaminą D w oleju, kolorowe saszetki „na grypę” i tabletki przeciwbólowe. Z perspektywy pacjenta wszystkie wyglądają podobnie: połykasz tabletkę, popijasz wodą i po pół godzinie objaw znika.
+Otwórz w myślach domową apteczkę. Na jednej półce stoją tabletki na zgagę, kapsułki z węglem, kulki z witaminą D w oleju, saszetki na grypę i leki przeciwbólowe. Z perspektywy pacjenta działają podobnie: połykasz tabletkę, popijasz wodą i po pół godzinie objaw słabnie.
 
-Można odnieść wrażenie, że lek po prostu „wie”, gdzie boli albo gdzie pali. W rzeczywistości **żaden lek nie ma rozumu ani magicznego radaru**. Każda substancja czynna trafia do organizmu i zachowuje się ściśle według praw chemii i fizyki: jedna wchodzi w zwykłą reakcję kwas–zasada w żołądku, druga w ogóle nie wchłania się do krwi i działa jak mikroskopijny lep na toksyny, a trzecia wpasowuje się w konkretny enzym komórkowy jak klucz, który blokuje zamek.
+W rzeczywistości **żaden lek nie ma radaru ani nie „wie”, gdzie boli**. W każdej tabletce najważniejsza jest **substancja czynna** – konkretny związek chemiczny wywołujący działanie lecznicze. Towarzyszą jej **substancje pomocnicze** (np. skrobia, celuloza, stearynian magnezu), które nie leczą, lecz nadają tabletce kształt, smak lub ułatwiają jej rozpuszczenie w żołądku.
 
-Rozłóżmy na czynniki pierwsze cztery najważniejsze grupy preparatów z domowej apteczki i zobaczmy, co tak naprawdę dzieje się w organizmie po ich zażyciu.
+Każda substancja czynna podlega prawom chemii i fizyki. Jedna wchodzi w zwykłą reakcję kwas–zasada w żołądku, druga wiąże toksyny na swojej powierzchni bez wchłaniania do krwi, a trzecia blokuje konkretny enzym w komórkach. Rozłóżmy na czynniki pierwsze cztery główne grupy preparatów z domowej apteczki.
+
+```recap
+title: Przypomnienie – skala pH, polarność i grupy funkcyjne w lekach
+tabs:
+  - label: Skala pH i zobojętnianie
+    text: |
+      Skala pH opisuje odczyn roztworu wodnego ($\text{pH} < 7$ to odczyn kwasowy, $\text{pH} = 7$ – obojętny). W reakcji zobojętniania zasada wiąże jony $\text{H}^+$ kwasu, tworząc wodę i sól.
+    link: /lekcja/pp2026-lo-1-chemia-podstawowy/skala-ph-i-odczyn-roztworow-soli
+  - label: Polarność i rozpuszczalność
+    text: |
+      Zasada „podobne rozpuszcza się w podobnym” sprawia, że cząsteczki z polarnymi grupami (np. $-\text{OH}$) rozpuszczają się w wodzie, a cząsteczki z długimi fragmentami niepolarnymi – w tłuszczach.
+    link: /lekcja/pp2027-lo-2-chemia-podstawowy/fragmenty-polarne-i-niepolarne
+  - label: Grupy funkcyjne w lekach
+    text: |
+      Budowa cząsteczki leku – w tym jej grupy funkcyjne – decyduje o rozpuszczalności, wchłanianiu i sposobie oddziaływania z białkami organizmu.
+    link: /lekcja/pp2027-lo-2-chemia-podstawowy/rozpoznawanie-grup-w-lekach-i-naturze
+```
 
 ## 1. Środki na zgagę i nadkwasotę – reakcja zobojętniania w żołądku
 
 ### Głębokie „dlaczego?”: skąd bierze się pieczenie w przełyku?
 
-Twój żołądek to miniaturowy reaktor wypełniony sokiem żołądkowym zawierającym **kwas solny ($\text{HCl}$)** o bardzo niskim $\text{pH}$ – w granicach $1{,}5$–$2{,}0$. Ten silny kwas ma dwa zadania: zabija groźne bakterie trafiające z jedzeniem oraz aktywuje enzymy rozkładające białka (przekształca nieaktywny pepsynogen w trawiącą białka pepsynę). Ściany żołądka chroni przed samotrawieniem gruba warstwa zasadowego śluzu.
+Twój żołądek wypełnia sok żołądkowy zawierający **kwas solny ($\text{HCl}$)** o bardzo niskim $\text{pH}$ ($1{,}5\text{–}2{,}0$). Kwas ten zabija bakterie z jedzenia i uruchamia **enzymy** (wyspecjalizowane białka przyspieszające reakcje chemiczne, tu: trawiące białka pokarmowe). Przed samotrawieniem chroni żołądek gruba warstwa zasadowego śluzu.
 
-Problem zaczyna się wtedy, gdy kwaśna treść żołądka cofnie się w górę do przełyku (tzw. refluks) albo gdy kwasu wydziela się za dużo. Przełyk nie ma tak grubej osłony śluzowej – jony wodorowe $\text{H}^+$ natychmiast podrażniają jego delikatną błonę śluzową i receptory bólowe. To właśnie to chemiczne podrażnienie odczuwasz jako piekącą **zgagę**.
+Problem pojawia się przy **refluksie**, czyli cofaniu się kwaśnej treści żołądka w górę do przełyku, który nie ma tak grubej warstwy śluzu. Jony wodorowe $\text{H}^+$ drażnią wtedy błonę śluzową i wywołują piekącą **zgagę**.
 
-Jak szybko zmniejszyć stężenie jonów $\text{H}^+$ w żołądku? Wystarczy wrzucić do niego substancję o charakterze zasadowym (tzw. **antacidum**, środek zobojętniający), która zwiąże kwas w zwykłej **reakcji zobojętniania**!
+Jak szybko zmniejszyć stężenie jonów $\text{H}^+$? Podając substancję o charakterze zasadowym (środek zobojętniający, zwany **antacidum**), która wiąże kwas w **reakcji zobojętniania** – reakcji kwasu z zasadą lub węglanem dającej wodę i sól oraz podnoszącej pH.
 
-Tę reakcję znasz – przypomnij ją sobie na modelu drobinowym.
+Przypomnij sobie mechanizm zobojętniania na modelu drobinowym.
 
 ```scene
 model: chemia/skala-ph-i-zobojetnianie
@@ -103,7 +120,7 @@ $$
 \text{NaHCO}_3 + \text{HCl} \to \text{NaCl} + \text{H}_2\text{O} + \text{CO}_2\uparrow
 $$
 
-Nie poleca się jej jednak do częstego leczenia zgagi: dostarcza dużych ilości jonów $\text{Na}^+$ (niekorzystnych przy nadciśnieniu), uwalnia dużo $\text{CO}_2$, a gwałtowny skok $\text{pH}$ pobudza wydzielanie hormonu gastryny i zmusza żołądek do jeszcze intensywniejszego wydzielania kwasu (tzw. efekt odbicia).
+Nie poleca się jej jednak do częstego leczenia zgagi. Dostarcza dużych ilości jonów $\text{Na}^+$ (niekorzystnych przy nadciśnieniu) oraz uwalnia dużo $\text{CO}_2$. Co więcej, gwałtowny skok $\text{pH}$ pobudza wydzielanie gastryny i zmusza żołądek do produkcji jeszcze większej ilości kwasu (efekt odbicia).
 
 ## 2. Węgiel aktywny – fizyczna pułapka o powierzchni stadionu
 
@@ -127,7 +144,9 @@ Zwykły kawałek węgla drzewnego ma stosunkowo gładką powierzchnię. Gdy jedn
 
 Skala tego zjawiska robi ogromne wrażenie: **1 gram węgla aktywnego ma powierzchnię rozwiniętą od ok. $500$ do nawet $2\,000$–$3\,000\text{ m}^2$** (czyli kilku kortów tenisowych, a przy pojedynczej dawce leczniczej kilku gramów – powierzchnię pełnowymiarowego **boiska do piłki nożnej**!).
 
-Gdy toksyny bakteryjne, gazy jelitowe lub niektóre szkodliwe związki organiczne napotkają tę gigantyczną powierzchnię, przywierają do ścianek porów dzięki słabym oddziaływaniom międzycząsteczkowym (siłom van der Waalsa). Węgiel przechodzi przez jelita w całości i usuwa związane ze sobą toksyny na zewnątrz organizmu. Warto jednak wiedzieć, czego węgiel aktywny **nie wiąże skutecznie**: słabo adsorbuje drobne jony nieorganiczne, mocne kwasy i zasady, sole metali (np. żelaza czy litu) oraz alkohole (etanol, metanol), ponieważ te cząsteczki silniej oddziałują z wodą niż z niepolarnymi ściankami porów węgla. W każdym podejrzeniu ciężkiego zatrucia należy niezwłocznie wezwać pomoc medyczną (numer 112), a nie polegać wyłącznie na preparatach z apteczki!
+Gdy toksyny bakteryjne, gazy jelitowe lub szkodliwe związki organiczne napotkają tę powierzchnię, przywierają do ścianek porów. Utrzymują je tam słabe **oddziaływania międzycząsteczkowe (siły van der Waalsa)**, czyli przyciągania elektryczne działające między stykającymi się powierzchniami. Węgiel przechodzi przez jelita w całości i usuwa związane toksyny z organizmu.
+
+Warto jednak wiedzieć, czego węgiel aktywny **nie wiąże skutecznie**: drobnych jonów nieorganicznych, mocnych kwasów i zasad, soli metali (np. żelaza czy litu) oraz alkoholi (etanolu, metanolu). Cząsteczki te silniej oddziałują z wodą niż z niepolarnymi ściankami węgla. W każdym podejrzeniu ciężkiego zatrucia należy natychmiast wezwać pomoc medyczną (numer 112), a nie polegać wyłącznie na domowej apteczce.
 
 ```callout
 kind: definicja
@@ -151,8 +170,8 @@ Z poprzednich lekcji chemii organicznej znasz złotą zasadę: **podobne rozpusz
    - Mają polarne grupy funkcyjne, więc łatwo rozpuszczają się w osoczu krwi i w środowisku wodnym komórek (dlatego witaminę C kupisz jako tabletkę musującą do wody).
    - Organizm na ogół **nie tworzy ich dużych zapasów** (ważnym wyjątkiem jest witamina $\text{B}_{12}$ magazynowana w wątrobie). Gdy przyjmiesz dawkę większą, niż organizm potrzebuje, nerki po prostu odfiltrują nadmiar i wydalą go z moczem. Trudniej je więc przedawkować niż witaminy tłuszczowe, ale trzeba je regularnie dostarczać w diecie – a przyjmowanie ich w ogromnych, niepotrzebnych dawkach również bywa szkodliwe (np. wielogramowe dawki witaminy C podrażniają przewód pokarmowy i mogą sprzyjać kamicy nerkowej, a przewlekły nadmiar $\text{B}_6$ uszkadza nerwy).
 2. **Witaminy rozpuszczalne w tłuszczach (A, D, E, K – łatwy skrót: „ADEK”):**
-   - W ich strukturze dominują duże fragmenty niepolarne (hydrofobowe). Dlatego w jelicie wchłaniają się prawidłowo dopiero w obecności tłuszczów z posiłku (stąd miękkie kapsułki z witaminą D zawieszoną w oleju roślinnym!).
-   - Nie są łatwo wydalane z moczem – ich nadmiar **kumuluje się w wątrobie i tkance tłuszczowej**. Przyjmowanie wielkich dawek „na wszelki wypadek” bez badań krwi i konsultacji lekarskiej może prowadzić do groźnej **hiperwitaminozy** (np. nadmiar witaminy D podnosi poziom wapnia we krwi i uszkadza nerki, a nadmiar witaminy A uszkadza wątrobę i jest toksyczny dla płodu).
+   - W ich strukturze dominują duże fragmenty niepolarne (hydrofobowe, czyli odpychające wodę). Dlatego w jelicie wchłaniają się prawidłowo dopiero w obecności tłuszczów z posiłku – stąd kapsułki z witaminą D w oleju roślinnym.
+   - Nie są łatwo wydalane z moczem, więc ich nadmiar **kumuluje się w wątrobie i tkance tłuszczowej**. Przyjmowanie dużych dawek bez badań krwi i porady lekarza grozi **hiperwitaminozą** – stanem zatrucia organizmu nadmiarem witaminy (np. nadmiar witaminy D podnosi wapń we krwi i uszkadza nerki, a witaminy A uszkadza wątrobę).
 
 ### Lek bez recepty (OTC) czy suplement diety? To nie to samo!
 
@@ -174,7 +193,9 @@ Gdy skaleczysz palec albo zaatakuje Cię wirus grypy, uszkodzone lub zainfekowan
 - wywołują obrzęk i zaczerwienienie (stan zapalny),
 - w mózgu (w podwzgórzu) przestawiają „termostat” organizmu wyżej – pojawia się gorączka.
 
-Leki przeciwbólowe i przeciwgorączkowe działają jak **blokada enzymu COX**: przerywają produkcję prostaglandyn, wyciszając alarm bólowy i obniżając gorączkę. Niestety te same prostaglandyny mają w organizmie też pokojowe zadania – między innymi pobudzają ściany żołądka do wydzielania ochronnego śluzu oraz regulują przepływ krwi przez nerki! Z tego prostego faktu biochemicznego wynikają najważniejsze różnice i zagrożenia trzech najpopularniejszych leków:
+Leki przeciwbólowe i przeciwgorączkowe działają jak **blokada enzymu COX**: przerywają produkcję prostaglandyn, wyciszając alarm bólowy i obniżając gorączkę. Te same prostaglandyny pełnią też jednak zadania ochronne – pobudzają ściany żołądka do wydzielania śluzu i regulują przepływ krwi w nerkach.
+
+W toksykologii graniczną szkodliwość substancji opisuje się czasem **dawką śmiertelną ($\text{LD}_{50}$)** (dawką powodującą zgon połowy badanej grupy organizmów). Dla bezpieczeństwa pacjenta kluczowy jest jednak znacznie niższy, podany w ulotce **limit dawki dobowej**, bo już jego przekroczenie potrafi uszkodzić wątrobę lub nerki (np. przez toksyczne **metabolity** – produkty przemian leku w wątrobie). Zobacz najważniejsze różnice trzech popularnych leków:
 
 | Substancja czynna | Działanie | Jak działa i na co szczególnie uważać? |
 | :--- | :--- | :--- |
@@ -220,7 +241,7 @@ steps:
     text: 'Sprawdź, kto **nie może** brać tego leku – np. dzieci poniżej 12. roku życia (a w części preparatów do 16. r.ż.) w przypadku kwasu acetylosalicylowego, osoby z chorobą wrzodową żołądka przy ibuprofenie czy osoby z niewydolnością wątroby przy paracetamolu.'
   - icon: 4
     title: 'Sprawdź interakcje z innymi lekami, jedzeniem i alkoholem'
-    text: 'Ulotka ostrzega przed groźnymi połączeniami: **węgiel aktywny** blokuje wchłanianie innych leków (wymaga min. 2 h odstępu), **alkohol** dramatycznie nasila toksyczność paracetamolu dla wątroby, a leki z grupy **NLPZ** zaleca się zwykle przyjmować z posiłkiem.'
+    text: '**Interakcje** to wzajemny wpływ dwóch substancji przyjętych jednocześnie, który osłabia lek lub nasila jego toksyczność. Przykłady: **węgiel aktywny** blokuje wchłanianie innych leków (min. 2 h odstępu), **alkohol** nasila toksyczność paracetamolu dla wątroby, a leki **NLPZ** zwykle bierze się z posiłkiem.'
   - icon: 5
     title: 'Zwróć uwagę na działania niepożądane i skonsultuj wątpliwości'
     text: 'Częstość działań niepożądanych w ulotce (np. *rzadko* = u 1 do 10 osób na $10\,000$) pokazuje realny bilans korzyści i ryzyka. W razie jakichkolwiek wątpliwości zapytaj lekarza lub farmaceutę! Przeterminowanych leków nie wyrzucaj do kosza ani toalety – oddaj je do specjalnego pojemnika w aptece.'

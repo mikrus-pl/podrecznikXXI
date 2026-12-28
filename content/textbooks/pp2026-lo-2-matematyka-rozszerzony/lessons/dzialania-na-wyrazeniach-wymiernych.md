@@ -31,7 +31,7 @@ $$
 
 Sprawdźmy otrzymany wzór dla $x = 4$: licznik wynosi $2 \cdot 4 + 2 = 10$, a mianownik wynosi $4 \cdot 6 = 24$. Ułamek $\frac{10}{24}$ skraca się dokładnie do $\frac{5}{12}$.
 
-Na poziomie podstawowym spotyka się głównie proste równania wymierne z mianownikami pierwszego stopnia. Na poziomie rozszerzonym operujemy na dowolnych **wyrażeniach wymiernych** – mnożymy, dzielimy, dodajemy, odejmujemy i upraszczamy ułamki zawierające wielomiany drugiego, trzeciego i wyższych stopni. Kluczem do bezbłędnych rachunków jest jedna żelazna zasada: **najpierw rozkład na czynniki i dziedzina, dopiero potem działania i skracanie**.
+Podobne ułamki ze zmienną w mianowniku – nazywane **wyrażeniami wymiernymi** (czyli ilorazami dwóch wielomianów) – pojawiają się przy liczeniu średniej prędkości, oporu równoległych rezystorów w elektronice oraz stężeń roztworów. Ich sprawne upraszczanie otwiera drogę do badania funkcji wymiernych i granic. Na poziomie rozszerzonym mnożymy, dzielimy, dodajemy i odejmujemy ułamki z wielomianami wyższych stopni, trzymając się żelaznej zasady: **najpierw rozkład na czynniki i dziedzina, dopiero potem działania i skracanie**.
 
 ```recap
 title: Zanim zaczniesz – przypomnij sobie narzędzia z poziomu podstawowego
@@ -65,7 +65,7 @@ text: |
   W(x) = \frac{P(x)}{Q(x)}
   $$
 
-  w którym wielomian $Q(x)$ stojący w mianowniku nie jest wielomianem zerowym.
+  w którym wielomian $Q(x)$ stojący w mianowniku nie jest wielomianem zerowym (czyli nie jest stale równy zeru dla każdego $x$).
 
   **Dziedziną wyrażenia wymiernego** (oznaczaną literą $D$) nazywamy zbiór wszystkich liczb rzeczywistych $x$, dla których wielomian $Q(x)$ przyjmuje wartość różną od zera ($Q(x) \neq 0$). Gdy wyrażenie składa się z wielu ułamków lub zawiera dzielenie, dziedzinę wyznaczamy zawsze z postaci początkowej, przed wykonaniem jakichkolwiek uproszczeń.
 ```
@@ -84,7 +84,9 @@ $$
 \frac{A \cdot C}{B \cdot C} = \frac{A}{B}
 $$
 
-Widzisz warunek konieczny: wyrażenie $C$ musi być **wspólnym czynnikiem** (czyli mnożyć cały licznik i cały mianownik), a nie składnikiem sumy lub różnicy! Jeśli w liczniku lub mianowniku widzisz dodawanie albo odejmowanie, musisz najpierw rozłożyć oba wielomiany na iloczyn czynników.
+Widzisz warunek konieczny: wyrażenie $C$ musi być **wspólnym czynnikiem** (mnożyć cały licznik i cały mianownik), a nie **składnikiem sumy** (elementem połączonym znakiem plus lub minus). Jeśli w liczniku lub mianowniku widzisz dodawanie albo odejmowanie, najpierw rozłóż oba wielomiany na iloczyn czynników.
+
+Pamiętaj też o dziedzinie po skróceniu. Liczba wykluczona znika z wykresu na dwa sposoby: skrócony czynnik zostawia pojedynczą lukę („dziurkę”), a czynnik pozostały w mianowniku tworzy **asymptotę pionową** – linię graniczną, wzdłuż której wykres ucieka do nieskończoności. Zobacz tę różnicę na interaktywnym wykresie.
 
 ```scene
 model: matematyka/fala-wielomianu-krotnosc
@@ -186,7 +188,7 @@ $$
 
 Złota zasada praktyczna: **nigdy nie wymnażaj liczników ani mianowników na początku!** Jeśli najpierw rozłożysz wszystkie cztery wielomiany na czynniki, skrócisz wspólne nawiasy w kilka sekund i unikniesz rachunków na wielomianach czwartego lub piątego stopnia.
 
-Przy **dzieleniu** wyrażeń wymiernych mnożymy pierwszy ułamek przez odwrotność drugiego ułamka:
+Przy **dzieleniu** wyrażeń wymiernych mnożymy pierwszy ułamek przez **odwrotność** drugiego ułamka (czyli ułamek z zamienionym licznikiem i mianownikiem):
 
 $$
 \frac{A(x)}{B(x)} : \frac{C(x)}{D(x)} = \frac{A(x)}{B(x)} \cdot \frac{D(x)}{C(x)} \qquad \text{dla } B(x) \neq 0,\; D(x) \neq 0 \text{ oraz } C(x) \neq 0
@@ -202,54 +204,6 @@ Właśnie w tym miejscu kryje się najczęstsza pułapka maturalna. Jakie wielom
 kind: zapamietaj
 title: Trzy warunki dziedziny przy dzieleniu wyrażeń wymiernych
 text: 'Wyznaczając dziedzinę ilorazu $\frac{A(x)}{B(x)} : \frac{C(x)}{D(x)}$, zapisz zawsze **trzy** założenia: $B(x) \neq 0$, $D(x) \neq 0$ oraz $C(x) \neq 0$. Jedynie licznik $A(x)$ pierwszego ułamka może przyjmować wartość zero.'
-```
-
-```scene
-model: matematyka/fala-wielomianu-krotnosc
-title: Skąd biorą się dziurki w dzieleniu
-caption: 'Wykres wyniku z przykładu 2 i przykładu 3 po skróceniu. Pod wykresem dziedzina i źródło każdej wykluczonej liczby; na różowo – licznik dzielnika.'
-height: 480
-params: { tryb: wymierne, przyklad: dzielenie, porownaj: false }
-controls:
-  - id: przyklad
-    label: Przykład
-    type: choice
-    value: dzielenie
-    options: [{ value: dzielenie, label: 'przykład 2 (dzielenie)' }, { value: odejmowanie, label: 'przykład 3 (odejmowanie)' }]
-  - { id: porownaj, label: 'Pokaż wyrażenie skrócone bez dziurek', type: toggle, value: false }
-steps:
-  - title: Cztery wykluczone liczby
-    text: 'Mianowniki $x(x + 2)$ i $(x - 2)(x + 2)$ wyrzucają $0$, $-2$ i $2$. Licznik dzielnika $(x - 3)^2$ wyrzuca $3$ – po odwróceniu dzielnika trafia do mianownika.'
-    focus: dziedzina
-    state: { przyklad: dzielenie, porownaj: false }
-  - title: Asymptoty w 0 i 3
-    text: 'Po skróceniu zostaje $\frac{(x + 3)(x - 2)}{x(x - 3)}$. Zera mianownika $0$ i $3$ to asymptoty pionowe.'
-    focus: asymptota
-    state: { przyklad: dzielenie, porownaj: false }
-  - title: Fałszywe miejsce zerowe
-    text: 'Skrócony wzór zeruje się dla $x = 2$, ale $2$ nie należy do dziedziny – na osi $OX$ jest dziurka, nie miejsce zerowe. Druga dziurka: $x = -2$.'
-    focus: dziurki
-    state: { przyklad: dzielenie, porownaj: false }
-  - title: Przykład 3
-    text: 'Różnica $\frac{x + 3}{x^2 - 1} - \frac{2}{x^2 - x}$ upraszcza się do $\frac{x + 2}{x(x + 1)}$. Skrócony czynnik $(x - 1)$ zostawia dziurkę w $x = 1$.'
-    focus: dziurki
-    state: { przyklad: odejmowanie, porownaj: false }
-parts:
-  - id: wzor
-    name: Wyrażenie i postać skrócona
-    text: 'U góry wyrażenie wyjściowe, obok (w akcencie) – wynik po skróceniu.'
-  - id: dziedzina
-    name: Dziedzina i jej źródła
-    text: 'Każda wykluczona liczba z podpisem, skąd pochodzi.'
-  - id: asymptota
-    name: Asymptoty pionowe
-    text: 'Zera mianownika wyniku.'
-  - id: dziurki
-    name: Dziurki
-    text: 'Wykluczone liczby, w których skrócony wzór ma wartość.'
-  - id: wykres
-    name: Wykres
-    text: 'Wykres wyniku po skróceniu, w prawdziwej skali.'
 ```
 
 Zobaczmy całą procedurę na przykładzie ilorazu dwóch ułamków z wielomianami kwadratowymi.
@@ -304,7 +258,7 @@ tabs:
     link: /lekcja/pp2026-lo-2-matematyka-podstawowy/funkcja-kwadratowa-trzy-postacie-paraboli
     linkLabel: Wróć do postaci iloczynowej trójmianu
   - label: Jak to się łączy z odejmowaniem ułamków?
-    text: 'W odejmowaniu wyrażeń wymiernych najczęściej traci się punkty w dwóch momentach: przy opuszczaniu nawiasu po znaku minus w liczniku oraz wtedy, gdy zapomni się rozłożyć otrzymany licznik na czynniki i sprawdzić, czy wynik da się jeszcze skrócić.'
+    text: 'W odejmowaniu wyrażeń wymiernych najczęstszy błąd to zła zmiana znaków po minusie w liczniku. Druga pułapka to brak rozkładu wynikowego licznika na czynniki, który mógłby odsłonić końcowe skrócenie.'
 ```
 
 Warto znać jeszcze jeden drobny, ale niezwykle przydatny trik na mianowniki różniące się jedynie kolejnością odejmowania, takie jak $(x - 3)$ oraz $(3 - x)$. Ponieważ $3 - x = -(x - 3)$, zachodzi równość:
@@ -355,6 +309,56 @@ parts:
         why: 'Liczba $1$ nie należy do dziedziny, więc $(x - 1) \neq 0$ i wolno przez ten czynnik podzielić licznik i mianownik.'
     final: '\frac{x + 3}{x^2 - 1} - \frac{2}{x^2 - x} = \frac{x + 2}{x(x + 1)}'
 result: 'Równość zachodzi dla $x \in \mathbb{R} \setminus \{-1, 0, 1\}$. Test dla $x = 2$: wyjściowo $\frac{5}{3} - \frac{2}{2} = \frac{5}{3} - 1 = \frac{2}{3}$, a uproszczony wynik daje $\frac{4}{6} = \frac{2}{3}$.'
+```
+
+Porównaj teraz na wykresie oba rozwiązane przykłady (dzielenie z przykładu 2 i odejmowanie z przykładu 3), zwracając uwagę na dziurki i asymptoty wynikające z dziedziny.
+
+```scene
+model: matematyka/fala-wielomianu-krotnosc
+title: Skąd biorą się dziurki w dzieleniu i odejmowaniu
+caption: 'Wykres wyniku z przykładu 2 i przykładu 3 po skróceniu. Pod wykresem dziedzina i źródło każdej wykluczonej liczby; na różowo – licznik dzielnika.'
+height: 480
+params: { tryb: wymierne, przyklad: dzielenie, porownaj: false }
+controls:
+  - id: przyklad
+    label: Przykład
+    type: choice
+    value: dzielenie
+    options: [{ value: dzielenie, label: 'przykład 2 (dzielenie)' }, { value: odejmowanie, label: 'przykład 3 (odejmowanie)' }]
+  - { id: porownaj, label: 'Pokaż wyrażenie skrócone bez dziurek', type: toggle, value: false }
+steps:
+  - title: Cztery wykluczone liczby
+    text: 'Mianowniki $x(x + 2)$ i $(x - 2)(x + 2)$ wyrzucają $0$, $-2$ i $2$. Licznik dzielnika $(x - 3)^2$ wyrzuca $3$ – po odwróceniu dzielnika trafia do mianownika.'
+    focus: dziedzina
+    state: { przyklad: dzielenie, porownaj: false }
+  - title: Asymptoty w 0 i 3
+    text: 'Po skróceniu zostaje $\frac{(x + 3)(x - 2)}{x(x - 3)}$. Zera mianownika $0$ i $3$ to asymptoty pionowe.'
+    focus: asymptota
+    state: { przyklad: dzielenie, porownaj: false }
+  - title: Fałszywe miejsce zerowe
+    text: 'Skrócony wzór zeruje się dla $x = 2$, ale $2$ nie należy do dziedziny – na osi $OX$ jest dziurka, nie miejsce zerowe. Druga dziurka: $x = -2$.'
+    focus: dziurki
+    state: { przyklad: dzielenie, porownaj: false }
+  - title: Przykład 3
+    text: 'Różnica $\frac{x + 3}{x^2 - 1} - \frac{2}{x^2 - x}$ upraszcza się do $\frac{x + 2}{x(x + 1)}$. Skrócony czynnik $(x - 1)$ zostawia dziurkę w $x = 1$.'
+    focus: dziurki
+    state: { przyklad: odejmowanie, porownaj: false }
+parts:
+  - id: wzor
+    name: Wyrażenie i postać skrócona
+    text: 'U góry wyrażenie wyjściowe, obok (w akcencie) – wynik po skróceniu.'
+  - id: dziedzina
+    name: Dziedzina i jej źródła
+    text: 'Każda wykluczona liczba z podpisem, skąd pochodzi.'
+  - id: asymptota
+    name: Asymptoty pionowe
+    text: 'Zera mianownika wyniku.'
+  - id: dziurki
+    name: Dziurki
+    text: 'Wykluczone liczby, w których skrócony wzór ma wartość.'
+  - id: wykres
+    name: Wykres
+    text: 'Wykres wyniku po skróceniu, w prawdziwej skali.'
 ```
 
 ```steps

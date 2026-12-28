@@ -13,12 +13,34 @@ keywords: [wzory skróconego mnożenia, kwadrat sumy, kwadrat różnicy, różni
 
 ## Zagadka powiększonego tarasu – największy grzech liceum
 
-Wyobraź sobie kwadratowy taras o boku $a = 3\ \text{m}$. Jego pole to $3^2 = 9\ \text{m}^2$. Postanawiasz go powiększyć i dokładasz z dwóch prostopadłych stron po $b = 2\ \text{m}$. Nowy taras nadal jest kwadratem, a jego bok ma długość $a + b$, czyli $3 + 2 = 5\ \text{m}$.
+Wyobraź sobie kwadratowy taras o boku $a = 3\ \text{m}$. Jego pole to $3^2 = 9\ \text{m}^2$. Powiększasz go, dokładając z dwóch prostopadłych stron pasy o szerokości $b = 2\ \text{m}$. Nowy taras nadal jest kwadratem, a jego bok ma długość $a + b$, czyli $3 + 2 = 5\ \text{m}$.
 
-Ile wynosi pole nowego tarasu? Oczywiście $5^2 = 25\ \text{m}^2$.
-A teraz policz sumę samych kwadratów $a^2 + b^2$: z $3^2 = 9\ \text{m}^2$ oraz $2^2 = 4\ \text{m}^2$ dostajemy zaledwie $9 + 4 = 13\ \text{m}^2$.
+Ile wynosi pole nowego tarasu? Dokładnie $5^2 = 25\ \text{m}^2$. Tymczasem suma samych kwadratów $a^2 + b^2$ daje $3^2 + 2^2 = 9 + 4 = 13\ \text{m}^2$. Skąd bierze się brakujące $12\ \text{m}^2$? Odpowiedź na tę zagadkę prowadzi do **wzorów skróconego mnożenia** – narzędzia, które w architekturze, fizyce i codziennej algebrze pozwala błyskawicznie liczyć w pamięci, upraszczać pierwiastki i rozkładać wyrażenia na czynniki.
 
-Chwila! **Gdzie zniknęło $12\ \text{m}^2$ tarasu?!**
+```recap
+title: Zanim zaczniesz – trzy podstawy przydatne w tej lekcji
+tabs:
+  - label: Potęgowanie iloczynu i pierwiastki
+    text: |
+      Podnosząc iloczyn do kwadratu, potęgujemy każdy czynnik: $(3x)^2 = 9x^2$. Pierwiastek podniesiony do kwadratu wraca do liczby pod pierwiastkiem: $(\sqrt{5})^2 = 5$.
+    link: /lekcja/pp2026-lo-1-matematyka-podstawowy/podstawy-potegi-i-pierwiastki
+  - label: Wyłączanie czynnika przed nawias
+    text: |
+      Rozkład wyrażenia na czynniki często zaczyna się od wyłączenia wspólnego czynnika przed nawias (np. $2x^2 - 18 = 2(x^2 - 9)$).
+    link: /lekcja/pp2026-lo-1-matematyka-podstawowy/t-ii-1
+  - label: Mnożenie nawiasów i kolejność działań
+    text: |
+      Wzory skróconego mnożenia są skrótem od zwykłego mnożenia nawiasu przez nawias według prawa rozdzielności: każdy składnik pierwszego nawiasu mnożymy przez każdy składnik drugiego.
+    link: /lekcja/pp2026-lo-1-matematyka-podstawowy/podstawy-nawiasy-i-kolejnosc
+```
+
+Przetnij w myślach duży kwadrat o boku $a + b$ wzdłuż starych krawędzi tarasu. Rozpadnie się nie na dwa, lecz na **cztery** kawałki:
+1. stary kwadrat w lewym górnym rogu o polu $a^2$ ($3 \cdot 3 = 9$),
+2. mały nowy kwadrat w prawym dolnym rogu o polu $b^2$ ($2 \cdot 2 = 4$),
+3. prawy pasek – prostokąt o bokach $a$ i $b$, czyli polu $ab$ ($3 \cdot 2 = 6$),
+4. dolny pasek – drugi identyczny prostokąt o bokach $a$ i $b$, czyli polu $ab$ ($3 \cdot 2 = 6$).
+
+Razem te cztery części dają dokładnie $9 + 6 + 6 + 4 = 25\ \text{m}^2$. Właśnie z dwóch brakujących pasków bierze się środkowy wyraz **$+2ab$**! Zobacz ten podział na interaktywnym rysunku.
 
 ```scene
 model: matematyka/kwadrat-wzorow
@@ -69,29 +91,15 @@ parts:
     text: 'Pole liczone dwa razy: jako $(a + b)^2$ i jako suma czterech kawałków. Wynik zawsze ten sam.'
 ```
 
-Narysuj w myślach ten duży kwadrat o boku $a + b$ i przetnij go wzdłuż starych krawędzi. Rozpadnie się nie na dwa, lecz na **cztery** kawałki:
-1. stary kwadrat w lewym górnym rogu o polu $a^2$ ($3 \cdot 3 = 9$),
-2. mały nowy kwadrat w prawym dolnym rogu o polu $b^2$ ($2 \cdot 2 = 4$),
-3. prawy pasek – prostokąt o bokach $a$ i $b$, czyli polu $ab$ ($3 \cdot 2 = 6$),
-4. dolny pasek – drugi identyczny prostokąt o bokach $a$ i $b$, czyli polu $ab$ ($3 \cdot 2 = 6$).
-
-Razem te cztery części dają dokładnie $9 + 6 + 6 + 4 = 25\ \text{m}^2$. Właśnie stąd bierze się środkowy wyraz **$+2ab$**!
-
 ```callout
 kind: uwaga
 title: Najczęstszy błąd w całym liceum – rozbrojony raz na zawsze
 text: 'Zapamiętaj obrazek czterech kawałków tarasu: **$(a + b)^2 \neq a^2 + b^2$** (dla $a, b \neq 0$). Gdy podnosisz sumę lub różnicę do kwadratu, ZAWSZE pojawia się podwojony iloczyn $2ab$! Sprawdź choćby dla $a = 1$ i $b = 1$: kwadrat sumy wynosi $(1 + 1)^2 = 4$, podczas gdy suma kwadratów to $1^2 + 1^2 = 2$.'
 ```
 
-```callout
-kind: wskazowka
-title: Chcesz przypomnieć sobie potęgowanie iloczynu i działania na pierwiastkach?
-text: 'We wzorach skróconego mnożenia często pojawia się $(3x)^2 = 9x^2$ oraz $(\sqrt{5})^2 = 5$. Jeśli chcesz na szybko odświeżyć te reguły, zajrzyj bez wstydu do lekcji [Potęgi, pierwiastki i łączenie wszystkiego w jednym wzorze](/lekcja/pp2026-lo-1-matematyka-podstawowy/podstawy-potegi-i-pierwiastki).'
-```
-
 ## Trzy wzory, które trzeba znać jak tabliczkę mnożenia
 
-Wszystkie trzy wzory wynikają ze zwykłego mnożenia nawiasu przez nawias – po prostu powtarzają się tak często, że zamiast za każdym razem mnożyć „każdy z każdym”, korzystamy ze skrótu.
+Wszystkie trzy wzory wynikają ze zwykłego mnożenia nawiasu przez nawias – powtarzają się jednak tak często, że zamiast mnożyć „każdy z każdym”, korzystamy ze skrótu. Zwróć uwagę na precyzję nazw: **suma** to wynik dodawania, **różnica** to wynik odejmowania, a **iloczyn** to wynik mnożenia. **Kwadrat różnicy** $(a - b)^2$ i **różnica kwadratów** $a^2 - b^2$ to zupełnie inne wyrażenia!
 
 ```callout
 kind: definicja
@@ -196,7 +204,7 @@ result: 'Wzór zachodzi dla dowolnych liczb rzeczywistych $a$ i $b$ – w wyprow
 Zwróć też uwagę, że w kwadracie różnicy znak minus stoi **tylko przed $2ab$**, natomiast przy $b^2$ ZAWSZE jest **plus**, ponieważ $(-b)^2 = +b^2$.
 
 ### Uwaga na współczynniki przy literach!
-Kiedy w miejsce $a$ lub $b$ wstawiasz cały jednomian, np. $3x$, podnoś do kwadratu **i liczbę, i literę**:
+Kiedy w miejsce $a$ lub $b$ wstawiasz cały **jednomian** (pojedynczy iloczyn liczby i litery, np. $3x$), podnoś do kwadratu **i liczbę, i literę**:
 
 ```derivation
 title: 'Przykład – kwadrat różnicy ze współczynnikiem przy zmiennej'
@@ -215,7 +223,7 @@ result: 'Częsta pomyłka to napisanie $3x^2$ zamiast $9x^2$ – nawias wokół 
 
 ## Cztery supermoce wzorów skróconego mnożenia
 
-Wzory skróconego mnożenia to nie sztuka dla sztuki. Działają w **obie strony** (od lewej do prawej: **rozwijanie**, od prawej do lewej: **zwijanie / rozkład na czynniki**) i dają cztery konkretne korzyści.
+Wzory skróconego mnożenia działają w **obie strony**. Czytanie od lewej do prawej to **rozwijanie** – zamiana nawiasów na sumę (np. $(x + 3)^2 = x^2 + 6x + 9$). Czytanie od prawej do lewej to **zwijanie** albo **rozkład na czynniki** – zapisanie sumy jako iloczynu, czyli w **postaci iloczynowej** (np. $x^2 - 16 = (x - 4)(x + 4)$). Zobaczmy cztery konkretne zastosowania.
 
 ### 1. Szybkie rachunki w pamięci (bez kalkulatora!)
 
@@ -292,7 +300,7 @@ parts:
 result: 'W przykładzie b) z iloczynu dwóch liczb niewymiernych otrzymaliśmy liczbę całkowitą $3$.'
 ```
 
-Tę drugą sztuczkę wykorzystujemy do **usuwania niewymierności z mianownika** ułamka. Jeśli w mianowniku stoi $\sqrt{3} - 1$, mnożymy licznik i mianownik przez wyrażenie sprzężone $\sqrt{3} + 1$:
+Tę drugą sztuczkę wykorzystujemy do **usuwania niewymierności z mianownika** ułamka – czyli pozbycia się pierwiastka (liczby **niewymiernej**, której nie da się zapisać jako ułamek zwykły) z mianownika bez zmiany wartości całego ułamka. Jeśli w mianowniku stoi $\sqrt{3} - 1$, mnożymy licznik i mianownik przez **wyrażenie sprzężone** $\sqrt{3} + 1$ (wyrażenie o tych samych dwóch składnikach, ale z przeciwnym znakiem między nimi):
 
 ```derivation
 title: 'Przykład – usuwanie niewymierności z mianownika'
@@ -317,7 +325,7 @@ final: '\frac{4}{\sqrt{3} - 1} = 2\sqrt{3} + 2'
 ```
 
 ### 3. Rozkład na czynniki (wzory „od tyłu”)
-To najważniejsze zastosowanie wzorów w równaniach i funkcjach. Szukasz wtedy w wyrażeniu kwadratów:
+To najważniejsze zastosowanie wzorów w równaniach i funkcjach. Szukasz wtedy w wyrażeniu kwadratów, aby zapisać sumę w **postaci iloczynowej** (jako iloczyn nawiasów lub kwadrat jednego nawiasu):
 
 | wyrażenie | jak rozpoznać wzór? | postać iloczynowa (po rozkładzie) |
 |---|---|---|
@@ -330,7 +338,7 @@ To najważniejsze zastosowanie wzorów w równaniach i funkcjach. Szukasz wtedy 
 ```callout
 kind: ciekawostka
 title: Czy sumę kwadratów a² + b² też da się rozłożyć?
-text: 'W zbiorze liczb rzeczywistych wyrażenia $x^2 + 9$ (sumy kwadratów z plusem!) **nie da się** rozłożyć na czynniki liniowe. Wzór z nawiasami $(a - b)(a + b)$ działa wyłącznie dla **różnicy** kwadratów $a^2 - b^2$.'
+text: 'W zbiorze liczb rzeczywistych wyrażenia $x^2 + 9$ (sumy kwadratów z plusem!) **nie da się** rozłożyć na **czynniki liniowe** (czyli na iloczyn dwóch nawiasów, w których $x$ stoi tylko w pierwszej potędze). Wzór z nawiasami $(a - b)(a + b)$ działa wyłącznie dla **różnicy** kwadratów $a^2 - b^2$.'
 ```
 
 ### 4. Łączenie wyłączania przed nawias ze wzorem

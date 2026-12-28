@@ -13,13 +13,17 @@ keywords: [przekrój ostrosłupa, ostrosłup prawidłowy, przekrój osiowy, prze
 
 ## Jak wygląda wnętrze piramidy po jednym cięciu laserem?
 
-Wyobraź sobie pełny drewniany model ostrosłupa prawidłowego czworokątnego $ABCDS$ (jego podstawa $ABCD$ jest kwadratem, a spodek $O$ wysokości $SO$ leży dokładnie w punkcie przecięcia przekątnych tego kwadratu). Przetnijmy ten drewniany ostrosłup jednym, idealnie płaskim cięciem piły laserowej. Ślad, jaki płaszczyzna tnąca zostawia wewnątrz bryły, jest wielokątem płaskim – nazywamy go **przekrojem ostrosłupa**.
+Przekroje ostrosłupów pojawiają się przy projektowaniu dachów wielospadowych, konstrukcji piramidalnych, w skanowaniu 3D oraz w zadaniach maturalnych ze stereometrii. Zwykły rysunek bryły na kartce ukrywa długości odcinków wewnątrz ostrosłupa i zniekształca kąty między płaszczyznami. Poprowadzenie dobrze dobranego przekroju zamienia trudny problem 3D w **płaską figurę** – trójkąt lub trapez – w której bezbłędnie działają twierdzenie Pitagorasa, podobieństwo i trygonometria.
 
-Zanim przejdziemy do jakichkolwiek wzorów, porównaj trzy konkretne cięcia tego samego ostrosłupa o krawędzi podstawy $a = 8\text{ cm}$ i wysokości $H = 6\text{ cm}$:
+Wyobraź sobie drewniany **ostrosłup prawidłowy** czworokątny $ABCDS$. Oznacza to, że jego podstawa $ABCD$ jest kwadratem, a **spodek wysokości** $O$ (punkt, w którym wysokość $SO$ przebija podstawę pod kątem prostym) leży dokładnie w środku przecięcia przekątnych tego kwadratu. Gdy przetniemy bryłę idealnie płaską **płaszczyzną tnącą**, część wspólna tej płaszczyzny i bryły tworzy płaski wielokąt – **przekrój ostrosłupa**.
 
-1. **Cięcie przez wierzchołek $S$ oraz przekątną podstawy $AC$:** płaszczyzna przecina podstawę wzdłuż przekątnej $AC$ i ściany boczne wzdłuż krawędzi bocznych $SA$ oraz $SC$. Otrzymujemy trójkąt równoramienny $\triangle ASC$ o podstawie długości $d = 8\sqrt{2}\text{ cm}$ i wysokości $H = 6\text{ cm}$.
-2. **Cięcie przez wierzchołek $S$ oraz środki $M$ i $N$ przeciwległych krawędzi podstawy $AB$ i $CD$:** płaszczyzna przecina dwie naprzeciwległe ściany boczne wzdłuż ich wysokości $SM$ i $SN$. Otrzymujemy zupełnie inny trójkąt równoramienny $\triangle MSN$ o podstawie długości $a = 8\text{ cm}$ i tej samej wysokości $H = 6\text{ cm}$.
-3. **Cięcie przechodzące przez krawędź podstawy $AB$, ale pochylone ukośnie tak, że przecina krawędzie boczne $SC$ i $SD$ w punktach $K$ i $L$:** płaszczyzna nie przechodzi już przez wierzchołek $S$, lecz odcina górną część ostrosłupa. Otrzymujemy czworokąt $ABKL$, który okazuje się **trapezem równoramiennym**!
+Zanim przejdziemy do wzorów, porównaj trzy konkretne cięcia tego ostrosłupa o krawędzi podstawy $a = 8\text{ cm}$ i wysokości $H = 6\text{ cm}$:
+
+1. **Cięcie przez wierzchołek $S$ oraz przekątną podstawy $AC$:** płaszczyzna tnie podstawę wzdłuż $AC$ i ściany wzdłuż krawędzi bocznych $SA$ oraz $SC$. Powstaje trójkąt równoramienny $\triangle ASC$ o podstawie $d = 8\sqrt{2}\text{ cm}$ i wysokości $H = 6\text{ cm}$.
+2. **Cięcie przez wierzchołek $S$ oraz środki $M$ i $N$ boków $AB$ i $CD$:** płaszczyzna przecina dwie naprzeciwległe ściany wzdłuż ich wysokości $SM$ i $SN$. Otrzymujemy trójkąt równoramienny $\triangle MSN$ o podstawie $a = 8\text{ cm}$ i tej samej wysokości $H = 6\text{ cm}$.
+3. **Cięcie ukośne przez krawędź podstawy $AB$:** płaszczyzna omija wierzchołek $S$ i przecina krawędzie boczne $SC$ oraz $SD$ w punktach $K$ i $L$. Odcina górną część ostrosłupa, a czworokąt $ABKL$ okazuje się **trapezem równoramiennym**.
+
+Obejrzyj wszystkie trzy cięcia w interaktywnym modelu 3D.
 
 ```scene
 model: matematyka/przekroje-graniastoslupa-i-ostroslupa
@@ -69,8 +73,6 @@ parts:
     text: 'Rozpoznany z długości boków i równoległości.'
 ```
 
-Po co matematycy i inżynierowie w ogóle wprowadzają przekroje brył? Zwykły rzut bryły trójwymiarowej na płaską kartkę ukrywa długości odcinków leżących we wnętrzu ostrosłupa oraz kąty między płaszczyznami. Poprowadzenie dobrze dobranego przekroju zamienia trudny problem przestrzenny w **płaską figurę geometryczną** (trójkąt lub trapez), w której możemy bez błędu stosować twierdzenie Pitagorasa, podobieństwo trójkątów oraz funkcje trygonometryczne.
-
 ```recap
 title: Zanim zaczniesz – przypomnij sobie trójkąty w ostrosłupach, trygonometrię i podobieństwo
 prompt: Otwórz wybraną kartę, aby odświeżyć pojęcia z poziomu podstawowego, z których zbudujemy wszystkie dzisiejsze obliczenia przekrojów.
@@ -93,7 +95,43 @@ tabs:
 
 ## Dwa przekroje osiowe w ostrosłupie czworokątnym i przekrój osiowy w ostrosłupie trójkątnym
 
-**Przekrojem osiowym ostrosłupa prawidłowego** nazywamy każdy przekrój płaszczyzną zawierającą **wysokość ostrosłupa $SO$** (czyli oś symetrii obrotowej całej bryły). Ponieważ przez prostą $SO$ można poprowadzić nieskończenie wiele płaszczyzn, w zadaniach wyróżniamy te położenia płaszczyzny, które tworzą najprostsze i najważniejsze trójkąty.
+**Przekrojem osiowym ostrosłupa prawidłowego** nazywamy każdy przekrój płaszczyzną zawierającą **wysokość ostrosłupa $SO$** (oś symetrii obrotowej bryły). Każda połowa takiego przekroju to płaski **trójkąt pomocniczy** – trójkąt prostokątny z kątem prostym przy spodku $O$, wyjęty z wnętrza bryły do obliczeń.
+
+```text
+  Ostrosłup prawidłowy czworokątny ABCDS:       Ostrosłup prawidłowy trójkątny ABCS:
+
+  (1) Przekrój przekątny ASC:                   (3) Przekrój osiowy ASD (D = środek BC):
+             S                                                  S
+            /|\                                                /|\
+        b  / | \  b                                       b   / | \  hb
+          /  |H \                                            /  |H \
+         / α |   \                                          / α | β \
+        A----O----C                                        A------O---D
+         \__ R __/                                          \_ R _/\_r_/
+          d = a*sqrt(2)                                      hp = a*sqrt(3)/2
+
+  (2) Przekrój przez środki boków MSN:
+             S
+            /|\
+       hb  / | \  hb
+          /  |H \
+         / β |   \
+        M----O----N
+         \__ r __/
+            a
+```
+
+Zwróć uwagę na trzeci rysunek – przekrój osiowy $\triangle ASD$ w ostrosłupie prawidłowym trójkątnym $ABCS$, gdzie $D$ jest środkiem boku $BC$. W odróżnieniu od ostrosłupa czworokątnego ten trójkąt **nie jest równoramienny**: jego lewy bok to krawędź boczna $SA = b$, a prawy to wysokość ściany bocznej $SD = h_b$.
+
+Spodek $O$ dzieli wysokość podstawy $AD = h_p$ w stosunku $AO : OD = 2 : 1$. Dzięki temu w jednym przekroju osiowym siedzą obok siebie oba trójkąty pomocnicze: $\triangle SOA$ (z kątem krawędzi bocznej $\alpha$) oraz $\triangle SOD$ (z kątem ściany bocznej $\beta$).
+
+| Ostrosłup prawidłowy | Przekrój osiowy | Podstawa przekroju | Boki boczne przekroju | Kąt przy podstawie przekroju | Wzór na pole przekroju |
+|---|---|---|---|---|---|
+| **Czworokątny** (bok podstawy $a$) | $\triangle ASC$ (przez przekątną podstawy) | $d = a\sqrt{2}$ | $b$ oraz $b$ (krawędzie boczne) | $\alpha$ (nachylenie krawędzi bocznej) | $P_{\triangle ASC} = \frac{1}{2} a\sqrt{2} \cdot H$ |
+| **Czworokątny** (bok podstawy $a$) | $\triangle MSN$ (przez środki przeciwległych boków) | $a$ | $h_b$ oraz $h_b$ (wysokości ścian bocznych) | $\beta$ (nachylenie ściany bocznej) | $P_{\triangle MSN} = \frac{1}{2} a \cdot H$ |
+| **Trójkątny** (bok podstawy $a$) | $\triangle ASD$ (przez krawędź $SA$ i środek $D$ boku $BC$) | $h_p = \frac{a\sqrt{3}}{2}$ | $b$ (krawędź boczna) oraz $h_b$ (wysokość ściany) | $\alpha$ przy wierzchołku $A$ oraz $\beta$ przy punkcie $D$ | $P_{\triangle ASD} = \frac{1}{2} \cdot \frac{a\sqrt{3}}{2} \cdot H = \frac{a\sqrt{3}}{4} \cdot H$ |
+
+Porównaj te przekroje osiowe i ich trójkąty pomocnicze na modelu 3D.
 
 ```scene
 model: matematyka/przekroje-graniastoslupa-i-ostroslupa
@@ -153,38 +191,6 @@ parts:
     name: Rodzaj i pole
     text: 'Pole liczone z modelu i zapisane dokładnie.'
 ```
-
-```text
-  Ostrosłup prawidłowy czworokątny ABCDS:       Ostrosłup prawidłowy trójkątny ABCS:
-
-  (1) Przekrój przekątny ASC:                   (3) Przekrój osiowy ASD (D = środek BC):
-             S                                                  S
-            /|\                                                /|\
-        b  / | \  b                                       b   / | \  hb
-          /  |H \                                            /  |H \
-         / α |   \                                          / α | β \
-        A----O----C                                        A------O---D
-         \__ R __/                                          \_ R _/\_r_/
-          d = a*sqrt(2)                                      hp = a*sqrt(3)/2
-
-  (2) Przekrój przez środki boków MSN:
-             S
-            /|\
-       hb  / | \  hb
-          /  |H \
-         / β |   \
-        M----O----N
-         \__ r __/
-            a
-```
-
-Przyjrzyj się uważnie trzeciemu rysunkowi – przekrojowi osiowemu $\triangle ASD$ w ostrosłupie prawidłowym trójkątnym $ABCS$ (punkt $D$ jest środkiem krawędzi podstawy $BC$). W odróżnieniu od ostrosłupa czworokątnego trójkąt $\triangle ASD$ **nie jest równoramienny**: jego lewym bokiem jest krawędź boczna $SA = b$, a prawym bokiem jest wysokość ściany bocznej $SD = h_b$. Ponieważ punkt $O$ dzieli wysokość podstawy $AD = h_p$ w stosunku $AO : OD = 2 : 1$, w tym jednym przekroju osiowym siedzą obok siebie oba klasyczne trójkąty prostokątne: $\triangle SOA$ (z kątem krawędzi bocznej $\alpha$) oraz $\triangle SOD$ (z kątem ściany bocznej $\beta$).
-
-| Ostrosłup prawidłowy | Przekrój osiowy | Podstawa przekroju | Boki boczne przekroju | Kąt przy podstawie przekroju | Wzór na pole przekroju |
-|---|---|---|---|---|---|
-| **Czworokątny** (bok podstawy $a$) | $\triangle ASC$ (przez przekątną podstawy) | $d = a\sqrt{2}$ | $b$ oraz $b$ (krawędzie boczne) | $\alpha$ (nachylenie krawędzi bocznej) | $P_{\triangle ASC} = \frac{1}{2} a\sqrt{2} \cdot H$ |
-| **Czworokątny** (bok podstawy $a$) | $\triangle MSN$ (przez środki przeciwległych boków) | $a$ | $h_b$ oraz $h_b$ (wysokości ścian bocznych) | $\beta$ (nachylenie ściany bocznej) | $P_{\triangle MSN} = \frac{1}{2} a \cdot H$ |
-| **Trójkątny** (bok podstawy $a$) | $\triangle ASD$ (przez krawędź $SA$ i środek $D$ boku $BC$) | $h_p = \frac{a\sqrt{3}}{2}$ | $b$ (krawędź boczna) oraz $h_b$ (wysokość ściany) | $\alpha$ przy wierzchołku $A$ oraz $\beta$ przy punkcie $D$ | $P_{\triangle ASD} = \frac{1}{2} \cdot \frac{a\sqrt{3}}{2} \cdot H = \frac{a\sqrt{3}}{4} \cdot H$ |
 
 ```callout
 kind: definicja
@@ -251,6 +257,56 @@ result: 'Pola przekrojów osiowych wynoszą $P_{\triangle MSN} = 16\sqrt{3}$ ora
 
 Zajmijmy się teraz przekrojami, które **nie przechodzą** przez wierzchołek ostrosłupa $S$. Najprostszy z nich powstaje wtedy, gdy płaszczyzna tnąca jest **równoległa do płaszczyzny podstawy**.
 
+Wyobraź sobie ostrosłup prawidłowy czworokątny o polu podstawy $P_p = 36\text{ cm}^2$ i wysokości $H = 10\text{ cm}$. Przetnij go równolegle do podstawy w połowie wysokości, czyli $h = 5\text{ cm}$ od wierzchołka $S$. Każda krawędź przekroju jest dokładnie **dwa razy krótsza** od odpowiadającej krawędzi podstawy ($k = \frac{h}{H} = \frac{1}{2}$).
+
+Czy pole przekroju wynosi połowę pola podstawy ($18\text{ cm}^2$)? **Nie!** Ponieważ długość i szerokość kwadratu zmalały dwukrotnie naraz, pole zmalało aż **czterokrotnie**:
+
+$$
+P_{\text{przekr}} = k^2 \cdot P_p = \left(\frac{1}{2}\right)^2 \cdot 36\text{ cm}^2 = 9\text{ cm}^2
+$$
+
+```callout
+kind: zapamietaj
+title: Skala w przekroju równoległym do podstawy – uwaga na punkt odniesienia!
+text: |
+  Jeżeli płaszczyzna równoległa do podstawy przecina ostrosłup o wysokości $H$ w odległości **$h$ od wierzchołka $S$** ($0 < h < H$), to przekrój jest wielokątem podobnym do podstawy w skali:
+
+  $$
+  k = \frac{h}{H}
+  $$
+
+  a jego pole wynosi $P_{\text{przekr}} = k^2 \cdot P_p$.
+
+  **Częsta pułapka:** w treści zadania często podana jest odległość płaszczyzny **od podstawy** (oznaczmy ją przez $d_p$), a nie od wierzchołka! Wtedy odległość od wierzchołka wynosi $h = H - d_p$, więc skala podobieństwa wynosi $k = \frac{H - d_p}{H}$.
+```
+
+A co się dzieje w **przekroju ukośnym**, czyli gdy płaszczyzna tnąca jest nachylona pod kątem do podstawy i omija wierzchołek $S$? Rozważ płaszczyznę przez krawędź podstawy $AB$ ostrosłupa $ABCDS$, która przecina krawędzie boczne $SC$ i $SD$ w punktach $K$ i $L$.
+
+1. **Kształt przekroju:** krawędź $AB$ jest równoległa do $CD$ w ścianie $\triangle SCD$, więc z reguły krawędzi równoległych mamy $KL \parallel CD \parallel AB$. Na ścianie $\triangle SCD$ podobieństwo $\triangle SKL \sim \triangle SCD$ daje $\lvert SK \rvert = \lvert SL \rvert$. Z przystawania trójkątów $\triangle SBK$ i $\triangle SAL$ (cecha BKB) wynika $\lvert AL \rvert = \lvert BK \rvert$, więc przekrój $ABKL$ jest **trapezem równoramiennym**.
+2. **Strategia obliczeń:** aby znaleźć wysokość i górną podstawę trapezu $ABKL$, **wstawiamy ten przekrój do przekroju osiowego $\triangle MSN$**. Punkty $M$ i $N$ to środki krawędzi podstawy $AB$ oraz $CD$.
+
+```text
+  Przekrój ukośny ABKL (trapez)        Widok z boku – trójkąt pomocniczy MSN!
+
+          L-------K                                    S
+         /|       |\                                  / \
+        / | h_tr  | \                                /   \
+       /  | (=MP) |  \                              /     * P (środek KL na boku SN!)
+      A---+-------M---B                            /    / \
+          (M = środek AB)                         /  h_tr  \
+                                                 /  /       \
+   W trójkącie ΔSCD odcinek KL || CD,           / / φ      β \
+   więc z podobieństwa ΔSKL ~ ΔSCD:            M--------------N
+      |KL| / |CD| = |SP| / |SN|                      a = |MN|
+```
+
+Spójrz, jak prosty staje się trójwymiarowy problem po narysowaniu płaskiego trójkąta $\triangle MSN$:
+- Krawędź $AB$ jest prostopadła do $MN$ i do wysokości $SO$, więc jest prostopadła do całej płaszczyzny $\triangle MSN$. Środek $P$ odcinka $KL$ leży na wysokości $SN$, więc odcinek $MP$ leży w płaszczyźnie $\triangle MSN$ i jest prostopadły do $AB$ oraz $KL$. Długość $\lvert MP \rvert$ to dokładna **wysokość trapezu $ABKL$**.
+- Ponieważ odcinki $MN$ i $MP$ wychodzą z punktu $M$ i są prostopadłe do $AB$, kąt $\varphi = \angle NMP$ jest dokładnym **kątem nachylenia przekroju do podstawy**.
+- Z podobieństwa $\triangle SKL \sim \triangle SCD$ (bo $KL \parallel CD$) stosunek górnej podstawy $KL$ do krawędzi $CD$ wynosi $\frac{\lvert KL \rvert}{\lvert CD \rvert} = \frac{\lvert SP \rvert}{\lvert SN \rvert}$.
+
+Przetestuj teraz oba typy cięć – równoległe do podstawy oraz ukośne przez krawędź $AB$ – w scenie 3D.
+
 ```scene
 model: matematyka/przekroje-graniastoslupa-i-ostroslupa
 title: Cięcie równoległe i cięcie ukośne
@@ -311,52 +367,6 @@ parts:
     name: Rodzaj, pole i kąt
     text: 'Liczone z modelu bryły.'
 ```
-
-Wyobraź sobie ostrosłup prawidłowy czworokątny o polu podstawy $P_p = 36\text{ cm}^2$ i wysokości $H = 10\text{ cm}$. Przetnij go płaszczyzną równoległą do podstawy dokładnie w połowie wysokości, czyli w odległości $h = 5\text{ cm}$ od wierzchołka $S$. Każda ściana boczna zostaje przecięta wzdłuż odcinka łączącego środki dwóch krawędzi bocznych – a więc każda krawędź przekroju jest dokładnie **dwa razy krótsza** od odpowiadającej krawędzi podstawy ($k = \frac{h}{H} = \frac{1}{2}$). Czy pole przekroju wynosi połowę pola podstawy ($18\text{ cm}^2$)? **Nie!** Ponieważ zarówno długość, jak i szerokość kwadratu zmniejszyły się dwukrotnie, jego pole zmniejszyło się aż **czterokrotnie**:
-
-$$
-P_{\text{przekr}} = k^2 \cdot P_p = \left(\frac{1}{2}\right)^2 \cdot 36\text{ cm}^2 = 9\text{ cm}^2
-$$
-
-```callout
-kind: zapamietaj
-title: Skala w przekroju równoległym do podstawy – uwaga na punkt odniesienia!
-text: |
-  Jeżeli płaszczyzna równoległa do podstawy przecina ostrosłup o wysokości $H$ w odległości **$h$ od wierzchołka $S$** ($0 < h < H$), to przekrój jest wielokątem podobnym do podstawy w skali:
-
-  $$
-  k = \frac{h}{H}
-  $$
-
-  a jego pole wynosi $P_{\text{przekr}} = k^2 \cdot P_p$.
-
-  **Częsta pułapka:** w treści zadania często podana jest odległość płaszczyzny **od podstawy** (oznaczmy ją przez $d_p$), a nie od wierzchołka! Wtedy odległość od wierzchołka wynosi $h = H - d_p$, więc skala podobieństwa wynosi $k = \frac{H - d_p}{H}$.
-```
-
-A co się dzieje, gdy płaszczyzna tnąca jest **ukośna** – na przykład przechodzi przez jedną krawędź podstawy $AB$ ostrosłupa prawidłowego czworokątnego $ABCDS$ i przecina przeciwległe krawędzie boczne $SC$ oraz $SD$ w ich punktach wewnętrznych $K$ i $L$?
-
-1. **Kształt przekroju:** krawędź $AB$ jest równoległa do krawędzi $CD$ leżącej w ścianie $\triangle SCD$. Na mocy reguły krawędzi równoległych odcinek przecięcia $KL$ musi być równoległy do $CD$, a zatem także do $AB$. Ponieważ punkty $A$ i $L$ leżą na ścianie $\triangle SAD$, a punkty $B$ i $K$ leżą na ścianie $\triangle SBC$, odcinki $AL$ i $BK$ są ramionami czworokąta $ABKL$. W ścianie $\triangle SCD$ z podobieństwa $\triangle SKL \sim \triangle SCD$ (ponieważ $KL \parallel CD$ oraz $\lvert SC \rvert = \lvert SD \rvert$) wynika równość $\lvert SK \rvert = \lvert SL \rvert$. W przystających ścianach bocznych $\triangle SBC$ i $\triangle SAD$ trójkąty $\triangle SBK$ i $\triangle SAL$ są więc przystające (cecha BKB: $\lvert SB \rvert = \lvert SA \rvert$, $\lvert SK \rvert = \lvert SL \rvert$, $\angle KSB = \angle LSA$), skąd $\lvert AL \rvert = \lvert BK \rvert$. Zatem przekrój $ABKL$ jest **trapezem równoramiennym**.
-2. **Jak znaleźć wysokość trapezu $ABKL$ oraz długość jego górnej podstawy $KL$?** Tu działa najważniejsza strategia całej lekcji: **wstawiamy przekrój ukośny do wnętrza przekroju osiowego $\triangle MSN$**, gdzie punkt $M$ jest środkiem krawędzi $AB$, a punkt $N$ jest środkiem krawędzi $CD$!
-
-```text
-  Przekrój ukośny ABKL (trapez)        Widok z boku – trójkąt pomocniczy MSN!
-
-          L-------K                                    S
-         /|       |\                                  / \
-        / | h_tr  | \                                /   \
-       /  | (=MP) |  \                              /     * P (środek KL na boku SN!)
-      A---+-------M---B                            /    / \
-          (M = środek AB)                         /  h_tr  \
-                                                 /  /       \
-   W trójkącie ΔSCD odcinek KL || CD,           / / φ      β \
-   więc z podobieństwa ΔSKL ~ ΔSCD:            M--------------N
-      |KL| / |CD| = |SP| / |SN|                      a = |MN|
-```
-
-Spójrz, jak prosty staje się trójwymiarowy problem po narysowaniu płaskiego trójkąta $\triangle MSN$:
-- Odcinek $MN$ jest prostopadły do krawędzi $AB$ (łączy środki przeciwległych boków kwadratu $ABCD$), a wysokość ostrosłupa $SO$ także jest prostopadła do $AB$. Zatem krawędź $AB$ jest prostopadła do całej płaszczyzny przekroju osiowego $\triangle MSN$. Ponieważ środek $P$ górnej podstawy $KL$ leży na wysokości $SN$ (jako środek odcinka równoległego do $CD$ w równoramiennym trójkącie $\triangle SCD$), odcinek $MP$ leży wewnątrz płaszczyzny $\triangle MSN$ – jest więc prostopadły do krawędzi $AB$, a tym samym do równoległej podstawy $KL$. Długość $\lvert MP \rvert$ jest zatem dokładną **wysokością trapezu $ABKL$**!
-- Ponieważ oba odcinki $MN$ i $MP$ wychodzą z punktu $M$ i są prostopadłe do krawędzi $AB$, kąt $\varphi = \angle NMP$ jest dokładnym **kątem nachylenia płaszczyzny przekroju do płaszczyzny podstawy**!
-- Z podobieństwa trójkątów $\triangle SKL \sim \triangle SCD$ (ponieważ $KL \parallel CD$) stosunek długości górnej podstawy $KL$ do krawędzi $CD$ jest równy stosunkowi odcinków na wysokości ściany bocznej $SN$: $\frac{\lvert KL \rvert}{\lvert CD \rvert} = \frac{\lvert SP \rvert}{\lvert SN \rvert}$.
 
 ```recap
 title: Przypomnienie – twierdzenie sinusów i objętości ostrosłupów
@@ -424,7 +434,7 @@ final: 'P_{ABKL} = 54\sqrt{3}'
 result: 'Przekrój $ABKL$ jest trapezem równoramiennym o podstawach $12$ i $6$ oraz wysokości $6\sqrt{3}$, a jego pole wynosi $54\sqrt{3}$.'
 ```
 
-Zobacz teraz, jak ta sama idea „wstawienia przekroju ukośnego w przekrój osiowy” działa sprawnie w **ostrosłupie prawidłowym trójkątnym**!
+Zobacz teraz, jak ta sama idea „wstawienia przekroju ukośnego w przekrój osiowy” działa w **ostrosłupie prawidłowym trójkątnym**. Gdy płaszczyzna przechodzi przez krawędź podstawy $AB$ i środek $E$ krawędzi bocznej $SC$, jej wysokość $ME$ leży dokładnie w przekroju osiowym $\triangle SMC$ ($M$ to środek $AB$).
 
 ```scene
 model: matematyka/przekroje-graniastoslupa-i-ostroslupa
@@ -709,8 +719,8 @@ questions:
 
 ## Podsumowanie
 
-- **Reguły wyznaczania przekroju:** punkty leżące na tej samej ścianie łączymy odcinkiem wewnątrz tej ściany, a w ostrosłupie o równoległych krawędziach podstawy płaszczyzna zawierająca krawędź podstawy $AB$ i przecinająca przeciwległą ścianę boczną wzdłuż odcinka przecina ją równolegle do $AB$.
-- **Przekroje osiowe ostrosłupa prawidłowego czworokątnego:** rozróżniaj przekrój przekątny $\triangle ASC$ (podstawa $d = a\sqrt{2}$, boki $b$, kąt $\alpha$) oraz przekrój przez środki przeciwległych krawędzi $\triangle MSN$ (podstawa $a$, boki $h_b$, kąt $\beta$); oba mają tę samą wysokość $H$.
-- **Przekrój osiowy ostrosłupa prawidłowego trójkątnego:** trójkąt $\triangle ASD$ ma podstawę równą wysokości podstawy $h_p = \frac{a\sqrt{3}}{2}$, a jego ramionami są krawędź boczna $b$ i wysokość ściany bocznej $h_b$; spodek $O$ dzieli podstawę $AD$ w stosunku $2 : 1$.
+- **Reguły wyznaczania przekroju:** punkty z jednej ściany łączymy odcinkiem na tej ścianie. W ostrosłupie o równoległych krawędziach podstawy płaszczyzna zawierająca $AB$ tnie przeciwległą ścianę boczną równolegle do $AB$.
+- **Przekroje osiowe ostrosłupa czworokątnego:** rozróżniaj przekrój przekątny $\triangle ASC$ (podstawa $a\sqrt{2}$, boki $b$, kąt $\alpha$) i przekrój przez środki krawędzi $\triangle MSN$ (podstawa $a$, boki $h_b$, kąt $\beta$). Oba mają tę samą wysokość $H$.
+- **Przekrój osiowy ostrosłupa trójkątnego:** trójkąt $\triangle ASD$ ma podstawę równą wysokości podstawy $h_p = \frac{a\sqrt{3}}{2}$, a jego boki to $b$ oraz $h_b$. Spodek $O$ dzieli odcinek $AD$ w stosunku $2 : 1$.
 - **Przekrój równoległy do podstawy:** jest podobny do podstawy w skali $k = \frac{h}{H}$ (gdzie $h$ to odległość od **wierzchołka** $S$), a jego pole wynosi $k^2 \cdot P_p$.
-- **Przekrój ukośny przez krawędź podstawy:** zawsze wstawiaj go do odpowiedniego **przekroju osiowego** ($\triangle MSN$ w ostrosłupie czworokątnym lub $\triangle SMC$ w trójkątnym) – płaski rysunek tego trójkąta pomocniczego natychmiast pokazuje wysokość przekroju, kąt jego nachylenia do podstawy oraz proporcję wyznaczającą górną podstawę trapezu.
+- **Przekrój ukośny przez krawędź podstawy:** wstawiaj go do odpowiedniego **przekroju osiowego** ($\triangle MSN$ w czworokątnym lub $\triangle SMC$ w trójkątnym). Płaski rysunek tego trójkąta od razu ujawnia wysokość przekroju, kąt nachylenia i proporcję podstaw.

@@ -13,6 +13,28 @@ keywords: [odwrotna proporcjonalność, hiperbola, współczynnik proporcjonalno
 
 ## 240 kilometrów do przejechania i 24 kawałki pizzy
 
+W życiu codziennym, fizyce i organizacji pracy często pojawiają się dwie powiązane wielkości, które zachowują się jak waga szalkowa: gdy jedna rośnie kilka razy, druga dokładnie tyle samo razy maleje. Tak działa czas przejazdu w zależności od prędkości, czas malowania hali w zależności od liczby pracowników, a w fizyce ciśnienie ściskanego gazu w zależności od jego objętości.
+
+Zrozumienie tej zależności odblokowuje dwie praktyczne umiejętności. Nauczysz się błyskawicznie rozwiązywać zadania z ruchem, pracą i fizyką bez wpadania w pułapkę błędnej „proporcji na krzyż” oraz nauczysz się czytać wykres **hiperboli** wraz z jej własnościami.
+
+```recap
+title: Zanim zaczniesz – przypomnij sobie dziedzinę funkcji i przedziały
+prompt: Wybierz kartę, aby odświeżyć pojęcia potrzebne przy badaniu funkcji z niewiadomą w mianowniku.
+tabs:
+  - label: Funkcja, dziedzina i monotoniczność
+    text: 'Dziedzina to zbiór wszystkich dozwolonych argumentów $x$, a zbiór wartości to wszystkie osiągane wyniki $y$. Monotoniczność określa, czy wykres rośnie, czy maleje w wybranym przedziale.'
+    link: /lekcja/pp2027-lo-1-matematyka-podstawowy/funkcja-i-jej-wykres
+    linkLabel: Wróć do funkcji i jej wykresu
+  - label: Zakaz dzielenia przez zero
+    text: 'W ułamku z niewiadomą $x$ w mianowniku mianownik nigdy nie może być równy zero – dlatego liczbę zerującą mianownik zawsze wykluczamy z dziedziny.'
+    link: /lekcja/pp2027-lo-2-matematyka-podstawowy/rownania-wymierne-i-dziedzina
+    linkLabel: Wróć do równań wymiernych i dziedziny
+  - label: Przedziały liczbowe na osi
+    text: 'Zapis $(-\infty, 0)$ oznacza wszystkie liczby ujemne, a $(0, +\infty)$ wszystkie liczby dodatnie – zero nie należy do żadnego z nich.'
+    link: /lekcja/pp2027-lo-1-matematyka-podstawowy/t-i-5
+    linkLabel: Wróć do przedziałów liczbowych
+```
+
 Wyobraź sobie podróż o długości dokładnie $240\text{ km}$. Ile czasu zajmie przejazd? To zależy od średniej prędkości $v$:
 
 | Średnia prędkość $v\text{ [km/h]}$ | Czas podróży $t = \frac{240}{v}\text{ [h]}$ | Iloczyn $v \cdot t$ |
@@ -65,12 +87,12 @@ $$
 v \cdot t = 240 \qquad \text{oraz} \qquad n \cdot k = 24
 $$
 
-Taka zależność nazywa się **odwrotną proporcjonalnością**.
+Taka zależność nazywa się **odwrotną proporcjonalnością**, a stałą liczbę $a$ (tutaj $240$ lub $24$) nazywamy **współczynnikiem proporcjonalności**.
 
 ```callout
 kind: definicja
 title: Odwrotna proporcjonalność i hiperbola
-text: 'Wielkości $x$ i $y$ są odwrotnie proporcjonalne, gdy dla każdej pary ich niezerowych wartości iloczyn $x \cdot y = a$ jest stałą niezerową liczbą ($a \neq 0$). Opisuje je funkcja $f(x) = \frac{a}{x}$, której dziedziną jest zbiór $D_f = \mathbb{R} \setminus \{0\}$. Wykresem tej funkcji jest krzywa złożona z dwóch oddzielnych gałęzi, nazywana **hiperbolą**.'
+text: 'Wielkości $x$ i $y$ są **odwrotnie proporcjonalne**, gdy dla każdej pary ich niezerowych wartości iloczyn $x \cdot y = a$ jest stałą niezerową liczbą ($a \neq 0$), zwaną **współczynnikiem proporcjonalności**. Opisuje je funkcja $f(x) = \frac{a}{x}$ o dziedzinie $D_f = \mathbb{R} \setminus \{0\}$. Jej wykresem jest **hiperbola** – krzywa złożona z dwóch oddzielnych gałęzi (nie jest jedną ciągłą linią prostą ani parabolą).'
 ```
 
 ## Głębokie dlaczego: przepaść w zerze, dwie gałęzie i wybór ćwiartek
@@ -137,7 +159,9 @@ Oczywiście nie wolno dzielić przez zero – stąd dziedzina $D_f = \mathbb{R} 
 - Z prawej strony (liczby dodatnie): $f(1) = 1$, $f(0{,}1) = 10$, $f(0{,}01) = 100$, $f(0{,}001) = 1000$. Im mniejszy dodatni mianownik, tym gwałtowniej wynik szybuje w stronę $+\infty$!
 - Z lewej strony (liczby ujemne): $f(-1) = -1$, $f(-0{,}1) = -10$, $f(-0{,}01) = -100$, $f(-0{,}001) = -1000$. Z lewej strony zera wykres spada pionowo w przepaść ku $-\infty$!
 
-Właśnie ta przepaść sprawia, że prosta $x = 0$ (oś $OY$) jest **asymptotą pionową** hiperboli. Z kolei gdy $\lvert x \rvert$ staje się ogromne (np. $x = 10\,000$ albo $x = -10\,000$), ułamek $\frac{a}{x}$ kurczy się niemal do zera, ale nigdy go nie osiąga (bo licznik $a \neq 0$). Dlatego prosta $y = 0$ (oś $OX$) jest **asymptotą poziomą**, a zbiór wartości wynosi $Z_f = \mathbb{R} \setminus \{0\}$.
+Zanim nazwiemy osie na rysunku, wyjaśnijmy jedno kluczowe pojęcie: **asymptota** to prosta graniczna, do której wykres zbliża się dowolnie blisko, lecz nigdy jej nie dotyka ani nie przecina (sama asymptota nie jest częścią wykresu).
+
+Właśnie ta przepaść w zerze sprawia, że prosta $x = 0$ (oś $OY$) jest **asymptotą pionową** hiperboli. Z kolei gdy $\lvert x \rvert$ staje się ogromne (np. $x = 10\,000$ albo $x = -10\,000$), ułamek $\frac{a}{x}$ kurczy się niemal do zera, ale nigdy go nie osiąga (bo licznik $a \neq 0$). Dlatego prosta $y = 0$ (oś $OX$) jest **asymptotą poziomą**, a zbiór wartości wynosi $Z_f = \mathbb{R} \setminus \{0\}$.
 
 A dlaczego w definicji wymagamy $a \neq 0$? Gdyby $a = 0$, mielibyśmy $f(x) = \frac{0}{x}$, czyli wartość stale równą $0$ dla każdego $x \neq 0$. Wykres zamieniłby się wtedy w poziomą prostą z dziurą w punkcie $(0, 0)$ – zwykłą funkcję stałą, a nie hiperbolę!
 
@@ -164,7 +188,7 @@ Nie trzeba uczyć się tej zasady na pamięć – wystarczy równanie $x \cdot y
                  * |                                | *
 ```
 
-Zauważ jeszcze jedną elegancką cechę: jeśli punkt $(x, y)$ leży na hiperboli, to punkt $(-x, -y)$ też na niej leży, ponieważ iloczyn $(-x) \cdot (-y)$ daje z powrotem $x \cdot y$, czyli $a$. Oznacza to, że każda hiperbola $f(x) = \frac{a}{x}$ jest **środkowo symetryczna względem początku układu $(0, 0)$**.
+Zauważ jeszcze jedną elegancką cechę: jeśli punkt $(x, y)$ leży na hiperboli, to punkt $(-x, -y)$ też na niej leży, ponieważ iloczyn $(-x) \cdot (-y)$ daje z powrotem $x \cdot y$, czyli $a$. Oznacza to, że każda hiperbola $f(x) = \frac{a}{x}$ jest **środkowo symetryczna względem początku układu $(0, 0)$** – każdemu jej punktowi odpowiada drugi punkt leżący dokładnie po przeciwnej stronie zera, w tej samej odległości.
 
 ## Słynna pułapka: czy hiperbola jest malejąca w całej dziedzinie?
 
@@ -196,7 +220,7 @@ Wzór $y = \frac{a}{x}$ pojawia się nieustannie w naukach przyrodniczych, ponie
 | Dziedzina | Zależność | Stały iloczyn | Interpretacja „na chłopski rozum” |
 |---|---|---|---|
 | Ruch jednostajny | $t = \frac{s}{v}$ | $v \cdot t = s$ | Dwa razy szybsza jazda skraca czas podróży o połowę. |
-| Prawo Boyle'a–Mariotte'a (gazy, stała masa i $T = \text{const}$) | $p = \frac{\text{const}}{V}$ | $p \cdot V = \text{const}$ | Gdy zatkasz strzykawkę i ściśniesz powietrze do połowy objętości, ciśnienie wzrośnie dwukrotnie. |
+| Prawo Boyle'a–Mariotte'a (gazy, stała masa i stała temperatura $T$) | $p = \frac{\text{stała}}{V}$ | $p \cdot V = \text{stała}$ | Gdy zatkasz strzykawkę i ściśniesz powietrze do połowy objętości, ciśnienie wzrośnie dwukrotnie. |
 | Prawo Ohma (stałe napięcie $U$) | $I = \frac{U}{R}$ | $I \cdot R = U$ | Dwukrotnie większy opór opornika zmniejsza natężenie prądu o połowę. |
 | Wspólna praca (ta sama wydajność) | $t = \frac{W}{n}$ | $n \cdot t = W$ | Dwa razy więcej identycznych pomp opróżni basen dwa razy szybciej. |
 | Prostokąt o stałym polu $P$ | $b = \frac{P}{a}$ | $a \cdot b = P$ | Aby zachować pole działki przy dwukrotnym wydłużeniu jednego boku, drugi trzeba skrócić o połowę. |
@@ -261,7 +285,7 @@ parts:
 ```reveal
 title: 'Zadanie 2: Prawo Boyle''a–Mariotte''a w laboratorium'
 prompt: 'Powietrze zamknięte w szczelnym cylindrze z tłokiem zajmuje objętość $V_1 = 6\text{ dm}^3$ pod ciśnieniem $p_1 = 100\text{ kPa}$. Jakie będzie ciśnienie $p_2$, jeśli w stałej temperaturze ściśniemy powietrze do objętości $V_2 = 2{,}5\text{ dm}^3$?'
-hint: 'W przemianie izotermicznej iloczyn ciśnienia i objętości jest stały: $p_1 \cdot V_1 = p_2 \cdot V_2$.'
+hint: 'W przemianie izotermicznej (czyli zachodzącej w stałej temperaturze) iloczyn ciśnienia i objętości gazu jest stały: $p_1 \cdot V_1 = p_2 \cdot V_2$.'
 idea: 'W stałej temperaturze ciśnienie i objętość gazu są odwrotnie proporcjonalne – ich iloczyn jest stały, jak liczba pomp razy czas. Ile razy zmniejszymy objętość, tyle razy wzrośnie ciśnienie. Liczymy iloczyn z danych początkowych i dzielimy go przez nową objętość.'
 steps:
   - eq: 'p_1 \cdot V_1 = p_2 \cdot V_2'
@@ -391,6 +415,6 @@ questions:
 
 - **Odwrotna proporcjonalność** $f(x) = \frac{a}{x}$ ($a \neq 0$) oznacza, że dla każdej pary argumentu i wartości iloczyn $x \cdot y = a$ jest stały: gdy $x$ rośnie $k$-krotnie, $y$ maleje $k$-krotnie.
 - Dziedziną i zbiorem wartości hiperboli jest zbiór $\mathbb{R} \setminus \{0\}$. Prosta $x = 0$ (oś $OY$) jest asymptotą pionową, a prosta $y = 0$ (oś $OX$) – asymptotą poziomą.
-- Dla $a > 0$ gałęzie hiperboli leżą w **I i III ćwiartce** (funkcja jest malejąca osobno w $(-\infty, 0)$ i osobno w $(0, +\infty)$), a dla $a < 0$ – w **II i IV ćwiartce** (rosnąca osobno w obu przedziałach).
+- Dla $a > 0$ gałęzie hiperboli leżą w **I i III ćwiartce**, a funkcja jest malejąca osobno w $(-\infty, 0)$ i osobno w $(0, +\infty)$. Dla $a < 0$ gałęzie leżą w **II i IV ćwiartce**, a funkcja jest rosnąca osobno w obu tych przedziałach.
 - Nigdy nie pisz, że hiperbola jest monotoniczna „w całej dziedzinie” – przeskok przez asymptotę $x = 0$ odwraca nierówność między wartościami funkcji!
 - W zadaniach praktycznych (czas i prędkość, prawo Boyle'a–Mariotte'a, prawo Ohma, wspólna praca) zamiast zgadywać proporcję, wyznaczaj stały iloczyn $a = x_1 \cdot y_1 = x_2 \cdot y_2$.

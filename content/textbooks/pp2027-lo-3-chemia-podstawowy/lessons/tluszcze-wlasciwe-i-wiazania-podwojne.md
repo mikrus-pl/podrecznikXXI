@@ -26,9 +26,26 @@ Jak sześć najmniejszych atomów we wszechświecie potrafi zamienić twardy, wo
 
 ## Co to właściwie jest tłuszcz właściwy? Potrójny ester glicerolu
 
-W poprzedniej lekcji budowaliśmy małe, pachnące estry z jednego kwasu karboksylowego i alkoholu mającego jedną grupę $-\text{OH}$. Wyobraź sobie teraz, że zamiast jednoramiennego alkoholu bierzesz **glicerol** (propano-1,2,3-triol, $\text{CH}_2(\text{OH})-\text{CH}(\text{OH})-\text{CH}_2(\text{OH})$) – alkohol, który ma aż **trzy grupy $-\text{OH}$**, niczym listwa zasilająca z trzema gniazdkami.
+```recap
+title: Przypomnienie – glicerol, kwasy tłuszczowe i estryfikacja
+tabs:
+  - label: Glicerol (3 grupy –OH)
+    text: |
+      Glicerol (propano-1,2,3-triol) to nietoksyczny alkohol z trzema grupami hydroksylowymi $-\text{OH}$. W tłuszczach właściwych stanowi wspólny szkielet łączący trzy kwasy tłuszczowe.
+    link: /lekcja/pp2027-lo-3-chemia-podstawowy/alkohole-w-zyciu-i-toksycznosc
+  - label: Kwasy tłuszczowe
+    text: |
+      Kwasy tłuszczowe to wyższe kwasy karboksylowe o długim łańcuchu węglowodorowym – nasyconym (palmitynowy, stearynowy) albo nienasyconym z wiązaniem podwójnym $\text{C}=\text{C}$ (oleinowy).
+    link: /lekcja/pp2027-lo-3-chemia-podstawowy/kwasy-karboksylowe-i-tluszczowe
+  - label: Reakcja estryfikacji
+    text: |
+      W estryfikacji kwas karboksylowy i alkohol łączą się grupą estrową $-\text{COO}-$ z odszczepieniem wody. W tłuszczu właściwym powstają od razu trzy takie grupy estrowe.
+    link: /lekcja/pp2027-lo-3-chemia-podstawowy/estry-zapachy-natury-i-reakcja-estryfikacji
+```
 
-Do każdego z tych trzech „gniazdek” może przyłączyć się – w znanej już reakcji estryfikacji – jedna cząsteczka długołańcuchowego kwasu karboksylowego, zwanego **wyższym kwasem tłuszczowym**. Z jednej cząsteczki glicerolu i trzech cząsteczek kwasów tłuszczowych powstaje jedna wielka cząsteczka **tłuszczu właściwego** (czyli **triacyloglicerolu**, potocznie trójglicerydu) oraz trzy cząsteczki wody.
+W poprzedniej lekcji budowaliśmy małe, pachnące estry z jednego kwasu karboksylowego i alkoholu mającego jedną grupę $-\text{OH}$. Teraz w miejsce jednoramiennego alkoholu wchodzi **glicerol** (propano-1,2,3-triol, $\text{CH}_2(\text{OH})-\text{CH}(\text{OH})-\text{CH}_2(\text{OH})$), który ma aż **trzy grupy $-\text{OH}$**.
+
+Do każdej z tych trzech grup przyłącza się – w reakcji estryfikacji – jedna cząsteczka długołańcuchowego kwasu karboksylowego, czyli **wyższego kwasu tłuszczowego**. Z jednej cząsteczki glicerolu i trzech cząsteczek kwasów tłuszczowych powstaje jedna duża cząsteczka **tłuszczu właściwego** (**triacyloglicerolu**, potocznie trójglicerydu) oraz trzy cząsteczki wody.
 
 ```callout
 kind: definicja
@@ -76,11 +93,25 @@ $$
 \text{C}_3\text{H}_5(\text{OH})_3 + 3\text{C}_{17}\text{H}_{35}\text{COOH} \rightleftharpoons \text{C}_3\text{H}_5(\text{OOCC}_{17}\text{H}_{35})_3 + 3\text{H}_2\text{O}
 $$
 
-*(Zwróć uwagę na bilans: po lewej stronie mamy $3 + 3 \cdot 18 = 57$ atomów węgla, $8 + 3 \cdot 36 = 116$ atomów wodoru i $3 + 3 \cdot 2 = 9$ atomów tlenu. Po prawej: $3 + 3 \cdot 18 = 57\text{ C}$, $5 + 3 \cdot 35 + 6 = 116\text{ H}$ oraz $6 + 3 = 9\text{ O}$. Zapis $-\text{OOC}-$ pokazuje, że reszta glicerolu łączy się z pojedynczym tlenem grupy estrowej.)*
+*(Bilans po lewej: $57$ atomów węgla, $116$ wodoru i $9$ tlenu; po prawej dokładnie tyle samo. Zapis $-\text{OOC}-$ pokazuje, że reszta glicerolu łączy się z pojedynczym tlenem grupy estrowej.)*
 
 ## Głębokie „dlaczego?”: zapałki w pudełku kontra pogięte kolanka
 
-Najpierw porównaj oba rodzaje łańcuchów na rysunku.
+Wróćmy do zagadki z początku lekcji: **dlaczego trioleinian glicerolu topi się w $-5^\circ\text{C}$ (jest cieczą), a tristearynian dopiero w $+72^\circ\text{C}$ (jest ciałem stałym)?**
+
+Najpierw sprawdźmy, co trzyma cząsteczki tłuszczu razem. Długie łańcuchy węglowodorowe są **niepolarne** i nie tworzą wiązań wodorowych między sobą. Łączą je słabe **oddziaływania van der Waalsa** – krótkodystansowe przyciągania elektryczne działające tam, gdzie stykają się sąsiednie łańcuchy.
+
+Jedno takie przyciąganie jest mikroskopijnie słabe – jak pojedynczy haczyk w rzepie. Gdy jednak dwa długie, proste łańcuchy przylegają do siebie na całej długości, setki przyciągań sumują się w dużą siłę. O stanie skupienia decyduje więc **kształt łańcuchów**:
+
+1. **Tłuszcze nasycone (kwas palmitynowy i stearynowy) – proste zapałki w pudełku:**
+   Wokół pojedynczych wiązań $\text{C}-\text{C}$ fragmenty łańcucha mogą się obracać i prostują się w równy zygzak. Cząsteczki układają się ciasno obok siebie, więc siły van der Waalsa działają mocno – tłuszcz ma **wysoką temperaturę topnienia i jest ciałem stałym**.
+
+2. **Tłuszcze nienasycone (kwas oleinowy) – sztywne kolanko *cis*:**
+   W połowie łańcucha kwasu oleinowego (między 9. a 10. atomem węgla) leży **wiązanie podwójne $\text{C}=\text{C}$**, które blokuje obrót. W naturalnych olejach ma ono układ ***cis*** (**izomer *cis*** – obie części łańcucha odchodzą po tej samej stronie wiązania $\text{C}=\text{C}$), co tworzy trwałe **zagięcie (kolanko)**.
+
+   Zagięte łańcuchy rozpychają się i zostawiają między sobą luki. Powierzchnia styku jest dużo mniejsza, więc oddziaływania van der Waalsa słabną – temperatura topnienia spada poniżej $0^\circ\text{C}$ i tłuszcz jest **cieczą**.
+
+Porównaj teraz oba rodzaje łańcuchów na interaktywnym modelu.
 
 ```scene
 model: chemia/cis-tluszcze-i-micele-mydla
@@ -132,19 +163,6 @@ parts:
     text: 'Zaznaczone temperatury topnienia: tristearynian glicerolu ok. $+72^\circ\text{C}$, trioleinian ok. $-5^\circ\text{C}$.'
 ```
 
-Teraz możemy wrócić do zagadki z początku lekcji: **dlaczego trioleinian glicerolu topi się w $-5^\circ\text{C}$ (jest cieczą), a tristearynian dopiero w $+72^\circ\text{C}$ (jest ciałem stałym)?**
-
-Najpierw zapytajmy: **co w ogóle trzyma cząsteczki tłuszczu razem?** Długie łańcuchy węglowodorowe ($\text{C}-\text{H}$, różnica elektroujemności $\Delta E = 0{,}3$) są **niepolarne**, a trzy małe grupy estrowe są schowane po jednej stronie cząsteczki. Tłuszcze nie tworzą wiązań wodorowych między sobą. Przyciągają się za to słabymi, krótkodystansowymi **oddziaływaniami van der Waalsa** (wynikającymi z chwilowych drgań chmur elektronowych sąsiadujących atomów).
-
-Jedno pojedyncze oddziaływanie van der Waalsa jest mikroskopijnie słabe – jak pojedynczy maleńki haczyk w rzepie przy bucie. Ale gdy połączysz sto takich haczyków na długim pasku i dociśniesz je ciasno do siebie, rzep trzyma jak skała! Dokładnie tak zachowują się długie ogony tłuszczów: **siła ich przyciągania zależy przede wszystkim od tego, jak ciasno potrafią do siebie przylgnąć na całej długości**.
-
-1. **Tłuszcze nasycone (kwas palmitynowy i stearynowy) – proste zapałki w pudełku:**
-   Wokół pojedynczych wiązań $\text{C}-\text{C}$ fragmenty łańcucha mogą się swobodnie obracać. Dzięki temu nasycone łańcuchy wyprostowują się w regularny, równy zygzak. Cząsteczki takiego tłuszczu układają się jedna przy drugiej idealnie równolegle – dokładnie jak **proste zapałki w pudełku** albo równo ułożone łyżki w szufladzie! Powierzchnia kontaktu między sąsiednimi ogonami jest maksymalna. Setki „haczyków” van der Waalsa łapią się jednocześnie, więc potrzeba wysokiej temperatury, aby rozbić taki zwarty układ. Efekt: **wysoka temperatura topnienia = ciało stałe** w temperaturze pokojowej!
-
-2. **Tłuszcze nienasycone (kwas oleinowy) – sztywne kolanko *cis* psuje szyk:**
-   W kwasie oleinowym w samym środku łańcucha (między 9. a 10. atomem węgla) znajduje się **wiązanie podwójne $\text{C}=\text{C}$**. Wokół wiązania podwójnego obrót jest **zablokowany** – nie da się go przekręcić bez rozerwania wiązania. Co najważniejsze, w niemal wszystkich naturalnych olejach roślinnych wiązanie to ma konfigurację ***cis***: obie części łańcucha odchodzą po tej samej stronie wiązania podwójnego, tworząc **sztywne, stałe załamanie – prawdziwe „kolanko”**!
-   Spróbuj ciasno zapakować do pudełka zapałki połamane w kształt litery V albo zakrzywione gałązki. Zaczepiają się, rozpychają na boki i zostawiają mnóstwo pustej przestrzeni! Łańcuchy nie mogą zbliżyć się do siebie na całej długości, więc „rzepy” van der Waalsa łapią tylko w nielicznych punktach. Oddziaływania są o wiele słabsze i już niewielka energia drgań cieplnych w temperaturze pokojowej pozwala cząsteczkom swobodnie ślizgać się po sobie. Efekt: **niska temperatura topnienia = ciecz**!
-
 ```text
   Jak ksztalt lancuchow decyduje o stanie skupienia?
 
@@ -184,9 +202,9 @@ done: 'Teraz stan skupienia tłuszczu nie ma przed Tobą tajemnic!'
 
 ## Utwardzanie olejów i pułapka tłuszczów trans
 
-Skoro ciekły olej roślinny różni się od stałego tłuszczu tylko obecnością wiązań podwójnych $\text{C}=\text{C}$, chemicy ponad sto lat temu zadali praktyczne pytanie: *czy można zamienić tani, ciekły olej roślinny w stały tłuszcz do smarowania pieczywa (margarynę)?*
+Ciekły olej roślinny różni się od stałego tłuszczu obecnością wiązań podwójnych $\text{C}=\text{C}$. Ponad sto lat temu chemicy sprawdzili, czy można zamienić tani, ciekły olej w stały tłuszcz do smarowania pieczywa (margarynę).
 
-Tak – za pomocą reakcji **uwodornienia (utwardzania tłuszczów ciekłych)**. Przez ogrzany ciekły olej przepuszcza się gazowy wodór ($\text{H}_2$) w obecności katalizatora (zazwyczaj rozdrobnionego niklu, $\text{Ni}$) pod podwyższonym ciśnieniem. Atomy wodoru przyłączają się do wiązań podwójnych $\text{C}=\text{C}$, zamieniając je w wiązania pojedyncze $\text{C}-\text{C}$:
+Działa tu reakcja **uwodornienia (utwardzania tłuszczów ciekłych)**. Przez ogrzany olej przepuszcza się gazowy wodór ($\text{H}_2$) pod ciśnieniem i w obecności **katalizatora** (substancji przyspieszającej reakcję, zwykle rozdrobnionego niklu $\text{Ni}$). Wodór przyłącza się do wiązań podwójnych $\text{C}=\text{C}$ (**reakcja addycji**) i zamienia je w wiązania pojedyncze $\text{C}-\text{C}$:
 
 $$
 \text{C}_3\text{H}_5(\text{OOCC}_{17}\text{H}_{33})_3 + 3\text{H}_2 \xrightarrow{\text{Ni},\ T,\ p} \text{C}_3\text{H}_5(\text{OOCC}_{17}\text{H}_{35})_3
@@ -237,7 +255,7 @@ parts:
 
 ### Dlaczego tłuszcze trans są groźne dla zdrowia?
 
-Gdy jednak proces uwodornienia przerwie się w połowie (**częściowe / niepełne uwodornienie**), aby tłuszcz nie stał się twardy jak świeca, lecz pozostał miękki jak masło, na gorącym katalizatorze niklowym zachodzi groźny efekt uboczny. Część wiązań podwójnych zamiast przyłączyć wodór, „przeskakuje” z naturalnego, zagiętego układu ***cis*** w prawie prosty układ ***trans***:
+Gdy jednak proces uwodornienia przerwie się w połowie (**częściowe uwodornienie**), na gorącym katalizatorze zachodzi niekorzystny efekt uboczny. Część wiązań podwójnych nie przyłącza wodoru, lecz przeskakuje z zagiętego układu ***cis*** w prawie prosty **izomer *trans*** (dwie części łańcucha odchodzą wtedy po przeciwnych stronach wiązania $\text{C}=\text{C}$):
 
 ```text
    Izomer CIS (naturalny olej)          Izomer TRANS (niepelne uwodornienie)
@@ -251,15 +269,17 @@ Gdy jednak proces uwodornienia przerwie się w połowie (**częściowe / niepeł
    Wyrazne kolanko -> ciecz!            Lancuch niemal prosty -> cialo stale!
 ```
 
-Właśnie ta „wyprostowana” geometria czyni przemysłowe **tłuszcze *trans*** tak niebezpiecznymi biologicznie. Choć nadal mają wiązanie podwójne, w naszym organizmie zachowują się gorzej niż zwykłe tłuszcze nasycone: zaburzają elastyczność błon komórkowych oraz gospodarkę lipidową – **podnoszą poziom niekorzystnej frakcji cholesterolu LDL** (odkładającej blaszki miażdżycowe w tętnicach), a jednocześnie **obniżają poziom ochronnej frakcji HDL** i sprzyjają przewlekłym stanom zapalnym naczyń krwionośnych. Dlatego w Unii Europejskiej wprowadzono rygorystyczne limity przemysłowych tłuszczów *trans* w żywności, a nowoczesne miękkie margaryny kubkowe produkuje się dziś innymi metodami niż częściowe uwodornienie.
+Ta wyprostowana geometria czyni przemysłowe **tłuszcze *trans*** szczególnie groźnymi dla zdrowia. Zaburzają elastyczność błon komórkowych oraz gospodarkę lipidową we krwi.
+
+Podnoszą poziom niekorzystnej frakcji cholesterolu **LDL** (cząstek transportujących cholesterol, których nadmiar sprzyja odkładaniu blaszek miażdżycowych w tętnicach) i obniżają poziom ochronnej frakcji **HDL** (pomagającej usuwać nadmiar cholesterolu). Dlatego Unia Europejska wprowadziła surowe limity przemysłowych tłuszczów *trans*, a miękkie margaryny kubkowe wytwarza się dziś innymi metodami niż częściowe uwodornienie.
 
 ### Jak w laboratorium odróżnić tłuszcz nienasycony od nasyconego?
 
-Zarówno stałe, jak i ciekłe tłuszcze są **nierozpuszczalne w wodzie**, mają mniejszą od niej gęstość (ok. $0{,}9\text{ g/cm}^3$ – stąd unoszące się „oka” tłuszczu na rosole), rozpuszczają się w niepolarnych rozpuszczalnikach (np. benzynie ekstrakcyjnej) i zostawiają na papierze trwałą, tłustą plamę (bo w przeciwieństwie do małych estrów owocowych w ogóle nie parują w temperaturze pokojowej).
+Zarówno stałe, jak i ciekłe tłuszcze są **nierozpuszczalne w wodzie**, pływają po niej (gęstość ok. $0{,}9\text{ g/cm}^3$), rozpuszczają się w benzynie ekstrakcyjnej i zostawiają na papierze trwałą tłustą plamę.
 
-Jak więc chemicznie sprawdzić, czy dany tłuszcz zawiera wiązania podwójne $\text{C}=\text{C}$? Wystarczy energicznie wytrząsnąć próbkę z kilkoma kroplami brunatnej **wody bromowej ($\text{Br}_2\text{ (aq)}$)** (tłuszcz nie miesza się z wodą, więc wytrząsanie zapewnia kontakt na granicy faz):
-- **ciekły olej nienasycony** (np. oliwa, olej rzepakowy) **odbarwia wodę bromową**, bo atomy bromu przyłączają się (reakcja addycji) w miejscu wiązań podwójnych $\text{C}=\text{C}$;
-- **stopiony tłuszcz nasycony** (np. czysta stearyna / tristearynian) **nie odbarwia wody bromowej**, bo nie ma wiązań wielokrotnych!
+Aby wykryć wiązania podwójne $\text{C}=\text{C}$, próbkę wytrząsa się z kilkoma kroplami brunatnej **wody bromowej ($\text{Br}_2\text{ (aq)}$)**:
+- **ciekły olej nienasycony** (np. oliwa, olej rzepakowy) **odbarwia wodę bromową**, bo brom przyłącza się do wiązań podwójnych $\text{C}=\text{C}$ (reakcja **addycji**);
+- **stopiony tłuszcz nasycony** (np. czysta stearyna) **nie odbarwia wody bromowej**, bo nie zawiera wiązań wielokrotnych.
 
 ## Poćwicz i utrwal pojęcia
 

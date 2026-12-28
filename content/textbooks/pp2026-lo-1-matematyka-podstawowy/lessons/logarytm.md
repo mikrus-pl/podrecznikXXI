@@ -13,15 +13,88 @@ keywords: [logarytm, podstawa logarytmu, liczba logarytmowana, wykładnik, skala
 
 ## Po co wymyślono logarytmy?
 
-```callout
-kind: wskazowka
-title: Potrzebujesz szybkiego przypomnienia potęg albo symboli?
-text: 'Logarytm opiera się w całości na potęgach (także o wykładnikach ujemnych i ułamkowych) oraz zapisie równoważności $\iff$. Jeśli coś z tego budzi niepokój, zajrzyj na chwilę do [Potęgi, pierwiastki i łączenie wszystkiego w jednym wzorze](/lekcja/pp2026-lo-1-matematyka-podstawowy/podstawy-potegi-i-pierwiastki) albo do [Słownika dziwnych znaków we wzorach](/lekcja/pp2026-lo-1-matematyka-podstawowy/podstawy-znaki-i-wzory) – po to właśnie są!'
+W przyrodzie i technice wielkości potrafią różnić się o miliardy razy. Szept ma **natężenie dźwięku** (czyli ilość energii fali dźwiękowej docierającej do ucha) około $100$ razy większe niż **próg słyszalności** (najcichszy dźwięk, jaki rejestruje ludzkie ucho). Rozmowa jest już milion ($10^6$) razy silniejsza, a startujący odrzutowiec – bilion ($10^{12}$) razy silniejszy.
+
+Gdyby zaznaczyć te liczby na **skali liniowej** (zwykłej osi, na której równe odstępy oznaczają dodawanie tej samej liczby), szept i rozmowa zlałyby się w jedną kreskę przy zerze. Zamiast pisać łańcuchy zer ($10^2$, $10^6$, $10^{12}$), wygodniej pytać o sam **wykładnik potęgi** ($2$, $6$, $12$). Właśnie tym zajmuje się **logarytm** – pojęcie, które odblokowuje zrozumienie głośności w decybelach, chemii (pH) i siły trzęsień ziemi.
+
+```recap
+title: Zanim zaczniesz – na czym opiera się logarytm
+prompt: Logarytm jest bezpośrednio związany z potęgami oraz znakiem równoważności. Otwórz wybraną kartę, jeśli chcesz szybko odświeżyć te podstawy.
+tabs:
+  - label: Potęgi o różnych wykładnikach
+    text: 'Pamiętaj kluczowe wzory: $a^0 = 1$, $a^{-n} = \frac{1}{a^n}$ (minus w wykładniku odwraca liczbę, nie zmienia znaku!) oraz $a^{\frac{m}{n}} = \sqrt[n]{a^m}$ (stopień pierwiastka trafia do mianownika wykładnika).'
+    link: /lekcja/pp2026-lo-1-matematyka-podstawowy/potegi-i-pierwiastki
+    linkLabel: Wróć do potęg i pierwiastków
+  - label: Podstawa, wykładnik i pierwiastek
+    text: 'W zapisie $a^c = b$ liczba $a$ to **podstawa**, $c$ to **wykładnik**, a $b$ to wynik potęgowania. Pierwiastek szuka podstawy, a logarytm – wykładnika.'
+    link: /lekcja/pp2026-lo-1-matematyka-podstawowy/podstawy-potegi-i-pierwiastki
+    linkLabel: Otwórz podstawy potęg i pierwiastków
+  - label: Znak równoważności i nierówności
+    text: 'Symbol $\iff$ czytamy „wtedy i tylko wtedy, gdy” – oznacza, że oba zapisy po lewej i prawej stronie znaczą dokładnie to samo. Znak $\neq$ oznacza „jest różne od”.'
+    link: /lekcja/pp2026-lo-1-matematyka-podstawowy/podstawy-znaki-i-wzory
+    linkLabel: Otwórz słownik znaków matematycznych
 ```
 
-Szept w cichym pokoju ma natężenie dźwięku około $100$ razy większe od progu słyszalności. Zwykła rozmowa jest już milion razy silniejsza, a startujący odrzutowiec ma natężenie aż bilion ($10^{12}$) razy większe. Gdyby na skali głośności zaznaczać te liczby liniowo, to odległość między szeptem a rozmową zniknęłaby pod grubością jednej kreski.
+## Trzy pytania o tę samą równość
 
-Zamiast pisać długie łańcuchy zer ($100$, $1\,000\,000$, $1\,000\,000\,000\,000$), naukowcy i inżynierowie wolą pytać o sam **wykładnik potęgi dziesiątki**: $2$, $6$, $12$. Dokładnie tym zajmuje się **logarytm**. Dzięki niemu działają skala głośności w decybelach, skala pH w chemii, skala trzęsień ziemi oraz taśma widma elektromagnetycznego w fizyce.
+Zanim przejdziemy do skal w nauce, poznaj prostą ideę logarytmu na jednej krótkiej równości z potęgą:
+
+$$
+2^3 = 8
+$$
+
+W tej równości występują trzy liczby: **podstawa** ($2$), **wykładnik** ($3$) oraz wynik ($8$). Zależnie od tego, którą liczbę zakryjemy, dostajemy inne działanie:
+
+```steps
+title: Potęgowanie, pierwiastkowanie i logarytmowanie
+steps:
+  - icon: ⬆️
+    title: 'Zakrywamy wynik: $2^3 = \;?$'
+    text: 'Pytamy, jaki jest wynik potęgowania. To zwykłe **potęgowanie**, które znasz od dawna: $2^3 = 8$.'
+  - icon: √
+    title: 'Zakrywamy podstawę: $?^3 = 8$'
+    text: 'Pytamy, jaką liczbę trzeba podnieść do trzeciej potęgi, żeby dostać $8$. To **pierwiastkowanie**: $\sqrt[3]{8} = 2$.'
+  - icon: 🔍
+    title: 'Zakrywamy wykładnik: $2^? = 8$'
+    text: |
+      Pytamy, **do której potęgi** trzeba podnieść podstawę $2$, żeby otrzymać $8$. To pytanie zapisujemy jako **logarytm**:
+
+      $$
+      \log_2 8 = 3
+      $$
+
+      Czytamy: „logarytm przy podstawie $2$ z liczby $8$ jest równy $3$”.
+  - title: Czym logarytm jest, a czym NIE jest
+    text: '**Logarytm to zawsze szukany wykładnik** – a **nie** dzielenie ($8 : 2 = 4$, tymczasem $\log_2 8 = 3$). Zapis $\log_a b$ tłumacz od razu na pytanie: „Do jakiej potęgi podnieść $a$, żeby dostać $b$?”'
+done: To naprawdę aż takie proste!
+```
+
+```callout
+kind: definicja
+title: Definicja logarytmu
+text: |
+  Dla **podstawy logarytmu** $a > 0$ i $a \neq 1$ oraz **liczby logarytmowanej** $b > 0$ (liczby, z której liczymy logarytm) zapisujemy:
+
+  $$
+  \log_a b = c \iff a^c = b
+  $$
+
+  Znak $\iff$ oznacza równoważność (oba zapisy mówią to samo). **Logarytm dziesiętny** (przy podstawie $10$) zapisuje się krótko bez podstawy: zamiast $\log_{10} 1000$ piszemy po prostu $\log 1000 = 3$.
+```
+
+## Skala logarytmiczna: logarytm w przyrodzie i nauce
+
+Kiedy znasz już pojęcie logarytmu, możesz zrozumieć narzędzie zbudowane na nim – **skalę logarytmiczną**. Zamiast nanosić na oś samą liczbę (np. $10^6$), zaznaczamy jej logarytm dziesiętny (czyli $6$). Dzięki temu każdy krok o jedną działkę w prawo **mnoży** wielkość przez $10$, a nie dodaje stałą liczbę.
+
+Na tej samej idei opierają się trzy słynne skale w nauce:
+
+- **Decybele w akustyce** (nauce o dźwięku): mierzą głośność za pomocą logarytmu natężenia dźwięku – wzrost o $10$ decybeli to dźwięk $10$ razy silniejszy.
+
+- **Skala pH w chemii**: określa kwasowość roztworu – różnica o $1$ punkt pH to $10$-krotna różnica kwasowości.
+
+- **Magnituda w sejsmologii** (nauce o trzęsieniach ziemi): opisuje siłę wstrząsu – wzrost magnitudy o $1$ oznacza falę o $10$ razy większej amplitudzie (i ponad $30$ razy większej energii).
+
+Zobacz na interaktywnej osi, jak skala logarytmiczna porządkuje głośność z naszego wstępu:
 
 ```scene
 model: matematyka/skala-logarytmiczna
@@ -80,60 +153,15 @@ parts:
     text: 'Jej położenie na skali logarytmicznej to $\log b$. Wystarczy sprawdzić, między którymi potęgami dziesiątki leży.'
 ```
 
-## Trzy pytania o tę samą równość
-
-Spójrz na bardzo prostą równość z potęgą:
-
-$$
-2^3 = 8
-$$
-
-W tej równości występują trzy liczby: podstawa ($2$), wykładnik ($3$) oraz wynik ($8$). W zależności od tego, którą z tych trzech liczb zakryjemy, dostajemy inne działanie matematyczne:
-
-```steps
-title: Potęgowanie, pierwiastkowanie i logarytmowanie
-steps:
-  - icon: ⬆️
-    title: 'Zakrywamy wynik: $2^3 = \;?$'
-    text: 'Pytamy, jaki jest wynik potęgowania. To zwykłe **potęgowanie**, które znasz od dawna: $2^3 = 8$.'
-  - icon: √
-    title: 'Zakrywamy podstawę: $?^3 = 8$'
-    text: 'Pytamy, jaką liczbę trzeba podnieść do trzeciej potęgi, żeby dostać $8$. To **pierwiastkowanie**: $\sqrt[3]{8} = 2$.'
-  - icon: 🔍
-    title: 'Zakrywamy wykładnik: $2^? = 8$'
-    text: |
-      Pytamy, **do której potęgi** trzeba podnieść podstawę $2$, żeby otrzymać $8$. Właśnie to pytanie zapisujemy jako **logarytm**:
-
-      $$
-      \log_2 8 = 3
-      $$
-
-      Czytamy: „logarytm przy podstawie $2$ z liczby $8$ jest równy $3$”.
-  - title: Najprostsza intuicja
-    text: '**Logarytm to po prostu szukany wykładnik.** Kiedy widzisz zapis $\log_a b$, natychmiast tłumacz go sobie w myślach na pytanie: „Do jakiej potęgi muszę podnieść $a$, żeby dostać $b$?”'
-done: To naprawdę aż takie proste!
-```
-
-```callout
-kind: definicja
-title: Definicja logarytmu
-text: |
-  Dla podstawy $a > 0$, $a \neq 1$ oraz liczby logarytmowanej $b > 0$ zapisujemy:
-
-  $$
-  \log_a b = c \iff a^c = b
-  $$
-
-  Logarytm dziesiętny (przy podstawie $10$) często zapisuje się krótko bez podstawy: zamiast $\log_{10} 1000$ piszemy po prostu $\log 1000 = 3$.
-```
-
 ## Dlaczego w definicji są warunki a > 0, a ≠ 1 oraz b > 0?
 
-Te trzy ograniczenia nie są przypadkowym zbiorem zakazów. Każde z nich chroni nas przed pytaniem, na które nie ma jednej sensownej odpowiedzi:
+Te trzy ograniczenia nie są przypadkowym zbiorem zakazów. Każde z nich chroni przed pytaniem, na które nie ma jednej sensownej odpowiedzi w **liczbach rzeczywistych** (wszystkich liczbach na osi liczbowej):
 
-- **Dlaczego $b > 0$?** Jeżeli podstawa $a$ jest dodatnia (na przykład $a = 2$), to każda potęga $2^c$ jest zawsze liczbą dodatnią, niezależnie od tego, czy wykładnik $c$ jest dodatni, zerowy czy ujemny ($2^{-100}$ jest malutkie, ale wciąż większe od zera). Dlatego równania $2^c = 0$ oraz $2^c = -8$ nie mają żadnego rozwiązania.
-- **Dlaczego $a \neq 1$?** Liczba $1$ podniesiona do dowolnej potęgi zawsze daje $1$. Pytanie $\log_1 5$ („do jakiej potęgi podnieść $1$, żeby dostać $5$?”) nie ma odpowiedzi, a pytanie $\log_1 1$ ma nieskończenie wiele odpowiedzi naraz.
-- **Dlaczego $a > 0$?** Dla $a = 0$ każda dodatnia potęga daje $0$ (więc pytanie $\log_0 5$ nie ma odpowiedzi), a przy podstawie ujemnej potęgi o wykładnikach ułamkowych (np. $(-2)^{\frac{1}{2}} = \sqrt{-2}$) przestają istnieć w liczbach rzeczywistych.
+- **Dlaczego $b > 0$?** Dla dodatniej podstawy (np. $a = 2$) każda potęga $2^c$ jest zawsze dodatnia – nawet $2^{-100}$ jest malutkim ułamkiem większym od zera. Dlatego równania $2^c = 0$ oraz $2^c = -8$ nie mają żadnego rozwiązania.
+
+- **Dlaczego $a \neq 1$?** Liczba $1$ podniesiona do dowolnej potęgi zawsze daje $1$. Pytanie $\log_1 5$ nie ma żadnej odpowiedzi, a pytanie $\log_1 1$ ma ich nieskończenie wiele naraz.
+
+- **Dlaczego $a > 0$?** Dla $a = 0$ każda dodatnia potęga daje $0$, więc pytanie $\log_0 5$ nie ma odpowiedzi. Z kolei dla podstawy ujemnej potęgi o wykładniku ułamkowym (np. $(-2)^{\frac{1}{2}} = \sqrt{-2}$) nie istnieją w liczbach rzeczywistych.
 
 ## Od rachunków w pamięci po ułamki i wykładniki ujemne
 
@@ -274,7 +302,8 @@ questions:
 
 ## Podsumowanie
 
-- **Logarytm $\log_a b$** to odpowiedź na jedno proste pytanie: „Do jakiej potęgi trzeba podnieść podstawę $a$, aby otrzymać liczbę $b$?” ($\log_a b = c \iff a^c = b$).
-- W definicji logarytmu zawsze muszą być spełnione trzy warunki: $a > 0$, $a \neq 1$ oraz $b > 0$.
-- Wartości $\log_a 1 = 0$ oraz $\log_a a = 1$ obowiązują dla każdej poprawnej podstawy.
-- Ujemny wynik logarytmu przy podstawie naturalnej $a \ge 2$ oznacza po prostu, że liczba logarytmowana jest ułamkiem między $0$ a $1$ (na przykład $\log_2 \frac{1}{8} = -3$).
+- **Logarytm $\log_a b$** odpowiada na pytanie: „Do jakiej potęgi podnieść podstawę $a$, aby otrzymać $b$?” ($\log_a b = c \iff a^c = b$).
+- Definicja logarytmu zawsze wymaga trzech warunków: $a > 0$, $a \neq 1$ oraz $b > 0$.
+
+- Dla każdej poprawnej podstawy zachodzą równości $\log_a 1 = 0$ oraz $\log_a a = 1$.
+- Ujemny wynik logarytmu przy podstawie $a \ge 2$ oznacza, że liczba logarytmowana jest ułamkiem między $0$ a $1$ (np. $\log_2 \frac{1}{8} = -3$).

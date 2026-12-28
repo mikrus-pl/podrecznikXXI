@@ -13,12 +13,34 @@ keywords: [powtórka, funkcja wykładnicza, odwrotna proporcjonalność, ciąg a
 
 ## Cztery filary matematyki klasy III na jednej mapie
 
-Za Tobą cztery duże, niezwykle użyteczne rozdziały matematyki. Na pierwszy rzut oka mogą wyglądać jak osobne szufladki, ale w rzeczywistości bez przerwy się ze sobą łączą:
+W tej klasie poznane narzędzia napędzają realne obliczenia w finansach, fizyce, nawigacji i projektowaniu. Na pierwszy rzut oka mogą wyglądać jak cztery osobne rozdziały, ale w zadaniach praktycznych i egzaminacyjnych nieustannie się ze sobą łączą:
 - **procent składany** na lokacie to ciąg geometryczny – a zarazem wartości **funkcji wykładniczej** dla argumentów naturalnych;
-- **współczynnik kierunkowy prostej** w geometrii analitycznej to dokładnie **tangens kąta nachylenia** $a = \operatorname{tg}\alpha$ z trygonometrii kątów od $0^\circ$ do $180^\circ$;
-- **odwrotna proporcjonalność** $y = \frac{a}{x}$ opisuje czas przejazdu po trasach wyznaczonych ze wzoru na **odległość dwóch punktów**!
+- **współczynnik kierunkowy prostej** ($a$ we wzorze $y = ax + b$, opisujący jej nachylenie) to dokładnie **tangens kąta nachylenia** $a = \operatorname{tg}\alpha$ z trygonometrii kątów od $0^\circ$ do $180^\circ$;
+- **odwrotna proporcjonalność** $y = \frac{k}{x}$ opisuje czas przejazdu po trasach wyznaczonych ze wzoru na **odległość dwóch punktów**.
 
-Zanim przejdziesz do pięciu przekrojowych zadań i sprawdzianu, spójrz na wielką mapę wzorów całej klasy III.
+Zebranie tych czterech działów na jednej mapie odblokowuje szybkie dobieranie właściwego wzoru w zadaniach mieszanych i pozwala wyłapać najczęstsze pułapki znakowe jeszcze przed sprawdzianem.
+
+```recap
+title: Zanim zaczniesz – szybki powrót do czterech filarów klasy III
+prompt: Wybierz dział, jeśli przed zadaniami przekrojowymi chcesz odświeżyć szczegółowe wyprowadzenia.
+tabs:
+  - label: Funkcja wykładnicza i hiperbola
+    text: 'Funkcja $f(x) = a^x$ ($a > 0, a \neq 1$) mnoży wartość przez $a$ co krok o $1$, a hiperbola $g(x) = \frac{k}{x}$ opisuje wielkości o stałym iloczynie $x \cdot y = k$.'
+    link: /lekcja/pp2027-lo-3-matematyka-podstawowy/funkcja-wykladnicza
+    linkLabel: Wróć do funkcji wykładniczej
+  - label: Ciągi i matematyka finansowa
+    text: 'Ciąg arytmetyczny dodaje stałą różnicę $r$, a geometryczny mnoży przez stały iloraz $q$ – stąd wzory na sumy $S_n$ i procent składany na lokatach.'
+    link: /lekcja/pp2027-lo-3-matematyka-podstawowy/ciag-arytmetyczny
+    linkLabel: Wróć do ciągu arytmetycznego
+  - label: Trygonometria kątów 0°–180°
+    text: 'Dla kąta rozwartego w II ćwiartce sinus jest dodatni, natomiast cosinus i tangens są ujemne. Pole trójkąta z dwóch boków i kąta między nimi to $P = \frac{1}{2}ab\sin\gamma$.'
+    link: /lekcja/pp2027-lo-3-matematyka-podstawowy/trygonometria-kata-rozwartego
+    linkLabel: Wróć do trygonometrii kąta rozwartego
+  - label: Geometria analityczna
+    text: 'Odległość punktów wynika z twierdzenia Pitagorasa, środek odcinka to średnia współrzędnych, a prostopadłość prostych niepionowych wyraża warunek $a_1 \cdot a_2 = -1$.'
+    link: /lekcja/pp2027-lo-3-matematyka-podstawowy/proste-rownolegle-i-prostopadle
+    linkLabel: Wróć do prostych równoległych i prostopadłych
+```
 
 ## Przekrojowa mapa wzorów klasy III
 
@@ -60,7 +82,7 @@ Zanim przejdziesz do pięciu przekrojowych zadań i sprawdzianu, spójrz na wiel
 ```callout
 kind: uwaga
 title: Pięć najczęstszych pułapek na sprawdzianach i maturze
-text: '**1.** Zgubiony minus w cosinusie kąta rozwartego po pierwiastkowaniu jedynki trygonometrycznej. **2.** Wstawienie $n$ zamiast $n - 1$ we wzorach $a_n = a_1 + (n - 1)r$ i $a_n = a_1 \cdot q^{n - 1}$. **3.** Odjęcie $19\%$ podatku Belki od całego kapitału zamiast od samych odsetek. **4.** Błąd znakowy $x_B - (-k) = x_B + k$ we wzorze na odległość lub współczynnik kierunkowy. **5.** Próba użycia wzoru $a_1 \cdot a_2 = -1$ dla prostej poziomej $y = c$ (jej prostopadłą jest prosta pionowa $x = d$).'
+text: '**1.** Zgubiony minus w cosinusie kąta rozwartego po pierwiastkowaniu jedynki trygonometrycznej ($\sin^2\alpha + \cos^2\alpha = 1$). **2.** Wstawienie $n$ zamiast $n - 1$ we wzorach $a_n = a_1 + (n - 1)r$ i $a_n = a_1 \cdot q^{n - 1}$. **3.** Odjęcie $19\%$ podatku Belki od całego kapitału zamiast od samych odsetek. **4.** Błąd znakowy $x_B - (-k) = x_B + k$ we wzorze na odległość lub współczynnik kierunkowy. **5.** Próba użycia wzoru $a_1 \cdot a_2 = -1$ dla prostej poziomej $y = c$ (jej prostopadłą jest prosta pionowa $x = d$).'
 ```
 
 ## Strategia na sprawdzian: jak w 15 sekund rozpoznać właściwe narzędzie?
@@ -216,7 +238,7 @@ pairs:
   - { left: 'Odwrotna proporcjonalność (hiperbola)', right: '$x \cdot y = k$, dziedzina $x \neq 0$ ($k \neq 0$)' }
   - { left: 'Trzy kolejne wyrazy ciągu arytmetycznego $(a, b, c)$', right: '$b = \frac{a + c}{2}$' }
   - { left: 'Trzy kolejne wyrazy ciągu geometrycznego $(a, b, c)$', right: '$b^2 = a \cdot c$ (dla wyrazów niezerowych)' }
-  - { left: 'Wzory redukcyjne dla kątów przyległych', right: '$\sin(180^\circ - \alpha) = \sin\alpha$, $\cos(180^\circ - \alpha) = -\cos\alpha$' }
+  - { left: 'Wzory redukcyjne dla kątów przyległych (o sumie $180^\circ$)', right: '$\sin(180^\circ - \alpha) = \sin\alpha$, $\cos(180^\circ - \alpha) = -\cos\alpha$' }
   - { left: 'Warunek prostopadłości dwóch prostych niepionowych', right: '$a_1 \cdot a_2 = -1$' }
 ```
 
@@ -519,7 +541,7 @@ questions:
 ## Podsumowanie
 
 - **Funkcje nieliniowe klasy III**: funkcja wykładnicza $f(x) = a^x$ opisuje procesy mnożenia i procentu składanego (zawsze dodatnia, przechodzi przez $(0, 1)$), a hiperbola $g(x) = \frac{k}{x}$ opisuje wielkości o stałym iloczynie $x \cdot y = k$ (z wyłączeniem $x = 0$).
-- **Ciągi liczbowe**: w ciągu arytmetycznym dodajesz stałą różnicę $r$, a w geometrycznym mnożysz przez stały iloraz $q$; w zadaniach finansowych zawsze sprawdzaj okres kapitalizacji i pamiętaj, że podatek Belki ($19\%$) zmniejsza same odsetki, nie kapitał początkowy.
-- **Trygonometria kątów od $0^\circ$ do $180^\circ$**: definicja w układzie współrzędnych natychmiast tłumaczy znaki w II ćwiartce ($\sin > 0$, $\cos < 0$, $\operatorname{tg} < 0$), wzory redukcyjne dla $180^\circ - \alpha$ oraz uniwersalny wzór na pole trójkąta $P = \frac{1}{2}ab\sin\gamma$.
+- **Ciągi liczbowe**: w ciągu arytmetycznym dodajesz stałą różnicę $r$, a w geometrycznym mnożysz przez stały iloraz $q$. W zadaniach finansowych zawsze sprawdzaj liczbę kapitalizacji w roku i pamiętaj, że podatek Belki ($19\%$) zmniejsza wyłącznie odsetki, nigdy kapitał początkowy.
+- **Trygonometria kątów od $0^\circ$ do $180^\circ$**: definicja w układzie współrzędnych od razu tłumaczy znaki w II ćwiartce ($\sin > 0$, $\cos < 0$, $\operatorname{tg} < 0$). Z tej samej definicji wynikają wzory redukcyjne dla $180^\circ - \alpha$ oraz wzór na pole trójkąta $P = \frac{1}{2}ab\sin\gamma$.
 - **Geometria analityczna**: odległość to twierdzenie Pitagorasa, środek odcinka to średnia arytmetyczna, prosta niepionowa ma postać $y = ax + b$ (a pionowa $x = c$), równoległość oznacza $a_1 = a_2$, a prostopadłość $a_1 \cdot a_2 = -1$.
 - Wszystkie cztery działy wspólnie tworzą kompletny zestaw narzędzi do rozwiązywania zadań maturalnych i modelowania realnych problemów.

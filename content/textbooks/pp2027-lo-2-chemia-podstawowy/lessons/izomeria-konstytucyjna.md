@@ -13,9 +13,35 @@ keywords: [izomeria konstytucyjna, izomery, izomeria szkieletowa, izomeria poło
 
 ## Pudełko z 9 klockami i różnica stu stopni
 
-Wyobraź sobie pudełko z dokładnie dziewięcioma klockami atomowymi: dwoma atomami węgla, sześcioma atomami wodoru i jednym atomem tlenu – czyli wzór sumaryczny **$\text{C}_2\text{H}_6\text{O}$**. W chemii nieorganicznej wzór $\text{H}_2\text{O}$ albo $\text{CO}_2$ opisuje zawsze jedną, konkretną substancję. Czy tak samo działa to w chemii organicznej?
+Płyn do dezynfekcji rąk z apteki oraz gaz pędny w sprayu aerozolowym wydają się nie mieć ze sobą nic wspólnego. Pierwszy to ciecz o wysokiej temperaturze wrzenia, a drugi to lotny gaz. A jednak oba związki są zbudowane z dokładnie takiego samego zestawu dziewięciu atomów: dwóch atomów węgla, sześciu atomów wodoru i jednego atomu tlenu, czyli mają wspólny wzór sumaryczny **$\text{C}_2\text{H}_6\text{O}$**.
 
-Złóż te dziewięć klocków na dwa różne sposoby – oba w 100% zgodne z teorią strukturalną (każdy $\text{C}$ ma $4$ wiązania, $\text{O}$ ma $2$, a każdy $\text{H}$ ma $1$):
+W chemii nieorganicznej wzór $\text{H}_2\text{O}$ oznacza zawsze wodę. W chemii organicznej ten sam spis atomów potrafi tworzyć zupełnie różne substancje – nazywamy je **izomerami konstytucyjnymi**. W tej lekcji zrozumiesz, dlaczego o właściwościach decyduje kolejność połączeń atomów, oraz nauczysz się rysować wszystkie możliwe izomery bez pominięć i dubli.
+
+```recap
+title: Zanim zaczniesz – odśwież wzory, grupy funkcyjne i nazwy IUPAC
+prompt: Jeśli potrzebujesz szybkiego przypomnienia zasad budowy cząsteczek, klas związków lub nazewnictwa systematycznego, otwórz odpowiednią kartę.
+tabs:
+  - label: Teoria strukturalna i cztery wzory
+    text: 'Węgiel tworzy $4$ wiązania, tlen $2$, a wodór i halogeny po $1$. Wzór sumaryczny podaje tylko liczby atomów, bez informacji o kolejności ich połączeń.'
+    link: /lekcja/pp2027-lo-2-chemia-podstawowy/teoria-strukturalna-i-wzory-organiczne
+    linkLabel: Wróć do teorii strukturalnej i wzorów
+  - label: Grupy funkcyjne i klasy związków
+    text: 'Przesunięcie atomu tlenu w cząsteczce może zmienić klasę związku – na przykład z alkoholu ($-\text{OH}$) w eter ($-\text{O}-$).'
+    link: /lekcja/pp2027-lo-2-chemia-podstawowy/grupy-funkcyjne-i-klasy-zwiazkow
+    linkLabel: Wróć do grup funkcyjnych i klas związków
+  - label: Nazewnictwo systematyczne IUPAC
+    text: 'Każda unikalna struktura ma jedną nazwę IUPAC. Dwa różne rysunki o identycznej nazwie systematycznej przedstawiają dokładnie tę samą cząsteczkę.'
+    link: /lekcja/pp2027-lo-2-chemia-podstawowy/nazewnictwo-systematyczne-i-zwyczajowe
+    linkLabel: Wróć do nazewnictwa IUPAC
+```
+
+```callout
+kind: definicja
+title: Izomeria konstytucyjna i izomery konstytucyjne
+text: '**Izomery konstytucyjne** (z gr. *isos* – równy, *meros* – część; łac. *constitutio* – budowa) to różne związki chemiczne o **tym samym wzorze sumarycznym**, ale **innej kolejności połączenia atomów** (różnych wzorach strukturalnych). Ważne: izomerami **nie są** dwa rysunki tej samej cząsteczki obróconej lub zgiętej na kartce – w nowym izomerze atomy łączą się z innymi sąsiadami.'
+```
+
+Złóż teraz dziewięć atomów ze wzoru $\text{C}_2\text{H}_6\text{O}$ na dwa sposoby zgodne z teorią strukturalną (każdy $\text{C}$ ma $4$ wiązania, $\text{O}$ ma $2$, a każdy $\text{H}$ ma $1$):
 
 ```text
   Substancja A: ETANOL                      Substancja B: ETER DIMETYLOWY
@@ -32,6 +58,8 @@ Złóż te dziewięć klocków na dwa różne sposoby – oba w 100% zgodne z te
   Rozpuszczalnosc w wodzie: bez ograniczen  Rozpuszczalnosc w wodzie: ograniczona
                                             (ok. 7 g w 100 g wody, 20 °C)
 ```
+
+Oba związki mają identyczną **masę cząsteczkową** (sumę mas wszystkich atomów w cząsteczce, równą $46\text{ u}$, gdzie $\text{u}$ to jednostka masy atomowej) i ten sam wzór $\text{C}_2\text{H}_6\text{O}$. Mimo to etanol wrze w $+78^\circ\text{C}$, a eter dimetylowy w $-24^\circ\text{C}$ – różnica przekracza **$100^\circ\text{C}$**. Obejrzyj oba izomery w interaktywnym modelu:
 
 ```scene
 model: chemia/wzory-i-izomery-wegla
@@ -84,11 +112,14 @@ parts:
     text: 'Każda miniatura to inny izomer konstytucyjny – ten sam wzór sumaryczny, inna kolejność połączeń. Kliknij miniaturę, żeby obejrzeć izomer w dużym polu.'
 ```
 
-Oba związki mają **dokładnie taką samą masę cząsteczkową** ($46\text{ u}$) i **identyczny wzór sumaryczny $\text{C}_2\text{H}_6\text{O}$**. A jednak etanol jest w temperaturze pokojowej cieczą wrzącą dopiero w $+78^\circ\text{C}$, podczas gdy eter dimetylowy to lotny gaz wrzący w $-24^\circ\text{C}$ (stosowany m.in. jako gaz pędny w aerozolach). Różnica temperatur wrzenia wynosi ponad **$100^\circ\text{C}$**!
-
 ## Głębokie „dlaczego?”: jak kolejność połączeń decyduje o świecie?
 
-Zobacz najpierw, co dzieje się między cząsteczkami obu izomerów w tej samej temperaturze.
+Dlaczego przełożenie jednego atomu tlenu zmienia spokojną ciecz w gaz? Decydują o tym **oddziaływania międzycząsteczkowe** – siły przyciągania działające między *sąsiednimi* całymi cząsteczkami (nie są to wiązania kowalencyjne wewnątrz cząsteczki):
+
+- W **etanolu** ($\text{CH}_3-\text{CH}_2-\text{OH}$) wodór łączy się bezpośrednio z bardzo elektroujemnym tlenem ($\text{O}^{\delta-}-\text{H}^{\delta+}$). Tlen ściąga elektrony ku sobie, więc na wodorze powstaje wyraźny ładunek dodatni $\delta^+$, a na tlenie ujemny $\delta^-$. Sąsiednie cząsteczki etanolu przyciągają się silnie – takie przyciąganie między wodorem grupy $-\text{OH}$ jednej cząsteczki a tlenem sąsiedniej nazywamy **wiązaniem wodorowym** (mostkiem wodorowym). Rozdzielenie cząsteczek podczas wrzenia wymaga sporo energii ($+78^\circ\text{C}$).
+- W **eterze dimetylowym** ($\text{CH}_3-\text{O}-\text{CH}_3$) tlen leży między dwoma atomami węgla, a wszystkie atomy wodoru siedzą przy węglu ($\text{C}-\text{H}$). Brak grupy $-\text{OH}$ oznacza brak wiązań wodorowych między cząsteczkami eteru. Przyciągają się one znacznie słabiej, więc już w $-24^\circ\text{C}$ przechodzą w gaz.
+
+Płynie stąd kluczowa zasada chemii organicznej: **o właściwościach substancji nie decyduje sam spis atomów, lecz kolejność ich połączenia**, czyli **konstytucja** cząsteczki. Zobacz teraz, jak zachowują się cząsteczki obu izomerów w tej samej temperaturze.
 
 ```scene
 model: chemia/wiazania-wodorowe-i-wrzenie
@@ -139,18 +170,6 @@ parts:
     text: 'Masa cząsteczkowa policzona z atomów, liczba wiązań $\text{O}-\text{H}$ w jednej cząsteczce i liczba mostków wodorowych widocznych na rysunku.'
 ```
 
-Dlaczego przełożenie jednego atomu tlenu o jedno miejsce w lewo zmienia spokojną ciecz w gaz? Zajrzyj na poziom oddziaływań między sąsiednimi cząsteczkami:
-- W **etanolu** ($\text{CH}_3-\text{CH}_2-\text{OH}$) atom wodoru jest przyłączony bezpośrednio do silnie elektroujemnego atomu tlenu ($\text{O}^{\delta-}-\text{H}^{\delta+}$). Powstaje silny biegun dodatni na wodorze i ujemny na tlenie. Sąsiednie cząsteczki etanolu mocno „sczepiają się” ze sobą silnymi przyciąganiami elektrostatycznymi (wiązaniami wodorowymi) oraz chętnie przyciągają dipole wody. Aby oderwać cząsteczki etanolu od siebie i zamienić ciecz w parę, trzeba dostarczyć sporo energii cieplnej – stąd wysoka temperatura wrzenia ($+78^\circ\text{C}$).
-- W **eterze dimetylowym** ($\text{CH}_3-\text{O}-\text{CH}_3$) tlen siedzi schowany pomiędzy dwoma atomami węgla, a wszystkie sześć atomów wodoru przyczepionych jest wyłącznie do węgla ($\text{C}-\text{H}$). Nie ma tam grupy $-\text{OH}$, więc sąsiednie cząsteczki eteru nie potrafią tworzyć ze sobą wiązań wodorowych! Przyciągają się znacznie słabiej, dlatego już w $-24^\circ\text{C}$ swobodnie ulatują jako gaz.
-
-Płynie stąd jedna z najważniejszych prawd chemii organicznej: **o właściwościach substancji nie decyduje sam spis atomów, lecz kolejność i sposób ich połączenia** – czyli **konstytucja** cząsteczki!
-
-```callout
-kind: definicja
-title: Izomeria konstytucyjna i izomery konstytucyjne
-text: '**Izomery konstytucyjne** (z gr. *isos* – równy, *meros* – część; łac. *constitutio* – budowa) to różne związki chemiczne o **tym samym wzorze sumarycznym**, ale **odmiennej kolejności połączenia atomów** (różnych wzorach strukturalnych), wykazujące odmienne właściwości fizyczne lub chemiczne.'
-```
-
 ## Trzy rodzaje izomerii konstytucyjnej
 
 Kiedy porównujesz dwa izomery konstytucyjne, różnica w ich budowie wpada zwykle w jedną z trzech przejrzystych kategorii.
@@ -158,7 +177,7 @@ Kiedy porównujesz dwa izomery konstytucyjne, różnica w ich budowie wpada zwyk
 ### 1. Izomeria szkieletowa (łańcuchowa) – prosty wąż czy rozgałęzione drzewo?
 Izomery szkieletowe należą do tej samej klasy związków, ale różnią się **kształtem szkieletu węglowego** – jeden ma łańcuch prosty, a drugi rozgałęziony (albo różnie rozgałęziony).
 
-Zastanów się przez chwilę: dlaczego **metan ($\text{CH}_4$), etan ($\text{C}_2\text{H}_6$) i propan ($\text{C}_3\text{H}_8$) NIE mają izomerów**? Wyobraź sobie $1$, $2$ lub $3$ koraliki połączone sznurkiem. Jeden koralik leży sam, dwa zawsze tworzą odcinek, a trzy koraliki zawsze mają jeden koralik w środku i dwa na końcach – jakkolwiek je zegniesz, kolejność połączeń jest zawsze taka sama! Dopiero od **czterech atomów węgla** (**butan, $\text{C}_4\text{H}_{10}$**) czwarty atom można przyczepić albo na końcu (łańcuch prosty), albo do węgla środkowego (rozgałęzienie):
+Dlaczego **metan ($\text{CH}_4$), etan ($\text{C}_2\text{H}_6$) i propan ($\text{C}_3\text{H}_8$) nie mają izomerów**? Wyobraź sobie $1$, $2$ lub $3$ koraliki na sznurku. Trzy koraliki zawsze mają jeden w środku i dwa na końcach, niezależnie od wygięcia. Dopiero przy **czterech atomach węgla** (**butan, $\text{C}_4\text{H}_{10}$**) czwarty atom można doczepić na końcu (łańcuch prosty) albo do węgla środkowego (rozgałęzienie):
 
 ```text
   Izomery butanu (C4H10) - dokladnie 2 izomery:
@@ -169,33 +188,27 @@ Zastanów się przez chwilę: dlaczego **metan ($\text{CH}_4$), etan ($\text{C}_
                                                 CH3
 ```
 
-Zauważ ciekawostkę fizyczną: `butan` wrze o ponad $11^\circ\text{C}$ wyżej niż `2-metylopropan`! Dlaczego? Podłużne, proste cząsteczki butanu potrafią układać się ciasno jedna przy drugiej (jak zapałki w pudełku) i stykać dużą powierzchnią. Rozgałęziony, bardziej „kulisty” `2-metylopropan` styka się z sąsiadami mniejszą powierzchnią, więc słabsze przyciągania łatwiej rozerwać podczas wrzenia!
+Zauważ, że `butan` wrze o ponad $11^\circ\text{C}$ wyżej niż `2-metylopropan`. Podłużne cząsteczki butanu układają się ciasno obok siebie i stykają dużą powierzchnią. Bardziej „kulisty” `2-metylopropan` styka się z sąsiadami mniejszą powierzchnią, więc łatwiej go odparować.
 
 Dla **pentanu ($\text{C}_5\text{H}_{12}$)** istnieją już dokładnie **$3$ izomery szkieletowe**:
 - **pentan:** $\text{CH}_3-\text{CH}_2-\text{CH}_2-\text{CH}_2-\text{CH}_3$ (temp. wrz. $+36^\circ\text{C}$),
 - **2-metylobutan:** $\text{CH}_3-\text{CH}(\text{CH}_3)-\text{CH}_2-\text{CH}_3$ (temp. wrz. $+28^\circ\text{C}$),
-- **2,2-dimetylopropan:** $\text{C}(\text{CH}_3)_4$ – jeden środkowy węgiel otoczony czterema grupami $-\text{CH}_3$ (temp. wrz. zaledwie $+9{,}5^\circ\text{C}$, bo jest niemal idealną kulką!).
+- **2,2-dimetylopropan:** $\text{C}(\text{CH}_3)_4$ – jeden środkowy węgiel otoczony czterema grupami $-\text{CH}_3$ (temp. wrz. $+9{,}5^\circ\text{C}$, bo ma niemal kulisty kształt).
 
 ### 2. Izomeria położenia – ten sam szkielet, inne miejsce „akcji”
-Tutaj szkielet węglowy i rodzaj wiązania lub grupy funkcyjnej są takie same, ale **zmienia się pozycja (lokant)** wiązania wielokrotnego, podstawnika halogenowego albo grupy funkcyjnej wzdłuż tego łańcucha!
-- **Położenie wiązania podwójnego ($\text{C}_4\text{H}_8$):**
-  - `but-1-en`: $\text{CH}_2=\text{CH}-\text{CH}_2-\text{CH}_3$
-  - `but-2-en`: $\text{CH}_3-\text{CH}=\text{CH}-\text{CH}_3$
-- **Położenie grupy hydroksylowej ($\text{C}_3\text{H}_8\text{O}$):**
-  - `propan-1-ol`: $\text{CH}_3-\text{CH}_2-\text{CH}_2-\text{OH}$ (wrze w $+97^\circ\text{C}$)
-  - `propan-2-ol`: $\text{CH}_3-\text{CH}(\text{OH})-\text{CH}_3$ (wrze w $+82^\circ\text{C}$ – popularny alkohol izopropylowy do czyszczenia elektroniki!)
-- **Położenie podstawnika halogenowego ($\text{C}_4\text{H}_9\text{Cl}$):**
-  - `1-chlorobutan`: $\text{CH}_2(\text{Cl})-\text{CH}_2-\text{CH}_2-\text{CH}_3$
-  - `2-chlorobutan`: $\text{CH}_3-\text{CH}(\text{Cl})-\text{CH}_2-\text{CH}_3$
+Tutaj szkielet węglowy i klasa związku są takie same, ale zmienia się **lokant** (numer atomu węgla, przy którym stoi wiązanie wielokrotne, podstawnik halogenowy albo grupa funkcyjna):
+- **Położenie wiązania podwójnego ($\text{C}_4\text{H}_8$):** `but-1-en` ($\text{CH}_2=\text{CH}-\text{CH}_2-\text{CH}_3$) i `but-2-en` ($\text{CH}_3-\text{CH}=\text{CH}-\text{CH}_3$).
+- **Położenie grupy hydroksylowej ($\text{C}_3\text{H}_8\text{O}$):** `propan-1-ol` ($\text{CH}_3-\text{CH}_2-\text{CH}_2-\text{OH}$, wrze w $+97^\circ\text{C}$) i `propan-2-ol` ($\text{CH}_3-\text{CH}(\text{OH})-\text{CH}_3$, wrze w $+82^\circ\text{C}$ – popularny alkohol izopropylowy do czyszczenia elektroniki).
+- **Położenie podstawnika halogenowego ($\text{C}_4\text{H}_9\text{Cl}$):** `1-chlorobutan` ($\text{CH}_2(\text{Cl})-\text{CH}_2-\text{CH}_2-\text{CH}_3$) i `2-chlorobutan` ($\text{CH}_3-\text{CH}(\text{Cl})-\text{CH}_2-\text{CH}_3$).
 
 ### 3. Izomeria grup funkcyjnych – zupełnie inna klasa z tych samych atomów
-To najbardziej efektowny rodzaj izomerii: te same atomy układają się w **zupełnie inną grupę funkcyjną** (albo zamykają w pierścień zamiast tworzyć wiązanie podwójne), przez co izomery należą do **odmiennych klas związków**!
-- **Alkohole i etery ($\text{C}_2\text{H}_6\text{O}$):** `etanol` ($\text{CH}_3-\text{CH}_2-\text{OH}$) oraz `eter dimetylowy` ($\text{CH}_3-\text{O}-\text{CH}_3$).
+Te same atomy tworzą tu **inną grupę funkcyjną** albo zamykają się w pierścień zamiast tworzyć wiązanie podwójne, przez co izomery należą do **odmiennych klas związków**:
+- **Alkohole i etery ($\text{C}_2\text{H}_6\text{O}$):** `etanol` ($\text{CH}_3-\text{CH}_2-\text{OH}$) i `eter dimetylowy` ($\text{CH}_3-\text{O}-\text{CH}_3$).
 - **Kwasy karboksylowe i estry ($\text{C}_3\text{H}_6\text{O}_2$):**
-  - `kwas propanowy`: $\text{CH}_3-\text{CH}_2-\text{COOH}$ (ostra, kwaśna ciecz wrząca w $+141^\circ\text{C}$),
-  - `etanian metylu` (octan metylu): $\text{CH}_3-\text{COO}-\text{CH}_3$ (pachnący ester wrzący już w $+57^\circ\text{C}$!),
+  - `kwas propanowy`: $\text{CH}_3-\text{CH}_2-\text{COOH}$ (kwaśna ciecz, wrze w $+141^\circ\text{C}$),
+  - `etanian metylu` (octan metylu): $\text{CH}_3-\text{COO}-\text{CH}_3$ (pachnący ester, wrze w $+57^\circ\text{C}$),
   - `metanian etylu` (mrówczan etylu): $\text{H}-\text{COO}-\text{CH}_2-\text{CH}_3$ (ester o zapachu rumu i malin, wrze w $+54^\circ\text{C}$).
-- **Alkeny i cykloalkany ($\text{C}_4\text{H}_8$):** `but-1-en` ($\text{CH}_2=\text{CH}-\text{CH}_2-\text{CH}_3$, otwarty łańcuch z wiązaniem podwójnym) oraz `cyklobutan` (czteroczłonowy pierścień z samymi wiązaniami pojedynczymi – zamknięcie pierścienia „kosztuje” dokładnie $2$ atomy wodoru, tak samo jak utworzenie wiązania podwójnego!).
+- **Alkeny i cykloalkany ($\text{C}_4\text{H}_8$):** `but-1-en` ($\text{CH}_2=\text{CH}-\text{CH}_2-\text{CH}_3$, otwarty łańcuch z wiązaniem podwójnym) oraz `cyklobutan` (**cykloalkan**, czyli zamknięty pierścień węglowy z samymi wiązaniami pojedynczymi – zamknięcie pierścienia „kosztuje” $2$ atomy wodoru, tak samo jak wiązanie podwójne).
 
 | Rodzaj izomerii | Co pozostaje wspólne? | Co się zmienia? | Klasyczna para przykładów |
 | :--- | :--- | :--- | :--- |
@@ -205,7 +218,7 @@ To najbardziej efektowny rodzaj izomerii: te same atomy układają się w **zupe
 
 ## Największa pułapka: zgięty łańcuch to NIE jest nowy izomer!
 
-Spójrz na cztery poniższe rysunki cząsteczki $\text{C}_5\text{H}_{12}$. Ile różnych związków widzisz na ekranie?
+Spójrz na cztery poniższe rysunki cząsteczki $\text{C}_5\text{H}_{12}$. Ile różnych związków widzisz?
 
 ```text
        (1)                     (2)                      (3)                   (4)
@@ -214,8 +227,13 @@ Spójrz na cztery poniższe rysunki cząsteczki $\text{C}_5\text{H}_{12}$. Ile r
      CH3                         CH3              CH3-CH-CH2-CH3          CH3-CH-CH3
 ```
 
-Zaskoczenie? **Wszystkie cztery rysunki przedstawiają dokładnie TEN SAM związek: 2-metylobutan!**
-Sprawdź to na modelu: kliknij rysunek, a model ustawi się tak, jak go narysowano.
+**Wszystkie cztery rysunki przedstawiają dokładnie ten sam związek: 2-metylobutan.** Dlaczego łatwo się tu pomylić? Na płaskiej kartce cząsteczki wydają się sztywne, lecz w rzeczywistości **wokół pojedynczych wiązań $\text{C}-\text{C}$ fragmenty cząsteczki obracają się swobodnie** jak koła na osi, a sama cząsteczka obraca się w przestrzeni 3D w każdą stronę.
+
+- Rysunek (2) to rysunek (1) obejrzany z drugiej strony (obrót o $180^\circ$).
+- Rysunek (3) ma grupę $-\text{CH}_3$ obróconą w górę zamiast w dół.
+- Rysunek (4) to ten sam łańcuch zgięty na pojedynczym wiązaniu.
+
+Sprawdź to teraz na modelu 3D: klikaj kolejne rysunki i obserwuj, że żaden atom nie odrywa się od swojego sąsiada.
 
 ```scene
 model: chemia/wzory-i-izomery-wegla
@@ -262,11 +280,6 @@ parts:
     text: 'Opis bieżącego ustawienia. Żeby powstał **inny** izomer, trzeba by rozerwać wiązanie i przyczepić atom w innym miejscu.'
 ```
 
-Dlaczego tak łatwo dać się tu nabrać? Ponieważ na płaskiej kartce cząsteczki wyglądają na sztywno przyklejone do papieru. W rzeczywistości jednak **wokół pojedynczych wiązań $\text{C}-\text{C}$ fragmenty cząsteczki obracają się swobodnie** (jak koła na osi), a sama cząsteczka koziołkuje w przestrzeni 3D w każdą stronę – nie istnieje dla niej „lewa”, „prawa”, „góra” ani „dół”!
-- Rysunek (2) to po prostu rysunek (1) obrócony o $180^\circ$ (jakby zajrzeć z drugiej strony kartki).
-- Rysunek (3) ma tylko grupę $-\text{CH}_3$ obróconą w górę zamiast w dół.
-- Rysunek (4) to ten sam łańcuch lekko zgięty na pojedynczym wiązaniu!
-
 ```callout
 kind: zapamietaj
 title: Złoty test na duplikaty – test nazwy IUPAC!
@@ -275,9 +288,27 @@ text: 'Aby stworzyć nowy izomer konstytucyjny, musisz w myślach **rozerwać wi
 
 ## Jak systematycznie narysować WSZYSTKIE izomery bez pominięć i dubli?
 
-Liczba możliwych izomerów rośnie błyskawicznie wraz z liczbą atomów węgla: dla $\text{C}_4\text{H}_{10}$ są $2$, dla $\text{C}_5\text{H}_{12}$ są $3$, dla $\text{C}_6\text{H}_{14}$ jest $5$, dla $\text{C}_7\text{H}_{16}$ jest już $9$, a dla $\text{C}_8\text{H}_{18}$ aż **$18$**! Gdyby rysować je „na wyczucie”, łatwo coś przeoczyć albo narysować dwa razy to samo. Użyj sprawdzonej metody **skracania łańcucha o jeden atom węgla naraz**!
+Liczba izomerów rośnie szybko: dla $\text{C}_4\text{H}_{10}$ są $2$, dla $\text{C}_5\text{H}_{12}$ są $3$, dla $\text{C}_6\text{H}_{14}$ jest $5$, dla $\text{C}_7\text{H}_{16}$ jest $9$, a dla $\text{C}_8\text{H}_{18}$ aż **$18$**. Zamiast rysować je „na wyczucie”, użyj systematycznej **metody skracania łańcucha o jeden atom węgla naraz**.
 
-Prześledź tę metodę najpierw na rysunku: kolejne izomery heksanu pojawiają się w pasku pod spodem.
+```steps
+title: Strategia szukania wszystkich izomerów (na przykładzie heksanu, C₆H₁₄)
+steps:
+  - icon: 1️⃣
+    title: Zacznij od najdłuższego prostego łańcucha (6 C)
+    text: 'Narysuj prosty łańcuch wszystkich $6$ atomów węgla: `C-C-C-C-C-C`. Masz pierwszy izomer: **heksan**.'
+  - icon: 2️⃣
+    title: Skróć łańcuch główny o 1 węgiel (do 5 C) i przesuwaj 1-węglową gałązkę
+    text: 'Zostaje $1$ węgiel na gałązkę $-\text{CH}_3$. **Nigdy nie doczepiaj jej na końcach (C1 lub C5)**, bo odtworzysz prosty łańcuch $6$-węglowy! Przyczep ją po kolei do wewnętrznych węgli: C2 daje **2-metylopentan**, C3 daje **3-metylopentan**. A C4? Od prawej strony C4 to znowu C2 – duplikat! Odrzucamy.'
+  - icon: 3️⃣
+    title: Skróć łańcuch główny jeszcze o 1 węgiel (do 4 C) i rozmieść pozostałe 2 węgle
+    text: 'Masz łańcuch `C-C-C-C` i $2$ wolne węgle. Możesz je wstawić jako dwie osobne grupy $-\text{CH}_3$: (a) obie na tym samym C2 $\to$ **2,2-dimetylobutan**, (b) po jednej na C2 i C3 $\to$ **2,3-dimetylobutan**. A co z jedną $2$-węglową gałązką $-\text{CH}_2\text{CH}_3$ na C2? Sprawdź najdłuższy łańcuch: miałby znowu $5\text{ C}$ i dałby znany już `3-metylopentan`!'
+  - icon: 4️⃣
+    title: Sprawdź, czy da się skrócić dalej (do 3 C), i wykonaj test nazw IUPAC
+    text: 'Do łańcucha `C-C-C` nie zmieścisz trzech węgli bez wydłużenia łańcucha do minimum $4\text{ C}$ (środkowy C2 ma już $2$ wiązania w łańcuchu, więc pomieści co najwyżej $2$ grupy $-\text{CH}_3$). Masz komplet: dokładnie **$5$ izomerów o różnych nazwach IUPAC**!'
+done: Wszystkie 5 izomerów heksanu znalezione bez jednego duplikatu!
+```
+
+Prześledź teraz tę metodę na żywo – kolejne izomery heksanu pojawiają się w pasku pod rysunkiem.
 
 ```scene
 model: chemia/wzory-i-izomery-wegla
@@ -335,24 +366,6 @@ parts:
     text: 'Każda miniatura to inny izomer konstytucyjny – ten sam wzór sumaryczny, inna kolejność połączeń. Kliknij miniaturę, żeby obejrzeć izomer w dużym polu.'
 ```
 
-```steps
-title: Strategia szukania wszystkich izomerów (na przykładzie heksanu, C₆H₁₄)
-steps:
-  - icon: 1️⃣
-    title: Zacznij od najdłuższego prostego łańcucha (6 C)
-    text: 'Narysuj prosty łańcuch wszystkich $6$ atomów węgla: `C-C-C-C-C-C`. Masz pierwszy izomer: **heksan**.'
-  - icon: 2️⃣
-    title: Skróć łańcuch główny o 1 węgiel (do 5 C) i przesuwaj 1-węglową gałązkę
-    text: 'Zostaje $1$ węgiel na gałązkę $-\text{CH}_3$. **Nigdy nie doczepiaj jej na końcach (C1 lub C5)**, bo odtworzysz prosty łańcuch $6$-węglowy! Przyczep ją po kolei do wewnętrznych węgli: C2 daje **2-metylopentan**, C3 daje **3-metylopentan**. A C4? Od prawej strony C4 to znowu C2 – duplikat! Odrzucamy.'
-  - icon: 3️⃣
-    title: Skróć łańcuch główny jeszcze o 1 węgiel (do 4 C) i rozmieść pozostałe 2 węgle
-    text: 'Masz łańcuch `C-C-C-C` i $2$ wolne węgle. Możesz je wstawić jako dwie osobne grupy $-\text{CH}_3$: (a) obie na tym samym C2 $\to$ **2,2-dimetylobutan**, (b) po jednej na C2 i C3 $\to$ **2,3-dimetylobutan**. A co z jedną $2$-węglową gałązką $-\text{CH}_2\text{CH}_3$ na C2? Sprawdź najdłuższy łańcuch: miałby znowu $5\text{ C}$ i dałby znany już `3-metylopentan`!'
-  - icon: 4️⃣
-    title: Sprawdź, czy da się skrócić dalej (do 3 C), i wykonaj test nazw IUPAC
-    text: 'Do łańcucha `C-C-C` nie zmieścisz trzech węgli bez wydłużenia łańcucha do minimum $4\text{ C}$ (środkowy C2 ma już $2$ wiązania w łańcuchu, więc pomieści co najwyżej $2$ grupy $-\text{CH}_3$). Masz komplet: dokładnie **$5$ izomerów o różnych nazwach IUPAC**!'
-done: Wszystkie 5 izomerów heksanu znalezione bez jednego duplikatu!
-```
-
 Zobacz wszystkie **pięć izomerów heksanu ($\text{C}_6\text{H}_{14}$)** zestawionych razem we wzorach półstrukturalnych:
 
 ```text
@@ -384,7 +397,7 @@ pairs:
 ```reveal
 title: 'Zadanie 1: Znajdź wszystkie 4 izomery chlorobutanu (C₄H₉Cl)'
 prompt: 'Korzystając z metody skracania łańcucha, zapisz wzory półstrukturalne i nazwy systematyczne wszystkich **czterech** izomerów konstytucyjnych o wzorze sumarycznym $\text{C}_4\text{H}_9\text{Cl}$.'
-hint: 'Najpierw przypomnij sobie oba możliwe szkielety węglowe dla 4 atomów węgla (`butan` i `2-metylopropan`), a następnie na każdym z tych dwóch szkieletów poszukaj wszystkich nierównocennych pozycji dla atomu chloru.'
+hint: 'Najpierw przypomnij sobie oba możliwe szkielety węglowe dla 4 atomów węgla (`butan` i `2-metylopropan`). Potem na każdym z nich poszukaj wszystkich nierównocennych pozycji dla chloru – takich, które nie są swoim lustrzanym odbiciem.'
 answer: |
   Szkielet 4-węglowy prosty (`butan`) daje $2$ nierównocenne miejsca dla chloru (C1 i C2; C3 i C4 są ich odbiciami):
   1. **1-chlorobutan:** $\text{CH}_2(\text{Cl})-\text{CH}_2-\text{CH}_2-\text{CH}_3$

@@ -29,15 +29,32 @@ $$
 
 (W pierwszym zapisie dostajemy $\lvert 11 \rvert = 11$, a w drugim $\lvert -11 \rvert = 11$.)
 
-Właśnie po to w matematyce istnieje **wartość bezwzględna** (zwana też modułem liczby) – żeby mierzyć **odległość na osi liczbowej** niezależnie od kierunku.
+Właśnie po to w matematyce istnieje **wartość bezwzględna** (zwana też **modułem liczby**) – mierzy ona **odległość na osi liczbowej** niezależnie od kierunku. W fizyce, chemii i inżynierii służy do zapisu **błędu pomiaru** (różnicy między wynikiem zmierzonym a prawdziwym) oraz **tolerancji wymiarów**. Zrozumienie jej geometrycznego sensu pozwala w kolejnych lekcjach rozwiązywać równania i nierówności z jednego rysunku oraz bezbłędnie upraszczać wyrażenia z pierwiastkami.
 
-## Dlaczego wartość bezwzględna to NIE „maszynka do zjadania minusa”?
+```recap
+title: Zanim zaczniesz – trzy rzeczy, na których opiera się ta lekcja
+tabs:
+  - label: Liczby przeciwne i znaki w wyrażeniach
+    text: |
+      **Liczba przeciwna** do $x$ (zapisywana jako $-x$) leży po drugiej stronie zera, w tej samej odległości od niego. Minus przed wyrażeniem nie oznacza „liczby ujemnej”, lecz polecenie zmiany znaku na przeciwny.
+    link: /lekcja/pp2027-lo-1-matematyka-podstawowy/podstawy-znaki-i-wzory
+  - label: Przedziały na osi liczbowej
+    text: |
+      Zapis $x \in (-5; 2)$ oznacza liczby leżące ściśle między $-5$ a $2$, czyli spełniające jednocześnie dwie nierówności: $x > -5$ oraz $x < 2$.
+    link: /lekcja/pp2027-lo-1-matematyka-podstawowy/t-i-5
+  - label: Porównywanie liczb z pierwiastkami
+    text: |
+      Dla liczb nieujemnych większy jest pierwiastek z większej liczby: $a < b \iff \sqrt{a} < \sqrt{b}$. Żeby porównać liczbę całkowitą z pierwiastkiem, zapisujemy ją pod pierwiastkiem, np. $3 = \sqrt{9}$.
+    link: /lekcja/pp2027-lo-1-matematyka-podstawowy/potegi-i-pierwiastki
+```
+
+## Dlaczego wartość bezwzględna to nie samo „kasowanie minusa”?
 
 Ze szkoły podstawowej wiele osób pamięta szybki skrót: „kreski po prostu kasują znak minus”. Dla konkretnych liczb ten skrót wydaje się działać: $\lvert -5 \rvert = 5$, $\lvert 5 \rvert = 5$, $\lvert 0 \rvert = 0$.
 
 Kłopot zaczyna się w liceum, kiedy między kreskami zamiast gołej liczby pojawia się litera $x$ albo wyrażenie z pierwiastkiem, na przykład $\lvert \sqrt{5} - 3 \rvert$. W zapisie $\lvert x \rvert$ **nie widać żadnego minusa do skasowania**, a przecież pod literą $x$ może kryć się liczba $-5$!
 
-Dlatego matematycy zapisują definicję wartości bezwzględnej w dwóch gałęziach – i tu pojawia się znak, który na pierwszy rzut oka budzi zdziwienie:
+Dlatego matematycy zapisują **definicję przedziałową** wartości bezwzględnej – czyli wzór z klamrą dzielący wszystkie liczby na osobne przypadki (nieujemne i ujemne):
 
 $$
 \lvert x \rvert = \begin{cases} x & \text{dla } x \ge 0 \\ -x & \text{dla } x < 0 \end{cases}
@@ -75,6 +92,38 @@ text: 'Wyrażenie $-x$ NIE musi być ujemne! Jeśli $x = -10$, to $-x = 10 > 0$.
 ```
 
 ## Najważniejsza intuicja: |x − a| to po prostu odległość na osi
+
+Skoro $\lvert x \rvert$ to odległość liczby $x$ od zera, to co opisuje wyrażenie $\lvert x - a \rvert$?
+
+Wybierz dowolne dwa punkty na osi liczbowej, na przykład $2$ i $7$. Jaka jest odległość między nimi? Pięć jednostek. Możesz ją policzyć na dwa sposoby – odejmując mniejszą od większej albo większą od mniejszej, a potem biorąc wartość bezwzględną:
+
+```text
+                |<-------------- odleglosc: 5 -------------->|
+  -----+--------+--------+--------+--------+--------+--------+----->
+       1        2        3        4        5        6        7
+
+  |7 - 2| = |5| = 5          oraz          |2 - 7| = |-5| = 5
+```
+
+Nie ma znaczenia, czy punkt $x$ leży na prawo od $a$ (wtedy $x - a > 0$), czy na lewo od $a$ (wtedy $x - a < 0$). **Wartość bezwzględna różnicy $\lvert x - a \rvert$ jest zawsze równa odległości między liczbą $x$ a liczbą $a$ na osi liczbowej.**
+
+Zauważ, że nasz pierwszy wzór $\lvert x \rvert$ jest tylko szczególnym przypadkiem tej zasady dla $a = 0$:
+
+$$
+\lvert x \rvert = \lvert x - 0 \rvert
+$$
+
+### Pułapka ze znakiem plus w środku: co oznacza |x + 3|?
+
+We wzorze na odległość $\lvert x - a \rvert$ między literą $x$ a liczbą $a$ zawsze stoi **minus** (bo odległość liczymy jako różnicę współrzędnych). Co więc zrobić, gdy w zadaniu zobaczysz plus, na przykład $\lvert x + 3 \rvert$?
+
+Wystarczy zamienić plus na **odejmowanie liczby przeciwnej** (dwa minusy dają plus):
+
+$$
+\lvert x + 3 \rvert = \lvert x - (-3) \rvert
+$$
+
+Teraz wszystko widać jasno: **$\lvert x + 3 \rvert$ oznacza odległość liczby $x$ od liczby $-3$**, a nie od $+3$! Przetestuj oba przypadki (minus i plus w środku) na interaktywnej osi liczbowej poniżej.
 
 ```scene
 model: matematyka/wartosc-bezwzgledna-odleglosc
@@ -129,38 +178,6 @@ parts:
     text: '$\lvert a - x \rvert = \lvert x - a \rvert$ – droga z $a$ do $x$ jest tak samo długa jak z $x$ do $a$.'
 ```
 
-Skoro $\lvert x \rvert$ to odległość liczby $x$ od zera, to co opisuje wyrażenie $\lvert x - a \rvert$?
-
-Wybierz dowolne dwa punkty na osi liczbowej, na przykład $2$ i $7$. Jaka jest odległość między nimi? Pięć jednostek. Możesz ją policzyć na dwa sposoby – odejmując mniejszą od większej albo większą od mniejszej, a potem biorąc wartość bezwzględną:
-
-```text
-                |<-------------- odleglosc: 5 -------------->|
-  -----+--------+--------+--------+--------+--------+--------+----->
-       1        2        3        4        5        6        7
-
-  |7 - 2| = |5| = 5          oraz          |2 - 7| = |-5| = 5
-```
-
-Nieważne, czy punkt $x$ leży na prawo od punktu $a$ (wtedy $x - a > 0$), czy na lewo od $a$ (wtedy $x - a < 0$): **wartość bezwzględna różnicy $\lvert x - a \rvert$ jest zawsze dokładnie równa odległości między liczbą $x$ a liczbą $a$ na osi liczbowej.**
-
-Zauważ, że nasz pierwszy wzór $\lvert x \rvert$ jest tylko szczególnym przypadkiem tej zasady dla $a = 0$:
-
-$$
-\lvert x \rvert = \lvert x - 0 \rvert
-$$
-
-### Pułapka ze znakiem plus w środku: co oznacza |x + 3|?
-
-We wzorze na odległość $\lvert x - a \rvert$ między literą $x$ a liczbą $a$ zawsze stoi **minus** (bo odległość liczymy jako różnicę współrzędnych). Co więc zrobić, gdy w zadaniu zobaczysz plus, na przykład $\lvert x + 3 \rvert$?
-
-Wystarczy zamienić plus na **odejmowanie liczby przeciwnej** (dwa minusy dają plus):
-
-$$
-\lvert x + 3 \rvert = \lvert x - (-3) \rvert
-$$
-
-Teraz wszystko widać jak na dłoni: **$\lvert x + 3 \rvert$ oznacza odległość liczby $x$ od liczby $-3$**, a nie od $+3$!
-
 Możesz to błyskawicznie przetestować: odległość punktu od samego siebie musi wynosić $0$. Dla jakiego $x$ wyrażenie $\lvert x + 3 \rvert$ zeruje się? Właśnie dla $x = -3$, ponieważ $-3 + 3 = 0$, a $\lvert 0 \rvert = 0$.
 
 | wyrażenie | zapis w postaci różnicy | interpretacja na osi liczbowej |
@@ -175,7 +192,7 @@ Możesz to błyskawicznie przetestować: odległość punktu od samego siebie mu
 
 ## Jak opuszczać kreski w wyrażeniach typu |√5 − 3|?
 
-W zadaniach z pierwiastkami i liczbą $\pi$ nie możesz policzyć środka w pamięci jednym ruchem, bo liczby niewymierne mają nieskończone rozwinięcia dziesiętne. Za to możesz zastosować niezawodny trzyetapowy **test znaku środka**.
+W zadaniach z pierwiastkami i liczbą $\pi$ pojawiają się **liczby niewymierne** – takie, których nie da się zapisać jako zwykłego ułamka (mają nieskończone rozwinięcie dziesiętne). Nie policzysz więc środka dokładnie w pamięci jednym ruchem, ale możesz użyć niezawodnego **testu znaku środka**.
 
 ```steps
 title: Trzy kroki do bezbłędnego opuszczania wartości bezwzględnej
@@ -281,7 +298,7 @@ result: 'Wartość wyrażenia wynosi $6 - 2\pi$ (kontrola numeryczna: ok. $0{,}8
 kind: ciekawostka
 title: 'Tajna więź z pierwiastkiem: √(a²) = |a|'
 text: |
-  Ile wynosi $\sqrt{(-5)^2}$? Wielu uczniów automatycznie „skraca” pierwiastek z kwadratem i pisze $-5$. To błąd! Najpierw podnosisz do kwadratu: $(-5)^2 = 25$, a potem bierzesz pierwiastek arytmetyczny: $\sqrt{25} = 5$. Dla **każdej** liczby rzeczywistej $a$ zachodzi fundamentalna równość:
+  Ile wynosi $\sqrt{(-5)^2}$? Wielu uczniów automatycznie „skraca” pierwiastek z kwadratem i pisze $-5$. To błąd! Najpierw podnosisz do kwadratu: $(-5)^2 = 25$, a potem bierzesz **pierwiastek arytmetyczny** (czyli zawsze nieujemny wynik pierwiastkowania): $\sqrt{25} = 5$. Dla **każdej** liczby rzeczywistej $a$ zachodzi fundamentalna równość:
 
   $$
   \sqrt{a^2} = \lvert a \rvert
@@ -298,7 +315,7 @@ Każda własność wartości bezwzględnej ma natychmiastowe uzasadnienie geomet
 - **Symetria względem zera:** $\lvert -x \rvert = \lvert x \rvert$ oraz $\lvert a - b \rvert = \lvert b - a \rvert$ (droga z $a$ do $b$ ma taką samą długość jak droga z $b$ do $a$).
 - **Mnożenie:** $\lvert a \cdot b \rvert = \lvert a \rvert \cdot \lvert b \rvert$ (np. $\lvert -3 \cdot 5 \rvert = 15$, czyli dokładnie tyle samo co $3 \cdot 5$).
 - **Dzielenie:** $\left\lvert \frac{a}{b} \right\rvert = \frac{\lvert a \rvert}{\lvert b \rvert}$ dla $b \neq 0$.
-- **Uwaga na dodawanie!** Wartość bezwzględna sumy **nie zawsze** jest równa sumie wartości bezwzględnych. Sprawdź dla $a = 3$ i $b = -5$: wartość bezwzględna sumy wynosi $\lvert -2 \rvert = 2$, podczas gdy suma wartości bezwzględnych daje $3 + 5 = 8$. Zawsze zachodzi słynna nierówność trójkąta: $\lvert a + b \rvert \le \lvert a \rvert + \lvert b \rvert$.
+- **Uwaga na dodawanie!** Wartość bezwzględna sumy **nie zawsze** jest równa sumie wartości bezwzględnych. Sprawdź dla $a = 3$ i $b = -5$: wartość bezwzględna sumy to $\lvert -2 \rvert = 2$, a suma wartości bezwzględnych to $3 + 5 = 8$. Zawsze zachodzi **nierówność trójkąta** $\lvert a + b \rvert \le \lvert a \rvert + \lvert b \rvert$ (droga wprost nie jest dłuższa niż suma dwóch odcinków – w liczbach różne znaki mogą się częściowo znosić).
 
 ## Poćwicz samodzielnie
 

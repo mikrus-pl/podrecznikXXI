@@ -13,15 +13,17 @@ keywords: [pochodna funkcji potęgowej, wykładnik rzeczywisty, pochodna sumy, p
 
 ## Dlaczego nie chcemy liczyć każdej pochodnej z definicji?
 
-W poprzedniej lekcji wyznaczyliśmy z definicji pochodną funkcji $f(x) = \frac{1}{x}$ oraz pochodną funkcji $g(x) = \sqrt{x}$ w punkcie $x_0 = 9$. Oba rachunki zajęły po kilka linijek przekształceń z granicami. Wyobraź sobie teraz, że w zadaniu optymalizacyjnym albo fizycznym pojawia się funkcja:
+Pochodne złożonych wyrażeń pojawiają się w fizyce (prędkość i przyspieszenie), inżynierii i ekonomii (optymalizacja kosztów i wymiarów), uczeniu sieci neuronowych oraz na maturze rozszerzonej. W poprzedniej lekcji wyznaczyliśmy z definicji pochodną funkcji $f(x) = \frac{1}{x}$ oraz pochodną $g(x) = \sqrt{x}$ w punkcie $x_0 = 9$. Już tak proste funkcje wymagały kilku linijek rachunków z granicami.
+
+Wyobraź sobie teraz funkcję z zadania optymalizacyjnego albo fizycznego:
 
 $$
 h(x) = \frac{\sqrt{3x^2 + 1}}{(2x - 5)^4}
 $$
 
-Próba obliczenia pochodnej funkcji $h$ wprost z definicji (z przyrostem $\Delta x$ zamiast $h$) jako $\lim_{\Delta x \to 0} \frac{h(x + \Delta x) - h(x)}{\Delta x}$ zamieniłaby się w wielostronicowy koszmar algebraiczny!
+Liczenie pochodnej funkcji $h$ wprost z definicji oznacza tworzenie **ilorazu różnicowego**, czyli ułamka $\frac{h(x + \Delta x) - h(x)}{\Delta x}$ mierzącego średnie tempo zmian na odcinku $\Delta x$, i przejście z $\Delta x$ do zera. Dla powyższego wzoru zamieniłoby się to w wielostronicowy rachunek!
 
-Właśnie po to matematycy udowodnili z definicji zestaw uniwersalnych **reguł różniczkowania**. Zasada działania jest taka sama jak w tabliczce mnożenia: nikt nie dodaje liczby $47$ osiemnaście razy z rzędu, lecz korzysta z kilku prostych praw arytmetyki. W rachunku różniczkowym wystarczy znać **jeden wzór bazowy** – pochodną funkcji potęgowej $x^\alpha$ – oraz **pięć reguł łączenia funkcji** (suma i różnica, mnożenie przez stałą, iloczyn, iloraz oraz złożenie funkcji). Dzięki nim w kilka sekund obliczysz pochodną niemal każdego wyrażenia algebraicznego.
+Dlatego matematycy udowodnili z definicji zestaw uniwersalnych **reguł różniczkowania**. Wystarczy znać **jeden wzór bazowy** – pochodną funkcji potęgowej $x^\alpha$ – oraz **pięć reguł łączenia funkcji** (suma i różnica, mnożenie przez stałą, iloczyn, iloraz oraz złożenie funkcji). Dzięki nim w kilka sekund obliczysz pochodną niemal każdego wyrażenia algebraicznego.
 
 ```recap
 title: Zanim zaczniesz – przypomnij sobie zapis pierwiastków i ułamków jako potęg
@@ -59,13 +61,13 @@ Przyjrzyjmy się teraz wynikom dla kolejnych potęg zmiennej $x$. Wzór dla $x^{
 
 W każdym z pięciu wierszy działa **ten sam prosty mechanizm**: wykładnik $\alpha$ spada przed zmienną $x$ jako czynnik, a nowy wykładnik staje się o $1$ mniejszy ($\alpha - 1$). Twierdzenie analizy matematycznej mówi, że wzór $(x^\alpha)' = \alpha x^{\alpha - 1}$ obowiązuje dla **każdego wykładnika rzeczywistego** $\alpha \in \mathbb{R}$ – zarówno naturalnego, ujemnego i ułamkowego, jak i niewymiernego (na przykład dla $x^{\sqrt{2}}$ otrzymamy $\sqrt{2}\, x^{\sqrt{2} - 1}$ dla $x > 0$).
 
-A co dzieje się, gdy dodajemy dwie funkcje lub mnożymy funkcję przez stałą? Intuicja fizyczna wyjaśnia to natychmiast: jeżeli jeden rowerzysta oddala się od mety z prędkością $v_1$, a drugi w przeciwną stronę z prędkością $v_2$, to ich wzajemna odległość (suma dróg) rośnie w tempie $v_1 + v_2$. Podobnie powiększenie wykresu trzykrotnie w pionie zwiększa nachylenie każdej stycznej dokładnie trzy razy.
+A co dzieje się, gdy dodajemy dwie funkcje lub mnożymy funkcję przez stałą? Wyobraź sobie dwóch rowerzystów jadących w przeciwnych kierunkach z prędkościami $v_1$ i $v_2$. Ich wzajemna odległość (suma dróg) rośnie dokładnie w tempie $v_1 + v_2$. Podobnie rozciągnięcie wykresu trzykrotnie w pionie zwiększa nachylenie każdej stycznej dokładnie trzy razy.
 
 ```callout
 kind: definicja
 title: Pochodna funkcji stałej, potęgowej oraz sumy, różnicy i iloczynu przez stałą
 text: |
-  Dla dowolnych stałych $c \in \mathbb{R}$ i $\alpha \in \mathbb{R}$ oraz funkcji różniczkowalnych $f$ i $g$ zachodzą wzory:
+  Dla dowolnych stałych $c \in \mathbb{R}$ i $\alpha \in \mathbb{R}$ oraz **funkcji różniczkowalnych** $f$ i $g$ (czyli takich, które mają skończoną pochodną w danym punkcie) zachodzą wzory:
   - pochodna stałej: $(c)' = 0$,
   - pochodna funkcji potęgowej o wykładniku rzeczywistym: $(x^\alpha)' = \alpha \cdot x^{\alpha - 1}$ (dla wykładników naturalnych $\alpha \ge 1$ wzór obowiązuje dla każdego $x \in \mathbb{R}$, dla wykładników ujemnych całkowitych dla $x \neq 0$, a dla wykładników niecałkowitych rozważamy $x > 0$),
   - pochodna iloczynu przez stałą: $(c \cdot f(x))' = c \cdot f'(x)$,
@@ -112,6 +114,12 @@ $$
 f'(x) \cdot g'(x) = (2x) \cdot (3x^2) = 6x^3
 $$
 
+Liczba $6x^3$ nie jest równa $5x^4$ – prosta hipoteza upadła! Skąd więc bierze się prawdziwy wzór na pochodną iloczynu? Wyobraź sobie prostokąt, którego szerokość $f(x)$ i wysokość $g(x)$ rosną wraz ze zmianą $x$. Jego pole wynosi $P(x) = f(x) \cdot g(x)$.
+
+Gdy argument $x$ zwiększy się o $h$, szerokość rośnie o $\Delta f$, a wysokość o $\Delta g$. Pole powiększa się o **dwa paski** ($\Delta f \cdot g(x)$ oraz $f(x) \cdot \Delta g$) i mały **narożnik** ($\Delta f \cdot \Delta g$). Dzieląc ten przyrost pola przez $h$ (tworząc **iloraz różnicowy**) i przechodząc z $h$ do zera, widzimy, że narożnik $\frac{\Delta f}{h} \cdot \Delta g$ dąży do $f'(x) \cdot 0 = 0$ i znika. Z dwóch pasków zostaje dokładny wzór: $(f \cdot g)' = f' \cdot g + f \cdot g'$.
+
+Zobacz w poniższej scenie, jak przy zmniejszaniu $h$ narożnik kurczy się szybciej niż oba paski.
+
 ```scene
 model: matematyka/reguly-pochodnych-prostokat-i-lancuch
 title: Iloczyn jako pole prostokąta – dwa paski i narożnik
@@ -156,15 +164,13 @@ parts:
     text: 'Pola trzech kawałków i te same pola podzielone przez $h$.'
 ```
 
-Liczba $6x^3$ nie jest równa $5x^4$ – prosta hipoteza upadła! Skąd więc bierze się prawdziwy wzór na pochodną iloczynu? Wyobraź sobie prostokąt, którego szerokość $f(x)$ oraz wysokość $g(x)$ rosną w czasie $x$. Pole tego prostokąta to $P(x) = f(x) \cdot g(x)$. Gdy w krótkim czasie $h$ szerokość urośnie o $\Delta f$, a wysokość o $\Delta g$, to pole powiększa się o **dwa paski** – pionowy o polu $\Delta f \cdot g(x)$ oraz poziomy o polu $f(x) \cdot \Delta g$ – plus mały prostokącik narożny o polu $\Delta f \cdot \Delta g$. Po podzieleniu całego przyrostu pola przez $h$ i przejściu do granicy przy $h \to 0$ składnik $\frac{\Delta f}{h} \cdot \Delta g$ dąży do $f'(x) \cdot 0 = 0$, więc całkowicie znika. Z dwóch pozostałych pasków rodzi się dokładny wzór: $(f \cdot g)' = f' \cdot g + f \cdot g'$. Sprawdźmy ten wzór na naszym przykładzie testowym:
+Sprawdźmy ten wzór na naszym przykładzie testowym $f(x) = x^2$ oraz $g(x) = x^3$:
 
 $$
 (2x) \cdot x^3 + x^2 \cdot (3x^2) = 2x^4 + 3x^4 = 5x^4
 $$
 
-Wynik $5x^4$ zgadza się co do joty!
-
-Analogicznie (zapisując iloraz $\frac{f}{g}$ i przechodząc z ilorazem różnicowym do granicy) otrzymujemy wzór na **pochodną ilorazu**.
+Wynik $5x^4$ zgadza się co do joty! Analogicznie (zapisując iloraz różnicowy dla ułamka $\frac{f}{g}$ i przechodząc do granicy) otrzymujemy wzór na **pochodną ilorazu**.
 
 ```callout
 kind: definicja
@@ -255,11 +261,11 @@ final: 'g''(x) = \frac{-2x^2 + 10x + 2}{(x^2 + 1)^2}'
 
 ## Pochodna funkcji złożonej (reguła łańcuchowa)
 
-Jak policzyć pochodną funkcji $h(x) = (3x + 2)^{10}$ albo $k(x) = \sqrt{x^2 - 4x + 9}$? Podnoszenie dwumianu $(3x + 2)$ do dziesiątej potęgi zajęłoby pół zeszytu, a pierwiastka $\sqrt{x^2 - 4x + 9}$ w ogóle nie da się rozbić na sumę potęg zmiennej $x$! Oba wzory są przykładami **funkcji złożonej** $h(x) = f(g(x))$ – działają jak dwuetapowa linia produkcyjna:
+Jak policzyć pochodną funkcji $h(x) = (3x + 2)^{10}$ albo $k(x) = \sqrt{x^2 - 4x + 9}$? Podnoszenie dwumianu $(3x + 2)$ do dziesiątej potęgi zajęłoby pół zeszytu, a pierwiastka $\sqrt{x^2 - 4x + 9}$ nie da się rozbić na sumę potęg zmiennej $x$. Oba wzory są przykładami **funkcji złożonej** $h(x) = f(g(x))$. Uwaga: funkcja złożona to **nie** iloczyn $f(x) \cdot g(x)$, lecz dwa działania wykonywane jedno po drugim jak na linii produkcyjnej:
 1. Najpierw **funkcja wewnętrzna** $g$ przekształca argument $x$ w wynik pośredni $u = g(x)$ (na przykład $u = 3x + 2$).
 2. Następnie **funkcja zewnętrzna** $f$ pobiera wynik pośredni $u$ i wykonuje na nim końcowe działanie $f(u)$ (na przykład podnosi $u$ do dziesiątej potęgi: $u^{10}$).
 
-Jak zachowuje się szybkość zmian w procesie dwuetapowym? Pomyśl o prostym przykładzie z życia: samochód zużywa paliwo w tempie $2\text{ litry}$ na godzinę, a każdy litr paliwa kosztuje $6\text{ zł}$. Jak szybko rosną koszty jazdy w czasie? W ciągu godziny przybywają $2$ litry, a każdy kosztuje $6\text{ zł}$, więc koszty rosną w tempie $6 \cdot 2 = 12\text{ zł/h}$! **Szybkość zmiany całości jest iloczynem szybkości zewnętrznej i szybkości wewnętrznej.**
+Jak zachowuje się szybkość zmian w procesie dwuetapowym? Samochód zużywa paliwo w tempie $2\text{ litry}$ na godzinę, a każdy litr kosztuje $6\text{ zł}$. W ciągu godziny przybywają $2$ litry po $6\text{ zł}$, więc koszty rosną w tempie $6 \cdot 2 = 12\text{ zł/h}$. **Szybkość zmiany całości jest iloczynem szybkości zewnętrznej i szybkości wewnętrznej** – tę zasadę nazywamy **regułą łańcuchową**.
 
 ```scene
 model: matematyka/reguly-pochodnych-prostokat-i-lancuch

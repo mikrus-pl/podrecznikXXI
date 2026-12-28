@@ -13,7 +13,7 @@ keywords: [równanie okręgu, postać kanoniczna okręgu, prosta styczna do okr�
 
 ## Nadajnik radiowy na mapie – jak opisać okrąg za pomocą algebry?
 
-Wyobraź sobie nadajnik radiowy ustawiony w punkcie $S = (2;\; -1)$ na mapie z układem współrzędnych, którego sygnał sięga dokładnie na odległość $5\text{ km}$. Jak matematycznie opisać granicę zasięgu tego nadajnika? Ta granica to okrąg o środku $S = (2;\; -1)$ i promieniu $r = 5$, czyli zbiór wszystkich punktów $P = (x;\; y)$, których odległość od punktu $S$ jest równa $5$.
+Wyobraź sobie nadajnik radiowy ustawiony w punkcie $S = (2;\; -1)$ na mapie z układem współrzędnych, którego sygnał sięga dokładnie na $5\text{ km}$. Granicą jego zasięgu jest **okrąg** o środku $S = (2;\; -1)$ i promieniu $r = 5$ – czyli sama linia brzegowa złożona z punktów oddalonych od $S$ o dokładnie $5$ (nie myl okręgu z **kołem**, które obejmuje również całe wnętrze).
 
 Zapisz ten warunek za pomocą wzoru na odległość dwóch punktów na płaszczyźnie:
 
@@ -21,18 +21,19 @@ $$
 \sqrt{(x - 2)^2 + \bigl(y - (-1)\bigr)^2} = 5
 $$
 
-Obie strony równości są nieujemne, więc po podniesieniu obu stron do kwadratu otrzymujemy równoważne równanie pozbawione pierwiastka:
+Obie strony są nieujemne, więc po podniesieniu ich do kwadratu otrzymujemy równoważne równanie bez pierwiastka:
 
 $$
 (x - 2)^2 + (y + 1)^2 = 25
 $$
 
-Przetestuj to równanie na trzech konkretnych punktach mapy:
-- dla punktu $A = (5;\; 3)$ wyrażenie $(5 - 2)^2 + (3 + 1)^2$ daje sumę $9 + 16$, czyli $25$ – punkt $A$ leży **dokładnie na okręgu** (na samej granicy zasięgu);
-- dla punktu $B = (3;\; 1)$ wyrażenie $(3 - 2)^2 + (1 + 1)^2$ daje sumę $1 + 4$, czyli $5$ (mniej niż $25$) – odległość od nadajnika jest mniejsza niż $5$, więc punkt $B$ leży **wewnątrz okręgu**;
-- dla punktu $C = (6;\; 3)$ wyrażenie $(6 - 2)^2 + (3 + 1)^2$ daje sumę $16 + 16$, czyli $32$ (więcej niż $25$) – punkt $C$ leży **na zewnątrz okręgu** (poza zasięgiem sygnału).
+Przetestuj to równanie na trzech punktach mapy:
 
-Zauważ, dlaczego okręgu nie opisujemy wzorem jednej funkcji $y = f(x)$: prosta pionowa (na przykład $x = 5$) potrafi przeciąć okrąg w dwóch różnych punktach (tutaj $(5;\; 3)$ oraz $(5;\; -5)$), a funkcja każdemu argumentowi $x$ przyporządkowuje co najwyżej jedną wartość $y$. Równanie okręgu omija to ograniczenie i pozwala zamieniać wszystkie pytania o styczne, sieczne i przecięcia okręgów na precyzyjne rachunki algebraiczne.
+- dla punktu $A = (5;\; 3)$ mamy $(5 - 2)^2 + (3 + 1)^2 = 9 + 16 = 25$. Punkt $A$ leży **dokładnie na okręgu** (na granicy zasięgu).
+- dla punktu $B = (3;\; 1)$ mamy $(3 - 2)^2 + (1 + 1)^2 = 1 + 4 = 5 < 25$. Punkt $B$ leży **wewnątrz okręgu**.
+- dla punktu $C = (6;\; 3)$ mamy $(6 - 2)^2 + (3 + 1)^2 = 16 + 16 = 32 > 25$. Punkt $C$ leży **na zewnątrz okręgu** (poza zasięgiem).
+
+Dlaczego okręgu nie opisujemy wzorem jednej funkcji $y = f(x)$? Prosta pionowa (np. $x = 5$) przecina okrąg w dwóch punktach ($(5;\; 3)$ oraz $(5;\; -5)$), a funkcja może przypisać argumentowi $x$ co najwyżej jedną wartość $y$. Równanie okręgu omija to ograniczenie i pozwala algebraicznie badać strefy zasięgu, kolizje, styczne oraz punkty przecięcia.
 
 ```recap
 title: Zanim zaczniesz – przypomnij sobie trzy narzędzia z poziomu podstawowego
@@ -71,7 +72,7 @@ text: |
   - po prawej stronie stoi **kwadrat promienia** $r^2$, a nie sam promień (z liczby $12$ odczytujemy promień $r = \sqrt{12}$, czyli $2\sqrt{3}$).
 ```
 
-Często w zadaniach równanie okręgu jest zapisane w **postaci rozwiniętej**, na przykład $x^2 + y^2 - 6x + 4y - 3 = 0$, z której nie widać od razu ani środka, ani promienia. Aby wrócić do postaci kanonicznej, grupujemy wyrazy z $x$ i wyrazy z $y$, a następnie **uzupełniamy oba wyrażenia do pełnych kwadratów** (dodając kwadrat połowy współczynnika stojącego przy $x$ oraz przy $y$).
+Często w zadaniach równanie okręgu jest podane w **postaci rozwiniętej** (po wymnożeniu nawiasów), na przykład $x^2 + y^2 - 6x + 4y - 3 = 0$, z której nie widać od razu ani środka, ani promienia. Aby wrócić do postaci kanonicznej, grupujemy osobno wyrazy z $x$ i wyrazy z $y$. Następnie stosujemy **uzupełnianie do pełnego kwadratu** – dopisujemy po obu stronach równania kwadrat połowy współczynnika przy $x$ i przy $y$, aby zwinąć nawiasy do wzoru $(x - a)^2 + (y - b)^2 = r^2$.
 
 ```derivation
 title: Od postaci rozwiniętej do postaci kanonicznej okręgu
@@ -105,6 +106,21 @@ text: |
 ```
 
 ## Wzajemne położenie prostej i okręgu oraz wyznaczanie punktów wspólnych
+
+Prosta $k$ i okrąg $o(S, r)$ mogą ułożyć się względem siebie na trzy sposoby. Prosta **rozłączna** mija okrąg bez punktów wspólnych, prosta **styczna** dotyka go w jednym punkcie, a prosta **sieczna** przecina go w dwóch punktach.
+
+To położenie możesz rozstrzygnąć na **dwa uzupełniające się sposoby**:
+
+1. **Metoda geometryczna (najszybsza do klasyfikacji i zadań z parametrem):** obliczasz odległość środka $S$ od prostej $k$ ze wzoru $d(S, k) = \frac{\lvert A x_S + B y_S + C \rvert}{\sqrt{A^2 + B^2}}$ i porównujesz ją z promieniem $r$.
+2. **Metoda algebraiczna (niezbędna do znalezienia współrzędnych punktów wspólnych):** układasz układ równań prostej i okręgu. Wyznaczasz z prostej jedną niewiadomą (o niezerowym współczynniku) i podstawiasz do równania okręgu, a wyróżnik $\Delta$ powstałego równania kwadratowego wskazuje liczbę punktów wspólnych.
+
+| Warunek geometryczny | Wyróżnik $\Delta$ układu | Liczba punktów wspólnych | Nazwa wzajemnego położenia |
+| :--- | :--- | :--- | :--- |
+| $d(S, k) > r$ | $\Delta < 0$ | $0$ punktów wspólnych | Prosta i okrąg są **rozłączne** |
+| $d(S, k) = r$ | $\Delta = 0$ | $1$ punkt wspólny | Prosta jest **styczna** do okręgu |
+| $d(S, k) < r$ | $\Delta > 0$ | $2$ punkty wspólne | Prosta jest **sieczną** okręgu |
+
+Przesuwaj teraz prostą w poniższej scenie i obserwuj, jak relacja między odległością $d(S, k)$ a promieniem $r$ natychmiast decyduje o liczbie punktów wspólnych.
 
 ```scene
 model: matematyka/prosta-i-okrag-stycznosc
@@ -160,17 +176,6 @@ parts:
     name: Oś porównania
     text: 'Trójkąt to $d$, kółko to $r$: lewa strefa – sieczna, kółko – styczna, prawa strefa – rozłączna.'
 ```
-
-Prosta $k$ i okrąg $o(S, r)$ na płaszczyźnie mogą mieć zero, jeden albo dwa punkty wspólne. Możesz to rozstrzygnąć na **dwa wzajemnie uzupełniające się sposoby**:
-
-1. **Metoda geometryczna (najszybsza do klasyfikacji i zadań z parametrem):** obliczasz odległość środka okręgu $S$ od prostej $k$, korzystając ze wzoru $d(S, k) = \frac{\lvert A x_S + B y_S + C \rvert}{\sqrt{A^2 + B^2}}$, i porównujesz ją z promieniem $r$.
-2. **Metoda algebraiczna (niezbędna do znalezienia współrzędnych punktów wspólnych):** układasz układ równań złożony z równania prostej i równania okręgu, wyznaczasz z równania prostej jedną niewiadomą (tę, przy której współczynnik $A$ lub $B$ jest różny od zera) i podstawiasz do równania okręgu – otrzymujesz równanie kwadratowe o wyróżniku $\Delta$.
-
-| Warunek geometryczny | Wyróżnik $\Delta$ układu | Liczba punktów wspólnych | Nazwa wzajemnego położenia |
-| :--- | :--- | :--- | :--- |
-| $d(S, k) > r$ | $\Delta < 0$ | $0$ punktów wspólnych | Prosta i okrąg są **rozłączne** |
-| $d(S, k) = r$ | $\Delta = 0$ | $1$ punkt wspólny | Prosta jest **styczna** do okręgu |
-| $d(S, k) < r$ | $\Delta > 0$ | $2$ punkty wspólne | Prosta jest **sieczną** okręgu |
 
 Zobacz na przykładzie, jak obie metody współpracują ze sobą krok po kroku.
 
@@ -243,6 +248,25 @@ tabs:
 
 ## Wzajemne położenie dwóch okręgów i wyznaczanie ich punktów wspólnych
 
+Wyobraź sobie dwie monety na stole: większą o promieniu $r_1 = 5\text{ cm}$ i mniejszą o promieniu $r_2 = 2\text{ cm}$. Przesuwaj powoli mniejszą monetę w stronę środka większej, śledząc odległość $d = \lvert S_1 S_2 \rvert$ między ich środkami:
+
+- gdy $d = 9\text{ cm}$ (więcej niż suma promieni $7\text{ cm}$), monety leżą osobno – okręgi są **rozłączne zewnętrznie** ($0$ punktów wspólnych).
+- gdy $d = 7\text{ cm}$ (dokładnie $r_1 + r_2$), krawędzie stykają się od zewnątrz – okręgi są **styczne zewnętrznie** ($1$ punkt wspólny).
+- gdy $d$ leży między $3\text{ cm}$ a $7\text{ cm}$ (między $\lvert r_1 - r_2 \rvert$ a $r_1 + r_2$), krawędzie nachodzą na siebie – okręgi **przecinają się** ($2$ punkty wspólne).
+- gdy $d = 3\text{ cm}$ (dokładnie $\lvert r_1 - r_2 \rvert$), mniejsza moneta leży w większej i dotyka jej brzegu – okręgi są **styczne wewnętrznie** ($1$ punkt wspólny).
+- gdy $0 \le d < 3\text{ cm}$, mniejsza moneta nie dotyka brzegu większej – okręgi są **rozłączne wewnętrznie** ($0$ punktów wspólnych). Dla $d = 0$ i $r_1 \neq r_2$ mają ten sam środek i nazywamy je **współśrodkowymi**.
+
+| Warunek dla $d = \lvert S_1 S_2 \rvert$ | Wzajemne położenie dwóch okręgów | Liczba punktów wspólnych |
+| :--- | :--- | :--- |
+| $d > r_1 + r_2$ | Rozłączne zewnętrznie | $0$ |
+| $d = r_1 + r_2$ | Styczne zewnętrznie | $1$ |
+| $\lvert r_1 - r_2 \rvert < d < r_1 + r_2$ | Przecinające się | $2$ |
+| $d = \lvert r_1 - r_2 \rvert$ (oraz $r_1 \neq r_2$) | Styczne wewnętrznie | $1$ |
+| $0 \le d < \lvert r_1 - r_2 \rvert$ | Rozłączne wewnętrznie (dla $d = 0$: współśrodkowe) | $0$ |
+| $d = 0$ oraz $r_1 = r_2$ | Pokrywające się | nieskończenie wiele |
+
+Przesuwaj teraz środek drugiego okręgu w interaktywnej scenie i obserwuj przejścia między wszystkimi pięcioma położeniami.
+
 ```scene
 model: matematyka/prosta-i-okrag-stycznosc
 title: 'Dwie monety: d kontra |r₁ − r₂| i r₁ + r₂'
@@ -300,24 +324,7 @@ parts:
     text: 'Po odjęciu równań okręgów znikają $x^2$ i $y^2$ – zostaje prosta przez punkty wspólne.'
 ```
 
-Wyobraź sobie dwie monety na stole: większą o promieniu $r_1 = 5\text{ cm}$ i mniejszą o promieniu $r_2 = 2\text{ cm}$. Przesuwaj powoli mniejszą monetę z daleka w stronę środka większej monety, obserwując odległość $d = \lvert S_1 S_2 \rvert$ między ich środkami:
-
-- gdy $d = 9\text{ cm}$ (więcej niż suma promieni $5 + 2 = 7\text{ cm}$), monety leżą całkowicie osobno – okręgi są **rozłączne zewnętrznie** ($0$ punktów wspólnych);
-- w momencie $d = 7\text{ cm}$ (dokładnie $r_1 + r_2$) krawędzie monet stykają się od zewnątrz – okręgi są **styczne zewnętrznie** ($1$ punkt wspólny);
-- gdy $d$ leży między $3\text{ cm}$ a $7\text{ cm}$ (czyli między $\lvert r_1 - r_2 \rvert$ a $r_1 + r_2$), krawędzie monet nachodzą na siebie – okręgi **przecinają się** ($2$ punkty wspólne);
-- w momencie $d = 3\text{ cm}$ (dokładnie $\lvert r_1 - r_2 \rvert$) mniejsza moneta leży już całkowicie wewnątrz większej, dotykając jej brzegu w jednym miejscu – okręgi są **styczne wewnętrznie** ($1$ punkt wspólny);
-- gdy $0 \le d < 3\text{ cm}$, mniejsza moneta leży swobodnie wewnątrz większej, nie dotykając jej brzegu – okręgi są **rozłączne wewnętrznie** ($0$ punktów wspólnych; dla $d = 0$ przy $r_1 \neq r_2$ nazywamy je dodatkowo okręgami **współśrodkowymi**).
-
-| Warunek dla $d = \lvert S_1 S_2 \rvert$ | Wzajemne położenie dwóch okręgów | Liczba punktów wspólnych |
-| :--- | :--- | :--- |
-| $d > r_1 + r_2$ | Rozłączne zewnętrznie | $0$ |
-| $d = r_1 + r_2$ | Styczne zewnętrznie | $1$ |
-| $\lvert r_1 - r_2 \rvert < d < r_1 + r_2$ | Przecinające się | $2$ |
-| $d = \lvert r_1 - r_2 \rvert$ (oraz $r_1 \neq r_2$) | Styczne wewnętrznie | $1$ |
-| $0 \le d < \lvert r_1 - r_2 \rvert$ | Rozłączne wewnętrznie (dla $d = 0$: współśrodkowe) | $0$ |
-| $d = 0$ oraz $r_1 = r_2$ | Pokrywające się | nieskończenie wiele |
-
-A jak algebraicznie znaleźć współrzędne punktów wspólnych dwóch przecinających się (lub stycznych) okręgów? Obie postacie rozwinięte zaczynają się od tej samej sumy **$x^2 + y^2$**! Gdy oba okręgi mają **różne środki** ($S_1 \neq S_2$) i **odejmiesz oba równania stronami**, wyrazy $x^2$ i $y^2$ znoszą się i zostaje **równanie liniowe** prostej przechodzącej przez wszystkie ewentualne punkty wspólne obu okręgów. Wystarczy potem rozwiązać układ tej jednej prostej z prostszym okręgiem!
+A jak algebraicznie znaleźć współrzędne punktów wspólnych dwóch przecinających się (lub stycznych) okręgów? Obie postacie rozwinięte zaczynają się od tej samej sumy **$x^2 + y^2$**. Gdy okręgi mają **różne środki** ($S_1 \neq S_2$) i **odejmiesz oba równania stronami**, kwadraty $x^2$ i $y^2$ znoszą się i zostaje równanie prostej przechodzącej przez punkty wspólne. Wystarczy wtedy rozwiązać układ tej prostej z prostszym okręgiem.
 
 ```derivation
 title: 'Przykład 2: Dwa okręgi – położenie i punkty wspólne'
@@ -635,8 +642,8 @@ questions:
 
 ## Podsumowanie
 
-- **Postać kanoniczna równania okręgu** $(x - a)^2 + (y - b)^2 = r^2$ pozwala natychmiast odczytać środek $S = (a;\; b)$ (pamiętając o znakach przeciwnych w nawiasach) oraz promień $r > 0$.
-- **Uzupełnianie do pełnych kwadratów** zamienia postać rozwiniętą $x^2 + y^2 + Dx + Ey + F = 0$ na postać kanoniczną i od razu wykrywa przypadki zdegenerowane (jeden punkt dla $K = 0$ lub zbiór pusty dla $K < 0$).
-- **Wzajemne położenie prostej i okręgu** najwygodniej ustalać geometrycznie przez porównanie odległości $d(S, k)$ z promieniem $r$ (rozłączna dla $d > r$, styczna dla $d = r$, sieczna dla $d < r$), a punkty wspólne wyznacza się przez rozwiązanie układu równań.
-- **Wzajemne położenie dwóch okręgów** zależy wyłącznie od porównania odległości ich środków $d = \lvert S_1 S_2 \rvert$ z dwoma progami: różnicą promieni $\lvert r_1 - r_2 \rvert$ oraz sumą promieni $r_1 + r_2$.
-- **Punkty wspólne dwóch okręgów** wyznaczamy algebraicznie przez odjęcie ich rozwiniętych równań stronami – redukuje to wyrazy $x^2 + y^2$ do jednej prostej, którą następnie przecinamy z prostszym z obu okręgów (lub w przypadku styczności – z prostą łączącą środki okręgów).
+- **Postać kanoniczna równania okręgu** $(x - a)^2 + (y - b)^2 = r^2$ pozwala od razu odczytać środek $S = (a;\; b)$ (ze znakami przeciwnymi niż w nawiasach) oraz promień $r > 0$.
+- **Uzupełnianie do pełnych kwadratów** zamienia postać rozwiniętą $x^2 + y^2 + Dx + Ey + F = 0$ na kanoniczną. Wykrywa też przypadki szczególne: jeden punkt dla $K = 0$ i zbiór pusty dla $K < 0$.
+- **Położenie prostej i okręgu** ustalamy przez porównanie $d(S, k)$ z promieniem $r$ (rozłączna: $d > r$, styczna: $d = r$, sieczna: $d < r$). Współrzędne punktów wspólnych daje układ równań.
+- **Położenie dwóch okręgów** zależy od porównania odległości środków $d = \lvert S_1 S_2 \rvert$ z dwoma progami: różnicą promieni $\lvert r_1 - r_2 \rvert$ oraz sumą promieni $r_1 + r_2$.
+- **Punkty wspólne dwóch okręgów** wyznaczamy, odejmując ich rozwinięte równania stronami. Znikają wtedy $x^2$ i $y^2$, a powstałą prostą przecinamy z jednym z okręgów (lub z prostą przez środki przy styczności).

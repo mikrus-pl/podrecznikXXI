@@ -13,18 +13,36 @@ keywords: [potęga, wykładnik, podstawa potęgi, pierwiastek, kolejność dzia�
 
 ## Potęgowanie bez zgadywania
 
+Potęgi i pierwiastki pojawiają się w technologii, finansach i geometrii. Pamięć komputera liczy się potęgami dwójki ($2^{10} = 1024$ bajty to kilobajt), odsetki na lokacie rosną potęgowo, a odległość w linii prostej na mapie lub w grze 3D wyznacza się pierwiastkiem ze wzoru Pitagorasa.
+
+Zrozumienie, co dokładnie oznaczają zapisy $2^5$, $(-2)^2$, $-2^2$ i $\sqrt{25}$, usuwa najczęstsze pomyłki rachunkowe. Odblokowuje też swobodną pracę z trudniejszymi tematami klasy pierwszej: logarytmami, równaniami i wzorami z fizyki.
+
+```recap
+title: Zanim zaczniesz – szybka powtórka
+prompt: Ta lekcja korzysta z kolejności działań, nawiasów i kilku podstawowych symboli. Jeśli potrzebujesz odświeżenia, otwórz wybraną kartę.
+tabs:
+  - label: Kolejność działań i nawiasy
+    text: 'Najpierw liczymy wnętrza nawiasów, potem potęgi i pierwiastki, następnie mnożenie i dzielenie (od lewej), a na końcu dodawanie i odejmowanie. Kreska ułamkowa działa jak ukryty nawias wokół licznika i mianownika.'
+    link: /lekcja/pp2026-lo-1-matematyka-podstawowy/podstawy-nawiasy-i-kolejnosc
+    linkLabel: Otwórz lekcję o nawiasach i kolejności działań
+  - label: Podstawowe symbole we wzorach
+    text: 'Znak $\neq$ oznacza „jest różne od” (np. $a \neq 0$ znaczy, że liczba $a$ nie może być zerem). Litera $a$ we wzorze to miejsce na dowolną liczbę spełniającą podany warunek.'
+    link: /lekcja/pp2026-lo-1-matematyka-podstawowy/podstawy-znaki-i-wzory
+    linkLabel: Otwórz słownik znaków matematycznych
+```
+
 Zapis $2^5$ składa się z dwóch liczb o bardzo konkretnych rolach:
 
 - duża liczba na dole ($2$) to **podstawa** – mówi, **co** mnożymy,
-- mała liczba u góry ($5$) to **wykładnik** – dla liczb naturalnych mówi, **ile razy** mnożymy podstawę przez samą siebie.
+- mała liczba u góry ($5$) to **wykładnik** – dla **liczb naturalnych** (czyli całkowitych liczb dodatnich: $1, 2, 3, \dots$) mówi, **ile razy** mnożymy podstawę przez samą siebie.
 
-Zatem $2^5$ to iloczyn pięciu dwójek ($2 \cdot 2 \cdot 2 \cdot 2 \cdot 2$), czyli $32$. Bardzo częsty odruch w pośpiechu to pomnożenie $2 \cdot 5 = 10$ – to najprostszy błąd do wyłapania, jeśli zawsze przeczytasz sobie $2^5$ jako „pięć dwójek pomnożonych przez siebie”.
+Zatem $2^5$ to **iloczyn** (wynik mnożenia) pięciu dwójek ($2 \cdot 2 \cdot 2 \cdot 2 \cdot 2$), czyli $32$. Częsty błąd w pośpiechu to pomnożenie $2 \cdot 5 = 10$ – unikniesz go, jeśli zawsze przeczytasz $2^5$ jako „pięć dwójek pomnożonych przez siebie”.
 
-Warto też mieć pod ręką trzy krótkie zasady, które w liceum pojawiają się bez przerwy (ich pełne wyjaśnienie znajdziesz w lekcji [Potęgi i pierwiastki: od mnożenia do wykładników ułamkowych](/lekcja/pp2026-lo-1-matematyka-podstawowy/potegi-i-pierwiastki)):
+Warto też mieć pod ręką trzy krótkie zasady, które w liceum pojawiają się bez przerwy (ich pełne wyprowadzenie znajdziesz w lekcji [Potęgi i pierwiastki: od mnożenia do wykładników ułamkowych](/lekcja/pp2026-lo-1-matematyka-podstawowy/potegi-i-pierwiastki)):
 
 - $a^1 = a$ (jedna kopia liczby to po prostu ta liczba),
-- $a^0 = 1$ dla każdego $a \neq 0$ (np. $7^0 = 1$, $1000^0 = 1$),
-- $a^{-1} = \frac{1}{a}$ (minus w wykładniku **odwraca** liczbę, a nie robi z niej liczby ujemnej!).
+- $a^0 = 1$ dla każdego $a \neq 0$, czyli różnego od zera (np. $7^0 = 1$, $1000^0 = 1$),
+- $a^{-1} = \frac{1}{a}$ (minus w wykładniku daje **odwrotność** liczby, czyli zamienia ją w ułamek $\frac{1}{a}$, a **nie** robi z niej liczby ujemnej!).
 
 Skąd się biorą te trzy zasady, widać najlepiej na drabinie potęg: każdy szczebel w górę to mnożenie przez podstawę, a każdy w dół – dzielenie.
 
@@ -83,7 +101,7 @@ parts:
 
 Te dwa zapisy wyglądają niemal identycznie, ale dają **przeciwne wyniki**! Dlaczego?
 
-Zasada jest absolutnie żelazna: **wykładnik działa wyłącznie na to, co stoi bezpośrednio przed nim.**
+Zasada jest absolutnie żelazna: **wykładnik działa wyłącznie na to, co stoi bezpośrednio przed nim.** Drugą potęgę liczby nazywamy jej **kwadratem** (bo pole kwadratu o boku $a$ wynosi $a \cdot a = a^2$).
 
 - W zapisie **$(-2)^2$** bezpośrednio przed dwójką u góry stoi **cały nawias**. Podnosimy więc do kwadratu całą liczbę ujemną razem z minusem – iloczyn $(-2) \cdot (-2)$ daje $+4$.
 - W zapisie **$-2^2$** bezpośrednio przed dwójką u góry stoi **tylko sama cyfra $2$**, bez minusa! Minus czeka z przodu tak jak w zapisie $-(2^2)$ – najpierw liczymy $2 \cdot 2 = 4$, a dopiero potem dopisujemy minus, otrzymując $-4$.
@@ -159,10 +177,10 @@ text: 'Jeśli wstawiasz liczbę ujemną (na przykład $x = -3$) do wzoru $x^2$, 
 
 ## Pierwiastek: pytanie w odwrotną stronę
 
-Znak pierwiastka $\sqrt{\phantom{a}}$ często wydaje się obcy i groźny, ale oznacza tylko jedno krótkie pytanie po polsku:
+Znak pierwiastka $\sqrt{\phantom{a}}$ oznacza jedno krótkie pytanie odwrotne do potęgowania. Mała liczba w daszku ($\sqrt[n]{\phantom{a}}$) to **stopień pierwiastka** – mówi, do której potęgi trzeba podnieść wynik, żeby wrócić do liczby pod daszkiem (przy stopniu $2$ dwójki się nie pisze).
 
-- **$\sqrt{25}$** (pierwiastek kwadratowy, czyli drugiego stopnia – dwójki w daszku zwykle nie piszemy): *„Jaka **nieujemna** liczba podniesiona do kwadratu daje $25$?”* Odpowiedź: **$5$**, bo $5^2 = 25$.
-- **$\sqrt[3]{8}$** (pierwiastek sześcienny, czyli trzeciego stopnia): *„Jaka liczba podniesiona do trzeciej potęgi daje $8$?”* Odpowiedź: **$2$**, bo $2^3 = 8$.
+- **$\sqrt{25}$** (**pierwiastek kwadratowy**, czyli drugiego stopnia): *„Jaka **nieujemna** liczba (czyli dodatnia albo równa zero) podniesiona do kwadratu daje $25$?”* Odpowiedź to wyłącznie **$5$** (nigdy $-5$, mimo że $(-5)^2$ też daje $25$).
+- **$\sqrt[3]{8}$** (**pierwiastek sześcienny**, czyli trzeciego stopnia): *„Jaka liczba podniesiona do trzeciej potęgi daje $8$?”* Odpowiedź: **$2$**, bo $2^3 = 8$.
 - **$\sqrt[3]{-8}$**: *„Jaka liczba podniesiona do trzeciej potęgi daje $-8$?”* Odpowiedź: **$-2$**, bo $(-2) \cdot (-2) \cdot (-2) = -8$.
 
 Zwróć uwagę na ważną rzecz: **daszek pierwiastka działa jak ukryty nawias!** Jeśli pod daszkiem stoi działanie, jak w $\sqrt{9 + 16}$, najpierw obliczasz całe wnętrze pod daszkiem ($\sqrt{25} = 5$).
@@ -259,7 +277,7 @@ Gdy kiedykolwiek zawahasz się na sprawdzianie, czy coś wolno rozdzielić, zró
 
 | pokusa (BŁĄD!) | test na prostych liczbach | wniosek |
 |---|---|---|
-| $(a + b)^2 \stackrel{?}{=} a^2 + b^2$ | dla $3$ i $4$: $(3 + 4)^2$ to $7^2 = 49$, ale $3^2 + 4^2$ to $9 + 16 = 25$ ($49 \neq 25$) | **Nie wolno!** Zawsze policz nawias albo użyj wzoru skróconego mnożenia $(a + b)^2 = a^2 + 2ab + b^2$. |
+| $(a + b)^2 \stackrel{?}{=} a^2 + b^2$ | dla $3$ i $4$: $(3 + 4)^2$ to $7^2 = 49$, ale $3^2 + 4^2$ to $9 + 16 = 25$ ($49 \neq 25$) | **Nie wolno!** Zawsze policz nawias albo użyj gotowego wzoru na kwadrat sumy: $(a + b)^2 = a^2 + 2ab + b^2$. |
 | $\sqrt{a + b} \stackrel{?}{=} \sqrt{a} + \sqrt{b}$ | dla $9$ i $16$: $\sqrt{9 + 16}$ to $\sqrt{25} = 5$, ale $\sqrt{9} + \sqrt{16}$ to $3 + 4 = 7$ ($5 \neq 7$) | **Nie wolno!** Najpierw dodaj liczby pod pierwiastkiem. |
 
 ```callout
@@ -345,6 +363,7 @@ questions:
 
 - **Wykładnik działa tylko na to, co stoi bezpośrednio przed nim** – dlatego $(-2)^2 = 4$, ale $-2^2 = -4$.
 - **Pierwiastek** zadaje odwrotne pytanie do potęgowania, a jego daszek działa jak ukryty nawias.
-- Złożone wyrażenia rozplątuj **metodą cebuli**: środki nawiasów i pierwiastków → potęgi i pierwiastki → mnożenie i dzielenie → dodawanie i odejmowanie.
-- Nie wolno rozdzielać potęg ani pierwiastków nad dodawaniem i odejmowaniem – w razie wątpliwości zawsze zrób 3-sekundowy test na małych liczbach.
+- Złożone wyrażenia rozplątuj **metodą cebuli**: wnętrza nawiasów i pierwiastków → potęgi i pierwiastki → mnożenie i dzielenie → dodawanie i odejmowanie.
+
+- Nie wolno rozdzielać potęg ani pierwiastków nad dodawaniem i odejmowaniem – w razie wątpliwości zrób 3-sekundowy test na małych liczbach.
 - W ostatniej lekcji z podstaw przetłumaczymy na ludzki język wszystkie symbole ze wzorów: [Dziwne znaki i litery we wzorach: słownik języka matematyki](/lekcja/pp2026-lo-1-matematyka-podstawowy/podstawy-znaki-i-wzory).

@@ -13,25 +13,68 @@ keywords: [równanie z wartością bezwzględną, nierówność z wartością be
 
 ## Kontrola jakości w fabryce czekolady
 
-Wyobraź sobie automat, który odlewa tabliczki czekolady o masie docelowej $100\text{ g}$. Żadna maszyna na świecie nie waży idealnie do tysięcznej części grama, dlatego inżynierowie ustalają **dopuszczalną tolerancję**: masa $x$ może odbiegać od $100\text{ g}$ co najwyżej o $2\text{ g}$ w górę albo w dół.
+W przemyśle, laboratoriach i elektronice żaden pomiar ani żaden produkt nie jest idealny co do tysięcznej części jednostki. Dlatego inżynierowie określają **tolerancję produkcyjną** – czyli największe dopuszczalne odchylenie rzeczywistego wyniku od wartości docelowej. Ten sam zapis opisuje **błąd pomiaru** w fizyce oraz zakres bezpiecznej temperatury pracy urządzeń.
 
-Zamiast pisać dwa osobne warunki, wystarczy jedno zwięzłe zdanie matematyczne:
+Wyobraź sobie automat, który odlewa tabliczki czekolady o masie docelowej $100\text{ g}$. Masa $x$ poprawnej tabliczki może odbiegać od $100\text{ g}$ co najwyżej o $2\text{ g}$ w górę albo w dół. Zamiast pisać dwa osobne warunki, wystarczy jedno zwięzłe zdanie z **wartością bezwzględną** – czyli odległością między liczbami na osi liczbowej:
 
 $$
 \lvert x - 100 \rvert \le 2
 $$
 
-Przeczytaj ten zapis na głos w języku odległości z poprzedniej lekcji: **„odległość masy $x$ od $100$ jest nie większa niż $2$”**. Od razu widzisz na osi liczbowej, że poprawne tabliczki leżą w przedziale $[98; 102]$.
+Przeczytaj ten zapis na głos w języku odległości: **„odległość masy $x$ od $100$ jest nie większa niż $2$”**. Od razu widzisz na osi liczbowej, że poprawne tabliczki leżą w przedziale $[98; 102]$.
 
-A kiedy taśma produkcyjna ma **odrzucić** tabliczkę jako wadliwą? Gdy jej masa odbiega od $100\text{ g}$ o **więcej** niż $2\text{ g}$:
+A kiedy linia produkcyjna ma **odrzucić** tabliczkę jako wadliwą? Gdy jej masa odbiega od $100\text{ g}$ o **więcej** niż $2\text{ g}$:
 
 $$
 \lvert x - 100 \rvert > 2 \iff x \in (-\infty; 98) \cup (102; +\infty)
 $$
 
-Zauważ, że nie trzeba tu żadnych magicznych wzorów z nawiasami i spójnikami. Wystarczy jedno zdjęcie w głowie!
+Ta lekcja odblokowuje jeden prosty schemat rysunkowy na osi liczbowej. Zamiast uczyć się na pamięć sześciu osobnych wzorów, rozwiążesz każde równanie i każdą nierówność tego typu z jednego obrazu.
+
+```recap
+title: Zanim zaczniesz – trzy rzeczy, na których opiera się ta lekcja
+tabs:
+  - label: Wartość bezwzględna jako odległość
+    text: |
+      Zapis $\lvert x - a \rvert$ oznacza odległość liczby $x$ od liczby $a$ na osi liczbowej. Odległość jest zawsze nieujemna ($\ge 0$), a zapis $\lvert x + c \rvert = \lvert x - (-c) \rvert$ mierzy odległość od liczby $-c$.
+    link: /lekcja/pp2027-lo-2-matematyka-podstawowy/wartosc-bezwzgledna-jako-odleglosc
+  - label: Przedziały otwarte i domknięte
+    text: |
+      Nawias okrągły $(p; k)$ i puste kółko oznaczają, że końce nie należą do przedziału (znaki ostre $<$ i $>$). Nawias kwadratowy $[p; k]$ i zamalowane kółko oznaczają, że końce należą do przedziału (znaki nieostre $\le$ i $\ge$).
+    link: /lekcja/pp2027-lo-1-matematyka-podstawowy/t-i-5
+  - label: Suma zbiorów na osi liczbowej
+    text: |
+      Symbol $\cup$ oznacza sumę zbiorów – bierzemy wszystkie liczby należące do pierwszego lub do drugiego przedziału. Zapis $(-\infty; p) \cup (k; +\infty)$ opisuje dwie rozłączne **półproste**, czyli części osi ciągnące się bez końca w przeciwne strony.
+    link: /lekcja/pp2027-lo-2-matematyka-podstawowy/dzialania-na-przedzialach
+```
 
 ## Jeden rysunek zamiast sześciu regułek na pamięć
+
+Wiele osób uczy się na pamięć osobnych schematów dla znaków $=$, $<$, $\le$, $>$, $\ge$. W stresie łatwo wtedy pomylić, kiedy rozwiązaniem jest jeden przedział, a kiedy suma dwóch półprostych.
+
+Tymczasem **wszystkie te przypadki wyrastają z jednego rysunku na osi liczbowej** (dla dodatniej prawej strony $r > 0$). Potrzebujesz tylko dwóch liczb z zapisu $\lvert x - a \rvert \;\square\; r$:
+- **środka $a$** – punktu startowego na osi liczbowej, od którego mierzymy odległość,
+- **promienia $r$** – odległości odmierzanej od środka $a$ w lewo (do granicy $a - r$) oraz w prawo (do granicy $a + r$).
+
+Znak między lewą a prawą stroną od razu mówi, którą część osi wybierasz:
+- **Równanie $\lvert x - a \rvert = r$** – szukasz punktów leżących **dokładnie w odległości $r$** od $a$. Są tylko dwa takie punkty: $a - r$ oraz $a + r$.
+- **Nierówność $\lvert x - a \rvert < r$ (lub $\le r$)** – **pasmo blisko środka** (jak zakres tolerancji). Szukasz liczb leżących **bliżej** niż $r$ od punktu $a$, czyli wewnątrz odcinka między $a - r$ a $a + r$.
+- **Nierówność $\lvert x - a \rvert \ge r$ (lub $> r$)** – **strefa zakazana wokół $a$**. Szukasz liczb leżących **dalej** niż $r$ od środka – na lewo od $a - r$ albo na prawo od $a + r$.
+
+```text
+                       |<--- r --->|<--- r --->|
+  Os liczbowa:   ------+-----------+-----------+------>
+                     a - r         a         a + r
+
+  |x - a| = r    :     *                       *        dwa punkty: {a - r, a + r}
+
+  |x - a| < r    :     o=======================o        wnetrze odcinka: (a - r; a + r)
+
+  |x - a| >= r   : <===*                       *===>    strefa zakazana (zewnetrze):
+                                                        (-oo; a - r] U [a + r; +oo)
+```
+
+Sprawdź teraz na żywym rysunku, jak zmiana znaku, środka $a$ i promienia $r$ od razu zmienia zbiór rozwiązań.
 
 ```scene
 model: matematyka/wartosc-bezwzgledna-odleglosc
@@ -47,12 +90,12 @@ steps:
     text: 'Stań w $a = 3$ i odmierz $r = 4$ w lewo i w prawo: lądujesz w $-1$ i w $7$. Równanie $\lvert x - 3 \rvert = 4$ ma dokładnie te dwa rozwiązania.'
     focus: promien
     state: { tryb: rownanie, a: 3, r: 4, znak: "=", punkt: false }
-  - title: 'Smycz psa: „<”'
-    text: 'Kliknij $<$: liczby **bliżej** niż $4$ od budy w $3$ to wnętrze odcinka $(-1; 7)$. Końce są puste, bo odległość $4$ nie jest mniejsza od $4$.'
+  - title: 'Wnętrze odcinka: „<”'
+    text: 'Kliknij $<$: liczby **bliżej** niż $4$ od środka $3$ to wnętrze odcinka $(-1; 7)$. Końce są puste, bo odległość $4$ nie jest mniejsza od $4$.'
     focus: rozwiazanie
     state: { tryb: rownanie, a: 3, r: 4, znak: "<", punkt: false }
   - title: Ostry czy nieostry znak
-    text: 'Przy $\le$ końce się zamalowują: $[-1; 7]$. Sam obszar jest ten sam – zmienia się tylko to, czy granice należą.'
+    text: 'Przy $\le$ końce się zamalowują: $[-1; 7]$. Obszar pozostaje ten sam – zmienia się tylko to, czy granice należą.'
     focus: rozwiazanie
     state: { tryb: rownanie, a: 3, r: 4, znak: "<=", punkt: false }
   - title: 'Strefa zakazana: „≥”'
@@ -96,29 +139,6 @@ parts:
     text: 'Opis zbioru albo sprawdzenie wybranej liczby: liczymy jej odległość od środka i porównujemy z $r$.'
 ```
 
-Wiele osób uczy się na pamięć osobnych schematów dla znaków $=$, $<$, $\le$, $>$, $\ge$ – i w stresie na sprawdzianie myli, kiedy ma być jeden przedział, a kiedy suma dwóch półprostych.
-
-Tymczasem **wszystkie te przypadki wyrastają z jednego rysunku na osi liczbowej** (dla dodatniego promienia $r > 0$):
-1. **Stajesz w punkcie startowym (środku) $a$.**
-2. **Odmierzasz promień $r$** w lewo (lądujesz w punkcie $a - r$) i w prawo (lądujesz w punkcie $a + r$).
-3. **Czytasz znak relacji jak konkretny obraz z życia:**
-   - **Równanie $\lvert x - a \rvert = r$** – szukasz punktów leżących **dokładnie w odległości $r$** od $a$. Są tylko dwa takie punkty: $a - r$ oraz $a + r$.
-   - **Nierówność $\lvert x - a \rvert < r$ (lub $\le r$)** – **„smycz psa przy budzie $a$”**! Pies uwiązany przy budzie $a$ na smyczy długości $r$ może biegać wyłącznie **bliżej** niż $r$ od budy, czyli wewnątrz odcinka między $a - r$ a $a + r$.
-   - **Nierówność $\lvert x - a \rvert \ge r$ (lub $> r$)** – **„strefa zakazana wokół $a$”**! Wokół punktu $a$ wyznaczono ogrodzoną strefę o promieniu $r$. Musisz stać **dalej** niż $r$ od środka – po lewej stronie od $a - r$ albo po prawej stronie od $a + r$.
-
-```text
-                       |<--- r --->|<--- r --->|
-  Os liczbowa:   ------+-----------+-----------+------>
-                     a - r         a         a + r
-
-  |x - a| = r    :     *                       *        dwa punkty: {a - r, a + r}
-
-  |x - a| < r    :     o=======================o        "smycz psa": (a - r; a + r)
-
-  |x - a| >= r   : <===*                       *===>    "strefa zakazana":
-                                                        (-oo; a - r] U [a + r; +oo)
-```
-
 ```steps
 title: Uniwersalny schemat 4 kroków (metoda geometryczna)
 steps:
@@ -133,7 +153,7 @@ steps:
     text: 'Zaznacz środek $a$ na osi. Lewa granica to $a - r$, prawa granica to $a + r$.'
   - icon: 🎯
     title: 'Krok 4: Dobierz obszar i rodzaj końców'
-    text: 'Dla $=$ zaznaczasz tylko dwa punkty graniczne. Dla $<$ lub $\le$ bierzesz **wnętrze** między granicami („smycz psa”). Dla $>$ lub $\ge$ bierzesz **zewnętrze** („strefa zakazana”). Znak ostry ($<, >$) daje końce otwarte `(` `)`, a nieostry ($\le, \ge$) – końce domknięte `[` `]`.'
+    text: 'Dla $=$ zaznaczasz tylko dwa punkty graniczne. Dla $<$ lub $\le$ bierzesz **wnętrze** między granicami (pasmo blisko środka). Dla $>$ lub $\ge$ bierzesz **zewnętrze** (strefę zakazaną). Znak ostry ($<, >$) daje końce otwarte `(` `)`, a nieostry ($\le, \ge$) – końce domknięte `[` `]`.'
 done: Jeden schemat załatwia wszystkie równania i nierówności tego typu!
 ```
 
@@ -147,11 +167,13 @@ done: Jeden schemat załatwia wszystkie równania i nierówności tego typu!
 
 ## Alarm przypadków brzegowych: co gdy r = 0 albo r < 0?
 
-Nie wolno bezmyślnie podstawiać ujemnego $r$ do wzoru $(a - r; a + r)$ – dostałoby się bzdurny odwrócony przedział! Zamiast tego użyj zdrowego rozsądku: **wartość bezwzględna $\lvert x - a \rvert$ to odległość, więc ZAWSZE jest liczbą nieujemną ($\ge 0$).**
+**Przypadek brzegowy** to szczególna sytuacja na granicy działania zwykłego schematu – tutaj $r = 0$ lub $r < 0$, gdy nie można odmierzyć dodatniego promienia. Nie wolno wtedy bezmyślnie wstawiać ujemnego $r$ do wzoru $(a - r; a + r)$, bo powstałby odwrócony przedział!
+
+Zamiast schematu użyj jednej prostej zasady: **wartość bezwzględna $\lvert x - a \rvert$ to odległość, więc ZAWSZE jest liczbą nieujemną ($\ge 0$).** Pamiętaj też, że symbol $\emptyset$ oznacza **zbiór pusty**, czyli brak jakichkolwiek rozwiązań.
 
 Sprawdź wszystkie przypadki brzegowe na przykładzie środka $a = 3$:
 
-| zapis | pytanie na chłopski rozum | zbiór rozwiązań |
+| zapis | pytanie w języku odległości | zbiór rozwiązań |
 |---|---|---|
 | $\lvert x - 3 \rvert = 0$ | Który punkt leży w odległości $0$ od $3$? | dokładnie jeden: $x = 3$ |
 | $\lvert x - 3 \rvert = -5$ | Czy odległość może wynosić $-5$? Nigdy! | brak rozwiązań ($x \in \emptyset$) |
@@ -188,10 +210,10 @@ steps:
 final: 'x \in \{-7,\, 3\}'
 ```
 
-### Przykład 2: Nierówność typu „smycz psa”
+### Przykład 2: Nierówność opisująca wnętrze odcinka
 
 ```derivation
-title: 'Przykład 2 – „smycz psa”'
+title: 'Przykład 2 – wnętrze odcinka'
 task: '\lvert x - 3 \rvert < 4'
 idea: '$\lvert x - 3 \rvert$ to odległość liczby $x$ od $3$. Nierówność pyta: które liczby leżą bliżej niż $4$ od punktu $3$? Odmierzamy $4$ w obie strony od środka – rozwiązaniem jest wnętrze tego odcinka.'
 steps:
@@ -224,6 +246,8 @@ final: 'x \in (-\infty;\, -4] \cup [2;\, +\infty)'
 
 ### Przykład 4: Najpierw wyizoluj wartość bezwzględną!
 
+**Wyizolowanie wartości bezwzględnej** oznacza takie przekształcenie równania lub nierówności, aby po jednej stronie została sama wartość bezwzględna – bez liczb pomnożonych przed nią ani dodanych obok niej.
+
 ```derivation
 title: 'Przykład 4 – najpierw izolujemy wartość bezwzględną'
 intro: 'Zanim odczytasz środek i promień, po lewej stronie musi zostać **sama** wartość bezwzględna.'
@@ -255,8 +279,8 @@ text: 'Jeśli przed wartością bezwzględną stoi **liczba ujemna** – na przy
 
 Często na sprawdzianach i maturze pojawia się pytanie w drugą stronę: **dany jest gotowy przedział, na przykład $[-2; 8]$, a Twoim zadaniem jest zapisać go za pomocą jednej nierówności z wartością bezwzględną.**
 
-Skoro przedział $[a - r; a + r]$ jest symetryczny względem środka $a$, to wystarczy znaleźć dwie liczby:
-- **Środek $a$** – to dokładnie **średnia arytmetyczna** obu końców $p$ i $k$:
+Skoro przedział $[a - r; a + r]$ jest symetryczny względem środka $a$, wystarczy wyznaczyć dwie liczby:
+- **Środek $a$** – to **średnia arytmetyczna** obu końców $p$ i $k$, czyli ich suma podzielona przez $2$ (punkt leżący dokładnie w połowie między końcami):
 
 $$
 a = \frac{p + k}{2}
@@ -493,7 +517,7 @@ questions:
 ## Podsumowanie
 
 - Każde równanie i każdą nierówność postaci $\lvert x - a \rvert \;\square\; r$ (dla $r > 0$) rozwiązujesz **jednym rysunkiem**: stajesz w środku $a$ i odmierzasz promień $r$ w lewo ($a - r$) i w prawo ($a + r$).
-- Znak $=$ daje dwa punkty graniczne $\{a - r,\, a + r\}$; znaki $<$ i $\le$ dają **wnętrze odcinka** („smycz psa”); znaki $>$ i $\ge$ dają **dwie zewnętrzne półproste** („strefa zakazana”).
+- Znak $=$ daje dwa punkty graniczne $\{a - r,\, a + r\}$. Znaki $<$ i $\le$ dają **wnętrze odcinka** (pasmo blisko środka), a znaki $>$ i $\ge$ – **dwie zewnętrzne półproste** (strefę zakazaną).
 - Zawsze pilnuj znaku w środku ($\lvert x + c \rvert = \lvert x - (-c) \rvert$ ma środek $-c$) oraz wyizoluj wartość bezwzględną, zanim zaczniesz rysować.
 - W przypadkach brzegowych ($r = 0$ lub $r < 0$) nie używaj wzoru na promień, lecz korzystaj z faktu, że $\lvert x - a \rvert \ge 0$ (np. $\lvert x - 3 \rvert \le 0 \iff x = 3$, zaś $\lvert x - 3 \rvert > -4 \iff x \in \mathbb{R}$).
 - Aby zamienić przedział o końcach $p$ i $k$ na nierówność z wartością bezwzględną, wyznacz jego środek $a = \frac{p + k}{2}$ oraz promień $r = \frac{k - p}{2}$.

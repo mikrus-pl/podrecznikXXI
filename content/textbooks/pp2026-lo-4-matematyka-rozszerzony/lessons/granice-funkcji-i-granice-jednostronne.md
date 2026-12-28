@@ -13,13 +13,28 @@ keywords: [granica funkcji, granica lewostronna, granica prawostronna, granica o
 
 ## Co dzieje się w punkcie, którego funkcja nie potrafi obliczyć?
 
-Wyobraź sobie funkcję wymierną opisaną wzorem:
+W fizyce, technice i ekonomii często badamy zachowanie zjawiska tuż przy granicznej wartości. Może to być prędkość w jednej chwili, skok ceny na progu taryfowym albo obciążenie konstrukcji tuż przed zerwaniem. Na maturze rozszerzonej ta sama idea jest fundamentem ciągłości funkcji oraz rachunku pochodnych.
+
+Zwykłe podstawianie liczby do wzoru działa tylko wewnątrz dziedziny. Rozważ funkcję wymierną:
 
 $$
 f(x) = \frac{x^2 - 4}{x - 2}
 $$
 
-Dziedziną tej funkcji jest zbiór $D = \mathbb{R} \setminus \{2\}$, ponieważ dla argumentu $x = 2$ mianownik $x - 2$ przyjmuje wartość zero. Gdy spróbujesz podstawić liczbę $x = 2$ do wzoru funkcji $f$, otrzymasz wyrażenie $\frac{0}{0}$, które nie jest liczbą rzeczywistą. Zwykła algebra zatrzymuje się w tym miejscu i mówi jedynie: „w punkcie $x = 2$ wykres ma dziurę”.
+Jej dziedziną jest zbiór $D = \mathbb{R} \setminus \{2\}$, bo dla $x = 2$ mianownik wynosi zero. Próba podstawienia $x = 2$ daje wyrażenie $\frac{0}{0}$, które nie jest liczbą rzeczywistą. Algebra mówi wtedy tylko tyle, że w punkcie $x = 2$ wykres ma „dziurę”.
+
+Możemy jednak sprawdzić, do jakiej wartości zbliża się $f(x)$ dla argumentów leżących **tuż obok** liczby $2$. Zbadajmy osobno liczby nieco mniejsze od $2$ (z lewej strony, $x < 2$) oraz liczby nieco większe od $2$ (z prawej strony, $x > 2$):
+
+| Argument $x$ po lewej stronie ($x < 2$) | Wartość $f(x)$ | Argument $x$ po prawej stronie ($x > 2$) | Wartość $f(x)$ |
+|---|---|---|---|
+| $1{,}9$ | $3{,}9$ | $2{,}1$ | $4{,}1$ |
+| $1{,}99$ | $3{,}99$ | $2{,}01$ | $4{,}01$ |
+| $1{,}999$ | $3{,}999$ | $2{,}001$ | $4{,}001$ |
+| $1{,}9999$ | $3{,}9999$ | $2{,}0001$ | $4{,}0001$ |
+
+Wynik tabeli jest bardzo wyraźny. Im bliżej liczby $2$ wybieramy argument $x$, tym bliżej liczby $4$ ląduje wartość $f(x)$ – z obu stron. Dzieje się tak dlatego, że dla każdego $x \neq 2$ licznik rozkłada się na $(x - 2)(x + 2)$, więc po skróceniu niezerowego czynnika $x - 2$ dostajemy prosty wzór $f(x) = x + 2$. Wykres funkcji $f$ to prosta $y = x + 2$ z wyjętym jednym punktem $(2,\; 4)$.
+
+Właśnie ten cel, do którego zbliżają się wartości funkcji dla argumentów coraz bliższych $x_0$ (ale różnych od $x_0$), nazywamy **granicą funkcji w punkcie**. Gdy zbliżamy się do $x_0$ wyłącznie z lewej strony lub wyłącznie z prawej strony, mówimy o **granicach jednostronnych**. Zobacz to na wykresie poniżej i sprawdź, że nawet sztuczne dopisanie innej wartości w samym punkcie $x = 2$ nie zmienia granicy.
 
 ```scene
 model: matematyka/sieczna-do-stycznej-pochodna
@@ -52,7 +67,7 @@ steps:
     text: 'Z lewej i z prawej wartości zmierzają do $4$ – obie przerywane kreski leżą na jednej wysokości. To jest granica funkcji w punkcie $2$, chociaż $f(2)$ nie istnieje.'
     state: { h: -0.01, poziomy: true }
   - title: A gdyby wartość dopisać?
-    text: 'Dopisujemy sztucznie $f(2) = 1$ (pełna kropka). Punkty obok dalej zmierzają do $4$: granica nie patrzy na sam punkt $2$, tylko na jego sąsiedztwo.'
+    text: 'Dopisujemy sztucznie $f(2) = 1$ (pełna kropka). Punkty obok dalej zmierzają do $4$: granica nie patrzy na wartość w punkcie $2$, tylko na jego sąsiedztwo.'
     state: { h: 0, poziomy: true, wPunkcie: 1 }
 parts:
   - id: wykres
@@ -75,18 +90,7 @@ parts:
     text: 'Bieżący argument, wartość funkcji i – po włączeniu – obie granice jednostronne.'
 ```
 
-Sprawdźmy jednak, co dzieje się z wartościami funkcji $f(x)$ dla argumentów $x$ leżących **tuż obok** liczby $2$ – zarówno po jej lewej stronie ($x < 2$), jak i po jej prawej stronie ($x > 2$). Obliczmy kilka konkretnych wartości i zestawmy je w tabeli:
-
-| Argument $x$ po lewej stronie ($x < 2$) | Wartość $f(x)$ | Argument $x$ po prawej stronie ($x > 2$) | Wartość $f(x)$ |
-|---|---|---|---|
-| $1{,}9$ | $3{,}9$ | $2{,}1$ | $4{,}1$ |
-| $1{,}99$ | $3{,}99$ | $2{,}01$ | $4{,}01$ |
-| $1{,}999$ | $3{,}999$ | $2{,}001$ | $4{,}001$ |
-| $1{,}9999$ | $3{,}9999$ | $2{,}0001$ | $4{,}0001$ |
-
-Wynik tabeli jest uderzający: chociaż funkcja $f$ nie istnieje w punkcie $x = 2$, to im bliżej liczby $2$ wybieramy argument $x$, tym bliżej liczby $4$ ląduje wartość $f(x)$! Dzieje się tak dlatego, że dla każdego argumentu $x \neq 2$ licznik można rozłożyć wzorem na różnicę kwadratów jako $(x - 2)(x + 2)$, a następnie skrócić niezerowy czynnik $x - 2$, uzyskując dla każdego $x \neq 2$ prosty wzór $f(x) = x + 2$. Wykres funkcji $f$ wygląda więc dokładnie jak prosta $y = x + 2$, z której wyjęto jeden punkt $(2,\; 4)$.
-
-Po co matematycy wymyślili pojęcie **granicy funkcji**? Podstawianie liczby do wzoru działa wyłącznie wewnątrz dziedziny i jest bezradne wobec „dziur” na wykresie, nagłych skoków (jak w cenniku przesyłek zależnym od wagi) albo ucieczki wykresu do nieskończoności przy asymptocie. Granica funkcji rozwiązuje dokładnie to ograniczenie: pozwala precyzyjnie opisać **kierunek i cel**, do którego zmierzają wartości $f(x)$, gdy argument $x$ zbliża się dowolnie blisko punktu $x_0$, **bez dotykania samego punktu $x_0$**. W kolejnych lekcjach właśnie ta idea pozwoli nam zdefiniować prędkość chwilową i pochodną funkcji.
+Granica funkcji pozwala precyzyjnie opisać zachowanie wykresu tam, gdzie zwykłe podstawianie zawodzi: przy dziurach, nagłych skokach (jak w cenniku przesyłek zależnym od wagi) oraz przy ucieczce wykresu w nieskończoność. W kolejnych lekcjach ta sama idea posłuży do zdefiniowania ciągłości funkcji, prędkości chwilowej oraz pochodnej.
 
 ```recap
 title: Zanim zaczniesz – przypomnij sobie dziedzinę funkcji i wykres hiperboli
@@ -110,15 +114,23 @@ tabs:
 
 ## Granica funkcji w punkcie i granice jednostronne
 
-W klasie trzeciej poznaliśmy granice ciągów $(a_n)$. W ciągu indeks $n$ jest liczbą naturalną i może wędrować tylko w jedną stronę – ku $+\infty$. Z funkcją zmiennej rzeczywistej $x$ sprawa jest bogatsza: na osi liczbowej do ustalonego punktu $x_0$ można zbliżać się na **dwa sposoby**:
-- **z lewej strony**, czyli przez argumenty mniejsze od $x_0$ ($x < x_0$) – zapisujemy to symbolem $x \to x_0^-$,
-- **z prawej strony**, czyli przez argumenty większe od $x_0$ ($x > x_0$) – zapisujemy to symbolem $x \to x_0^+$.
+W klasie trzeciej poznaliśmy granice ciągów $(a_n)$. W ciągu indeks $n$ jest liczbą naturalną i wędruje tylko w jedną stronę – ku $+\infty$.
 
-Dlaczego rozróżnienie lewej i prawej strony jest tak ważne? Rozważ funkcję określoną dla $x \neq 3$ wzorem:
+Z funkcją zmiennej rzeczywistej $x$ sytuacja jest bogatsza. Do ustalonego punktu $x_0$ na osi liczbowej można zbliżać się na **dwa sposoby**:
+- **z lewej strony**, czyli przez argumenty mniejsze od $x_0$ ($x < x_0$) – zapisujemy to jako $x \to x_0^-$,
+- **z prawej strony**, czyli przez argumenty większe od $x_0$ ($x > x_0$) – zapisujemy to jako $x \to x_0^+$.
+
+Dlaczego to rozróżnienie ma znaczenie? Rozważ funkcję określoną dla $x \neq 3$ wzorem:
 
 $$
 g(x) = \frac{\lvert x - 3 \rvert}{x - 3}
 $$
+
+Sprawdźmy wartości funkcji $g(x)$ tuż obok liczby $x_0 = 3$:
+- Dla $x < 3$ (na przykład $x = 2{,}9$ lub $x = 2{,}999$) różnica $x - 3$ jest ujemna. Wartość bezwzględna zmienia jej znak na $-(x - 3)$, więc ułamek $g(x)$ wynosi stale $-1$.
+- Dla $x > 3$ (na przykład $x = 3{,}1$ lub $x = 3{,}001$) różnica $x - 3$ jest dodatnia. Wartość bezwzględna nie zmienia znaku, więc ułamek $g(x)$ wynosi stale $1$.
+
+Z lewej strony wykres funkcji $g$ zmierza do wysokości $-1$, a z prawej do wysokości $1$. Obie **granice jednostronne** istnieją, ale wskazują dwa różne poziomy. Gdy z obu stron nie dążymy do jednej wspólnej liczby, mówimy, że **granica obustronna** w punkcie $x_0 = 3$ nie istnieje. Zobacz ten skok na wykresie.
 
 ```scene
 model: matematyka/sieczna-do-stycznej-pochodna
@@ -175,11 +187,7 @@ parts:
     text: 'Argument, wartość i obie granice jednostronne. Gdy są różne, granica obustronna nie istnieje.'
 ```
 
-Sprawdźmy wartości funkcji $g(x)$ tuż obok punktu $x_0 = 3$:
-- dla argumentów mniejszych od $3$ (na przykład $x = 2{,}9$ lub $x = 2{,}999$) różnica $x - 3$ jest ujemna, więc wartość bezwzględna $\lvert x - 3 \rvert$ jest równa $-(x - 3)$, skąd cały ułamek $g(x)$ wynosi stale $-1$,
-- dla argumentów większych od $3$ (na przykład $x = 3{,}1$ lub $x = 3{,}001$) różnica $x - 3$ jest dodatnia, więc wartość bezwzględna $\lvert x - 3 \rvert$ jest równa $x - 3$, skąd cały ułamek $g(x)$ wynosi stale $1$.
-
-Z lewej strony wykres funkcji $g$ dąży do wysokości $-1$, a z prawej strony do wysokości $1$. Obie granice jednostronne istnieją, lecz wskazują **dwa różne poziomy**! W takiej sytuacji mówimy, że granica obustronna w punkcie $x_0 = 3$ nie istnieje.
+W ścisłej definicji pojawia się jeszcze pojęcie **otoczenia punktu $x_0$** – to po prostu dowolny krótki przedział otwarty zawierający $x_0$, na przykład $(x_0 - 0{,}1;\; x_0 + 0{,}1)$. **Granica właściwa** oznacza granicę będącą skończoną liczbą rzeczywistą, w odróżnieniu od nieskończoności.
 
 ```callout
 kind: definicja
@@ -240,7 +248,11 @@ result: 'Granice jednostronne są różne: $\lim_{x \to 3^-} g(x) = 5 \neq 7 = \
 
 ## Granice niewłaściwe oraz granice w plus i minus nieskończoności
 
-Najpierw zobacz na wykresie, co dzieje się z wartościami, gdy mianownik zbliża się do zera, a licznik nie.
+Dotychczas wartości funkcji dążyły do konkretnych, skończonych liczb. Sprawdźmy teraz funkcję $h(x) = \frac{1}{x - 2}$ w pobliżu punktu $x_0 = 2$. Tutaj licznik jest równy $1$ (różny od zera), a mianownik $x - 2$ zbliża się do zera:
+- Dla $x = 2{,}01$ ($x > 2$) mamy $h(2{,}01) = 100$, a dla $x = 2{,}0001$ już $h(2{,}0001) = 10\,000$ – wartości rosną bez ograniczeń ku $+\infty$.
+- Dla $x = 1{,}99$ ($x < 2$) mamy $h(1{,}99) = -100$, a dla $x = 1{,}9999$ już $h(1{,}9999) = -10\,000$ – wartości maleją bez ograniczeń ku $-\infty$.
+
+Gdy wartości funkcji rosną lub maleją nieograniczenie (dąży ona do $+\infty$ albo $-\infty$, a nie do konkretnej liczby), mówimy o **granicy niewłaściwej**. Prosta pionowa $x = 2$, wzdłuż której wykres ucieka w nieskończoność i której nigdy nie przecina, to **asymptota pionowa** wykresu. Zobacz to zachowanie na poniższej scenie.
 
 ```scene
 model: matematyka/sieczna-do-stycznej-pochodna
@@ -300,15 +312,13 @@ parts:
     text: 'Argument, wartość funkcji i granice jednostronne.'
 ```
 
-Dotychczas wartości funkcji dążyły do konkretnych, skończonych liczb. Sprawdźmy teraz, co dzieje się z funkcją $h(x) = \frac{1}{x - 2}$ w pobliżu punktu $x_0 = 2$. Tutaj licznik jest stały i wynosi $1$ (jest różny od zera!), podczas gdy mianownik $x - 2$ zbliża się do zera. Zobaczmy wartości liczbowe:
-- dla $x = 2{,}01$ ($x > 2$) mianownik wynosi $0{,}01$, więc wartość $h(2{,}01)$ jest równa $100$, a dla $x = 2{,}0001$ otrzymujemy $h(2{,}0001) = 10\,000$ – wartości funkcji $h$ rosną nieograniczenie ku $+\infty$,
-- dla $x = 1{,}99$ ($x < 2$) mianownik wynosi $-0{,}01$, więc wartość $h(1{,}99)$ jest równa $-100$, a dla $x = 1{,}9999$ otrzymujemy $h(1{,}9999) = -10\,000$ – wartości funkcji $h$ maleją nieograniczenie ku $-\infty$.
+O tym, czy granica niewłaściwa wynosi **$+\infty$**, czy **$-\infty$**, decydują dwa znaki: znak granicy licznika oraz znak mianownika dążącego do zera. Dążenie do zera po liczbach dodatnich zapisujemy pomocniczo jako $\left[0^+\right]$, a po liczbach ujemnych jako $\left[0^-\right]$.
 
-Zauważ kluczowy mechanizm: gdy dzielisz niezerową liczbę przez liczbę coraz bliższą zeru, wynik rośnie co do wartości bezwzględnej bez ograniczeń. O tym, czy wynikiem jest **$+\infty$**, czy **$-\infty$**, decydują **dwa znaki**: znak granicy licznika oraz znak mianownika dążącego do zera! W rachunkach pomocniczych oznaczamy dążenie do zera po liczbach dodatnich symbolem $\left[0^+\right]$, a po liczbach ujemnych symbolem $\left[0^-\right]$. Wówczas obowiązuje zwykła reguła znaków dzielenia:
-- liczba dodatnia podzielona przez $\left[0^+\right]$ daje $+\infty$, a przez $\left[0^-\right]$ daje $-\infty$,
-- liczba ujemna podzielona przez $\left[0^+\right]$ daje $-\infty$, a przez $\left[0^-\right]$ daje $+\infty$.
+Wtedy działa zwykła reguła znaków dzielenia:
+- liczba dodatnia przez $\left[0^+\right]$ daje $+\infty$, a przez $\left[0^-\right]$ daje $-\infty$,
+- liczba ujemna przez $\left[0^+\right]$ daje $-\infty$, a przez $\left[0^-\right]$ daje $+\infty$.
 
-Porównaj teraz funkcję $h(x) = \frac{1}{x - 2}$ z funkcją $k(x) = \frac{1}{(x - 2)^2}$. W funkcji $k(x)$ kwadrat $(x - 2)^2$ jest **zawsze dodatni** zarówno dla $x < 2$, jak i dla $x > 2$. Dlatego po obu stronach punktu $x_0 = 2$ mianownik dąży do $\left[0^+\right]$, skąd obie granice jednostronne są równe $+\infty$. Zapisujemy wtedy granicę obustronną niewłaściwą: $\lim_{x \to 2} \frac{1}{(x - 2)^2} = +\infty$.
+Porównaj jeszcze $h(x) = \frac{1}{x - 2}$ z funkcją $k(x) = \frac{1}{(x - 2)^2}$. Kwadrat $(x - 2)^2$ jest dodatni po obu stronach dwójki, więc mianownik dąży zawsze do $\left[0^+\right]$. Obie granice jednostronne wynoszą wtedy $+\infty$ i możemy zapisać granicę obustronną niewłaściwą: $\lim_{x \to 2} \frac{1}{(x - 2)^2} = +\infty$.
 
 ```derivation
 title: 'Przykład 2: Granice jednostronne niewłaściwe funkcji wymiernej'
@@ -334,7 +344,9 @@ parts:
 result: 'Granice jednostronne są różne: $\lim_{x \to 2^-} f(x) = -\infty \neq +\infty = \lim_{x \to 2^+} f(x)$, dlatego granica obustronna funkcji $f$ w punkcie $x_0 = 2$ nie istnieje. Z lewej strony prostej $x = 2$ wykres ucieka w dół, a z prawej – w górę.'
 ```
 
-Podobnie jak dla ciągów, dla funkcji badamy również **granice w nieskończoności** – tyle że dla funkcji mamy aż dwa „końce” osi liczbowej: $x \to +\infty$ (bardzo duże liczby dodatnie) oraz $x \to -\infty$ (liczby ujemne o bardzo dużej wartości bezwzględnej). Dla każdej stałej $c \in \mathbb{R}$ i wykładnika naturalnego $k \ge 1$ ułamek $\frac{c}{x^k}$ dąży do $0$ zarówno przy $x \to +\infty$, jak i przy $x \to -\infty$ (dla dowolnego wykładnika rzeczywistego $k > 0$ zachodzi $\lim_{x \to +\infty} \frac{c}{x^k} = 0$, natomiast przy $x \to -\infty$ ograniczamy się do wykładników naturalnych, bo dla $x < 0$ potęga $x^k$ o wykładniku niecałkowitym może nie istnieć).
+Podobnie jak dla ciągów, dla funkcji badamy też **granice w nieskończoności**. Sprawdzamy wtedy zachowanie wartości funkcji na obu „końcach” osi: przy $x \to +\infty$ (bardzo dużych liczbach dodatnich) oraz przy $x \to -\infty$ (liczbach ujemnych o ogromnej wartości bezwzględnej). Jeśli przy $x \to +\infty$ lub $x \to -\infty$ wartości funkcji zbliżają się do stałej liczby $g$, to poziomą prostą $y = g$ nazywamy **asymptotą poziomą**.
+
+Dla każdej stałej $c \in \mathbb{R}$ i wykładnika naturalnego $k \ge 1$ ułamek $\frac{c}{x^k}$ dąży do $0$ przy $x \to +\infty$ oraz przy $x \to -\infty$. Dla dowolnego wykładnika rzeczywistego $k > 0$ zachodzi $\lim_{x \to +\infty} \frac{c}{x^k} = 0$. Przy $x \to -\infty$ ograniczamy się do wykładników naturalnych, bo potęga ujemnej liczby o wykładniku niecałkowitym może nie istnieć.
 
 ```callout
 kind: zapamietaj
@@ -347,7 +359,9 @@ text: |
   Pominięcie tego minusa przy wyłączaniu $x^2$ spod pierwiastka dla $x \to -\infty$ zmienia znak końcowej granicy na przeciwny.
 ```
 
-Gdy przy $x \to +\infty$ lub $x \to -\infty$ zarówno licznik, jak i mianownik uciekają do nieskończoności (symbol nieoznaczony $\left[\frac{\infty}{\infty}\right]$), wyłączamy przed nawias najwyższą potęgę zmiennej $x$ w liczniku i w mianowniku (pod pierwiastkiem odpowiednią parzystą potęgę, np. $x^2$), skracamy wspólny czynnik potęgowy i wykorzystujemy fakt, że ułamki postaci $\frac{c}{x^k}$ dążą do zera.
+Gdy przy $x \to +\infty$ lub $x \to -\infty$ i licznik, i mianownik uciekają do nieskończoności, dostajemy **symbol nieoznaczony** $\left[\frac{\infty}{\infty}\right]$. Nazwa „nieoznaczony” oznacza, że z samego tego zapisu nie da się odgadnąć wyniku – wszystko zależy od tego, które wyrażenie rośnie szybciej.
+
+Aby usunąć ten symbol, wyłączamy przed nawias najwyższą potęgę zmiennej $x$ w liczniku i w mianowniku (pod pierwiastkiem parzystą potęgę, np. $x^2$). Potem skracamy wspólny czynnik i korzystamy z tego, że ułamki postaci $\frac{c}{x^k}$ dążą do zera.
 
 ```derivation
 title: 'Przykład 3: Granica w minus nieskończoności z pierwiastkiem w liczniku'
@@ -376,11 +390,13 @@ result: 'Szybka kontrola znaku: dla ujemnego $x = -1\,000$ pierwiastek w licznik
 
 ## Usuwanie symboli nieoznaczonych w granicach funkcji
 
-Dla granic funkcji w punkcie $x_0$ (oraz w $\pm\infty$) obowiązują dokładnie te same twierdzenia o **arytmetyce granic**, które znasz z ciągów: jeżeli dwie funkcje $f$ i $g$ mają w punkcie $x_0$ skończone granice $\lim_{x \to x_0} f(x) = a$ oraz $\lim_{x \to x_0} g(x) = b$, to granica sumy wynosi $a + b$, różnicy $a - b$, iloczynu $a \cdot b$, a ilorazu (dla $b \neq 0$) wynosi $\frac{a}{b}$. W praktyce dla wielomianów i funkcji wymiernych w każdym punkcie **należącym do dziedziny** granicę obliczamy po prostu przez bezpośrednie podstawienie $x = x_0$.
+Dla granic funkcji obowiązują te same zasady **arytmetyki granic**, co dla ciągów. Jeżeli dwie funkcje $f$ i $g$ mają w punkcie $x_0$ skończone granice $a$ i $b$, to granica ich sumy wynosi $a + b$, różnicy $a - b$, iloczynu $a \cdot b$, a ilorazu (dla $b \neq 0$) wynosi $\frac{a}{b}$. Dla wielomianów i funkcji wymiernych w punkcie z dziedziny wystarczy więc po prostu podstawić $x = x_0$.
 
-Prawdziwa praca zaczyna się wtedy, gdy po próbie podstawienia $x = x_0$ otrzymujesz **symbol nieoznaczony $\left[\frac{0}{0}\right]$**. Dlaczego $\left[\frac{0}{0}\right]$ jest nieoznaczone? Ponieważ ułamek, w którym i licznik, i mianownik zmierzają do zera, może dążyć do dowolnej liczby – zależy to od tego, który czynnik zmierza do zera szybciej. Aby ujawnić wynik, musimy **usunąć wspólny czynnik zerujący** ($x - x_0$) z licznika i mianownika. Mamy dwie główne metody:
-1. **Rozkład wielomianów na czynniki** (wzory skróconego mnożenia, wyłączanie przed nawias, rozkład trójmianu kwadratowego lub twierdzenie Bézouta),
-2. **Mnożenie licznika i mianownika przez wyrażenie sprzężone**, gdy w liczniku lub mianowniku pojawia się różnica lub suma z pierwiastkiem kwadratowym.
+Prawdziwa praca zaczyna się wtedy, gdy po podstawieniu $x = x_0$ dostajesz **symbol nieoznaczony $\left[\frac{0}{0}\right]$**. Ułamek, w którym i licznik, i mianownik zmierzają do zera, może dążyć do dowolnej liczby – zależy to od tego, który czynnik maleje szybciej.
+
+Aby ujawnić wynik, musimy **usunąć wspólny czynnik zerujący** $(x - x_0)$ z licznika i mianownika. Stosujemy do tego dwie metody:
+1. **Rozkład wielomianów na czynniki** (wzory skróconego mnożenia, wyłączanie przed nawias, rozkład trójmianu kwadratowego lub twierdzenie Bézouta – czyli fakt, że wielomian zerujący się w $x_0$ dzieli się przez $x - x_0$).
+2. **Mnożenie licznika i mianownika przez wyrażenie sprzężone**, gdy w ułamku stoi suma lub różnica z pierwiastkiem kwadratowym. **Wyrażenie sprzężone** ma przeciwny znak między składnikami (np. dla $\sqrt{x} - 2$ jest to $\sqrt{x} + 2$), dzięki czemu ze wzoru $(A - B)(A + B) = A^2 - B^2$ pierwiastek znika.
 
 ```recap
 title: Przypomnienie – wzory skróconego mnożenia, wielomiany i odległość

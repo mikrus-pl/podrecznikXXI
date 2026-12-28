@@ -12,23 +12,45 @@ keywords: [elektroujemność, skala Paulinga, polaryzacja wiązania, ładunek cz
 
 ## Zagadka wygiętego strumienia wody
 
-Odkręć kran tak, aby leciała z niego bardzo cienka, spokojna nitka wody. Następnie potrzyj plastikowy grzebień albo napompowany balonik o sweter lub suche włosy i powoli zbliż go do strumyczka (bez dotykania). Dzieje się coś zaskakującego: woda wyraźnie **wykrzywia swój tor** i ucieka w stronę naelektryzowanego grzebienia!
+Odkręć kran tak, aby leciała z niego cienka, spokojna nitka wody. Następnie potrzyj plastikowy grzebień o sweter i powoli zbliż go do strumyczka, nie dotykając cieczy. Woda wyraźnie **wykrzywia swój tor** i skręca w stronę naelektryzowanego grzebienia.
 
-Zatrzymajmy się na chwilę. Cząsteczka wody ($\text{H}_2\text{O}$) jako całość jest **elektrycznie obojętna** – ma dokładnie $10$ protonów i $10$ elektronów. Dlaczego więc zachowuje się tak, jakby miała dwa przeciwne bieguny elektryczne przyciągane przez naładowany grzebień?
+Cząsteczka wody ($\text{H}_2\text{O}$) jako całość jest **elektrycznie obojętna** – ma dokładnie $10$ protonów i $10$ elektronów. Mimo to zachowuje się tak, jakby miała dwa przeciwne bieguny elektryczne. Dla kontrastu cienki strumyczek oleju prawie nie reaguje na naelektryzowany grzebień, bo jego cząsteczki takich biegunów nie mają.
 
-Co jeszcze ciekawsze: gdyby zamiast wody użyć cienkiego strumyczka niepolarnej cieczy, np. oleju, naelektryzowany grzebień prawie by go nie odchylił. Aby zrozumieć, skąd bierze się ten niezwykły sekret wody, musimy przyjrzeć się temu, jak sprawiedliwie (lub niesprawiedliwie!) atomy dzielą się wspólną parą elektronów.
+Zrozumienie tej różnicy wyjaśnia wiele zjawisk w przyrodzie i codziennym życiu. Pokazuje, dlaczego woda pozostaje cieczą w temperaturze pokojowej, dlaczego rozpuszcza sól kuchenną, ale nie miesza się z olejem, i jak zachowują się cząsteczki w organizmach żywych.
+
+```recap
+title: 'Zanim zaczniesz – szybkie przypomnienie'
+prompt: 'Ta lekcja rozwija budowę wiązania kowalencyjnego i wzory elektronowe. Otwórz wybraną zakładkę, jeśli chcesz odświeżyć wcześniejsze pojęcia.'
+tabs:
+  - label: 'Wiązanie kowalencyjne i wolne pary'
+    text: 'W wiązaniu kowalencyjnym dwa atomy uwspólniają pary elektronów walencyjnych. Elektrony, które nie tworzą wiązań, tworzą na atomie tzw. wolne pary elektronowe.'
+    link: /lekcja/pp2027-lo-1-chemia-podstawowy/wiazanie-kowalencyjne-i-wzory-elektronowe
+    linkLabel: 'Wróć do lekcji o wiązaniu kowalencyjnym'
+  - label: 'Powłoki i elektrony walencyjne'
+    text: 'Liczbę elektronów na ostatniej powłoce (walencyjnych) odczytujesz z numeru grupy układu okresowego. To właśnie te elektrony biorą udział w tworzeniu wiązań.'
+    link: /lekcja/pp2027-lo-1-chemia-podstawowy/sklad-powietrza-i-konfiguracje
+    linkLabel: 'Wróć do lekcji o konfiguracjach elektronowych'
+  - label: 'Układ okresowy pierwiastków'
+    text: 'Położenie pierwiastka w grupie (kolumnie) i okresie (wierszu) pozwala szybko przewidywać jego właściwości chemiczne.'
+    link: /lekcja/pp2026-sp-7-chemia/uklad-okresowy-mapa-pierwiastkow
+    linkLabel: 'Wróć do mapy układu okresowego'
+```
 
 ## Elektroujemność: przeciąganie liny o wspólne elektrony
 
-W poprzedniej lekcji mówiliśmy, że w wiązaniu kowalencyjnym dwa atomy uwspólniają parę elektronów. Jeśli jednak spotykają się atomy dwóch **różnych** pierwiastków, rzadko dzielą się tą parą dokładnie po połowie. Zazwyczaj jeden z atomów ma silniejsze przyciąganie ze strony jądra i mocniej ciągnie wspólne elektrony ku sobie – dokładnie jak silniejszy zawodnik w przeciąganiu liny.
+W **wiązaniu kowalencyjnym** dwa atomy dzielą się wspólną parą elektronów, zamiast oddawać elektrony na stałe. Jeśli jednak łączą się atomy dwóch **różnych** pierwiastków, rzadko dzielą się tą parą dokładnie po połowie. Zazwyczaj jeden z atomów silniej przyciąga wspólne elektrony ku swojemu jądru – jak mocniejszy zawodnik w przeciąganiu liny.
+
+Aby móc porównywać tę siłę przyciągania dla różnych pierwiastków, chemicy przypisali każdemu z nich jedną prostą liczbę zwaną **elektroujemnością**. Dopiero na tej prostej idei opiera się **skala Paulinga** – wygodna tabela liczb bez jednostki, w której najniższe wartości mają aktywne metale, a najwyższą fluor.
 
 ```callout
 kind: definicja
 title: Elektroujemność i skala Paulinga
-text: '**Elektroujemność ($E$)** to miara zdolności atomu danego pierwiastka do przyciągania uwspólnionej pary elektronowej w wiązaniu chemicznym. Najczęściej wyraża się ją bezwymiarową liczbą w **skali Paulinga**, opracowanej przez amerykańskiego chemika Linusa Paulinga.'
+text: '**Elektroujemność ($E$)** to miara zdolności atomu danego pierwiastka do przyciągania uwspólnionej pary elektronowej w wiązaniu chemicznym. Nie jest to ładunek elektryczny ani liczba elektronów walencyjnych. Najczęściej podaje się ją jako liczbę bez jednostki (bezwymiarową) w **skali Paulinga**, opracowanej przez amerykańskiego chemika Linusa Paulinga.'
 ```
 
-W skali Paulinga najmniejsze wartości mają bardzo aktywne metale na dole po lewej stronie układu okresowego (ok. $0{,}7$), a absolutnym rekordzistą w przyciąganiu elektronów jest **fluor** w prawym górnym rogu ($E_{\text{F}} = 4{,}0$). Ogólny trend jest łatwy do zapamiętania: w układzie okresowym elektroujemność zazwyczaj **rośnie w okresie** od lewej do prawej i **maleje w grupie** z góry na dół (gazy szlachetne $\text{He, Ne, Ar}$ zazwyczaj nie mają podanych wartości, ponieważ niemal nie tworzą wiązań).
+W skali Paulinga najmniejsze wartości (ok. $0{,}7$) mają bardzo aktywne metale na dole po lewej stronie układu okresowego. Absolutnym rekordzistą jest **fluor** w prawym górnym rogu ($E_{\text{F}} = 4{,}0$).
+
+Ogólny trend łatwo zapamiętać: elektroujemność zazwyczaj **rośnie w okresie** od lewej do prawej i **maleje w grupie** z góry na dół. Gazy szlachetne ($\text{He, Ne, Ar}$) zwykle nie mają podanych wartości, ponieważ niemal nie tworzą wiązań.
 
 Oto wartości elektroujemności w skali Paulinga dla najważniejszych niemetali, z którymi będziesz pracować najczęściej:
 
@@ -36,9 +58,21 @@ Oto wartości elektroujemności w skali Paulinga dla najważniejszych niemetali,
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | Elektroujemność $E$ (skala Paulinga) | $2{,}2$ | $2{,}5$ | $2{,}6$ | $3{,}0$ | $3{,}2$ | $3{,}4$ | $4{,}0$ |
 
-*(Uwaga praktyczna: w zależności od wydania tablic chemicznych wartości w skali Paulinga mogą różnić się o $0{,}1$ – np. $E_{\text{H}} = 2{,}1$ lub $2{,}2$, $E_{\text{O}} = 3{,}4$ lub $3{,}5$. Zawsze korzystaj z tabeli podanej w zadaniu lub tablicach maturalnych – wnioski dotyczące polaryzacji pozostają identyczne!)*
+*(Uwaga praktyczna: w różnych tablicach chemicznych wartości w skali Paulinga mogą różnić się o $0{,}1$, np. $E_{\text{H}} = 2{,}1$ lub $2{,}2$. Zawsze korzystaj z tabeli podanej w zadaniu – wnioski o polaryzacji wiązania pozostają takie same.)*
 
 ## Polaryzacja wiązania: liczymy ΔE i stawiamy δ⁺ oraz δ⁻
+
+Skoro każdy pierwiastek ma własną wartość elektroujemności, o sposobie podziału wspólnej pary decyduje **różnica elektroujemności ($\Delta E$)** obu połączonych atomów:
+
+$$
+\Delta E = \lvert E_1 - E_2 \rvert
+$$
+
+Gdy różnica jest zerowa lub bardzo mała, para elektronowa leży pośrodku – powstaje **wiązanie kowalencyjne niespolaryzowane**. Gdy różnica jest wyraźna, elektrony przesuwają się bliżej silniejszego atomu. Takie niesymetryczne przesunięcie nazywamy **polaryzacją wiązania**.
+
+Po stronie silniejszego atomu pojawia się niewielki nadmiar ładunku ujemnego – **ujemny ładunek cząstkowy ($\delta^-$)**. Po stronie słabszego atomu powstaje równoważący go **dodatni ładunek cząstkowy ($\delta^+$)**. Ważne: $\delta^+$ i $\delta^-$ oznaczają tylko ułamek ładunku, a nie pełne oderwanie elektronu jak w **wiązaniu jonowym**.
+
+Sprawdź teraz ten mechanizm w interaktywnym modelu. Przesuwaj suwak $\Delta E$ i obserwuj, jak przesuwa się chmura wspólnej pary elektronów.
 
 ```scene
 model: chemia/wiazanie-kowalencyjne-i-dipol
@@ -90,27 +124,20 @@ parts:
     text: 'Progi z lekcji: do $0{,}4$ wiązanie niespolaryzowane, między $0{,}4$ a $1{,}7$ spolaryzowane, od $1{,}7$ jonowe. To wskazówka, nie ostra granica.'
 ```
 
-Aby sprawdzić, czy wspólna para elektronowa jest rozłożona symetrycznie, czy przesunięta ku jednemu z atomów, obliczamy **różnicę elektroujemności** obu związanych atomów:
-
-$$
-\Delta E = \lvert E_1 - E_2 \rvert
-$$
-
-Na podstawie wartości $\Delta E$ rozróżniamy dwa przypadki wiązania kowalencyjnego:
+Na podstawie wartości $\Delta E$ dzielimy wiązania kowalencyjne na dwa typy (a powyżej progu $1{,}7$ przechodzimy zazwyczaj do wiązania jonowego):
 
 1. **Wiązanie kowalencyjne niespolaryzowane** ($\Delta E = 0$, a w praktyce także bardzo małe różnice $\Delta E \le 0{,}4$):
-   - Gdy łączą się dwa jednakowe atomy (jak w $\text{H}_2$, $\text{O}_2$, $\text{N}_2$), mamy dokładnie $\Delta E = 0$. Oba atomy ciągną elektrony z identyczną siłą, więc chmura elektronowa jest rozłożona idealnie symetrycznie.
-   - Gdy różnica jest minimalna – jak w wiązaniu $\text{C}-\text{H}$ w metanie ($\Delta E = 0{,}3$, bo $E_{\text{C}} = 2{,}5$ i $E_{\text{H}} = 2{,}2$) – przesunięcie pary elektronowej jest tak niewielkie, że wiązanie uznaje się za praktycznie niespolaryzowane.
+   - Gdy łączą się dwa jednakowe atomy (jak w $\text{H}_2$, $\text{O}_2$, $\text{N}_2$), zachodzi $\Delta E = 0$. Oba atomy ciągną elektrony równie mocno, więc chmura elektronowa leży symetrycznie pośrodku.
+   - Gdy różnica jest minimalna – jak w wiązaniu $\text{C}-\text{H}$ w metanie ($\Delta E = 0{,}3$, bo $E_{\text{C}} = 2{,}5$ i $E_{\text{H}} = 2{,}2$) – przesunięcie pary elektronowej jest znikome. Takie wiązanie uznajemy za praktycznie niespolaryzowane.
 
 2. **Wiązanie kowalencyjne spolaryzowane** ($0{,}4 < \Delta E < 1{,}7$):
-   - Atom o **większej elektroujemności** przyciąga wspólną parę elektronową wyraźnie bliżej siebie. Ponieważ elektrony mają ładunek ujemny, po tej stronie wiązania tworzy się niewielki nadmiar ładunku ujemnego – nazywamy go **ujemnym ładunkiem cząstkowym** i oznaczamy małą grecką literą delta z minusem: **$\delta^-$**.
-   - Po stronie atomu o **mniejszej elektroujemności** (skąd elektrony lekko „uciekły”) pojawia się równoważący go **dodatni ładunek cząstkowy**, który oznaczamy **$\delta^+$**.
-   - Zjawisko takiego niesymetrycznego rozłożenia gęstości elektronowej w wiązaniu nazywamy **polaryzacją wiązania**.
+   - Atom o **większej elektroujemności** przyciąga wspólną parę elektronową bliżej siebie. Ponieważ elektrony są ujemne, po tej stronie wiązania pojawia się **ujemny ładunek cząstkowy ($\delta^-$)**.
+   - Po stronie atomu o **mniejszej elektroujemności** powstaje równoważący go **dodatni ładunek cząstkowy ($\delta^+$)**.
 
 ```callout
 kind: uwaga
 title: 'Czym δ⁺ i δ⁻ różnią się od ładunków jonów + i −?'
-text: 'Ładunki cząstkowe $\delta^+$ i $\delta^-$ oznaczają **tylko ułamek** ładunku elementarnego – elektron nie został oderwany ani oddany na stałe! Wspólna para nadal należy do obu atomów, ale statystycznie częściej przebywa bliżej atomu bardziej elektroujemnego. Dopiero gdy różnica elektroujemności jest bardzo duża ($\Delta E \ge 1{,}7$, zwykle między metalem a niemetalem), elektrony przechodzą całkowicie do jednego atomu i powstają jony – to **wiązanie jonowe**, które poznasz w kolejnym rozdziale.'
+text: 'Ładunki cząstkowe $\delta^+$ i $\delta^-$ oznaczają **tylko ułamek** ładunku elementarnego – w wiązaniu kowalencyjnym elektron nie został oddany na stałe. Wspólna para nadal należy do obu atomów, lecz częściej przebywa bliżej silniejszego z nich. Dopiero przy bardzo dużej różnicy elektroujemności ($\Delta E \ge 1{,}7$, zwykle między metalem a niemetalem) elektrony przechodzą całkowicie do jednego atomu i powstają jony – to **wiązanie jonowe**, które poznasz w kolejnym rozdziale.'
 ```
 
 Sprawdźmy polaryzację wiązań w cząsteczkach, których wzory elektronowe już znamy:
@@ -127,7 +154,11 @@ Sprawdźmy polaryzację wiązań w cząsteczkach, których wzory elektronowe ju�
 
 ## Wielka zagadka: dlaczego H₂O jest dipolem, a CO₂ nie?
 
-Spójrz uważnie na dwa wiersze z powyższej tabeli: w wodzie wiązania $\text{O}-\text{H}$ są spolaryzowane ($\Delta E = 1{,}2$), a w dwutlenku węgla wiązania $\text{C}=\text{O}$ również są spolaryzowane ($\Delta E = 0{,}9$). Wydawałoby się więc, że obie cząsteczki powinny być polarne! A jednak w przyrodzie **woda jest silnym dipolem elektrycznym, natomiast dwutlenek węgla jest cząsteczką niepolarną**.
+Spójrz na dwa wiersze z powyższej tabeli. W wodzie wiązania $\text{O}-\text{H}$ są spolaryzowane ($\Delta E = 1{,}2$), a w dwutlenku węgla wiązania $\text{C}=\text{O}$ również są spolaryzowane ($\Delta E = 0{,}9$). Wydawałoby się, że obie cząsteczki powinny mieć bieguny elektryczne.
+
+A jednak w przyrodzie zachowują się zupełnie inaczej. **Dipol elektryczny** (czyli cząsteczka polarna) to drobina obojętna jako całość, w której ładunek dodatni i ujemny skupiają się po przeciwnych stronach, tworząc dwa bieguny ($\delta^+$ i $\delta^-$). Woda jest silnym dipolem, natomiast dwutlenek węgla jest cząsteczką **niepolarną** – jako całość nie ma biegunów.
+
+Dlaczego tak się dzieje? Ponieważ o **polarności całej cząsteczki** decydują zawsze **dwa czynniki naraz**: obecność wiązań spolaryzowanych oraz **kształt przestrzenny (symetria)** cząsteczki. Zobacz na poniższym modelu, jak przesunięcia ładunków w obu wiązaniach dodają się w wodzie, a znoszą w dwutlenku węgla.
 
 ```scene
 model: chemia/wiazanie-kowalencyjne-i-dipol
@@ -183,15 +214,11 @@ parts:
     text: 'W wodzie około $104{,}5^\circ$ (kształt kątowy), w dwutlenku węgla $180^\circ$ (kształt liniowy).'
 ```
 
-Dlaczego? Ponieważ o **polarności całej cząsteczki** decydują zawsze **dwa czynniki naraz**:
-1. obecność wiązań spolaryzowanych,
-2. **kształt przestrzenny (symetria)** cząsteczki!
-
 ### Cząsteczka wody (H₂O): kształt kątowy buduje dipol
 
-Atom tlenu w cząsteczce wody ma **dwa wiązania $\text{O}-\text{H}$** oraz **dwie wolne pary elektronowe**. Pary elektronów mają ładunek ujemny, więc wzajemnie się odpychają i chcą zająć w przestrzeni jak najwięcej miejsca. Dwie „rozpychające się” wolne pary na atomie tlenu zmuszają dwa wiązania $\text{O}-\text{H}$ do zgięcia się pod kątem około **$104{,}5^\circ$**.
+Atom tlenu w cząsteczce wody tworzy **dwa wiązania $\text{O}-\text{H}$** oraz ma **dwie wolne pary elektronowe**. Wszystkie pary elektronów mają ładunek ujemny, więc wzajemnie się odpychają i odsuwają od siebie jak najdalej. Dwie wolne pary na atomie tlenu spychają wiązania $\text{O}-\text{H}$ w dół pod kątem około **$104{,}5^\circ$**.
 
-Cząsteczka wody ma zatem **kształt kątowy** (jak otwarty bumerang lub litera V):
+Cząsteczka wody przyjmuje zatem **kształt kątowy** (przypominający literę V):
 
 ```text
           .. (delta -)
@@ -203,7 +230,7 @@ Cząsteczka wody ma zatem **kształt kątowy** (jak otwarty bumerang lub litera 
      H           H
 ```
 
-Co z tego wynika dla rozkładu ładunków? W obu ramionach cząsteczki elektrony są ściągane w tę samą „górną” stronę – ku atomowi tlenu. Przesunięcia ładunków w obu wiązaniach **nie znoszą się, lecz sumują**! W rezultacie po stronie tlenu powstaje wyraźny **biegun ujemny ($\delta^-$)**, a po stronie obu atomów wodoru **biegun dodatni ($\delta^+$)**.
+W obu ramionach cząsteczki elektrony są przesunięte w tę samą „górną” stronę – ku atomowi tlenu. Przesunięcia ładunków w obu wiązaniach **nie znoszą się, lecz sumują**. Po stronie tlenu powstaje wyraźny **biegun ujemny ($\delta^-$)**, a po stronie obu atomów wodoru **biegun dodatni ($\delta^+$)**.
 
 ```callout
 kind: definicja
@@ -213,7 +240,7 @@ text: '**Dipol elektryczny** to układ elektrycznie obojętny jako całość, w 
 
 ### Cząsteczka dwutlenku węgla (CO₂): symetria liniowa znosi polaryzację
 
-Spójrzmy teraz na dwutlenek węgla ($\text{CO}_2$). W jego wzorze elektronowym widzieliśmy, że na środkowym atomie węgla jest **$0$ wolnych par elektronowych**. Nic nie „spycha” wiązań w dół – dwa wiązania podwójne $\text{C}=\text{O}$ odpychają się jak najdalej od siebie, ustawiając wszystkie trzy atomy idealnie w jednej linii pod kątem **$180^\circ$**:
+Spójrzmy teraz na dwutlenek węgla ($\text{CO}_2$). Na środkowym atomie węgla jest **$0$ wolnych par elektronowych**, więc nic nie spycha wiązań w dół. Dwa wiązania podwójne $\text{C}=\text{O}$ odpychają się jak najdalej od siebie i ustawiają wszystkie trzy atomy w jednej linii pod kątem **$180^\circ$**:
 
 ```text
            <------         ------>
@@ -221,7 +248,9 @@ Spójrzmy teraz na dwutlenek węgla ($\text{CO}_2$). W jego wzorze elektronowym 
             <------- 180° ------->
 ```
 
-Każdy atom tlenu silnie przyciąga elektrony od węgla ($\Delta E = 0{,}9$). Ale spójrz na kierunki: lewy tlen ciągnie w lewo, a prawy tlen z dokładnie taką samą siłą ciągnie w prawo! Dwa identyczne „ciągnięcia” w przeciwnych kierunkach **znoszą się nawzajem** – dokładnie jak dwie równie silne drużyny w przeciąganiu liny, w którym chorągiewka na środku ani drgnie. Środek ładunku ujemnego wypada w samym środku cząsteczki, na atomie węgla, dokładnie tam, gdzie środek ładunku dodatniego. Cząsteczka $\text{CO}_2$ jako całość **nie ma biegunów** – jest **niepolarna**.
+Każdy atom tlenu silnie przyciąga elektrony od węgla ($\Delta E = 0{,}9$). Lewy tlen ciągnie jednak w lewo, a prawy z dokładnie taką samą siłą w prawo. Dwa identyczne przesunięcia w przeciwnych kierunkach **wzajemnie się znoszą** – jak w remisowym przeciąganiu liny.
+
+Środek ładunku ujemnego wypada w samym środku cząsteczki, dokładnie na dodatnim atomie węgla. Cząsteczka $\text{CO}_2$ jako całość **nie ma biegunów**, czyli jest **niepolarna**.
 
 ```steps
 title: Jak w 3 krokach ocenić, czy cząsteczka jest polarna?
@@ -286,9 +315,9 @@ parts:
     text: 'Cząsteczki wody: czerwony tlen to biegun $\delta^-$, jasne wodory – biegun $\delta^+$. Przy pałeczce obracają się wodorami w jej stronę.'
 ```
 
-Teraz zagadka ze strumieniem wody staje się oczywista! Kiedy zbliżasz naelektryzowany (np. ujemnie) grzebień do strumyczka wody, miliardy maleńkich dipoli $\text{H}_2\text{O}$ natychmiast obracają się swoimi dodatnimi biegunami ($\delta^+$, czyli atomami wodoru) w stronę grzebienia. Ponieważ dodatni biegun jest nieco bliżej grzebienia niż ujemny biegun tlenu, przyciąganie przeważa nad odpychaniem i cały strumień zakrzywia się ku grzebieniowi!
+Teraz zagadka ze strumieniem wody staje się jasna. Kiedy zbliżasz naelektryzowany ujemnie grzebień do strumyczka, miliardy maleńkich dipoli $\text{H}_2\text{O}$ obracają się dodatnimi biegunami ($\delta^+$, czyli wodorami) w stronę grzebienia. Ponieważ biegun dodatni znajduje się bliżej grzebienia niż ujemny tlen, przyciąganie przeważa nad odpychaniem i cały strumień zakrzywia się ku grzebieniowi.
 
-Co więcej, dipole wody przyciągają się również nawzajem (ujemny tlen jednej cząsteczki przyciąga dodatni wodór sąsiedniej). To właśnie dlatego woda jest w temperaturze pokojowej cieczą (a nie gazem jak podobny masą metan $\text{CH}_4$) i potrafi rozpuszczać tak wiele substancji – w tym kryształy soli kuchennej, co szczegółowo zbadasz już w następnym rozdziale!
+Dipole wody przyciągają się również nawzajem – ujemny tlen jednej cząsteczki przyciąga dodatni wodór sąsiedniej. Dlatego woda jest w temperaturze pokojowej cieczą, a nie gazem jak podobny masą metan ($\text{CH}_4$). Ta sama właściwość pozwala wodzie rozpuszczać kryształy soli kuchennej, co zbadasz w kolejnym rozdziale.
 
 ## Sprawdź swoje wyczucie polarności
 
@@ -306,7 +335,7 @@ pairs:
 title: 'Zadanie 1: Dlaczego woda wrze w 100 °C, a metan w −162 °C?'
 prompt: 'Cząsteczka metanu ($\text{CH}_4$, masa $16\ \text{u}$) i cząsteczka wody ($\text{H}_2\text{O}$, masa $18\ \text{u}$) ważą niemal tyle samo. Mimo to metan w temperaturze pokojowej jest gazem, a woda cieczą wrzącą dopiero w $100^\circ\text{C}$. Wyjaśnij tę różnicę, odwołując się do polarności obu cząsteczek.'
 hint: 'Porównaj $\Delta E$ w wiązaniach $\text{C}-\text{H}$ i $\text{O}-\text{H}$ oraz zastanów się, jak silnie przyciągają się dwie sąsiednie cząsteczki $\text{H}_2\text{O}$ w porównaniu z dwiema cząsteczkami $\text{CH}_4$.'
-answer: 'Cząsteczka $\text{CH}_4$ jest **niepolarna** ($\Delta E = 0{,}3$ i symetryczna budowa), więc sąsiednie cząsteczki metanu przyciągają się bardzo słabo i łatwo odrywają się od siebie jako gaz. Cząsteczka $\text{H}_2\text{O}$ jest silnym **dipolem elektrycznym** ($\Delta E = 1{,}2$, kształt kątowy) – przeciwne bieguny ($\delta^-$ przy tlenie i $\delta^+$ przy wodorze) silnie się przyciągają (tworzą mocne oddziaływania międzycząsteczkowe, tzw. wiązania wodorowe). Rozerwanie tych przyciągań podczas wrzenia wymaga znacznie wyższej temperatury.'
+answer: 'Cząsteczka $\text{CH}_4$ jest **niepolarna** ($\Delta E = 0{,}3$ i symetryczna budowa), więc sąsiednie cząsteczki metanu przyciągają się bardzo słabo i łatwo odrywają się od siebie jako gaz. Cząsteczka $\text{H}_2\text{O}$ jest silnym **dipolem elektrycznym** ($\Delta E = 1{,}2$, kształt kątowy). Jej przeciwne bieguny ($\delta^-$ przy tlenie i $\delta^+$ przy wodorze) tworzą szczególnie silne przyciągania międzycząsteczkowe zwane **wiązaniami wodorowymi**. Rozerwanie tych przyciągań podczas wrzenia wymaga znacznie wyższej temperatury.'
 ```
 
 ```reveal

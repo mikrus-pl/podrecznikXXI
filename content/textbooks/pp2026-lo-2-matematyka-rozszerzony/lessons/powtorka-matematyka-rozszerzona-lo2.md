@@ -23,7 +23,7 @@ keywords:
 
 ## Mapa umiejętności klasy drugiej – jak rozpoznawać właściwe narzędzie?
 
-Podczas zwykłych kartkówek z jednego tematu zawsze z góry wiesz, po który wzór sięgnąć. Na sprawdzianie przekrojowym i na maturze rozszerzonej nikt nie pisze w nagłówku: „zastosuj zamianę podstawy logarytmu” albo „użyj twierdzenia o dwusiecznej”. Najtrudniejszy bywa więc **pierwszy krok** – odczytanie sygnału w treści zadania i wybór odpowiedniego narzędzia z całego repertuaru klasy drugiej.
+Podczas zwykłych kartkówek z jednego tematu z góry wiesz, po który wzór sięgnąć. Na sprawdzianie przekrojowym, maturze rozszerzonej oraz w wieloetapowych problemach technicznych i naukowych nikt nie podpowiada nazwy metody. Najtrudniejszy bywa **pierwszy krok** – odczytanie sygnału w treści zadania i dobranie właściwego narzędzia z algebry, funkcji lub geometrii płaskiej (**planimetrii syntetycznej**, czyli geometrii bez układu współrzędnych).
 
 Poniższa tabela porządkuje cztery główne bloki tego roku nauki tak, aby przed rozwiązaniem każdego zadania móc natychmiast namierzyć właściwą strategię i główną pułapkę.
 
@@ -100,7 +100,45 @@ parts:
 result: 'Dodajemy oba składniki: $A = 3 + 2 = 5$. Szukana wartość wyrażenia $A$ jest dokładnie równa $5$.'
 ```
 
-Teraz połączmy twierdzenie Bézouta, dzielenie wielomianu przez dwumian oraz rozwiązywanie nierówności wielomianowej.
+Teraz połączmy twierdzenie Bézouta, dzielenie wielomianu przez dwumian oraz rozwiązywanie nierówności wielomianowej. Przypomnijmy, że **wykres znaków (metoda wężyka)** to uproszczony szkic pokazujący wyłącznie miejsca zerowe i znaki wielomianu na kolejnych przedziałach, bez zachowania skali wysokości.
+
+```derivation
+title: 'Przykład przekrojowy 2: Twierdzenie Bézouta, dzielenie i nierówność wielomianowa'
+intro: 'Wielomian $W(x) = x^3 - 2x^2 - 5x + m$ jest podzielny przez dwumian $(x - 1)$. Wyznacz wartość parametru $m$, rozłóż wielomian $W(x)$ na czynniki liniowe i rozwiąż nierówność $W(x) \ge 0$.'
+idea: 'Twierdzenie Bézouta: $(x - 1)$ dzieli $W(x)$ dokładnie wtedy, gdy $W(1) = 0$ – to daje $m$. Znany czynnik $(x - 1)$ pozwala obniżyć stopień do trójmianu kwadratowego, a z pełnego rozkładu znak iloczynu odczytujemy metodą wykresu znaków („wężyka”).'
+parts:
+  - label: 'Parametr $m$'
+    task: 'W(1) = 0'
+    steps:
+      - eq: '1^3 - 2 \cdot 1^2 - 5 \cdot 1 + m = 0'
+        op: 'Liczymy: $1 - 2 - 5 = -6$'
+      - eq: 'm - 6 = 0'
+        op: 'Dodajemy $6$ do obu stron'
+    final: 'm = 6'
+  - label: 'Rozkład'
+    task: 'W(x) = x^3 - 2x^2 - 5x + 6'
+    steps:
+      - eq: 'W(x) = x^3 - 2x^2 - 5x + 6'
+        op: 'Dzielimy $W(x)$ przez $(x - 1)$ schematem Hornera'
+        why: 'Skoro $W(1) = 0$, dzielenie wychodzi bez reszty, a iloraz ma stopień $2$. Schemat Hornera dla $a = 1$ i współczynników $1, -2, -5, 6$ daje $1$, $-1$, $-6$ i resztę $0$.'
+      - eq: 'W(x) = (x - 1)(x^2 - x - 6)'
+        note: 'Kontrola: po wymnożeniu $(x - 1)(x^2 - x - 6)$ i redukcji wyrazów podobnych wraca $x^3 - 2x^2 - 5x + 6$.'
+        op: 'Rozkładamy trójmian $x^2 - x - 6$'
+        why: '$\Delta = (-1)^2 - 4 \cdot 1 \cdot (-6) = 25$, więc pierwiastki to $\frac{1 - 5}{2} = -2$ i $\frac{1 + 5}{2} = 3$, a trójmian to $(x + 2)(x - 3)$.'
+    final: 'W(x) = (x + 2)(x - 1)(x - 3)'
+  - label: 'Nierówność'
+    task: '(x + 2)(x - 1)(x - 3) \ge 0'
+    steps:
+      - eq: '(x + 2)(x - 1)(x - 3) \ge 0'
+        op: 'Szkicujemy „wężyk” przez pierwiastki $-2$, $1$ i $3$'
+        why: 'Dla dużych $x$ wszystkie trzy nawiasy są dodatnie, więc wykres zaczyna się z prawej nad osią (przy $x^3$ stoi $+1$). Pierwiastki są jednokrotne: przy przejściu przez każdy z nich jeden nawias zmienia znak, więc zmienia się znak całego iloczynu.'
+      - eq: 'W(x) > 0 \iff x \in (-2, 1) \cup (3, +\infty)'
+        op: 'Dołączamy pierwiastki, bo nierówność jest nieostra ($\ge$)'
+    final: 'x \in [-2, 1] \cup [3, +\infty)'
+result: 'Parametr wynosi $m = 6$, wielomian ma rozkład $W(x) = (x + 2)(x - 1)(x - 3)$, a zbiorem rozwiązań nierówności $W(x) \ge 0$ jest suma przedziałów $[-2, 1] \cup [3, +\infty)$.'
+```
+
+Sprawdź teraz ten rozkład i zmianę krotności pierwiastka na interaktywnym wykresie znaków.
 
 ```scene
 model: matematyka/fala-wielomianu-krotnosc
@@ -155,43 +193,53 @@ parts:
     text: 'Rysuje wężyk od prawej strony; w trakcie można go zatrzymać.'
 ```
 
+## Blok 2: Wzory Viète'a, parametr i dwie wartości bezwzględne
+
+W zadaniach z parametrem i wzorami Viète'a obowiązuje jedna żelazna zasada. Wzory Viète'a na sumę i iloczyn pierwiastków można wprawdzie zapisać z samych współczynników, ale w liczbach rzeczywistych mają sens dopiero wtedy, gdy wyróżnik $\Delta$ gwarantuje istnienie pierwiastków. Zobacz, jak ten warunek odfiltrowuje fałszywego kandydata na parametr $m$.
+
 ```derivation
-title: 'Przykład przekrojowy 2: Twierdzenie Bézouta, dzielenie i nierówność wielomianowa'
-intro: 'Wielomian $W(x) = x^3 - 2x^2 - 5x + m$ jest podzielny przez dwumian $(x - 1)$. Wyznacz wartość parametru $m$, rozłóż wielomian $W(x)$ na czynniki liniowe i rozwiąż nierówność $W(x) \ge 0$.'
-idea: 'Twierdzenie Bézouta: $(x - 1)$ dzieli $W(x)$ dokładnie wtedy, gdy $W(1) = 0$ – to daje $m$. Znany czynnik $(x - 1)$ pozwala obniżyć stopień do trójmianu kwadratowego, a z pełnego rozkładu znak iloczynu odczytujemy metodą wykresu znaków („wężyka”).'
+title: 'Przykład przekrojowy 3: Równanie z parametrem i wzory Viète''a'
+intro: 'Wyznacz wszystkie wartości parametru $m \in \mathbb{R}$, dla których równanie $x^2 - (m + 2)x + m + 5 = 0$ ma dwa różne pierwiastki rzeczywiste $x_1, x_2$ spełniające warunek $x_1^2 + x_2^2 = 9$.'
+idea: 'Najpierw warunek istnienia: dwa różne pierwiastki rzeczywiste są tylko przy $\Delta > 0$. Potem warunek z treści zamieniamy na sumę i iloczyn pierwiastków, które wzory Viète''a dają wprost ze współczynników – bez liczenia samych pierwiastków. Na koniec zostawiamy tylko kandydatów spełniających oba warunki.'
 parts:
-  - label: 'Parametr $m$'
-    task: 'W(1) = 0'
+  - label: 'Warunek $\Delta > 0$'
+    task: '\Delta > 0'
     steps:
-      - eq: '1^3 - 2 \cdot 1^2 - 5 \cdot 1 + m = 0'
-        op: 'Liczymy: $1 - 2 - 5 = -6$'
-      - eq: 'm - 6 = 0'
-        op: 'Dodajemy $6$ do obu stron'
-    final: 'm = 6'
-  - label: 'Rozkład'
-    task: 'W(x) = x^3 - 2x^2 - 5x + 6'
+      - eq: '\Delta = (-(m + 2))^2 - 4 \cdot 1 \cdot (m + 5)'
+        op: 'Rozwijamy kwadrat i iloczyn'
+        why: 'Przy $x^2$ stoi $1 \neq 0$, więc równanie jest kwadratowe dla każdego $m$. Kwadrat liczby przeciwnej jest taki sam jak kwadrat samej liczby, więc $(-(m + 2))^2 = (m + 2)^2 = m^2 + 4m + 4$.'
+      - eq: '\Delta = m^2 + 4m + 4 - 4m - 20'
+        op: 'Redukujemy wyrazy podobne i zapisujemy warunek $\Delta > 0$'
+      - eq: 'm^2 - 16 > 0'
+        op: 'Rozkładamy na $(m - 4)(m + 4) > 0$ i odczytujemy znak'
+        why: 'Parabola $y = m^2 - 16$ ma ramiona w górę i miejsca zerowe $-4$ oraz $4$, więc jest dodatnia na zewnątrz przedziału między nimi.'
+    final: 'm \in (-\infty, -4) \cup (4, +\infty)'
+  - label: 'Warunek $x_1^2 + x_2^2 = 9$'
+    task: 'x_1^2 + x_2^2 = 9'
     steps:
-      - eq: 'W(x) = x^3 - 2x^2 - 5x + 6'
-        op: 'Dzielimy $W(x)$ przez $(x - 1)$ schematem Hornera'
-        why: 'Skoro $W(1) = 0$, dzielenie wychodzi bez reszty, a iloraz ma stopień $2$. Schemat Hornera dla $a = 1$ i współczynników $1, -2, -5, 6$ daje $1$, $-1$, $-6$ i resztę $0$.'
-      - eq: 'W(x) = (x - 1)(x^2 - x - 6)'
-        note: 'Kontrola: po wymnożeniu $(x - 1)(x^2 - x - 6)$ i redukcji wyrazów podobnych wraca $x^3 - 2x^2 - 5x + 6$.'
-        op: 'Rozkładamy trójmian $x^2 - x - 6$'
-        why: '$\Delta = (-1)^2 - 4 \cdot 1 \cdot (-6) = 25$, więc pierwiastki to $\frac{1 - 5}{2} = -2$ i $\frac{1 + 5}{2} = 3$, a trójmian to $(x + 2)(x - 3)$.'
-    final: 'W(x) = (x + 2)(x - 1)(x - 3)'
-  - label: 'Nierówność'
-    task: '(x + 2)(x - 1)(x - 3) \ge 0'
-    steps:
-      - eq: '(x + 2)(x - 1)(x - 3) \ge 0'
-        op: 'Szkicujemy „wężyk” przez pierwiastki $-2$, $1$ i $3$'
-        why: 'Dla dużych $x$ wszystkie trzy nawiasy są dodatnie, więc wykres zaczyna się z prawej nad osią (przy $x^3$ stoi $+1$). Pierwiastki są jednokrotne: przy przejściu przez każdy z nich jeden nawias zmienia znak, więc zmienia się znak całego iloczynu.'
-      - eq: 'W(x) > 0 \iff x \in (-2, 1) \cup (3, +\infty)'
-        op: 'Dołączamy pierwiastki, bo nierówność jest nieostra ($\ge$)'
-    final: 'x \in [-2, 1] \cup [3, +\infty)'
-result: 'Parametr wynosi $m = 6$, wielomian ma rozkład $W(x) = (x + 2)(x - 1)(x - 3)$, a zbiorem rozwiązań nierówności $W(x) \ge 0$ jest suma przedziałów $[-2, 1] \cup [3, +\infty)$.'
+      - eq: 'x_1^2 + x_2^2 = 9'
+        op: 'Sumę kwadratów zapisujemy przez sumę i iloczyn pierwiastków'
+        why: '$(x_1 + x_2)^2 = x_1^2 + 2x_1 x_2 + x_2^2$, więc $x_1^2 + x_2^2 = (x_1 + x_2)^2 - 2x_1 x_2$ – odejmujemy podwojony iloczyn, który dopisał wzór skróconego mnożenia.'
+      - eq: '(x_1 + x_2)^2 - 2x_1 x_2 = 9'
+        op: 'Podstawiamy wzory Viète''a: $x_1 + x_2 = m + 2$, $x_1 x_2 = m + 5$'
+        why: 'Dla $ax^2 + bx + c = 0$ mamy $x_1 + x_2 = -\frac{b}{a}$ oraz $x_1 x_2 = \frac{c}{a}$, a tu $a = 1$, $b = -(m + 2)$, $c = m + 5$.'
+      - eq: '(m + 2)^2 - 2(m + 5) = 9'
+        op: 'Rozwijamy nawiasy'
+      - eq: 'm^2 + 4m + 4 - 2m - 10 = 9'
+        op: 'Przenosimy $9$ na lewą stronę i łączymy wyrazy podobne'
+      - eq: 'm^2 + 2m - 15 = 0'
+        op: 'Rozkładamy lewą stronę na czynniki'
+        why: 'Szukamy dwóch liczb o iloczynie $-15$ i sumie $2$ – to $5$ i $-3$, więc $m^2 + 2m - 15 = (m + 5)(m - 3)$.'
+      - eq: '(m + 5)(m - 3) = 0'
+        op: 'Iloczyn jest zerem, gdy zeruje się któryś czynnik'
+      - eq: 'm = -5 \quad \text{lub} \quad m = 3'
+        op: 'Sprawdzamy kandydatów z warunkiem $\Delta > 0$'
+        why: 'Liczba $m = 3$ nie należy do $(-\infty, -4) \cup (4, +\infty)$: daje równanie $x^2 - 5x + 8 = 0$ z $\Delta = -7 < 0$, czyli bez pierwiastków rzeczywistych. Wzory Viète''a dały liczbę, ale nie ma pierwiastków, których by ona dotyczyła. Liczba $m = -5$ warunek spełnia.'
+    final: 'm = -5'
+result: 'Jedyną wartością parametru spełniającą oba warunki zadania jest $m = -5$. (Szybka kontrola dla $m = -5$: równanie $x^2 + 3x = 0$ ma dwa różne pierwiastki $x_1 = 0$ oraz $x_2 = -3$, a $0^2 + (-3)^2 = 9$.)'
 ```
 
-## Blok 2: Wzory Viète'a, parametr i dwie wartości bezwzględne
+Przetestuj teraz rodzinę parabol z tego przykładu na interaktywnym wykresie i zobacz wizualnie, dlaczego $m = 3$ odpada.
 
 ```scene
 model: matematyka/parabola-z-parametrem-viete
@@ -239,50 +287,6 @@ parts:
   - id: os-parametru
     name: Oś parametru m
     text: 'Kolor punktu osi to liczba rozwiązań dla danego $m$.'
-```
-
-W zadaniach z parametrem i wzorami Viète'a istnieje jedna żelazna zasada: **wzory Viète'a na sumę i iloczyn pierwiastków można zapisać zawsze z samych współczynników, ale mają sens w liczbach rzeczywistych dopiero wtedy, gdy wyróżnik $\Delta$ gwarantuje istnienie pierwiastków!** Zobacz, jak ten warunek odfiltrowuje fałszywego kandydata na parametr $m$.
-
-```derivation
-title: 'Przykład przekrojowy 3: Równanie z parametrem i wzory Viète''a'
-intro: 'Wyznacz wszystkie wartości parametru $m \in \mathbb{R}$, dla których równanie $x^2 - (m + 2)x + m + 5 = 0$ ma dwa różne pierwiastki rzeczywiste $x_1, x_2$ spełniające warunek $x_1^2 + x_2^2 = 9$.'
-idea: 'Najpierw warunek istnienia: dwa różne pierwiastki rzeczywiste są tylko przy $\Delta > 0$. Potem warunek z treści zamieniamy na sumę i iloczyn pierwiastków, które wzory Viète''a dają wprost ze współczynników – bez liczenia samych pierwiastków. Na koniec zostawiamy tylko kandydatów spełniających oba warunki.'
-parts:
-  - label: 'Warunek $\Delta > 0$'
-    task: '\Delta > 0'
-    steps:
-      - eq: '\Delta = (-(m + 2))^2 - 4 \cdot 1 \cdot (m + 5)'
-        op: 'Rozwijamy kwadrat i iloczyn'
-        why: 'Przy $x^2$ stoi $1 \neq 0$, więc równanie jest kwadratowe dla każdego $m$. Kwadrat liczby przeciwnej jest taki sam jak kwadrat samej liczby, więc $(-(m + 2))^2 = (m + 2)^2 = m^2 + 4m + 4$.'
-      - eq: '\Delta = m^2 + 4m + 4 - 4m - 20'
-        op: 'Redukujemy wyrazy podobne i zapisujemy warunek $\Delta > 0$'
-      - eq: 'm^2 - 16 > 0'
-        op: 'Rozkładamy na $(m - 4)(m + 4) > 0$ i odczytujemy znak'
-        why: 'Parabola $y = m^2 - 16$ ma ramiona w górę i miejsca zerowe $-4$ oraz $4$, więc jest dodatnia na zewnątrz przedziału między nimi.'
-    final: 'm \in (-\infty, -4) \cup (4, +\infty)'
-  - label: 'Warunek $x_1^2 + x_2^2 = 9$'
-    task: 'x_1^2 + x_2^2 = 9'
-    steps:
-      - eq: 'x_1^2 + x_2^2 = 9'
-        op: 'Sumę kwadratów zapisujemy przez sumę i iloczyn pierwiastków'
-        why: '$(x_1 + x_2)^2 = x_1^2 + 2x_1 x_2 + x_2^2$, więc $x_1^2 + x_2^2 = (x_1 + x_2)^2 - 2x_1 x_2$ – odejmujemy podwojony iloczyn, który dopisał wzór skróconego mnożenia.'
-      - eq: '(x_1 + x_2)^2 - 2x_1 x_2 = 9'
-        op: 'Podstawiamy wzory Viète''a: $x_1 + x_2 = m + 2$, $x_1 x_2 = m + 5$'
-        why: 'Dla $ax^2 + bx + c = 0$ mamy $x_1 + x_2 = -\frac{b}{a}$ oraz $x_1 x_2 = \frac{c}{a}$, a tu $a = 1$, $b = -(m + 2)$, $c = m + 5$.'
-      - eq: '(m + 2)^2 - 2(m + 5) = 9'
-        op: 'Rozwijamy nawiasy'
-      - eq: 'm^2 + 4m + 4 - 2m - 10 = 9'
-        op: 'Przenosimy $9$ na lewą stronę i łączymy wyrazy podobne'
-      - eq: 'm^2 + 2m - 15 = 0'
-        op: 'Rozkładamy lewą stronę na czynniki'
-        why: 'Szukamy dwóch liczb o iloczynie $-15$ i sumie $2$ – to $5$ i $-3$, więc $m^2 + 2m - 15 = (m + 5)(m - 3)$.'
-      - eq: '(m + 5)(m - 3) = 0'
-        op: 'Iloczyn jest zerem, gdy zeruje się któryś czynnik'
-      - eq: 'm = -5 \quad \text{lub} \quad m = 3'
-        op: 'Sprawdzamy kandydatów z warunkiem $\Delta > 0$'
-        why: 'Liczba $m = 3$ nie należy do $(-\infty, -4) \cup (4, +\infty)$: daje równanie $x^2 - 5x + 8 = 0$ z $\Delta = -7 < 0$, czyli bez pierwiastków rzeczywistych. Wzory Viète''a dały liczbę, ale nie ma pierwiastków, których by ona dotyczyła. Liczba $m = -5$ warunek spełnia.'
-    final: 'm = -5'
-result: 'Jedyną wartością parametru spełniającą oba warunki zadania jest $m = -5$. (Szybka kontrola dla $m = -5$: równanie $x^2 + 3x = 0$ ma dwa różne pierwiastki $x_1 = 0$ oraz $x_2 = -3$, a $0^2 + (-3)^2 = 9$.)'
 ```
 
 ```callout
@@ -339,6 +343,48 @@ parts:
 
 ## Blok 3: Planimetria syntetyczna – Tales, środkowe i dwusieczna
 
+Przypomnijmy trzy kluczowe pojęcia geometryczne z tego roku. **Dwusieczna kąta wewnętrznego** to półprosta dzieląca kąt trójkąta na dwie równe połowy, a **środkowa** łączy wierzchołek ze środkiem przeciwległego boku. **Środek ciężkości** to wspólny punkt przecięcia wszystkich trzech środkowych, dzielący każdą w stosunku $2 : 1$ od wierzchołka.
+
+Na koniec przeglądu połączmy twierdzenie o dwusiecznej z twierdzeniem Talesa w jednym zadaniu, a potem sprawdź proporcję dwusiecznej na rysunku.
+
+```derivation
+title: 'Przykład przekrojowy 4: Twierdzenie o dwusiecznej i twierdzenie Talesa w jednym trójkącie'
+intro: 'W trójkącie $ABC$ boki mają długości $\lvert AC \rvert = 6\ \text{cm}$, $\lvert BC \rvert = 9\ \text{cm}$ oraz $\lvert AB \rvert = 10\ \text{cm}$. Dwusieczna kąta $\sphericalangle ACB$ przecina bok $AB$ w punkcie $D$. Przez punkt $D$ poprowadzono prostą równoległą do boku $BC$, która przecina bok $AC$ w punkcie $E$. Oblicz długości odcinków $AD$, $AE$ oraz $DE$.'
+idea: 'Twierdzenie o dwusiecznej: dwusieczna dzieli przeciwległy bok w stosunku boków przyległych, $\frac{\lvert AD \rvert}{\lvert DB \rvert} = \frac{\lvert AC \rvert}{\lvert BC \rvert}$. Potem prosta $DE \parallel BC$ odcina trójkąt $ADE$ podobny do $ABC$ – twierdzenie Talesa daje tę samą proporcję dla wszystkich odpowiadających sobie odcinków.'
+parts:
+  - label: '$\lvert AD \rvert$'
+    task: '\frac{x}{10 - x} = \frac{6}{9}'
+    idea: 'Oznaczamy $\lvert AD \rvert = x$, wtedy $\lvert BD \rvert = 10 - x$ (dla $0 < x < 10$), i zapisujemy proporcję z twierdzenia o dwusiecznej.'
+    steps:
+      - eq: '\frac{x}{10 - x} = \frac{6}{9}'
+        op: 'Skracamy $\frac{6}{9} = \frac{2}{3}$'
+      - eq: '\frac{x}{10 - x} = \frac{2}{3}'
+        op: 'Mnożymy na krzyż'
+        why: 'To mnożenie obu stron przez $3(10 - x)$ – wolno, bo $10 - x > 0$ dla $x \in (0, 10)$. Tak znikają oba mianowniki.'
+      - eq: '3x = 2(10 - x)'
+        op: 'Opuszczamy nawias'
+      - eq: '3x = 20 - 2x'
+        op: 'Dodajemy $2x$ do obu stron'
+      - eq: '5x = 20'
+        op: 'Dzielimy obie strony przez $5$'
+    final: '\lvert AD \rvert = 4\ \text{cm}'
+  - label: '$\lvert AE \rvert$'
+    task: '\frac{\lvert AE \rvert}{6} = \frac{4}{10}'
+    idea: 'Z twierdzenia Talesa: skoro $DE \parallel BC$, to punkt $E$ dzieli bok $AC$ w tym samym stosunku, w jakim $D$ dzieli bok $AB$, czyli $\frac{\lvert AE \rvert}{\lvert AC \rvert} = \frac{\lvert AD \rvert}{\lvert AB \rvert}$.'
+    steps:
+      - eq: '\frac{\lvert AE \rvert}{6} = \frac{4}{10}'
+        op: 'Mnożymy obie strony przez $6$'
+    final: '\lvert AE \rvert = \frac{24}{10}\ \text{cm} = 2{,}4\ \text{cm}'
+  - label: '$\lvert DE \rvert$'
+    task: '\frac{\lvert DE \rvert}{9} = \frac{2}{5}'
+    idea: 'Trójkąt $ADE$ jest podobny do $ABC$: kąt przy $A$ jest wspólny, a kąty przy $D$ i $B$ są równe jako odpowiadające przy prostych równoległych. Skala to $\frac{\lvert AD \rvert}{\lvert AB \rvert} = \frac{4}{10} = \frac{2}{5}$, więc odcinek $DE$ to $\frac{2}{5}$ boku $BC$.'
+    steps:
+      - eq: '\frac{\lvert DE \rvert}{9} = \frac{2}{5}'
+        op: 'Mnożymy obie strony przez $9$'
+    final: '\lvert DE \rvert = \frac{18}{5}\ \text{cm} = 3{,}6\ \text{cm}'
+result: 'Odcinki mają długości $\lvert AD \rvert = 4\ \text{cm}$, $\lvert AE \rvert = 2{,}4\ \text{cm}$ oraz $\lvert DE \rvert = 3{,}6\ \text{cm}$. (Ciekawa kontrola geometryczna: odcinek $EC$ ma długość $6\ \text{cm} - 2{,}4\ \text{cm}$, czyli dokładnie $3{,}6\ \text{cm}$, tyle samo co odcinek $DE$ – ponieważ trójkąt $\triangle ECD$ ma dwa równe kąty przy boku $CD$ i jest równoramienny!)'
+```
+
 ```scene
 model: matematyka/srodkowe-i-dwusieczna-trojkata
 title: 'Przypomnij i sprawdź: dwusieczna dzieli bok'
@@ -379,46 +425,6 @@ parts:
   - id: obliczenia
     name: Proporcja
     text: 'Stosunek i długości z rysunku.'
-```
-
-Na koniec przeglądu połączmy dwa główne narzędzia planimetrii klasy drugiej w jednym spójnym zadaniu: najpierw użyjemy twierdzenia o dwusiecznej, a następnie poprowadzimy prostą równoległą i uruchomimy twierdzenie Talesa.
-
-```derivation
-title: 'Przykład przekrojowy 4: Twierdzenie o dwusiecznej i twierdzenie Talesa w jednym trójkącie'
-intro: 'W trójkącie $ABC$ boki mają długości $\lvert AC \rvert = 6\ \text{cm}$, $\lvert BC \rvert = 9\ \text{cm}$ oraz $\lvert AB \rvert = 10\ \text{cm}$. Dwusieczna kąta $\sphericalangle ACB$ przecina bok $AB$ w punkcie $D$. Przez punkt $D$ poprowadzono prostą równoległą do boku $BC$, która przecina bok $AC$ w punkcie $E$. Oblicz długości odcinków $AD$, $AE$ oraz $DE$.'
-idea: 'Twierdzenie o dwusiecznej: dwusieczna dzieli przeciwległy bok w stosunku boków przyległych, $\frac{\lvert AD \rvert}{\lvert DB \rvert} = \frac{\lvert AC \rvert}{\lvert BC \rvert}$. Potem prosta $DE \parallel BC$ odcina trójkąt $ADE$ podobny do $ABC$ – twierdzenie Talesa daje tę samą proporcję dla wszystkich odpowiadających sobie odcinków.'
-parts:
-  - label: '$\lvert AD \rvert$'
-    task: '\frac{x}{10 - x} = \frac{6}{9}'
-    idea: 'Oznaczamy $\lvert AD \rvert = x$, wtedy $\lvert BD \rvert = 10 - x$ (dla $0 < x < 10$), i zapisujemy proporcję z twierdzenia o dwusiecznej.'
-    steps:
-      - eq: '\frac{x}{10 - x} = \frac{6}{9}'
-        op: 'Skracamy $\frac{6}{9} = \frac{2}{3}$'
-      - eq: '\frac{x}{10 - x} = \frac{2}{3}'
-        op: 'Mnożymy na krzyż'
-        why: 'To mnożenie obu stron przez $3(10 - x)$ – wolno, bo $10 - x > 0$ dla $x \in (0, 10)$. Tak znikają oba mianowniki.'
-      - eq: '3x = 2(10 - x)'
-        op: 'Opuszczamy nawias'
-      - eq: '3x = 20 - 2x'
-        op: 'Dodajemy $2x$ do obu stron'
-      - eq: '5x = 20'
-        op: 'Dzielimy obie strony przez $5$'
-    final: '\lvert AD \rvert = 4\ \text{cm}'
-  - label: '$\lvert AE \rvert$'
-    task: '\frac{\lvert AE \rvert}{6} = \frac{4}{10}'
-    idea: 'Z twierdzenia Talesa: skoro $DE \parallel BC$, to punkt $E$ dzieli bok $AC$ w tym samym stosunku, w jakim $D$ dzieli bok $AB$, czyli $\frac{\lvert AE \rvert}{\lvert AC \rvert} = \frac{\lvert AD \rvert}{\lvert AB \rvert}$.'
-    steps:
-      - eq: '\frac{\lvert AE \rvert}{6} = \frac{4}{10}'
-        op: 'Mnożymy obie strony przez $6$'
-    final: '\lvert AE \rvert = \frac{24}{10}\ \text{cm} = 2{,}4\ \text{cm}'
-  - label: '$\lvert DE \rvert$'
-    task: '\frac{\lvert DE \rvert}{9} = \frac{2}{5}'
-    idea: 'Trójkąt $ADE$ jest podobny do $ABC$: kąt przy $A$ jest wspólny, a kąty przy $D$ i $B$ są równe jako odpowiadające przy prostych równoległych. Skala to $\frac{\lvert AD \rvert}{\lvert AB \rvert} = \frac{4}{10} = \frac{2}{5}$, więc odcinek $DE$ to $\frac{2}{5}$ boku $BC$.'
-    steps:
-      - eq: '\frac{\lvert DE \rvert}{9} = \frac{2}{5}'
-        op: 'Mnożymy obie strony przez $9$'
-    final: '\lvert DE \rvert = \frac{18}{5}\ \text{cm} = 3{,}6\ \text{cm}'
-result: 'Odcinki mają długości $\lvert AD \rvert = 4\ \text{cm}$, $\lvert AE \rvert = 2{,}4\ \text{cm}$ oraz $\lvert DE \rvert = 3{,}6\ \text{cm}$. (Ciekawa kontrola geometryczna: odcinek $EC$ ma długość $6\ \text{cm} - 2{,}4\ \text{cm}$, czyli dokładnie $3{,}6\ \text{cm}$, tyle samo co odcinek $DE$ – ponieważ trójkąt $\triangle ECD$ ma dwa równe kąty przy boku $CD$ i jest równoramienny!)'
 ```
 
 ```match
@@ -497,7 +503,7 @@ answer: |
   - **1 pkt** – zapisanie końcowej sumy zbiorów jako przedziału $[-3, 4]$.
 ```
 
-Zanim zaczniesz zadanie 2, sprawdź na zegarze reszt, na której godzinie lądują sześciany liczb postaci $3k + 1$.
+Zanim zaczniesz zadanie 2, sprawdź na **zegarze reszt** (tarczy pokazującej możliwe reszty z dzielenia przez $9$, czyli liczby od $0$ do $8$), na której godzinie lądują sześciany liczb postaci $3k + 1$.
 
 ```scene
 model: matematyka/reszty-zegar-modularny

@@ -13,11 +13,31 @@ keywords: [ogniwo galwaniczne, ogniwo Volty, anoda, katoda, elektrolit, przepły
 
 ## Jak złapać uciekające elektrony do pracy?
 
-W poprzednim laboratorium cynk roztwarzał się w kwasie zgodnie z równaniem $\text{Zn} + 2\text{H}^+ \to \text{Zn}^{2+} + \text{H}_2\uparrow$. Probówka zrobiła się ciepła, a uwolniona energia chemiczna bezpowrotnie rozproszyła się w powietrzu. Dlaczego nie udało się z niej zasilić nawet małej diody LED?
+Każdego dnia korzystasz z baterii w pilocie, zegarku lub smartfonie – w każdej z nich prąd wytwarza reakcja chemiczna. W poprzednim laboratorium cynk roztwarzał się w kwasie zgodnie z równaniem $\text{Zn} + 2\text{H}^+ \to \text{Zn}^{2+} + \text{H}_2\uparrow$. Probówka zrobiła się ciepła, a uwolniona energia rozproszyła się w otoczeniu zamiast zasilić odbiornik.
 
-Ponieważ w probówce jony $\text{H}^+$ stykały się **bezpośrednio** z blaszką cynkową – elektrony przeskakiwały wprost z atomu cynku na sąsiedni jon wodorowy, na dystansie ułamka nanometra!
+Dlaczego w probówce nie powstał prąd? Ponieważ jony $\text{H}^+$ stykały się **bezpośrednio** z blaszką cynkową – elektrony przeskakiwały z cynku na jony wodorowe od razu, na dystansie ułamka nanometra.
 
-W 1800 roku włoski fizyk **Alessandro Volta** wpadł na genialny pomysł: a gdyby **rozdzielić miejsce oddawania elektronów i miejsce ich przyjmowania w przestrzeni**? Wystarczy zanurzyć w jednym naczyniu z elektrolitem dwie różne blaszki metalowe – **cynkową ($\text{Zn}$)** oraz **miedzianą ($\text{Cu}$)** – i połączyć je na zewnątrz drutem. Wtedy elektrony uwolnione przez cynk muszą przejść całą drogę przez przewód (a po drodze przez woltomierz, silniczek lub diodę LED!), zanim dotrą do miedzi i spotkają tam jony $\text{H}^+$. Tak narodziło się pierwsze w historii **ogniwo galwaniczne** – czyli chemiczne źródło prądu!
+W 1800 roku włoski fizyk **Alessandro Volta** rozwiązał ten problem genialnym pomysłem: rozdzielił miejsce oddawania elektronów i miejsce ich przyjmowania. Zanurzył w jednym naczyniu z **elektrolitem** (wodnym roztworem zawierającym ruchliwe jony) dwie różne płytki metalowe zwane **elektrodami** – cynkową ($\text{Zn}$) oraz miedzianą ($\text{Cu}$) – i połączył je na zewnątrz drutem.
+
+Elektrony uwolnione przez cynk muszą wtedy przejść całą drogę przez przewód (oraz przez woltomierz lub diodę LED), zanim dotrą do miedzi i spotkają tam jony $\text{H}^+$. Tak narodziło się pierwsze w historii **ogniwo galwaniczne** – czyli chemiczne źródło prądu.
+
+```recap
+title: 'Zanim zaczniesz – szybkie przypomnienie'
+prompt: 'Ogniwo galwaniczne wykorzystuje różnicę aktywności metali oraz reakcje redoks z poprzednich lekcji. Otwórz wybraną zakładkę, jeśli chcesz odświeżyć podstawy.'
+tabs:
+  - label: 'Aktywność metali i szereg elektrochemiczny'
+    text: 'Cynk leży przed wodorem i łatwo oddaje elektrony jonom $\text{H}^+$, natomiast miedź leży za wodorem i nie wypiera wodoru z rozcieńczonych kwasów.'
+    link: /lekcja/pp2027-lo-1-chemia-podstawowy/laboratorium-aktywnosc-metali-i-szereg
+    linkLabel: 'Wróć do lekcji o szeregu elektrochemicznym'
+  - label: 'Utlenianie, redukcja, utleniacz i reduktor'
+    text: 'Utlenianie to oddawanie elektronów (wzrost stopnia utlenienia), a redukcja to przyjmowanie elektronów (spadek stopnia utlenienia).'
+    link: /lekcja/pp2027-lo-1-chemia-podstawowy/jony-proste-i-stopien-utlenienia
+    linkLabel: 'Wróć do lekcji o reakcjach redoks'
+  - label: 'Wiązanie metaliczne i przewodnictwo'
+    text: 'W metalowych blaszkach i przewodach prąd przenoszą swobodne elektrony, natomiast w wodnych roztworach elektrolitów ładunek przenoszą ruchliwe jony.'
+    link: /lekcja/pp2027-lo-1-chemia-podstawowy/wiazanie-metaliczne-i-przewodnictwo
+    linkLabel: 'Wróć do lekcji o wiązaniu metalicznym'
+```
 
 ```callout
 kind: definicja
@@ -26,6 +46,15 @@ text: '**Ogniwo galwaniczne** to układ dwóch różnych elektrod (zwykle metali
 ```
 
 ## Budowa ogniwa Volty i schemat jego działania
+
+Zanim uruchomisz interaktywny model ogniwa, zapamiętaj cztery proste nazwy jego części:
+
+- **Elektrolit** to roztwór zawierający swobodne jony (tutaj rozcieńczony kwas siarkowy(VI) $\text{H}_2\text{SO}_4\text{(aq)}$).
+- **Anoda** to elektroda, na której zachodzi **utlenianie** (oddawanie elektronów). W ogniwie galwanicznym tworzy ją bardziej aktywny metal (cynk $\text{Zn}$) i ma ona znak **minus (`-`)**.
+- **Katoda** to elektroda, na której zachodzi **redukcja** (przyjmowanie elektronów). Tworzy ją mniej aktywny metal (miedź $\text{Cu}$) i ma ona znak **plus (`+`)**.
+- **Obwód zewnętrzny** to przewód z woltomierzem lub odbiornikiem łączący obie elektrody poza roztworem.
+
+Prześledź teraz w animacji ruch elektronów w drucie oraz jonów w elektrolicie. Zobacz też, jak ogniwo Daniella rozwiązuje problem pęcherzyków gazu na miedzi.
 
 ```scene
 model: chemia/ogniwo-volty-i-daniella
@@ -89,7 +118,7 @@ parts:
     text: 'Po lewej utlenianie na anodzie, po prawej redukcja na katodzie. Licznik pośrodku pokazuje, ile elektronów przeszło drutem – każda para elektronów to jeden atom cynku mniej na anodzie.'
 ```
 
-Przyjrzyj się uważnie schematowi klasycznego ogniwa Volty zbudowanego z elektrody cynkowej ($\text{Zn}$) i miedzianej ($\text{Cu}$), zanurzonych w rozcieńczonym kwasie siarkowym(VI) $\text{H}_2\text{SO}_4\text{(aq)}$ (jako elektrolitu można też użyć rozcieńczonego $\text{HCl}$, roztworu soli z octem lub nawet soku z cytryny):
+Przyjrzyj się schematowi klasycznego ogniwa Volty z elektrodą cynkową ($\text{Zn}$) i miedzianą ($\text{Cu}$) w rozcieńczonym kwasie siarkowym(VI) $\text{H}_2\text{SO}_4\text{(aq)}$. Jako elektrolitu można też użyć rozcieńczonego $\text{HCl}$, roztworu soli z octem lub soku z cytryny.
 
 ```text
                       elektrony (e-)
@@ -114,20 +143,19 @@ Przyjrzyj się uważnie schematowi klasycznego ogniwa Volty zbudowanego z elektr
      +---------------------------------------------+
 ```
 
-Zobacz, jak elegancko łączą się w tym schemacie dwa zupełnie różne światy transportu ładunku:
-1. **W obwodzie zewnętrznym (przewód metaliczny + woltomierz):** nośnikami prądu są wyłącznie **swobodne elektrony ($\text{e}^-$)**. Wypływają z bardziej aktywnego metalu – **cynku (anoda `-`)** – i płyną przewodem do mniej aktywnej **miedzi (katoda `+`)**.
-2. **W obwodzie wewnętrznym (elektrolit w zlewce):** w wodnym roztworze nie ma swobodnych elektronów! Prąd przenoszą tam **jony**. Aby roztwór pozostał elektrycznie obojętny, a obwód był zamknięty:
-   - dodatnie **kationy** ($\text{H}^+$ oraz powstające $\text{Zn}^{2+}$) wędrują w stronę **katody (`+`)**, gdzie jony $\text{H}^+$ pobierają napływające elektrony,
-   - ujemne **aniony** ($\text{SO}_4^{2-}$ lub $\text{Cl}^-$) wędrują w stronę **anody (`-`)**, równoważąc nadmiar dodatniego ładunku nowych kationów $\text{Zn}^{2+}$.
+W tym schemacie współpracują ze sobą dwa różne sposoby przenoszenia ładunku elektrycznego:
 
-**Dlaczego kationy płyną do katody (`+`), skoro jednakowe ładunki się odpychają?** Znaki `+` i `-` opisują bieguny ogniwa od strony przewodu, a w samym roztworze sytuacja wygląda inaczej. Przy anodzie wciąż przybywa nowych jonów $\text{Zn}^{2+}$, więc roztwór obok niej staje się lekko dodatni. Przy katodzie jony $\text{H}^+$ zamieniają się w wodór, więc zostaje tam przewaga ujemnych jonów $\text{SO}_4^{2-}$. Kationy są zatem odpychane od okolic anody i przyciągane w okolice katody, a aniony wędrują odwrotnie.
+1. **W obwodzie zewnętrznym (przewód metaliczny + woltomierz):** prąd przenoszą wyłącznie **swobodne elektrony ($\text{e}^-$)**. Wypływają z bardziej aktywnego **cynku (anoda `-`)** i płyną drutem do mniej aktywnej **miedzi (katoda `+`)**.
+2. **W obwodzie wewnętrznym (elektrolit w zlewce):** w roztworze wodnym nie ma swobodnych elektronów – prąd przenoszą tam **jony**. Aby roztwór pozostał elektrycznie obojętny, dodatnie **kationy** ($\text{H}^+$ i $\text{Zn}^{2+}$) wędrują ku **katodzie (`+`)**, a ujemne **aniony** ($\text{SO}_4^{2-}$ lub $\text{Cl}^-$) ku **anodzie (`-`)**.
+
+**Dlaczego kationy płyną ku katodzie (`+`), skoro jednakowe ładunki się odpychają?** Znaki `+` i `-` opisują bieguny ogniwa od strony przewodu. W samym roztworze przy anodzie wciąż przybywa dodatnich jonów $\text{Zn}^{2+}$, a przy katodzie ubywa jonów $\text{H}^+$ i zostaje przewaga ujemnych jonów $\text{SO}_4^{2-}$. Dlatego kationy są przyciągane w stronę katody, a aniony w stronę anody.
 
 ```callout
 kind: zapamietaj
 title: Złota reguła elektrod w ogniwie galwanicznym
 text: |
-  - **Anoda** – elektroda, na której ZAWSZE zachodzi **utlenianie** (oddawanie elektronów). W ogniwie galwanicznym tworzy ją bardziej aktywny metal (tutaj $\text{Zn}$) i ma ona znak **ujemny (`-`)**, bo stąd wypływają elektrony w drut!
-  - **Katoda** – elektroda, na której ZAWSZE zachodzi **redukcja** (przyjmowanie elektronów). W ogniwie galwanicznym tworzy ją mniej aktywny metal (tutaj $\text{Cu}$) i ma ona znak **dodatni (`+`)**, bo tu elektrony dopływają z drutu!
+  - **Anoda** – elektroda, na której ZAWSZE zachodzi **utlenianie** (oddawanie elektronów). W ogniwie galwanicznym tworzy ją bardziej aktywny metal (tutaj $\text{Zn}$) i ma ona znak **ujemny (`-`)**, bo stąd wypływają elektrony w drut.
+  - **Katoda** – elektroda, na której ZAWSZE zachodzi **redukcja** (przyjmowanie elektronów). W ogniwie galwanicznym tworzy ją mniej aktywny metal (tutaj $\text{Cu}$) i ma ona znak **dodatni (`+`)**, bo tu elektrony dopływają z drutu.
 
   Proste skojarzenie: **A**noda = oddaw**A**nie elektronów (utlenianie); **K**atoda = przyjmowanie / redu**K**cja!
 ```
@@ -137,27 +165,38 @@ text: |
 Zapiszmy dokładnie, co dzieje się na każdej z dwóch elektrod klasycznego ogniwa Volty z rozcieńczonym kwasem:
 
 - **Anoda (`-`, elektroda cynkowa) – proces utleniania:**
-  $$\text{Zn} \to \text{Zn}^{2+} + 2\text{e}^-$$
-  Atomy cynku ze stopnia utlenienia $0$ utleniają się do jonów $\text{Zn}^{2+}$ (stopień utlenienia $+\text{II}$) i przechodzą do roztworu. Z czasem blaszka cynkowa staje się coraz cieńsza (ubywa jej masy). Cynk pełni rolę **reduktora**.
+
+$$
+\text{Zn} \to \text{Zn}^{2+} + 2\text{e}^-
+$$
+
+Atomy cynku ze stopnia utlenienia $0$ utleniają się do jonów $\text{Zn}^{2+}$ (stopień utlenienia $+\text{II}$) i przechodzą do roztworu. Blaszka cynkowa staje się z czasem coraz cieńsza (ubywa jej masy), a cynk pełni rolę **reduktora**.
 
 - **Katoda (`+`, elektroda miedziana) – proces redukcji:**
-  $$2\text{H}^+ + 2\text{e}^- \to \text{H}_2\uparrow$$
-  Elektrony dopływające drutem na powierzchnię miedzi są wychwytywane przez kationy $\text{H}^+$ z elektrolitu. Stopień utlenienia wodoru maleje z $+\text{I}$ do $0$ i na powierzchni blaszki miedzianej pojawiają się pęcherzyki gazowego wodoru $\text{H}_2$! Kationy $\text{H}^+$ są **utleniaczem**, a sama miedź **nie roztwarza się** – pełni rolę przewodzącej „platformy”, na której elektrony spotykają jony $\text{H}^+$.
+
+$$
+2\text{H}^+ + 2\text{e}^- \to \text{H}_2\uparrow
+$$
+
+Elektrony dopływające drutem na powierzchnię miedzi są wychwytywane przez kationy $\text{H}^+$ z elektrolitu. Stopień utlenienia wodoru maleje z $+\text{I}$ do $0$ i na miedzi pojawiają się pęcherzyki gazowego wodoru $\text{H}_2$. Kationy $\text{H}^+$ są **utleniaczem**, a sama miedź **nie roztwarza się** – działa jedynie jako przewodząca platforma.
 
 - **Sumaryczne równanie reakcji (zapis jonowy skrócony):**
   Dodajemy stronami oba równania elektrodowe i skracamy $2\text{e}^-$ występujące po obu stronach:
-  $$\text{Zn} + 2\text{H}^+ \to \text{Zn}^{2+} + \text{H}_2\uparrow$$
 
-Porównaj to równanie z reakcją cynku w probówce z poprzedniej lekcji: **sumaryczny zapis chemiczny jest dokładnie taki sam!** Różnica tkwi w inżynierii układu: w probówce energia poszła w ciepło, a w ogniwie Volty ta sama przemiana napędza przepływ prądu elektrycznego.
+$$
+\text{Zn} + 2\text{H}^+ \to \text{Zn}^{2+} + \text{H}_2\uparrow
+$$
+
+Porównaj ten wynik z reakcją cynku w probówce z poprzedniej lekcji: **sumaryczny zapis chemiczny jest dokładnie taki sam**. Różnica tkwi w budowie układu. W probówce energia poszła w ciepło, a w ogniwie Volty ta sama przemiana napędza przepływ prądu elektrycznego.
 
 ## Laboratorium krok po kroku: konstruujemy i badamy ogniwo
 
-**Odczynniki i sprzęt:** zlewka $100\ \text{cm}^3$, blaszka cynkowa ($\text{Zn}$) i blaszka miedziana ($\text{Cu}$), papier ścierny, rozcieńczony roztwór kwasu siarkowego(VI) $\text{H}_2\text{SO}_4\text{(aq)}$ ok. $5\%$ (w wariancie domowym lub uproszczonym: świeży sok z cytryny albo roztwór soli kuchennej z octem), 2 przewody z krokodylkami, woltomierz cyfrowy (zakres $2\ \text{V}$), opcjonalnie druga i trzecia zlewka oraz czerwona dioda LED.
+**Odczynniki i sprzęt:** zlewka $100\ \text{cm}^3$, blaszka cynkowa ($\text{Zn}$), blaszka miedziana ($\text{Cu}$), papier ścierny i rozcieńczony kwas siarkowy(VI) $\text{H}_2\text{SO}_4\text{(aq)}$ ok. $5\%$ (w wariancie uproszczonym: sok z cytryny lub roztwór soli z octem). Potrzebne będą także 2 przewody z krokodylkami, woltomierz cyfrowy ($2\ \text{V}$) oraz opcjonalnie dodatkowe zlewki i czerwona dioda LED.
 
 ```callout
 kind: uwaga
 title: BHP i częsty błąd montażowy
-text: 'Pracuj w **okularach ochronnych** i **rękawiczkach** – rozcieńczony $\text{H}_2\text{SO}_4$ jest substancją żrącą. Podczas zanurzania blaszek w zlewce pilnuj, aby **blaszki $\text{Zn}$ i $\text{Cu}$ NIE dotykały się nawzajem wewnątrz roztworu**! Jeśli się zetkną, powstanie zwarcie wewnętrzne: elektrony popłyną bezpośrednio z cynku na miedź i woltomierz pokaże $0\ \text{V}$.'
+text: 'Pracuj w **okularach ochronnych** i **rękawiczkach** – rozcieńczony $\text{H}_2\text{SO}_4$ jest substancją żrącą. Pilnuj, aby **blaszki $\text{Zn}$ i $\text{Cu}$ NIE dotykały się wewnątrz roztworu**. Gdy się zetkną, powstaje **zwarcie wewnętrzne**: elektrony przeskakują bezpośrednio między blaszkami, omijając przewód, i woltomierz pokazuje $0\ \text{V}$.'
 ```
 
 ```steps
@@ -183,9 +222,9 @@ done: Ogniwo zbudowane i zbadane!
 
 ## Pięta achillesowa ogniwa Volty – zjawisko polaryzacji
 
-Jeśli ogniwo Volty połączysz z małym odbiornikiem (na przykład kilkoma ogniwami w szeregu zasilisz czerwoną diodę LED), zauważysz po chwili, że dioda przygasa, a napięcie spada. Winne jest zjawisko **polaryzacji elektrody miedzianej**.
+Jeśli ogniwo Volty połączysz z małym odbiornikiem (na przykład kilkoma ogniwami w szeregu zasilisz czerwoną diodę LED), dioda szybko przygasa, a napięcie spada. Winne jest zjawisko **polaryzacji elektrody miedzianej** (uwaga: to nie jest polaryzacja wiązania z rozdziału o elektroujemności, lecz blokowanie powierzchni elektrody!).
 
-Pęcherzyki gazowego wodoru ($\text{H}_2$) powstające na katodzie nie odrywają się natychmiast – oblepiają blaszkę miedzianą cienką warstwą gazu. Gazowy wodór jest **izolatorem elektrycznym**: blokuje powierzchnię miedzi, utrudnia nowym jonom $\text{H}^+$ dostęp do elektronów i gwałtownie zwiększa opór wewnętrzny ogniwa. W efekcie ogniwo Volty potrafi dostarczać prąd tylko przez krótki czas!
+Pęcherzyki gazowego wodoru ($\text{H}_2$) powstające na katodzie nie odrywają się od razu – oblepiają miedź cienką warstwą gazu. Gazowy wodór jest **izolatorem elektrycznym**: blokuje dostęp nowych jonów $\text{H}^+$ do elektronów i gwałtownie zwiększa **opór wewnętrzny** (przeszkodę dla przepływu prądu wewnątrz ogniwa). W efekcie ogniwo Volty daje stabilny prąd tylko przez krótki czas.
 
 ```callout
 kind: ciekawostka

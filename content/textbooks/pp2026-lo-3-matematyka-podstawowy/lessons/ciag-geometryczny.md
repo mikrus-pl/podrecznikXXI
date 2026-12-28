@@ -11,13 +11,43 @@ goals:
 keywords: [ciąg geometryczny, iloraz ciągu, wzór ogólny, suma ciągu geometrycznego, średnia geometryczna, ciąg naprzemienny, monotoniczność]
 ---
 
-## Wirusowe wideo i mnożenie w każdym kroku
+## Stały mnożnik w naturze, sieci i finansach
 
-Wyobraź sobie krótki filmik wrzucony w południe do sieci. W pierwszej godzinie wysłały go dalej $3$ osoby. Jeśli w każdej następnej godzinie każdy nowy widz przekaże nagranie dokładnie $2$ kolejnym znajomym, to liczba nowych odbiorców w kolejnych godzinach tworzy listę:
+W wielu zjawiskach z przyrody, techniki i ekonomii wielkość nie rośnie o stałą liczbę, lecz zmienia się **tyle samo razy** w każdym kroku. Tak rozchodzi się nagranie udostępniane znajomym w internecie, tak dzielą się bakterie w laboratorium, tak rosną oprocentowane oszczędności i tak spada wartość sprzętu elektronicznego o stały procent co roku.
+
+Wyobraź sobie krótki filmik wrzucony w południe do sieci. W pierwszej godzinie wysłały go dalej $3$ osoby, a w każdej następnej godzinie każdy nowy widz przekazuje nagranie dokładnie $2$ kolejnym znajomym. Liczba nowych odbiorców w kolejnych godzinach tworzy listę:
 
 $$
 3,\quad 6,\quad 12,\quad 24,\quad 48,\quad 96,\quad \dots
 $$
+
+Porównaj tę listę z ciągiem arytmetycznym, w którym w każdym kroku **dodawaliśmy** tę samą liczbę $r$. Tutaj każdy kolejny **wyraz ciągu** (kolejną liczbę na liście) dostajemy przez **pomnożenie** poprzedniego wyrazu przez tę samą stałą liczbę $q = 2$. W tej lekcji nauczysz się zapisywać taki proces jednym wzorem ogólnym, sumować dowolnie długą serię wyrazów oraz bezbłędnie rozpoznawać kierunek zmian ciągu.
+
+```recap
+title: Zanim zaczniesz – przypomnij sobie ciągi i potęgi
+prompt: Wybierz kartę, aby odświeżyć podstawy potrzebne do pracy z ciągiem geometrycznym.
+tabs:
+  - label: Ciąg liczbowy i wzór ogólny
+    text: 'Ciąg liczbowy to lista ponumerowana kolejnymi liczbami naturalnymi $n \in \mathbb{N}_+$. Wzór ogólny pozwala wyliczyć dowolny wyraz bezpośrednio z jego numeru $n$.'
+    link: /lekcja/pp2026-lo-3-matematyka-podstawowy/ciag-liczbowy-i-wzor-ogolny
+    linkLabel: Wróć do ciągów i wzoru ogólnego
+  - label: Ciąg arytmetyczny
+    text: 'W ciągu arytmetycznym w każdym kroku dodajemy stałą różnicę $r$, stąd $a_n = a_1 + (n - 1)r$. W ciągu geometrycznym dodawanie zastąpimy mnożeniem.'
+    link: /lekcja/pp2026-lo-3-matematyka-podstawowy/ciag-arytmetyczny
+    linkLabel: Wróć do ciągu arytmetycznego
+  - label: Potęgi i znak parzystej potęgi
+    text: 'Potęga $q^k$ oznacza pomnożenie liczby $q$ przez siebie $k$ razy. Pamiętaj, że parzysta potęga liczby ujemnej jest dodatnia (np. $(-2)^2 = 4$), a nieparzysta jest ujemna (np. $(-2)^3 = -8$).'
+    link: /lekcja/pp2026-lo-1-matematyka-podstawowy/potegi-i-pierwiastki
+    linkLabel: Wróć do potęg i pierwiastków
+```
+
+```callout
+kind: definicja
+title: Ciąg geometryczny i iloraz q
+text: 'Ciągiem **geometrycznym** nazywamy ciąg, w którym każdy wyraz od drugiego począwszy powstaje przez pomnożenie poprzedniego wyrazu przez tę samą stałą liczbę $q$, czyli $a_{n+1} = a_n \cdot q$. Tę stałą liczbę $q$ nazywamy **ilorazem ciągu**, ponieważ dla wyrazów niezerowych ($a_1 \neq 0$ oraz $q \neq 0$) wynik dzielenia każdego następnego wyrazu przez poprzedni jest zawsze równy $q$: $\frac{a_{n+1}}{a_n} = q$.'
+```
+
+Zobacz na poniższym wykresie, jak szybko mnożenie przez stały iloraz $q$ wyprzedza zwykłe dodawanie z ciągu arytmetycznego.
 
 ```scene
 model: matematyka/wykladnicza-hiperbola-i-ciagi
@@ -67,14 +97,6 @@ parts:
   - id: wyraz
     name: Wybrany wyraz
     text: 'Kliknij słupek albo przesuń suwak $n$ – u góry rachunek $a_n = a_1 \cdot q^{n-1}$.'
-```
-
-Porównaj tę listę z ciągiem arytmetycznym. Tam w każdym kroku **dodawaliśmy** tę samą liczbę $r$. Tutaj w każdym kroku **mnożymy** przez tę samą stałą liczbę $q = 2$. W dziesiątej godzinie nagranie dociera już do $3 \cdot 2^9 = 1536$ nowych osób, a łącznie w ciągu dziesięciu godzin obejrzy je aż $3069$ widzów! Taki ciąg, napędzany stałym mnożnikiem, nazywamy **ciągiem geometrycznym**.
-
-```callout
-kind: definicja
-title: Ciąg geometryczny i iloraz q
-text: 'Ciągiem geometrycznym nazywamy ciąg, w którym każdy wyraz od drugiego począwszy powstaje przez pomnożenie poprzedniego wyrazu przez tę samą stałą liczbę $q$, zwaną **ilorazem ciągu**: $a_{n+1} = a_n \cdot q$. Gdy wyrazy ciągu są niezerowe ($a_1 \neq 0$ oraz $q \neq 0$), zależność tę można zapisać równoważnie jako stały iloraz $\frac{a_{n+1}}{a_n} = q$.'
 ```
 
 ## Głębokie dlaczego #1: bliźniacy z dwóch światów
@@ -157,7 +179,7 @@ Zwróć uwagę na bardzo praktyczny szczegół: we wzorze na wyraz ogólny $a_n 
 
 ## Monotoniczność ciągu geometrycznego – tu liczy się też znak a₁!
 
-W ciągu arytmetycznym o monotoniczności decydowała sama różnica $r$. W ciągu geometrycznym jest subtelniej: musisz spojrzeć jednocześnie na **znak pierwszego wyrazu $a_1$** oraz na **wartość ilorazu $q$**.
+W ciągu arytmetycznym o **monotoniczności** (czyli o tym, czy ciąg stale rośnie, czy stale maleje) decydowała sama różnica $r$. W ciągu geometrycznym jest subtelniej: musisz spojrzeć jednocześnie na **znak pierwszego wyrazu $a_1$** oraz na **wartość ilorazu $q$**. Gdy $q < 0$, dostajemy **ciąg naprzemienny** – taki, którego kolejne wyrazy na zmianę mają znak plus i minus, więc raz rosną, a raz maleją (nie jest monotoniczny).
 
 Sprawdźmy to na żywych przykładach ($a_1 \neq 0$):
 
@@ -193,7 +215,7 @@ result: 'Dla każdych trzech kolejnych wyrazów $(a, b, c)$ ciągu geometryczneg
 
 W drugą stronę pamiętaj o ważnym warunku: równanie $b^2 = a \cdot c$ gwarantuje, że liczby $a, b, c$ tworzą ciąg geometryczny (o wyrazach niezerowych) dopiero wtedy, gdy wszystkie trzy są różne od zera ($a, b, c \neq 0$). Gdyby było wśród nich zero (np. $0, 0, 5$), równość $0^2 = 0 \cdot 5$ zachodzi, ale taki układ nie tworzy ciągu geometrycznego!
 
-Jeśli wyrazy są dodatnie, możemy spierwiastkować obie strony i zapisać $b = \sqrt{a \cdot c}$. Liczbę $\sqrt{a \cdot c}$ nazywamy **średnią geometryczną** liczb $a$ i $c$ – ma ona piękny sens w geometrii: kwadrat o boku $b = \sqrt{a \cdot c}$ ma dokładnie takie samo pole ($b^2$) jak prostokąt o bokach $a$ i $c$ ($a \cdot c$)!
+Jeśli wyrazy są dodatnie, możemy spierwiastkować obie strony i zapisać $b = \sqrt{a \cdot c}$. Liczbę $\sqrt{a \cdot c}$ nazywamy **średnią geometryczną** liczb dodatnich $a$ i $c$ – to nie jest zwykła średnia arytmetyczna $\frac{a + c}{2}$, lecz średnia mnożnikowa. Ma ona jasny sens w geometrii: kwadrat o boku $b = \sqrt{a \cdot c}$ ma dokładnie takie samo pole ($b^2$) jak prostokąt o bokach $a$ i $c$ ($a \cdot c$).
 
 ## Zadania z rozwiązaniem
 

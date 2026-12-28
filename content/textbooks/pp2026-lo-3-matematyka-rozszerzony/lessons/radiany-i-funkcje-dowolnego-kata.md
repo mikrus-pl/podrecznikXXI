@@ -13,9 +13,13 @@ keywords: [miara łukowa, radian, kąt skierowany, okrąg jednostkowy, sinus dow
 
 ## Dlaczego koło ma 360 stopni i po co matematykom radian?
 
-Wyobraź sobie gondolę na diabelskim młynie, która rusza z poziomu środka koła po prawej stronie i kręci się bez przerwy przeciwnie do ruchu wskazówek zegara. Na poziomie podstawowym definicja sinusa, cosinusa i tangensa kończyła się na kącie półpełnym $180^\circ$. Gondola nie zatrzymuje się jednak na połowie obrotu: chwilę później mija kąt $240^\circ$, po pełnym okrążeniu i jeszcze jednym ćwierćobrocie osiąga kąt $450^\circ$, a gdy mechanizm cofnie koło zgodnie z ruchem wskazówek zegara, obrót opisujemy kątem ujemnym, na przykład $-45^\circ$. Stary przedział $[0^\circ, 180^\circ]$ okazuje się zbyt ciasny, aby opisać pełny ruch obrotowy.
+W fizyce, inżynierii, robotyce i grafice komputerowej bez przerwy opisujemy ruch obrotowy, fale dźwiękowe i prąd przemienny. Wyobraź sobie gondolę na diabelskim młynie, która rusza z prawego skraju koła i kręci się przeciwnie do ruchu wskazówek zegara. Na poziomie podstawowym definicja sinusa, cosinusa i tangensa kończyła się na kącie $180^\circ$.
 
-Jest jeszcze drugie, głębsze ograniczenie dawnego zapisu kątów. Podział pełnego koła na $360$ stopni nie wynika z żadnego prawa geometrii – to historyczna umowa wywodząca się ze starożytnego Babilonu. Widać tę sztuczność natychmiast, gdy koło roweru o promieniu $r = 0{,}5\text{ m}$ obraca się o kąt $\alpha = 30^\circ$ i chcemy obliczyć drogę $l$ pokonaną przez oponę. Musimy wówczas pomnożyć ułamek pełnego obrotu przez cały obwód koła: $\frac{30^\circ}{360^\circ} \cdot 2\pi \cdot 0{,}5\text{ m}$. Gdyby zamiast sztucznej liczby $360$ mierzyć kąt bezpośrednio liczbą promieni mieszczących się na zakreślonym łuku, wzór na drogę uprościłby się do zwykłego mnożenia $l = \alpha \cdot r$. Tak właśnie powstała **miara łukowa kąta**, czyli **radian**.
+Gondola nie zatrzymuje się jednak w połowie obrotu. Chwilę później mija kąt $240^\circ$, a po pełnym okrążeniu i jeszcze jednym ćwierćobrocie osiąga $450^\circ$. Gdy mechanizm cofnie koło zgodnie z ruchem wskazówek zegara, obrót opisujemy kątem ujemnym, na przykład $-45^\circ$. Przedział $[0^\circ, 180^\circ]$ jest więc zbyt ciasny dla pełnego ruchu obrotowego.
+
+Jest jeszcze drugie ograniczenie stopni. Podział koła na $360$ części nie wynika z żadnego prawa geometrii – to historyczna umowa ze starożytnego Babilonu. Gdy koło roweru o promieniu $r = 0{,}5\text{ m}$ obraca się o $30^\circ$, drogę $l$ pokonaną przez oponę liczymy ułamkiem $\frac{30^\circ}{360^\circ} \cdot 2\pi \cdot 0{,}5\text{ m}$.
+
+Gdyby zamiast sztucznej liczby $360$ mierzyć kąt bezpośrednio liczbą promieni mieszczących się na zakreślonym łuku, wzór na drogę uprościłby się do zwykłego mnożenia $l = \alpha \cdot r$. Tak właśnie powstała **miara łukowa kąta**, czyli **radian**. Dzięki niej funkcje trygonometryczne stają się pełnoprawnymi funkcjami zmiennej rzeczywistej, działającymi dla każdego kąta.
 
 ```recap
 title: Zanim zaczniesz – przypomnij sobie okrąg i trygonometrię kątów do 180°
@@ -38,6 +42,39 @@ tabs:
 ```
 
 ## Miara łukowa kąta: ile promieni mieści się na łuku?
+
+Zacznijmy od prostego doświadczenia myślowego. Narysuj okrąg o promieniu $r = 5\text{ cm}$ i odetnij kawałek sznurka dokładnie tej samej długości ($5\text{ cm}$). Przyłóż sznurek ściśle wzdłuż brzegu okręgu – powstanie **łuk** (fragment okręgu) o długości $l = 5\text{ cm}$. Połącz końce łuku ze środkiem okręgu: otrzymany **kąt środkowy** (kąt o wierzchołku w środku okręgu) ma miarę równą dokładnie **$1$ radianowi** ($1\text{ rad}$).
+
+Co się stanie, gdy na tym samym okręgu o promieniu $r = 5\text{ cm}$ odłożysz dwa takie odcinki sznurka, czyli łuk o długości $l = 10\text{ cm}$? Otrzymasz kąt o mierze $\frac{10\text{ cm}}{5\text{ cm}} = 2\text{ rad}$.
+
+A co, jeśli powtórzysz doświadczenie na większym okręgu o promieniu $r = 20\text{ cm}$ i przy tej samej rozwartości kąta odłożysz łuk równy promieniowi ($l = 20\text{ cm}$)? Wycinki kołowe (fragmenty koła między dwoma promieniami i łukiem) o tym samym kącie środkowym są figurami podobnymi, więc łuk rośnie w takim samym stosunku jak promień. Iloraz $\frac{l}{r} = \frac{20\text{ cm}}{20\text{ cm}}$ nadal wynosi $1$: miara łukowa zależy **wyłącznie od rozwartości kąta**, a nie od wielkości okręgu.
+
+Ile pełnych promieni mieści się na całym obwodzie dowolnego okręgu? Obwód wynosi $L = 2\pi r$, więc po podzieleniu przez promień $r$ otrzymujemy dokładnie $2\pi$ (około $6{,}28$). Oznacza to, że kąt pełny $360^\circ$ odpowiada $2\pi$ radianom, a kąt półpełny $180^\circ$ odpowiada dokładnie $\pi$ radianom.
+
+```callout
+kind: definicja
+title: Miara łukowa kąta (radian) oraz wzory zamiany miar
+text: |
+  **Miarą łukową kąta środkowego** $\alpha$ opartego na łuku o długości $l$ w okręgu o promieniu $r$ nazywamy stosunek długości tego łuku do długości promienia:
+
+  $$
+  \alpha = \frac{l}{r}
+  $$
+
+  Jednostką miary łukowej jest **radian** ($\text{rad}$). Nie jest to sztuczna podziałka jak stopnie, lecz czysta liczba rzeczywista (iloraz dwóch długości), dlatego słowo „rad” zazwyczaj pomijamy.
+
+  Podstawową równością łączącą oba systemy jest związek dla kąta półpełnego:
+
+  $$
+  180^\circ = \pi\text{ rad}
+  $$
+
+  Z tego związku wynikają dwa wzory przeliczeniowe (dla kąta o mierze stopniowej $\alpha_{\text{st}}$ i łukowej $\alpha_{\text{rad}}$):
+  - **Ze stopni na radiany:** $\alpha_{\text{rad}} = \alpha_{\text{st}} \cdot \frac{\pi}{180^\circ}$.
+  - **Z radianów na stopnie:** $\alpha_{\text{st}} = \alpha_{\text{rad}} \cdot \frac{180^\circ}{\pi}$.
+```
+
+Sprawdź teraz w interaktywnej scenie, jak sznurek długości promienia nawija się na okrąg i dlaczego kąt nie zmienia się przy zmianie promienia $r$.
 
 ```scene
 model: matematyka/okrag-jednostkowy-i-sinusoida
@@ -91,38 +128,11 @@ parts:
     text: 'Cały obwód to $2\pi r$, czyli $2\pi$ promieni – niezależnie od wielkości okręgu.'
 ```
 
-Zacznijmy od konkretnego doświadczenia myślowego. Narysuj na kartce okrąg o promieniu $r = 5\text{ cm}$, a następnie odetnij kawałek sznurka o długości dokładnie jednego promienia, czyli $5\text{ cm}$. Przyłóż ten sznurek ściśle wzdłuż brzegu okręgu, tworząc łuk o długości $l = 5\text{ cm}$, i połącz oba końce łuku ze środkiem okręgu. Kąt środkowy wyznaczony przez taki łuk ma miarę równą dokładnie **$1$ radianowi** ($1\text{ rad}$).
+Ile stopni ma w przybliżeniu jeden radian? Podstawiając $\alpha_{\text{rad}} = 1$ do drugiego wzoru, otrzymujemy $\frac{180^\circ}{\pi} \approx \frac{180^\circ}{3{,}1416} \approx 57{,}3^\circ$. Jeden radian jest więc kątem ostrym, odrobinę mniejszym od $60^\circ$.
 
-Co się stanie, gdy na tym samym okręgu o promieniu $r = 5\text{ cm}$ odłożysz dwa takie odcinki sznurka, czyli łuk o długości $l = 10\text{ cm}$? Otrzymasz kąt o mierze $\frac{10\text{ cm}}{5\text{ cm}} = 2\text{ rad}$. A jeśli powtórzysz doświadczenie na znacznie większym okręgu o promieniu $r = 20\text{ cm}$ i odłożysz przy tej samej rozwartości kąta łuk równy jego promieniowi, czyli $l = 20\text{ cm}$? Ponieważ wszystkie wycinki kołowe o tym samym kącie środkowym są do siebie figurami podobnymi, czterokrotne zwiększenie promienia przy niezmienionym kącie zwiększa długość łuku również dokładnie czterokrotnie. Stosunek długości łuku $l$ do promienia $r$ wynosi nadal $\frac{20\text{ cm}}{20\text{ cm}} = 1$. Oznacza to, że miara łukowa zależy **wyłącznie od rozwartości kąta**, a nie od wielkości wybranego okręgu.
+Dlaczego mniej niż $60^\circ$? **Cięciwa** (prosty odcinek łączący dwa punkty okręgu) o długości $r$ tworzy z dwoma promieniami trójkąt równoboczny o kącie $60^\circ$. Wygięty łuk długości $r$ ma końce położone odrobinę bliżej siebie niż prosta cięciwa, więc wyznacza kąt mniejszy od $60^\circ$.
 
-Ile pełnych promieni mieści się na całym obwodzie dowolnego okręgu? Obwód okręgu o promieniu $r$ wynosi $L = 2\pi r$. Kiedy podzielimy cały obwód $2\pi r$ przez promień $r$, otrzymamy dokładnie liczbę $2\pi$ (czyli w przybliżeniu $6{,}28$). Oznacza to, że kąt pełny $360^\circ$ odpowiada dokładnie $2\pi$ radianom, a połowa obrotu – czyli kąt półpełny $180^\circ$ – odpowiada dokładnie $\pi$ radianom.
-
-```callout
-kind: definicja
-title: Miara łukowa kąta (radian) oraz wzory zamiany miar
-text: |
-  **Miarą łukową kąta środkowego** $\alpha$ opartego na łuku o długości $l$ w okręgu o promieniu $r$ nazywamy stosunek długości tego łuku do długości promienia:
-
-  $$
-  \alpha = \frac{l}{r}
-  $$
-
-  Jednostką miary łukowej jest **radian** ($\text{rad}$). Ponieważ iloraz dwóch długości jest liczbą bezwymiarową, słowo „rad” zazwyczaj pomijamy i zapisujemy miarę kąta jako zwykłą liczbę rzeczywistą.
-
-  Podstawową równością łączącą oba systemy jest związek dla kąta półpełnego:
-
-  $$
-  180^\circ = \pi\text{ rad}
-  $$
-
-  Z tego związku wynikają dwa wzory przeliczeniowe (dla kąta o mierze stopniowej $\alpha_{\text{st}}$ i łukowej $\alpha_{\text{rad}}$):
-  - **Ze stopni na radiany:** $\alpha_{\text{rad}} = \alpha_{\text{st}} \cdot \frac{\pi}{180^\circ}$.
-  - **Z radianów na stopnie:** $\alpha_{\text{st}} = \alpha_{\text{rad}} \cdot \frac{180^\circ}{\pi}$.
-```
-
-Sprawdźmy przybliżoną wielkość jednego radiana w stopniach. Podstawiając $\alpha_{\text{rad}} = 1$ do drugiego wzoru, otrzymujemy $\frac{180^\circ}{\pi} \approx \frac{180^\circ}{3{,}1416} \approx 57{,}3^\circ$. Jeden radian jest więc kątem ostrym, odrobinę mniejszym od kąta $60^\circ$. Wynika to bezpośrednio z geometrii okręgu: cięciwa o długości $r$ wraz z dwoma promieniami poprowadzonymi ze środka okręgu do jej końców tworzy trójkąt równoboczny (o kącie środkowym $60^\circ$), natomiast wygięty łuk o tej samej długości $r$ ma końce położone nieco bliżej siebie niż końce prostej cięciwy, więc oparty na nim kąt środkowy jest mniejszy od $60^\circ$.
-
-Poniższa tabela zestawia najczęściej spotykane kąty w obu miarach. Zamiast uczyć się każdego ułamka oddzielnie, traktuj liczbę $\pi$ jak kąt półpełny $180^\circ$ i dziel ten kąt na równe części: na przykład $30^\circ$ to szósta część kąta $180^\circ$, czyli $\frac{\pi}{6}$, a $150^\circ$ to pięć takich części, czyli $\frac{5\pi}{6}$.
+Poniższa tabela zestawia najczęściej spotykane kąty w obu miarach. Zamiast uczyć się ułamków na pamięć, traktuj liczbę $\pi$ jak kąt półpełny $180^\circ$ i dziel go na równe części. Na przykład $30^\circ$ to szósta część kąta $180^\circ$, czyli $\frac{\pi}{6}$, a $150^\circ$ to pięć takich części, czyli $\frac{5\pi}{6}$.
 
 | Miara w stopniach | $0^\circ$ | $30^\circ$ | $45^\circ$ | $60^\circ$ | $90^\circ$ | $120^\circ$ | $135^\circ$ | $150^\circ$ | $180^\circ$ | $270^\circ$ | $360^\circ$ |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -175,6 +185,49 @@ text: 'Jeśli przy argumencie funkcji trygonometrycznej **nie ma symbolu stopnia
 ```
 
 ## Kąt skierowany i funkcje trygonometryczne dowolnego kąta
+
+Wróćmy do gondoli na diabelskim młynie z początku lekcji. Zwykły kąt w geometrii ma miarę od $0^\circ$ do $360^\circ$ i nie rozróżnia kierunku obrotu. Aby opisać obrót w obie strony oraz dowolną liczbę pełnych kół, wprowadzamy **kąt skierowany** w układzie współrzędnych:
+
+1. Wierzchołek kąta umieszczamy w początku układu współrzędnych $O = (0, 0)$.
+2. **Ramię początkowe** kładziemy zawsze na dodatniej półosi $OX$.
+3. **Ramię końcowe** otrzymujemy przez obrót ramienia początkowego wokół punktu $O$:
+   - obrót **przeciwny do ruchu wskazówek zegara** daje kąt **dodatni** ($\alpha > 0$), np. $\frac{5\pi}{4}$ ($225^\circ$) lub $\frac{9\pi}{4}$ ($405^\circ$, czyli pełny obrót $2\pi$ i jeszcze $\frac{\pi}{4}$);
+   - obrót **zgodny z ruchem wskazówek zegara** daje kąt **ujemny** ($\alpha < 0$), na przykład $-\frac{\pi}{3}$ ($-60^\circ$).
+
+Obrót ramienia końcowego o dowolną całkowitą wielokrotność kąta pełnego ($k \cdot 360^\circ$, czyli $2k\pi$ dla $k \in \mathbb{Z}$) sprowadza to ramię dokładnie na **to samo miejsce**. Kąty $\frac{\pi}{4}$, $\frac{9\pi}{4}$ ($\frac{\pi}{4} + 2\pi$) oraz $-\frac{7\pi}{4}$ ($\frac{\pi}{4} - 2\pi$) mają wspólne ramię końcowe i te same współrzędne punktów.
+
+Dzięki temu znana definicja z układu współrzędnych działa bez żadnej modyfikacji dla **każdej** liczby rzeczywistej $\alpha \in \mathbb{R}$. Szczególnie wygodny jest **okrąg jednostkowy**, czyli okrąg o środku w punkcie $(0, 0)$ i promieniu $r = 1$: wtedy ilorazy przez $r$ znikają.
+
+```callout
+kind: definicja
+title: Funkcje trygonometryczne dowolnego kąta skierowanego
+text: |
+  Niech $\alpha$ będzie dowolnym kątem skierowanym (w stopniach lub w radianach) w położeniu standardowym w układzie współrzędnych. Wybierzmy na jego ramieniu końcowym dowolny punkt $P = (x, y)$ różny od początku układu $(0, 0)$ i oznaczmy jego odległość od punktu $O = (0, 0)$ przez $r = \sqrt{x^2 + y^2} > 0$. Wówczas definiujemy:
+
+  $$
+  \sin\alpha = \frac{y}{r} \qquad\qquad \cos\alpha = \frac{x}{r}
+  $$
+
+  oraz – pod warunkiem, że $x \neq 0$ (czyli ramię końcowe nie leży na osi $OY$, co oznacza $\alpha \neq \frac{\pi}{2} + k\pi$ dla $k \in \mathbb{Z}$):
+
+  $$
+  \operatorname{tg}\alpha = \frac{y}{x}
+  $$
+
+  Jeżeli punkt $P = (x, y)$ wybierzemy na **okręgu jednostkowym** o środku $(0, 0)$ i promieniu $r = 1$, mianowniki ułamków $\frac{y}{r}$ i $\frac{x}{r}$ stają się równe $1$. Wtedy współrzędne punktu $P$ są bezpośrednio wartościami cosinusa i sinusa kąta $\alpha$:
+
+  $$
+  P = (\cos\alpha,\; \sin\alpha)
+  $$
+```
+
+Interpretacja na okręgu jednostkowym $x^2 + y^2 = 1$ wyjaśnia od razu trzy kluczowe fakty bez osobnego dowodu:
+
+- Każdy punkt okręgu o promieniu $1$ ma obie współrzędne w przedziale $[-1, 1]$, więc dla każdego $\alpha \in \mathbb{R}$ zachodzi $-1 \le \sin\alpha \le 1$ oraz $-1 \le \cos\alpha \le 1$.
+- Punkt $P = (\cos\alpha, \sin\alpha)$ leży na okręgu $x^2 + y^2 = 1$, więc **jedynka trygonometryczna** $\cos^2\alpha + \sin^2\alpha = 1$ (czyli twierdzenie Pitagorasa dla promienia $1$) działa dla każdego $\alpha \in \mathbb{R}$.
+- Gdy $\cos\alpha \neq 0$, zachodzi równość $\operatorname{tg}\alpha = \frac{\sin\alpha}{\cos\alpha}$, ponieważ przy dzieleniu $\frac{y}{r}$ przez $\frac{x}{r}$ promień $r$ się skraca.
+
+Przetestuj teraz kąty dodatnie, ujemne i większe od $360^\circ$ bezpośrednio na okręgu jednostkowym w poniższej scenie.
 
 ```scene
 model: matematyka/okrag-jednostkowy-i-sinusoida
@@ -232,50 +285,11 @@ parts:
     text: 'W I wszystkie funkcje są dodatnie, w II tylko sinus, w III tylko tangens, w IV tylko cosinus – to wynika wprost ze znaków $x$ i $y$.'
 ```
 
-Wróćmy do gondoli na diabelskim młynie z początku lekcji. Aby opisać obrót w dowolnym kierunku i przez dowolną liczbę pełnych kół, wprowadzamy pojęcie **kąta skierowanego** w układzie współrzędnych:
-
-1. Wierzchołek kąta umieszczamy w początku układu współrzędnych $O = (0, 0)$.
-2. Ramię początkowe kładziemy zawsze na dodatniej półosi $OX$.
-3. Ramię końcowe otrzymujemy przez obrót ramienia początkowego wokół punktu $O$:
-   - obrót **przeciwny do ruchu wskazówek zegara** daje kąt **dodatni** ($\alpha > 0$), na przykład $\alpha = \frac{5\pi}{4}$ ($225^\circ$) lub $\alpha = \frac{9\pi}{4}$ ($405^\circ$, czyli jeden pełny obrót $2\pi$ i jeszcze $\frac{\pi}{4}$),
-   - obrót **zgodny z ruchem wskazówek zegara** daje kąt **ujemny** ($\alpha < 0$), na przykład $\alpha = -\frac{\pi}{3}$ ($-60^\circ$).
-
-Zwróć uwagę na niezwykle ważny fakt geometryczny: obrót ramienia końcowego o dowolną całkowitą wielokrotność kąta pełnego ($k \cdot 360^\circ$, czyli $2k\pi$ dla $k \in \mathbb{Z}$) sprowadza to ramię dokładnie na **to samo miejsce**. Przykładowo kąty $\frac{\pi}{4}$, $\frac{9\pi}{4}$ (czyli $\frac{\pi}{4} + 2\pi$) oraz $-\frac{7\pi}{4}$ (czyli $\frac{\pi}{4} - 2\pi$) mają wspólne ramię końcowe i dokładnie te same współrzędne punktów na tym ramieniu.
-
-Dzięki temu znana Ci z zakresu podstawowego definicja w układzie współrzędnych działa bez najmniejszej modyfikacji dla **każdej** liczby rzeczywistej $\alpha \in \mathbb{R}$.
-
-```callout
-kind: definicja
-title: Funkcje trygonometryczne dowolnego kąta skierowanego
-text: |
-  Niech $\alpha$ będzie dowolnym kątem skierowanym (w stopniach lub w radianach) w położeniu standardowym w układzie współrzędnych. Wybierzmy na jego ramieniu końcowym dowolny punkt $P = (x, y)$ różny od początku układu $(0, 0)$ i oznaczmy jego odległość od punktu $O = (0, 0)$ przez $r = \sqrt{x^2 + y^2} > 0$. Wówczas definiujemy:
-
-  $$
-  \sin\alpha = \frac{y}{r} \qquad\qquad \cos\alpha = \frac{x}{r}
-  $$
-
-  oraz – pod warunkiem, że $x \neq 0$ (czyli ramię końcowe nie leży na osi $OY$, co oznacza $\alpha \neq \frac{\pi}{2} + k\pi$ dla $k \in \mathbb{Z}$):
-
-  $$
-  \operatorname{tg}\alpha = \frac{y}{x}
-  $$
-
-  Jeżeli punkt $P = (x, y)$ wybierzemy na **okręgu jednostkowym** o środku $(0, 0)$ i promieniu $r = 1$, mianowniki ułamków $\frac{y}{r}$ i $\frac{x}{r}$ stają się równe $1$. Wtedy współrzędne punktu $P$ są bezpośrednio wartościami cosinusa i sinusa kąta $\alpha$:
-
-  $$
-  P = (\cos\alpha,\; \sin\alpha)
-  $$
-```
-
-Interpretacja na okręgu jednostkowym $x^2 + y^2 = 1$ wyjaśnia od razu trzy kluczowe fakty bez żadnego dodatkowego dowodu:
-
-- Ponieważ każdy punkt okręgu o promieniu $1$ ma obie współrzędne w przedziale $[-1, 1]$, dla każdego kąta rzeczywistego $\alpha$ zachodzą nierówności $-1 \le \sin\alpha \le 1$ oraz $-1 \le \cos\alpha \le 1$.
-- Ponieważ punkt $P = (\cos\alpha, \sin\alpha)$ leży na okręgu o równaniu $x^2 + y^2 = 1$, **jedynka trygonometryczna** $\cos^2\alpha + \sin^2\alpha = 1$ pozostaje prawdziwa dla **każdego** kąta $\alpha \in \mathbb{R}$, także ujemnego i większego od $180^\circ$.
-- Dla każdego kąta $\alpha$, przy którym $\cos\alpha \neq 0$, zachodzi równość $\operatorname{tg}\alpha = \frac{\sin\alpha}{\cos\alpha}$ (ponieważ iloraz $\frac{y}{r}$ i $\frac{x}{r}$ po skróceniu promienia $r$ daje $\frac{y}{x}$).
-
 ## Znaki funkcji w czterech ćwiartkach i kąty osiowe
 
-Ponieważ promień $r = \sqrt{x^2 + y^2}$ jest **zawsze dodatni**, o znaku sinusa ($\frac{y}{r}$) decyduje wyłącznie znak współrzędnej $y$, o znaku cosinusa ($\frac{x}{r}$) decyduje wyłącznie znak współrzędnej $x$, a o znaku tangensa ($\frac{y}{x}$) decyduje to, czy współrzędne $x$ i $y$ mają te same znaki, czy przeciwne.
+Osie $OX$ i $OY$ dzielą płaszczyznę na cztery **ćwiartki układu współrzędnych**, numerowane od I do IV przeciwnie do ruchu wskazówek zegara, zaczynając od prawej górnej części. Promień $r = \sqrt{x^2 + y^2}$ jest **zawsze dodatni**.
+
+Dlatego o znaku sinusa ($\frac{y}{r}$) decyduje wyłącznie znak $y$, a o znaku cosinusa ($\frac{x}{r}$) – wyłącznie znak $x$. Z kolei tangens ($\frac{y}{x}$) jest dodatni, gdy $x$ i $y$ mają ten sam znak, a ujemny, gdy mają znaki przeciwne.
 
 ```text
                       y ^
@@ -309,7 +323,9 @@ title: Rymowanka pomocnicza – ale rysunek daje pełną pewność
 text: 'Popularna szkolna rymowanka brzmi: *„W pierwszej wszystkie są dodatnie, w drugiej tylko sinus, w trzeciej tangens (i cotangens), a w czwartej cosinus”*. Traktuj ją wyłącznie jako szybką podpowiedź – w razie wątpliwości narysuj mały układ współrzędnych i sprawdź znak $x$ (cosinus) oraz znak $y$ (sinus) punktu w danej ćwiartce.'
 ```
 
-Co dzieje się na samych półosiach układu współrzędnych (dla kątów osiowych $0$, $\frac{\pi}{2}$, $\pi$, $\frac{3\pi}{2}$)? Wystarczy odczytać współrzędne punktu przecięcia osi z okręgiem jednostkowym! Na przykład dla kąta $\alpha = \frac{3\pi}{2}$ ($270^\circ$) ramię końcowe leży na ujemnej półosi $OY$, więc punkt na okręgu jednostkowym to $P = (0, -1)$. Stąd od razu dostajemy $\sin\frac{3\pi}{2} = -1$ oraz $\cos\frac{3\pi}{2} = 0$, natomiast $\operatorname{tg}\frac{3\pi}{2}$ **nie istnieje**, ponieważ pierwsza współrzędna $x$ wynosi $0$ i nie wolno przez nią dzielić. Analogicznie dla $\alpha = -\frac{\pi}{2}$ ($-90^\circ$) ramię końcowe ląduje w tym samym punkcie $(0, -1)$, więc otrzymujemy identyczne wyniki.
+A co dzieje się dla **kątów osiowych** ($0$, $\frac{\pi}{2}$, $\pi$, $\frac{3\pi}{2}$), których ramię końcowe leży dokładnie na osi $OX$ lub $OY$ zamiast wewnątrz ćwiartki? Wystarczy odczytać współrzędne punktu przecięcia tej osi z okręgiem jednostkowym.
+
+Dla kąta $\alpha = \frac{3\pi}{2}$ ($270^\circ$) ramię leży na ujemnej półosi $OY$, czyli w punkcie $P = (0, -1)$. Odczytujemy od razu $\sin\frac{3\pi}{2} = -1$ i $\cos\frac{3\pi}{2} = 0$, a $\operatorname{tg}\frac{3\pi}{2}$ **nie istnieje**, bo $x = 0$. Dla kąta $\alpha = -\frac{\pi}{2}$ ($-90^\circ$) ramię trafia w ten sam punkt $(0, -1)$, więc wyniki są identyczne.
 
 Prześledź dwa klasyczne zadania rachunkowe: najpierw wyznaczenie wartości funkcji ze współrzędnych punktu w III ćwiartce, a następnie obliczenie brakujących funkcji na podstawie jedynki trygonometrycznej w IV ćwiartce.
 
@@ -621,5 +637,5 @@ questions:
 - **Miara łukowa (radian):** miara łukowa kąta środkowego wynosi $\alpha = \frac{l}{r}$, gdzie $l$ jest długością łuku, a $r$ promieniem okręgu. Kąt półpełny $180^\circ$ odpowiada dokładnie liczbie $\pi$, skąd wynikają przeliczenia $\alpha_{\text{rad}} = \alpha_{\text{st}} \cdot \frac{\pi}{180^\circ}$ oraz $\alpha_{\text{st}} = \alpha_{\text{rad}} \cdot \frac{180^\circ}{\pi}$.
 - **Brak symbolu stopnia oznacza radiany:** zapisy $\sin 2$ oraz $\sin 2^\circ$ oznaczają różne liczby, ponieważ $2\text{ rad} \approx 114{,}6^\circ$ leży w II ćwiartce.
 - **Funkcje dowolnego kąta na okręgu jednostkowym:** dla dowolnego kąta skierowanego $\alpha \in \mathbb{R}$ i punktu $P = (x, y)$ na jego ramieniu końcowym (w odległości $r = \sqrt{x^2 + y^2} > 0$) zachodzą wzory $\sin\alpha = \frac{y}{r}$, $\cos\alpha = \frac{x}{r}$ oraz $\operatorname{tg}\alpha = \frac{y}{x}$ (dla $x \neq 0$). Na okręgu jednostkowym ($r = 1$) współrzędne punktu to wprost $(\cos\alpha, \sin\alpha)$.
-- **Znaki w ćwiartkach i brak wyjątków dla jedynki:** znaki wszystkich funkcji wynikają wprost ze znaków współrzędnych $x$ i $y$ w danej ćwiartce, a tożsamość $\sin^2\alpha + \cos^2\alpha = 1$ oraz ograniczenia $-1 \le \sin\alpha \le 1$ i $-1 \le \cos\alpha \le 1$ obowiązują dla każdego kąta rzeczywistego.
+- **Znaki w ćwiartkach i jedynka trygonometryczna:** znaki wszystkich funkcji wynikają ze znaków $x$ i $y$ w danej ćwiartce. Tożsamość $\sin^2\alpha + \cos^2\alpha = 1$ oraz ograniczenia $-1 \le \sin\alpha \le 1$ i $-1 \le \cos\alpha \le 1$ działają dla każdego kąta rzeczywistego.
 - **Niezmienniczość przy pełnym obrocie:** dodanie lub odjęcie dowolnej całkowitej wielokrotności kąta pełnego ($2k\pi$ lub $k \cdot 360^\circ$, gdzie $k \in \mathbb{Z}$) nie zmienia położenia ramienia końcowego, a więc nie zmienia wartości żadnej funkcji trygonometrycznej.

@@ -13,15 +13,36 @@ keywords: [bryły obrotowe, walec, stożek, kula, przekrój osiowy, tworząca st
 
 ## Nożyczki zamiast wkuwania wzorów na pamięć
 
-Weź w myślach dwie zupełnie zwyczajne rzeczy: metalową puszkę z papierową etykietą (to **walec**) oraz urodzinową czapeczkę z kartonu (to **stożek**). Teraz weź nożyczki, przetnij etykietę puszki pionowo wzdłuż jednej linii, a czapeczkę przetnij prosto od brzegu do czubka, i rozłóż oba kawałki papieru płasko na stole.
+Puszki napojów, rury, zbiorniki, leje, kopuły, piłki i planety mają wspólną cechę geometryczną: są **bryłami obrotowymi**. **Bryła obrotowa** powstaje przez pełny obrót płaskiej figury wokół prostej zwanej **osią obrotu** – w przeciwieństwie do wielościanów (graniastosłupów i ostrosłupów) ma zakrzywioną powierzchnię.
+
+W tej lekcji poznasz trzy najważniejsze bryły obrotowe: **walec**, **stożek** i **kulę**. Zamiast wkuwać wzory na pamięć, wyprowadzisz je przez rozcięcie powierzchni na płaską kartkę i nauczysz się bezbłędnie łączyć ich przekroje z trygonometrią na maturze.
+
+```recap
+title: Zanim zaczniesz – trzy umiejętności potrzebne przy bryłach obrotowych
+prompt: Wzory na walec, stożek i kulę opierają się na własnościach okręgu i wycinka koła, trygonometrii kąta ostrego oraz analogii z wielościanami. Otwórz wybraną kartę, aby odświeżyć podstawy.
+tabs:
+  - label: Okrąg, łuk i wycinek koła
+    text: 'Okrąg o promieniu $r$ ma długość $2\pi r$, a koło ma pole $\pi r^2$. Wycinek koła stanowi taką samą część pola koła, jaką jego łuk stanowi w całym obwodzie.'
+    link: /lekcja/pp2027-lo-1-matematyka-podstawowy/t-iv-4
+  - label: Sinus, cosinus i tangens kąta ostrego
+    text: 'W trójkątach prostokątnych wyciętych z przekroju osiowego walca lub stożka funkcje trygonometryczne pozwalają wyznaczyć promień, wysokość i tworzącą.'
+    link: /lekcja/pp2027-lo-1-matematyka-podstawowy/t-iv-2
+  - label: Graniastosłupy i ostrosłupy
+    text: 'Tak jak objętość ostrosłupa to $\frac{1}{3}$ objętości graniastosłupa o tej samej podstawie i wysokości, tak objętość stożka to $\frac{1}{3}$ objętości walca.'
+    link: /lekcja/pp2027-lo-4-matematyka-podstawowy/pola-i-objetosci-graniastoslupow-i-ostroslupow
+```
+
+Weź w myślach metalową puszkę z papierową etykietą (**walec**) oraz urodzinową czapeczkę z kartonu (**stożek**). Przetnij etykietę pionowo wzdłuż jednej linii, a czapeczkę prosto od brzegu do czubka, i rozłóż oba kawałki płasko na stole.
 
 Co zobaczysz?
 - Etykieta z puszki rozprostuje się w idealny **prostokąt**.
-- Papierowa czapeczka rozłoży się w **wycinek koła** (kształt przypominający wielki kawałek pizzy albo Pac-Mana).
+- Papierowa czapeczka rozłoży się w **wycinek koła** (kształt przypominający kawałek pizzy).
 
-Ten jeden eksperyment z nożyczkami kryje w sobie całe wyjaśnienie wzorów na pola powierzchni brył obrotowych. Zamiast wkuwać dziwne kombinacje liter $\pi$, $r$, $H$ i $l$, zaraz zobaczysz, dlaczego **każdy** z tych wzorów wynika w dwóch linijkach z płaskiej geometrii.
+Ten prosty eksperyment wyjaśnia oba wzory na pola powierzchni bocznej w dwóch linijkach płaskiej geometrii.
 
 ## Walec: prostokąt w obrocie, przekrój osiowy i rozwinięta etykieta
+
+Zacznijmy od sprawdzenia, jak płaskie figury obracane wokół **osi obrotu** tworzą wszystkie trzy bryły obrotowe: prostokąt daje **walec**, trójkąt prostokątny daje **stożek**, a półkole daje **kulę**. Obejrzyj to na żywo:
 
 ```scene
 model: matematyka/bryly-obrotowe
@@ -71,7 +92,30 @@ parts:
     text: 'Koło o promieniu $r$ zakreślone przez bok prostopadły do osi.'
 ```
 
-**Walec** powstaje, gdy obrócisz prostokąt o bokach $r$ i $H$ wokół jednego z jego boków (nazywamy go **osią obrotu**). Bok równoległy do osi zatacza powierzchnię boczną, a boki prostopadłe do osi zakreślają dwie przystające, okrągłe podstawy o promieniu $r$.
+**Walec** powstaje przez obrót prostokąta o bokach $r$ i $H$ wokół boku $H$ (**osi obrotu**). Bok równoległy do osi zatacza powierzchnię boczną, a boki prostopadłe do osi zakreślają dwie przystające, okrągłe podstawy o promieniu $r$.
+
+Gdy przetniesz walec płaszczyzną przechodzącą dokładnie przez jego oś obrotu, otrzymasz **przekrój osiowy walca** – prostokąt o wysokości $H$ i szerokości równej **średnicy podstawy**, czyli **$2r$** (nie $r$!).
+
+```text
+   Walec 3D:                  Przekrój osiowy:            Rozwinięcie powierzchni bocznej:
+
+       .-----.                  +---- 2r ----+              +------------ 2πr ------------+
+     .'       '.                |         . '|              |                             |
+     |    o--r-|                |     d .`   |              |                             |
+     |    |    | H              |    .`      | H            |                             | H
+     |    |    |                | .`  α      |              |                             |
+     '.   |   .'                +------------+              +-----------------------------+
+       '-----'                        2r
+                              (UWAGA: 2r, nie r!)           Pole boczne: Pb = 2πr * H
+```
+
+Dlaczego szerokość rozłożonej etykiety wynosi dokładnie $2\pi r$? Bo przed rozcięciem dokładnie owijała okrąg podstawy o obwodzie $2\pi r$. Stąd wynikają trzy główne wzory dla walca:
+
+- **pole powierzchni bocznej:** $P_b = 2\pi r H$,
+- **pole powierzchni całkowitej** (dwa koła podstaw i prostokątna etykieta): $P_c = 2\pi r^2 + 2\pi r H = 2\pi r(r + H)$,
+- **objętość** (pole podstawy razy wysokość): $V = \pi r^2 H$.
+
+Sprawdź przekrój osiowy i rozwinięcie etykiety na interaktywnym modelu walca:
 
 ```scene
 model: matematyka/przekroj-osiowy-i-rozwiniecie
@@ -129,26 +173,6 @@ parts:
     text: 'Liczony z wymiarów walca; wyniki z $\pi$ i w przybliżeniu.'
 ```
 
-Kiedy przetniesz walec płaszczyzną przechodzącą dokładnie przez jego oś obrotu, otrzymasz **przekrój osiowy walca**. Jest nim prostokąt o wysokości $H$ i szerokości równej **średnicy podstawy**, czyli **$2r$**!
-
-```text
-   Walec 3D:                  Przekrój osiowy:            Rozwinięcie powierzchni bocznej:
-
-       .-----.                  +---- 2r ----+              +------------ 2πr ------------+
-     .'       '.                |         . '|              |                             |
-     |    o--r-|                |     d .`   |              |                             |
-     |    |    | H              |    .`      | H            |                             | H
-     |    |    |                | .`  α      |              |                             |
-     '.   |   .'                +------------+              +-----------------------------+
-       '-----'                        2r
-                              (UWAGA: 2r, nie r!)           Pole boczne: Pb = 2πr * H
-```
-
-Dlaczego szerokość rozłożonej etykiety wynosi dokładnie $2\pi r$? Bo zanim ją rozcięto nożyczkami, dokładnie otaczała okrąg podstawy o obwodzie $2\pi r$! Dlatego:
-- pole powierzchni bocznej: $P_b = 2\pi r H$,
-- pole powierzchni całkowitej (dwa koła podstaw plus etykieta): $P_c = 2\pi r^2 + 2\pi r H$, co po wyłączeniu wspólnego czynnika zapisujemy jako $P_c = 2\pi r(r + H)$,
-- objętość (jak w każdym „równym” słupie – pole podstawy razy wysokość): $V = \pi r^2 H$.
-
 ```callout
 kind: uwaga
 title: Pułapka numer jeden w walcu – szerokość przekroju osiowego to 2r!
@@ -157,11 +181,18 @@ text: 'Jeśli w zadaniu przeczytasz, że *„przekrój osiowy walca jest kwadrat
 
 ## Stożek: trójkąt w obrocie i genialne wyprowadzenie wzoru Pb = πrl
 
-**Stożek** powstaje przez obrót trójkąta prostokątnego o przyprostokątnych $r$, $H$ i przeciwprostokątnej $l$ wokół przyprostokątnej $H$ (osi obrotu). Przeciwprostokątna $l$ nazywa się **tworzącą stożka**, bo obracając się w przestrzeni, dosłownie *tworzy* całą jego powierzchnię boczną. Z twierdzenia Pitagorasa zawsze obowiązuje związek:
+**Stożek** powstaje przez obrót trójkąta prostokątnego o przyprostokątnych $r$, $H$ i przeciwprostokątnej $l$ wokół przyprostokątnej $H$ (osi obrotu). Przeciwprostokątna $l$ nazywa się **tworzącą stożka** – łączy wierzchołek stożka z punktem na okręgu podstawy i w obrocie tworzy całą powierzchnię boczną (zawsze jest dłuższa od wysokości $H$!). Z twierdzenia Pitagorasa obowiązuje związek:
 
 $$
 r^2 + H^2 = l^2
 $$
+
+**Przekrój osiowy stożka** to **trójkąt równoramienny** o podstawie $2r$, ramionach długości $l$ i wysokości $H$. Zwróć uwagę na **dwa różne kąty** w tym przekroju:
+
+- **kąt nachylenia tworzącej do płaszczyzny podstawy** ($\beta$) – leży przy podstawie trójkąta równoramiennego,
+- **kąt rozwarcia stożka** ($2\alpha$) – to **cały** kąt przy wierzchołku przekroju osiowego; w połówce przekroju (trójkącie prostokątnym $(r, H, l)$) występuje tylko jego połowa $\alpha$, przy czym $\alpha + \beta = 90^\circ$.
+
+Obejrzyj oba kąty i rozwinięcie stożka na interaktywnym modelu:
 
 ```scene
 model: matematyka/przekroj-osiowy-i-rozwiniecie
@@ -222,10 +253,6 @@ parts:
     text: 'Liczony z wysokości i kąta rozwarcia.'
 ```
 
-**Przekrój osiowy stożka** to **trójkąt równoramienny** o podstawie $2r$, ramionach długości $l$ i wysokości $H$. Zwróć szczególną uwagę na **dwa różne kąty** w tym przekroju:
-- **kąt nachylenia tworzącej do płaszczyzny podstawy** ($\beta$) – leży przy podstawie trójkąta równoramiennego,
-- **kąt rozwarcia stożka** ($2\alpha$) – to **cały** kąt przy wierzchołku przekroju osiowego! Kiedy wyciągasz jedną połówkę (trójkąt prostokątny o bokach $r$, $H$, $l$), przy wierzchołku dostajesz **połowę kąta rozwarcia**, czyli $\alpha$, przy czym zawsze $\alpha + \beta = 90^\circ$.
-
 ```text
    Przekrój osiowy stożka:           Rozwinięcie powierzchni bocznej (wycinek koła):
 
@@ -279,7 +306,7 @@ parts:
 result: 'Pole powierzchni bocznej stożka wynosi $P_b = \pi r l$, a kąt środkowy rozwiniętego wycinka to $\gamma = \frac{r}{l} \cdot 360^\circ$ – zero zgadywania i zero wkuwania na ślepo!'
 ```
 
-Zauważ, jak pięknie to się zgadza z geometrią: w trójkącie prostokątnym przyprostokątna $r$ jest zawsze krótsza od przeciwprostokątnej $l$ ($r < l$), więc ułamek $\frac{r}{l}$ jest zawsze mniejszy od $1$, czyli kąt $\gamma$ jest zawsze mniejszy niż $360^\circ$! A gdy stożek ma $l = 2r$ (jego przekrój osiowy jest trójkątem równobocznym!), rozłożona powierzchnia boczna ma $\gamma = 180^\circ$ – jest dokładnym półkolem!
+Zauważ, jak spójnie to działa: w trójkącie prostokątnym przyprostokątna $r$ jest zawsze krótsza od przeciwprostokątnej $l$ ($r < l$), więc ułamek $\frac{r}{l}$ jest mniejszy od $1$, a kąt $\gamma$ mniejszy od $360^\circ$. Gdy $l = 2r$ (przekrój osiowy jest trójkątem równobocznym), rozłożona powierzchnia boczna ma $\gamma = 180^\circ$ – jest dokładnym półkolem!
 
 Objętość stożka wynosi dokładnie tyle, ile dla ostrosłupa o tej samej podstawie kołowej $\pi r^2$ i wysokości $H$ (możesz wyobrazić sobie stożek jako ostrosłup o podstawie z miliona mikroskopijnych boków):
 
@@ -375,7 +402,7 @@ parts:
 kind: ciekawostka
 title: Dlaczego Archimedes kazał wyryć na swoim nagrobku kulę wpisaną w walec?
 text: |
-  Ponad $2200$ lat temu grecki matematyk Archimedes wpisał kulę o promieniu $R$ ściśle w walec o promieniu $r = R$ i wysokości $H = 2R$.
+  Ponad $2200$ lat temu starożytny grecki matematyk i wynalazca Archimedes (III wiek p.n.e.) wpisał kulę o promieniu $R$ ściśle w walec o promieniu $r = R$ i wysokości $H = 2R$.
 
   Porównajmy ich **objętości** (dla kuli $V_{\text{kuli}} = \frac{4}{3}\pi R^3$):
 

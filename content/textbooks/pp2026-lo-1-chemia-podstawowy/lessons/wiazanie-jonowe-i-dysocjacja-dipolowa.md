@@ -17,18 +17,34 @@ Nałóż na metalową łyżeczkę szczyptę soli kuchennej ($\text{NaCl}$) i spr
 
 A teraz wsyp tę samą szczyptę soli do szklanki chłodnej wody o temperaturze $20\ ^\circ\text{C}$ i zamieszaj. W ciągu kilku sekund twarde kryształy znikają bez śladu, a roztwór natychmiast zaczyna przewodzić prąd elektryczny!
 
-Jak to możliwe, że zimna woda bez trudu rozbija strukturę, której nie potrafi stopić płomień? Odpowiedź kryje się na poziomie niewidocznych gołym okiem jonów oraz polarnych cząsteczek wody, które znasz już z poprzedniego rozdziału.
+Jak to możliwe, że zimna woda bez trudu rozbija strukturę, której nie potrafi stopić płomień? Wyjaśnienie tego zjawiska pokazuje, dlaczego roztwory soli przewodzą prąd w organizmach żywych, ogniwach i instalacjach przemysłowych. Ta wiedza stanowi fundament kolejnych tematów o reakcjach strąceniowych, obliczeniach roztworów oraz elektrochemii.
+
+```recap
+title: 'Zanim zaczniesz – przypomnij sobie podstawy'
+prompt: 'Ta lekcja łączy budowę kryształów jonowych z polarną budową cząsteczki wody. Otwórz wybraną kartę, jeśli chcesz odświeżyć wcześniejsze zagadnienia.'
+tabs:
+  - label: 'Elektroujemność i woda jako dipol'
+    text: 'Elektroujemność określa siłę przyciągania elektronów przez atom. Woda ($\text{H}_2\text{O}$) ma kątowy kształt i spolaryzowane wiązania, dlatego jest dipolem z biegunem $\delta^-$ przy tlenie i $\delta^+$ przy wodorach.'
+    link: /lekcja/pp2026-lo-1-chemia-podstawowy/elektroujemnosc-polaryzacja-i-dipol
+    linkLabel: 'Wróć do lekcji o dipolu wody'
+  - label: 'Wiązanie kowalencyjne i oktet'
+    text: 'Atomy niemetali uzyskują trwały dublet lub oktet przez uwspólnianie par elektronowych w wiązaniu kowalencyjnym.'
+    link: /lekcja/pp2026-lo-1-chemia-podstawowy/wiazanie-kowalencyjne-i-wzory-elektronowe
+    linkLabel: 'Wróć do lekcji o wiązaniu kowalencyjnym'
+```
 
 ## Wiązanie jonowe – elektrostatyka we wszystkich kierunkach
 
-W poprzednim rozdziale poznaliśmy wiązanie kowalencyjne, w którym atomy niemetali uwspólniają pary elektronowe. Sytuacja zmienia się diametralnie, gdy spotykają się atom o **małej elektroujemności** (najczęściej metal, np. sód $\text{Na}$ albo wapń $\text{Ca}$) oraz atom o **dużej elektroujemności** (niemetal, np. chlor $\text{Cl}$ albo tlen $\text{O}$).
+W poprzednim rozdziale poznaliśmy wiązanie kowalencyjne, w którym atomy niemetali uwspólniają pary elektronowe. Sytuacja zmienia się diametralnie, gdy spotykają się atom o **małej elektroujemności** (czyli słabo przyciągający elektrony, zwykle metal, np. sód $\text{Na}$ lub wapń $\text{Ca}$) oraz atom o **dużej elektroujemności** (silnie przyciągający elektrony niemetal, np. chlor $\text{Cl}$ lub tlen $\text{O}$).
 
-Zamiast dzielić się elektronami, bardziej elektroujemny atom przyciąga elektrony walencyjne tak silnie, że przejmuje je całkowicie. Powstają elektrycznie naładowane drobiny – **jony**:
+Zamiast dzielić się elektronami, bardziej elektroujemny atom przejmuje elektrony walencyjne na własność. Powstają elektrycznie naładowane drobiny – **jony** (a nie elektrycznie obojętne atomy):
 
 - **kation** (jon dodatni) powstaje, gdy atom oddaje elektrony walencyjne – np. atom sodu oddaje jeden elektron i staje się kationem $\text{Na}^+$, a atom wapnia oddaje dwa elektrony, tworząc $\text{Ca}^{2+}$;
 - **anion** (jon ujemny) powstaje, gdy atom przyjmuje elektrony – np. atom chloru przyjmuje jeden elektron i staje się anionem chlorkowym $\text{Cl}^-$.
 
-Jony mogą być też **złożone** (wieloatomowe), na przykład anion siarczanowy(VI) $\text{SO}_4^{2-}$, azotanowy(V) $\text{NO}_3^-$, węglanowy $\text{CO}_3^{2-}$, wodorotlenkowy $\text{OH}^-$ czy kation amonowy $\text{NH}_4^+$. Wewnątrz takiego jonu atomy łączą się wiązaniami kowalencyjnymi, ale cały zespół ma nadmiarowy ładunek elektryczny i zachowuje się jak jeden jon.
+Między ładunkami przeciwnymi (dodatnim i ujemnym) działa **oddziaływanie elektrostatyczne**, czyli silne wzajemne przyciąganie elektryczne (podczas gdy ładunki tego samego znaku się odpychają). To właśnie ono spaja kationy i aniony w ciało stałe.
+
+Jony mogą być też **złożone** (wieloatomowe), na przykład anion siarczanowy(VI) $\text{SO}_4^{2-}$, azotanowy(V) $\text{NO}_3^-$, węglanowy $\text{CO}_3^{2-}$, wodorotlenkowy $\text{OH}^-$ czy kation amonowy $\text{NH}_4^+$. Wewnątrz takiego jonu atomy łączą się wiązaniami kowalencyjnymi, ale cały zespół ma nadmiarowy ładunek elektryczny i w roztworze zachowuje się jak jeden niepodzielny jon.
 
 ```callout
 kind: definicja
@@ -61,7 +77,19 @@ Taka budowa wyjaśnia wszystkie charakterystyczne cechy związków jonowych:
 
 ## Jak dipol wody rozbiera kryształ – model dysocjacji
 
-Teraz możemy rozwiązać zagadkę ze wstępu. Z poprzedniego rozdziału wiesz, że cząsteczka wody ($\text{H}_2\text{O}$) ma budowę kątową ($104{,}5^\circ$), a atom tlenu jest znacznie bardziej elektroujemny od atomów wodoru. Dzięki temu cząsteczka wody jest **dipolem elektrycznym**: po stronie atomu tlenu gromadzi się cząstkowy ładunek ujemny ($\delta^-$), a po stronie atomów wodoru cząstkowy ładunek dodatni ($\delta^+$).
+Teraz możemy rozwiązać zagadkę ze wstępu. Cząsteczka wody ($\text{H}_2\text{O}$) ma budowę kątową ($104{,}5^\circ$), a atom tlenu silniej przyciąga elektrony niż atomy wodoru. Dzięki temu cząsteczka wody jest **dipolem elektrycznym**: po stronie atomu tlenu gromadzi się cząstkowy ładunek ujemny ($\delta^-$), a po stronie atomów wodoru cząstkowy ładunek dodatni ($\delta^+$).
+
+Gdy kryształ soli wpada do wody, otaczają go miliardy ruchliwych dipoli wody. Zwracają się one przeciwnymi biegunami do jonów na powierzchni kryształu: atomem tlenu ($\delta^-$) ku dodatnim kationom, a atomami wodoru ($\delta^+$) ku ujemnym anionom. Wspólna siła wielu cząsteczek wody wyrywa jony z sieci krystalicznej i otacza każdy z nich ochronną warstwą cząsteczek wody zwaną **otoczką hydratacyjną**.
+
+Taki rozpad związku chemicznego na swobodne jony pod wpływem polarnego rozpuszczalnika nazywamy **dysocjacją elektrolityczną** (tu przebiegającą jako **dysocjacja dipolowa**). Uwaga: woda **nie topi** kryształu ciepłem i **nie rozbija** jonów wieloatomowych (np. $\text{SO}_4^{2-}$) na pojedyncze atomy. Substancję, której roztwór lub stop przewodzi prąd dzięki swobodnym jonom, nazywamy **elektrolitem**.
+
+```callout
+kind: definicja
+title: 'Dysocjacja elektrolityczna i elektrolit'
+text: '**Dysocjacja elektrolityczna** to proces rozpadu związku chemicznego na swobodne jony pod wpływem polarnego rozpuszczalnika (najczęściej wody). Substancję, której roztwór wodny lub stop przewodzi prąd elektryczny dzięki obecności swobodnych jonów, nazywamy **elektrolitem**.'
+```
+
+Zobacz ten proces krok po kroku w modelu interaktywnym:
 
 ```scene
 model: chemia/hydratacja-jonow
@@ -124,7 +152,7 @@ parts:
     text: 'Prosty miernik przewodnictwa: żarówka świeci tylko wtedy, gdy między elektrodami mogą się poruszać nośniki ładunku – swobodne jony.'
 ```
 
-Gdy kryształ związku jonowego wpada do wody, natychmiast otaczają go miliardy ruchliwych dipoli wody. Jedna cząsteczka wody ma niewielkie ładunki cząstkowe i sama nie wyrwałaby jonu z kryształu – ale **wiele dipoli działających wspólnie** wygrywa z przyciąganiem w sieci krystalicznej!
+Poniższy schemat podsumowuje, jak orientują się dipole wody wokół kationu i anionu:
 
 ```text
   Orientacja dipoli wody (H2O) przy powierzchni kryształu i w roztworze:
@@ -178,12 +206,6 @@ steps:
     title: 'Swobodny ruch jonów w roztworze'
     text: 'Otoczka hydratacyjna działa jak ochronny bufor: izoluje jony od siebie i utrudnia ich ponowne zlepienie w kryształ. Swobodne, uwodnione kationy i aniony rozpraszają się w całej objętości roztworu, który odtąd przewodzi prąd elektryczny.'
 done: 'Rozpuszczenie kryształu to efekt współpracy miliardów dipoli wody – dlatego zachodzi już w temperaturze pokojowej!'
-```
-
-```callout
-kind: definicja
-title: 'Dysocjacja elektrolityczna i elektrolit'
-text: '**Dysocjacja elektrolityczna** to proces rozpadu związku chemicznego na swobodne jony pod wpływem polarnego rozpuszczalnika (najczęściej wody). Substancję, której roztwór wodny lub stop przewodzi prąd elektryczny dzięki obecności swobodnych jonów, nazywamy **elektrolitem**.'
 ```
 
 ```callout

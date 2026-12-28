@@ -18,6 +18,7 @@ import { createPortal } from "react-dom";
 import { Link } from "react-router";
 import type { GlossaryEntry } from "@podrecznik/shared";
 import { useGlossary } from "../lib/api";
+import { parseLessonHref, useLessonPeek } from "./LessonPeekContext";
 import "./glossary.css";
 
 interface CompiledGlossary {
@@ -29,6 +30,7 @@ interface GlossaryContextValue {
   compiled: CompiledGlossary | null;
   currentHref?: string;
   accentColor?: string;
+  onSameLessonAnchor?: (hash: string) => void;
 }
 
 const GlossaryContext = createContext<GlossaryContextValue>({ compiled: null });
@@ -72,7 +74,8 @@ function compileGlossary(entries: GlossaryEntry[], subjectId?: string): Compiled
 }
 
 function TermTooltip({ entry, children }: { entry: GlossaryEntry; children: ReactNode }) {
-  const { currentHref, accentColor } = useContext(GlossaryContext);
+  const { currentHref, accentColor, onSameLessonAnchor } = useContext(GlossaryContext);
+  const peek = useLessonPeek();
   const [open, setOpen] = useState(false);
   const [coords, setCoords] = useState<{ top: number; left: number; below: boolean; maxH: number } | null>(null);
   const triggerRef = useRef<HTMLSpanElement>(null);
@@ -81,6 +84,7 @@ function TermTooltip({ entry, children }: { entry: GlossaryEntry; children: Reac
   const closeTimer = useRef<number | null>(null);
   const pointerDownRef = useRef(false);
   const pinnedRef = useRef(false);
+  const openedAtRef = useRef(0);
   const popoverId = useId();
 
   const clearTimers = () => {
@@ -152,28 +156,38 @@ function TermTooltip({ entry, children }: { entry: GlossaryEntry; children: Reac
 
   useEffect(() => {
     if (!open) return;
+    openedAtRef.current = Date.now();
     place();
     // Po wyrenderowaniu dokładnej wysokości dymku poprawiamy pozycję nad słowem
     const raf = window.requestAnimationFrame(place);
-    const onScroll = () => closeNow();
+    const onScroll = (e: Event) => {
+      // Przewijanie treści wewnątrz samego dymku (lub mikroprzewinięcie przy otwarciu) nie powinno go zamykać.
+      if (popoverRef.current?.contains(e.target as Node)) return;
+      if (Date.now() - openedAtRef.current < 180) return;
+      closeNow();
+    };
     const onResize = () => place();
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") closeNow();
+      if (e.key === "Escape") {
+        e.preventDefault();
+        e.stopPropagation();
+        closeNow();
+      }
     };
     const onPointerDown = (e: MouseEvent) => {
       const target = e.target as Node;
       if (triggerRef.current?.contains(target) || popoverRef.current?.contains(target)) return;
       closeNow();
     };
-    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("scroll", onScroll, { passive: true, capture: true });
     window.addEventListener("resize", onResize, { passive: true });
-    window.addEventListener("keydown", onKey);
+    window.addEventListener("keydown", onKey, true);
     document.addEventListener("mousedown", onPointerDown);
     return () => {
       window.cancelAnimationFrame(raf);
-      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("scroll", onScroll, true);
       window.removeEventListener("resize", onResize);
-      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("keydown", onKey, true);
       document.removeEventListener("mousedown", onPointerDown);
     };
   }, [open, place, closeNow]);
@@ -275,13 +289,37 @@ function TermTooltip({ entry, children }: { entry: GlossaryEntry; children: Reac
               <div className="term-footer">
                 {sameLesson ? (
                   targetHash ? (
-                    <a href={`#${targetHash}`} className="term-link" onClick={closeNow}>
+                    <a
+                      href={`#${targetHash}`}
+                      className="term-link"
+                      onClick={(e) => {
+                        if (onSameLessonAnchor && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                          e.preventDefault();
+                          onSameLessonAnchor(targetHash);
+                        }
+                        closeNow();
+                      }}
+                    >
                       <span>Przejdź do pełnego wyjaśnienia w tej lekcji</span>
                       <span aria-hidden="true">↓</span>
                     </a>
                   ) : (
                     <p className="term-here">Właśnie czytasz lekcję, która tłumaczy to pojęcie od podstaw.</p>
                   )
+                ) : peek && parseLessonHref(href) ? (
+                  <a
+                    href={href}
+                    className="term-link"
+                    onClick={(e) => {
+                      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                      e.preventDefault();
+                      closeNow();
+                      peek.open(href, triggerRef.current!);
+                    }}
+                  >
+                    <span>Otwórz lekcję obok: {entry.lessonTitle ?? "lekcja wprowadzająca"}</span>
+                    <span aria-hidden="true">→</span>
+                  </a>
                 ) : (
                   <Link to={href} className="term-link" onClick={closeNow}>
                     <span>Zobacz od podstaw: {entry.lessonTitle ?? "lekcja wprowadzająca"}</span>
@@ -291,7 +329,7 @@ function TermTooltip({ entry, children }: { entry: GlossaryEntry; children: Reac
               </div>
             )}
           </div>,
-          document.body,
+          triggerRef.current?.closest(".peek-page") ?? document.body,
         )}
     </>
   );
@@ -344,11 +382,13 @@ export function GlossaryProvider({
   subjectId,
   currentHref,
   accentColor,
+  onSameLessonAnchor,
   children,
 }: {
   subjectId?: string;
   currentHref?: string;
   accentColor?: string;
+  onSameLessonAnchor?: (hash: string) => void;
   children: ReactNode;
 }) {
   const { data } = useGlossary();
@@ -357,8 +397,8 @@ export function GlossaryProvider({
     [data?.entries, subjectId],
   );
   const value = useMemo(
-    () => ({ compiled, currentHref, accentColor }),
-    [compiled, currentHref, accentColor],
+    () => ({ compiled, currentHref, accentColor, onSameLessonAnchor }),
+    [compiled, currentHref, accentColor, onSameLessonAnchor],
   );
   return <GlossaryContext.Provider value={value}>{children}</GlossaryContext.Provider>;
 }

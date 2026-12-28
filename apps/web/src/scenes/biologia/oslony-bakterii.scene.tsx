@@ -1,17 +1,4 @@
-import {
-  plansza,
-  model,
-  szereg,
-  tekst,
-  linia,
-  etykieta,
-  blona,
-  szary,
-  blekit,
-  zloto,
-  prostokat,
-  kolo,
-} from "../kit/Plansza";
+import { plansza, model, szereg, tekst, linia, etykieta, blona, szary, blekit, zloto } from "../kit/Plansza";
 
 function siatka(rzedy: number, szerokosc: number) {
   return szereg(rzedy, (i) => (
@@ -24,19 +11,6 @@ function siatka(rzedy: number, szerokosc: number) {
   ));
 }
 
-function polBlony(y: number) {
-  return (
-    <>
-      {prostokat(0, y - 15, 210, 30, "#25384f", 6)}
-      {szereg(10, (i) => (
-        <>
-          {kolo(15 + i * 20, y - 14, 7, blekit)}
-          {kolo(15 + i * 20, y + 14, 7, blekit)}
-        </>
-      ))}
-    </>
-  );
-}
 export default model(0, 2, (warstwa) => {
   if (warstwa === 2)
     return plansza(
@@ -46,9 +20,9 @@ export default model(0, 2, (warstwa) => {
         {szereg(2, (i) => (
           <g transform={"translate(" + (31 + 248 * i) + " 0)"}>
             {tekst(105, 79, i ? "Gram −" : "Gram +")}
-            {polBlony(244)}
+            {blona(244, 5, 10)}
             {siatka(i ? 1 : 6, 210)}
-            {i === 1 && polBlony(127)}
+            {i === 1 && blona(127, 5, 10)}
             {tekst(105, 301, i ? "2 błony" : "1 błona", blekit)}
           </g>
         ))}

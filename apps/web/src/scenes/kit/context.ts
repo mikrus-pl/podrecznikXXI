@@ -9,6 +9,9 @@ import type { Object3D } from "three";
  * do klikania owija w <Part id="…">. Opisy elementów i kroki przewodnika są w YAML-u lekcji, nie w kodzie.
  */
 
+/** Pozwala wstrzymać ruch bez utraty ustawień widżetu w zasłoniętej lekcji. */
+export const ScenePausedContext = createContext(false);
+
 export type Vec3 = [number, number, number];
 
 /** Element sceny opisany w YAML-u lekcji (`parts`). */

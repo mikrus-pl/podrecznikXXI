@@ -15,7 +15,21 @@ keywords: [stężenie procentowe, masa roztworu, gęstość wody, wydajność re
 
 Z poprzedniej lekcji wiesz już, że do otrzymania $4{,}0\ \text{g}$ czarnego tlenku miedzi(II) ($\text{CuO}$) potrzeba $8{,}0\ \text{g}$ bezwodnego $\text{CuSO}_4$ i $4{,}0\ \text{g}$ $\text{NaOH}$. Wyobraź sobie jednak, że wsypujesz oba suche proszki do jednej zlewki i mieszasz łyżeczką. Czy wytrąci się niebieski osad? Nie! W stanie stałym jony są uwięzione w sieciach krystalicznych – aby doszło do szybkiej reakcji strąceniowej, musimy najpierw **przygotować roztwory wodne** o odpowiednim stężeniu procentowym.
 
-A potem przychodzi chwila prawdy. Przeprowadzamy syntezę, sączymy osad, prażymy go i ważymy gotowy produkt. Pierwszy zespół odczytuje na wadze $3{,}4\ \text{g}$ zamiast wyliczonych $4{,}0\ \text{g}$. Jeszcze większe zdziwienie budzi wynik sąsiedniego zespołu: $4{,}3\ \text{g}$ – więcej, niż pozwala teoria! Czy drugi zespół złamał prawo zachowania masy? Na tej lekcji nauczysz się precyzyjnie przygotowywać roztwory do syntezy oraz oceniać i diagnozować **wydajność reakcji chemicznej**.
+A potem przychodzi chwila prawdy. Przeprowadzamy syntezę, sączymy osad, prażymy go i ważymy gotowy produkt. Pierwszy zespół odczytuje na wadze $3{,}4\ \text{g}$ zamiast wyliczonych $4{,}0\ \text{g}$, a sąsiedni zespół aż $4{,}3\ \text{g}$ – więcej, niż pozwala teoria! Umiejętność przeliczania mas na roztwory i krytycznej oceny **wydajności procesu** jest kluczowa w pracowni, farmacji i przemyśle chemicznym, a w kolejnych lekcjach pozwoli Ci zaplanować i rozliczyć własną syntezę związku jonowego.
+
+```recap
+title: 'Zanim zaczniesz – przypomnij sobie podstawy'
+prompt: 'Ta lekcja łączy proporcje stechiometryczne z przygotowywaniem roztworów o zadanym stężeniu procentowym. Otwórz wybraną kartę, aby odświeżyć wcześniejsze pojęcia.'
+tabs:
+  - label: 'Masa cząsteczkowa i proporcje masowe'
+    text: 'Z uzgodnionego równania reakcji odczytujemy stały stosunek mas reagentów (uwzględniając współczynniki stechiometryczne), a z proporcji obliczamy masę substratu lub produktu.'
+    link: /lekcja/pp2026-lo-1-chemia-podstawowy/masa-atomowa-czasteczkowa-i-stechiometria
+    linkLabel: 'Wróć do lekcji o stechiometrii'
+  - label: 'Podstawy stężenia procentowego'
+    text: 'Stężenie procentowe $c_p$ określa liczbę gramów substancji rozpuszczonej w $100\ \text{g}$ całego roztworu: $c_p = \frac{m_s}{m_r} \cdot 100\%$, gdzie $m_r = m_s + m_{\text{rozp}}$.'
+    link: /lekcja/pp2026-sp-8-chemia/stezenie-procentowe-podstawy
+    linkLabel: 'Wróć do lekcji o stężeniu procentowym'
+```
 
 ## Od masy czystego substratu do roztworu w zlewce
 
@@ -69,13 +83,13 @@ title: 'Przygotowanie 10% roztworu NaOH na stanowisku laboratoryjnym'
 steps:
   - icon: '1️⃣'
     title: 'Odważenie substancji stałej (z dokładnością wagi)'
-    text: 'Na wadze elektronicznej (o dokładności np. $0{,}01\ \text{g}$ lub $0{,}1\ \text{g}$) stawiamy suchą zlewkę lub naczyńko wagowe, naciskamy **TARE** ($0{,}00\ \text{g}$) i ostrożnie odważamy $4{,}0\ \text{g}$ granulowanego $\text{NaOH}$ (w okularach i rękawiczkach!). Słoik z $\text{NaOH}$ zamykamy natychmiast, bo substancja chłonie wilgoć z powietrza.'
+    text: 'Na wadze elektronicznej (o dokładności np. $0{,}01\ \text{g}$ lub $0{,}1\ \text{g}$) stawiamy suchą zlewkę lub naczyńko wagowe, naciskamy **TARE** (zerowanie masy naczynia do $0{,}00\ \text{g}$) i ostrożnie odważamy $4{,}0\ \text{g}$ granulowanego $\text{NaOH}$ (w okularach i rękawiczkach!). Słoik z $\text{NaOH}$ zamykamy natychmiast, bo substancja chłonie wilgoć z powietrza.'
   - icon: '2️⃣'
     title: 'Odmierzenie wody cylindrem miarowym'
-    text: 'Dobieramy cylinder o najmniejszej pasującej pojemności (np. $50\ \text{cm}^3$ z podziałką co $1\ \text{cm}^3$, bo daje mniejszy błąd niż duży cylinder $500\ \text{cm}^3$). Odmierzamy $36\ \text{cm}^3$ wody, odczytując poziom **dolnego menisku na wysokości oczu**.'
+    text: 'Dobieramy cylinder o najmniejszej pasującej pojemności (np. $50\ \text{cm}^3$ z podziałką co $1\ \text{cm}^3$, bo daje mniejszy błąd niż duży cylinder $500\ \text{cm}^3$). Odmierzamy $36\ \text{cm}^3$ wody, odczytując najniższy punkt zakrzywionej powierzchni cieczy (**dolny menisk**) dokładnie na wysokości oczu.'
   - icon: '3️⃣'
     title: 'Rozpuszczenie i wymieszanie'
-    text: 'Przelewamy wodę do zlewki (lub dodajemy $\text{NaOH}$ małymi porcjami do wody) i mieszamy szklaną bagietką aż do całkowitego rozpuszczenia. Roztwór wyraźnie się nagrzewa – rozpuszczanie $\text{NaOH}$ jest procesem egzotermicznym!'
+    text: 'Przelewamy wodę do zlewki (lub dodajemy $\text{NaOH}$ małymi porcjami do wody) i mieszamy szklaną bagietką aż do całkowitego rozpuszczenia. Roztwór wyraźnie się nagrzewa – rozpuszczanie $\text{NaOH}$ jest **procesem egzotermicznym** (wydziela ciepło do otoczenia).'
 done: 'Gotowy roztwór ma masę 40 g i stężenie dokładnie 10%.'
 ```
 
@@ -88,10 +102,27 @@ text: 'Aby uzyskać $10\%$ roztwór zawierający $4{,}0\ \text{g}$ substancji, *
 ```callout
 kind: wskazowka
 title: 'A gdy substratem jest hydrat (np. CuSO₄·5H₂O)?'
-text: 'Jeśli potrzebujesz $80\ \text{g}$ $10\%$ roztworu bezwodnego $\text{CuSO}_4$ (czyli $8{,}0\ \text{g}$ czystego $\text{CuSO}_4$ i $72\ \text{g}$ wody), a w słoiku stoi hydrat $\text{CuSO}_4 \cdot 5\text{H}_2\text{O}$, musisz uwzględnić wodę uwięzioną w jego kryształach! Z proporcji z poprzedniej lekcji $8{,}0\ \text{g}$ $\text{CuSO}_4$ mieści się w $12{,}5\ \text{g}$ hydratu (w tym $4{,}5\ \text{g}$ to już woda!). Dlatego do $12{,}5\ \text{g}$ hydratu dolewamy tylko $80\ \text{g} - 12{,}5\ \text{g} = 67{,}5\ \text{g}$ ($67{,}5\ \text{cm}^3$) wody destylowanej.'
+text: 'Jeśli potrzebujesz $80\ \text{g}$ $10\%$ roztworu bezwodnego $\text{CuSO}_4$ (czyli $8{,}0\ \text{g}$ czystego $\text{CuSO}_4$ i $72\ \text{g}$ wody), a w słoiku stoi **hydrat** (sól zawierająca cząsteczki wody wbudowane w kryształ, np. $\text{CuSO}_4 \cdot 5\text{H}_2\text{O}$), musisz uwzględnić wodę z jego kryształów! Z proporcji $8{,}0\ \text{g}$ $\text{CuSO}_4$ mieści się w $12{,}5\ \text{g}$ hydratu (w tym $4{,}5\ \text{g}$ to już woda!). Dlatego do $12{,}5\ \text{g}$ hydratu dolewamy tylko $80\ \text{g} - 12{,}5\ \text{g} = 67{,}5\ \text{g}$ ($67{,}5\ \text{cm}^3$) wody destylowanej.'
 ```
 
 ## Wydajność procesu chemicznego
+
+Obliczenia stechiometryczne mówią, ile produktu może powstać maksymalnie w idealnych warunkach bez żadnych strat. Tę obliczoną maksymalną wartość nazywamy **masą teoretyczną ($m_{\text{teor}}$)** – wyznaczamy ją zawsze na podstawie masy **substratu ograniczającego**, czyli reagenta, który wyczerpuje się w reakcji jako pierwszy i zatrzymuje dalsze powstawanie produktu.
+
+W prawdziwej pracowni część osadu zostaje na szkle lub rozpuszcza się podczas przemywania, więc na wadze uzyskujemy **masę rzeczywistą ($m_{\text{rzecz}}$)** – zwykle mniejszą niż teoretyczna. Aby liczbowo ocenić skuteczność syntezy, obliczamy **wydajność procesu ($W$)**. Dla czystego, suchego produktu wydajność nigdy nie przekracza $100\%$, ponieważ materia nie może powstać z niczego.
+
+```callout
+kind: definicja
+title: 'Wydajność procesu chemicznego (W)'
+text: |
+  **Wydajność procesu chemicznego** to wyrażony w procentach stosunek masy produktu rzeczywiście otrzymanego w doświadczeniu ($m_{\text{rzecz}}$) do masy teoretycznej ($m_{\text{teor}}$), wynikającej ze stechiometrii równania reakcji:
+
+  $$
+  W = \frac{m_{\text{rzecz}}}{m_{\text{teor}}} \cdot 100\%
+  $$
+```
+
+Prześledź na interaktywnym schemacie, na których etapach syntezy $\text{CuO}$ powstają naturalne straty, a skąd bierze się pozorny wynik powyżej $100\%$:
 
 ```scene
 model: chemia/synteza-i-wydajnosc
@@ -145,19 +176,6 @@ parts:
   - id: wydajnosc
     name: Wydajność
     text: '$W = \frac{m_{\text{rzecz}}}{m_{\text{teor}}} \cdot 100\%$ – liczona dopiero z masy suchego, czystego produktu.'
-```
-
-Obliczenia stechiometryczne mówią nam, ile produktu powstanie w idealnym świecie bez strat. W prawdziwym laboratorium niemal zawsze uzyskujemy trochę mniej produktu. Aby liczbowo ocenić skuteczność syntezy, wprowadzamy pojęcie **wydajności procesu** ($W$).
-
-```callout
-kind: definicja
-title: 'Wydajność procesu chemicznego (W)'
-text: |
-  **Wydajność procesu chemicznego** to wyrażony w procentach stosunek masy produktu rzeczywiście otrzymanego w doświadczeniu ($m_{\text{rzecz}}$) do masy teoretycznej ($m_{\text{teor}}$), wynikającej ze stechiometrii równania reakcji:
-
-  $$
-  W = \frac{m_{\text{rzecz}}}{m_{\text{teor}}} \cdot 100\%
-  $$
 ```
 
 ### Przykład 1: Obliczanie wydajności syntezy tlenku miedzi(II)

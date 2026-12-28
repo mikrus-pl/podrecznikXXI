@@ -13,13 +13,33 @@ keywords: [nazewnictwo IUPAC, lokant, łańcuch główny, podstawnik alkilowy, a
 
 ## Dlaczego „kwas od mrówek” przestał wystarczać?
 
-W XIX wieku chemicy nadawali odkrytym substancjom nazwy jak imiona dla zwierząt domowych – zwykle od tego, skąd je wyizolowali. **Kwas mrówkowy** destylowano z mrówek, **kwas masłowy** ze zjełczałego masła, a **kwas jabłkowy** z niedojrzałych jabłek. Dopóki znano kilkaset związków, ten zwyczaj był barwny i sympatyczny. Ale gdy liczba odkrytych związków węgla przekroczyła milion, stało się jasne, że żaden człowiek nie zapamięta miliona przypadkowych imion.
+Na etykietach kremów, leków i produktów spożywczych obok siebie występują dwa rodzaje nazw: dawne **nazwy zwyczajowe** (np. *glicerol*, *kwas octowy*, *kwas mlekowy*) oraz ścisłe **nazwy systematyczne** (np. *propan-2-ol*). W XIX wieku chemicy nadawali związkom imiona od ich źródła: **kwas mrówkowy** destylowano z mrówek, **kwas masłowy** ze zjełczałego masła, a **kwas jabłkowy** z jabłek.
 
-Wtedy Międzynarodowa Unia Chemii Czystej i Stosowanej (**IUPAC**) opracowała uniwersalny, międzynarodowy język chemii organicznej. Jego genialny pomysł można streścić jednym zdaniem: **nazwa systematyczna jest adresem pocztowym cząsteczki**. Tak jak z adresu „ul. Lipowa 12 m. 4” listonosz trafia prosto pod właściwe drzwi, tak z nazwy IUPAC każdy chemik na świecie – w Polsce, Japonii czy Brazylii – odtworzy bezbłędnie dokładnie ten sam wzór strukturalny!
+Gdy liczba znanych związków węgla przekroczyła milion, zapamiętanie tylu przypadkowych imion stało się niemożliwe. Międzynarodowa Unia Chemii Czystej i Stosowanej (**IUPAC**) stworzyła więc jednolity system, w którym **nazwa systematyczna działa jak adres pocztowy cząsteczki**. W tej lekcji nauczysz się odczytywać i układać takie adresy dla związków do $8$ atomów węgla oraz opanujesz $11$ nazw zwyczajowych z życia codziennego.
+
+```recap
+title: Zanim zaczniesz – odśwież wzory i klasy związków organicznych
+prompt: Jeśli potrzebujesz szybkiego przypomnienia wzorów szkieletowych, grup funkcyjnych lub prostych alkanów, otwórz odpowiednią kartę.
+tabs:
+  - label: Teoria strukturalna i cztery wzory
+    text: 'Każdy atom węgla tworzy $4$ wiązania, tlen $2$, a wodór i halogeny po $1$. Wzór półstrukturalny i szkieletowy pokazują kolejność połączeń w cząsteczce.'
+    link: /lekcja/pp2026-lo-2-chemia-podstawowy/teoria-strukturalna-i-wzory-organiczne
+    linkLabel: Wróć do teorii strukturalnej i wzorów
+  - label: Grupy funkcyjne i klasy związków
+    text: 'O klasie związku decyduje wiązanie wielokrotne ($\text{C}=\text{C}$, $\text{C}\equiv\text{C}$), podstawnik halogenowy albo grupa tlenowa ($-\text{OH}$, $-\text{COOH}$, $-\text{COO}-$).'
+    link: /lekcja/pp2026-lo-2-chemia-podstawowy/grupy-funkcyjne-i-klasy-zwiazkow
+    linkLabel: Wróć do grup funkcyjnych i klas związków
+  - label: Alkany od metanu do butanu
+    text: 'Najprostsze alkany – metan ($\text{CH}_4$), etan ($\text{C}_2\text{H}_6$), propan ($\text{C}_3\text{H}_8$) i butan ($\text{C}_4\text{H}_{10}$) – dają rdzenie pierwszych czterech nazw IUPAC.'
+    link: /lekcja/pp2026-sp-8-chemia/alkany-budowa-i-modele
+    linkLabel: Przypomnij sobie budowę alkanów
+```
 
 ## Rdzeń adresu: 8 nazw, od których zaczyna się wszystko
 
-Podstawą każdej nazwy systematycznej jest **długość głównego łańcucha węglowego**. Musisz znać na wyrywki przedrostki od $1$ do $8$ atomów węgla – oraz nazwy odpowiednich **podstawników alkilowych** (bocznych „gałązek” powstałych przez oderwanie jednego wodoru od alkanu, zakończonych na `-ylo-`):
+Podstawą każdej nazwy systematycznej jest **łańcuch główny** – najdłuższy ciągły sznur atomów węgla w cząsteczce (nie musi być narysowany w linii prostej!). Jego długość wyznacza **rdzeń nazwy**.
+
+Warto znać na wyrywki rdzenie od $1$ do $8$ atomów węgla oraz odpowiadające im **podstawniki alkilowe**. Podstawnik alkilowy to boczna gałązka węglowodorowa (powstała po oderwaniu jednego wodoru od alkanu, zakończona na `-ylo-`) przyłączona do łańcucha głównego – nie jest to osobna cząsteczka.
 
 | Liczba atomów $\text{C}$ | Rdzeń nazwy | Alkan (końcówka `-an`) | Podstawnik alkilowy (gałązka) | Skąd się wzięła nazwa? |
 | :---: | :--- | :--- | :--- | :--- |
@@ -32,9 +52,9 @@ Podstawą każdej nazwy systematycznej jest **długość głównego łańcucha w
 | **$7$** | **hept-** | heptan ($\text{C}_7\text{H}_{16}$) | heptylo- | z gr. *hepta* = siedem |
 | **$8$** | **okt-** | oktan ($\text{C}_8\text{H}_{18}$) | oktylo- | z gr. *okto* = osiem (jak oktagon) |
 
-Zauważ, że pierwsze cztery rdzenie (`met-`, `et-`, `prop-`, `but-`) są pamiątką historyczną z początków chemii, a od piątki w górę zaczynają się już regularne liczebniki greckie!
+Pierwsze cztery rdzenie (`met-`, `et-`, `prop-`, `but-`) to pamiątka historyczna, a od pięciu atomów węgla zaczynają się regularne liczebniki greckie.
 
-Każda pełna nazwa systematyczna składa się jak klocki według jednego, stałego schematu:
+Każda pełna nazwa systematyczna powstaje z czterech części ustawionych w stałej kolejności. Numer wskazujący konkretny atom węgla w łańcuchu głównym nazywamy **lokantem** (to „numer domu” przy danej ulicy):
 
 ```text
   [lokanty + podstawniki alfabetycznie] + [rdzen lancucha] + [wiazanie] + [grupa funkcyjna]
@@ -45,7 +65,27 @@ Każda pełna nazwa systematyczna składa się jak klocki według jednego, stał
 
 ## Jak nazywać węglowodory i halogenki krok po kroku?
 
-Zobacz najpierw na rysunku, co w cząsteczce jest „ulicą” (łańcuch główny), a co „numerem domu” (lokant).
+Zanim obejrzysz interaktywne przykłady, poznaj cztery proste kroki układu IUPAC dla węglowodorów i **pochodnych halogenowych** (związków, w których atom halogenu zastąpił wodór).
+
+```steps
+title: Algorytm IUPAC w 4 krokach (węglowodory i pochodne halogenowe)
+steps:
+  - icon: 1️⃣
+    title: Znajdź najdłuższy ciągły łańcuch węglowy
+    text: 'Przesuwaj wzrok wzdłuż wiązań $\text{C}-\text{C}$ – pamiętaj, że **najdłuższy łańcuch może zakręcać w górę lub w dół!** Jeśli cząsteczka ma wiązanie podwójne ($\text{C}=\text{C}$), potrójne ($\text{C}\equiv\text{C}$) albo grupę $-\text{OH}$ lub $-\text{COOH}$, łańcuch główny **musi** je zawierać.'
+  - icon: 2️⃣
+    title: Ponumeruj łańcuch tak, aby uzyskać najniższe lokanty
+    text: '**Lokant** to numer atomu węgla (1, 2, 3…). Zaczynaj numerację od tego końca, który daje najniższy numer dla najważniejszego elementu według hierarchii: **grupa funkcyjna ($-\text{COOH}$, $-\text{OH}$) > wiązanie wielokrotne ($\text{C}=\text{C}$, $\text{C}\equiv\text{C}$) > podstawniki** (alkilowe i halogenowe).'
+  - icon: 3️⃣
+    title: Nazwij podstawniki i ustaw je ALFABETYCZNIE
+    text: 'Halogeny nazywamy: `fluoro-` ($-\text{F}$), `chloro-` ($-\text{Cl}$), `bromo-` ($-\text{Br}$), `jodo-` ($-\text{I}$), a gałązki węglowe: `metylo-`, `etylo-`, `propylo-`. Gdy identyczny podstawnik powtarza się $2$, $3$ lub $4$ razy, dodaj `di-`, `tri-` albo `tetra-` (pamiętaj: przedrostki `di-`, `tri-` **nie wpływają na kolejność alfabetyczną**!).'
+  - icon: 4️⃣
+    title: Złóż nazwę z poprawną interpunkcją
+    text: 'Między dwiema cyframi stawiaj **przecinek** (`2,3`), a między cyfrą a literą **myślnik** (`2,3-dimetylobutan`). Dla wiązania wielokrotnego podaj numer niższego z dwóch węgli tworzących to wiązanie (np. wiązanie między C2 i C3 to `-2-en`).'
+done: Masz bezbłędną nazwę IUPAC!
+```
+
+Zobacz teraz ten algorytm w działaniu: limonkowa linia zaznacza łańcuch główny, a cyfry pokazują lokanty.
 
 ```scene
 model: chemia/wzory-i-izomery-wegla
@@ -108,24 +148,6 @@ parts:
     text: 'Każda miniatura to inny izomer konstytucyjny – ten sam wzór sumaryczny, inna kolejność połączeń. Kliknij miniaturę, żeby obejrzeć izomer w dużym polu.'
 ```
 
-```steps
-title: Algorytm IUPAC w 4 krokach (węglowodory i pochodne halogenowe)
-steps:
-  - icon: 1️⃣
-    title: Znajdź najdłuższy ciągły łańcuch węglowy
-    text: 'Przesuwaj wzrok wzdłuż wiązań $\text{C}-\text{C}$ – pamiętaj, że **najdłuższy łańcuch może zakręcać w górę lub w dół!** Jeśli cząsteczka ma wiązanie podwójne ($\text{C}=\text{C}$), potrójne ($\text{C}\equiv\text{C}$) albo grupę $-\text{OH}$ lub $-\text{COOH}$, łańcuch główny **musi** je zawierać.'
-  - icon: 2️⃣
-    title: Ponumeruj łańcuch tak, aby uzyskać najniższe lokanty
-    text: '**Lokant** to numer atomu węgla (1, 2, 3…). Zaczynaj numerację od tego końca, który daje najniższy numer dla najważniejszego elementu według hierarchii: **grupa funkcyjna ($-\text{COOH}$, $-\text{OH}$) > wiązanie wielokrotne ($\text{C}=\text{C}$, $\text{C}\equiv\text{C}$) > podstawniki** (alkilowe i halogenowe).'
-  - icon: 3️⃣
-    title: Nazwij podstawniki i ustaw je ALFABETYCZNIE
-    text: 'Halogeny nazywamy: `fluoro-` ($-\text{F}$), `chloro-` ($-\text{Cl}$), `bromo-` ($-\text{Br}$), `jodo-` ($-\text{I}$), a gałązki węglowe: `metylo-`, `etylo-`, `propylo-`. Gdy identyczny podstawnik powtarza się $2$, $3$ lub $4$ razy, dodaj `di-`, `tri-` albo `tetra-` (pamiętaj: przedrostki `di-`, `tri-` **nie wpływają na kolejność alfabetyczną**!).'
-  - icon: 4️⃣
-    title: Złóż nazwę z poprawną interpunkcją
-    text: 'Między dwiema cyframi stawiaj **przecinek** (`2,3`), a między cyfrą a literą **myślnik** (`2,3-dimetylobutan`). Dla wiązania wielokrotnego podaj numer niższego z dwóch węgli tworzących to wiązanie (np. wiązanie między C2 i C3 to `-2-en`).'
-done: Masz bezbłędną nazwę IUPAC!
-```
-
 Prześledźmy trzy przykłady – zwróć uwagę na szczegóły, które najczęściej sprawiają kłopot!
 
 1. **Rozgałęziony alkan (uwaga na „zgięty łańcuch” i kolejność alfabetyczną!):**
@@ -149,16 +171,17 @@ Prześledźmy trzy przykłady – zwróć uwagę na szczegóły, które najczę�
 
 ## Jednofunkcyjne pochodne tlenowe: alkohole, kwasy i estry
 
+**Jednofunkcyjne pochodne tlenowe** to związki zawierające tlen, w których występuje tylko jeden rodzaj grupy funkcyjnej. Ich nazwy również opierają się na rdzeniach z tabeli powyżej.
+
 ### 1. Alkohole – końcówka `-ol`
-Do pełnej nazwy alkanu dodajemy lokant i końcówkę **`-ol`**, a numerację łańcucha prowadzimy tak, aby węgiel z grupą $-\text{OH}$ dostał możliwie **najniższy numer**:
-- $\text{CH}_3-\text{OH}$ $\to$ **metanol** (lokant niepotrzebny – jest tylko $1$ węgiel),
-- $\text{CH}_3-\text{CH}_2-\text{OH}$ $\to$ **etanol** (każdy z $2$ węgli to C1),
+Do pełnej nazwy alkanu dodajemy lokant i końcówkę **`-ol`**. Łańcuch numerujemy od strony bliższej grupie $-\text{OH}$:
+- $\text{CH}_3-\text{OH}$ $\to$ **metanol** (lokant zbędny – jest tylko $1$ węgiel),
+- $\text{CH}_3-\text{CH}_2-\text{OH}$ $\to$ **etanol** (każdy z $2$ węgli może być C1),
 - $\text{CH}_3-\text{CH}_2-\text{CH}_2-\text{OH}$ $\to$ **propan-1-ol**, a $\text{CH}_3-\text{CH}(\text{OH})-\text{CH}_3$ $\to$ **propan-2-ol**,
-- $\text{CH}_3-\text{CH}(\text{CH}_3)-\text{CH}_2-\text{CH}_2-\text{OH}$ $\to$ **3-metylobutan-1-ol** (C1 to węgiel z grupą $-\text{OH}$!).
+- $\text{CH}_3-\text{CH}(\text{CH}_3)-\text{CH}_2-\text{CH}_2-\text{OH}$ $\to$ **3-metylobutan-1-ol** (C1 to węgiel z grupą $-\text{OH}$).
 
 ### 2. Kwasy karboksylowe – `kwas …-owy`
-Zaczynamy od słowa **`kwas`**, a do nazwy węglowodoru dodajemy końcówkę **`-owy`**.
-**Głębokie „dlaczego?” – dlaczego w kwasach nie piszemy lokantu `-1-owy`?** Ponieważ atom węgla w grupie $-\text{COOH}$ zużywa już $3$ ze swoich $4$ wiązań na dwa atomy tlenu ($=\text{O}$ i $-\text{OH}$), więc może przyłączyć się tylko do jednego sąsiedniego węgla. Grupa $-\text{COOH}$ **zawsze musi stać na samym końcu łańcucha** i z urzędu dostaje numer **C1**!
+Zaczynamy od słowa **`kwas`**, a do nazwy węglowodoru dodajemy końcówkę **`-owy`**. Dlaczego w kwasach nie piszemy lokantu `-1-owy`? Węgiel z grupy $-\text{COOH}$ zużywa już $3$ z $4$ wiązań na dwa atomy tlenu ($=\text{O}$ i $-\text{OH}$). Łączy się więc tylko z jednym sąsiednim węglem, stoi zawsze na końcu łańcucha i automatycznie ma numer **C1**.
 
 ```callout
 kind: uwaga
@@ -167,7 +190,7 @@ text: 'To najczęstszy błąd przy nazywaniu kwasów karboksylowych: **atom węg
 ```
 
 ### 3. Estry – dwuczłonowe nazwy `…-ian …-ylu`
-Nazwa estru składa się zawsze z dwóch słów, które mówią, z jakiego **kwasu** i z jakiego **alkoholu** ester powstał:
+Nazwa estru ma zawsze dwa słowa. Pierwsze wskazuje **część kwasową** (fragment pochodzący od kwasu karboksylowego), a drugie **część alkoholową** (fragment pochodzący od alkoholu):
 
 ```text
   Wzór estru:       R - C(=O)   |   O - R'
@@ -176,19 +199,20 @@ Nazwa estru składa się zawsze z dwóch słów, które mówią, z jakiego **kwa
               [nazwa alkanu]-ian|  [rdzen]-ylu
 ```
 
-Jak bezbłędnie nazwać dowolny ester? **Przetnij wzrokiem pojedyncze wiązanie między $\text{C}=\text{O}$ a drugim tlenem $-\text{O}-$**:
-- Fragment zawierający węgiel z podwójnym tlenem ($\text{C}=\text{O}$) pochodzi od **kwasu** – policz wszystkie jego węgle (razem z tym w $\text{C}=\text{O}$!) i dodaj końcówkę **`-ian`**: $1\text{ C} \to$ `metanian`, $2\text{ C} \to$ `etanian`, $3\text{ C} \to$ `propanian`, $4\text{ C} \to$ `butanian`. *(W nazwach zwyczajowych spotkasz też: mrówczan, octan, maślan).*
-- Fragment przyłączony do pojedynczego tlenu ($-\text{O}-\text{R}'$) pochodzi od **alkoholu** – policz jego węgle i zapisz nazwę grupy alkilowej w dopełniaczu z końcówką **`-ylu`**: $1\text{ C} \to$ `metylu`, $2\text{ C} \to$ `etylu`, $3\text{ C} \to$ `propylu`, $4\text{ C} \to$ `butylu`.
+Przetnij wzrokiem pojedyncze wiązanie między $\text{C}=\text{O}$ a drugim tlenem $-\text{O}-$:
+- Fragment z wiązaniem $\text{C}=\text{O}$ pochodzi od **kwasu**. Policz wszystkie jego atomy węgla (razem z tym w $\text{C}=\text{O}$) i dodaj końcówkę **`-ian`**: $1\text{ C} \to$ `metanian`, $2\text{ C} \to$ `etanian`, $3\text{ C} \to$ `propanian`, $4\text{ C} \to$ `butanian`. W nazwach zwyczajowych spotkasz też *mrówczan*, *octan* i *maślan*.
+- Fragment przy pojedynczym tlenie ($-\text{O}-\text{R}'$) pochodzi od **alkoholu**. Policz jego węgle i zapisz nazwę grupy alkilowej w dopełniaczu z końcówką **`-ylu`**: $1\text{ C} \to$ `metylu`, $2\text{ C} \to$ `etylu`, $3\text{ C} \to$ `propylu`, $4\text{ C} \to$ `butylu`.
 
-Sprawdźmy to na przykładach (zwróć szczególną uwagę na ostatni – zapisany „od tyłu”!):
-- $\text{H}-\text{COO}-\text{CH}_2-\text{CH}_3$ $\to$ kwas $1\text{ C}$ (`metanian`) + alkohol $2\text{ C}$ (`etylu`) = **metanian etylu** (zwyczajowo: mrówczan etylu).
-- $\text{CH}_3-\text{COO}-\text{CH}_3$ $\to$ kwas $2\text{ C}$ (`etanian`) + alkohol $1\text{ C}$ (`metylu`) = **etanian metylu** (zwyczajowo: octan metylu).
+Sprawdź ten schemat na przykładach (zwróć uwagę na ostatni, zapisany „od tyłu”):
+
+- $\text{H}-\text{COO}-\text{CH}_2-\text{CH}_3$ $\to$ kwas $1\text{ C}$ (`metanian`) + alkohol $2\text{ C}$ (`etylu`) = **metanian etylu** (mrówczan etylu).
+- $\text{CH}_3-\text{COO}-\text{CH}_3$ $\to$ kwas $2\text{ C}$ (`etanian`) + alkohol $1\text{ C}$ (`metylu`) = **etanian metylu** (octan metylu).
 - $\text{CH}_3-\text{CH}_2-\text{COO}-\text{CH}_2-\text{CH}_3$ $\to$ kwas $3\text{ C}$ (`propanian`) + alkohol $2\text{ C}$ (`etylu`) = **propanian etylu**.
-- **Pułapka odwróconego zapisu:** $\text{CH}_3-\text{O}-\text{C}(=\text{O})-\text{CH}_2-\text{CH}_3$. Nie kieruj się „lewą i prawą stroną”! Sprawdź, gdzie siedzi $\text{C}=\text{O}$: tutaj przy $\text{C}=\text{O}$ mamy $3$ atomy węgla (`propanian`), a przy pojedynczym $-\text{O}-$ mamy $1$ atom węgla (`metylu`) $\to$ to **propanian metylu**!
+- **Pułapka odwróconego zapisu:** $\text{CH}_3-\text{O}-\text{C}(=\text{O})-\text{CH}_2-\text{CH}_3$. Nie patrz na lewą i prawą stronę, lecz szukaj $\text{C}=\text{O}$. Przy $\text{C}=\text{O}$ są $3$ węgle (`propanian`), a przy $-\text{O}-$ stoi $1$ węgiel (`metylu`) – to **propanian metylu**.
 
 ## 11 nazw zwyczajowych, które zna każdy chemik (i każdy kucharz)
 
-Mimo idealnego systemu IUPAC jedenaście historycznych nazw tak głęboko wrosło w medycynę, przemysł, kosmetykę i kuchnię, że używa się ich niemal częściej niż nazw systematycznych. Poznaj je wszystkie razem ze wzorami i historią!
+Mimo systemu IUPAC jedenaście historycznych nazw głęboko wrosło w medycynę, kosmetykę i kuchnię. W tabeli pojawiają się m.in. **kwasy tłuszczowe** (długołańcuchowe kwasy karboksylowe budujące tłuszcze – **nasycone** bez wiązań $\text{C}=\text{C}$ oraz **nienasycone** z wiązaniem $\text{C}=\text{C}$). Poznaj wszystkie jedenaście związków:
 
 | Lp. | Nazwa zwyczajowa | Nazwa systematyczna | Wzór półstrukturalny / sumaryczny | Skąd pochodzi nazwa i gdzie ją spotkasz? |
 | :-: | :--- | :--- | :--- | :--- |
@@ -237,7 +261,7 @@ cards:
   - { front: 'kwas palmitynowy', back: 'Nasycony kwas tłuszczowy o $16$ atomach $\text{C}$: $\text{C}_{15}\text{H}_{31}\text{COOH}$ (kwas heksadekanowy). Występuje w oleju palmowym.' }
   - { front: 'kwas stearynowy', back: 'Nasycony kwas tłuszczowy o $18$ atomach $\text{C}$: $\text{C}_{17}\text{H}_{35}\text{COOH}$ (kwas oktadekanowy). Składnik tłuszczów stałych i świec.' }
   - { front: 'kwas oleinowy', back: 'Nienasycony kwas tłuszczowy o $18$ atomach $\text{C}$ i jednym wiązaniu $\text{C}=\text{C}$: $\text{C}_{17}\text{H}_{33}\text{COOH}$ (kwas oktadek-9-enowy). Główny składnik oliwy z oliwek.' }
-  - { front: 'kwas mlekowy', back: 'Nazwa systematyczna: **kwas 2-hydroksypropanowy**, wzór: $\text{CH}_3-\text{CH}(\text{OH})-\text{COOH}$. Powstaje w fermentacji mlekowej (jogurty, kiszonki).' }
+  - { front: 'kwas mlekowy', back: 'Nazwa systematyczna: **kwas 2-hydroksypropanowy**, wzór: $\text{CH}_3-\text{CH}(\text{OH})-\text{COOH}$. Powstaje w fermentacji mlekowej – gdy bakterie zamieniają cukier w kwas (jogurty, kiszonki).' }
   - { front: 'kwas salicylowy', back: 'Nazwa systematyczna: **kwas 2-hydroksybenzoesowy**, wzór: $\text{C}_6\text{H}_4(\text{OH})\text{COOH}$. Pierścień benzenowy z sąsiadującymi grupami $-\text{COOH}$ i $-\text{OH}$; z kory wierzby (*Salix*).' }
 ```
 

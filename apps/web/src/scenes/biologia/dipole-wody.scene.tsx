@@ -1,4 +1,5 @@
-import { plansza, model, tekst, linia, wezel, szary, blekit, roz, zloto } from "../kit/Plansza";
+import { Material } from "../kit/Material";
+import { plansza, model, tekst, linia, kolo, szary, blekit, roz, zloto } from "../kit/Plansza";
 
 function woda(x: number, wPrawo: boolean, ladunki: boolean) {
   const kierunek = wPrawo ? 1 : -1;
@@ -6,9 +7,20 @@ function woda(x: number, wPrawo: boolean, ladunki: boolean) {
     <g transform={"translate(" + x + " 192)"}>
       {linia(0, 0, kierunek * 91, 0, szary, 9)}
       {linia(0, 0, -23 * kierunek, -88, szary, 9)}
-      {wezel(0, 0, "O", roz, 34)}
-      {wezel(kierunek * 91, 0, "H", blekit)}
-      {wezel(-23 * kierunek, -88, "H", blekit)}
+      <Material rodzaj="kula" barwy={["#c23e70", "#80294f", "#391832"]}>
+        {(tlen) => kolo(0, 0, 34, tlen, roz)}
+      </Material>
+      <Material rodzaj="kula" barwy={["#217897", "#18465f", "#111f34"]}>
+        {(wodor) => (
+          <>
+            {kolo(kierunek * 91, 0, 25, wodor, blekit)}
+            {kolo(-23 * kierunek, -88, 25, wodor, blekit)}
+          </>
+        )}
+      </Material>
+      {tekst(0, 8, "O", undefined, 23, 700)}
+      {tekst(kierunek * 91, 8, "H", undefined, 22, 700)}
+      {tekst(-23 * kierunek, -80, "H", undefined, 22, 700)}
       {ladunki && (
         <>
           {tekst(0, 65, "δ−", roz)}

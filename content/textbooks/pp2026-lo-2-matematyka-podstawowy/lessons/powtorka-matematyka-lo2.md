@@ -13,26 +13,50 @@ keywords: [powtórka, przedziały liczbowe, wartość bezwzględna, prawa logary
 
 ## Cztery filary matematyki klasy II w jednym miejscu
 
-Cały materiał klasy II układa się w cztery ściśle połączone filary, które razem tworzą potężny zestaw narzędzi do opisu liczb, równań i wykresów:
+W zadaniach egzaminacyjnych i w praktycznych problemach z nauki czy ekonomii działy matematyki rzadko występują osobno. Jedno zadanie potrafi połączyć wyznaczenie dziedziny z równaniem wymiernym albo zapisanie nierówności za pomocą przedziałów liczbowych.
 
-1. **Oś liczbowa i wykładniki:** działania na przedziałach, geometryczne czytanie wartości bezwzględnej jako odległości oraz prawa działań na logarytmach.
-2. **Algebra równań:** rozkład wielomianów na czynniki oraz równania wymierne, w których żelazną tarczą jest dziedzina.
-3. **Geometria wykresów:** przesuwanie dowolnego wykresu o wektor $[a, b]$ bez mylenia znaku przy $x$.
-4. **Król modeli – funkcja kwadratowa:** trzy postacie wzoru, wierzchołek i symetria, nierówności z rysunku paraboli oraz optymalizacja.
+Cały materiał klasy II układa się w cztery powiązane filary, które tworzą spójny zestaw narzędzi do pracy z liczbami, równaniami i wykresami:
 
-Zamiast wkuwać luźne wzory, spójrz na całą mapę od strony intuicji i najgroźniejszych pułapek.
+1. **Oś liczbowa i wykładniki:** działania na przedziałach, interpretacja wartości bezwzględnej jako odległości na osi oraz prawa działań na logarytmach.
+2. **Algebra równań:** rozkład wielomianów na czynniki oraz równania wymierne, w których punktem wyjścia jest zawsze dziedzina.
+3. **Geometria wykresów:** przesuwanie dowolnego wykresu o wektor $[a, b]$ z zachowaniem poprawnych znaków.
+4. **Funkcja kwadratowa w praktyce:** trzy postacie wzoru, wierzchołek i symetria, nierówności odczytywane z wykresu oraz zadania optymalizacyjne.
+
+Ta powtórka pozwala połączyć wszystkie cztery filary w jedną czytelną mapę i wyeliminować najczęstsze błędy przed sprawdzianem.
+
+```recap
+title: Szybki powrót do kluczowych lekcji klasy II
+prompt: Jeśli podczas powtórki któryś z czterech filarów wymaga dokładniejszego odświeżenia, otwórz odpowiednią lekcję w panelu bocznym.
+tabs:
+  - label: Przedziały liczbowe
+    text: 'Suma ($A \cup B$), część wspólna ($A \cap B$) i różnica ($A \setminus B$) przedziałów na osi liczbowej oraz zasada sprawdzania punktów granicznych.'
+    link: /lekcja/pp2026-lo-2-matematyka-podstawowy/dzialania-na-przedzialach
+    linkLabel: Otwórz lekcję o działaniach na przedziałach
+  - label: Prawa logarytmów
+    text: 'Logarytm iloczynu, ilorazu i potęgi przy tej samej podstawie – zawsze z pamięcią o dodatniości liczby logarytmowanej.'
+    link: /lekcja/pp2026-lo-2-matematyka-podstawowy/prawa-dzialan-na-logarytmach
+    linkLabel: Otwórz lekcję o prawach działań na logarytmach
+  - label: Równania wymierne
+    text: 'Wyznaczanie dziedziny z mianowników, mnożenie na krzyż i odrzucanie rozwiązań, które nie należą do dziedziny.'
+    link: /lekcja/pp2026-lo-2-matematyka-podstawowy/rownania-wymierne-i-dziedzina
+    linkLabel: Otwórz lekcję o równaniach wymiernych
+  - label: Funkcja kwadratowa
+    text: 'Postać ogólna, kanoniczna i iloczynowa paraboli, wzory na wierzchołek oraz dobór najwygodniejszej postaci do danych z zadania.'
+    link: /lekcja/pp2026-lo-2-matematyka-podstawowy/funkcja-kwadratowa-trzy-postacie-paraboli
+    linkLabel: Otwórz lekcję o trzech postaciach paraboli
+```
 
 ## Mapa wzorów, intuicji i pułapek klasy II
 
-| Dział | Kluczowe wzory i reguły | Na chłopski rozum | Najczęstsza pułapka! |
+| Dział | Kluczowe wzory i reguły | Główna idea | Najczęstsza pułapka |
 | :--- | :--- | :--- | :--- |
-| **Przedziały** | $A \cup B$ (suma), $A \cap B$ (część wspólna), $A \setminus B$ (różnica) | Rysuj oba zbiory na jednej osi na dwóch piętrach. | Jeśli koniec zbioru $B$ wpada do $A$, to w różnicy $A \setminus B$ jego nawias się odwraca: koniec domknięty w $B$ znika (staje się otwarty), a otwarty w $B$ zostaje (staje się domknięty)! |
-| **Wartość bezwzględna** | $\lvert x - a \rvert = r$, $\lvert x - a \rvert < r$, $\lvert x - a \rvert \ge r$ | $\lvert x - a \rvert$ to **odległość** punktu $x$ od punktu startowego $a$ na osi. | W zapisie $\lvert x + 3 \rvert$ punktem startowym jest $a = -3$ (bo $x + 3 = x - (-3)$), a nie $+3$! |
-| **Prawa logarytmów** | $\log_a(xy) = \log_a x + \log_a y$, $\log_a\frac{x}{y} = \log_a x - \log_a y$, $\log_a(x^k) = k\log_a x$ (dla $a > 0$, $a \neq 1$, $x, y > 0$) | Logarytm to **wykładnik potęgi** – zamienia mnożenie liczb na dodawanie wykładników. | $\log_a(x + y) \neq \log_a x + \log_a y$! Pilnuj założeń ($x, y > 0$) i nie łącz logarytmów o różnych podstawach! |
-| **Równania wielomianowe** | $W(x) = 0$ w postaci iloczynowej; $x^2 - a = 0$ vs $x^3 - b = 0$ | Iloczyn jest zerem, gdy którykolwiek czynnik jest zerem. | Gubienie $x = 0$ po wyłączeniu $x$ oraz mylenie $x^2 = -4$ (brak) z $x^3 = -8$ ($x = -2$)! |
-| **Równania wymierne** | $\frac{W_1(x)}{V_1(x)} = \frac{W_2(x)}{V_2(x)}$ | Najpierw wyklucz zera z mianowników, potem mnóż na krzyż. | Zapomnienie o sprawdzeniu, czy obliczone $x$ należy do dziedziny (pierwiastek obcy!). |
-| **Przesuwanie wykresu** | $g(x) = f(x - a) + b$, wektor $\vec{u} = [a, b]$ | Poza nawiasem ($+b$) zgodnie ze znakiem (pion); w nawiasie ($x - a$) odwrotnie do znaku (poziom). | Mylenie kierunku przesunięcia poziomego oraz przesuwanie miejsc zerowych przy ruchu w pionie. |
-| **Funkcja kwadratowa** | Ogólna $ax^2 + bx + c$, kanoniczna $a(x - p)^2 + q$, iloczynowa $a(x - x_1)(x - x_2)$ | $p = -\frac{b}{2a}$ oraz $p = \frac{x_1 + x_2}{2}$, $q = f(p)$; nierówności czytaj zawsze ze szkicu paraboli. | Gubi się $a$ przed nawiasem; bierze się $q$ na przedziale $[\alpha; \beta]$, gdy $p \notin [\alpha; \beta]$; myli się $\Delta < 0$ z pustym zbiorem w nierówności! |
+| **Przedziały** | $A \cup B$ (suma), $A \cap B$ (część wspólna), $A \setminus B$ (różnica) | Rysuj oba zbiory na jednej osi na dwóch poziomach. | W różnicy $A \setminus B$ koniec zbioru $B$ leżący w $A$ zmienia nawias: koniec domknięty w $B$ znika (staje się otwarty), a otwarty zostaje (staje się domknięty). |
+| **Wartość bezwzględna** | $\lvert x - a \rvert = r$, $\lvert x - a \rvert < r$, $\lvert x - a \rvert \ge r$ | $\lvert x - a \rvert$ to **odległość** punktu $x$ od punktu startowego $a$ na osi. | W zapisie $\lvert x + 3 \rvert$ punktem startowym jest $a = -3$ (bo $x + 3 = x - (-3)$), a nie $+3$. |
+| **Prawa logarytmów** | $\log_a(xy) = \log_a x + \log_a y$, $\log_a\frac{x}{y} = \log_a x - \log_a y$, $\log_a(x^k) = k\log_a x$ ($a > 0$, $a \neq 1$, $x, y > 0$) | Logarytm to **wykładnik potęgi** – zamienia mnożenie liczb na dodawanie wykładników. | $\log_a(x + y) \neq \log_a x + \log_a y$. Pilnuj założeń ($x, y > 0$) i nie łącz logarytmów o różnych podstawach. |
+| **Równania wielomianowe** | $W(x) = 0$ w postaci iloczynowej; $x^2 - a = 0$ vs $x^3 - b = 0$ | Iloczyn wynosi zero dokładnie wtedy, gdy co najmniej jeden czynnik wynosi zero. | Gubienie $x = 0$ po wyłączeniu $x$ oraz mylenie $x^2 = -4$ (brak rozwiązań) z $x^3 = -8$ ($x = -2$). |
+| **Równania wymierne** | $\frac{W_1(x)}{V_1(x)} = \frac{W_2(x)}{V_2(x)}$ | Najpierw wyklucz liczby zerujące mianowniki (wyznacz dziedzinę), potem mnóż na krzyż. | Brak sprawdzenia, czy obliczone $x$ należy do dziedziny – grozi przyjęciem **pierwiastka obcego** (liczby zerującej mianownik). |
+| **Przesuwanie wykresu** | $g(x) = f(x - a) + b$, **wektor przesunięcia** $\vec{u} = [a, b]$ | Liczba poza nawiasem ($+b$) przesuwa wykres w pionie zgodnie ze znakiem, a w nawiasie ($x - a$) w poziomie – odwrotnie do znaku. | Mylenie kierunku przesunięcia poziomego oraz zakładanie, że ruch w pionie nie zmienia miejsc zerowych. |
+| **Funkcja kwadratowa** | Ogólna $ax^2 + bx + c$, kanoniczna $a(x - p)^2 + q$, iloczynowa $a(x - x_1)(x - x_2)$ | $p = -\frac{b}{2a}$ oraz $p = \frac{x_1 + x_2}{2}$, $q = f(p)$; nierówności odczytuj zawsze ze szkicu paraboli. | Gubienie $a$ przed nawiasem, używanie $q$ mimo że $p$ wypada poza przedziałem oraz mylenie $\Delta < 0$ z brakiem rozwiązań nierówności. |
 
 ```scene
 model: matematyka/wartosc-bezwzgledna-odleglosc
@@ -110,7 +134,7 @@ steps:
     text: 'W nierówności kwadratowej zrób zero po prawej stronie. W wyrażeniu logarytmicznym wciągnij liczby sprzed logarytmów do wykładników potęg.'
   - icon: '3'
     title: Używaj rysunków pomocniczych
-    text: 'Dwie sekundy na szkic osi liczbowej (przy przedziałach i wartości bezwzględnej) albo szkic paraboli (przy nierównościach i ekstremach) eliminują większość błędów znakowych.'
+    text: 'Krótki szkic osi liczbowej (przy przedziałach i wartości bezwzględnej) albo szkic paraboli (przy nierównościach oraz szukaniu wartości największej i najmniejszej) eliminuje większość błędów znakowych.'
   - icon: '4'
     title: Zrób test kontrolny jednej liczby
     text: 'W równaniu podstaw wynik do pierwotnego wzoru. W nierówności sprawdź jedną liczbę ze znalezionego przedziału (np. $x = 0$) i jeden kraniec przedziału.'
@@ -254,9 +278,9 @@ parts:
         op: 'Przyrównujemy każdy z trzech czynników do zera'
         why: 'Mnożenie liczb różnych od zera nigdy nie daje zera – więc któryś czynnik musi być zerem. Pierwszy daje od razu $x = 0$.'
       - eq: 'x^2 = 5'
-        note: 'Stąd $x = -\sqrt{5}$ lub $x = \sqrt{5}$ – kwadrat „zjada” znak, więc pasują obie liczby.'
+        note: 'Stąd $x = -\sqrt{5}$ lub $x = \sqrt{5}$ – zarówno liczba dodatnia, jak i ujemna podniesiona do kwadratu daje wynik dodatni.'
         op: 'Trzeci czynnik: $x^3 + 8 = 0$'
-        why: 'Trzecia potęga zachowuje znak liczby, więc równanie $x^3 = -8$ ma dokładnie jedno rozwiązanie rzeczywiste.'
+        why: 'Trzecia potęga zachowuje znak liczby, więc równanie sześcienne (z $x^3$) postaci $x^3 = -8$ ma dokładnie jedno rozwiązanie rzeczywiste.'
       - eq: 'x^3 = -8'
         note: 'Stąd $x = \sqrt[3]{-8} = -2$, bo $(-2)^3 = -8$.'
     final: 'x \in \{-\sqrt{5},\; -2,\; 0,\; \sqrt{5}\}'
@@ -299,9 +323,9 @@ parts:
         op: 'Liczymy $q = f(2)$'
         why: 'Wierzchołek leży na wykresie, więc $q$ to wartość funkcji w $p$. Uwaga: $-2^2 = -4$, bo potęgę liczymy przed minusem, który przed nią stoi.'
       - eq: 'q = -2^2 + 4 \cdot 2 + 5 = 9'
-        note: 'Szczyt paraboli to $W(2, 9)$: na lewo od niego funkcja rośnie – w $(-\infty; 2]$, a na prawo maleje – w $[2; +\infty)$.'
-        op: 'Wstawiamy $a = -1$, $p = 2$, $q = 9$ i odczytujemy zbiór wartości'
-        why: 'Kwadrat $(x - 2)^2$ nie bywa ujemny, więc $-(x - 2)^2 \le 0$ i $f(x) \le 9$. Wartość $9$ funkcja przyjmuje w wierzchołku, a ramiona schodzą w dół bez końca.'
+        note: 'Wierzchołek paraboli to $W(2, 9)$. **Monotoniczność** (przedziały wzrostu i spadku wartości): na lewo od wierzchołka funkcja rośnie w $(-\infty; 2]$, a na prawo maleje w $[2; +\infty)$.'
+        op: 'Wstawiamy $a = -1$, $p = 2$, $q = 9$ i odczytujemy zbiór wartości ($ZW$)'
+        why: 'Zbiór wartości ($ZW$) to wszystkie wartości $y$ przyjmowane przez funkcję. Kwadrat $(x - 2)^2$ jest nieujemny, więc $-(x - 2)^2 \le 0$ i $f(x) \le 9$. Wartość $9$ funkcja osiąga w wierzchołku, a ramiona schodzą w dół bez ograniczenia.'
     final: 'f(x) = -(x - 2)^2 + 9, \quad ZW = (-\infty;\; 9]'
   - label: 'b) nierówność $f(x) \ge 0$'
     task: '-x^2 + 4x + 5 \ge 0'
@@ -451,7 +475,7 @@ questions:
 ## Podsumowanie
 
 - **Myśl obrazem, nie samymi regułkami:** przedziały i $\lvert x - a \rvert$ rysuj na osi liczbowej, przesunięcia wykresów sprawdzaj na jednym punkcie kontrolnym, a nierówności kwadratowe czytaj zawsze ze szkicu paraboli.
-- **Dziedzina idzie na pierwszy ogień:** w każdym równaniu wymiernym, przy sprawdzaniu wykresu w aplikacji cyfrowej i w zadaniach optymalizacyjnych zawsze zaczynaj od wyznaczenia dozwolonych $x$ i wracaj do nich na końcu.
-- **Logarytmy to język wykładników:** pilnuj wspólnej podstawy, wciągaj współczynniki w potęgi i pamiętaj, że suma logarytmów to logarytm iloczynu (nigdy sumy!).
-- **Parabola w trzech odsłonach:** wybieraj świadomie postać ogólną, kanoniczną albo iloczynową w zależności od danych i nie gub współczynnika $a$.
-- **Wierzchołek na cenzurowanym:** w zadaniach o wartość największą i najmniejszą na przedziale domkniętym oraz w optymalizacji zawsze sprawdzaj, czy $p$ mieści się w dziedzinie zadania!
+- **Dziedzina zawsze na początku:** w każdym równaniu wymiernym oraz w zadaniach optymalizacyjnych zacznij od wyznaczenia dozwolonych wartości $x$ i wróć do nich na końcu rozwiązania.
+- **Logarytmy to język wykładników:** pilnuj wspólnej podstawy, wciągaj współczynniki w potęgi i pamiętaj, że suma logarytmów to logarytm iloczynu, a nie sumy.
+- **Parabola w trzech postaciach:** wybieraj świadomie postać ogólną, kanoniczną albo iloczynową w zależności od danych i nie gub współczynnika $a$.
+- **Zawsze sprawdzaj położenie wierzchołka:** w zadaniach o wartość największą i najmniejszą na przedziale domkniętym oraz w optymalizacji upewnij się, czy $p$ należy do dziedziny zadania.

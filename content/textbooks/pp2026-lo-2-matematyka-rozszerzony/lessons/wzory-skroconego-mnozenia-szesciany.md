@@ -15,7 +15,16 @@ keywords: [wzory skróconego mnożenia, sześcian sumy, sześcian różnicy, ró
 
 Wyobraź sobie drewniany sześcian o krawędzi długości $a = 3\ \text{cm}$. Objętość tej wyjściowej bryły wynosi $3^3\ \text{cm}^3$, czyli dokładnie $27\ \text{cm}^3$. Teraz wydłużasz każdą z trzech krawędzi wychodzących z jednego wierzchołka (długość, szerokość i wysokość) o dokładnie $b = 2\ \text{cm}$. Powstaje nowy, większy sześcian o krawędzi $a + b = 5\ \text{cm}$.
 
-Objętość dużego sześcianu wynosi $5^3\ \text{cm}^3$, czyli $125\ \text{cm}^3$. Tymczasem gdyby zsumować objętości jedynie dwóch oddzielnych sześcianów o krawędziach $3\ \text{cm}$ oraz $2\ \text{cm}$, wynik wyniósłby zaledwie $27 + 8 = 35\ \text{cm}^3$. Różnica między prawdziwą objętością $125\ \text{cm}^3$ a sumą dwóch sześcianów $35\ \text{cm}^3$ to aż $90\ \text{cm}^3$. Skąd bierze się ta brakująca objętość?
+Objętość dużego sześcianu wynosi $5^3\ \text{cm}^3$, czyli $125\ \text{cm}^3$. Tymczasem suma objętości samych dwóch sześcianów o krawędziach $3\ \text{cm}$ i $2\ \text{cm}$ to zaledwie $27 + 8 = 35\ \text{cm}^3$. Brakuje aż $90\ \text{cm}^3$. Skąd bierze się ta brakująca objętość?
+
+Przetnijmy duży sześcian o krawędzi $a + b$ trzema płaszczyznami wzdłuż ścian wyjściowej kostki o krawędzi $a$. Trzy prostopadłe cięcia dzielą bryłę dokładnie na **osiem prostopadłościanów**:
+
+- **1 duży sześcian** o wymiarach $a \times a \times a$ i objętości $a^3$ (w przykładzie $3^3 = 27\ \text{cm}^3$),
+- **3 płaskie płyty** przy ścianach kostki, każda o wymiarach $a \times a \times b$ i objętości $a^2 b$ (razem $3 \cdot 9 \cdot 2 = 54\ \text{cm}^3$),
+- **3 podłużne belki** wzdłuż krawędzi, każda o wymiarach $a \times b \times b$ i objętości $a b^2$ (razem $3 \cdot 3 \cdot 4 = 36\ \text{cm}^3$),
+- **1 mały sześcian** w przeciwległym narożniku o wymiarach $b \times b \times b$ i objętości $b^3$ (w przykładzie $2^3 = 8\ \text{cm}^3$).
+
+Zsumujmy objętości wszystkich ośmiu części: $27 + 54 + 36 + 8$ daje dokładnie $125\ \text{cm}^3$. Brakujące $90\ \text{cm}^3$ to właśnie trzy płyty ($54\ \text{cm}^3$) i trzy belki ($36\ \text{cm}^3$). Dlatego dla liczb dodatnich $(a + b)^3$ nigdy nie równa się $a^3 + b^3$ (w algebrze równość zachodzi tylko dla $a = 0$, $b = 0$ lub $a = -b$). Obróć i rozsuń model 3D, aby obejrzeć wszystkie osiem klocków.
 
 ```scene
 model: matematyka/szescian-sumy-klocki
@@ -72,16 +81,7 @@ parts:
     text: 'Mała kostka $b \times b \times b$ w narożniku.'
 ```
 
-Przetnijmy duży sześcian o krawędzi $a + b$ trzema płaszczyznami poprowadzonymi wzdłuż ścian wyjściowej kostki o krawędzi $a$. W przestrzeni trójwymiarowej trzy prostopadłe cięcia dzielą bryłę na **osiem prostopadłościanów**:
-
-- **1 duży sześcian** o wymiarach $a \times a \times a$ i objętości $a^3$ (w naszym przykładzie $3^3 = 27\ \text{cm}^3$),
-- **3 płaskie płyty** przylegające do trzech ścian dużego sześcianu, każda o wymiarach $a \times a \times b$ i objętości $a^2 b$ (razem $3 \cdot 9 \cdot 2 = 54\ \text{cm}^3$),
-- **3 podłużne belki** wypełniające luki wzdłuż trzech krawędzi, każda o wymiarach $a \times b \times b$ i objętości $a b^2$ (razem $3 \cdot 3 \cdot 4 = 36\ \text{cm}^3$),
-- **1 mały sześcian** w przeciwległym narożniku, o wymiarach $b \times b \times b$ i objętości $b^3$ (w naszym przykładzie $2^3 = 8\ \text{cm}^3$).
-
-Zsumujmy objętości wszystkich ośmiu części: $27 + 54 + 36 + 8$ daje dokładnie $125\ \text{cm}^3$. Brakujące $90\ \text{cm}^3$ to właśnie suma trzech płyt ($54\ \text{cm}^3$) oraz trzech belek ($36\ \text{cm}^3$). Ten przestrzenny podział pokazuje natychmiast, dlaczego dla dowolnych liczb dodatnich $a$ i $b$ wyrażenie $(a + b)^3$ nigdy nie jest równe sumie $a^3 + b^3$ (w algebrze równość $(a + b)^3 = a^3 + b^3$ zachodzi wyłącznie wtedy, gdy $a = 0$, $b = 0$ albo $a = -b$).
-
-Po co jednak matematycy wyodrębnili aż cztery osobne wzory trzeciego stopnia, skoro każde potęgowanie można rozpisać ręcznie? Wzory drugiego stopnia nie wystarczają w dwóch kluczowych sytuacjach: gdy chcemy rozłożyć wyrażenie trzeciego stopnia takie jak $8x^3 + 27$ na czynniki oraz gdy w mianowniku ułamka pojawia się pierwiastek trzeciego stopnia, na przykład $\sqrt[3]{5} - \sqrt[3]{2}$. Wzór na różnicę kwadratów $(a - b)(a + b)$ nie usuwa pierwiastka trzeciego stopnia, natomiast wzory trzeciego stopnia zamykają taki rachunek w kilku linijkach.
+Po co matematycy wyodrębnili aż cztery osobne wzory trzeciego stopnia? Wzory te przyspieszają rozkładanie wielomianów (np. $8x^3 + 27$), upraszczanie wzorów objętościowych w fizyce i geometrii brył oraz obliczanie granic funkcji w dalszej analizie. Pozwalają też usuwać z mianownika pierwiastki trzeciego stopnia, takie jak $\sqrt[3]{5} - \sqrt[3]{2}$, wobec których wzór na różnicę kwadratów jest bezradny.
 
 ```recap
 title: Zanim zaczniesz – przypomnij sobie fundamenty z poziomu podstawowego
@@ -138,7 +138,7 @@ Zwróć uwagę na strukturę obu wzorów: wykładniki przy literze $a$ maleją k
 kind: definicja
 title: Sześcian sumy i sześcian różnicy
 text: |
-  Dla dowolnych liczb rzeczywistych $a$ i $b$ zachodzą tożsamości:
+  Dla dowolnych liczb rzeczywistych $a$ i $b$ zachodzą **tożsamości** (równości prawdziwe dla każdych liczb $a$ i $b$, a nie tylko dla wybranych rozwiązań):
 
   $$
   (a + b)^3 = a^3 + 3a^2 b + 3ab^2 + b^3
@@ -154,7 +154,7 @@ text: |
 ```callout
 kind: uwaga
 title: Najczęstsza pułapka – nawias przy potęgowaniu współczynnika
-text: 'Gdy rozwijasz wyrażenie typu $(2x - 3)^3$, w roli litery $a$ występuje cały jednomian $2x$, a nie sama zmienna $x$. Dlatego zawsze wpisuj wyrażenie $2x$ w nawias: $(2x)^3$ daje $8x^3$ (a nie $2x^3$), natomiast $(2x)^2$ daje $4x^2$ (a nie $2x^2$).'
+text: 'Gdy rozwijasz wyrażenie typu $(2x - 3)^3$, w roli litery $a$ występuje cały **jednomian** $2x$ (pojedynczy iloczyn liczby i zmiennej), a nie sama zmienna $x$. Dlatego zawsze wpisuj $2x$ w nawias: $(2x)^3$ daje $8x^3$ (a nie $2x^3$), natomiast $(2x)^2$ daje $4x^2$ (a nie $2x^2$).'
 ```
 
 Prześledź dokładnie rozwinięcie konkretnego dwumianu ze współczynnikiem przy zmiennej $x$.
@@ -179,6 +179,13 @@ result: 'Szybki test kontrolny dla $x = 2$: lewa strona to $(2 \cdot 2 - 3)^3 = 
 Przypomnij sobie sytuację z wyrażeń drugiego stopnia: różnicę kwadratów $a^2 - b^2$ rozkładamy jako $(a - b)(a + b)$, ale **sumy kwadratów** $a^2 + b^2$ nie da się rozłożyć na czynniki stopnia pierwszego w zbiorze liczb rzeczywistych. Dlaczego? Ponieważ dla każdych niezerowych liczb rzeczywistych $a$ i $b$ suma $a^2 + b^2$ jest ściśle dodatnia i nigdy się nie zeruje.
 
 W trzeciej potędze sytuacja zmienia się fundamentalnie, ponieważ wykładnik $3$ jest liczbą **nieparzystą**. Jeśli wstawisz $a = b$ do różnicy $a^3 - b^3$, otrzymasz $b^3 - b^3 = 0$. Natomiast jeśli wstawisz $a = -b$ do sumy $a^3 + b^3$, otrzymasz $(-b)^3 + b^3$, co daje $-b^3 + b^3$, czyli $0$! Skoro zarówno różnica $a^3 - b^3$, jak i suma $a^3 + b^3$ potrafią przyjąć wartość zero, to **obie** dają się rozłożyć na iloczyn dwumianu i trójmianu kwadratowego.
+
+Sprawdźmy ten mechanizm na konkretnych liczbach $a = 5$ oraz $b = 2$, zanim obejrzymy bryłę 3D i ogólny dowód:
+
+- **Różnica sześcianów:** wyrażenie $5^3 - 2^3$ wynosi $125 - 8$, czyli $117$. Tymczasem iloczyn $(5 - 2)(5^2 + 5 \cdot 2 + 2^2)$ wynosi $3 \cdot (25 + 10 + 4)$, czyli $3 \cdot 39$, co także daje dokładnie $117$.
+- **Suma sześcianów:** wyrażenie $5^3 + 2^3$ wynosi $125 + 8$, czyli $133$. Tymczasem iloczyn $(5 + 2)(5^2 - 5 \cdot 2 + 2^2)$ wynosi $7 \cdot (25 - 10 + 4)$, czyli $7 \cdot 19$, co także daje dokładnie $133$.
+
+Zauważ dwie kluczowe cechy drugiego nawiasu: przed iloczynem $ab$ **nie ma cyfry $2$** (jest sam wyraz $ab$, a nie $2ab$), a znak przed $ab$ jest zawsze przeciwny do znaku w pierwszym nawiasie. Zobacz teraz w modelu 3D, dlaczego z wyjętego narożnika powstaje płyta o podstawie $a^2 + ab + b^2$ (z jednym prostokątem $ab$, nie dwoma!).
 
 ```scene
 model: matematyka/szescian-sumy-klocki
@@ -231,12 +238,7 @@ parts:
     text: 'Wymiary $(a - b) \times b \times b$.'
 ```
 
-Sprawdźmy ten mechanizm na konkretnych liczbach $a = 5$ oraz $b = 2$, zanim zapiszemy ogólny dowód:
-
-- **Różnica sześcianów:** wyrażenie $5^3 - 2^3$ wynosi $125 - 8$, czyli $117$. Tymczasem iloczyn $(5 - 2)(5^2 + 5 \cdot 2 + 2^2)$ wynosi $3 \cdot (25 + 10 + 4)$, czyli $3 \cdot 39$, co także daje dokładnie $117$.
-- **Suma sześcianów:** wyrażenie $5^3 + 2^3$ wynosi $125 + 8$, czyli $133$. Tymczasem iloczyn $(5 + 2)(5^2 - 5 \cdot 2 + 2^2)$ wynosi $7 \cdot (25 - 10 + 4)$, czyli $7 \cdot 19$, co także daje dokładnie $133$.
-
-Zauważ dwie kluczowe cechy drugiego nawiasu: po pierwsze, przed iloczynem $ab$ **nie ma cyfry $2$** (jest sam wyraz $ab$, a nie $2ab$). Po drugie, znak przed $ab$ jest zawsze przeciwny do znaku w pierwszym nawiasie. Sprawdźmy w wyprowadzeniu, dlaczego dokładnie taki zestaw składników powoduje idealne wyzerowanie wszystkich wyrazów mieszanych.
+Sprawdźmy w wyprowadzeniu, dlaczego dokładnie taki zestaw składników powoduje idealne wyzerowanie wszystkich wyrazów mieszanych.
 
 ```derivation
 title: Wyprowadzenie wzorów na różnicę i sumę sześcianów
@@ -297,7 +299,7 @@ text: |
 
 ## Zastosowania: rozkład wyrażeń i usuwanie niewymierności z pierwiastkiem trzeciego stopnia
 
-Wzory na $a^3 - b^3$ oraz $a^3 + b^3$ pozwalają rozwiązać problem, przed którym wzory drugiego stopnia były bezradne: usuwanie pierwiastków trzeciego stopnia z mianownika ułamka. Jeśli w mianowniku widzisz różnicę $\sqrt[3]{5} - \sqrt[3]{2}$, to pomnożenie przez sumę $\sqrt[3]{5} + \sqrt[3]{2}$ nic nie da, ponieważ otrzymasz $\sqrt[3]{25} - \sqrt[3]{4}$ – pierwiastki nadal pozostaną w mianowniku!
+Wzory na $a^3 - b^3$ oraz $a^3 + b^3$ pozwalają na **usuwanie niewymierności z mianownika** (czyli takie przekształcenie ułamka, aby bez zmiany jego wartości pozbyć się pierwiastków z mianownika) także wtedy, gdy stoi w nim pierwiastek trzeciego stopnia. Jeśli w mianowniku widzisz różnicę $\sqrt[3]{5} - \sqrt[3]{2}$, to pomnożenie przez sumę $\sqrt[3]{5} + \sqrt[3]{2}$ nic nie da, ponieważ otrzymasz $\sqrt[3]{25} - \sqrt[3]{4}$ – pierwiastki nadal pozostaną w mianowniku!
 
 Rozwiązanie daje wzór $a^3 - b^3 = (a - b)(a^2 + ab + b^2)$. Traktujemy cały mianownik jako pierwszy nawias $(a - b)$, a następnie mnożymy licznik i mianownik przez brakujący drugi nawias $(a^2 + ab + b^2)$. Wtedy w mianowniku oba pierwiastki podnoszą się do trzeciej potęgi i znikają całkowicie.
 

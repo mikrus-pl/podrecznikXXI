@@ -13,17 +13,36 @@ keywords: [jon prosty, kation, anion, reguła oktetu, dublet elektronowy, konfig
 
 ## Jeden elektron, który zmienia wszystko
 
-Srebrzysty, miękki sód ($\text{Na}$) reaguje z wodą tak gwałtownie, że potrafi wybuchnąć. Żółtozielony chlor ($\text{Cl}_2$) to silnie toksyczny gaz. Kiedy jednak zetkniesz te dwie niebezpieczne substancje, w błysku płomienia powstaje biały kryształ, który codziennie sypiesz do zupy – chlorek sodu ($\text{NaCl}$), czyli sól kuchenna złożona z jonów $\text{Na}^+$ oraz $\text{Cl}^-$.
+Srebrzysty, miękki sód ($\text{Na}$) reaguje z wodą tak gwałtownie, że potrafi wybuchnąć. Żółtozielony chlor ($\text{Cl}_2$) to silnie toksyczny gaz. Kiedy jednak zetkniesz te dwie niebezpieczne substancje, powstaje biały kryształ z domowej solniczki – chlorek sodu ($\text{NaCl}$), złożony z jonów $\text{Na}^+$ i $\text{Cl}^-$.
 
-Jak to możliwe, że **oddanie lub przyjęcie zaledwie jednego elektronu** tak całkowicie odmienia zachowanie pierwiastka? Kluczem jest sekret trwałości gazów szlachetnych – najspokojniejszych lokatorów układu okresowego.
+Jak to możliwe, że **oddanie lub przyjęcie jednego elektronu** całkowicie odmienia właściwości pierwiastka? Zrozumienie tego mechanizmu otwiera drogę do wyjaśnienia, jak powstają sole, dlaczego metale rdzewieją i skąd bierze się prąd w bateriach oraz ogniwach.
+
+```recap
+title: 'Zanim zaczniesz – szybkie przypomnienie'
+prompt: 'Ta lekcja łączy budowę powłok elektronowych z powstawaniem jonów i przekazywaniem elektronów. Otwórz wybraną zakładkę, jeśli chcesz odświeżyć wcześniejsze pojęcia.'
+tabs:
+  - label: 'Powłoki i elektrony walencyjne'
+    text: 'Liczba elektronów na ostatniej powłoce (walencyjnych) zależy od numeru grupy układu okresowego. Gazy szlachetne mają zapełnioną powłokę zewnętrzną.'
+    link: /lekcja/pp2026-lo-1-chemia-podstawowy/sklad-powietrza-i-konfiguracje
+    linkLabel: 'Wróć do lekcji o konfiguracjach elektronowych'
+  - label: 'Wiązanie jonowe i sieć krystaliczna'
+    text: 'Związki jonowe nie tworzą pojedynczych cząsteczek, lecz uporządkowaną sieć dodatnich kationów i ujemnych anionów.'
+    link: /lekcja/pp2026-lo-1-chemia-podstawowy/wiazanie-jonowe-i-dysocjacja-dipolowa
+    linkLabel: 'Wróć do lekcji o wiązaniu jonowym'
+  - label: 'Metale, niemetale i trendy okresowe'
+    text: 'Metale z lewej strony układu łatwo oddają elektrony, a niemetale z prawej górnej części chętnie je przyjmują.'
+    link: /lekcja/pp2026-lo-1-chemia-podstawowy/metale-niemetale-metaloidy-i-trendy
+    linkLabel: 'Wróć do lekcji o trendach w układzie okresowym'
+```
 
 ## Jony proste i droga do konfiguracji gazu szlachetnego
 
-Z rozdziału o powietrzu pamiętasz, że gazy szlachetne (grupa 18: $\text{He, Ne, Ar, Kr, Xe}$) niemal nie biorą udziału w reakcjach chemicznych. Zawdzięczają to całkowicie zapełnionej powłoce walencyjnej: hel ma **2 elektrony** (**dublet elektronowy**), a neon, argon i krypton po **8 elektronów** (**oktet elektronowy**).
+Z rozdziału o powietrzu pamiętasz, że gazy szlachetne (grupa 18: $\text{He, Ne, Ar, Kr, Xe}$) niemal nie reagują. Zawdzięczają to całkowicie zapełnionej powłoce walencyjnej: hel ma **2 elektrony** (**dublet elektronowy**), a pozostałe gazy szlachetne po **8 elektronów** (**oktet elektronowy**).
 
-Atomy pierwiastków z grup 1, 2, 16 i 17 są oddalone od najbliższego gazu szlachetnego o zaledwie jeden lub dwa elektrony. Aby osiągnąć tę wyjątkowo stabilną konfigurację, wybierają najkrótszą energetycznie ścieżkę:
-- **Metale grup 1 i 2** mają 1 lub 2 elektrony walencyjne, więc znacznie łatwiej im je **oddać** niż przyjąć 6 lub 7 brakujących. Po oddaniu elektronów mają więcej protonów niż elektronów – stają się dodatnimi **kationami**.
-- **Niemetale grup 16 i 17** mają 6 lub 7 elektronów walencyjnych, więc brakuje im tylko 2 lub 1 elektronu do pełnego oktetu. Łatwo je **przyjmują** i zyskują przewagę ładunku ujemnego – stają się ujemnymi **anionami**.
+Gdy pojedynczy atom oddaje lub przyjmuje elektrony i zyskuje ładunek elektryczny, powstaje **jon prosty** (jednoatomowy, w odróżnieniu od jonów złożonych z kilku atomów, takich jak $\text{SO}_4^{2-}$). Atomy pierwiastków z grup 1, 2, 16 i 17 są oddalone od najbliższego gazu szlachetnego o jeden lub dwa elektrony, więc wybierają najkrótszą ścieżkę:
+
+- **Metale grup 1 i 2** mają 1 lub 2 elektrony walencyjne, więc łatwiej im je **oddać** niż przyjąć 6 lub 7 brakujących. Po oddaniu ujemnych elektronów mają przewagę dodatnich protonów – stają się dodatnimi **kationami**.
+- **Niemetale grup 16 i 17** mają 6 lub 7 elektronów walencyjnych, więc brakuje im tylko 2 lub 1 elektronu do oktetu. Łatwo je **przyjmują** i zyskują przewagę ujemnych elektronów – stają się ujemnymi **anionami**.
 
 | Grupa | Przykładowe pierwiastki | Elektrony walencyjne atomu | Co robi atom? | Wzory jonów prostych | Zyskana konfiguracja gazu szlachetnego |
 | :---: | :--- | :---: | :--- | :--- | :--- |
@@ -84,13 +103,14 @@ parts:
     text: 'Po przyjęciu elektronów ma komplet 8 elektronów – oktet, jak u najbliższego gazu szlachetnego.'
 ```
 
-Spójrz na powłoki elektronowe dla sodu, magnezu, tlenu i fluoru:
+Spójrz na układ powłok elektronowych dla sodu, magnezu, tlenu i fluoru:
+
 - $\text{Na}$ ($K^2 L^8 M^1$) $\to$ $\text{Na}^+$ ($K^2 L^8$) $+ \text{e}^-$
 - $\text{Mg}$ ($K^2 L^8 M^2$) $\to$ $\text{Mg}^{2+}$ ($K^2 L^8$) $+ 2\text{e}^-$
 - $\text{O}$ ($K^2 L^6$) $+ 2\text{e}^-$ $\to$ $\text{O}^{2-}$ ($K^2 L^8$)
 - $\text{F}$ ($K^2 L^7$) $+ \text{e}^-$ $\to$ $\text{F}^-$ ($K^2 L^8$)
 
-Wszystkie cztery jony ($\text{Na}^+, \text{Mg}^{2+}, \text{O}^{2-}, \text{F}^-$) mają dokładnie po 10 elektronów rozmieszczonych tak samo jak w atomie neonu ($K^2 L^8$)! Nie stają się jednak neonem, ponieważ **liczba protonów w ich jądrach w ogóle się nie zmienia** – to ona decyduje o tożsamości pierwiastka. Zmienia się wyłącznie bilans ładunku elektrycznego.
+Wszystkie cztery jony ($\text{Na}^+, \text{Mg}^{2+}, \text{O}^{2-}, \text{F}^-$) mają po 10 elektronów rozmieszczonych tak jak w atomie neonu ($K^2 L^8$). Nie stają się jednak neonem, bo **liczba protonów w ich jądrach pozostaje bez zmian** – a to ona określa pierwiastek. Zmienia się wyłącznie bilans ładunku elektrycznego.
 
 ```callout
 kind: uwaga
@@ -100,30 +120,35 @@ text: 'Podczas tworzenia jonów i w każdej reakcji chemicznej przemieszczają s
 
 ## Stopień utlenienia – księgowość elektronów
 
-Gdy w reakcjach chemicznych elektrony wędrują między atomami, chemicy potrzebują prostego sposobu zapisywania „stanu konta elektronowego” każdego pierwiastka. Do tego służy **stopień utlenienia**.
+Gdy w reakcjach chemicznych elektrony wędrują między atomami, chemicy potrzebują prostego sposobu zapisywania „stanu konta elektronowego” każdego pierwiastka. Do tego służy **stopień utlenienia** – formalny ładunek przypisany atomowi ze znakiem (`+`, `-` lub `0`), pokazujący, czy atom oddał albo przyjął elektrony.
+
+Nie myl stopnia utlenienia z **wartościowością** ze szkoły podstawowej. Wartościowość to zawsze dodatnia liczba bez znaku (określająca liczbę wiązań), natomiast stopień utlenienia może być dodatni, ujemny lub równy zero – właśnie znak ujawnia kierunek wędrówki elektronów.
 
 ```callout
 kind: definicja
 title: Stopień utlenienia (dla formy elementarnej i jonów prostych)
 text: |
-  **Stopień utlenienia** to liczba określająca formalny ładunek, jaki przypisujemy atomowi pierwiastka. Na początek wystarczą dwie proste, bezwyjątkowe reguły:
-  1. **Pierwiastek w stanie wolnym (formie elementarnej)** zawsze ma stopień utlenienia równy **$0$** – bez względu na to, czy tworzy pojedyncze atomy ($\text{Na}^0$, $\text{Mg}^0$, $\text{Zn}^0$, $\text{Cu}^0$), czy cząsteczki wieloatomowe złożone z jednego pierwiastka ($\text{H}_2^0$, $\text{O}_2^0$, $\text{Cl}_2^0$, $\text{Br}_2^0$, $\text{S}_8^0$).
+  **Stopień utlenienia** określa formalny ładunek przypisany atomowi pierwiastka. Na początek wystarczą dwie bezwyjątkowe reguły:
+  1. **Pierwiastek w stanie wolnym (formie elementarnej)** – czyli niezwiązany z żadnym innym pierwiastkiem – zawsze ma stopień utlenienia równy **$0$**. Dotyczy to pojedynczych atomów ($\text{Na}^0$, $\text{Mg}^0$, $\text{Zn}^0$, $\text{Cu}^0$) oraz cząsteczek jednego pierwiastka ($\text{H}_2^0$, $\text{O}_2^0$, $\text{Cl}_2^0$, $\text{Br}_2^0$, $\text{S}_8^0$).
   2. **Jon prosty (jednoatomowy)** ma stopień utlenienia równy swojemu ładunkowi, zapisywany **znakiem przed liczbą rzymską**:
      - kationy: $\text{Li}^{+\text{I}}$, $\text{Na}^{+\text{I}}$, $\text{K}^{+\text{I}}$, $\text{H}^{+\text{I}}$, $\text{Mg}^{+\text{II}}$, $\text{Ca}^{+\text{II}}$, $\text{Zn}^{+\text{II}}$, $\text{Cu}^{+\text{II}}$,
      - aniony: $\text{F}^{-\text{I}}$, $\text{Cl}^{-\text{I}}$, $\text{Br}^{-\text{I}}$, $\text{I}^{-\text{I}}$, $\text{O}^{-\text{II}}$, $\text{S}^{-\text{II}}$.
 ```
 
-Zwróć szczególną uwagę na różnicę w zapisie:
-- **Ładunek jonu** zapisujemy cyfrą arabską **przed** znakiem: $\text{Mg}^{2+}$, $\text{O}^{2-}$, $\text{Cl}^-$ (jedynki nie piszemy).
-- **Stopień utlenienia** zapisujemy znakiem **przed** liczbą rzymską (a zero jako $0$): $+\text{II}$, $-\text{II}$, $-\text{I}$, $0$ (np. magnez w jonie $\text{Mg}^{2+}$ ma stopień utlenienia $+\text{II}$, tlen w jonie $\text{O}^{2-}$ ma stopień utlenienia $-\text{II}$, a chlor w cząsteczce $\text{Cl}_2$ ma stopień utlenienia $0$).
+Zwróć uwagę na różnicę w zapisie obu wielkości:
+
+- **Ładunek jonu** zapisujemy cyfrą arabską **przed** znakiem: $\text{Mg}^{2+}$, $\text{O}^{2-}$, $\text{Cl}^-$ (jedynkę pomijamy).
+- **Stopień utlenienia** zapisujemy znakiem **przed** liczbą rzymską (a zero jako $0$): $+\text{II}$, $-\text{II}$, $-\text{I}$, $0$. Na przykład w jonie $\text{Mg}^{2+}$ magnez ma stopień utlenienia $+\text{II}$, a w cząsteczce $\text{Cl}_2$ chlor ma stopień utlenienia $0$.
 
 ## Utlenianie, redukcja, utleniacz i reduktor – czwórka, którą zrozumiesz na zawsze
 
-Prześledźmy teraz powstawanie chlorku sodu z pierwiastków i spójrzmy, jak zmieniają się stopnie utlenienia:
+Prześledźmy powstawanie chlorku sodu z pierwiastków i sprawdźmy, jak zmieniają się stopnie utlenienia:
 
 $$
 2\text{Na}^0 + \text{Cl}_2^0 \to 2\text{Na}^{+\text{I}} + 2\text{Cl}^{-\text{I}}
 $$
+
+Zauważ, że w tej reakcji w ogóle nie ma tlenu! W nowoczesnej chemii **utlenianie** nie wymaga obecności tlenu – oznacza po prostu **oddawanie elektronów** (wtedy stopień utlenienia rośnie), a **redukcja** oznacza **przyjmowanie elektronów** (stopień utlenienia maleje). Substancja oddająca elektrony to **reduktor**, a przyjmująca je to **utleniacz**. Sprawdź te dwa procesy na interaktywnym modelu.
 
 ```scene
 model: chemia/wiazanie-kowalencyjne-i-dipol
@@ -300,7 +325,7 @@ questions:
 
 ## Podsumowanie
 
-- Metale grup 1 i 2 oddają 1 lub 2 elektrony walencyjne, tworząc kationy ($\text{Li}^+$, $\text{Na}^+$, $\text{K}^+$, $\text{Mg}^{2+}$, $\text{Ca}^{2+}$), a niemetale grup 16 i 17 przyjmują 2 lub 1 elektron, tworząc aniony ($\text{O}^{2-}$, $\text{S}^{2-}$, $\text{F}^-$, $\text{Cl}^-$, $\text{Br}^-$, $\text{I}^-$) o konfiguracji najbliższego gazu szlachetnego.
+- Metale grup 1 i 2 oddają 1 lub 2 elektrony walencyjne, tworząc kationy ($\text{Li}^+$, $\text{Na}^+$, $\text{K}^+$, $\text{Mg}^{2+}$, $\text{Ca}^{2+}$). Niemetale grup 16 i 17 przyjmują 2 lub 1 elektron, tworząc aniony ($\text{O}^{2-}$, $\text{S}^{2-}$, $\text{F}^-$, $\text{Cl}^-$, $\text{Br}^-$, $\text{I}^-$) o konfiguracji najbliższego gazu szlachetnego.
 - **Stopień utlenienia** pierwiastka w formie elementarnej ($\text{Na}, \text{Zn}, \text{H}_2, \text{Cl}_2$) zawsze wynosi **$0$**, a w jonie prostym jest równy jego ładunkowi zapisanemu znakiem i liczbą rzymską ($\text{Na}^{+\text{I}}$, $\text{Mg}^{+\text{II}}$, $\text{Cl}^{-\text{I}}$, $\text{O}^{-\text{II}}$).
 - **Utlenianie** to oddawanie elektronów (wzrost stopnia utlenienia), a **redukcja** to przyjmowanie elektronów (spadek stopnia utlenienia).
 - **Reduktor** oddaje elektrony i sam się utlenia; **utleniacz** przyjmuje elektrony i sam się redukuje. Oba procesy zawsze biegną równocześnie.

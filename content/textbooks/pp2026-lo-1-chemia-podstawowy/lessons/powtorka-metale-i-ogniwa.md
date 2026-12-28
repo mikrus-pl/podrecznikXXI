@@ -13,7 +13,31 @@ keywords: [metale, niemetale, metaloidy, wiązanie metaliczne, jony proste, stop
 
 ## Jedna opowieść o elektronach – mapa całego rozdziału
 
-Cały rozdział 4 układa się w jeden przejrzysty łańcuch przyczynowo-skutkowy. Każdy temat, który pojawił się w ostatnich lekcjach, wynika bezpośrednio z poprzedniego:
+W tym rozdziale przeszliśmy drogę od budowy smartfonów, miedzianych przewodów i krzemowych procesorów, przez rdzewienie metali i reakcje w probówkach z kwasem, aż po ogniwa galwaniczne wytwarzające prąd elektryczny. Wszystkie te zjawiska z codziennego życia, przemysłu i laboratorium napędza jedna wspólna zasada: **skłonność atomów do oddawania albo przyjmowania elektronów**.
+
+Ta powtórka porządkuje najważniejsze pojęcia, najczęstsze pułapki ze sprawdzianów i zadania przekrojowe w jeden logiczny łańcuch przyczynowo-skutkowy:
+
+```recap
+title: 'Zanim zaczniesz – szybkie przypomnienie lekcji z działu'
+prompt: 'Jeśli w trakcie powtórki któryś wątek wymaga spokojnego przypomnienia, możesz jednym kliknięciem wrócić do pełnej lekcji.'
+tabs:
+  - label: 'Metale, niemetale, metaloidy i trendy'
+    text: 'W dół grupy rośnie promień atomowy i maleje elektroujemność; w prawo w okresie promień maleje, a elektroujemność rośnie.'
+    link: /lekcja/pp2026-lo-1-chemia-podstawowy/metale-niemetale-metaloidy-i-trendy
+    linkLabel: 'Wróć do lekcji o trendach okresowych'
+  - label: 'Wiązanie metaliczne i przewodnictwo'
+    text: 'Sieć dodatnich kationów w „morzu” swobodnych, zdelokalizowanych elektronów wyjaśnia przewodnictwo, połysk i kowalność metali.'
+    link: /lekcja/pp2026-lo-1-chemia-podstawowy/wiazanie-metaliczne-i-przewodnictwo
+    linkLabel: 'Wróć do lekcji o wiązaniu metalicznym'
+  - label: 'Jony proste, stopnie utlenienia i redoks'
+    text: 'Pierwiastek wolny ma stopień utlenienia $0$, a jon prosty równy ładunkowi. Reduktor oddaje elektrony (utlenia się), a utleniacz je przyjmuje (redukuje się).'
+    link: /lekcja/pp2026-lo-1-chemia-podstawowy/jony-proste-i-stopien-utlenienia
+    linkLabel: 'Wróć do lekcji o redoks'
+  - label: 'Szereg elektrochemiczny i ogniwo Volty'
+    text: 'Metale przed wodorem wypierają $\text{H}_2$ z rozcieńczonego $\text{HCl}$. W ogniwie Volty anoda (`-`, $\text{Zn}$) utlenia się, a katoda (`+`, $\text{Cu}$) przekazuje elektrony jonom $\text{H}^+$.'
+    link: /lekcja/pp2026-lo-1-chemia-podstawowy/laboratorium-ogniwo-volty
+    linkLabel: 'Wróć do laboratorium o ogniwie Volty'
+```
 
 ```text
   Polozenie w ukladzie okresowym (metale / metaloidy / niemetale)
@@ -44,7 +68,7 @@ title: 'Fiszki powtórkowe: cały rozdział 4'
 cards:
   - { front: 'Metaloidy (półmetale) – gdzie leżą i czym się wyróżniają?', back: 'Leżą wzdłuż granicy schodkowej ($\text{B, Si, Ge, As, Sb, Te}$). Łączą cechy metali (często połysk) i niemetali (kruchość); wykazują **półprzewodnictwo** (np. krzem $\text{Si}$ w mikroprocesorach i fotowoltaice).' }
   - { front: 'Trendy w dół grupy vs w prawo w okresie', back: '**W dół grupy:** przybywa powłok $\to$ rośnie promień, maleje elektroujemność, rośnie aktywność metali ($\text{Li} < \text{Na} < \text{K}$), maleje aktywność niemetali ($\text{F}_2 > \text{Cl}_2 > \text{Br}_2 > \text{I}_2$). **W prawo w okresie:** rośnie ładunek jądra przy tej samej liczbie powłok $\to$ maleje promień, rośnie elektroujemność i charakter niemetaliczny.' }
-  - { front: 'Wiązanie metaliczne', back: 'Bezkierunkowe oddziaływanie elektrostatyczne między dodatnimi **kationami metalu** w sieci krystalicznej a **„morzem” swobodnych, zdelokalizowanych elektronów**. Tłumaczy przewodnictwo elektryczne, cieplne, kowalność i połysk.' }
+  - { front: 'Wiązanie metaliczne', back: 'Bezkierunkowe oddziaływanie elektrostatyczne między dodatnimi **kationami metalu** w sieci krystalicznej a **„morzem” swobodnych, zdelokalizowanych elektronów** (wspólnych dla całego kryształu). Tłumaczy przewodnictwo elektryczne, cieplne, kowalność i połysk.' }
   - { front: 'Jony proste grup 1, 2, 16 i 17', back: 'Grupa 1: $\text{Li}^+, \text{Na}^+, \text{K}^+$ (oddają $1\text{e}^-$); grupa 2: $\text{Mg}^{2+}, \text{Ca}^{2+}$ (oddają $2\text{e}^-$); grupa 16: $\text{O}^{2-}, \text{S}^{2-}$ (przyjmują $2\text{e}^-$); grupa 17: $\text{F}^-, \text{Cl}^-, \text{Br}^-, \text{I}^-$ (przyjmują $1\text{e}^-$) – aby osiągnąć konfigurację gazu szlachetnego.' }
   - { front: 'Stopień utlenienia – dwie złote reguły', back: '1) Pierwiastek w formie elementarnej ($\text{Na, Mg, Zn, H}_2, \text{Cl}_2, \text{O}_2$) zawsze ma stopień utlenienia **$0$**. 2) Jon prosty ma stopień utlenienia równy ładunkowi, zapisany znakiem i liczbą rzymską ($\text{Mg}^{+\text{II}}, \text{Cl}^{-\text{I}}, \text{O}^{-\text{II}}$).' }
   - { front: 'Utlenianie vs redukcja', back: '**Utlenianie** = oddawanie elektronów, stopień utlenienia **rośnie**. **Redukcja** = przyjmowanie elektronów, stopień utlenienia **maleje**.' }
@@ -276,10 +300,11 @@ questions:
 
 ## Podsumowanie – checklista przed sprawdzianem
 
-Sprawdź, czy przed rozwiązaniem sprawdzianu potrafisz swobodnie:
-- [ ] rozpoznać **metal, niemetal i metaloid** na podstawie położenia w układzie okresowym oraz wyjaśnić trendy promienia, elektroujemności i aktywności w grupach i okresach;
+Sprawdź, czy przed rozwiązaniem sprawdzianu potrafisz swobodnie wykonać poniższe zadania:
+
+- [ ] rozpoznać **metal, niemetal i metaloid** z układu okresowego oraz wyjaśnić trendy promienia, elektroujemności i aktywności w grupach i okresach;
 - [ ] opisać **wiązanie metaliczne** i wytłumaczyć nim przewodnictwo, kowalność, ciągliwość i połysk metali w kontraście do kryształów jonowych;
-- [ ] zapisać wzory **jonów prostych** grup 1, 2, 16 i 17 i powiązać je z konfiguracją gazu szlachetnego;
+- [ ] zapisać wzory **jonów prostych** grup 1, 2, 16 i 17 i powiązać je z konfiguracją najbliższego gazu szlachetnego;
 - [ ] określić **stopień utlenienia** formy elementarnej ($0$) oraz jonu prostego, a także wskazać **utlenianie, redukcję, utleniacz i reduktor**;
-- [ ] przewidzieć zachowanie $\text{Mg}$, $\text{Zn}$ i $\text{Cu}$ wobec rozcieńczonego $\text{HCl}$ na podstawie **szeregu elektrochemicznego** i zapisać równania w formie **jonowej skróconej**;
+- [ ] przewidzieć reakcje $\text{Mg}$, $\text{Zn}$ i $\text{Cu}$ z rozcieńczonym $\text{HCl}$ na podstawie **szeregu elektrochemicznego** i zapisać równania w formie **jonowej skróconej**;
 - [ ] narysować schemat **ogniwa Volty**, wskazać kierunek przepływu elektronów i jonów oraz zapisać **równania elektrodowe i sumaryczne**.

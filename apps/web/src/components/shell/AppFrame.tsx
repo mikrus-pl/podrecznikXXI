@@ -1,10 +1,11 @@
-import { useCallback, useEffect, useLayoutEffect, useState, type MouseEvent, type ReactNode } from "react";
+import { useCallback, useContext, useEffect, useLayoutEffect, useState, type MouseEvent, type ReactNode } from "react";
 import { Link, useLocation } from "react-router";
 import { useTheme } from "../../lib/theme";
 import { TopicsMark, topicsName, topicsPath } from "../TopicsMark";
 import { Logo } from "../Logo";
 import { Segmented } from "../Segmented";
 import { SubjectIcon } from "../subject-icons/SubjectIcon";
+import { LessonSplitContext } from "../LessonPeekContext";
 import { useShell } from "./ShellContext";
 import "./shell.css";
 
@@ -132,6 +133,10 @@ export function AppFrame({
   children: ReactNode;
 }) {
   const [mode, setMode] = useState<SideMode>(initialMode);
+  const split = useContext(LessonSplitContext);
+  const [temporaryMenu, setTemporaryMenu] = useState(false);
+  const effectiveMode: SideMode = split ? (temporaryMenu ? "full" : "rail") : mode;
+  const menuLabel = effectiveMode === "full" ? "Zwiń menu" : "Rozwiń menu";
   const [drawer, setDrawer] = useState(false);
   const [tip, setTip] = useState<{ text: string; top: number; left: number } | null>(null);
   const [theme, setTheme] = useTheme();
@@ -149,13 +154,27 @@ export function AppFrame({
 
   useEffect(() => setDrawer(false), [location.pathname, location.hash, location.search]);
   useEffect(() => {
-    if (!drawer) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setDrawer(false);
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [drawer]);
+    setTemporaryMenu(false);
+    setTip(null);
+  }, [split, location.key]);
+  useEffect(() => {
+    if (!drawer && !temporaryMenu) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape" || document.querySelector(".term-popover, .search-overlay")) return;
+      e.preventDefault();
+      setDrawer(false);
+      setTemporaryMenu(false);
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [drawer, temporaryMenu]);
 
   const toggleMode = useCallback(() => {
+    setTip(null);
+    if (split) {
+      setTemporaryMenu((open) => !open);
+      return;
+    }
     setMode((m) => {
       const next = m === "full" ? "rail" : "full";
       try {
@@ -165,12 +184,11 @@ export function AppFrame({
       }
       return next;
     });
-    setTip(null);
-  }, []);
+  }, [split]);
 
   // podpisy przy zwiniętym menu: pojawiają się obok listwy (menu ma własne przewijanie, więc dymek jest poza nim)
   const onOver = (e: MouseEvent<HTMLElement>) => {
-    if (mode !== "rail" || drawer) return;
+    if (effectiveMode !== "rail" || drawer) return;
     const el = (e.target as HTMLElement).closest<HTMLElement>("[data-tip]");
     if (!el) return setTip(null);
     const r = el.getBoundingClientRect();
@@ -179,7 +197,7 @@ export function AppFrame({
   };
 
   return (
-    <div className="app" data-side={mode} data-drawer={drawer ? "open" : undefined}>
+    <div className="app" data-side={effectiveMode} data-split={split || undefined} data-drawer={drawer ? "open" : undefined}>
       <header className="app-bar">
         {back ? (
           <Link to={back.to} className="app-bar-btn app-bar-back" aria-label={back.label} title={back.label}>
@@ -202,11 +220,12 @@ export function AppFrame({
         </button>
       </header>
 
+      {split && temporaryMenu && <div className="peek-menu-scrim" onClick={() => setTemporaryMenu(false)} aria-hidden="true" />}
       {drawer && <div className="side-scrim" onClick={() => setDrawer(false)} />}
       <aside className="side" aria-label="Menu nawigacyjne" onMouseOver={onOver} onMouseLeave={() => setTip(null)}>
         <div className="side-head">
           <Logo />
-          <button className="side-icon side-toggle" onClick={toggleMode} aria-label={mode === "full" ? "Zwiń menu" : "Rozwiń menu"} data-tip="Rozwiń menu">
+          <button className="side-icon side-toggle" onClick={toggleMode} aria-expanded={effectiveMode === "full"} aria-label={menuLabel} data-tip={menuLabel}>
             {ICON.panel}
           </button>
           <button className="side-icon side-close" onClick={() => setDrawer(false)} aria-label="Zamknij menu">

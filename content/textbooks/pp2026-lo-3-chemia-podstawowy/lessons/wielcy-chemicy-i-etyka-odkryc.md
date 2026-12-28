@@ -15,7 +15,26 @@ keywords: [etyka nauki, synteza Habera-Boscha, Maria Skłodowska-Curie, Thomas M
 
 Wyobraź sobie jedno z najważniejszych równań chemicznych w dziejach ludzkości: połączenie azotu z powietrza i wodoru w amoniak. Dzięki temu równaniu dziś na świecie nie brakuje nawozów i żyje o **cztery miliardy ludzi więcej**, niż byłoby to możliwe bez niego. A teraz wyobraź sobie, że ten sam chemik, który opracował tę reakcję, kilka lat później osobiście stoi w okopach i otwiera zawory tysięcy butli z trującym chlorem.
 
-Cząsteczki nie mają sumienia – atom azotu, chloru czy ołowiu zawsze zachowuje się ściśle według praw fizyki i chemii. O tym, czy wielkie odkrycie staje się ratunkiem dla ludzkości, czy źródłem tragedii, decydują **wybory ludzi, etyka nauki i zdolność przewidywania skutków ubocznych**. W tym projekcie przyjrzysz się czterem fascynującym biografiom chemików, a następnie przygotujesz własną prezentację lub esej etyczny o odpowiedzialności nauki.
+Cząsteczki nie mają sumienia – atom azotu, chloru czy ołowiu zawsze zachowuje się ściśle według praw fizyki i chemii. O tym, czy odkrycie ratuje życie, czy przynosi szkody, decydują wybory ludzi oraz **etyka badań naukowych** – zasady uczciwego prowadzenia badań, szanowania autorstwa wyników i przewidywania skutków nowych technologii dla ludzi oraz środowiska.
+
+W tym projekcie poznasz cztery przełomowe historie z dziejów chemii, a potem przygotujesz własną prezentację lub esej etyczny o odpowiedzialności nauki.
+
+```recap
+title: Przypomnienie – katalizatory, liczba oktanowa i nawozy azotowe
+tabs:
+  - label: Katalizator i energia aktywacji
+    text: |
+      Katalizator przyspiesza reakcję chemiczną, obniżając energię aktywacji – czyli minimalną barierę energii potrzebną do rozerwania wyjściowych wiązań (np. w cząsteczce $\text{N}_2$).
+    link: /lekcja/pp2026-lo-1-chemia-podstawowy/szybkosc-reakcji-energia-aktywacji-i-katalizator
+  - label: Liczba oktanowa paliw
+    text: |
+      Liczba oktanowa (LO) mierzy odporność benzyny na przedwczesny samozapłon (spalanie stukowe). Dawniej podnoszono ją toksycznym dodatkiem ołowiu, dziś zakazanym na drogach.
+    link: /lekcja/pp2026-lo-3-chemia-podstawowy/paliwa-liczba-oktanowa-i-dystrybutory
+  - label: Nawozy mineralne i środowisko
+    text: |
+      Związki azotu są niezbędne roślinom do budowy białek, ale ich nadmiar spływający z pól do rzek i mórz prowadzi do zakwitów sinic i eutrofizacji wód.
+    link: /lekcja/pp2026-lo-1-chemia-podstawowy/nawozy-mineralne-i-wlasciwosci-sorpcyjne-gleby
+```
 
 ## Kalendarium wielkich przełomów i dylematów etycznych
 
@@ -45,6 +64,10 @@ events:
 ## Cztery historie, cztery lekcje etyki nauki
 
 ### 1. Fritz Haber i Carl Bosch – „chleb z powietrza” i chmura chloru
+
+Powietrze składa się aż w $78\%$ z azotu ($\text{N}_2$), a azot jest roślinom niezbędny do budowy białek i DNA. Dlaczego więc jeszcze sto lat temu światu groził głód z braku nawozów? Dwa atomy w cząsteczce $\text{N}_2$ spaja niezwykle trwałe **wiązanie potrójne ($\text{N}\equiv\text{N}$)** (trzy wspólne pary elektronów), którego rośliny nie umieją rozerwać.
+
+Niemiecki chemik **Fritz Haber** (1909 r.) i inżynier **Carl Bosch** (1913 r.) opracowali metodę łączenia azotu z powietrza z wodorem w **amoniak ($\text{NH}_3$)** – surowiec do nawozów azotowych. Najpierw dobierz współczynniki tego słynnego równania na modelu.
 
 ```scene
 model: chemia/bilans-i-masa-reakcji
@@ -89,35 +112,36 @@ parts:
     text: 'Atomy azotu i wodoru po lewej i po prawej stronie.'
 ```
 
-**Głębokie „dlaczego?” chemiczne:** Powietrze składa się aż w $78\%$ z azotu ($\text{N}_2$), a azot jest absolutnie niezbędny do budowy białek i DNA każdej rośliny. Dlaczego więc jeszcze na przełomie XIX i XX wieku światu groziła katastrofalna klęska głodu z braku nawozów? Ponieważ dwa atomy w cząsteczce $\text{N}_2$ spaja niezwykle silne **wiązanie potrójne ($\text{N}\equiv\text{N}$)**! Rośliny nie potrafią go same rozerwać.
-
-Niemiecki chemik **Fritz Haber** (w laboratorium, 1909 r.) oraz inżynier chemik **Carl Bosch** (w skali wielkoprzemysłowej, 1913 r.) dokonali przełomu: w wysokiej temperaturze (ok. $400$–$500^\circ\text{C}$), pod ogromnym ciśnieniem (ok. $15$–$25\text{ MPa}$, czyli $150$–$250\text{ atm}$) i z użyciem katalizatora żelazowego połączyli azot z powietrza z wodorem w amoniak:
+**Jak udało się rozerwać wiązanie potrójne $\text{N}\equiv\text{N}$?** W reaktorze stosuje się wysoką temperaturę (ok. $400\text{–}500^\circ\text{C}$), ogromne ciśnienie (ok. $15\text{–}25\text{ MPa}$, czyli $150\text{–}250\text{ atm}$) oraz żelazowy **katalizator** (substancję przyspieszającą reakcję, lecz niezużywaną w procesie):
 
 $$
 \text{N}_2 + 3\text{H}_2 \rightleftharpoons 2\text{NH}_3
 $$
 
-Katalizator żelazowy obniża ogromną barierę energii aktywacji potrzebną do rozerwania wiązania $\text{N}\equiv\text{N}$, wysokie ciśnienie sprzyja powstawaniu mniejszej liczby cząsteczek gazu ($4\text{ cząsteczki} \to 2\text{ cząsteczki}$), a podwyższona temperatura zapewnia odpowiednią szybkość reakcji.
+Katalizator żelazowy obniża **energię aktywacji** (minimalną barierę energii potrzebną do zapoczątkowania reakcji). Wysokie ciśnienie sprzyja powstawaniu mniejszej liczby cząsteczek gazu ($4\text{ cząsteczki} \to 2\text{ cząsteczki}$), a wysoka temperatura przyspiesza przemianę.
 
-- **Jasne oblicze:** Z amoniaku powstają nawozy azotowe, dzięki którym współczesne rolnictwo wyżywia niemal **połowę populacji Ziemi** (ok. $4$ miliardy ludzi!). Obaj naukowcy otrzymali za to Nagrody Nobla (Haber w 1918 r., Bosch w 1931 r.).
-- **Ciemne oblicze:** Z tego samego amoniaku łatwo produkuje się kwas azotowy(V) i materiały wybuchowe (co pozwoliło Niemcom prowadzić I wojnę światową znacznie dłużej). Co więcej, Fritz Haber osobiście opracował i 22 kwietnia 1915 r. nadzorował pod belgijskim Ypres pierwszy masowy atak gazowy chlorem ($\text{Cl}_2$), argumentując, że broń chemiczna „szybciej zakończy wojnę”. Jego żona – pierwsza kobieta z doktoratem z chemii na Uniwersytecie Wrocławskim, **Clara Immerwahr** – stanowczo sprzeciwiała się pracy nad bronią chemiczną i 10 dni po ataku odebrała sobie życie. Po I wojnie światowej w instytucie Habera opracowano cyjanowodorowy środek owadobójczy (Cyklon A), którego późniejsza przemysłowa modyfikacja (Cyklon B – dostarczany w czasie II wojny światowej przez firmę Degesch do obozów zagłady już bez substancji ostrzegawczo-zapachowej) została użyta przez nazistów do masowej zagłady ludzi. Sam Haber (z powodu żydowskiego pochodzenia) w 1933 r. został zmuszony przez reżim nazistowski do rezygnacji i ucieczki z Niemiec.
-- **Współczesny bilans ekologiczny:** Nawet pokojowe nawozy mają swoją cenę: ich nadmiar spływający z pól wywołuje zakwity sinic i martwe strefy w morzach (np. w Bałtyku), a przemysłowa produkcja wodoru z metanu odpowiada za ok. $1$–$2\%$ globalnych emisji $\text{CO}_2$.
+- **Jasne oblicze:** Z amoniaku powstają nawozy azotowe, dzięki którym współczesne rolnictwo wyżywia niemal **połowę populacji Ziemi** (ok. $4$ miliardy ludzi). Obaj naukowcy otrzymali za to Nagrody Nobla (Haber w 1918 r., Bosch w 1931 r.).
+- **Ciemne oblicze:** Z amoniaku produkuje się też kwas azotowy(V) i materiały wybuchowe, co wydłużyło I wojnę światową. Co więcej, 22 kwietnia 1915 r. Haber nadzorował pod Ypres pierwszy masowy atak gazowy chlorem ($\text{Cl}_2$), czemu sprzeciwiała się jego żona, chemiczka **Clara Immerwahr** (10 dni później odebrała sobie życie).
+- **Tragiczny epilog:** W instytucie Habera powstał środek owadobójczy Cyklon A, którego późniejszą przemysłową modyfikację (Cyklon B) naziści użyli do masowej zagłady ludzi. Sam Haber (z powodu żydowskiego pochodzenia) musiał w 1933 r. uciec z Niemiec.
+- **Współczesny bilans ekologiczny:** Nadmiar nawozów spływający z pól powoduje **eutrofizację** (nadmierne użyźnienie wód wywołujące zakwity sinic i brak tlenu, np. w Bałtyku), a przemysłowa produkcja wodoru z metanu odpowiada za ok. $1\text{–}2\%$ globalnych emisji $\text{CO}_2$.
 
 ### 2. Maria Skłodowska-Curie – nauka jako dobro wspólne
 
-Polska fizyczka i chemiczka **Maria Skłodowska-Curie** (jedyna osoba w historii uhonorowana Nagrodami Nobla w dwóch różnych naukach przyrodniczych: z fizyki w 1903 r. i z chemii w 1911 r.) odkryła wraz z Piotrem Curie **polon ($\text{Po}$)** i **rad ($\text{Ra}$)** oraz ukuła termin **promieniotwórczość**. Przez cztery lata w prymitywnej szopie przerobili ręcznie kilka ton rudy uranowej, aby wyizolować zaledwie ułamek grama czystej soli radu.
+Polska fizyczka i chemiczka **Maria Skłodowska-Curie** (jedyna laureatka Nagrody Nobla w dwóch różnych naukach przyrodniczych: z fizyki w 1903 r. i z chemii w 1911 r.) odkryła wraz z Piotrem Curie **polon ($\text{Po}$)** i **rad ($\text{Ra}$)**. Wprowadziła też pojęcie **promieniotwórczości** – samorzutnego rozpadu nietrwałych jąder atomowych z emisją energii.
 
-- **Etyczny wzór bezinteresowności:** Państwo Curie mogli opatentować swoją metodę oczyszczania radu – jeden gram kosztował wówczas fortunę! Podjęli jednak świadomą decyzję: **nie złożyli patentu**, publikując każdy szczegół procesu za darmo, ponieważ uznali, że odkrycia ratujące zdrowie (wkrótce narodziła się radioterapia nowotworów) należą do całej ludzkości.
-- **Służba życiu podczas wojny:** W przeciwieństwie do Habera, Maria Skłodowska-Curie podczas I wojny światowej zorganizowała flotę ok. 20 mobilnych ambulansów rentgenowskich (zwanych **„Małymi Curie”**) i ok. 200 pracowni RTG przy szpitalach polowych. Sama zdobyła prawo jazdy, szkoliła personel i prześwietlała rannych, pomagając chirurgom dokładnie lokalizować odłamki bez niepotrzebnych amputacji.
-- **Druga strona medalu i lekcja bezpieczeństwa:** Na początku XX wieku nie znano jeszcze biologicznych skutków promieniowania jonizującego – rad zachwycał blaskiem i dodawano go nawet do kremów, toników oraz farb na tarcze zegarków (co doprowadziło do tragedii tzw. „radowych dziewczyn” malujących wskazówki i oblizujących pędzelki). Sama uczona zmarła w 1934 r. z powodu ciężkiego uszkodzenia szpiku (anemii aplastycznej) wywołanego wieloletnim kontaktem z promieniowaniem. **Lekcja:** brak natychmiastowego bólu nie oznacza, że nowa technologia jest bezpieczna!
+- **Etyczny wzór bezinteresowności:** Państwo Curie mogli złożyć **patent** (prawne zastrzeżenie wynalazku dające wyłączne prawo do zysków) na metodę oczyszczania radu, którego gram kosztował fortunę. Świadomie z tego zrezygnowali i opublikowali każdy szczegół za darmo, uznając, że odkrycia ratujące zdrowie (radioterapia nowotworów) należą do całej ludzkości.
+- **Służba życiu podczas wojny:** Podczas I wojny światowej Maria Skłodowska-Curie zorganizowała ok. 20 mobilnych ambulansów rentgenowskich (**„Małe Curie”**) i ok. 200 pracowni RTG przy szpitalach polowych. Pomagała chirurgom dokładnie lokalizować odłamki i unikać niepotrzebnych amputacji.
+- **Druga strona medalu i lekcja bezpieczeństwa:** Na początku XX wieku nie znano jeszcze skutków **promieniowania jonizującego** (promieniowania wybijającego elektrony z atomów i uszkadzającego komórki oraz DNA). Rad dodawano nawet do farb na tarcze zegarków, co zatruwało pracownice malujące wskazówki, a sama uczona zmarła w 1934 r. na anemię aplastyczną wywołaną latami pracy z promieniowaniem. **Lekcja:** brak natychmiastowego bólu nie oznacza, że nowa technologia jest bezpieczna.
 
 ### 3. Thomas Midgley Jr. – genialny inżynier, dwa kryzysy i zasada ostrożności
 
-Amerykański chemik i inżynier **Thomas Midgley Jr.** nie był „szalonym złoczyńcą” – wręcz przeciwnie, rozwiązał dwa bardzo poważne problemy techniczne lat 20. XX wieku!
-1. **Czteroetylek ołowiu ($\text{Pb(C}_2\text{H}_5)_4$, 1921 r.):** Pierwsze silniki samochodowe dręczyło groźne spalanie stukowe. Midgley odkrył, że niewielki dodatek związku ołowiu radykalnie podnosi **liczbę oktanową** benzyny (co znasz z rozdziału o paliwach!). Choć przeciwstukowo działał również zwykły etanol, nie dało się go objąć wyłącznym patentem ani uzyskać tak dużego wzrostu liczby oktanowej przy minimalnej domieszce – wybrano więc patentowalny związek ołowiu. Skutek? Przez kilkadziesiąt lat z rur wydechowych trafiły do atmosfery i gleby miliony ton neurotoksycznego ołowiu, uszkadzającego układ nerwowy dzieci na całym świecie. Dopiero wieloletnia, samotna walka geochemika **Claira Pattersona** udowodniła skalę skażenia i doprowadziła do wycofania benzyny ołowiowej!
-2. **Freony (CFC, np. dichlorodifluorometan $\text{CCl}_2\text{F}_2$, 1928 r.):** W latach 20. domowe lodówki działały na trujący amoniak lub dwutlenek siarki – jeden wyciek mógł zabić całą rodzinę. Midgley opracował freony: gazy niepalne, bezwonne i całkowicie nietoksyczne dla człowieka. Na prezentacji nawet głęboko wdychał freon i gasił nim świecę!
+Amerykański chemik i inżynier **Thomas Midgley Jr.** rozwiązał dwa palące problemy techniczne lat 20. XX wieku, lecz oba rozwiązania wywołały po dekadach globalne kryzysy:
+1. **Czteroetylek ołowiu ($\text{Pb(C}_2\text{H}_5)_4$, 1921 r.):** Dodatek tego związku radykalnie podnosił **liczbę oktanową** benzyny i usuwał spalanie stukowe. Wybrano go zamiast niepatentowalnego etanolu – i przez dekady do powietrza oraz gleby trafiły miliony ton **neurotoksycznego** (uszkadzającego układ nerwowy) ołowiu. Dopiero wieloletnia walka geochemika **Claira Pattersona** doprowadziła do wycofania benzyny ołowiowej.
+2. **Freony (CFC, np. dichlorodifluorometan $\text{CCl}_2\text{F}_2$, 1928 r.):** Wczesne lodówki używały trującego amoniaku lub dwutlenku siarki. Midgley opracował freony – gazy niepalne, bezwonne i nietoksyczne dla człowieka w bezpośrednim kontakcie.
 
-**Głębokie „dlaczego?” – pułapka chemicznej trwałości:** To, co wydawało się największą zaletą freonów – ich wyjątkowo silne wiązania $\text{C}-\text{F}$ i $\text{C}-\text{Cl}$ sprawiające, że z niczym nie reagują – okazało się globalną pułapką! Ponieważ cząsteczki freonów nie ulegały rozkładowi przy powierzchni Ziemi, przez lata wznosiły się aż do **stratosfery** ($15$–$35\text{ km}$ nad Ziemią). Tam wysokoenergetyczne promieniowanie ultrafioletowe (UV) rozbijało wiązanie $\text{C}-\text{Cl}$, uwalniając skrajnie reaktywny atom (rodnik) chloru ($\text{Cl}\cdot$). Ponieważ w stratosferze UV rozbija także część cząsteczek tlenu i ozonu, dostarczając wolnych atomów tlenu ($\text{O}$), atom chloru uruchamiał niszczycielski cykl katalityczny:
+**Głębokie „dlaczego?” – pułapka chemicznej trwałości:** Największa zaleta freonów (bardzo trwałe wiązania $\text{C}-\text{F}$ i $\text{C}-\text{Cl}$) okazała się globalną pułapką. Ponieważ freony nie rozkładały się przy ziemi, powoli unosiły się aż do **stratosfery** ($15\text{–}35\text{ km}$ nad Ziemią), gdzie znajduje się warstwa ozonowa chroniąca życie przed promieniowaniem ultrafioletowym (UV).
+
+Tam silne promieniowanie UV rozbijało wiązanie $\text{C}-\text{Cl}$, uwalniając bardzo reaktywny atom chloru z niesparowanym elektronem – **rodnik ($\text{Cl}\cdot$)**. Uruchamiał on **cykl katalityczny** (ciąg reakcji, w którym rodnik odtwarza się i powtarza proces wciąż od nowa):
 
 $$
 \text{Cl}\cdot + \text{O}_3 \to \text{ClO}\cdot + \text{O}_2
@@ -127,7 +151,7 @@ $$
 \text{ClO}\cdot + \text{O} \to \text{Cl}\cdot + \text{O}_2
 $$
 
-Zauważ, że atom chloru **wraca na końcu niezmieniony**! Jeden jedyny atom chloru z cząsteczki freonu potrafi zniszczyć **dziesiątki tysięcy cząsteczek ozonu**, otwierając (szczególnie w specyficznych warunkach zimowo-wiosennych nad Antarktydą) **dziurę ozonową**! Po odkryciu tego mechanizmu przez Mario Molinę, F. Sherwooda Rowlanda i Paula Crutzena (Nobel 1995) świat podpisał w 1987 r. **Protokół Montrealski**, w którym państwa zobowiązały się stopniowo ograniczyć i wycofać produkcję CFC. Dziura ozonowa stopniowo się zabliźnia, co jest jednym z największych triumfów nauki i dyplomacji środowiskowej.
+Jeden atom chloru potrafi zniszczyć **dziesiątki tysięcy cząsteczek ozonu**, otwierając nad Antarktydą **dziurę ozonową** (silne przerzedzenie warstwy ozonowej). Po wyjaśnieniu tego mechanizmu (Nagroda Nobla 1995 dla Moliny, Rowlanda i Crutzena) państwa świata podpisały w 1987 r. **Protokół Montrealski** i wycofały CFC – dziś warstwa ozonowa powoli się odbudowuje.
 
 ```callout
 kind: ciekawostka
@@ -139,7 +163,9 @@ text: 'W latach 50. XX wieku młody geochemik Clair Patterson próbował wyznacz
 
 Etyka nauki nie dotyczy tylko wojen i ekologii – zaczyna się codziennie w samym laboratorium, przy podziale zasług za wyniki badań. Brytyjska chemiczka fizyczna **Rosalind Franklin** była mistrzynią **dyfrakcji promieniowania rentgenowskiego** – metody pozwalającej odczytywać dokładny kształt cząsteczek z tego, jak uginają promienie X.
 
-W 1952 r. w King’s College w Londynie Franklin wraz ze swoim doktorantem Raymondem Goslingiem wykonała słynną **Fotografię 51** uwodnionej formy DNA. Charakterystyczny wzór w kształcie litery **X** jednoznacznie dowodził, że cząsteczka DNA ma kształt **podwójnej helisy**, a jej grupy fosforanowe leżą na zewnątrz. Niestety współpracownik z tego samego zespołu badawczego, Maurice Wilkins, pokazał to zdjęcie Jamesowi Watsonowi bez wiedzy i zgody Franklin, a ponadto Watson i Francis Crick otrzymali (za pośrednictwem członka komisji doradczej) raport z jej nieopublikowanymi obliczeniami krystalograficznymi. W 1953 r. opublikowali słynny model podwójnej helisy, a w 1962 r. wraz z Wilkinsem otrzymali Nagrodę Nobla (Franklin zmarła przedwcześnie w 1958 r. w wieku 37 lat, a Nagrody Nobla nie przyznaje się pośmiertnie – jednak przez dekady po odkryciu w podręcznikach pomniejszano jej decydujący wkład!).
+W 1952 r. w King’s College w Londynie Franklin wraz z doktorantem Raymondem Goslingiem wykonała słynną **Fotografię 51** uwodnionej formy DNA. Wyraźny wzór litery **X** dowodził, że cząsteczka DNA ma kształt **podwójnej helisy** z grupami fosforanowymi na zewnątrz.
+
+Współpracownik z tego samego zespołu, Maurice Wilkins, pokazał jednak zdjęcie Jamesowi Watsonowi bez wiedzy i zgody Franklin. Watson i Francis Crick poznali też raport z jej nieopublikowanymi obliczeniami, a w 1953 r. ogłosili model podwójnej helisy. W 1962 r. dostali wraz z Wilkinsem Nagrodę Nobla (Franklin zmarła w 1958 r., a Nobla nie przyznaje się pośmiertnie, lecz przez dekady pomniejszano jej wkład).
 
 Historia Rosalind Franklin przypomina, jak fundamentalne w nauce są **uczciwe współautorstwo, zgoda na wykorzystanie cudzych danych, rzetelne cytowanie źródeł i równe traktowanie naukowców niezależnie od płci**.
 
@@ -188,7 +214,7 @@ done: 'Masz kompletny plan projektu – czas stworzyć prezentację, która pobu
 | **Poprawność chemiczna** | Rzetelne opisanie odkrycia, wzoru, reakcji lub metody badawczej. | Pokaż jasno związek między budową cząsteczki a jej skutkami (np. trwałość $\text{C}-\text{F}$/$\text{C}-\text{Cl}$ w CFC). |
 | **Bilans korzyści i zagrożeń** | Uczciwe przedstawienie obu stron medalu oraz kontekstu epoki. | Odróżnij zamierzone nadużycie (np. broń chemiczna) od skutku nieprzewidzianego (np. dziura ozonowa). |
 | **Refleksja etyczna** | Jasne, uargumentowane stanowisko z odwołaniem do zasad etyki nauki. | Zastosuj pojęcia *dual-use*, zasady ostrożności, otwartej nauki lub rzetelności współautorstwa. |
-| **Źródła i forma przekazu** | Przejrzysta struktura, podana bibliografia (min. 3 źródła) i angażujące pytanie końcowe. | Zakończ dylematem z naszego XXI wieku (np. nowe polimery, PFAS, AI w projektowaniu cząsteczek). |
+| **Źródła i forma przekazu** | Przejrzysta struktura, podana bibliografia (min. 3 źródła) i angażujące pytanie końcowe. | Zakończ dylematem z XXI wieku (np. nowe polimery, bardzo trwałe związki fluoroorganiczne PFAS, AI w projektowaniu cząsteczek). |
 
 ## Ćwiczenia do refleksji
 
@@ -264,6 +290,6 @@ questions:
 
 - **Fritz Haber i Carl Bosch** przełamali wiązanie potrójne w $\text{N}_2$ ($\text{N}_2 + 3\text{H}_2 \rightleftharpoons 2\text{NH}_3$), ratując przed głodem miliardy ludzi, lecz wojenna działalność Habera przy broni chemicznej stała się przestrogą przed brakiem moralnych granic nauki.
 - **Maria Skłodowska-Curie** pokazała siłę nauki jako **dobra wspólnego** (brak patentu na rad, ambulanse RTG „Małe Curie”), a jednocześnie wczesna historia promieniotwórczości przypomniała o konieczności rygorystycznych badań bezpieczeństwa.
-- **Thomas Midgley Jr.** dowiódł, że nawet rozwiązania ratujące ludzi tu i teraz (benzyna bez stuków, nietoksyczne chłodziwa CFC) mogą po dekadach wywołać globalne kryzysy – odpowiedzią nauki są **zasada ostrożności** i umowy międzynarodowe takie jak **Protokół Montrealski**.
+- **Thomas Midgley Jr.** pokazał, że rozwiązania skuteczne tu i teraz (benzyna bez stuków, niepalne freony) mogą po dekadach wywołać globalne kryzysy. Odpowiedzią nauki są **zasada ostrożności** i umowy takie jak **Protokół Montrealski**.
 - **Rosalind Franklin** przypomina, że etyka w nauce to także **uczciwość wobec współpracowników**, poszanowanie autorstwa i równe szanse w laboratoriach.
 - Rzetelny esej lub prezentacja etyczna zawsze łączy **zrozumienie chemii odkrycia**, **dwustronny bilans korzyści i zagrożeń** oraz **dobrze uargumentowane stanowisko** oparte na wiarygodnych źródłach.

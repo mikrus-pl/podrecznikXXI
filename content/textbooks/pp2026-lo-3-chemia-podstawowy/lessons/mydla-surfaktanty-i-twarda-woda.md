@@ -13,28 +13,45 @@ keywords: [mydło, surfaktant, substancja powierzchniowo czynna, budowa amfifilo
 
 ## Dlaczego sama woda spływa po tłustych rękach?
 
-Spróbuj umyć dłonie pobrudzone oliwą albo masłem wyłącznie pod strumieniem zimnej wody. Zauważysz coś irytującego: woda zbija się w kropelki i spływa po skórze jak po teflonowej patelni, a tłusta warstwa prawie nie drgnie.
+Spróbuj umyć dłonie pobrudzone oliwą albo masłem wyłącznie pod strumieniem zimnej wody. Woda zbija się w kropelki i spływa po skórze, a tłusta warstwa prawie nie drgnie.
 
-Przyczynę znasz już z budowy cząsteczek: **woda jest silnie polarna** (jej dipole $\text{H}_2\text{O}$ trzymają się siebie nawzajem mocnymi wiązaniami wodorowymi), natomiast **tłuszcz jest niemal całkowicie niepolarny** (złożony z długich łańcuchów węglowodorowych). Cząsteczki wody przyciągają się nawzajem tak mocno, że wypychają niepolarny tłuszcz na zewnątrz – te dwa światy nie chcą się ze sobą mieszać.
+Przyczyna tkwi w budowie cząsteczek. **Woda jest silnie polarna** (jej cząsteczki przyciągają się mocnymi wiązaniami wodorowymi), natomiast **tłuszcz jest niepolarny** (złożony z długich łańcuchów węglowodorowych). Cząsteczki wody przyciągają się nawzajem tak mocno, że wypychają tłuszcz na zewnątrz.
 
-Wystarczy jednak potrzeć dłonie kostką mydła i nagle dzieje się coś zdumiewającego: tłuszcz odrywa się od skóry, zamienia w mleczną zawiesinę i znika w odpływie! Ale jeśli pojedziesz na wakacje w rejon wapiennych skał, gdzie z kranu płynie **twarda woda**, ta sama kostka mydła nagle odmawia posłuszeństwa – pieni się marnie, a na brzegach umywalki zostawia szarobiały nalot.
+Wystarczy jednak potrzeć dłonie mydłem, by tłuszcz oderwał się od skóry i spłynął w odpływie. Jeśli jednak pojedziesz w region, gdzie z kranu płynie **twarda woda** (woda zawierająca dużo rozpuszczonych jonów wapnia $\text{Ca}^{2+}$ i magnezu $\text{Mg}^{2+}$), ta sama kostka mydła pieni się słabo i zostawia na umywalce szarobiały osad.
 
-Aby zrozumieć, jak mydło potrafi pogodzić tłuszcz z wodą (i dlaczego przegrywa z twardą wodą), musisz poznać jego podwójną naturę.
+Aby zrozumieć, jak mydło łączy tłuszcz z wodą i dlaczego przegrywa z twardą wodą, poznaj jego budowę.
 
 ## Cząsteczka o dwóch obliczach: mydło jako surfaktant
 
-Pod względem chemicznym tradycyjne **mydła** to **sole metali** (w codziennym użytku najczęściej sodu $\text{Na}^+$ – mydła twarde w kostce, albo potasu $\text{K}^+$ – mydła miękkie, maziste, tzw. szare) oraz **wyższych kwasów tłuszczowych**, które znasz z poprzedniej lekcji: palmitynowego, stearynowego i oleinowego.
+```recap
+title: Przypomnienie – polarność, kwasy tłuszczowe i twardość wody
+tabs:
+  - label: Fragmenty polarne i niepolarne
+    text: |
+      Polarne grupy funkcyjne przyciągają wodę (są hydrofilowe), a długie łańcuchy węglowodorowe odpychają wodę (są hydrofobowe) i dobrze mieszają się z tłuszczami.
+    link: /lekcja/pp2026-lo-2-chemia-podstawowy/fragmenty-polarne-i-niepolarne
+  - label: Kwasy tłuszczowe
+    text: |
+      Wyższe kwasy tłuszczowe (np. palmitynowy, stearynowy, oleinowy) mają długi, niepolarny łańcuch węglowodorowy zakończony grupą karboksylową $-\text{COOH}$.
+    link: /lekcja/pp2026-lo-3-chemia-podstawowy/kwasy-karboksylowe-i-tluszczowe
+  - label: Twardość wody
+    text: |
+      Twarda woda zawiera podwyższone stężenie rozpuszczonych kationów $\text{Ca}^{2+}$ i $\text{Mg}^{2+}$ wypłukanych ze skał wapiennych i dolomitowych.
+    link: /lekcja/pp2026-lo-1-chemia-podstawowy/krzemionka-szklo-wapien-gips-i-twardosc-wody
+```
 
-Klasycznym przykładem mydła twardego jest **stearynian sodu** ($\text{C}_{17}\text{H}_{35}\text{COONa}$). W wodzie rozpuszcza się i dysocjuje na jony:
+Pod względem chemicznym tradycyjne **mydła** to **sole metali** (najczęściej sodu $\text{Na}^+$ – mydła twarde w kostce, albo potasu $\text{K}^+$ – mydła miękkie, maziste) oraz **wyższych kwasów tłuszczowych**: palmitynowego, stearynowego i oleinowego.
+
+Klasycznym przykładem mydła twardego jest **stearynian sodu** ($\text{C}_{17}\text{H}_{35}\text{COONa}$). W wodzie rozpuszcza się i dysocjuje (rozpada) na jony:
 
 $$
 \text{C}_{17}\text{H}_{35}\text{COONa} \xrightarrow{\text{H}_2\text{O}} \text{C}_{17}\text{H}_{35}\text{COO}^- + \text{Na}^+
 $$
 
-Całą „brudną robotę” wykonuje anion stearynianowy $\text{C}_{17}\text{H}_{35}\text{COO}^-$. Dlaczego jest taki wyjątkowy? Bo ma **budowę amfifilową** (z gr. *amphi* – podwójny, *philos* – lubiący), czyli łączy w jednej drobinie dwa chemiczne przeciwieństwa:
+Całą pracę myjącą wykonuje anion stearynianowy $\text{C}_{17}\text{H}_{35}\text{COO}^-$. Ma on **budowę amfifilową** (z gr. *amphi* – podwójny, *philos* – lubiący), czyli łączy w jednej drobinie dwa chemiczne przeciwieństwa:
 
-1. **Długi, niepolarny, hydrofobowy „ogon” ($\text{C}_{17}\text{H}_{35}-$):** boi się wody (woda go wypycha), ale za to uwielbia tłuszcze (jest *lipofilowy*) – świetnie łączy się z nimi oddziaływaniami van der Waalsa.
-2. **Mała, jonowa, hydrofilowa „główka” ($-\text{COO}^-$):** ma pełny ładunek ujemny, więc bardzo silnie przyciąga dodatnie bieguny ($\delta^+$) dipoli wody!
+1. **Długi, niepolarny, hydrofobowy „ogon” ($\text{C}_{17}\text{H}_{35}-$):** woda go wypycha, ale za to chętnie łączy się z niepolarnymi tłuszczami (jest *lipofilowy*) za pomocą słabych **oddziaływań van der Waalsa** (przyciągań między stykającymi się niepolarnymi powierzchniami).
+2. **Mała, jonowa, hydrofilowa „główka” ($-\text{COO}^-$):** ma pełny ładunek ujemny, więc bardzo silnie przyciąga dodatnie bieguny ($\delta^+$) polarnych cząsteczek wody.
 
 ```callout
 kind: definicja
@@ -56,7 +73,9 @@ To właśnie zobaczysz w klasycznym **doświadczeniu z pieprzem na wodzie**: gdy
 
 ### 2. Zamykają tłuszcz w mikroskopijnych kulkach – powstawanie miceli
 
-Najpierw obejrzyj tę „akcję ratunkową” na modelu.
+Gdy woda z mydłem dociera do tłustej plamy, hydrofobowe ogony anionów wbijają się w tłuszcz, a ujemne, hydrofilowe główki $-\text{COO}^-$ pozostają od strony wody. Podczas pocierania tłuszcz rozpada się na drobne kropelki szczelnie otoczone anionami mydła – takie kuliste struktury nazywamy **micelami**.
+
+Ponieważ wszystkie micele mają ujemnie naładowaną powierzchnię, odpychają się od siebie i nie zlewają z powrotem w jedną plamę. Tworzą mleczną **emulsję** (trwałą mieszaninę drobnych kropelek jednej cieczy zawieszonych w drugiej), którą strumień wody łatwo spłukuje. Obejrzyj ten mechanizm na modelu.
 
 ```scene
 model: chemia/cis-tluszcze-i-micele-mydla
@@ -157,7 +176,11 @@ items:
 
 ## Dlaczego mydło przegrywa z twardą wodą?
 
-Sprawdź na modelu, co jony wapnia robią z anionami mydła.
+**Twarda woda** zawiera podwyższone stężenie rozpuszczonych dwudodatnich kationów metali – przede wszystkim **jonów wapnia ($\text{Ca}^{2+}$)** i **jonów magnezu ($\text{Mg}^{2+}$)** ze skał wapiennych i dolomitowych.
+
+Mydła sodowe i potasowe dobrze rozpuszczają się w wodzie, ale **sole wapniowe i magnezowe wyższych kwasów tłuszczowych są praktycznie nierozpuszczalne**. Gdy mydło trafia do twardej wody, każdy jon $\text{Ca}^{2+}$ lub $\text{Mg}^{2+}$ wiąże dwa ujemne aniony mydła i strąca je z roztworu jako szarobiały osad.
+
+Sprawdź teraz na modelu, jak jony wapnia zabierają aniony z miceli.
 
 ```scene
 model: chemia/cis-tluszcze-i-micele-mydla
@@ -208,11 +231,7 @@ parts:
     text: 'Suma zawsze wynosi 14: część w miceli, część w osadzie.'
 ```
 
-Teraz rozwikłamy drugą zagadkę: dlaczego w twardej wodzie mydło prawie się nie pieni i zostawia na wannie trudny do domycia szarobiały nalot?
-
-**Twarda woda** to woda zawierająca podwyższone stężenie rozpuszczonych dwudodatnich kationów metali – przede wszystkim **jonów wapnia ($\text{Ca}^{2+}$)** oraz **jonów magnezu ($\text{Mg}^{2+}$)** (pochodzących z rozpuszczania skał wapiennych i dolomitowych).
-
-Mydła sodowe i potasowe są dobrze rozpuszczalne w wodzie, więc dostarczają wolnych anionów $\text{C}_{17}\text{H}_{35}\text{COO}^-$ do tworzenia piany i miceli. Niestety, **sole wapniowe i magnezowe wyższych kwasów tłuszczowych są w wodzie praktycznie nierozpuszczalne**! Gdy tylko mydło trafi do twardej wody, jony $\text{Ca}^{2+}$ i $\text{Mg}^{2+}$ natychmiast „porywają” aniony mydła i strącają je z roztworu w postaci kłaczkowatego, szarobiałego osadu:
+W wodzie twardej aniony mydła szybko znikają z roztworu, tworząc nierozpuszczalny osad według równań jonowych skróconych:
 
 $$
 2\text{C}_{17}\text{H}_{35}\text{COO}^- + \text{Ca}^{2+} \to (\text{C}_{17}\text{H}_{35}\text{COO})_2\text{Ca}\downarrow
@@ -246,16 +265,16 @@ text: 'Podczas całej pracy noś **okulary ochronne**, fartuch oraz **rękawiczk
 ### Etap I: Otrzymywanie mydła (dwa warianty do wyboru z nauczycielem)
 
 - **Wariant A – klasyczna reakcja zmydlania tłuszczu (hydroliza zasadowa):**
-  Tłuszcz właściwy (np. $10\text{ g}$ oleju roślinnego lub kokosowego) ogrzewa się ostrożnie w zlewce w łaźni wodnej z roztworem $\text{NaOH}$ (np. $15\text{ cm}^3$ ok. $20\%$ roztworu $\text{NaOH}$ z niewielkim dodatkiem etanolu ułatwiającego mieszanie faz) przez ok. $20\text{–}25\text{ min}$, stale mieszając bagietką. Zachodzi **reakcja zmydlania**, w której rozrywane są wiązania estrowe tłuszczu i powstaje mydło sodowe oraz glicerol:
+  Tłuszcz właściwy (np. $10\text{ g}$ oleju roślinnego lub kokosowego) ogrzewa się w zlewce w łaźni wodnej z roztworem $\text{NaOH}$ ($15\text{ cm}^3$ ok. $20\%$ roztworu z niewielkim dodatkiem etanolu ułatwiającego mieszanie) przez ok. $20\text{–}25\text{ min}$. Zachodzi **reakcja zmydlania** (rozkład wiązań estrowych tłuszczu przez mocną zasadę), w której powstają mydło sodowe i glicerol:
 
 $$
 \text{C}_3\text{H}_5(\text{OOCC}_{17}\text{H}_{35})_3 + 3\text{NaOH} \xrightarrow{T} 3\text{C}_{17}\text{H}_{35}\text{COONa} + \text{C}_3\text{H}_5(\text{OH})_3
 $$
 
-  Następnie mieszaninę wlewa się do nasyconego roztworu chlorku sodu ($\text{NaCl}$) – zachodzi **wysalanie** (mydło wytrąca się na powierzchni jako biały skrzep, podczas gdy glicerol i nadmiar $\text{NaOH}$ zostają w roztworze). Produkt odsącza się na lejku i przemywa odrobiną zimnej wody.
+  Następnie mieszaninę wlewa się do nasyconego roztworu chlorku sodu ($\text{NaCl}$). Zachodzi **wysalanie** – silne stężenie soli obniża rozpuszczalność mydła, więc wytrąca się ono na powierzchni jako biały skrzep, a glicerol i nadmiar $\text{NaOH}$ zostają w roztworze. Produkt odsącza się na lejku i przemywa zimną wodą.
 
 - **Wariant B – bezpieczny projekt z bazy mydlanej (glicerynowej) i analiza składu INCI:**
-  Zespół analizuje etykietę składników kosmetycznej bazy mydlanej (wyszukując nazwy INCI mydeł, np. *Sodium Stearate* = stearynian sodu, *Sodium Palmitate* = palmitynian sodu, *Sodium Cocoate*, *Glycerin* = glicerol), odważa ok. $30\text{ g}$ bazy pokrojonej w kostkę, topi ją łagodnie w zlewce w kąpieli wodnej ($60\text{–}70^\circ\text{C}$), dobiera bezpieczne dodatki (np. $2\text{–}3$ krople olejku zapachowego, szczyptę płatków owsianych lub naturalnego barwnika), wlewa do silikonowej foremki i studzi do zastygnięcia.
+  Zespół analizuje etykietę kosmetycznej bazy mydlanej w systemie **INCI** (międzynarodowy system nazewnictwa składników kosmetyków, np. *Sodium Stearate* = stearynian sodu, *Sodium Palmitate* = palmitynian sodu, *Glycerin* = glicerol). Odważa ok. $30\text{ g}$ bazy, topi ją łagodnie w kąpieli wodnej ($60\text{–}70^\circ\text{C}$), dobiera bezpieczne dodatki (np. $2\text{–}3$ krople olejku zapachowego lub płatki owsiane), wlewa do foremki i studzi.
 
 ### Etap II: Samodzielne badanie właściwości otrzymanego mydła
 

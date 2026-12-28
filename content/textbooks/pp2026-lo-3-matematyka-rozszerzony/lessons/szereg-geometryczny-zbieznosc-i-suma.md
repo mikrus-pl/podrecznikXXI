@@ -13,9 +13,13 @@ keywords: [szereg geometryczny, znak sumy sigma, zbieżność szeregu, suma szer
 
 ## Paradoks biegacza – czy nieskończenie wiele liczb może dać skończoną sumę?
 
-Wyobraź sobie prostą bieżnię o długości dokładnie $1\text{ m}$ oraz biegacza, który w pierwszym kroku pokonuje połowę trasy ($\frac{1}{2}\text{ m}$). W drugim kroku biegacz pokonuje połowę **pozostałego** odcinka, czyli $\frac{1}{4}\text{ m}$. W trzecim kroku pokonuje połowę tego, co jeszcze zostało, czyli $\frac{1}{8}\text{ m}$, w czwartym kroku $\frac{1}{16}\text{ m}$ i tak bez końca. Czy biegacz przekroczy kiedyś linię mety na pierwszym metrze?
+W fizyce, finansach i informatyce często pojawiają się procesy trwające w nieskończoność, które mimo to dają skończony wynik. Tak działa droga odbijającej się piłki, wartość renty wieczystej albo zamiana ułamka dziesiętnego okresowego na ułamek zwykły. Zrozumienie, kiedy nieskończona suma ma skończoną wartość, otwiera drogę do opisu wszystkich takich zjawisk jednym prostym wzorem.
 
-Zanim zaczniesz liczyć, zobacz kroki biegacza jako kawałki kwadratu o polu $1$.
+Zacznijmy od słynnego starożytnego **paradoksu** (czyli pozornej sprzeczności logicznej), znanego jako paradoks Zenona z Elei. Wyobraź sobie bieżnię o długości $1\text{ m}$ oraz biegacza, który w pierwszym kroku pokonuje połowę trasy ($\frac{1}{2}\text{ m}$). W drugim kroku pokonuje połowę **pozostałego** odcinka ($\frac{1}{4}\text{ m}$), w trzecim połowę reszty ($\frac{1}{8}\text{ m}$), i tak bez końca.
+
+Nie potrafimy dodać nieskończenie wielu liczb naraz, dlatego badamy kolejne **sumy częściowe** $S_1, S_2, S_3, \dots$ – czyli zwykłe, skończone sumy pierwszego, dwóch pierwszych, trzech pierwszych itd. składników. Po $n$ krokach przebyta droga wynosi $S_n = 1 - \frac{1}{2^n}\text{ m}$, a do mety brakuje dokładnie $\frac{1}{2^n}\text{ m}$.
+
+Zanim wyprowadzimy ogólny wzór, obejrzyj te sumy częściowe jako kolejne kawałki kwadratu o polu $1$.
 
 ```scene
 model: matematyka/szereg-geometryczny-kwadrat
@@ -66,9 +70,11 @@ Zsumuj kolejno przebyte odcinki po jednym, dwóch, trzech i czterech krokach:
 - po $3$ krokach łączna droga wynosi $S_3 = \frac{3}{4} + \frac{1}{8}$, czyli $\frac{7}{8}\text{ m}$, więc do mety brakuje $\frac{1}{8}\text{ m}$;
 - po $4$ krokach łączna droga wynosi $S_4 = \frac{7}{8} + \frac{1}{16}$, czyli $\frac{15}{16}\text{ m}$, więc do mety brakuje $\frac{1}{16}\text{ m}$.
 
-Po $n$ krokach przebyta droga wynosi $S_n = 1 - \frac{1}{2^n}\text{ m}$, a brakujący fragment trasy ma długość $\frac{1}{2^n}\text{ m}$. Każdy kolejny krok zmniejsza ten brakujący odcinek o połowę. Gdy liczba kroków $n$ rośnie do nieskończoności, brakujący odcinek $\frac{1}{2^n}$ dąży do zera, a przebyta droga $S_n$ zbliża się dowolnie blisko do liczby $1$ – nigdy jej nie przekraczając.
+Gdy liczba kroków $n$ rośnie bez ograniczeń, brakujący odcinek $\frac{1}{2^n}$ staje się dowolnie mały i dąży do zera. Przebyta droga $S_n$ zbliża się wtedy dowolnie blisko do liczby $1$, nigdy jej nie przekraczając. Liczbę, do której zbliżają się kolejne sumy częściowe, nazywamy ich **granicą**.
 
-Zauważ, jak zasadniczo różni się ta sytuacja od dodawania $1 + 2 + 4 + 8 + \dots$, gdzie kolejne sumy ($1, 3, 7, 15, \dots$) rosną nieograniczenie. Znany z poziomu podstawowego wzór na sumę $n$ początkowych wyrazów ciągu geometrycznego działa wyłącznie dla ustalonej, **skończonej** liczby składników. W fizyce (np. droga piłki odbijającej się wielokrotnie od podłogi), finansach, geometrii fraktalnej i przy ułamkach dziesiętnych okresowych (takich jak $0{,}(3) = 0{,}3 + 0{,}03 + 0{,}003 + \dots$) spotykamy jednak sumy o **nieskończenie wielu** składnikach. Aby nadać takim sumom ścisły sens liczbowy, łączymy wzór na sumę ciągu geometrycznego z pojęciem granicy ciągu.
+Zupełnie inaczej zachowuje się dodawanie $1 + 2 + 4 + 8 + \dots$, gdzie kolejne sumy częściowe ($1, 3, 7, 15, \dots$) rosną bez końca. Znanego z poziomu podstawowego wzoru na sumę ciągu geometrycznego wolno użyć tylko dla **skończonej** liczby składników.
+
+W praktyce spotykamy jednak sumy o **nieskończenie wielu** składnikach. Pojawiają się przy **ułamkach dziesiętnych okresowych** (ułamkach z nieskończenie powtarzającą się grupą cyfr, np. $0{,}(3) = 0{,}3 + 0{,}03 + 0{,}003 + \dots$) oraz przy **fraktalach** (figurach z nieskończenie wielu pomniejszonych kopii samych siebie). Aby nadać takim sumom ścisły sens liczbowy, łączymy wzór na sumę ciągu geometrycznego z pojęciem granicy ciągu.
 
 ```recap
 title: Zanim zaczniesz – przypomnij sobie trzy fundamenty z poziomu podstawowego
@@ -79,7 +85,7 @@ tabs:
     link: /lekcja/pp2026-lo-3-matematyka-podstawowy/ciag-geometryczny
     linkLabel: Wróć do ciągu geometrycznego
   - label: Potęgi liczb ułamkowych i ujemnych
-    text: 'Podnosząc ułamek właściwy do coraz większej potęgi naturalnej, otrzymujemy coraz mniejsze liczby (na przykład $\left(\frac{1}{2}\right)^3 = \frac{1}{8}$, a $\left(\frac{1}{2}\right)^{10} = \frac{1}{1024}$). Potęga liczby ujemnej zmienia znak co wykładnik: parzysty wykładnik daje wynik dodatni, a nieparzysty ujemny.'
+    text: 'Podnosząc ułamek właściwy (mniejszy od $1$ co do wartości bezwzględnej) do coraz większej potęgi naturalnej, otrzymujemy coraz mniejsze liczby, np. $\left(\frac{1}{2}\right)^3 = \frac{1}{8}$ i $\left(\frac{1}{2}\right)^{10} = \frac{1}{1024}$. Potęga liczby ujemnej zmienia znak co wykładnik: parzysty wykładnik daje wynik dodatni, a nieparzysty ujemny.'
     link: /lekcja/pp2026-lo-1-matematyka-podstawowy/podstawy-potegi-i-pierwiastki
     linkLabel: Wróć do potęg i pierwiastków
   - label: Wartość bezwzględna jako odległość
@@ -112,7 +118,11 @@ $$
 \sum_{k=1}^{4} 2 \cdot 3^{k-1} = 2 + 6 + 18 + 54
 $$
 
-Pod symbolem $\sum$ wpisujemy **indeks startowy** ($k = 1$), nad symbolem **indeks końcowy** ($4$), a po prawej stronie **wzór ogólny składnika** zależny od zmiennej $k$. Litera użyta jako indeks sumowania jest wyłącznie licznikiem – zapisy $\sum_{k=1}^{4} 2 \cdot 3^{k-1}$ oraz $\sum_{n=1}^{4} 2 \cdot 3^{n-1}$ oznaczają dokładnie tę samą liczbę $80$. Możesz też zacząć numerację od zera: ta sama suma zapisana od $k = 0$ ma postać $\sum_{k=0}^{3} 2 \cdot 3^{k}$, ponieważ dla $k = 0, 1, 2, 3$ wyrażenie $2 \cdot 3^k$ daje kolejno $2, 6, 18, 54$.
+Pod symbolem $\sum$ wpisujemy **indeks startowy** ($k = 1$), nad symbolem **indeks końcowy** ($4$), a po prawej stronie **wzór ogólny składnika** zależny od $k$. Litera będąca indeksem sumowania pełni rolę zwykłego licznika – zapisy $\sum_{k=1}^{4} 2 \cdot 3^{k-1}$ oraz $\sum_{n=1}^{4} 2 \cdot 3^{n-1}$ oznaczają dokładnie tę samą liczbę $80$.
+
+Numerację można też rozpocząć od zera: ta sama suma zapisana od $k = 0$ ma postać $\sum_{k=0}^{3} 2 \cdot 3^{k}$. Dla $k = 0, 1, 2, 3$ wyrażenie $2 \cdot 3^k$ daje kolejno te same składniki: $2, 6, 18, 54$.
+
+Zwróć też uwagę na różnicę między dwoma pojęciami, które uczniowie często mylą. **Ciąg** to uporządkowana lista oddzielnych liczb, na przykład $\frac{1}{2}, \frac{1}{4}, \frac{1}{8}, \dots$ (oddzielamy je przecinkami). **Szereg** to nieskończone dodawanie kolejnych wyrazów tego ciągu: $\frac{1}{2} + \frac{1}{4} + \frac{1}{8} + \dots$ (łączymy je znakami plus).
 
 Gdy składników jest nieskończenie wiele, nad symbolem $\sum$ wpisujemy znak nieskończoności $\infty$:
 
@@ -136,7 +146,7 @@ text: |
   S_n = \sum_{k=1}^{n} a_1 q^{k-1} = a_1 + a_1 q + \dots + a_1 q^{n-1}
   $$
 
-  Mówimy, że szereg geometryczny jest **zbieżny**, jeśli ciąg jego sum częściowych $(S_n)$ ma skończoną granicę właściwą $S = \lim_{n \to \infty} S_n$. Liczbę $S$ nazywamy wówczas **sumą szeregu geometrycznego**. Jeśli granica ciągu $(S_n)$ nie istnieje albo jest nieskończona, szereg nazywamy **rozbieżnym**.
+  Mówimy, że szereg geometryczny jest **zbieżny**, jeśli ciąg jego sum częściowych $(S_n)$ zbliża się do jednej skończonej liczby $S = \lim_{n \to \infty} S_n$ (ma skończoną granicę właściwą). Liczbę $S$ nazywamy wówczas **sumą szeregu geometrycznego**. Jeśli ciąg $(S_n)$ ucieka do nieskończoności albo waha się bez zatrzymania (nie ma skończonej granicy), szereg nazywamy **rozbieżnym**.
 ```
 
 ```callout
@@ -147,6 +157,20 @@ text: |
 ```
 
 ## Kiedy szereg geometryczny jest zbieżny? Wyprowadzenie wzoru na sumę
+
+Nie każda nieskończona suma daje skończoną liczbę. O tym, czy szereg geometryczny (o niezerowym pierwszym wyrazie $a_1 \neq 0$) jest zbieżny, decyduje wyłącznie jego iloraz $q$.
+
+Jeśli wartość bezwzględna ilorazu jest mniejsza od $1$ (zapisujemy $\lvert q \rvert < 1$, czyli $-1 < q < 1$), to każdy kolejny składnik jest mniejszy od poprzedniego pod względem wielkości, niezależnie od znaku. Jeśli natomiast $\lvert q \rvert \ge 1$, składniki nie maleją do zera i sumy częściowe nie potrafią zatrzymać się przy żadnej liczbie.
+
+Sprawdźmy te zachowania najpierw na pięciu konkretnych wartościach ilorazu $q$ dla szeregu o pierwszym wyrazie $a_1 = 1$:
+
+- **Przypadek 1 ($q = \frac{1}{2}$):** składniki to $1, \frac{1}{2}, \frac{1}{4}, \frac{1}{8}, \dots$. Wyrazy maleją bardzo szybko, a potęga $\left(\frac{1}{2}\right)^n$ dąży do $0$, więc sumy częściowe dążą do skończonej liczby $2$.
+- **Przypadek 2 ($q = -\frac{1}{3}$):** składniki to $1, -\frac{1}{3}, \frac{1}{9}, -\frac{1}{27}, \dots$. To przykład **szeregu naprzemiennego** (znaki kolejnych składników zmieniają się na przemian: plus, minus, plus, minus). Odległość potęgi $\left(-\frac{1}{3}\right)^n$ od zera wynosi $\frac{1}{3^n}$ i dąży do $0$, więc sumy częściowe zbliżają się z obu stron do liczby $\frac{3}{4}$.
+- **Przypadek 3 ($q = 1$):** składniki to $1, 1, 1, 1, \dots$. Suma częściowa wynosi $S_n = n$, co dąży do $+\infty$ – szereg jest rozbieżny.
+- **Przypadek 4 ($q = -1$):** składniki to $1, -1, 1, -1, \dots$. Kolejne sumy częściowe to $S_1 = 1$, $S_2 = 0$, $S_3 = 1$, $S_4 = 0$ i tak bez końca. Ciąg sum częściowych skacze między liczbami $1$ i $0$, więc **nie ma granicy** – szereg jest rozbieżny.
+- **Przypadek 5 ($q = 2$ lub $q = -2$):** kolejne wyrazy mają coraz większe wartości bezwzględne ($1, 2, 4, 8, \dots$ albo $1, -2, 4, -8, \dots$). Ciąg sum częściowych ucieka coraz dalej od zera – szereg jest rozbieżny.
+
+Przetestuj te pięć przypadków i wartości pośrednie na interaktywnym wykresie sum częściowych.
 
 ```scene
 model: matematyka/szereg-geometryczny-kwadrat
@@ -193,15 +217,9 @@ parts:
     text: 'Szereg o $a_1 \neq 0$ jest zbieżny dokładnie dla $q \in (-1;\; 1)$ – zaznaczony przedział; końce nie należą.'
 ```
 
-Sprawdźmy najpierw na konkretnych liczbach, jak zachowuje się ciąg sum częściowych $(S_n)$ szeregu o pierwszym wyrazie $a_1 = 1$ dla różnych wartości ilorazu $q$:
+Pięć powyższych prób ujawnia ogólną zasadę dla $a_1 \neq 0$. O zbieżności szeregu decyduje zachowanie potęgi $q^n$ we wzorze na sumę częściową. Gdy $\lvert q \rvert < 1$, ciąg $(q^n)$ dąży do zera, co zapewnia skończoną granicę sum częściowych.
 
-- **Przypadek 1 ($q = \frac{1}{2}$):** składniki to $1, \frac{1}{2}, \frac{1}{4}, \frac{1}{8}, \dots$. Wyrazy maleją bardzo szybko, a potęga $\left(\frac{1}{2}\right)^n$ dąży do $0$, więc sumy częściowe dążą do skończonej liczby $2$.
-- **Przypadek 2 ($q = -\frac{1}{3}$):** składniki to $1, -\frac{1}{3}, \frac{1}{9}, -\frac{1}{27}, \dots$. Znaki zmieniają się naprzemiennie, ale odległość potęgi $\left(-\frac{1}{3}\right)^n$ od zera wynosi $\frac{1}{3^n}$ i dąży do $0$. Dlatego ciąg sum częściowych zbliża się z obu stron do jednej konkretnej liczby $\frac{3}{4}$.
-- **Przypadek 3 ($q = 1$):** składniki to $1, 1, 1, 1, \dots$. Suma częściowa wynosi $S_n = n$, co dąży do $+\infty$ – szereg jest rozbieżny.
-- **Przypadek 4 ($q = -1$):** składniki to $1, -1, 1, -1, \dots$. Kolejne sumy częściowe to $S_1 = 1$, $S_2 = 0$, $S_3 = 1$, $S_4 = 0$ i tak bez końca. Ciąg sum częściowych skacze między liczbami $1$ i $0$, więc **nie ma granicy** – szereg jest rozbieżny.
-- **Przypadek 5 ($q = 2$ lub $q = -2$):** kolejne wyrazy mają coraz większe wartości bezwzględne ($1, 2, 4, 8, \dots$ albo $1, -2, 4, -8, \dots$), więc ciąg sum częściowych nie dąży do żadnej skończonej liczby – szereg jest rozbieżny.
-
-Te pięć prób ujawnia pełną zasadę: dla $a_1 \neq 0$ zbieżność szeregu rozstrzyga się przez zachowanie ciągu $(q^n)$ we wzorze na sumę częściową. Gdy $\lvert q \rvert < 1$, ciąg $(q^n)$ dąży do zera, co gwarantuje skończoną granicę sum częściowych. Natomiast dla $\lvert q \rvert \ge 1$ (i $a_1 \neq 0$) szereg jest zawsze rozbieżny: przy $q = 1$ sumy $S_n = n \cdot a_1$ dążą do $+\infty$ lub $-\infty$, a przy $q > 1$ lub $q \le -1$ ciąg $(q^n)$ nie ma granicy skończonej, więc $(S_n)$ także nie zbiega do żadnej liczby. Przeprowadźmy teraz formalne wyprowadzenie wzoru na sumę szeregu geometrycznego.
+Gdy natomiast $\lvert q \rvert \ge 1$ (przy $a_1 \neq 0$), szereg jest zawsze rozbieżny. Dla $q = 1$ sumy $S_n = n \cdot a_1$ dążą do $+\infty$ lub $-\infty$. Dla $q > 1$ oraz $q \le -1$ ciąg $(q^n)$ nie ma skończonej granicy, więc ciąg $(S_n)$ także nie zbiega do żadnej liczby. Przeprowadźmy teraz formalne wyprowadzenie wzoru na sumę.
 
 ```derivation
 title: Wzór na sumę zbieżnego szeregu geometrycznego
@@ -268,7 +286,7 @@ pairs:
 
 ## Zastosowania szeregu geometrycznego: ułamki okresowe i równania ze zmienną w ilorazie
 
-Wzór na sumę zbieżnego szeregu geometrycznego otwiera drzwi do rozwiązywania dwóch klasycznych typów problemów, które bez pojęcia granicy sprawiały kłopoty: dokładnej zamiany ułamków dziesiętnych okresowych na ułamki zwykłe oraz rozwiązywania równań, w których niewiadoma występuje wewnątrz nieskończonej sumy.
+Wzór na sumę zbieżnego szeregu geometrycznego rozwiązuje dwa klasyczne problemy. Pierwszym jest dokładna zamiana ułamków dziesiętnych okresowych na ułamki zwykłe. Drugim jest rozwiązywanie równań, w których niewiadoma występuje wewnątrz nieskończonej sumy.
 
 Zobacz najpierw, jak zapisać ułamek okresowy $0{,}2(7)$ jako ułamek zwykły bez zgadywania regułek pamięciowych.
 
@@ -304,7 +322,7 @@ parts:
 result: 'Sprawdzenie dzieleniem pisemnym: $5 : 18$ daje $0{,}2$ i resztę $14$, potem $140 : 18 = 7$ znowu z resztą $14$ – siódemki powtarzają się bez końca, czyli wychodzi dokładnie $0{,}2(7)$.'
 ```
 
-Drugi niezwykle ważny typ zadań to **równania z nieskończonym szeregiem geometrycznym**, w których niewiadoma $x$ występuje w ilorazie $q$. Pamiętaj: tutaj warunek zbieżności $\lvert q(x) \rvert < 1$ pełni funkcję **dziedziny równania**! Jeśli po rozwiązaniu równania algebraicznego któryś z kandydatów nie spełnia warunku $\lvert q(x) \rvert < 1$, musisz bezwzględnie odrzucić tego kandydata.
+Drugi ważny typ zadań to **równania z nieskończonym szeregiem geometrycznym**, w których niewiadoma $x$ występuje w ilorazie $q$. Pamiętaj: warunek zbieżności $\lvert q(x) \rvert < 1$ pełni tu funkcję **dziedziny równania**, czyli zbioru tych wartości $x$, dla których nieskończona suma w ogóle istnieje. Jeśli wyliczony kandydat na rozwiązanie nie spełnia warunku $\lvert q(x) \rvert < 1$, musisz bezwzględnie odrzucić tego kandydata.
 
 ```recap
 title: Zanim rozwiążesz równanie z szeregiem – przypomnij sobie dziedzinę i nierówności

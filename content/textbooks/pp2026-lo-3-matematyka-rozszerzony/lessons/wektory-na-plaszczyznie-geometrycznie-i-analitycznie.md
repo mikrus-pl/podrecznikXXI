@@ -22,11 +22,11 @@ keywords:
 
 ## Dron w locie i boczny wiatr – dlaczego sama liczba nie wystarczy?
 
-Wyobraź sobie operatora drona ratowniczego, który śledzi lot na cyfrowej mapie w układzie współrzędnych (jedna jednostka odpowiada $1\ \text{km}$, oś $Ox$ wskazuje wschód, a oś $Oy$ wskazuje północ). Dron startuje z lądowiska $A(1, 2)$ i dolatuje do wieży obserwacyjnej $B(5, 5)$. Gdyby operator zapisał w raporcie jedynie jedną liczbę – odległość $5\ \text{km}$ – inny ratownik nie wiedziałby, w którym miejscu znalazł się dron, ponieważ w odległości $5\ \text{km}$ od punktu $A(1, 2)$ leży cały okrąg złożony z nieskończenie wielu punktów.
+Wyobraź sobie operatora drona ratowniczego, który śledzi lot na cyfrowej mapie w układzie współrzędnych ($1$ jednostka to $1\ \text{km}$, oś $Ox$ wskazuje wschód, a oś $Oy$ północ). Dron startuje z lądowiska $A(1, 2)$ i dolatuje do wieży obserwacyjnej $B(5, 5)$. Gdyby raport zawierał tylko jedną liczbę – odległość $5\ \text{km}$ – inny ratownik nie wiedziałby, gdzie znajduje się dron. W odległości $5\ \text{km}$ od $A(1, 2)$ leży bowiem cały okrąg złożony z nieskończenie wielu punktów.
 
-Pełną informację o takim przemieszczeniu daje dopiero opis uwzględniający jednocześnie **jak daleko** i **w którą stronę** przesunął się dron: o $4\ \text{km}$ na wschód (ponieważ $5 - 1 = 4$) oraz o $3\ \text{km}$ na północ (ponieważ $5 - 2 = 3$). Co więcej, jeśli w czasie kolejnego etapu lotu dron otrzymuje rozkaz przesunięcia o $2\ \text{km}$ na wschód i $1\ \text{km}$ na południe, a jednocześnie boczny wiatr znosi maszynę o dodatkowy $1\ \text{km}$ na wschód, to końcowe przemieszczenie powstaje przez złożenie obu ruchów.
+Pełną informację daje dopiero opis podający jednocześnie **jak daleko** i **w którą stronę** przesunął się dron: o $4\ \text{km}$ na wschód ($5 - 1 = 4$) oraz o $3\ \text{km}$ na północ ($5 - 2 = 3$). W kolejnym etapie dron dostaje rozkaz przesunięcia o $2\ \text{km}$ na wschód i $1\ \text{km}$ na południe. Jeśli boczny wiatr znosi maszynę o dodatkowy $1\ \text{km}$ na wschód, końcowe przemieszczenie powstaje przez złożenie obu tych ruchów.
 
-Właśnie dlatego matematycy i fizycy wprowadzili pojęcie **wektora**. Zwykła liczba (nazywana **skalarem**) opisuje jedynie wielkość, taką jak masa, temperatura czy pole powierzchni. Wektor rozwiązuje ograniczenie zwykłych liczb: w jednym obiekcie łączy **kierunek**, **zwrot** oraz **długość**, a na dodatek pozwala wykonywać obliczenia algebraiczne na przemieszczeniach, prędkościach, siłach i figurach geometrycznych bez żmudnego układania równań prostych.
+Właśnie dlatego w fizyce, nawigacji, grafice komputerowej i matematyce wprowadzono pojęcie **wektora**. Zwykła liczba (nazywana **skalarem**) opisuje jedynie wielkość, taką jak masa, temperatura czy pole powierzchni. Wektor łączy w jednym obiekcie **kierunek**, **zwrot** oraz **długość**, a przy tym nie jest na stałe przywiązany do jednego miejsca na mapie. Pozwala to obliczać przemieszczenia, siły i wierzchołki figur za pomocą **metody geometrycznej** (rysunkowej, ze strzałkami) oraz **metody analitycznej** (rachunkowej, na współrzędnych).
 
 ```recap
 title: 'Zanim zaczniesz – przypomnij sobie trzy narzędzia z geometrii na płaszczyźnie'
@@ -53,8 +53,17 @@ tabs:
 W geometrii **wektor** $\overrightarrow{AB}$ to uporządkowana para punktów $(A, B)$ przedstawiana jako odcinek ze strzałką skierowaną od punktu $A$ do punktu $B$. Punkt $A$ nazywamy **początkiem wektora**, a punkt $B$ nazywamy **końcem wektora**. Każdy niezerowy wektor opisują dokładnie trzy cechy:
 
 1. **Kierunek** – wyznacza go prosta przechodząca przez punkty $A$ i $B$ (wszystkie proste równoległe do prostej $AB$ mają ten sam kierunek).
-2. **Zwrot** – określa, w którą z dwóch możliwych stron wzdłuż wybranego kierunku wskazuje grot strzałki (od $A$ do $B$ albo od $B$ do $A$).
-3. **Długość** (zwana też modułem wektora) – jest równa długości odcinka $AB$ i zapisujemy ją jako $\lvert \overrightarrow{AB} \rvert$.
+2. **Zwrot** – określa, w którą z dwóch stron wzdłuż wybranego kierunku wskazuje grot strzałki (od $A$ do $B$ albo od $B$ do $A$). Nie myl kierunku ze zwrotem: dwa pociągi jadące po tym samym prostym torze naprzeciwko siebie mają **ten sam kierunek** (linię toru), ale **przeciwne zwroty**.
+3. **Długość** (zwana też **modułem wektora**) – jest równa długości odcinka $AB$ i zapisujemy ją jako $\lvert \overrightarrow{AB} \rvert$ (zapis przypomina wartość bezwzględną, bo jak ona daje zawsze wynik nieujemny).
+
+Sprawdź teraz kluczową ideę rachunku wektorowego na dwóch konkretnych przemieszczeniach na mapie:
+
+- pierwsze prowadzi z punktu $A(1, 2)$ do punktu $B(5, 5)$ – zmiana pierwszej współrzędnej wynosi $5 - 1 = 4$, a drugiej $5 - 2 = 3$;
+- drugie prowadzi z punktu $C(-2, 0)$ do punktu $D(2, 3)$ – zmiana pierwszej współrzędnej wynosi $2 - (-2) = 4$, a drugiej $3 - 0 = 3$.
+
+Choć wektory $\overrightarrow{AB}$ i $\overrightarrow{CD}$ zaczepiono w różnych punktach płaszczyzny, oba opisują **identyczne przesunięcie**: o $4$ jednostki w prawo i o $3$ w górę. Mają ten sam kierunek, ten sam zwrot i tę samą długość równą $5$. Dlatego uznajemy je za **wektory równe** i piszemy $\overrightarrow{AB} = \overrightarrow{CD}$ oraz $\overrightarrow{AB} = [4, 3]$.
+
+Przetestuj wyznaczanie współrzędnych i przesuwanie wektora w inny punkt zaczepienia na poniższej scenie.
 
 ```scene
 model: matematyka/wektory-dodawanie
@@ -98,13 +107,6 @@ parts:
     name: Ten sam wektor zaczepiony w C
     text: 'Wektory równe: te same współrzędne, inny punkt zaczepienia. Koniec $D = C + \overrightarrow{AB}$.'
 ```
-
-Sprawdź teraz kluczową ideę rachunku wektorowego na konkretnym przykładzie liczbowym. Rozważ dwa przemieszczenia na mapie:
-
-- pierwsze prowadzi z punktu $A(1, 2)$ do punktu $B(5, 5)$ – zmiana pierwszej współrzędnej wynosi $5 - 1 = 4$, a zmiana drugiej współrzędnej wynosi $5 - 2 = 3$;
-- drugie prowadzi z punktu $C(-2, 0)$ do punktu $D(2, 3)$ – zmiana pierwszej współrzędnej wynosi $2 - (-2) = 4$, a zmiana drugiej współrzędnej wynosi $3 - 0 = 3$.
-
-Choć wektory $\overrightarrow{AB}$ i $\overrightarrow{CD}$ zaczepiono w innych punktach płaszczyzny, oba opisują **identyczne przesunięcie**: o $4$ jednostki w prawo i o $3$ jednostki w górę. Mają ten sam kierunek, ten sam zwrot i tę samą długość równą $5$. Dlatego w matematyce uznajemy takie wektory za **równe** i piszemy $\overrightarrow{AB} = \overrightarrow{CD}$ oraz $\overrightarrow{AB} = [4, 3]$.
 
 ```callout
 kind: definicja
@@ -176,6 +178,13 @@ result: 'Sprawdzenie: $\overrightarrow{CD} = [9 - 1,\; 1 - 7] = [8, -6]$ – dok
 
 ## Dodawanie i odejmowanie wektorów: geometrycznie i analitycznie
 
+Wróćmy do lotu drona. Załóżmy, że dron startuje z punktu $A(0, 0)$ i w pierwszym etapie leci o wektor $\vec{u} = [3, 1]$ do punktu $B(3, 1)$. W drugim etapie leci z $B(3, 1)$ o wektor $\vec{v} = [1, 4]$ do punktu $C(4, 5)$. Jakie jest łączne przemieszczenie z $A$ do $C$?
+
+- Wzdłuż osi $Ox$ dron przesunął się najpierw o $3$, a potem o $1$, czyli łącznie o $3 + 1 = 4$.
+- Wzdłuż osi $Oy$ dron przesunął się najpierw o $1$, a potem o $4$, czyli łącznie o $1 + 4 = 5$.
+
+Łączne przemieszczenie wynosi więc $\overrightarrow{AC} = [4, 5]$. Oznacza to, że **dodawanie wektorów** odpowiada składaniu kolejnych przesunięć. W geometrii tę samą operację wykonujemy bez współrzędnych za pomocą reguły trójkąta lub równoległoboku – obejrzyj obie metody poniżej.
+
 ```scene
 model: matematyka/wektory-dodawanie
 title: 'Dodawanie i odejmowanie wektorów'
@@ -234,13 +243,6 @@ parts:
     text: 'Od $O$ do końca $\vec{u} + (-\vec{v})$, a także od końca $\vec{v}$ do końca $\vec{u}$.'
 ```
 
-Wróćmy do lotu drona. Załóżmy, że dron startuje z punktu $A(0, 0)$, w pierwszym etapie przemieszcza się o wektor $\vec{u} = [3, 1]$ do punktu $B(3, 1)$, a w drugim etapie przemieszcza się z punktu $B(3, 1)$ o wektor $\vec{v} = [1, 4]$ do punktu $C(4, 5)$. Jakie jest łączne przemieszczenie drona z punktu $A$ do punktu $C$?
-
-- Wzdłuż osi $Ox$ dron przesunął się najpierw o $3$, a potem o $1$, czyli łącznie o $3 + 1 = 4$.
-- Wzdłuż osi $Oy$ dron przesunął się najpierw o $1$, a potem o $4$, czyli łącznie o $1 + 4 = 5$.
-
-Łączne przemieszczenie wynosi więc $\overrightarrow{AC} = [4, 5]$. Oznacza to, że **dodawanie wektorów** odpowiada składaniu kolejnych przesunięć! W geometrii możesz wykonać tę samą operację bez żadnych współrzędnych, na dwa równoważne sposoby.
-
 ```steps
 title: 'Jak dodać i odjąć dwa wektory na rysunku (metoda geometryczna)?'
 steps:
@@ -284,6 +286,16 @@ text: |
 
 ## Mnożenie wektora przez liczbę i warunek równoległości
 
+Wyobraź sobie teraz, że dron porusza się wzdłuż wektora bazowego $\vec{u} = [2, -1]$ (o długości $\sqrt{5}$). Co otrzymasz, gdy wydłużysz, skrócisz lub odwrócisz ten ruch przez pomnożenie wektora przez liczbę?
+
+- Powtórzenie ruchu trzy razy daje wektor $3\vec{u} = \vec{u} + \vec{u} + \vec{u} = [6, -3]$: kierunek i zwrot pozostają bez zmian, a długość rośnie trzykrotnie.
+- Pokonanie połowy tej drogi daje wektor $\frac{1}{2}\vec{u} = [1, -0{,}5]$: kierunek i zwrot pozostają te same, a długość maleje dwukrotnie.
+- Przemnożenie przez liczbę ujemną $-2$ daje wektor $-2\vec{u} = [-4, 2]$: kierunek nadal leży na tej samej prostej, długość rośnie dwukrotnie, ale **zwrot odwraca się na przeciwny**.
+
+Zauważ, jak prosto ta zasada pozwala badać równoległość. W równaniu kierunkowym prostej $y = ax + b$ proste pionowe nie mają **współczynnika kierunkowego** (liczby $a$ określającej nachylenie prostej). W języku wektorów ten wyjątek znika: dwa niezerowe wektory są równoległe dokładnie wtedy, gdy jeden powstaje z drugiego przez pomnożenie przez pewną niezerową liczbę rzeczywistą $k$.
+
+Sprawdź na poniższej scenie, jak zmienia się wektor $k\vec{u}$ w zależności od znaku i wielkości mnożnika $k$.
+
 ```scene
 model: matematyka/wektory-dodawanie
 title: 'Mnożenie wektora przez liczbę'
@@ -318,14 +330,6 @@ parts:
     text: 'Współrzędne mnożymy przez $k$: $[k u_x,\; k u_y]$; długość to $\lvert k \rvert \cdot \lvert \vec{u} \rvert$.'
 ```
 
-Wyobraź sobie teraz, że dron porusza się wzdłuż wektora bazowego $\vec{u} = [2, -1]$ (o długości $\sqrt{5}$). Co otrzymasz, jeśli wydłużysz lub skrócisz ten ruch określoną liczbę razy?
-
-- Powtórzenie ruchu trzy razy daje wektor $3\vec{u} = \vec{u} + \vec{u} + \vec{u}$, który ma współrzędne $[6, -3]$: kierunek i zwrot pozostają bez zmian, a długość rośnie trzykrotnie.
-- Pokonanie połowy tej drogi daje wektor $\frac{1}{2}\vec{u} = [1, -0{,}5]$: kierunek i zwrot pozostają te same, a długość maleje dwukrotnie.
-- Przemnożenie przez liczbę ujemną $-2$ daje wektor $-2\vec{u} = [-4, 2]$: kierunek nadal leży na tej samej prostej (lub prostej do niej równoległej), długość rośnie dwukrotnie, ale **zwrot odwraca się na przeciwny**.
-
-Zauważ, jak elegancko ta obserwacja rozwiązuje problem badania równoległości! W geometrii z równaniem kierunkowym prostej trzeba było osobno uważać na proste pionowe (które nie mają współczynnika kierunkowego). W języku wektorów ten problem znika całkowicie: dwa niezerowe wektory są równoległe dokładnie wtedy, gdy jeden powstaje z drugiego przez pomnożenie przez pewną niezerową liczbę rzeczywistą $k$.
-
 ```callout
 kind: definicja
 title: 'Mnożenie wektora przez liczbę rzeczywistą i równoległość wektorów'
@@ -350,7 +354,7 @@ text: |
   **Warunek równoległości:** dwa niezerowe wektory $\vec{u}$ i $\vec{v}$ są równoległe ($\vec{u} \parallel \vec{v}$) wtedy i tylko wtedy, gdy istnieje taka liczba rzeczywista $k \neq 0$, że $\vec{v} = k \cdot \vec{u}$.
 ```
 
-Sprawdźmy te wzory w pełnym przykładzie rachunkowym z kombinacją liniową wektorów i badaniem równoległości.
+Sprawdźmy te wzory na przykładzie z **kombinacją liniową wektorów** (czyli wyrażeniem powstałym przez pomnożenie wektorów przez liczby i ich dodanie lub odjęcie, jak $3\vec{u} - 2\vec{v}$) oraz z badaniem równoległości.
 
 ```derivation
 title: 'Kombinacja liniowa, długość i równoległość'
@@ -395,7 +399,7 @@ result: 'Wektor wynikowy to $\vec{w} = [6, -8]$ o długości $10$. Ponieważ zac
 
 ## Siła wektorów w geometrii – równoległobok bez równań prostych
 
-Zobacz teraz, jak rachunek wektorowy upraszcza klasyczne zadanie z geometrii analitycznej. Gdyby w zadaniu trzeba było wyznaczyć czwarty wierzchołek równoległoboku $ABCD$ bez wektorów, należałoby wyznaczyć równanie prostej $AB$, napisać prostą równoległą przez $C$, wyznaczyć prostą $BC$, napisać prostą równoległą przez $A$ i rozwiązać układ dwóch równań. Z wektorami rozwiązanie zajmuje dosłownie kilka linijek, ponieważ w równoległoboku $ABCD$ przeciwległe boki $AD$ oraz $BC$ są równoległe, równej długości i zgodnie skierowane: oznacza to jedną równość wektorów $\overrightarrow{AD} = \overrightarrow{BC}$!
+Zobacz teraz, jak rachunek wektorowy upraszcza klasyczne zadanie z geometrii analitycznej. Wyznaczanie czwartego wierzchołka równoległoboku $ABCD$ bez wektorów wymagałoby napisania czterech równań prostych i rozwiązania układu równań. Z wektorami wystarcza kilka linijek: przeciwległe boki $AD$ i $BC$ są równoległe, równej długości i zgodnie skierowane, więc zachodzi jedna równość $\overrightarrow{AD} = \overrightarrow{BC}$!
 
 ```derivation
 title: 'Czwarty wierzchołek równoległoboku'
@@ -642,5 +646,5 @@ questions:
 - **Wektor jako obiekt geometryczny i liczbowy:** wektor na płaszczyźnie określa kierunek, zwrot i długość; dwa wektory są równe wtedy i tylko wtedy, gdy mają identyczne współrzędne (niezależnie od punktu zaczepienia).
 - **Współrzędne i długość:** dla punktów $A(x_A, y_A)$ i $B(x_B, y_B)$ zachodzi $\overrightarrow{AB} = [x_B - x_A,\; y_B - y_A]$ (zawsze koniec minus początek!), a długość wektora $\vec{u} = [u_x, u_y]$ wynosi $\lvert \vec{u} \rvert = \sqrt{u_x^2 + u_y^2}$.
 - **Dodawanie i odejmowanie wektorów:** analitycznie dodajemy lub odejmujemy odpowiednie współrzędne, a geometrycznie stosujemy regułę trójkąta (składanie przemieszczeń) lub regułę równoległoboku (wspólny początek); różnica $\vec{u} - \vec{v}$ jest sumą wektora $\vec{u}$ i wektora przeciwnego $-\vec{v}$.
-- **Mnożenie przez liczbę i równoległość:** iloczyn $k \cdot \vec{u} = [k u_x, k u_y]$ zachowuje kierunek, zmienia długość do wartości $\lvert k \rvert \cdot \lvert \vec{u} \rvert$ oraz zachowuje zwrot dla $k > 0$, a odwraca zwrot dla $k < 0$; dwa niezerowe wektory są równoległe dokładnie wtedy, gdy $\vec{v} = k \cdot \vec{u}$ dla pewnego $k \neq 0$.
+- **Mnożenie przez liczbę i równoległość:** iloczyn $k \cdot \vec{u} = [k u_x, k u_y]$ zachowuje kierunek, zmienia długość do $\lvert k \rvert \cdot \lvert \vec{u} \rvert$ oraz zachowuje zwrot dla $k > 0$, a odwraca dla $k < 0$. Dwa niezerowe wektory są równoległe dokładnie wtedy, gdy $\vec{v} = k \cdot \vec{u}$ dla pewnego $k \neq 0$.
 - **Zastosowania w geometrii:** równości wektorowe (takie jak $\overrightarrow{AD} = \overrightarrow{BC}$ w równoległoboku albo $\overrightarrow{AP} = \frac{1}{3}\overrightarrow{AB}$ przy podziale odcinka) pozwalają wyznaczać nieznane punkty szybko i bez pisania równań prostych.

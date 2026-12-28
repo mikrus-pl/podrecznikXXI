@@ -13,9 +13,29 @@ keywords: [metoda naukowa, hipoteza, paradygmat, model atomu, Dalton, Thomson, R
 
 ## Czy mapa metra kłamie?
 
-Spójrz na schematyczną mapę metra w wielkim mieście. Wszystkie linie biegną na niej prosto lub pod kątem $45^\circ$, a stacje leżą w równych odstępach. W rzeczywistości tory zakręcają, a odległości między stacjami bywają zupełnie różne. Czy to znaczy, że mapa metra „kłamie”? Oczywiście nie – została stworzona jako **model**, który ma ułatwić szybką przesiadkę, więc celowo pomija zbędne szczegóły, takie jak kształt ulic czy wysokość budynków. Jeśli jednak wybierasz się na pieszą wycieczkę po górach, sięgasz po dokładną mapę topograficzną z poziomicami.
+Spójrz na schematyczną mapę metra w wielkim mieście. Wszystkie linie biegną na niej prosto lub pod kątem $45^\circ$, a stacje leżą w równych odstępach. W rzeczywistości tory zakręcają, a odległości między stacjami bywają zupełnie różne.
 
-Dokładnie tak samo działają **modele naukowe** w chemii i fizyce. W historii nauki obraz atomu zmieniał się pięć razy – od twardej, niepodzielnej kulki po kwantową chmurę prawdopodobieństwa. Czasem można usłyszeć zarzut: „Naukowcy co chwila zmieniają zdanie, więc nauce nie można ufać!”. W tej lekcji przekonasz się, że jest dokładnie odwrotnie: **gotowość do poprawiania modeli pod wpływem nowych faktów to największa siła nauki**.
+Czy mapa metra „kłamie”? Oczywiście nie – to **model**, czyli celowe uproszczenie rzeczywistości dopasowane do konkretnego zadania. Ułatwia szybką przesiadkę, więc pomija kształt ulic i wysokość budynków. Na pieszą wycieczkę po górach wybierzesz już inną mapę – topograficzną, z poziomicami.
+
+Dokładnie tak samo działają **modele naukowe** w chemii, fizyce i nowoczesnej technologii – od projektowania leków po produkcję procesorów. Obraz atomu zmieniał się w historii pięć razy: od twardej kulki po kwantową chmurę prawdopodobieństwa. W tej lekcji zobaczysz, dlaczego zmiana modelu nie jest słabością nauki, lecz jej największą siłą, i nauczysz się dobierać właściwy model do zadania.
+
+```recap
+title: 'Zanim zaczniesz – szybkie przypomnienie'
+prompt: 'Ta lekcja porządkuje historię odkrywania budowy atomu i pokazuje, jak rozwija się nauka. Jeśli chcesz odświeżyć podstawy ze szkoły podstawowej, otwórz wybraną zakładkę.'
+tabs:
+  - label: 'Budowa atomu i cząstki elementarne'
+    text: 'Atom tworzą dodatnie jądro (zbudowane z protonów i neutronów) oraz krążące wokół niego ujemne elektrony. Liczba protonów określa pierwiastek.'
+    link: /lekcja/pp2026-sp-7-chemia/budowa-atomu-i-czastki
+    linkLabel: 'Wróć do lekcji o budowie atomu (SP)'
+  - label: 'Od alchemii do nowoczesnej nauki'
+    text: 'Współczesna chemia wyrosła z doświadczeń ilościowych, dokładnego ważenia i powtarzalnych pomiarów, które zastąpiły dawne domysły.'
+    link: /lekcja/pp2026-sp-7-chemia/od-alchemii-do-nauki
+    linkLabel: 'Wróć do początków chemii naukowej (SP)'
+  - label: 'Prawo zachowania masy i stałości składu'
+    text: 'Łączna masa substratów równa się łącznej masie produktów, a dany związek chemiczny ma zawsze ten sam stosunek masowy pierwiastków.'
+    link: /lekcja/pp2026-sp-8-chemia/prawo-zachowania-masy-i-stalosci-skladu
+    linkLabel: 'Wróć do praw ilościowych (SP)'
+```
 
 ## Metoda naukowa i zmiana paradygmatu
 
@@ -29,7 +49,7 @@ steps:
     text: 'Badacz zauważa zjawisko lub sprzeczność w danych i formułuje konkretne pytanie, np. „Dlaczego niektóre cząstki przelatujące przez cienką złotą folię odbijają się niemal wstecz?”.'
   - icon: '2'
     title: 'Hipoteza'
-    text: 'Stawia **hipotezę** – wstępne, sprawdzalne i falsyfikowalne przypuszczenie wyjaśniające obserwację. Z hipotezy wyprowadza konkretne przewidywania: „Jeśli mam rację, to w kolejnym doświadczeniu powinno zajść X”.'
+    text: 'Badacz stawia **hipotezę** – wstępne przypuszczenie wyjaśniające obserwację. Musi być ono **falsyfikowalne**, czyli takie, które można obalić, jeśli doświadczenie da inny wynik. Z hipotezy wyprowadza przewidywanie: „Jeśli mam rację, to w kolejnym pomiarze zajdzie X”.'
   - icon: '3'
     title: 'Eksperyment i próba obalenia'
     text: 'Projektuje doświadczenie, które pozwala przetestować przewidywanie w kontrolowanych warunkach. Rzetelny naukowiec nie szuka wyłącznie potwierdzeń – sprawdza, czy hipoteza wytrzyma próbę obalenia.'
@@ -54,7 +74,7 @@ Najpiękniejszą ilustracją działania metody naukowej i kolejnych zmian parady
 
 ## Pięć etapów w historii modelu atomu
 
-Przejrzyj najpierw oś czasu, aby uchwycić rytm odkryć: od prostego, niepodzielnego atomu Daltona z początku XIX wieku aż po mechanikę kwantową z lat 20. XX wieku.
+Przez ponad sto lat naukowcy szukali odpowiedzi na dwa proste pytania: czy atom ma jakieś części składowe oraz jak rozmieszczone są w nim ładunki elektryczne i masa? Przejrzyj najpierw oś czasu, aby zobaczyć kolejność pięciu wielkich zmian obrazu atomu.
 
 ```timeline
 title: 'Jak zmieniał się naukowy obraz atomu?'
@@ -67,16 +87,16 @@ events:
     text: 'Odkrycie ujemnego elektronu obala niepodzielność atomu. Powstaje model „ciasta z rodzynkami” – dodatniej kuli z wtopionymi elektronami.'
   - year: 1911
     label: 'Model jądrowy Ernesta Rutherforda'
-    text: 'Doświadczenie ze złotą folią i cząstkami $\alpha$ ujawnia, że atom jest niemal pusty, a w środku kryje maleńkie, niezwykle gęste dodatnie jądro.'
+    text: 'Doświadczenie ze złotą folią i dodatnimi cząstkami $\alpha$ ujawnia, że atom jest niemal pusty, a w środku kryje maleńkie, gęste dodatnie jądro.'
   - year: 1913
     label: 'Model powłokowy Nielsa Bohra'
-    text: 'Elektrony mogą zajmować tylko wybrane powłoki o określonej energii (K, L, M...). Model wyjaśnia ostre widma emisyjne i okresowość właściwości pierwiastków.'
+    text: 'Elektrony mogą zajmować tylko wybrane powłoki o określonej energii (K, L, M...). Model wyjaśnia ostre linie barwne gazów i okresowość pierwiastków.'
   - year: 1926
     label: 'Model kwantowo-mechaniczny (Schrödinger, Heisenberg)'
     text: 'Zamiast sztywnych orbit elektron opisuje chmura prawdopodobieństwa – orbital. Model wyjaśnia budowę atomów wieloelektronowych i kształty cząsteczek.'
 ```
 
-Przyjrzyjmy się teraz każdemu z tych pięciu etapów w tym samym rytmie badawczym: **co model świetnie wyjaśniał → jakie nowe doświadczenie go podważyło → co zmienił nowy paradygmat**.
+Przyjrzyjmy się teraz wszystkim pięciu modelom z bliska. Najpierw porównaj w interaktywnej scenie, jak ten sam atom wygląda w każdym z nich, a potem prześledź doświadczenia, które wymuszały kolejne zmiany: **co model wyjaśniał → jaki fakt go podważył → co zmienił nowy paradygmat**.
 
 ```scene
 model: chemia/ewolucja-modeli-atomu
@@ -144,19 +164,19 @@ Na początku XIX wieku chemicy znali już prawo zachowania masy Lavoisiera oraz 
 - atomy tego samego pierwiastka są jednakowe (mają m.in. tę samą masę), a atomy różnych pierwiastków różnią się masą,
 - podczas reakcji chemicznej atomy nie powstają z niczego ani nie znikają – jedynie łączą się na nowo w prostych stosunkach liczbowych.
 
-**Dlaczego paradygmat wymagał zmiany?** Model Daltona genialnie tłumaczył bilans masy i składy związków, ale traktował atom jak całkowicie jednolitą, pozbawioną wnętrza kulkę. Pod koniec XIX wieku odkryto jednak zjawiska, których taka kulka nie mogła wyjaśnić: elektryzowanie ciał, przewodzenie prądu przez roztwory oraz tajemnicze **promienie katodowe** w rurach z rozrzedzonym gazem.
+**Dlaczego paradygmat wymagał zmiany?** Model Daltona świetnie tłumaczył bilans masy i stałe składy związków, ale traktował atom jak jednolitą kulkę bez wnętrza. Pod koniec XIX wieku odkryto zjawiska, których taka kulka nie wyjaśniała: elektryzowanie ciał, przewodzenie prądu przez roztwory oraz **promienie katodowe** – niewidzialny strumień promieniowania powstający w szklanej rurze z rozrzedzonym gazem pod wysokim napięciem.
 
 ### 2. Model J.J. Thomsona (1897/1904) – „ciasto z rodzynkami”
 
-W 1897 roku **Joseph John Thomson** zbadał promienie katodowe w polu elektrycznym i magnetycznym. Wykazał, że tworzy je strumień ujemnie naładowanych cząstek o masie niemal 2000 razy mniejszej niż masa najlżejszego atomu – atomu wodoru. Co ważniejsze, identyczne cząstki pojawiały się niezależnie od tego, z jakiego metalu wykonano elektrody! Tak odkryto **elektron**.
+W 1897 roku **Joseph John Thomson** zbadał promienie katodowe w polu elektrycznym i magnetycznym. Wykazał, że tworzy je strumień ujemnych cząstek o masie niemal $2000$ razy mniejszej niż masa najlżejszego atomu – wodoru. Identyczne cząstki pojawiały się niezależnie od rodzaju metalu użytego na elektrody. Tak odkryto **elektron**.
 
-Skoro z każdego atomu można oderwać ujemny elektron, to **atom nie może być niepodzielny** – musi mieć budowę wewnętrzną. Ponieważ całe atomy są elektrycznie obojętne, ładunek ujemny elektronów musi być zrównoważony ładunkiem dodatnim. W 1904 roku Thomson zaproponował model zwany popularnie **„ciastem z rodzynkami”** (ang. *plum pudding*): atom miał być równomiernie naładowaną dodatnio kulą, w której jak rodzynki tkwiły ujemne elektrony.
+Skoro z każdego atomu można oderwać ujemny elektron, to **atom nie jest niepodzielny** – ma budowę wewnętrzną. Ponieważ cały atom jest elektrycznie obojętny, ładunek ujemny elektronów musi równoważyć ładunek dodatni. W 1904 roku Thomson zaproponował model **„ciasta z rodzynkami”** (ang. *plum pudding*): atom miał być dodatnią kulą, w której równomiernie tkwiły ujemne elektrony.
 
-**Dlaczego paradygmat wymagał zmiany?** Model Thomsona postawił jasne, falsyfikowalne przewidywanie: jeśli rozłożysz ładunek dodatni równomiernie w całej objętości atomu, to będzie on bardzo rozproszony i „miękki”. Kiedy jednak w 1909–1911 roku przetestowano to eksperymentalnie, wynik zszokował cały świat fizyki.
+**Dlaczego paradygmat wymagał zmiany?** Model Thomsona dawał jasne, sprawdzalne przewidywanie: jeśli ładunek dodatni wypełnia równomiernie całą kulę, to nigdzie nie jest silnie skupiony. Kiedy w latach 1909–1911 sprawdzono to doświadczeniem, wynik zaskoczył cały świat fizyki.
 
 ### 3. Model Ernesta Rutherforda (1911) – pusta przestrzeń i gęste jądro
 
-Zespół **Ernesta Rutherforda** (jego współpracownicy Hans Geiger i Ernest Marsden) skierował wiązkę szybkich, dodatnio naładowanych **cząstek alfa ($\alpha$)** na ultracienką folię ze złota (grubości zaledwie kilkuset atomów). Śledźmy logikę tego słynnego eksperymentu krok po kroku.
+Zespół **Ernesta Rutherforda** (Hans Geiger i Ernest Marsden) użył jako mikroskopijnych „pocisków” **cząstek alfa ($\alpha$)** – bardzo małych, szybkich i dodatnio naładowanych jąder helu wyrzucanych przez substancję promieniotwórczą. Skierowali wiązkę tych cząstek na ultracienką folię ze złota, grubą zaledwie na kilkaset atomów. Śledźmy logikę tego doświadczenia krok po kroku.
 
 ```scene
 model: chemia/ewolucja-modeli-atomu
@@ -227,53 +247,55 @@ steps:
     text: 'Rutherford opisał swoje zdumienie tak: „To było tak nieprawdopodobne, jakby wystrzelić pocisk artyleryjski w bibułkę, a on odbiłby się i trafił strzelca”. Rozproszony ładunek nigdy nie odbiłby ciężkiej cząstki $\alpha$ wstecz.'
   - icon: '4'
     title: 'Nowa hipoteza – model jądrowy'
-    text: 'Skoro prawie wszystkie cząstki przelatują swobodnie, atom to głównie **pusta przestrzeń**. Skoro nieliczne trafiają na potężny opór odpychania elektrostatycznego, niemal cała masa i cały ładunek dodatni atomu muszą być skupione w maleńkim, niezwykle gęstym **jądrze atomowym**.'
+    text: 'Skoro prawie wszystkie cząstki przelatują swobodnie, atom to głównie **pusta przestrzeń**. Skoro nieliczne odbijają się od silnego odpychania ładunków dodatnich, niemal cała masa i ładunek dodatni muszą być skupione w maleńkim, gęstym **jądrze atomowym**.'
 done: 'Jedno dobrze zaplanowane doświadczenie zmieniło paradygmat'
 ```
 
-Skala tego odkrycia jest oszałamiająca: średnica całego atomu to rząd $10^{-10}\ \text{m}$, a średnica jądra zaledwie około $10^{-15}\ \text{m}$ (czyli sto tysięcy razy mniejsza!). Gdyby powiększyć atom do rozmiarów wielkiego stadionu piłkarskiego, jego jądro miałoby wielkość **ziarenka grochu** leżącego na środku murawy, a resztę stadionu stanowiłaby przestrzeń, w której poruszają się elektrony.
+Skala tego odkrycia jest oszałamiająca: średnica atomu to około $10^{-10}\ \text{m}$, a średnica jądra zaledwie $10^{-15}\ \text{m}$ – sto tysięcy razy mniej. Gdyby powiększyć atom do rozmiarów stadionu piłkarskiego, jego jądro miałoby wielkość **ziarenka grochu** na środku murawy. Resztę stadionu stanowiłaby przestrzeń, w której poruszają się elektrony.
 
-**Dlaczego paradygmat wymagał zmiany?** Klasyczny model planetarny Rutherforda miał dwa poważne kłopoty. Po pierwsze, według klasycznej elektrodynamiki elektron krążący po okręgu wokół jądra powinien nieustannie wypromieniowywać energię i w ułamku sekundy spiralnie **spaść na jądro** – tymczasem atomy są trwałe! Po drugie, wzbudzone gazy (np. wodór czy pary sodu w lampach ulicznych) nie świecą ciągłą tęczą barw, lecz wysyłają wyłącznie ściśle określone, ostre linie barwne zwane **widmami liniowymi**.
+**Dlaczego paradygmat wymagał zmiany?** Klasyczny model planetarny Rutherforda miał dwa poważne problemy. Po pierwsze, zgodnie z prawami klasycznej fizyki opisującej ruch ładunków elektrycznych (elektrodynamiki), krążący elektron powinien nieustannie tracić energię i w ułamku sekundy **spaść na jądro**. Tymczasem atomy są trwałe.
+
+Po drugie, rozgrzane lub wzbudzone gazy (jak wodór czy pary sodu w lampach ulicznych) nie świecą ciągłą tęczą barw. Po przepuszczeniu ich światła przez pryzmat widać wyłącznie kilka ostrych, wąskich kolorowych prążków – nazywamy je **widmami liniowymi**.
 
 ### 4. Model powłokowy – Niels Bohr (1913)
 
-Duński fizyk **Niels Bohr** połączył model jądrowy Rutherforda z rodzącą się ideą kwantów energii. Wprowadził dwa przełomowe założenia:
+Duński fizyk **Niels Bohr** połączył model jądrowy Rutherforda z ideą **kwantów energii**, czyli ściśle określonych, niepodzielnych „porcji” energii. Wprowadził dwa przełomowe założenia:
 
-- elektron nie może poruszać się w dowolnej odległości od jądra, lecz zajmuje tylko ściśle określone **powłoki elektronowe** (oznaczane kolejno literami **K, L, M, N...**) odpowiadające wybranym, dozwolonym poziomom energii; dopóki przebywa na danej powłoce, nie traci energii i nie spada na jądro,
-- elektron może **przeskoczyć** na wyższą powłokę, gdy pochłonie dokładnie określoną porcję energii, albo wrócić na niższą powłokę, wysyłając porcję światła (foton) o konkretnej barwie.
+- elektron nie może krążyć w dowolnej odległości od jądra, lecz zajmuje tylko wybrane **powłoki elektronowe** (**K, L, M, N...**) o określonej energii. Dopóki zostaje na swojej powłoce, nie traci energii i nie spada na jądro,
+- elektron **przeskakuje** na wyższą powłokę po pochłonięciu dokładnie określonej porcji energii, a wracając na niższą, wysyła porcję światła (**foton**) o konkretnej barwie.
 
-Ten krok rozwiązał naraz zagadkę trwałości atomu oraz ostrości widm emisyjnych (np. charakterystycznych barw płomienia i fajerwerków). Co więcej, uporządkowanie elektronów na powłokach znakomicie wyjaśniło budowę **układu okresowego pierwiastków** oraz to, dlaczego pierwiastki z tej samej grupy mają podobne właściwości chemiczne – decyduje o tym liczba elektronów na ostatniej powłoce (walencyjnej).
+Ten pomysł wyjaśnił naraz trwałość atomu i ostre linie barwne w widmach (w tym kolory płomienia i fajerwerków). Uporządkowanie elektronów na powłokach świetnie wytłumaczyło też budowę **układu okresowego pierwiastków**. Pierwiastki z tej samej grupy mają podobne właściwości, bo mają tyle samo elektronów na zewnętrznej powłoce (walencyjnej).
 
-**Dlaczego paradygmat wymagał zmiany?** Model Bohra perfekcyjnie przewidywał widmo najprostszego atomu – wodoru (z jednym elektronem). Szybko pojawiły się jednak nowe fakty: dokładne widma atomów z wieloma elektronami, wpływ pola magnetycznego na widma oraz doświadczenia pokazujące, że strumień elektronów potrafi zachowywać się jak fala. Okazało się, że elektron wcale nie biegnie po cienkim „drucianym okręgu” jak planeta wokół Słońca.
+**Dlaczego paradygmat wymagał zmiany?** Model Bohra dokładnie przewidywał widmo najprostszego atomu – wodoru z jednym elektronem. Nie radził sobie jednak ze złożonymi widmami atomów wieloelektronowych ani z doświadczeniami, w których strumień elektronów zachowywał się jak fala. Okazało się, że elektron nie biegnie po cienkim okręgu jak planeta wokół Słońca.
 
 ### 5. Współczesny model kwantowo-mechaniczny (lata 20. XX w.)
 
-W latach 1925–1927 fizycy – przede wszystkim **Erwin Schrödinger** i **Werner Heisenberg** – stworzyli zupełnie nowy opis mikroświata: **mechanikę kwantową**.
+W latach 1925–1927 fizycy – przede wszystkim **Erwin Schrödinger** i **Werner Heisenberg** – stworzyli nowy opis mikroświata zwany **mechaniką kwantową**.
 
-- Zgodnie z **zasadą nieoznaczoności Heisenberga** dla obiektu tak małego jak elektron nie da się jednocześnie dokładnie wyznaczyć jego położenia i pędu. Tym samym pojęcie klasycznego „toru lotu” elektronu traci sens.
-- Zamiast cienkiej orbity równanie Schrödingera wyznacza dla każdego stanu energetycznego **orbital atomowy** – obszar przestrzeni wokół jądra, w którym znalezienie elektronu jest najbardziej prawdopodobne (często przedstawiany jako trójwymiarowa **chmura prawdopodobieństwa**, np. obejmująca $90\%$ szansy znalezienia elektronu).
+- Zgodnie z **zasadą nieoznaczoności Heisenberga** dla obiektu tak małego jak elektron nie da się jednocześnie dokładnie wyznaczyć jego położenia i pędu (iloczynu masy oraz prędkości). Klasyczne pojęcie cienkiego „toru lotu” elektronu traci więc sens.
+- Zamiast sztywnej orbity równanie Schrödingera wyznacza dla każdego stanu energetycznego **orbital atomowy**. Jest to obszar przestrzeni wokół jądra, w którym znalezienie elektronu jest najbardziej prawdopodobne – przedstawia się go jako trójwymiarową **chmurę prawdopodobieństwa** (np. obejmującą $90\%$ szansy spotkania elektronu).
 
-W modelu kwantowo-mechanicznym powłoki nie zniknęły – odpowiadają głównym poziomom energetycznym – ale w ich obrębie orbitale przyjmują konkretne, piękne kształty przestrzenne (kuliste, hantelkowe i bardziej złożone). To ten model pozwala dziś dokładnie przewidywać geometrię cząsteczek, barwę związków chemicznych, działanie laserów, półprzewodników w procesorach oraz właściwości nowoczesnych leków.
+W tym modelu powłoki odpowiadają głównym poziomom energii, ale w ich obrębie orbitale mają konkretne kształty przestrzenne (np. kuliste lub hantelkowe). Ten opis pozwala przewidywać kształty cząsteczek, barwy związków i projektować lasery, nowoczesne leki oraz **półprzewodniki** – materiały, których przewodnictwem elektrycznym sterują mikroprocesory.
 
 ### Porównanie pięciu modeli budowy atomu
 
 | model i twórca | jak wyobrażano sobie atom | jakie fakty wyjaśniał | czego nie potrafił wyjaśnić (anomalia) |
 |---|---|---|---|
-| **Dalton (1803)** | niepodzielna, jednorodna kulka o masie charakterystycznej dla pierwiastka | prawo zachowania masy, prawo stałości składu związków | zjawiska elektryczne, przewodnictwo elektrolitów, promienie katodowe |
+| **Dalton (1803)** | niepodzielna, jednorodna kulka o masie charakterystycznej dla pierwiastka | prawo zachowania masy, prawo stałości składu związków | zjawiska elektryczne, przewodzenie prądu przez roztwory, promienie katodowe |
 | **Thomson (1897/1904)** | kula o równomiernym ładunku dodatnim z wtopionymi ujemnymi elektronami („ciasto z rodzynkami”) | istnienie elektronów, obojętność elektryczna atomu | odbijania się części cząstek $\alpha$ pod dużymi kątami od złotej folii |
 | **Rutherford (1911)** | malutkie, bardzo gęste dodatnie jądro i ogromna niemal pusta przestrzeń z elektronami wokół | wynik doświadczenia ze złotą folią, rozmiary jądra względem atomu | dlaczego atom się nie zapada (elektron nie spada na jądro) i dlaczego wzbudzone gazy dają widma liniowe |
 | **Model powłokowy / Bohr (1913)** | dodatnie jądro otoczone elektronami na dozwolonych powłokach (K, L, M...) o określonej energii | trwałość atomu, ostre widmo atomu wodoru, układ okresowy i elektrony walencyjne | dokładnych widm atomów wieloelektronowych, falowej natury elektronu, dokładnych kształtów cząsteczek |
-| **Model kwantowo-mechaniczny (1926)** | dodatnie jądro otoczone chmurami prawdopodobieństwa (**orbitalami**) o skwantowanych energiach | widma wszystkich pierwiastków, budowę przestrzenną wiązań, półprzewodniki i lasery | (wciąż rozwijany i łączony z fizyką relatywistyczną w opisie najcięższych atomów) |
+| **Model kwantowo-mechaniczny (1926)** | dodatnie jądro otoczone chmurami prawdopodobieństwa (**orbitalami**) o skwantowanych energiach | widma wszystkich pierwiastków, budowę przestrzenną wiązań, półprzewodniki i lasery | (wciąż rozwijany i łączony z fizyką bardzo dużych prędkości dla najcięższych atomów) |
 
 ## Skoro model kwantowy jest dokładniejszy, po co w szkole powłoki?
 
-Tu wracamy do naszej mapy metra z początku lekcji. Skoro od stu lat znamy model kwantowo-mechaniczny, dlaczego w następnym rozdziale nadal będziemy zapisywać konfiguracje powłokowe atomów powietrza (np. tlen: K²L⁶) i rysować uproszczone wzory elektronowe?
+Tu wracamy do mapy metra z początku lekcji. Skoro od stu lat znamy model kwantowo-mechaniczny, dlaczego w kolejnym rozdziale zapisujemy konfiguracje powłokowe atomów (np. tlen: K²L⁶) i rysujemy proste wzory elektronowe?
 
-Każdy model w nauce ma swój **zakres użyteczności** – czyli zbiór pytań, na które odpowiada wystarczająco dokładnie i bez zbędnej komplikacji:
+Każdy model naukowy ma swój **zakres użyteczności** – zbiór pytań, na które odpowiada dokładnie i bez zbędnej komplikacji:
 
-- Kiedy bilansujesz równanie reakcji chemicznej i liczysz masy reagentów, w praktyce wystarcza nawet **model Daltona** (atomy zachowują swoją liczbę i masę).
-- Kiedy w klasie I LO sprawdzasz, ile elektronów walencyjnych ma azot, dlaczego hel i neon nie tworzą związków, jakie wiązania powstają w $\text{H}_2\text{O}$ i $\text{CO}_2$ albo jakie jony tworzą metale z grup 1. i 2., **model powłokowy** daje błyskawiczne, bezbłędne przewidywania.
-- Kiedy zaś chemik projektuje nowy materiał do ogniwa fotowoltaicznego, bada widma w spektroskopii albo oblicza przestrzenny kształt cząsteczki leku na komputerze, sięga po **model kwantowo-mechaniczny**.
+- Kiedy bilansujesz równanie reakcji chemicznej i liczysz masy reagentów, wystarcza nawet **model Daltona** (atomy zachowują swoją liczbę i masę).
+- Kiedy sprawdzasz liczbę elektronów walencyjnych, prostą budowę wiązań w $\text{H}_2\text{O}$ i $\text{CO}_2$ albo ładunki jonów z grup 1 i 2, **model powłokowy** daje szybkie i trafne przewidywania.
+- Kiedy chemik projektuje ogniwo fotowoltaiczne, bada światło wysyłane i pochłaniane przez atomy (tzw. **spektroskopię**) albo oblicza przestrzenny kształt leku na komputerze, sięga po **model kwantowo-mechaniczny**.
 
 ```callout
 kind: zapamietaj

@@ -13,11 +13,19 @@ keywords: [alkohole, grupa hydroksylowa, wiązania wodorowe, metanol, etanol, iz
 
 ## Dwie identyczne fiolki i zagadka jednej grupki –CH₂–
 
-Na stole laboratoryjnym stoją dwie przezroczyste butelki z bezbarwnymi, ruchliwymi cieczami o niemal identycznym, lekkim, alkoholowym zapachu. Pierwsza zawiera **etanol** ($\text{C}_2\text{H}_5\text{OH}$), druga **metanol** ($\text{CH}_3\text{OH}$). Ich cząsteczki różnią się zaledwie jednym atomem węgla i dwoma atomami wodoru! A jednak wypicie zaledwie $10\text{–}30\text{ ml}$ ($1\text{ ml} = 1\text{ cm}^3$) metanolu może doprowadzić do nieodwracalnej ślepoty albo śmierci.
+W apteczce, kuchni, łazience i na stacji paliw codziennie spotykasz substancje z jednej rodziny chemicznej – **alkohole**. Płyn do dezynfekcji, krem nawilżający do rąk, biokomponent benzyny i zimowy płyn do chłodnicy mają wspólny element budowy, a mimo to działają skrajnie różnie.
 
-Obok stoi trzecia butelka z **glicerolem** – alkoholem o trzech atomach węgla i aż trzech grupach $-\text{OH}$. Ta ciecz jest tak gęsta jak miód, wrze dopiero w $290^\circ\text{C}$, ma słodki smak i jest całkowicie nietoksyczna – codziennie nawilża skórę w kremach do rąk. Jak tak drobna zmiana liczby atomów węgla albo grup $-\text{OH}$ potrafi całkowicie odmienić właściwości fizyczne i biologiczne substancji?
+Wyobraź sobie dwie przezroczyste butelki stojące obok siebie w laboratorium. Pierwsza zawiera **etanol** ($\text{C}_2\text{H}_5\text{OH}$), druga **metanol** ($\text{CH}_3\text{OH}$). Obie ciecze są bezbarwne, ruchliwe i mają niemal identyczny zapach, a ich cząsteczki różnią się zaledwie jednym atomem węgla i dwoma atomami wodoru.
 
-Zanim poszukasz odpowiedzi, przypomnij sobie budowę dwóch pierwszych cząsteczek.
+A jednak wypicie już $10\text{–}30\text{ ml}$ ($1\text{ ml} = 1\text{ cm}^3$) metanolu może doprowadzić do nieodwracalnej ślepoty albo śmierci. Obok stoi trzecia butelka z **glicerolem** – cieczą gęstą jak miód, wrzącą dopiero w $290^\circ\text{C}$, słodką w smaku i całkowicie nietoksyczną. Jak tak drobne zmiany w budowie cząsteczki zamieniają śmiertelną truciznę w łagodny składnik kremu do rąk?
+
+### Co łączy wszystkie alkohole? Grupa funkcyjna –OH
+
+Zanim obejrzysz modele cząsteczek, poznaj ich wspólny znak rozpoznawczy. W chemii organicznej **grupa funkcyjna** to mały, charakterystyczny fragment atomów przyłączony do łańcucha węglowego, który decyduje o właściwościach całej cząsteczki.
+
+Wszystkie **alkohole** składają się z łańcucha węglowodorowego i przyłączonej do niego **grupy hydroksylowej ($-\text{OH}$)**. Uwaga na częstą pomyłkę: w alkoholach fragment $-\text{OH}$ nie jest wolnym jonem wodorotlenkowym ($\text{OH}^-$) znanym z zasad, lecz grupą atomów tlenu i wodoru połączoną z węglem trwałym wiązaniem kowalencyjnym.
+
+Zajrzyj teraz na model i porównaj dwa najprostsze alkohole z tej lekcji: metanol i etanol.
 
 ```scene
 model: chemia/alkany-i-alkohole
@@ -67,9 +75,30 @@ parts:
 
 ## Głębokie „dlaczego?” #1: wiązania wodorowe – molekularne rzepy alkoholi
 
-Wszystkie alkohole zawierają polarną **grupę hydroksylową ($-\text{OH}$)** połączoną z nasyconym atomem węgla. Ponieważ tlen ma znacznie wyższą elektroujemność ($3{,}44$) niż wodór ($2{,}20$), silnie przeciąga ku sobie wspólną parę elektronową. Powstaje wyraźny dipol lokalny: $\text{O}^{\delta-}-\text{H}^{\delta+}$.
+```recap
+title: Przypomnienie – grupy funkcyjne, wiązania wodorowe i izomeria
+tabs:
+  - label: Grupa funkcyjna
+    text: |
+      Grupa funkcyjna to stały fragment atomów przyłączony do łańcucha węglowego (np. $-\text{OH}$ w alkoholach). To ona w największym stopniu decyduje o reakcjach i właściwościach związku.
+    link: /lekcja/pp2026-lo-2-chemia-podstawowy/grupy-funkcyjne-i-klasy-zwiazkow
+  - label: Wiązania wodorowe
+    text: |
+      Wiązania wodorowe to silne oddziaływania międzycząsteczkowe między atomem wodoru z polarnego wiązania $\text{O}-\text{H}$ jednej cząsteczki a atomem tlenu sąsiedniej cząsteczki. Wyraźnie podnoszą temperaturę wrzenia cieczy.
+    link: /lekcja/pp2026-lo-2-chemia-podstawowy/wiazania-wodorowe-i-wlasciwosci-fizyczne
+  - label: Izomeria konstytucyjna
+    text: |
+      Izomery konstytucyjne to różne związki o takim samym wzorze sumarycznym, ale innej kolejności lub innym miejscu przyłączenia atomów w cząsteczce (np. propan-1-ol i propan-2-ol).
+    link: /lekcja/pp2026-lo-2-chemia-podstawowy/izomeria-konstytucyjna
+```
 
-Dzięki temu dodatnio naładowany atom wodoru jednej cząsteczki alkoholu silnie przyciąga wolną parę elektronową atomu tlenu sąsiedniej cząsteczki (albo cząsteczki wody!). Takie oddziaływanie nazywamy **wiązaniem wodorowym**.
+Wszystkie alkohole zawierają polarną **grupę hydroksylową ($-\text{OH}$)** połączoną z nasyconym atomem węgla. **Elektroujemność** (zdolność atomu do przyciągania wspólnej pary elektronów) jest dla tlenu znacznie wyższa ($3{,}44$) niż dla wodoru ($2{,}20$).
+
+Tlen mocno przesuwa więc wspólną parę elektronową w swoją stronę. Powstaje wyraźny **dipol lokalny**, czyli niewielka różnica ładunków na końcach wiązania: lekki ładunek ujemny przy tlenie i lekki dodatni przy wodorze ($\text{O}^{\delta-}-\text{H}^{\delta+}$).
+
+Dzięki temu atom wodoru jednej cząsteczki alkoholu silnie przyciąga atom tlenu sąsiedniej cząsteczki (albo cząsteczki wody). To przyciąganie między osobnymi cząsteczkami to **wiązanie wodorowe** – jedno z najsilniejszych **oddziaływań międzycząsteczkowych** (nie jest ono jednak wiązaniem kowalencyjnym wewnątrz cząsteczki).
+
+Dla porównania: niepolarne cząsteczki alkanów (sam węgiel i wodór) trzymają się siebie jedynie przez znacznie słabsze **siły van der Waalsa**, czyli chwilowe przyciągania elektryczne między stykającymi się powierzchniami cząsteczek.
 
 ```text
    H               H               H
@@ -82,11 +111,11 @@ Dzięki temu dodatnio naładowany atom wodoru jednej cząsteczki alkoholu silnie
      wiazania wodorowe (znacznie silniejsze niz sily van der Waalsa)
 ```
 
-To właśnie wiązania wodorowe wyjaśniają trzy spektakularne fakty z codzienności:
+To właśnie wiązania wodorowe wyjaśniają trzy wyraźne fakty z codzienności:
 
-1. **Skok temperatury wrzenia względem alkanów:** etan ($\text{C}_2\text{H}_6$, $M = 30\text{ u}$) nie ma grupy $-\text{OH}$ i wrze w $-89^\circ\text{C}$ (jest gazem). Metanol ($\text{CH}_3\text{OH}$, niemal ta sama masa $M = 32\text{ u}$) ma jedną grupę $-\text{OH}$ i wrze aż w $+65^\circ\text{C}$ – różnica ponad **$150^\circ\text{C}$**!
-2. **Skok temperatury wrzenia i lepkości wraz z liczbą grup –OH:** porównaj **propan-1-ol** ($M = 60\text{ u}$, jedna grupa $-\text{OH}$) z **etano-1,2-diolem** ($M = 62\text{ u}$, dwie grupy $-\text{OH}$). Mają prawie identyczną masę cząsteczkową, ale propan-1-ol wrze w $97^\circ\text{C}$, a glikol etylenowy aż w **$197^\circ\text{C}$** – o równe sto stopni wyżej! A gdy grup $-\text{OH}$ są aż **trzy** (**glicerol**), każda cząsteczka chwyta sąsiadów w trójwymiarową sieć wiązań wodorowych: temperatura wrzenia rośnie do **$290^\circ\text{C}$**, a ciecz staje się gęsta, lepka i **higroskopijna** (chłonie i wiąże parę wodną z otoczenia).
-3. **Wpływ położenia grupy –OH (izomeria konstytucyjna):** **propan-1-ol** ($\text{CH}_3-\text{CH}_2-\text{CH}_2-\text{OH}$) i **propan-2-ol** ($\text{CH}_3-\text{CH}(\text{OH})-\text{CH}_3$) mają identyczny wzór sumaryczny $\text{C}_3\text{H}_8\text{O}$ i taką samą masę ($60\text{ u}$). Dlaczego propan-1-ol wrze w $97^\circ\text{C}$, a propan-2-ol już w $82^\circ\text{C}$? W propan-2-olu grupa $-\text{OH}$ jest „schowana” między dwiema grupami metylowymi, a cała cząsteczka ma bardziej zwarty, kulisty kształt – słabiej się upakowuje i nieco trudniej tworzy gęstą sieć oddziaływań, więc szybciej odparowuje!
+1. **Skok temperatury wrzenia względem alkanów:** etan ($\text{C}_2\text{H}_6$, $M = 30\text{ u}$) nie ma grupy $-\text{OH}$ i wrze w $-89^\circ\text{C}$ (jest gazem). Metanol ($\text{CH}_3\text{OH}$, niemal ta sama masa $M = 32\text{ u}$) ma jedną grupę $-\text{OH}$ i wrze aż w $+65^\circ\text{C}$ – różnica przekracza **$150^\circ\text{C}$**.
+2. **Skok temperatury wrzenia i lepkości wraz z liczbą grup –OH:** **propan-1-ol** ($M = 60\text{ u}$, jedna grupa $-\text{OH}$) wrze w $97^\circ\text{C}$. **Etano-1,2-diol** ($M = 62\text{ u}$, dwie grupy $-\text{OH}$) wrze aż w **$197^\circ\text{C}$** – o sto stopni wyżej. W **glicerolu** trzy grupy $-\text{OH}$ tworzą gęstą sieć wiązań wodorowych: ciecz wrze w **$290^\circ\text{C}$**, jest lepka i **higroskopijna** (chłonie wodę z otoczenia).
+3. **Wpływ położenia grupy –OH (izomeria konstytucyjna):** **izomery konstytucyjne** mają identyczny wzór sumaryczny, ale inne ułożenie atomów – tak jak **propan-1-ol** ($\text{CH}_3-\text{CH}_2-\text{CH}_2-\text{OH}$, $T_w = 97^\circ\text{C}$) i **propan-2-ol** ($\text{CH}_3-\text{CH}(\text{OH})-\text{CH}_3$, $T_w = 82^\circ\text{C}$), oba o wzorze $\text{C}_3\text{H}_8\text{O}$. W propan-2-olu grupa $-\text{OH}$ jest częściowo osłonięta w środku bardziej zwartej cząsteczki, dlatego tworzy słabszą sieć oddziaływań i szybciej paruje.
 
 ```callout
 kind: definicja
@@ -117,34 +146,40 @@ Porównaj jednym rzutem oka układ atomów węgla i grup hydroksylowych w sześc
        OH    OH                                   OH    OH   OH
 ```
 
-Warto też zauważyć **dwoistą naturę cząsteczki alkoholu**: składa się z polarnej, lubiącej wodę (**hydrofilowej**) grupy $-\text{OH}$ oraz niepolarnego, odpychającego wodę (**hydrofobowego**) łańcucha węglowodorowego. W krótkich alkoholach (1–3 atomy C) wygrywa grupa $-\text{OH}$, więc świetnie mieszają się z wodą, ale jednocześnie ich krótki fragment węglowodorowy pomaga rozpuszczać substancje lekko niepolarne (olejki eteryczne, tłuste ślady, żywice) – dlatego etanol i izopropanol są tak znakomitymi, uniwersalnymi rozpuszczalnikami! Po wydłużeniu łańcucha powyżej $4\text{–}5$ atomów węgla (np. w heksan-1-olu czy oktan-1-olu) niepolarny ogon dominuje nad pojedynczą grupą $-\text{OH}$ i alkohol przestaje się mieszać z wodą.
+Cząsteczka alkoholu ma **dwoistą naturę**. Łączy polarną, przyciągającą wodę (**hydrofilową**) grupę $-\text{OH}$ z niepolarnym, odpychającym wodę (**hydrofobowym**) łańcuchem węglowodorowym.
+
+W krótkich alkoholach (1–3 atomy węgla) wygrywa grupa $-\text{OH}$, więc świetnie mieszają się one z wodą. Jednocześnie ich krótki fragment węglowodorowy rozpuszcza substancje lekko niepolarne, takie jak olejki eteryczne, tłuste ślady czy żywice – dlatego etanol i izopropanol są świetnymi rozpuszczalnikami.
+
+Gdy łańcuch wydłuża się powyżej $4\text{–}5$ atomów węgla (np. w heksan-1-olu czy oktan-1-olu), niepolarny ogon zaczyna dominować nad jedną grupą $-\text{OH}$. Taki alkohol przestaje się mieszać z wodą.
 
 ## Głębokie „dlaczego?” #2: śmiertelna pułapka w wątrobie – czemu metanol oślepia?
 
-Zastanawiające jest to, że sama cząsteczka metanolu nie jest jeszcze najbardziej niszczycielskim związkiem. Prawdziwy dramat rozgrywa się dopiero wtedy, gdy metanol trafi do naszej **wątroby** – narządu, który z definicji ma nas chronić przed truciznami!
+Sama cząsteczka metanolu nie jest jeszcze najbardziej niszczycielskim związkiem. Prawdziwe zagrożenie pojawia się dopiero w **wątrobie**, gdy komórki zaczynają ją przekształcać za pomocą **enzymów** – wyspecjalizowanych białek przyspieszających reakcje chemiczne w organizmie.
+
+Wątroba poddaje alkohole **utlenianiu** (reakcji zmieniającej grupę alkoholową w bardziej utlenione związki, które organizm może wydalić). Produkty tych przemian nazywamy **metabolitami** – i to właśnie toksyczne metabolity metanolu oraz glikolu etylenowego odpowiadają za śmiertelne zatrucia.
 
 ```steps
 title: 'Wyścig w wątrobie: co enzym ADH robi z etanolem, metanolem i glikolem?'
 steps:
   - icon: 🧬
     title: Jeden enzym obsługuje różne alkohole
-    text: 'W komórkach wątroby pracuje enzym **dehydrogenaza alkoholowa (ADH)**, który utlenia alkohole, próbując przygotować je do usunięcia z organizmu. Niestety ADH nie potrafi „odmówić” przerobienia metanolu ani glikolu etylenowego.'
+    text: 'W komórkach wątroby pracuje enzym **dehydrogenaza alkoholowa (ADH)**, który utlenia alkohole, aby przygotować je do usunięcia z organizmu. Niestety ADH przetwarza nie tylko etanol, lecz także metanol i glikol etylenowy.'
   - icon: 🍷
     title: 'Szlak etanolu (toksyczny, ale usuwalny)'
-    text: 'Etanol utlenia się do toksycznego aldehydu octowego (wywołuje m.in. uszkodzenia komórek i objawy zatrucia), a następnie drugi enzym zamienia go w nieszkodliwy kwas octowy, spalany dalej do $\text{CO}_2$ i $\text{H}_2\text{O}$. Uwaga: etanol nadal pozostaje trucizną niszczącą wątrobę i układ nerwowy!'
+    text: 'Etanol utlenia się najpierw do toksycznego aldehydu octowego (wywołuje uszkodzenia komórek i objawy zatrucia). Drugi enzym zamienia go w kwas octowy, spalany dalej do $\text{CO}_2$ i $\text{H}_2\text{O}$ – mimo to etanol nadal niszczy wątrobę i układ nerwowy.'
   - icon: ☠️
-    title: 'Szlak metanolu (śmiertelna pułapka!)'
-    text: 'ADH utlenia metanol do niezwykle reaktywnego **formaldehydu** ($\text{HCHO}$), a ten błyskawicznie przechodzi w **kwas mrówkowy** ($\text{HCOOH}$). Organizm człowieka nie umie go szybko rozłożyć! Kwas mrówkowy gwałtownie zakwasza krew (kwasica metaboliczna) i blokuje oddychanie komórkowe w mitochondriach – najbardziej wrażliwe są komórki siatkówki i **nerwu wzrokowego**, co prowadzi do trwałej ślepoty i śmierci.'
+    title: 'Szlak metanolu (śmiertelna pułapka)'
+    text: 'ADH utlenia metanol do **formaldehydu** ($\text{HCHO}$), a ten szybko przechodzi w **kwas mrówkowy** ($\text{HCOOH}$). Organizm nie umie go sprawnie rozłożyć: kwas obniża pH krwi (**kwasica metaboliczna**) i blokuje oddychanie komórkowe, niszcząc zwłaszcza **nerw wzrokowy** (trwała ślepota i śmierć).'
   - icon: 🧪
     title: 'Szlak glikolu etylenowego (kryształy w nerkach)'
-    text: 'Etano-1,2-diol ma zwodniczo słodki smak (co czyni rozlany płyn chłodniczy śmiertelnym zagrożeniem dla dzieci i zwierząt!). W wątrobie utlenia się aż do **kwasu szczawiowego**, który łączy się z jonami wapnia ($\text{Ca}^{2+}$) i wytrąca w kanalikach nerkowych ostre kryształy szczawianu wapnia, powodując ostrą niewydolność nerek.'
+    text: 'Etano-1,2-diol ma słodki smak, dlatego rozlany płyn chłodniczy jest śmiertelnym zagrożeniem dla dzieci i zwierząt. W wątrobie utlenia się do **kwasu szczawiowego**, który wiąże jony wapnia ($\text{Ca}^{2+}$) i wytrąca w nerkach ostre kryształy szczawianu wapnia, powodując ich ostrą niewydolność.'
 done: Teraz rozumiesz, dlaczego toksyczność metanolu i glikolu wynika z produktów ich przemian w organizmie!
 ```
 
 ```callout
 kind: ciekawostka
 title: Dlaczego w szpitalu zatrucie metanolem leczyło się… czystym etanolem?
-text: 'Enzym dehydrogenaza alkoholowa (ADH) wiąże cząsteczki **etanolu** kilkanaście razy chętniej niż cząsteczki metanolu. Gdy lekarze podają pacjentowi zatrutemu metanolem (lub glikolem) specjalistyczny lek blokujący ADH (fomepizol) albo kontrolowaną dożylną dawkę etanolu, „zajmują” enzym bezpieczniejszym substratem. Zablokowany metanol nie zamienia się w zabójczy kwas mrówkowy i zostaje stopniowo, w niezmienionej postaci, wydalony przez nerki i płuca (lub usunięty podczas dializy)!'
+text: 'Enzym dehydrogenaza alkoholowa (ADH) wiąże cząsteczki **etanolu** kilkanaście razy chętniej niż cząsteczki metanolu. Lekarze podają pacjentowi lek blokujący ADH (fomepizol) albo kontrolowaną dożylną dawkę etanolu, aby „zająć” enzym bezpieczniejszym związkiem. Zablokowany metanol nie zamienia się wtedy w kwas mrówkowy i zostaje wydalony przez nerki oraz płuca lub usunięty podczas dializy.'
 ```
 
 ```callout
@@ -169,7 +204,7 @@ Przyjrzyj się uważnie budowie, temperaturom wrzenia, toksyczności i zastosowa
 ```callout
 kind: wskazowka
 title: Dlaczego do dezynfekcji używa się ok. 70% etanolu lub izopropanolu, a nie 100%?
-text: 'Czysty ($99\text{–}100\%$) alkohol działa tak gwałtownie, że natychmiast ścina (denaturuje) białka wyłącznie na samej zewnętrznej ścianie komórki bakterii, tworząc wokół niej twardą „skorupę”, która paradoksalnie chroni wnętrze bakterii – poza tym bardzo szybko odparowuje. Dodatek ok. $30\%$ wody spowalnia parowanie i pozwala alkoholowi wniknąć do wnętrza komórki drobnoustroju, skutecznie niszcząc wszystkie jego białka!'
+text: 'Czysty ($99\text{–}100\%$) alkohol natychmiast ścina (**denaturuje**, czyli nieodwracalnie niszczy kształt) białka tylko na zewnętrznej osłonie bakterii. Tworzy w ten sposób twardą warstwę ochronną i zbyt szybko odparowuje. Dodatek ok. $30\%$ wody spowalnia parowanie i pozwala alkoholowi wniknąć do wnętrza komórki, niszcząc wszystkie białka drobnoustroju.'
 ```
 
 ## Przećwicz budowę i zastosowania alkoholi

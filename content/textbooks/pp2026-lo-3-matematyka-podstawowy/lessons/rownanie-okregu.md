@@ -13,19 +13,39 @@ keywords: [równanie okręgu, środek okręgu, promień, odległość punktów, 
 
 ## Zasięg nadajnika
 
-Nadajnik radiowy stoi w punkcie $S = (2, -1)$ na mapie z siatką kilometrową. Jego sygnał sięga dokładnie $5\ \text{km}$. Dom Ani jest w punkcie $(5, 3)$, dom Bartka w $(-1, 2)$, a dom Celiny w $(6, 3)$. Kto ma zasięg na samej granicy, kto w środku, a kto poza nim?
+Stacje bazowe sieci komórkowej, radary lotnicze i systemy kolizji w grach komputerowych ciągle sprawdzają to samo: czy dany obiekt znajduje się w określonej odległości od punktu centralnego. Wyobraź sobie nadajnik radiowy stojący w punkcie $S = (2, -1)$ na mapie z siatką kilometrową, który sięga dokładnie $5\ \text{km}$. Dom Ani stoi w $(5, 3)$, dom Bartka w $(-1, 2)$, a dom Celiny w $(6, 3)$.
 
-Granica zasięgu to okrąg o środku $S$ i promieniu $5$. Na tej lekcji opiszesz ten okrąg jednym równaniem – i odpowiesz na pytanie rachunkiem, bez rysowania cyrklem.
+Kto ma sygnał na samej granicy zasięgu, kto w środku, a kto poza nim? Granica zasięgu to okrąg o środku $S$ i promieniu $5$. Na tej lekcji opiszesz każdy okrąg jednym krótkim równaniem – i nauczysz się sprawdzać położenie punktów oraz wyznaczać punkty przecięcia z osiami samym rachunkiem, bez cyrkla.
 
-```callout
-kind: wskazowka
-title: Na czym się opieramy
-text: 'Odległość punktów $A = (x_A, y_A)$ i $B = (x_B, y_B)$ to $|AB| = \sqrt{(x_B - x_A)^2 + (y_B - y_A)^2}$. Ten wzór pochodzi z twierdzenia Pitagorasa – przypomnisz go sobie w lekcji [Symetrie w układzie współrzędnych, odległość dwóch punktów i środek odcinka](/lekcja/pp2026-lo-3-matematyka-podstawowy/symetrie-odleglosc-i-srodek-odcinka).'
+```recap
+title: Zanim zaczniesz – przypomnij sobie odległość punktów i Pitagorasa
+prompt: Wybierz kartę, aby odświeżyć narzędzia potrzebne do wyprowadzenia równania okręgu.
+tabs:
+  - label: Odległość dwóch punktów
+    text: 'Odległość punktów $A = (x_A, y_A)$ i $B = (x_B, y_B)$ w układzie współrzędnych wynosi $\lvert AB \rvert = \sqrt{(x_B - x_A)^2 + (y_B - y_A)^2}$.'
+    link: /lekcja/pp2026-lo-3-matematyka-podstawowy/symetrie-odleglosc-i-srodek-odcinka
+    linkLabel: Wróć do odległości punktów
+  - label: Twierdzenie Pitagorasa
+    text: 'W trójkącie prostokątnym suma kwadratów długości przyprostokątnych jest równa kwadratowi długości przeciwprostokątnej: $a^2 + b^2 = c^2$.'
+    link: /lekcja/pp2026-sp-8-matematyka/pitagoras-skad-ten-wzor
+    linkLabel: Wróć do twierdzenia Pitagorasa
+  - label: Wartość bezwzględna jako odległość
+    text: 'Wartość bezwzględna $\lvert x \rvert$ to odległość liczby $x$ od zera na osi liczbowej. Dzięki niej odległość środka okręgu $(a, b)$ od osi układu to zawsze liczba nieujemna: $\lvert b \rvert$ od osi $x$ i $\lvert a \rvert$ od osi $y$.'
+    link: /lekcja/pp2026-lo-2-matematyka-podstawowy/wartosc-bezwzgledna-jako-odleglosc
+    linkLabel: Wróć do wartości bezwzględnej
 ```
 
 ## Okrąg to punkty w jednej odległości od środka
 
-Okrąg o środku $S$ i promieniu $r$ to zbiór wszystkich punktów płaszczyzny, które są odległe od $S$ dokładnie o $r$. W układzie współrzędnych tę odległość policzysz z twierdzenia Pitagorasa – poziomy i pionowy krok od $S$ do punktu to przyprostokątne.
+Uporządkujmy najpierw różnicę między dwoma często mylonymi pojęciami. **Okrąg** o **środku** $S = (a, b)$ i **promieniu** $r > 0$ to sama linia brzegowa – zbiór wszystkich punktów płaszczyzny odległych od $S$ dokładnie o $r$. Natomiast **koło** to okrąg razem z całym jego wnętrzem (czyli punkty odległe od $S$ o najwyżej $r$).
+
+W **układzie współrzędnych** (płaszczyźnie z dwiema prostopadłymi osiami $OX$ i $OY$) odległość między środkiem $S = (a, b)$ a dowolnym punktem $P = (x, y)$ obliczysz z **twierdzenia Pitagorasa**. Poziomy krok $\lvert x - a \rvert$ i pionowy krok $\lvert y - b \rvert$ są przyprostokątnymi trójkąta prostokątnego, a odcinek $SP$ jego przeciwprostokątną. Dlatego kwadrat odległości wynosi:
+
+$$
+\lvert SP \rvert^2 = (x - a)^2 + (y - b)^2
+$$
+
+Porównując tę sumę z $r^2$, od razu wiemy, gdzie leży punkt $P$: gdy suma jest równa $r^2$, punkt leży **na okręgu**; gdy jest mniejsza, leży **wewnątrz koła**; gdy większa – **na zewnątrz**. Sprawdź tę zasadę dla trzech domów w scenie poniżej.
 
 ```scene
 model: matematyka/okrag-rownanie
@@ -112,6 +132,8 @@ Z równania odczytujemy środek i promień. Uważaj na dwie pułapki.
 **Znak.** W równaniu stoją różnice $x - a$ i $y - b$. Zapis $(x + 3)^2$ to $(x - (-3))^2$, więc pierwsza współrzędna środka to $-3$. Zapis $x^2$ to $(x - 0)^2$ – współrzędna środka to $0$.
 
 **Kwadrat promienia.** Po prawej stronie stoi $r^2$, a nie $r$. Dla prawej strony $16$ promień to $4$, a dla $8$ promień to $\sqrt{8} = 2\sqrt{2}$.
+
+Z równania wyznaczysz też **punkty wspólne okręgu z osiami układu** (na osi $x$ druga współrzędna wynosi $y = 0$, a na osi $y$ pierwsza współrzędna wynosi $x = 0$). Gdy okrąg dotyka osi dokładnie w jednym punkcie i jej nie przecina, nazywamy go **okręgiem stycznym do osi** – wtedy jego promień jest dokładnie równy odległości środka od tej osi. Zobacz te przypadki na wykresie poniżej.
 
 ```scene
 model: matematyka/okrag-rownanie
@@ -235,7 +257,7 @@ parts:
 ```reveal
 title: Zadanie 2 – okrąg o danej średnicy
 prompt: 'Odcinek $AB$, gdzie $A = (-1, 2)$ i $B = (5, 10)$, jest średnicą okręgu. Napisz równanie tego okręgu.'
-hint: 'Środek okręgu to środek średnicy, a promień – połowa jej długości.'
+hint: 'Średnica to odcinek łączący dwa punkty okręgu i przechodzący przez jego środek. Środek okręgu jest więc środkiem średnicy $AB$, a promień stanowi połowę jej długości.'
 parts:
   - label: 'Środek'
     task: 'S = \left(\frac{-1 + 5}{2}, \frac{2 + 10}{2}\right)'

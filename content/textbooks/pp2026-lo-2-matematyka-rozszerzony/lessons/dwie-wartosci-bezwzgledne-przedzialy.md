@@ -13,13 +13,23 @@ keywords: [wartość bezwzględna, dwie wartości bezwzględne, metoda przedzia�
 
 ## Gdzie postawić paczkomat między dwoma blokami?
 
-Wyobraź sobie prostą ulicę oznaczoną jak oś liczbowa. Przy współrzędnej $x = -1$ stoi blok A, a przy współrzędnej $x = 3$ stoi blok B. Firma kurierska chce ustawić paczkomat w punkcie o współrzędnej $x$ tak, aby **suma odległości** paczkomatu od bloku A i od bloku B wynosiła dokładnie $6$ jednostek.
+Wyobraź sobie prostą ulicę oznaczoną jak oś liczbowa. Przy współrzędnej $x = -1$ stoi blok A, a przy współrzędnej $x = 3$ stoi blok B. Firma kurierska chce ustawić paczkomat w punkcie $x$ tak, aby **suma odległości** paczkomatu od obu bloków wynosiła dokładnie $6$ jednostek.
+
+Takie same warunki odległościowe pojawiają się w logistyce, planowaniu tras, analizie błędów pomiarowych oraz zadaniach optymalizacyjnych. Do ich zapisu służy **wartość bezwzględna** (zwana też **modułem** i oznaczana pionowymi kreskami $\lvert \cdot \rvert$), czyli odległość liczby od zera na osi liczbowej. Ponieważ odległość nigdy nie jest ujemna, wartość bezwzględna zawsze daje wynik większy lub równy zeru.
 
 Odległość punktu $x$ od punktu $-1$ zapisujemy jako $\lvert x - (-1) \rvert$, czyli $\lvert x + 1 \rvert$. Odległość punktu $x$ od punktu $3$ zapisujemy jako $\lvert x - 3 \rvert$. Warunek z zadania przyjmuje więc postać równania z dwiema wartościami bezwzględnymi:
 
 $$
 \lvert x + 1 \rvert + \lvert x - 3 \rvert = 6
 $$
+
+Zanim wprowadzimy ogólną metodę, sprawdźmy trzy konkretne położenia paczkomatu na osi liczbowej:
+
+- Jeśli postawimy paczkomat w punkcie $x = 1$ (między blokami), to odległość od bloku A wynosi $\lvert 1 + 1 \rvert = 2$, a od bloku B wynosi $\lvert 1 - 3 \rvert = 2$. Suma odległości to $2 + 2 = 4$. Co ciekawe, dla każdego punktu między $-1$ a $3$ suma odległości wynosi dokładnie $4$, czyli tyle, ile dzieli oba bloki. Żaden punkt między blokami nie da sumy $6$.
+- Jeśli przesuniemy paczkomat za blok B, do punktu $x = 4$, to odległość od bloku A wynosi $\lvert 4 + 1 \rvert = 5$, a od bloku B wynosi $\lvert 4 - 3 \rvert = 1$. Suma odległości wynosi $5 + 1 = 6$, więc punkt $x = 4$ spełnia warunek.
+- Jeśli przesuniemy paczkomat przed blok A, do punktu $x = -2$, to odległość od bloku A wynosi $\lvert -2 + 1 \rvert = 1$, a od bloku B wynosi $\lvert -2 - 3 \rvert = 5$. Suma odległości wynosi $1 + 5 = 6$, więc punkt $x = -2$ również spełnia warunek.
+
+Widać, że punkty $-1$ i $3$ dzielą oś na trzy strefy o różnym zachowaniu sumy odległości. Zobacz teraz na interaktywnym wykresie, jak te trzy strefy układają się w jedną łamaną linię.
 
 ```scene
 model: matematyka/dwa-moduly-lamana
@@ -82,13 +92,7 @@ parts:
     text: 'Po zdjęciu modułów w każdej strefie zostaje funkcja liniowa.'
 ```
 
-Zanim wprowadzimy ogólną metodę, sprawdźmy kilka konkretnych położeń paczkomatu na osi liczbowej:
-
-- Jeśli postawimy paczkomat w punkcie $x = 1$ (między blokami), to odległość od bloku A wynosi $\lvert 1 + 1 \rvert = 2$, a odległość od bloku B wynosi $\lvert 1 - 3 \rvert = 2$. Suma odległości jest równa $2 + 2 = 4$. Co ciekawe, dla każdego punktu między $-1$ a $3$ suma odległości od obu bloków zawsze wynosi dokładnie $4$, czyli tyle, ile wynosi odległość między samymi blokami. Żaden punkt między blokami nie da sumy $6$.
-- Jeśli przesuniemy paczkomat za blok B, do punktu $x = 4$, to odległość od bloku A wynosi $\lvert 4 + 1 \rvert = 5$, a odległość od bloku B wynosi $\lvert 4 - 3 \rvert = 1$. Suma odległości wynosi $5 + 1 = 6$, więc punkt $x = 4$ spełnia warunek.
-- Jeśli przesuniemy paczkomat przed blok A, do punktu $x = -2$, to odległość od bloku A wynosi $\lvert -2 + 1 \rvert = 1$, a odległość od bloku B wynosi $\lvert -2 - 3 \rvert = 5$. Suma odległości wynosi $1 + 5 = 6$, więc punkt $x = -2$ również spełnia warunek.
-
-W tym prostym przykładzie można jeszcze odgadnąć wynik z rysunku. Co jednak zrobić, gdy w nierówności pojawią się różne współczynniki i odejmowanie, na przykład $\lvert 2x - 4 \rvert - \lvert x + 1 \rvert \le 3$? Metoda geometryczna z jednym środkiem i jednym promieniem działa tylko dla pojedynczej wartości bezwzględnej. Aby bez zgadywania rozwiązać każde równanie i każdą nierówność z dwiema wartościami bezwzględnymi, potrzebujemy uporządkowanego narzędzia algebraicznego – **metody przedziałów**.
+W tym prostym przykładzie wynik da się jeszcze odczytać z rysunku. Co jednak zrobić, gdy w nierówności pojawią się różne współczynniki i odejmowanie, na przykład $\lvert 2x - 4 \rvert - \lvert x + 1 \rvert \le 3$? Metoda geometryczna z jednym środkiem i jednym promieniem działa tylko dla pojedynczej wartości bezwzględnej. Aby bez zgadywania rozwiązać każde równanie i każdą nierówność z dwiema wartościami bezwzględnymi, stosujemy uporządkowane narzędzie algebraiczne – **metodę przedziałów**, czyli podział osi liczbowej na rozłączne fragmenty o stałym znaku każdego wyrażenia pod modułem.
 
 ```recap
 title: Zanim zaczniesz – przypomnij sobie podstawy
@@ -129,7 +133,7 @@ text: |
 
 Dlaczego nie możemy od razu opuścić obu modułów w równaniu $\lvert x + 1 \rvert + \lvert x - 3 \rvert = 6$? Ponieważ dla jednych liczb $x$ wyrażenie $x + 1$ jest ujemne, a dla innych dodatnie. Dokładnie w miejscu, w którym wyrażenie liniowe przechodzi przez zero, zmienia ono znak z ujemnego na dodatni (lub odwrotnie).
 
-Sprawdźmy miejsca zerowe obu wyrażeń stojących pod wartościami bezwzględnymi:
+Sprawdźmy **miejsca zerowe** obu wyrażeń stojących pod wartościami bezwzględnymi, czyli te wartości $x$, dla których dane wyrażenie przyjmuje wartość zero:
 - Wyrażenie $x + 1$ zeruje się dla $x = -1$. Dla liczb mniejszych od $-1$ wyrażenie $x + 1$ jest ujemne, a dla liczb większych lub równych $-1$ wyrażenie $x + 1$ jest nieujemne.
 - Wyrażenie $x - 3$ zeruje się dla $x = 3$. Dla liczb mniejszych od $3$ wyrażenie $x - 3$ jest ujemne, a dla liczb większych lub równych $3$ wyrażenie $x - 3$ jest nieujemne.
 
@@ -237,64 +241,7 @@ parts:
 result: 'Rozwiązania z przedziałów sumujemy: $\{-2\} \cup \emptyset \cup \{4\}$. Równanie $\lvert x + 1 \rvert + \lvert x - 3 \rvert = 6$ ma dokładnie dwa rozwiązania: $x \in \{-2,\, 4\}$.'
 ```
 
-W pierwszym przykładzie w przedziale środkowym niewiadoma $x$ zniknęła i otrzymaliśmy sprzeczność $4 = 6$. Co jednak się dzieje, gdy niewiadoma $x$ zniknie, ale otrzymamy **równość prawdziwą**, na przykład $6 = 6$? Sprawdźmy to na równaniu z różnicą dwóch modułów.
-
-```scene
-model: matematyka/dwa-moduly-lamana
-title: Różnica modułów – półki i nierówność
-caption: 'Łamana to lewa strona, zielona prosta – prawa. Wybierz znak pod rysunkiem i przeciągaj prostą za kółko na jej końcu: rozwiązania świecą na wykresie i na osi $x$ (kółko pełne – kraniec należy, puste – nie należy).'
-height: 480
-params: { typ: roznica, a: -2, b: 4, k1: 1, k2: 1, c: 6, rel: '=', od: -6, do: 8 }
-controls:
-  - id: rel
-    label: Znak
-    type: choice
-    value: '='
-    options: [{ value: '=', label: '=' }, { value: '<=', label: '≤' }, { value: '>=', label: '≥' }, { value: '<', label: '<' }, { value: '>', label: '>' }]
-  - { id: c, label: Prawa strona c, type: slider, min: -8, max: 10, step: 1, value: 6 }
-steps:
-  - title: 'Przykład 2: dwie półki'
-    text: 'Łamana $|x + 2| - |x - 4|$ ma w strefach wzory $-6$, $2x - 2$ i $6$. W skrajnych strefach jest pozioma – to „półki” na wysokościach $-6$ i $6$.'
-    focus: wzory
-    state: { typ: roznica, a: -2, b: 4, k1: 1, k2: 1, rel: '=', c: 6, od: -6, do: 8 }
-  - title: Prosta leży na półce
-    text: 'Prosta $y = 6$ pokrywa się z całą prawą półką: każde $x \ge 4$ spełnia równanie. W strefie III wyszło $6 = 6$, więc rozwiązaniem jest cała strefa – a nie całe $\mathbb{R}$.'
-    focus: rozwiazanie
-    state: { typ: roznica, a: -2, b: 4, k1: 1, k2: 1, rel: '=', c: 6, od: -6, do: 8 }
-  - title: Kandydat na granicy
-    text: 'W strefie II wzór $2x - 2 = 6$ daje $x = 4$, ale $4 \notin [-2; 4)$. Nie ginie jednak: punkt $4$ należy do strefy III i tam jest rozwiązaniem.'
-    state: { typ: roznica, a: -2, b: 4, k1: 1, k2: 1, rel: '=', c: 6, od: -6, do: 8 }
-  - title: 'Przykład 3: |2x − 4| − |x + 1| ≤ 3'
-    text: 'Teraz miejsca zerowe to $-1$ i $2$, a we wzorach stoją różne współczynniki: $-x + 5$, $-3x + 3$ i $x - 5$. Nierówność $\le 3$ pyta, gdzie łamana leży **na prostej $y = 3$ albo pod nią**.'
-    focus: wzory
-    state: { typ: roznica, a: 2, k1: 2, b: -1, k2: 1, rel: '<=', c: 3, od: -3, do: 10 }
-  - title: 'Zbiór [0; 8]'
-    text: 'Łamana schodzi do prostej w $x = 0$ (strefa II) i wraca nad nią w $x = 8$ (strefa III). Kawałki $[0; 2)$ i $[2; 8]$ sklejają się w jeden przedział $[0; 8]$.'
-    focus: rozwiazanie
-    state: { typ: roznica, a: 2, k1: 2, b: -1, k2: 1, rel: '<=', c: 3, od: -3, do: 10 }
-  - title: Twoja kolej
-    text: 'Zmień znak na $\ge$ albo $<$ i przeciągnij prostą w górę i w dół. Zapis zbioru pod rysunkiem zmienia się razem z rysunkiem – sprawdź, czy umiesz go przewidzieć.'
-    state: { typ: roznica, a: 2, k1: 2, b: -1, k2: 1, rel: '>=', c: 3, od: -3, do: 10 }
-parts:
-  - id: wykres
-    name: Łamana – lewa strona
-    text: 'Różnica dwóch modułów. Załamuje się tylko w miejscach zerowych wyrażeń spod modułów.'
-  - id: prosta
-    name: Prosta y = c
-    text: 'Prawa strona. Rozwiązania równania to punkty wspólne, nierówności – kawałki łamanej nad prostą albo pod nią.'
-  - id: strefy
-    name: Strefy i znaki
-    text: 'Przedziały między miejscami zerowymi i znak każdego wyrażenia spod modułu.'
-  - id: wzory
-    name: Wzory w strefach
-    text: 'Funkcja liniowa w każdej strefie – po zdjęciu modułów z właściwymi znakami.'
-  - id: dno
-    name: Odcinki stałe
-    text: 'Strefa, w której wzór nie zawiera $x$. Tam prosta albo leży na łamanej na całej długości, albo jej nie dotyka.'
-  - id: rozwiazanie
-    name: Zbiór rozwiązań
-    text: 'Rzut rozwiązań na oś $x$ i zapis zbioru.'
-```
+W pierwszym przykładzie w przedziale środkowym niewiadoma $x$ zniknęła i otrzymaliśmy sprzeczność $4 = 6$. Co jednak dzieje się, gdy niewiadoma $x$ zniknie, ale otrzymamy **równość prawdziwą**, na przykład $6 = 6$? W równaniu z różnicą dwóch modułów wykres tworzy poziome „półki” o stałej wysokości – jeśli prosta $y = c$ położy się na takiej półce, równanie spełnia cały przedział. Sprawdźmy to najpierw algebraicznie, a potem na wykresie.
 
 ```derivation
 title: 'Przykład 2: Cały przedział rozwiązań'
@@ -354,7 +301,7 @@ result: 'Sumujemy: $\emptyset \cup \emptyset \cup [4;\, +\infty)$. Zbiorem rozwi
 ```callout
 kind: uwaga
 title: Co zrobić, gdy w jednym z przedziałów zniknie niewiadoma x?
-text: 'Jeśli po redukcji otrzymasz **równość prawdziwą** (np. $6 = 6$ albo $0 = 0$) lub **prawdziwą nierówność** (np. $4 < 6$), to rozwiązaniem w tym przypadku NIE jest całe $\mathbb{R}$, lecz **wyłącznie rozważany przedział** (bo tylko w tym przedziale wolno było tak opuścić moduły!). Jeśli otrzymasz **sprzeczność** (np. $-6 = 6$ albo $4 > 6$), to w tym przedziale rozwiązaniem jest zbiór pusty $\emptyset$.'
+text: 'Jeśli po redukcji otrzymasz **równość prawdziwą** (np. $6 = 6$) lub **prawdziwą nierówność** (np. $4 < 6$), rozwiązaniem NIE jest całe $\mathbb{R}$, lecz **wyłącznie rozważany przedział**. Tylko w nim wolno było tak opuścić moduły. Jeśli otrzymasz **sprzeczność** (np. $-6 = 6$ albo $4 > 6$), w tym przedziale rozwiązaniem jest zbiór pusty $\emptyset$.'
 ```
 
 ## Nierówności z dwiema wartościami bezwzględnymi
@@ -362,7 +309,7 @@ text: 'Jeśli po redukcji otrzymasz **równość prawdziwą** (np. $6 = 6$ albo 
 Rozwiązywanie nierówności z dwiema wartościami bezwzględnymi przebiega według dokładnie tego samego pięciokrokowego schematu co rozwiązywanie równań. Musisz jednak pilnować dwóch dodatkowych reguł typowych dla nierówności:
 
 1. Gdy dzielisz lub mnożysz obie strony nierówności liniowej przez **liczbę ujemną**, natychmiast **odwracasz zwrot znaku nierówności** (na przykład z $\le$ na $\ge$).
-2. W każdym przedziale rozwiązanie nierówności liniowej jest przedziałem (półprostą), dlatego filtr przedziału polega na wyznaczeniu **części wspólnej ($\cap$)** otrzymanej półprostej z założeniem danego przedziału. Na końcu bierzesz **sumę ($\cup$)** wszystkich trzech częściowych wyników.
+2. W każdym przedziale rozwiązanie nierówności liniowej jest przedziałem (półprostą), dlatego filtr przedziału polega na wyznaczeniu **części wspólnej ($\cap$)** – czyli liczb spełniających oba warunki naraz. Na końcu bierzesz **sumę zbiorów ($\cup$)** wszystkich trzech częściowych wyników.
 
 Prześledźmy pełne rozwiązanie nierówności, w której pojawiają się jednocześnie współczynnik przy $x$, odejmowanie modułów, dzielenie przez liczbę ujemną oraz sklejanie sąsiednich przedziałów.
 
@@ -425,6 +372,65 @@ parts:
 result: 'Sumujemy: $\emptyset \cup [0;\, 2) \cup [2;\, 8]$. Przedział $[0;\, 2)$ kończy się tuż przed $2$, a $[2;\, 8]$ zaczyna się od $2$ włącznie – nie ma między nimi dziury, więc sklejają się w jeden. Zbiorem rozwiązań nierówności $\lvert 2x - 4 \rvert - \lvert x + 1 \rvert \le 3$ jest przedział $x \in [0;\, 8]$.'
 ```
 
+Zobacz oba przykłady (równanie z półkami z przykładu 2 oraz nierówność z przykładu 3) na interaktywnym wykresie łamanej.
+
+```scene
+model: matematyka/dwa-moduly-lamana
+title: Różnica modułów – półki i nierówność
+caption: 'Łamana to lewa strona, zielona prosta – prawa. Wybierz znak pod rysunkiem i przeciągaj prostą za kółko na jej końcu: rozwiązania świecą na wykresie i na osi $x$ (kółko pełne – kraniec należy, puste – nie należy).'
+height: 480
+params: { typ: roznica, a: -2, b: 4, k1: 1, k2: 1, c: 6, rel: '=', od: -6, do: 8 }
+controls:
+  - id: rel
+    label: Znak
+    type: choice
+    value: '='
+    options: [{ value: '=', label: '=' }, { value: '<=', label: '≤' }, { value: '>=', label: '≥' }, { value: '<', label: '<' }, { value: '>', label: '>' }]
+  - { id: c, label: Prawa strona c, type: slider, min: -8, max: 10, step: 1, value: 6 }
+steps:
+  - title: 'Przykład 2: dwie półki'
+    text: 'Łamana $|x + 2| - |x - 4|$ ma w strefach wzory $-6$, $2x - 2$ i $6$. W skrajnych strefach jest pozioma – to „półki” na wysokościach $-6$ i $6$.'
+    focus: wzory
+    state: { typ: roznica, a: -2, b: 4, k1: 1, k2: 1, rel: '=', c: 6, od: -6, do: 8 }
+  - title: Prosta leży na półce
+    text: 'Prosta $y = 6$ pokrywa się z całą prawą półką: każde $x \ge 4$ spełnia równanie. W strefie III wyszło $6 = 6$, więc rozwiązaniem jest cała strefa – a nie całe $\mathbb{R}$.'
+    focus: rozwiazanie
+    state: { typ: roznica, a: -2, b: 4, k1: 1, k2: 1, rel: '=', c: 6, od: -6, do: 8 }
+  - title: Kandydat na granicy
+    text: 'W strefie II wzór $2x - 2 = 6$ daje $x = 4$, ale $4 \notin [-2; 4)$. Nie ginie jednak: punkt $4$ należy do strefy III i tam jest rozwiązaniem.'
+    state: { typ: roznica, a: -2, b: 4, k1: 1, k2: 1, rel: '=', c: 6, od: -6, do: 8 }
+  - title: 'Przykład 3: |2x − 4| − |x + 1| ≤ 3'
+    text: 'Teraz miejsca zerowe to $-1$ i $2$, a we wzorach stoją różne współczynniki: $-x + 5$, $-3x + 3$ i $x - 5$. Nierówność $\le 3$ pyta, gdzie łamana leży **na prostej $y = 3$ albo pod nią**.'
+    focus: wzory
+    state: { typ: roznica, a: 2, k1: 2, b: -1, k2: 1, rel: '<=', c: 3, od: -3, do: 10 }
+  - title: 'Zbiór [0; 8]'
+    text: 'Łamana schodzi do prostej w $x = 0$ (strefa II) i wraca nad nią w $x = 8$ (strefa III). Kawałki $[0; 2)$ i $[2; 8]$ sklejają się w jeden przedział $[0; 8]$.'
+    focus: rozwiazanie
+    state: { typ: roznica, a: 2, k1: 2, b: -1, k2: 1, rel: '<=', c: 3, od: -3, do: 10 }
+  - title: Twoja kolej
+    text: 'Zmień znak na $\ge$ albo $<$ i przeciągnij prostą w górę i w dół. Zapis zbioru pod rysunkiem zmienia się razem z rysunkiem – sprawdź, czy umiesz go przewidzieć.'
+    state: { typ: roznica, a: 2, k1: 2, b: -1, k2: 1, rel: '>=', c: 3, od: -3, do: 10 }
+parts:
+  - id: wykres
+    name: Łamana – lewa strona
+    text: 'Różnica dwóch modułów. Załamuje się tylko w miejscach zerowych wyrażeń spod modułów.'
+  - id: prosta
+    name: Prosta y = c
+    text: 'Prawa strona. Rozwiązania równania to punkty wspólne, nierówności – kawałki łamanej nad prostą albo pod nią.'
+  - id: strefy
+    name: Strefy i znaki
+    text: 'Przedziały między miejscami zerowymi i znak każdego wyrażenia spod modułu.'
+  - id: wzory
+    name: Wzory w strefach
+    text: 'Funkcja liniowa w każdej strefie – po zdjęciu modułów z właściwymi znakami.'
+  - id: dno
+    name: Odcinki stałe
+    text: 'Strefa, w której wzór nie zawiera $x$. Tam prosta albo leży na łamanej na całej długości, albo jej nie dotyka.'
+  - id: rozwiazanie
+    name: Zbiór rozwiązań
+    text: 'Rzut rozwiązań na oś $x$ i zapis zbioru.'
+```
+
 ```callout
 kind: wskazowka
 title: Błyskawiczny test końcowy na trzech liczbach
@@ -451,11 +457,11 @@ Przykładowo równanie $\lvert 2x - 1 \rvert = \lvert x + 5 \rvert$ rozbija się
 - pierwsze równanie $2x - 1 = x + 5$ daje wynik $x = 6$;
 - drugie równanie $2x - 1 = -(x + 5)$ po opuszczeniu nawiasu ma postać $2x - 1 = -x - 5$, co prowadzi do $3x = -4$, czyli $x = -\frac{4}{3}$.
 
-Nie trzeba wyznaczać przedziałów ani odrzucać żadnych kandydatów, ponieważ przejście od równości $\lvert A \rvert = \lvert B \rvert$ do alternatywy $A = B$ lub $A = -B$ jest równoważne dla wszystkich liczb rzeczywistych.
+Nie trzeba wyznaczać przedziałów ani odrzucać kandydatów, ponieważ to przejście jest równoważne (nie dodaje ani nie gubi żadnych rozwiązań dla wszystkich liczb rzeczywistych).
 
 ### Przypadek B: Wartość bezwzględna wewnątrz drugiej wartości bezwzględnej
 
-Czasami jedna wartość bezwzględna jest schowana w środku drugiej, na przykład w równaniu $\lvert \lvert x - 2 \rvert - 3 \rvert = 1$. Takie równanie rozwiązujemy jak obieranie cebuli – **zdejmujemy wartości bezwzględne od zewnętrznej do wewnętrznej**.
+Czasami jedna wartość bezwzględna jest wpisana wewnątrz drugiej (nazywamy ją **modułem zagnieżdżonym**), na przykład w równaniu $\lvert \lvert x - 2 \rvert - 3 \rvert = 1$. Takie równanie rozwiązujemy etapami – **zdejmujemy wartości bezwzględne od zewnętrznej do wewnętrznej**.
 
 ```scene
 model: matematyka/dwa-moduly-lamana
@@ -503,7 +509,7 @@ parts:
 ```derivation
 title: 'Przykład 4: Moduł w module'
 task: '\lvert \lvert x - 2 \rvert - 3 \rvert = 1'
-idea: 'Moduł to odległość od zera: $\lvert u \rvert = 1$ znaczy, że $u$ leży o $1$ od zera, czyli $u = 1$ lub $u = -1$. Zdejmujemy więc warstwy jak z cebuli – najpierw zewnętrzny moduł (dwie gałęzie), potem w każdej gałęzi wewnętrzny.'
+idea: 'Moduł to odległość od zera: $\lvert u \rvert = 1$ znaczy, że $u$ leży o $1$ od zera, czyli $u = 1$ lub $u = -1$. Zdejmujemy więc warstwy od zewnątrz do środka – najpierw zewnętrzny moduł (dwie gałęzie), a potem w każdej gałęzi wewnętrzny.'
 steps:
   - eq: '\lvert \lvert x - 2 \rvert - 3 \rvert = 1'
     op: 'Zdejmujemy zewnętrzny moduł: wnętrze to $1$ albo $-1$'
@@ -783,6 +789,6 @@ questions:
 
 - Metoda przedziałów pozwala zamienić równanie lub nierówność z dwiema wartościami bezwzględnymi na trzy proste równania lub nierówności liniowe dzięki podziałowi osi w miejscach zerowych wyrażeń pod modułem.
 - Przy opuszczaniu wartości bezwzględnej zawsze wstawiaj nawiasy (szczególnie przy odejmowaniu modułów: $-\lvert W \rvert$ dla $W < 0$ zamienia się w $-\bigl(-W\bigr) = +W$).
-- W każdym przedziale wynik z równania lub nierówności liniowej musisz przeciąć (część wspólna $\cap$) z założeniem tego przedziału – kandydatów spoza przedziału odrzucasz, a prawdziwa równość lub nierówność bez niewiadomej $x$ daje cały rozważany przedział (nie całe $\mathbb{R}$).
+- W każdym przedziale wynik z równania lub nierówności liniowej przecinasz (część wspólna $\cap$) z założeniem tego przedziału. Kandydatów spoza przedziału odrzucasz, a prawdziwa równość lub nierówność bez $x$ daje cały rozważany przedział (nie całe $\mathbb{R}$).
 - Ostateczny zbiór rozwiązań to suma ($\cup$) zbiorów otrzymanych ze wszystkich przedziałów; sąsiadujące przedziały stykające się w punkcie należącym do co najmniej jednego z nich (czyli domkniętym po jednej stronie styku) sklejamy w jeden przedział.
 - Równanie postaci $\lvert A \rvert = \lvert B \rvert$ rozwiązujesz bez przedziałów z warunku $A = B$ lub $A = -B$, a równanie z zagnieżdżonym modułem rozwiązujesz przez zdejmowanie kolejnych warstw od zewnątrz do środka.

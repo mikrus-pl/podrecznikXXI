@@ -14,19 +14,33 @@ keywords: [gazy szlachetne, oktet elektronowy, dublet elektronowy, wiązanie kow
 
 Spójrz na wzory gazów, którymi oddychamy na co dzień: tlen zapisujemy jako $\text{O}_2$, azot jako $\text{N}_2$, a wodór jako $\text{H}_2$. Tymczasem trzeci co do ilości składnik powietrza – argon – zapisujemy zawsze jako pojedynczy atom $\text{Ar}$, podobnie jak hel ($\text{He}$) i neon ($\text{Ne}$).
 
-Dlaczego w powietrzu atomy tlenu i azotu niemal nigdy nie latają w pojedynkę, lecz natychmiast łączą się w cząsteczki, podczas gdy atomy helu, neonu i argonu wędrują przez atmosferę jak absolutni samotnicy? Ba – argon i hel są tak chemicznie obojętne, że stosuje się je jako gazy ochronne podczas spawania rozgrzanych metali czy w pakietach okiennych, bo nawet w wysokiej temperaturze z niczym nie chcą reagować!
+Dlaczego w powietrzu atomy tlenu i azotu łączą się w pary, a atomy helu, neonu i argonu pozostają pojedyncze? Argon i hel są tak chemicznie obojętne, że stosuje się je jako gazy ochronne podczas spawania metali i w szybach zespolonych, bo nie reagują nawet w wysokiej temperaturze.
 
-Sekret tej różnicy leży dokładnie w tabeli konfiguracji z poprzedniej lekcji.
+Wyjaśnienie tej różnicy pozwala przewidzieć, ile wiązań tworzy każdy niemetal i dlaczego jedne gazy reagują gwałtownie, a inne chronią żywność lub spoiny przed utlenianiem. Tę wiedzę wykorzystasz dalej przy określaniu kształtów cząsteczek, polarności wody oraz zapisywaniu równań reakcji.
+
+```recap
+title: 'Zanim zaczniesz – przypomnij sobie podstawy'
+prompt: 'Ta lekcja buduje wiązania chemiczne wprost na konfiguracjach powłokowych i liczbie elektronów walencyjnych. Otwórz kartę, jeśli chcesz odświeżyć te pojęcia.'
+tabs:
+  - label: 'Powłoki i elektrony walencyjne'
+    text: 'Elektrony walencyjne leżą na ostatniej powłoce atomu. Ich liczbę odczytujesz z numeru grupy: w grupach 1–2 równa się numerowi grupy, a w grupach 13–17 wynosi numer grupy minus $10$.'
+    link: /lekcja/pp2027-lo-1-chemia-podstawowy/sklad-powietrza-i-konfiguracje
+    linkLabel: 'Wróć do lekcji o konfiguracjach elektronowych'
+  - label: 'Atom, cząsteczka i model powłokowy'
+    text: 'Atom ma dodatnie jądro i ujemne elektrony na kolejnych poziomach energii. Cząsteczka to trwały układ co najmniej dwóch atomów połączonych wiązaniami.'
+    link: /lekcja/pp2027-lo-1-chemia-podstawowy/ewolucja-modeli-atomu
+    linkLabel: 'Wróć do lekcji o modelach atomu'
+```
 
 ## Tajemnica obojętności gazów szlachetnych: dublet i oktet
 
-Zestawmy konfiguracje powłokowe trzech gazów szlachetnych z powietrza obok ich sąsiadów z układu okresowego:
+**Gazy szlachetne** to pierwiastki 18. grupy układu okresowego (m.in. hel, neon i argon), które występują jako pojedyncze atomy i wyjątkowo niechętnie wchodzą w reakcje chemiczne. Zestawmy ich konfiguracje powłokowe:
 
-- **Hel ($\text{He}$):** $\text{K}^2$ – jedyna powłoka $\text{K}$ jest zapełniona w $100\%$ (**dublet elektronowy**, czyli $2$ elektrony).
-- **Neon ($\text{Ne}$):** $\text{K}^2\text{L}^8$ – ostatnia powłoka ma $8$ elektronów (**oktet elektronowy**).
-- **Argon ($\text{Ar}$):** $\text{K}^2\text{L}^8\text{M}^8$ – na powłoce walencyjnej znajduje się trwały **oktet elektronowy** ($8$ elektronów).
+- **Hel ($\text{He}$):** $\text{K}^2$ – jedyna powłoka $\text{K}$ jest całkowicie zapełniona dwoma elektronami. Taki trwały układ dwóch elektronów na powłoce $\text{K}$ nazywamy **dubletem elektronowym**.
+- **Neon ($\text{Ne}$):** $\text{K}^2\text{L}^8$ – ostatnia powłoka zawiera $8$ elektronów, czyli **oktet elektronowy**.
+- **Argon ($\text{Ar}$):** $\text{K}^2\text{L}^8\text{M}^8$ – na powłoce walencyjnej również znajduje się trwały **oktet elektronowy** ($8$ elektronów).
 
-Taki układ elektronów na powłoce walencyjnej (dublet dla 1. okresu lub oktet dla kolejnych okresów) ma wyjątkowo niską energię, a więc jest niezwykle trwały. Atom gazu szlachetnego niczego nie potrzebuje: oderwanie od niego elektronu wymaga ogromnej energii, a przyłączenie kolejnego elektronu na nową, dalszą powłokę w ogóle się energetycznie nie opłaca.
+Dublet (dla 1. okresu) oraz oktet (dla kolejnych okresów) to konfiguracje o wyjątkowo niskiej energii, a więc bardzo stabilne. Nie oznacza to jednak, że atomy „chcą” lub „pragną” oktetu jak żywe istoty – po prostu układy o niższej energii są trwalsze fizycznie. Oderwanie elektronu od gazu szlachetnego wymaga ogromnej energii, a przyłączenie kolejnego elektronu na dalszą powłokę jest niekorzystne energetycznie.
 
 ```callout
 kind: zapamietaj
@@ -36,11 +50,11 @@ text: 'Bardzo niska reaktywność chemiczna gazów szlachetnych ($\text{He, Ne, 
 
 ## Jak niemetale zdobywają oktet? Wiązanie kowalencyjne
 
-Wyobraź sobie dwie osoby, z których każda ma na stole po $7$ złotych, a bilet do wspólnej gry kosztuje $8$ złotych. Żadna z nich nie chce oddać swojej złotówki za darmo (bo wtedy zostałaby z sześcioma), ale mogą położyć po jednej złotówce na środku stołu jako wspólną pulę. Wtedy każda osoba ma dostęp do swoich $6$ złotych oraz $2$ wspólnych – czyli razem ma pełne $8$!
+Atomy niemetali (takich jak wodór, węgiel, azot czy tlen) silnie przyciągają swoje elektrony walencyjne, więc żaden z nich nie odda ich łatwo drugiemu atomowi na własność. Zamiast przekazywać elektrony, dwa atomy niemetali **uwspólniają pary elektronów walencyjnych** – zazwyczaj po jednym elektronie od każdego atomu. Wspólna para liczy się do powłoki walencyjnej obu atomów naraz, dzięki czemu każdy osiąga trwały dublet lub oktet.
 
-Dokładnie w ten sam sposób dwa atomy niemetali tworzą **wiązanie kowalencyjne** (dawniej nazywane także **wiązaniem atomowym**). Zamiast przekazywać sobie elektrony na własność, atomy **uwspólniają pary elektronów walencyjnych** (zwykle po jednym elektronie od każdego z dwóch łączących się atomów).
+Taki sposób łączenia atomów nazywamy **wiązaniem kowalencyjnym** (dawniej także **wiązaniem atomowym**). Wiązanie kowalencyjne **nie jest** sztywnym patyczkiem ani drucikiem między atomami. Fizycznie utrzymuje je przyciąganie elektrostatyczne: ujemnie naładowana wspólna para elektronów znajduje się między dwoma dodatnimi jądrami atomowymi i jest przyciągana przez oba jądra jednocześnie.
 
-Co fizycznie trzyma oba atomy razem? Wspólna, ujemnie naładowana para elektronów znajduje się w przestrzeni między dwoma dodatnimi jądrami atomowymi. Oba jądra jednocześnie przyciągają te wspólne elektrony – dokładnie to elektrostatyczne przyciąganie działa jak niewidzialny klej wiążący atomy w trwałą cząsteczkę.
+**Krotność wiązania** mówi, ile wspólnych par elektronów łączy dwa sąsiednie atomy ($1$ – pojedyncze, $2$ – podwójne, $3$ – potrójne). Z kolei elektrony walencyjne, które nie tworzą wiązania i pozostają przy jednym atomie w parach, to **wolne pary elektronowe**.
 
 ```callout
 kind: definicja
@@ -56,10 +70,10 @@ text: |
 
 ## Jak rysować wzory elektronowe krok po kroku?
 
-Aby pokazać na kartce, które elektrony są wspólne, a które tworzą wolne pary, chemicy stosują dwa blisko spokrewnione zapisy:
+Aby przejrzyście pokazać na kartce wspólne pary oraz wolne pary elektronowe, chemicy stosują **wzór elektronowy**, zwany też **wzorem Lewisa**. Jest to płaski schemat uwzględniający wyłącznie elektrony walencyjne, a nie wewnętrzne powłoki ani rzeczywisty trójwymiarowy kształt cząsteczki. Zapis ten występuje w dwóch równoważnych odmianach:
 
-- **wzór elektronowy kropkowy** – każdy elektron walencyjny oznaczamy kropką (`.`); dwie kropki między symbolami atomów (`:`) to jedna uwspólniona para, a dwie kropki przy jednym atomie (`..` lub `:`) to wolna para elektronowa,
-- **wzór elektronowy kreskowy** – każdą parę elektronów zastępujemy jedną kreską: kreski między atomami (`-`, `=`, `≡`) pokazują wiązania kowalencyjne, a pojedyncze kreski przy symbolu jednego atomu (`-` nad/pod atomem lub `|` z boku) oznaczają wolne pary elektronowe.
+- **wzór elektronowy kropkowy** – każdy elektron walencyjny oznaczamy kropką (`.`); dwie kropki między symbolami atomów (`:`) to wspólna para, a dwie kropki przy jednym atomie (`..` lub `:`) to wolna para elektronowa,
+- **wzór elektronowy kreskowy** – każdą parę elektronów zastępujemy jedną kreską. Kreski między atomami (`-`, `=`, `≡`) oznaczają wiązania kowalencyjne, a pojedyncze kreski przy symbolu jednego atomu (`-` lub `|`) oznaczają wolne pary elektronowe.
 
 ```steps
 title: Cztery kroki do bezbłędnego wzoru elektronowego
@@ -329,4 +343,5 @@ questions:
 - Gazy szlachetne ($\text{He, Ne, Ar}$) są bardzo mało reaktywne, ponieważ ich atomy mają już trwałą konfigurację powłoki walencyjnej (**dublet** dla $\text{He}$ lub **oktet** dla $\text{Ne}$ i $\text{Ar}$).
 - Atomy niemetali dążą do uzyskania dubletu lub oktetu przez **uwspólnianie par elektronowych**, co prowadzi do powstania **wiązania kowalencyjnego** (pojedynczego, podwójnego lub potrójnego).
 - Elektrony walencyjne niebiorące udziału w wiązaniu tworzą przy atomach **wolne pary elektronowe**.
-- Wzory elektronowe sześciu podstawowych cząsteczek warto mieć w głowie: $\text{H}_2$ ($1$ pojedyncze, $0$ wolnych par), $\text{O}_2$ ($1$ podwójne, $4$ wolne pary), $\text{N}_2$ ($1$ potrójne, $2$ wolne pary), $\text{H}_2\text{O}$ ($2$ pojedyncze, $2$ wolne pary na $\text{O}$), $\text{CO}_2$ ($2$ podwójne, po $2$ wolne pary na każdym $\text{O}$ i $0$ na $\text{C}$) oraz $\text{CH}_4$ ($4$ pojedyncze, $0$ wolnych par).
+- Wzory elektronowe sześciu podstawowych cząsteczek warto mieć w głowie: $\text{H}_2$ ($1$ pojedyncze, $0$ wolnych par), $\text{O}_2$ ($1$ podwójne, $4$ wolne pary) oraz $\text{N}_2$ ($1$ potrójne, $2$ wolne pary).
+- Dla związków złożonych zapamiętaj: $\text{H}_2\text{O}$ ma $2$ wiązania pojedyncze i $2$ wolne pary na $\text{O}$, a $\text{CH}_4$ ma $4$ pojedyncze i $0$ wolnych par. W $\text{CO}_2$ występują $2$ wiązania podwójne oraz po $2$ wolne pary na każdym $\text{O}$ ($0$ na $\text{C}$).

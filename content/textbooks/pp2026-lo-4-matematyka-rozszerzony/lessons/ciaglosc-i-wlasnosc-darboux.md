@@ -15,7 +15,9 @@ keywords: [ciągłość funkcji, funkcja ciągła, własność Darboux, miejsce 
 
 O siódmej rano termometr pokazywał $-3\ ^\circ\text{C}$, a w południe $+5\ ^\circ\text{C}$. Czy był moment, w którym było dokładnie $0\ ^\circ\text{C}$? Na pewno tak, choć nikt go nie zauważył. Temperatura zmienia się płynnie – żeby z wartości ujemnej dojść do dodatniej, musi przejść przez zero.
 
-Inaczej jest z ceną biletu: przy zmianie taryfy skacze z $3$ zł od razu na $5$ zł i nigdy nie wynosi $4$ zł. Dzieje się tak dlatego, że temperatura jest funkcją **ciągłą** czasu, natomiast cena biletu zmienia się skokowo. Na tej lekcji zamienisz obserwację o płynnej zmianie temperatury w twierdzenie, którym da się uzasadnić istnienie rozwiązania równania – nawet takiego, którego nie umiesz rozwiązać algebraicznie.
+Inaczej zachowuje się cena biletu: przy zmianie strefy skacze z $3$ zł od razu na $5$ zł i nigdy nie wynosi $4$ zł. Temperatura jest funkcją **ciągłą** czasu (zmienia się płynnie, bez przeskoków), a cena biletu zmienia się skokowo.
+
+Ta prosta różnica ma ogromne znaczenie w fizyce, informatyce i na maturze rozszerzonej. Pozwala udowodnić, że równanie ma rozwiązanie w danym przedziale, nawet gdy nie da się go wyznaczyć żadnym wzorem. Odblokowuje też komputerową metodę przybliżania takich rozwiązań krok po kroku.
 
 ```recap
 title: Zanim zaczniesz – odśwież granice, przedziały i dziedzinę
@@ -37,6 +39,10 @@ tabs:
 
 ## Funkcja ciągła
 
+Na przedziale **ciągłość funkcji** oznacza prostą rzecz: jej wykres można narysować jednym ruchem, bez odrywania ołówka od kartki. Krzywa nie ma wtedy dziur, nagłych skoków ani ucieczki do nieskończoności.
+
+Zanim zapiszemy ścisłą definicję, doprecyzujmy dwa pojęcia z osi liczbowej. **Przedział domknięty** $\langle a, b \rangle$ zawiera oba swoje końce $a$ i $b$, a **przedział otwarty** $(a, b)$ obejmuje wyłącznie liczby leżące ściśle między nimi. **Punkt wewnętrzny** przedziału $\langle a, b \rangle$ to każdy punkt leżący w $(a, b)$ – czyli otoczony punktami dziedziny zarówno z lewej, jak i z prawej strony.
+
 ```callout
 kind: definicja
 title: Ciągłość
@@ -50,11 +56,15 @@ text: |
   Funkcja jest **ciągła na przedziale domkniętym** $\langle a, b \rangle$ (zawartym w jej dziedzinie), gdy jest ciągła w każdym punkcie przedziału $(a, b)$, a w końcach $a$ i $b$ jej granice jednostronne spełniają równości $\lim\limits_{x \to a^+} f(x) = f(a)$ oraz $\lim\limits_{x \to b^-} f(x) = f(b)$.
 ```
 
-Na przedziale ciągłość oznacza, że wykres funkcji można narysować bez odrywania ołówka od kartki: krzywa nie ma dziur, skoków ani ucieczki do nieskończoności.
+W praktyce nie musimy sprawdzać granic przy każdym prostym wzorze. Ciągłe w całych swoich dziedzinach są wszystkie **funkcje elementarne**, czyli podstawowe funkcje znane ze szkoły: wielomiany, funkcje wymierne, pierwiastkowe (np. $\sqrt{x}$), wykładnicze, logarytmiczne i trygonometryczne.
 
-Ciągłe w swoich dziedzinach są wielomiany, funkcje wymierne, funkcje pierwiastkowe (np. $\sqrt{x}$), wykładnicze, logarytmiczne i trygonometryczne. Ciągłe są też ich sumy, różnice, iloczyny, ilorazy (w punktach, gdzie mianownik jest różny od zera) oraz złożenia (w dziedzinach tych złożeń). Tych własności funkcji elementarnych nie dowodzimy na tym etapie – powołujemy się na nie bezpośrednio w uzasadnieniach.
+Ciągłe są też ich sumy, różnice, iloczyny oraz ilorazy (w punktach, gdzie mianownik jest różny od zera). Ciągłe pozostają również **złożenia** takich funkcji, czyli wstawienie jednej funkcji jako argumentu drugiej (np. $\sqrt{x^2 + 1}$), w dziedzinie tego złożenia. W uzasadnieniach maturalnych powołujemy się na te własności bezpośrednio, bez ich dowodzenia.
 
 ## Własność Darboux
+
+Wróćmy do intuicji z termometrem. Jeśli wykres funkcji ciągłej zaczyna się poniżej osi $Ox$ (wartość ujemna), a kończy powyżej osi $Ox$ (wartość dodatnia), to bez oderwania ołówka musi przeciąć tę oś. Punkt przecięcia z osią $Ox$ to **miejsce zerowe** funkcji.
+
+Tę zasadę ujął w ścisłe twierdzenie XIX-wieczny francuski matematyk Jean-Gaston Darboux – stąd nazwa **własność Darboux**.
 
 ```callout
 kind: definicja
@@ -67,7 +77,9 @@ text: |
   $$
 ```
 
-Ogólniej (twierdzenie Darboux o własności pośredniej): jeśli funkcja $f$ jest ciągła na przedziale $\langle a, b \rangle$ oraz $f(a) \neq f(b)$, to przyjmuje każdą wartość leżącą między $f(a)$ a $f(b)$. Miejsce zerowe to szczególny przypadek tej własności – liczba $0$ leży między liczbą ujemną a dodatnią.
+Wersja ogólniejsza nosi nazwę **własności pośredniej**: jeśli funkcja ciągła ma na końcach przedziału różne wartości $f(a) \neq f(b)$, to przyjmuje każdą wartość leżącą między nimi. Miejsce zerowe jest szczególnym przypadkiem tej zasady, ponieważ liczba $0$ leży między każdą liczbą ujemną a dodatnią.
+
+Na poniższej scenie możesz też od razu zobaczyć **połowienie przedziału** (zwane **metodą bisekcji**). Polega ono na dzieleniu przedziału $\langle a, b \rangle$ na dwie równe części i zachowywaniu tej połowy, na której końcach funkcja nadal ma przeciwne znaki – dzięki czemu zamykamy miejsce zerowe w coraz węższym odcinku.
 
 ```scene
 model: matematyka/darboux-miejsce-zerowe
@@ -175,7 +187,7 @@ result: 'Tego równania nie da się rozwiązać metodami algebraicznymi, a mimo 
 
 ## Bez ciągłości twierdzenie nie działa
 
-Oba założenia własności Darboux są potrzebne. Zobacz funkcje, które zmieniają znak, a nie mają miejsca zerowego – oraz funkcję, która ma miejsca zerowe, choć znak na końcach przedziału jest taki sam.
+Oba założenia własności Darboux są konieczne. Gdy funkcja ma **nieciągłość** – czyli przerwę w wykresie (nagły skok wartości albo punkt wykluczony z dziedziny) – potrafi zmienić znak bez przecinania osi $Ox$. Zobacz poniżej także sytuację odwrotną: funkcję, która ma miejsca zerowe, choć znak na obu końcach przedziału jest jednakowy.
 
 ```scene
 model: matematyka/darboux-miejsce-zerowe
@@ -241,9 +253,11 @@ text: |
   - Bez ciągłości wniosek może być fałszywy – funkcja może „przeskoczyć” zero.
 ```
 
-## Metoda połowienia
+## Metoda połowienia (bisekcji)
 
-Własność Darboux pozwala też szukać miejsca zerowego. Dzielimy przedział na pół i zostawiamy tę połowę, na której końcach znaki są różne. Po $n$ krokach przedział ma długość $\frac{b - a}{2^n}$.
+Własność Darboux nie tylko dowodzi istnienia miejsca zerowego, lecz pozwala je także przybliżyć z dowolną dokładnością. Tę procedurę nazywamy **metodą połowienia** lub **metodą bisekcji** (od łacińskiego dzielenia na dwie równe części).
+
+W każdym kroku wyznaczamy środek przedziału $m = \frac{a + b}{2}$ i sprawdzamy znak wartości $f(m)$. Zostawiamy tę połowę, na której końcach wartości funkcji nadal mają przeciwne znaki, a drugą odrzucamy. Po $n$ krokach długość przedziału z rozwiązaniem kurczy się do $\frac{b - a}{2^n}$, co wykorzystują kalkulatory i programy inżynierskie.
 
 ```derivation
 title: Przykład 3 – cztery kroki dla x³ + x − 1
