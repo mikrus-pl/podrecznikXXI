@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, NavLink, useParams } from "react-router";
+import { ParticleFigure } from "../hero/ParticleFigure";
 import { world3DName, world3DPath } from "../components/World3DMark";
 import { useDocumentTitle } from "../lib/hooks";
 import { NotFoundPage } from "../pages/NotFound";
@@ -9,6 +10,8 @@ import { handsElsewhere, isPhone } from "./phone";
 import { TopicStage } from "./TopicStage";
 import hand from "./dlon.webp";
 import "./World3D.css";
+
+const ATOM = ["atom"];
 
 function Welcome() {
   useDocumentTitle(world3DName);
@@ -50,7 +53,13 @@ function Welcome() {
             : "Obróć atom, zajrzyj do jego jądra i zobacz, z czego składa się proton. Dłońmi albo myszką."}
         </p>
       </div>
-      <img className="world-hand" src={hand} width="1672" height="941" alt="" />
+      <div className="world-hand">
+        <img src={hand} width="1672" height="941" alt="" />
+        {/* Ten sam rysunek z cząstek co w scenie otwarcia strony głównej portalu. */}
+        <div className="world-hand-atom">
+          <ParticleFigure figures={ATOM} current="atom" hint={false} label="Atom z cząstek światła nad otwartą dłonią" />
+        </div>
+      </div>
       <div className="world-modes">
         <h2>{phone ? "Jak sterować" : "Dwa sposoby, które działają razem"}</h2>
         {phone ? <>{byTouch}{byHands}</> : <>{byHands}{byTouch}</>}

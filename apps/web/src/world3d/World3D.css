@@ -43,10 +43,28 @@
   width: calc(107% + var(--gutter));
   margin-right: calc(-1 * var(--gutter));
   max-width: none;
+  position: relative;
+}
+
+.world-hand img {
+  display: block;
+  width: 100%;
   height: auto;
   mix-blend-mode: screen;
   pointer-events: none;
 }
+
+/* Atom unosi się nad wnętrzem dłoni; pole jest większe od rysunku, żeby poświata nie miała krawędzi. */
+.world-hand-atom {
+  position: absolute;
+  left: 18.5%;
+  top: -17.5%;
+  width: 50%;
+  aspect-ratio: 1;
+}
+
+/* Bez WebGL zostaje sama dłoń. */
+.world-hand-atom .pfig-fail { display: none; }
 
 .world-modes {
   align-self: start;
@@ -330,6 +348,7 @@
     justify-self: center;
     width: min(100% + 2 * var(--gutter), 420px);
     margin-right: 0;
+    margin-top: 18px;
   }
   .world-modes svg { width: 30px; height: 30px; }
   .world-modes { max-width: none; }
