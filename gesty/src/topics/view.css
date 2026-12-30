@@ -1,0 +1,93 @@
+.topic {
+  --topic-ink: #f3f1ec; --topic-dim: #b9bdc6; --topic-line: rgb(255 255 255 / .22); --topic-accent: #ffc46b;
+  position: relative; width: 100%; height: 100%; color: var(--topic-ink); background: #07090c; overflow: hidden; outline: none;
+}
+/* Obwódka tylko dla fokusu z klawiatury. */
+.topic:focus-visible { box-shadow: inset 0 0 0 3px var(--topic-accent); }
+.topic-view { position: absolute; inset: 0; }
+.topic canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; transition: opacity .6s; }
+.topic canvas[data-held] { cursor: grabbing; }
+.topic[data-busy] canvas { opacity: 0; }
+.topic svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; transition: opacity .25s; }
+.topic polyline { fill: none; stroke: rgb(255 255 255 / .62); stroke-width: 1.4; }
+.topic circle { fill: #fff; stroke: rgb(0 0 0 / .5); stroke-width: 1.5; }
+.topic-labels { position: absolute; inset: 0; pointer-events: none; transition: opacity .25s; }
+.topic-label {
+  position: absolute; left: 0; top: 0; max-width: min(17em, 28%); padding: .32em .7em; border-radius: .5em; border: 1px solid transparent;
+  font: inherit; font-size: clamp(15px, 1.25vw, 24px); line-height: 1.25; text-align: left; text-wrap: balance; color: var(--topic-ink); background: rgb(6 8 12 / .66);
+}
+.topic-label b { display: none; }
+.topic-enter { pointer-events: auto; cursor: pointer; border-color: var(--topic-accent); color: var(--topic-accent); }
+.topic-enter span::after { content: "  →"; }
+.topic-enter:hover { background: var(--topic-accent); color: #1c1203; }
+.topic-place {
+  position: absolute; left: 0; bottom: 0; max-width: min(46%, 40em); padding: clamp(40px, 5vw, 90px) clamp(40px, 5vw, 90px) clamp(14px, 2vw, 32px) clamp(14px, 2vw, 32px); pointer-events: none; text-shadow: 0 0 10px #000, 0 0 3px #000;
+  background: radial-gradient(120% 120% at 0% 100%, rgb(4 6 9 / .86) 25%, rgb(4 6 9 / .55) 55%, rgb(4 6 9 / 0) 78%);
+}
+.topic-place p, .topic-place h2 { margin: 0; }
+.topic-count { font-size: clamp(14px, 1.05vw, 20px); color: var(--topic-accent); }
+.topic-name { font-size: clamp(24px, 2.7vw, 52px); font-weight: 600; line-height: 1.1; letter-spacing: -.015em; margin: .12em 0 .28em !important; text-wrap: balance; }
+.topic-note { font-size: clamp(15px, 1.25vw, 24px); line-height: 1.4; }
+.topic-model { font-size: clamp(13px, .95vw, 18px); line-height: 1.4; color: var(--topic-dim); margin-top: .5em !important; }
+.topic-model:empty, .topic-legend { display: none; }
+.topic-tools { position: absolute; right: 0; bottom: 0; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; padding: clamp(14px, 2vw, 32px); }
+.topic-tools :is(button, select) {
+  font: inherit; font-size: clamp(15px, 1.15vw, 22px); min-height: 44px; padding: .5em 1.05em; border-radius: .55em; cursor: pointer;
+  color: var(--topic-ink); background: rgb(10 13 18 / .78); border: 1px solid var(--topic-line);
+}
+.topic-tools :is(button, select):hover:not(:disabled) { border-color: #fff; }
+.topic-tools button:active:not(:disabled) { transform: translateY(1px); }
+.topic-tools :is(button, select):focus-visible, .topic-enter:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.topic-tools button:disabled { opacity: .45; cursor: default; }
+/* Lista jakości wygląda jak przyciski obok; strzałka jest własna, żeby wszędzie była ta sama. */
+.topic-tools select {
+  appearance: none; padding-right: 2.1em;
+  background: rgb(10 13 18 / .78) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%23f3f1ec' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1.5 1.5 4.5 4.5 4.5-4.5'/%3E%3C/svg%3E") no-repeat right .85em center / .7em;
+}
+.topic-tools option { color: #111; background: #fff; }
+.topic-tools .topic-main:not(:disabled) { background: var(--topic-accent); border-color: var(--topic-accent); color: #1c1203; font-weight: 600; }
+.topic-status { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); margin: 0; font-size: clamp(18px, 1.6vw, 30px); color: var(--topic-dim); }
+.topic-status:empty { display: none; }
+
+.topic-camera { position: absolute; width: 2px; height: 2px; opacity: 0; pointer-events: none; }
+.topic canvas.topic-hands { pointer-events: none; }
+.topic-help {
+  position: absolute; left: 0; top: 0; margin: 0; padding: clamp(14px, 1.6vw, 28px); list-style: none; pointer-events: none;
+  font-size: clamp(14px, 1.05vw, 20px); line-height: 1.7; text-shadow: 0 0 8px #000, 0 0 2px #000;
+}
+.topic-help b { color: var(--topic-accent); font-weight: 600; margin-right: .3em; }
+.topic[data-nohands] .topic-view::after {
+  content: "Pokaż dłoń do kamery"; position: absolute; left: 50%; top: 18px; transform: translateX(-50%); font-size: clamp(16px, 1.5vw, 28px); text-shadow: 0 0 10px #000;
+}
+.topic-ask { width: min(560px, calc(100vw - 32px)); padding: 26px 28px; color: var(--topic-ink, #f3f1ec); background: #10141b; border: 1px solid rgb(255 255 255 / .22); border-radius: 14px; }
+.topic-ask::backdrop { background: rgb(0 0 0 / .65); }
+.topic-ask h2 { margin: 0 0 .5em; font-size: 26px; font-weight: 600; }
+.topic-ask p { margin: 0 0 .8em; font-size: 17px; line-height: 1.5; color: #d9dbe0; }
+.topic-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.topic-row button { font: inherit; font-size: 17px; min-height: 44px; padding: .5em 1.05em; border-radius: .55em; cursor: pointer; color: #f3f1ec; background: none; border: 1px solid rgb(255 255 255 / .3); }
+.topic-row .topic-main { background: #ffc46b; border-color: #ffc46b; color: #1c1203; font-weight: 600; }
+.topic-row button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
+/* Średnia szerokość: przyciski łamią się w dwa rzędy, zamiast wchodzić na opis. */
+@container (min-width: 720px) and (max-width: 1300px) {
+  .topic-place { max-width: 48%; }
+  .topic-tools { max-width: 50%; }
+}
+
+/* Wąsko: model u góry z samymi numerami, pod nim opis i lista. */
+@container (max-width: 719px) {
+  .topic { display: flex; flex-direction: column; overflow-y: auto; }
+  .topic-view { position: relative; inset: auto; flex: 1 0 min(108vw, 56vh); }
+  .topic-label { max-width: none; padding: 0; width: 26px; height: 26px; display: grid; place-content: center; border-radius: 50%; border-color: var(--topic-line); background: rgb(6 8 12 / .8); }
+  .topic-label b { display: block; font-size: 14px; }
+  .topic-label span { display: none; }
+  .topic-enter { width: 34px; height: 34px; }
+  .topic-help { position: static; order: 4; padding: 4px 16px 14px; }
+  .topic-place { position: static; max-width: none; padding: 14px 16px 4px; order: 3; background: none; }
+  .topic-tools { position: static; padding: 10px 16px; justify-content: flex-start; order: 2; gap: 8px; }
+  .topic-tools :is(button, select) { padding: .45em .8em; }
+  .topic-legend { display: block; margin: .7em 0; padding-left: 1.5em; font-size: 15px; line-height: 1.55; color: var(--topic-dim); }
+}
+.topic-host { container-type: inline-size; }
+
+@media (prefers-reduced-motion: reduce) { .topic canvas, .topic svg, .topic-labels { transition: none; } }

@@ -1,6 +1,7 @@
 import { lazy, Suspense, type ComponentType, type LazyExoticComponent } from "react";
 import { createBrowserRouter } from "react-router";
 import { Layout } from "./components/Layout";
+import { world3DPath } from "./components/World3DMark";
 import { AboutPage } from "./pages/About";
 import { HomePage } from "./pages/Home";
 import { LearnPage } from "./pages/Learn";
@@ -16,6 +17,7 @@ const SubjectPage = lazy(() => import("./pages/Subject").then((m) => ({ default:
 const WorkshopPage = lazy(() => import("./pages/Workshop").then((m) => ({ default: m.WorkshopPage })));
 const MapPage = lazy(() => import("./pages/Map").then((m) => ({ default: m.MapPage })));
 const TopicsPage = lazy(() => import("./topics/Topics"));
+const World3DPage = lazy(() => import("./world3d/World3D"));
 const VersionsPage = lazy(() => import("./pages/Versions").then((m) => ({ default: m.VersionsPage })));
 
 const Fallback = () => (
@@ -46,6 +48,7 @@ export const router = createBrowserRouter([
     children: [
       { path: "/", element: <HomePage /> },
       { path: "/tematy/:topicId?/:stepId?", element: withSuspense(TopicsPage) },
+      { path: `${world3DPath}/:topicId?`, element: withSuspense(World3DPage) },
       { path: "/nauka", element: <LearnPage /> },
       { path: "/podreczniki", element: <LibraryPage /> },
       { path: "/podreczniki/ikony", element: <IconGalleryPage /> },

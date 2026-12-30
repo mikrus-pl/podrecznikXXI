@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { NavLink, Outlet, ScrollRestoration, useLocation } from "react-router";
 import { TopicsMark, topicsName, topicsPath } from "./TopicsMark";
+import { World3DMark, world3DName, world3DPath } from "./World3DMark";
 import { CosmicBackground } from "./CosmicBackground";
 import { Logo } from "./Logo";
 import { SearchDialog } from "./SearchDialog";
@@ -54,7 +55,8 @@ const NAV = [
   { to: "/podreczniki", label: "Podręczniki", short: "Podręczniki", icon: ICONS.books, also: ["/podrecznik/", "/przedmiot/", "/lekcja/", "/mapa", "/nauka"] },
   { to: "/o-projekcie", label: "Manifest", short: "Manifest", icon: ICONS.manifest, also: [] as string[] },
   { to: "/wersje", label: "Podstawy programowe", short: "Podstawy", icon: ICONS.curricula, also: ["/podstawa/"] },
-  { to: topicsPath, label: topicsName, short: topicsName, icon: <TopicsMark />, also: [] },
+  { to: world3DPath, label: world3DName, short: world3DName, icon: <World3DMark />, also: [], showIcon: true },
+  { to: topicsPath, label: topicsName, short: topicsName, icon: <TopicsMark />, also: [], showIcon: true },
 ];
 
 export function Layout() {
@@ -159,7 +161,7 @@ export function Layout() {
           >
             {NAV.map((n) => (
               <NavLink key={n.to} to={n.to} className={({ isActive }) => n.to === topicsPath ? "topics-link" : isActive || inSection(n.also) ? "active" : undefined}>
-                {n.to === topicsPath && n.icon}
+                {n.showIcon && n.icon}
                 {n.label === n.short ? (
                   n.label
                 ) : (
@@ -210,6 +212,7 @@ export function Layout() {
             <NavLink to="/podreczniki">Podręczniki</NavLink>
             <NavLink to="/o-projekcie">Manifest</NavLink>
             <NavLink to="/wersje">Podstawy programowe</NavLink>
+            <NavLink to={world3DPath}>{world3DName}</NavLink>
             <NavLink to={topicsPath}>{topicsName}</NavLink>
             <NavLink to="/mapa">Stan prac projektu</NavLink>
           </div>

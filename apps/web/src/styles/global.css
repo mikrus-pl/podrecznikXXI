@@ -403,6 +403,9 @@ p {
 }
 
 .nav a {
+  display: flex;
+  align-items: center;
+  gap: 7px;
   padding: 10px 14px;
   border-radius: 10px;
   color: var(--muted);
@@ -410,6 +413,10 @@ p {
   font-size: 14.5px;
   white-space: nowrap;
   transition: color 0.2s;
+}
+.nav .world3d-mark {
+  width: 18px;
+  height: 18px;
 }
 .nav a:hover,
 .nav a.active {
@@ -488,11 +495,16 @@ p {
   }
 }
 
-@media (min-width: 761px) and (max-width: 950px) {
+@media (min-width: 761px) and (max-width: 1000px) {
   .topbar-inner { gap: 8px; }
   .nav { margin-left: 0; }
   .nav a { padding-inline: 8px; }
   .topbar .search-trigger .kbd { display: none; }
+}
+@media (min-width: 761px) and (max-width: 860px) {
+  .nav .world3d-mark { display: none; }
+  .nav a { padding-inline: 6px; font-size: 13px; }
+  .topbar .logo { font-size: 15px; }
 }
 @media (max-width: 760px) {
   .nav {
@@ -510,7 +522,6 @@ p {
   /* dolny pasek jak w aplikacjach: ikona i podpis, wskaźnik bieżącej sekcji przesuwa się u góry */
   .mobile-nav {
     --i: 0;
-    --n: 5;
     display: grid;
     grid-template-columns: repeat(var(--n), minmax(0, 1fr));
     position: fixed;
@@ -539,7 +550,7 @@ p {
     transition: color 0.2s;
     -webkit-tap-highlight-color: transparent;
   }
-  .mobile-nav a span { line-height: 1.08; text-align: center; font-size: min(11px, 3.14vw); }
+  .mobile-nav a span { line-height: 1.08; text-align: center; font-size: clamp(10px, 2.8vw, 11px); }
   .mobile-nav .topics-link span { max-width: 7ch; }
   .mobile-nav .topics-mark { width: 20px; height: 20px; }
   .mobile-nav a svg {
@@ -567,6 +578,17 @@ p {
   }
   .mobile-nav[data-active="false"] .mobile-nav-ink {
     opacity: 0;
+  }
+}
+
+@media (max-width: 430px) {
+  /* „Start” oddaje część miejsca dłuższej nazwie „Podręczniki”.
+     Środki obu pierwszych pozycji przesuwają się o 15% szerokości jednej kolumny. */
+  .mobile-nav {
+    grid-template-columns: .7fr 1.3fr repeat(calc(var(--n) - 2), minmax(0, 1fr));
+  }
+  .mobile-nav:has(a.active:nth-of-type(-n + 2)) .mobile-nav-ink {
+    translate: -15%;
   }
 }
 

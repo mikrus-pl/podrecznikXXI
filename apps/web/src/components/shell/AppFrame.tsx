@@ -2,6 +2,7 @@ import { useCallback, useContext, useEffect, useLayoutEffect, useState, type Mou
 import { Link, useLocation } from "react-router";
 import { useTheme } from "../../lib/theme";
 import { TopicsMark, topicsName, topicsPath } from "../TopicsMark";
+import { World3DMark, world3DName, world3DPath } from "../World3DMark";
 import { Logo } from "../Logo";
 import { Segmented } from "../Segmented";
 import { SubjectIcon } from "../subject-icons/SubjectIcon";
@@ -11,7 +12,7 @@ import "./shell.css";
 
 /**
  * Rama widoków nauki: pływające menu boczne o stałej, niezmiennej strukturze:
- * – u góry zawsze: Logo, „Strona główna”, „Wszystkie podręczniki”, „Sięgając dalej”;
+ * – u góry zawsze: logo, strona główna, podręczniki, Świat 3D i Sięgając dalej;
  * – w środku: kontekst (w katalogu: podstawa programowa i klasy; w przedmiocie: przedmioty klasy i rozdziały; w lekcji: spis i części);
  * – na dole zawsze: „Szukaj”, linki „Manifest” i „O autorze” oraz motyw „Jasny / Ciemny”.
  * Na telefonie i tablecie (< 1024 px) menu chowa się do szuflady, a u góry zostaje pasek powrotu i szukania.
@@ -241,6 +242,10 @@ export function AppFrame({
           <Link to={catalogHref} className="side-nav-item" aria-current={inCatalog ? "page" : undefined} data-tip="Wszystkie podręczniki">
             {ICON.books}
             <span>Wszystkie podręczniki</span>
+          </Link>
+          <Link to={world3DPath} className="side-nav-item" data-tip={world3DName} aria-label={world3DName}>
+            <World3DMark />
+            <span>{world3DName}</span>
           </Link>
           <Link to={topicsPath} className="side-nav-item topics-link" data-tip={topicsName} aria-label={topicsName}>
             <TopicsMark />

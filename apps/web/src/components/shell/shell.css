@@ -1244,6 +1244,19 @@ a.book-card:hover .book-back-arrow {
   }
 }
 
+/* Przy małej wysokości ekranu stałe części menu zabrałyby miejsce na wybór
+   klasy lub lekcji. Przewijamy wtedy całe menu, łącznie z linkami na dole. */
+@media (max-height: 560px) {
+  .side {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .side-body {
+    flex: 1 0 auto;
+    overflow: visible;
+  }
+}
+
 /* ───── wspólne animacje wejścia widoków i mikroanimacje ───── */
 
 @keyframes view-in {

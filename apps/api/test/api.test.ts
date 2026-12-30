@@ -154,6 +154,8 @@ describe("API", () => {
     expect(sitemap.statusCode).toBe(200);
     expect(sitemap.headers["content-type"]).toContain("application/xml");
     expect(sitemap.body).toContain("<loc>https://www.podrecznik.online/tematy</loc>");
+    expect(sitemap.body).toContain("<loc>https://www.podrecznik.online/swiat-3d</loc>");
+    expect(sitemap.body).not.toContain("/swiat-3d/");
     expect(sitemap.body).toContain("<loc>https://www.podrecznik.online/podrecznik/pp2025/sp/5/historia</loc>");
     expect(sitemap.body).toContain("<loc>https://www.podrecznik.online/lekcja/pp2025-sp-5-historia/feudalizm</loc>");
     expect(sitemap.body).not.toMatch(/preview\.example|rycerze|\/api\//);

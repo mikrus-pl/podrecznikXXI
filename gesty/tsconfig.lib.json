@@ -1,0 +1,5 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "noEmit": false, "emitDeclarationOnly": true, "declaration": true, "rootDir": "src", "outDir": "dist/types", "types": ["vite/client"] },
+  "include": ["src/core", "src/calibration", "src/adapters", "src/ui"]
+}

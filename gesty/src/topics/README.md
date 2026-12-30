@@ -1,0 +1,62 @@
+# Tematy „Świata 3D”
+
+Każdy temat to jeden katalog z funkcją budującą `Body` (interfejs w `../playground/objects/shapes.ts`). Czysty three.js,
+bez Reacta, bez DOM i bez plików z sieci: ten sam model działa w podglądzie, w portalu i w testach w Node.
+
+- Podgląd: `npm run dev`, potem `http://localhost:5191/?temat=komorka` (opcjonalnie `&poziom=3`). Strzałki w dół i w górę: poziomy,
+  w lewo i w prawo: obrót, `+` i `-`: zbliżenie; myszka i dotyk obracają i przybliżają.
+- Zrzuty i pomiary: `npm run zrzuty -- komorka` (opcje w nagłówku `tools/zrzuty.mts`; `--pomiar --skad` mówi, co ile kosztuje).
+  Zrzut sam liczy błędne piksele (NaN i nieskończone).
+- Wzorzec: `komorka/`.
+- Telefony nie mają kamery ani gestów dłoni (decyzja autora, 30 grudnia 2026): portal otwiera widok z `hands: false`, a zamiast
+  przycisku jest informacja, że to działa na komputerze, laptopie i tablecie. Rozstrzyga `isPhone()` w `apps/web/src/world3d/phone.ts`.
+
+## Budowa modelu
+
+- Cały model mieści się w promieniu ok. 1 wokół zera. Głębsze poziomy leżą **naprawdę w środku** poprzednich, w możliwie prawdziwej skali:
+  scena radzi sobie z powiększeniem miliony razy. Drobny poziom buduj w osobnej grupie z własnymi jednostkami (np. nanometry)
+  i `scale`, żeby liczby w shaderach nie były maleńkie.
+- `levels[i]`: `anchor` i `radius` (co ma wypełnić kadr), `view` i `up` (skąd patrzeć i co jest u góry), `labels` (3–7 krótkich
+  podpisów; `enter: true` przy tym, w co wchodzimy dalej), `note` (1–2 krótkie zdania dla ucznia, odpowiedź na pytanie tematu),
+  `model` (jedno krótkie zdanie o tym, co jest umowne), `look` (światło, tło, mgła, rozmycie, ekspozycja).
+- `fading(obiekt, between(od, do))`: na jakich poziomach coś widać. Zanikanie trwa 0,56 poziomu, więc `between(0, 2.4)` znika
+  całkiem przed poziomem 3, a `between(2.6, 4)` nie widać jeszcze na poziomie 2. Zostawiaj sąsiedztwo, żeby było widać, gdzie jesteśmy.
+- Ruch: `root.userData.tick = (t, level, dt) => …`, czas w sekundach. Licz tylko to, co widać na tym poziomie. Nie używaj `Math.random`
+  ani zegara; losowość z `rng(ziarno)`. Bez `new` w każdej klatce.
+
+## Narzędzia
+
+- `matter()`: materiał fizyczny z fakturą z shadera: `relief` (wypukłości), `tint` (kolor), `shine` (własne światło), `keep` (wycięcie),
+  `move` (ruch wierzchołków), `rim` (prześwitywanie na brzegu), `wet` (mokry połysk). `p` to położenie w osiach siatki, `px` rozmiar piksela.
+  Znika przez rzednące próbki, więc jednego materiału nie dziel między części o różnym `fading`.
+- `veil()`: przezroczysta warstwa z własnym shaderem (dym, blask, mgła). Musi mnożyć krycie przez `uFade`; `uTime` ustaw w `tick`.
+- `mesh.ts`: `surface` (bryła z funkcji odległości), `pipe`, `copies` (InstancedMesh), `weld`, `bend`, `dye`, `noise`, `along`.
+- `molecule.ts`: białka i cząsteczki jako powierzchnie.
+- Obiektyw sam dodaje cienie w zagłębieniach, cienie rzucane (`castShadow`/`receiveShadow` ustawia model), nieostrość i poświatę
+  (świeci to, co jaśniejsze niż 1).
+
+## Jakość i wydajność
+
+- Trzy progi (`PRESETS` w `stage.ts`): wysoka (do 5 mln punktów obrazu), średnia (2,3 mln, bez nieostrości), niska (1 mln, bez cieni,
+  co druga drobinka). Widok sam dobiera próg przy starcie, mierząc kilka klatek, i schodzi niżej, gdy obraz się zacina.
+  Wybór z listy zostaje w przeglądarce i wtedy nic nie zmienia się samo. Na telefonie dobieranie zaczyna od średniej.
+- Prawie cały koszt to punkty obrazu razy faktura w shaderze; obliczenia w JavaScripcie i liczba rysowań są pomijalne.
+- `sparse()` oznacza gromadę, z której niska jakość rysuje połowę; listę kopii trzeba wcześniej potasować (`shuffle`).
+- Przy zatrzymanym ruchu i nieruchomym widoku nic się nie rysuje, a na ekranie 120 Hz rysuje się co druga klatka.
+- Pomiar progu: `npm run zrzuty -- komorka --pomiar --jakosc=low`; start na wolnym procesorze: `--wolno=4`.
+
+## Granice i pułapki
+
+- Najgłębszy poziom kładź możliwie blisko początku układu `root` i nie rób go mniejszego niż promień ok. 2e-5: bliska płaszczyzna
+  kamery kończy się na 1e-6, a cienie liczą się w pojedynczej precyzji. Jeśli skala musi być przez to umowna, napisz to w `model`.
+- `veil()` nie zapisuje głębi: przy `blur` większym od zera daleka mgła przed bryłą rozmyje się razem z tłem.
+- Normalna z różnic pikseli (`cross(dFdx(p), dFdy(p))`) bywa zerowa; sprawdź długość przed `normalize`.
+- Zapisany w trakcie pomiaru plik przeładowuje stronę i skrypt pada z „__temat is not defined”: wystarczy powtórzyć.
+
+## Zasady
+
+- Poprawność naukowa przed efektem; fakty sprawdzone w źródłach. Żadnych ozdób, które można wziąć za coś prawdziwego.
+- `pow`, `sqrt`, `log` i `normalize(0)` poza dziedziną to błędny piksel: używaj `max(0.0, …)`.
+- Cel: najwyżej ok. 8 ms na klatkę przy 2560×1440, twardy limit 15 ms. Najdroższy bywa szum w shaderze razy liczba warstw bryły
+  jedna za drugą, a nie liczba trójkątów (do ok. 2 mln).
+- Budowanie modelu do ok. 1,5 s, bo blokuje stronę.

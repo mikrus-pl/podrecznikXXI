@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="data:," />
+  <title>Gesty: pole treningowe</title>
+</head>
+<body>
+  <video id="camera" playsinline muted></video>
+  <canvas id="scene"></canvas>
+  <canvas id="overlay"></canvas>
+  <ul id="legend" hidden></ul>
+  <aside id="recorder" aria-labelledby="recorder-title" hidden>
+    <header>
+      <h2 id="recorder-title">Nagrywarka gestów</h2>
+      <button id="recorder-close" type="button">Zamknij</button>
+    </header>
+    <ol id="rec-list"></ol>
+    <section id="rec-now">
+      <h2><span id="rec-title"></span> <span id="rec-en" lang="en"></span></h2>
+      <div id="rec-task">
+        <div id="rec-drawing"></div>
+        <p id="rec-text"></p>
+      </div>
+      <button id="rec-start" class="main" type="button">Nagraj</button>
+      <div id="rec-taking" hidden>
+        <p id="rec-state" role="status"></p>
+        <div id="rec-track"><div id="rec-bar"></div></div>
+        <svg id="rec-dial" viewBox="0 0 120 120" aria-hidden="true" hidden>
+          <path d="M8 40 A56 56 0 0 0 8 80 L28 72 A34 34 0 0 1 28 48 Z"/>
+          <path d="M112 40 A56 56 0 0 1 112 80 L92 72 A34 34 0 0 0 92 48 Z"/>
+          <path d="M40 8 A56 56 0 0 1 80 8 L72 28 A34 34 0 0 0 48 28 Z"/>
+          <path d="M40 112 A56 56 0 0 0 80 112 L72 92 A34 34 0 0 1 48 92 Z"/>
+          <circle class="dot" cx="60" cy="60" r="6"/>
+        </svg>
+        <button id="rec-cancel" type="button">Przerwij</button>
+      </div>
+      <div id="rec-player" hidden>
+        <canvas id="rec-chart" width="712" height="220"></canvas>
+        <div id="rec-controls">
+          <button id="rec-play" type="button">Zatrzymaj</button>
+          <input id="rec-seek" type="range" min="0" value="0" aria-label="Miejsce w nagraniu" />
+        </div>
+        <div id="rec-review">
+          <p id="rec-verdict"></p>
+          <p id="rec-rate"></p>
+          <button id="rec-save" class="main" type="button">Zachowaj</button>
+          <button id="rec-again" type="button">Powtórz</button>
+        </div>
+        <button id="rec-close-player" type="button">Zamknij podgląd</button>
+      </div>
+      <p id="rec-message" role="status"></p>
+      <button id="rec-next" type="button" hidden>Następny gest</button>
+      <div id="rec-saved"></div>
+    </section>
+    <section id="rec-measures">
+      <h3>Odstęp od kciuka</h3>
+      <ul id="rec-gaps">
+        <li>wskazujący <b>–</b></li><li>środkowy <b>–</b></li><li>serdeczny <b>–</b></li><li>mały <b>–</b></li>
+      </ul>
+      <h3>Wszystkie punkty między sobą</h3>
+      <div id="rec-all">
+        <canvas id="rec-matrix" width="210" height="210"></canvas>
+        <p>21 × 21 punktów, jaśniej znaczy bliżej. Gdy tylko obracasz dłoń, obraz nie powinien się zmieniać.<br /><span id="rec-angle"></span></p>
+      </div>
+    </section>
+  </aside>
+  <div id="rec-big" aria-live="assertive"></div>
+  <div id="place" role="status" hidden>
+    <p id="place-level"></p>
+    <h2 id="place-name"></h2>
+    <p id="place-note"></p>
+  </div>
+  <div id="hint" role="status"></div>
+  <div id="stats" hidden></div>
+  <div id="tools" hidden>
+    <button id="recorder-toggle" type="button" aria-expanded="false" aria-controls="recorder">Nagrywarka</button>
+    <button id="profile-toggle" type="button">Dopasowanie</button>
+    <button id="pause" type="button">Pauza</button>
+  </div>
+  <dialog id="profile" aria-labelledby="profile-title">
+    <h2 id="profile-title">Dopasowanie do rąk</h2>
+    <p id="profile-state"></p>
+    <label id="profile-naming">Nazwa<input id="profile-name" type="text" maxlength="40" autocomplete="off" /></label>
+    <ul id="profile-list"></ul>
+    <div class="row">
+      <button id="profile-scan" class="main" type="button">Skanuj ręce</button>
+      <button id="profile-missions" type="button">Samouczek</button>
+    </div>
+    <p>Profil to same ustawienia, bez obrazu i bez nagranych dłoni. Możesz przenieść go na inny komputer.</p>
+    <div class="row">
+      <button id="profile-save" type="button">Zapisz do pliku</button>
+      <label class="file">Wczytaj z pliku<input id="profile-file" type="file" accept="application/json,.json" /></label>
+    </div>
+    <p id="profile-message" role="status"></p>
+    <button id="profile-close" type="button">Zamknij</button>
+  </dialog>
+  <section id="paused" hidden>
+    <h2>Pauza</h2>
+    <p id="paused-status" role="status"></p>
+    <button id="resume" type="button">Wznów</button>
+  </section>
+  <section id="intro">
+    <h1>Chwyć obiekty dłońmi</h1>
+    <p>Stań tak, żeby kamera widziała obie ręce. Obraz jest przetwarzany na tym komputerze i nigdzie nie trafia.</p>
+    <p id="choices-title" hidden>Czyje gesty wczytać?</p>
+    <div id="choices"></div>
+    <p id="status" role="status"></p>
+  </section>
+  <script type="module" src="/src/start.ts"></script>
+</body>
+</html>

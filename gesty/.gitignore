@@ -1,0 +1,5 @@
+samples/
+dist-playground/
+*.tgz
+profile.json*
+podglad/

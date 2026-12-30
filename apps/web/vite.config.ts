@@ -48,6 +48,13 @@ const apiProxy = { target: process.env.API_URL ?? "http://127.0.0.1:4000", chang
 
 export default defineConfig({
   plugins: [react(), precompress()],
+  resolve: {
+    // Modele „Świata 3D” mieszkają w osobnym katalogu `gesty/`; three.js i MediaPipe muszą być te same co w portalu.
+    alias: { "swiat-3d": resolve(import.meta.dirname, "../../gesty/src/topics/portal.ts") },
+    dedupe: ["three", "@mediapipe/tasks-vision"],
+  },
+  // MediaPipe ładuje swoje pliki .wasm przez adresy, których wstępne pakowanie nie rozumie.
+  optimizeDeps: { exclude: ["@mediapipe/tasks-vision"] },
   server: {
     port: Number(process.env.PORT ?? 5273),
     strictPort: true,

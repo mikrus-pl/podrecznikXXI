@@ -1,0 +1,26 @@
+/**
+ * Modele „Świata 3D” leżą w `gesty/src/topics/` (czysty three.js, bez Reacta). Vite bierze je przez alias
+ * z `vite.config.ts`, a tu są tylko te typy, których portal używa.
+ */
+declare module "swiat-3d" {
+  export interface Topic {
+    id: string;
+    title: string;
+    question: string;
+  }
+  export const TOPICS: Topic[];
+  export class TopicView {
+    static open(
+      host: HTMLElement,
+      topic: Topic,
+      options: {
+        onLevel?: (level: number, count: number) => void;
+        /** Czy pokazać przycisk „Steruj dłońmi” (kamera). Na telefonie: nie. */
+        hands: boolean;
+        /** Najwyższa jakość, od której widok zaczyna dobieranie do szybkości urządzenia. */
+        quality?: "low" | "medium" | "high";
+      },
+    ): Promise<TopicView>;
+    dispose(): void;
+  }
+}
