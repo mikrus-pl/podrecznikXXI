@@ -1,59 +1,64 @@
-import type { Level, Show } from '../../playground/objects/shapes';
-import { arrow, board, circle, group, path, pick, text } from '../plansza';
+import type * as THREE from 'three';
+import { rng, type Show } from '../../playground/objects/shapes';
+import { arrow, circle, group, moving, path, pic, rect, text } from '../plansza';
 
-/** Pokaz atomu: jak powstaje chmura elektronów, jak małe jest jądro, co je trzyma i skąd bierze się masa. */
+/** Pokaz „Z czego wszystko jest zrobione”: ćma przy lampie, groszek na stadionie, magnesy, guma. */
 interface Handles {
   /** Ile kropek chmury widać (0–1); `null` = wszystkie. Zmienia się płynnie. */
   crowd: (part: number | null) => void;
   /** Czy kwarki próbują się od siebie oddalić. */
   stretch: (on: boolean) => void;
-  center: NonNullable<Show['steps'][number]['focus']>['at'];
+  at: Record<'center' | 'proton' | 'neutron' | 'quark', THREE.Object3D>;
 }
 
-/** Atom wielkości stadionu i jądro wielkości groszku. */
-const stadium = () => board(520, 270,
-  circle(140, 135, 118, 'mist'), circle(140, 135, 2.2, 'hot'),
-  arrow(140, 262, 22, 262, 'dim', 2), arrow(140, 262, 258, 262, 'dim', 2), `<rect x="96" y="246" width="88" height="24" class="back"/>`, text(140, 266, '300 m', 20),
-  path('M143 134L372 92M143 136L372 156', 'rule'), circle(396, 124, 40, 'lens'), circle(396, 124, 15, 'hot'),
-  text(396, 194, 'jądro', 20, 'dim'), text(396, 222, '1 cm', 24, 'one'));
+const pencil = (x: number, y: number, k = 1) => `<g transform="translate(${x} ${y}) rotate(-35) scale(${k})">${path('M0 0l44 -15v30z', 'wood')}${path('M0 0l15 -5v10z', 'lead')}${rect(44, -15, 190, 30, 0, 'warm-fill')}${rect(234, -15, 16, 30, 0, 'metal')}${rect(250, -15, 26, 30, 6, 'rubber')}</g>`;
+/** Kropka z ołówka pod lupą. */
+const dot = () => pic(pencil(150, 236, 1), circle(140, 246, 7, 'lead-dot'), path('M146 252L326 320M140 238L318 196', 'rule'), circle(400, 262, 98, 'lens'),
+  ...Array.from({ length: 5 }, (_, i) => circle(326 + i * 37, 262, 18, 'cold-ball')), text(400, 398, '2 miliony w jednym rzędzie', 28), text(20, 330, 'kropka', 28, 'dim', 'start'), text(20, 362, 'z ołówka', 28, 'dim', 'start'));
 
-/** Liczba protonów decyduje o pierwiastku. */
-const elements = () => board(520, 210, ...([[6, 'węgiel'], [7, 'azot'], [8, 'tlen']] as const).map(([n, name], i) => group(i ? `r${i * 2 + 1}` : '',
-  i === 0 ? '<rect x="6" y="6" width="508" height="60" rx="10" class="mark"/>' : '',
-  ...Array.from({ length: n }, (_, k) => circle(38 + k * 34, 36 + i * 68, 13, 'plus') + text(38 + k * 34, 42 + i * 68, '+', 20, 'dark')),
-  text(336, 43 + i * 68, `${n}`, 26, 'one'), text(368, 43 + i * 68, name, 22, '', 'start'))));
+const where = () => pic(...[[120, 120], [400, 90], [300, 230], [150, 320], [440, 300]].map(([x, y], i) =>
+  `<g class="maybe" style="animation-delay:${(i * 1.1).toFixed(1)}s">${circle(x, y, 17, 'cold-ball')}${text(x + 30, y + 10, i === 4 ? 'a może tu?' : i ? 'i tu' : 'tu', 30, 'dim', 'start')}</g>`));
 
-/** Odpychanie ładunków i siła jądrowa. */
-const forces = () => {
-  const pair = (y: number) => [200, 320].map((x) => circle(x, y, 34, 'plus') + text(x, y + 11, '+', 34, 'dark')).join('');
-  return board(520, 270,
-    text(260, 24, 'ładunki się odpychają', 20, 'dim'), arrow(158, 76, 96, 76, 'cold', 4), arrow(362, 76, 424, 76, 'cold', 4), pair(76),
-    group('r3', text(260, 160, 'siła jądrowa trzyma dużo mocniej', 20, 'dim'), arrow(56, 212, 156, 212, 'warm', 12), arrow(464, 212, 364, 212, 'warm', 12),
-      [226, 294].map((x) => circle(x, 212, 34, 'plus') + text(x, 223, '+', 34, 'dark')).join('')));
+/** Ćma na zdjęciach z całej nocy: im bliżej lampy, tym więcej kropek. */
+const moth = () => {
+  const r = rng(11);
+  const spots = Array.from({ length: 120 }, (_, i) => { const a = r() * Math.PI * 2, d = 44 + 150 * r() ** 1.9; return circle(280 + Math.cos(a) * d * 1.25, 180 + Math.sin(a) * d * 0.92, 5.5, 'moth', `style="animation-delay:${(i * 0.055).toFixed(2)}s"`); });
+  return pic(circle(280, 180, 60, 'halo'), circle(280, 180, 32, 'warm-fill'), path('M280 0V148', 'cord'), ...spots, text(280, 402, 'ćma przy lampie, zdjęcia z całej nocy', 28, 'dim'));
 };
 
-const quarks = () => board(520, 150,
-  ...([['u', '+2/3', 70, 'r1'], ['u', '+2/3', 190, 'r2'], ['d', '−1/3', 310, 'r3']] as const).map(([n, q, x, r]) => group(r, circle(x, 52, 36, n === 'u' ? 'warm-ball' : 'cold-ball'), text(x, 63, n, 32, 'dark'), text(x, 122, q, 24))),
-  group('r4', text(384, 64, '=', 34, 'dim'), circle(456, 52, 36, 'plus'), text(456, 63, '+1', 30, 'dark'), text(456, 122, 'proton', 20, 'dim')));
+/** Stadion z góry i groszek na środku boiska. */
+const stadium = () => pic('<ellipse cx="280" cy="170" rx="262" ry="160" class="stand"/>', rect(120, 82, 320, 176, 6, 'grass'), path('M280 82V258M120 128h40v84h-40M440 128h-40v84h40', 'pitch'), circle(280, 170, 34, 'pitch'),
+  circle(280, 170, 5, 'hot'), arrow(280, 372, 280, 190, 'warm', 6), text(280, 408, 'groszek', 34, 'one'));
 
-const mass = () => board(520, 170,
-  text(20, 28, 'masa protonu', 20, 'dim', 'start'), '<rect x="20" y="46" width="480" height="52" rx="8" class="box"/>',
-  '<rect x="25" y="46" width="475" height="52" class="warm-fill grow r2"/><rect x="20" y="46" width="5" height="52" class="cold-fill"/>',
-  path('M22 102V118', 'rule'), text(20, 142, 'kwarki: 1%', 20, 'zero', 'start'), text(500, 142, 'energia pola: 99%', 20, 'one r2', 'end'));
+/** Liczba pomarańczowych kulek decyduje, co to za materiał. */
+const kinds = () => pic(...([[6, 'węgiel z ołówka'], [8, 'tlen w powietrzu'], [79, 'złoto']] as const).map(([n, name], i) => group(`r${i * 2 + 1}`,
+  i ? '' : rect(8, 14, 544, 116, 16, 'mark'), circle(80, 72 + i * 136, 46, 'plus'), text(80, 86 + i * 136, String(n), 42, 'dark'), text(160, 84 + i * 136, name, 38, '', 'start'))));
 
-export function lesson([one, two, three]: Level[], { crowd, stretch, center }: Handles): Show {
+/** Kulki się odpychają, ale klej trzyma mocniej. */
+const glue = () => pic(text(280, 34, 'odpychają się', 30, 'zero'), arrow(150, 100, 60, 100, 'cold', 7), arrow(410, 100, 500, 100, 'cold', 7), circle(210, 100, 48, 'plus'), circle(350, 100, 48, 'plus'),
+  group('r3', text(280, 236, 'ale klej jest mocniejszy', 30, 'one'), circle(236, 322, 48, 'plus'), circle(324, 322, 48, 'plus'), path('M262 292q18 30 0 60M298 292q-18 30 0 60', 'glue'), arrow(60, 322, 172, 322, 'warm', 15), arrow(500, 322, 388, 322, 'warm', 15)));
+
+/** Trzy drobiny na gumkach: rozciągają się i wracają. */
+const rubber = () => pic(moving('stretch', 2.6, [280, 200], path('M280 96L176 266M280 96L384 266M176 266H384', 'elastic') + circle(280, 96, 30, 'grain') + circle(176, 266, 30, 'grain') + circle(384, 266, 30, 'grain-b'), 0, 'ease-in-out infinite alternate'), text(280, 402, 'jak na gumkach', 30, 'dim'));
+
+/** Sto kratek: jedna to drobiny, reszta to energia. */
+const share = () => pic(...Array.from({ length: 100 }, (_, i) => rect(20 + (i % 10) * 36, 24 + Math.floor(i / 10) * 36, 31, 31, 5, i === 99 ? 'grain' : 'warm-fill', i === 99 ? '' : `style="animation:topic-in .4s ${(0.6 + ((i * 37) % 99) * 0.02).toFixed(2)}s both"`)),
+  text(400, 130, 'energia', 34, 'one', 'start'), text(400, 168, '99 kratek', 28, 'dim', 'start'), text(400, 330, 'ziarenka', 34, 'leafy', 'start'), text(400, 368, '1 kratka', 28, 'dim', 'start'));
+
+export function lesson({ crowd, stretch, at }: Handles): Show {
   const calm = () => { crowd(null); stretch(false); };
   return {
     end: calm,
     steps: [
-      { level: 1, set: () => crowd(0), say: 'Gdzie jest elektron?', more: 'Nie krąży po torze jak planeta. Każda kropka to jedno miejsce, w którym można go zastać.' },
-      { level: 1, set: () => crowd(1), labels: pick(one, 'bliżej', 'dalej'), say: 'Z tysięcy kropek powstaje chmura.', more: 'Gdzie kropek jest dużo, tam elektron bywa często. To najlepsze, co da się o nim powiedzieć: gdzie jest dokładnie, nie wiadomo.' },
-      { level: 1, set: calm, labels: pick(one, 'jądro'), focus: { at: center, radius: 0.62 }, board: stadium(), say: 'Jądro jest niewyobrażalnie małe.', more: 'Gdyby atom był wielki jak stadion, jądro miałoby rozmiar groszku na środku boiska. Reszta to tylko chmura elektronów.' },
-      { level: 2, set: calm, labels: pick(two, 'proton', 'neutron'), board: elements(), say: 'O pierwiastku decyduje liczba protonów.', more: 'Sześć protonów to zawsze węgiel. Jeden więcej i byłby to azot, czyli zupełnie inna substancja.' },
-      { level: 2, set: calm, labels: pick(two, 'proton'), board: forces(), say: 'Protony się odpychają, a jądro się trzyma.', more: 'Wszystkie mają ładunek dodatni. Z tak bliska działa jednak siła jądrowa, dużo mocniejsza. Już trochę dalej znika.' },
-      { level: 3, set: calm, labels: pick(three, 'kwark u', 'kwark d'), board: quarks(), say: 'W protonie są trzy kwarki.', more: 'Dwa kwarki u i jeden d. Ich ładunki dodają się dokładnie do ładunku protonu.' },
-      { level: 3, set: () => { crowd(null); stretch(true); }, labels: pick(three, 'pole gluonów'), say: 'Kwarków nie da się rozdzielić.', more: 'Wiążą je gluony. Gdy kwarki się oddalają, siła nie słabnie, trochę jak w naciąganej gumie. Zawsze wracają do siebie.' },
-      { level: 3, set: calm, board: mass(), say: 'Prawie cała Twoja masa to energia.', more: 'Same kwarki to tylko 1% masy protonu. Reszta to energia pola, które je wiąże. Z protonów i neutronów jest zbudowane wszystko dookoła.' },
+      { level: 1, set: calm, picture: dot(), say: 'Wszystko jest z takich okruszków.', more: 'Stół, powietrze i Ty też. Ten pochodzi z ołówka. Jest tak mały, że w jednej kropce na kartce mieszczą się ich miliardy.', term: 'atom' },
+      { level: 1, set: () => crowd(0), picture: where(), say: 'Na zewnątrz uwijają się drobiny.', more: 'Nie da się powiedzieć, gdzie która teraz jest. Można tylko zaznaczać kropką, gdzie się ją zastało.', term: 'elektrony' },
+      { level: 1, set: () => crowd(1), picture: moth(), say: 'Kropek przybywa i robi się chmura.', more: 'Drobin jest tylko sześć, a kropki to miejsca, w których je zastano. Tak wyszłaby ćma fotografowana całą noc przy lampie.' },
+      { level: 1, set: calm, focus: { at: at.center, radius: 0.62 }, tags: [{ text: 'coś jest w samym środku', at: at.center }], picture: stadium(), say: 'W samym środku jest coś jeszcze.', more: 'Gdyby cała chmura była wielka jak stadion, to coś miałoby rozmiar groszku na środku boiska. Podlećmy.', term: 'jądro atomu' },
+      { level: 2, set: calm, picture: kinds(), say: 'To garść sklejonych kulek.', more: 'Pomarańczowych jest sześć, więc to węgiel, ten z ołówka. Przy 79 byłoby to złoto. Ich liczba decyduje, jaki to okruszek.', term: 'protony (pomarańczowe) i neutrony (niebieskie)' },
+      { level: 2, set: calm, picture: glue(), say: 'Dlaczego się nie rozsypią?', more: 'Pomarańczowe odpychają się jak źle obrócone magnesy. Ale z tak bliska działa siła, która trzyma je jak bardzo mocny klej.' },
+      { level: 3, set: () => { crowd(null); stretch(true); }, tags: [{ text: 'jedno z trzech ziarenek', at: at.quark }], picture: rubber(), say: 'Zajrzyjmy do jednej kulki.', more: 'W środku są trzy ziarenka. Gdy próbują uciec, coś ściąga je z powrotem, jakby były na gumkach.', term: 'kwarki' },
+      { level: 3, set: calm, picture: share(), say: 'Ważą nie ziarenka, tylko te gumki.', more: 'Energia też waży, a w kulce jest jej mnóstwo. Same ziarenka to tylko setna część całości. Z Tobą jest tak samo!' },
+      { level: 1, set: calm, picture: pic(text(280, 90, 'Ty', 64, 'one'), text(280, 190, 'stół', 64, 'one'), text(280, 290, 'złoto', 64, 'one'), text(280, 384, 'w środku wszędzie to samo', 32, 'dim')), say: 'I tak jest wszędzie.', more: 'Maleńki środek, a dookoła lekka chmura. Zmienia się tylko liczba kulek w środku.' },
     ],
   };
 }

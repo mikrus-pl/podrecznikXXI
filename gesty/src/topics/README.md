@@ -28,7 +28,7 @@ bez Reacta, bez DOM i bez plików z sieci: ten sam model działa w podglądzie, 
 - Ruch: `root.userData.tick = (t, level, dt) => …`, czas w sekundach. Licz tylko to, co widać na tym poziomie. Nie używaj `Math.random`
   ani zegara; losowość z `rng(ziarno)`. Bez `new` w każdej klatce.
 
-- `more` przy podpisie: wyjaśnienie na tabliczkę, jedno albo dwa krótkie zdania (do 150 znaków). Mają je wszystkie podpisy poza wejściem.
+- `more` przy podpisie: wyjaśnienie na tabliczkę, jedno albo dwa krótkie zdania (do 150 znaków), bez słów, które same wymagają wyjaśnienia. Mają je wszystkie podpisy poza wejściem.
 - `pace`: tempo poziomu. Gdzie dużo się rusza, ustaw wolniej (wnętrze protonu ma 0,22), żeby dało się patrzeć i czytać.
 - Podpis ma wskazywać miejsce, które nie skacze. Coś, co znika i rodzi się gdzie indziej, trzymaj w jednej okolicy.
 
@@ -38,9 +38,21 @@ bez Reacta, bez DOM i bez plików z sieci: ten sam model działa w podglądzie, 
   otwiera się tabliczka (`card.ts`). Znika sama po czasie potrzebnym na przeczytanie, a czeka, gdy ktoś na nią wskazuje lub ją trzyma.
   Zamyka ją też „×”, Esc i odciągnięcie myszką albo dłonią (`pull.ts`).
 - Palec trafia w to, co zwróci `TopicView.aim`: podpis, opisane miejsce, przycisk. Dopiero gdy nic tam nie ma, schodzi poziom głębiej.
-- `Body.show`: pokaz, w którym użytkownik tylko patrzy. Krok (`Step`) ma poziom, zdanie, wyjaśnienie, stan modelu (`set`) i planszę:
-  rysunek SVG jako tekst, z klasami opisanymi w `view.css`. `Level.show` to napis na przycisku; na poziomie 1 lecą wszystkie kroki, głębiej
-  tylko kroki tego poziomu. Kroki zmieniają się same (`player.ts`), można je zatrzymać i cofnąć, a ostatni czeka. Wzorzec: `mikroprocesor/pokaz.ts`.
+- `Body.show`: pokaz dla kogoś, kto widzi to pierwszy raz. Użytkownik tylko patrzy, a kamera sama podchodzi do rzeczy, o której mowa.
+  Krok (`Step`) ma zdanie, krótkie wyjaśnienie, obrazek, stan modelu (`set`), zbliżenie (`focus`) i najwyżej dwa dopiski na modelu (`tags`).
+  Kroki zmieniają się same (`player.ts`), można je zatrzymać i cofnąć, a ostatni czeka. Na poziomie 1 leci całość, głębiej tylko ten poziom,
+  więc każdy krok musi być zrozumiały także bez poprzednich poziomów.
+- W pokazie dłonie są wyłączone (`Hands.rest`), bo łatwo coś trącić i go przerwać. Wracają po nim, a pokaz kończy się wtedy sam.
+
+### Jak pisać pokaz (uwagi autora z 30 grudnia 2026)
+
+- Najpierw pytanie, na końcu odpowiedź na nie. Po drodze jedna myśl na krok i zawsze „dlaczego”, a nie wykaz części.
+- Bez fachowych słów w zdaniach, dopiskach i na obrazkach; pilnuje tego test. Nazwa ze szkoły stoi małym drukiem w `term`, gdy już wiadomo, co to jest.
+- Porównanie do czegoś z domu (kran, lampka, butelka napoju, piłka na sznurku), a model obok robi dokładnie to samo.
+- Jedno słowo znaczy jedno: jeśli „kulka” to proton, elektron nazywa się inaczej.
+- Plansza i jej części stoją zawsze w tych samych miejscach, a dopisek tuż przy swojej rzeczy. Nic nie skacze po ekranie.
+- Klocki obrazków: `plansza.ts` (pole 560 × 420, napisy od 26), ruch w `view.css`. Wzorzec: `mikroprocesor/pokaz.ts`.
+- Podpisy i opisy poziomów też prosto: „elektrownia (mitochondrium)”, a nie sama nazwa.
 
 ## Narzędzia
 

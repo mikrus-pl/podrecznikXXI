@@ -13,7 +13,11 @@ import type { TopicView } from './view';
  * Sterowanie tematem dłońmi. Ten plik (a z nim ok. 20 MB rozpoznawania dłoni) ładuje się dopiero, gdy ktoś sam
  * włączy kamerę. Obraz z kamery nie opuszcza urządzenia i nigdzie nie jest zapisywany.
  */
-export interface Hands { stop: () => void }
+export interface Hands {
+  stop: () => void;
+  /** Na czas pokazu dłonie odpoczywają: niczego nie rozpoznajemy, a obraz z kamery znika. */
+  rest: (on: boolean) => void;
+}
 
 export async function openHands(view: TopicView, video: HTMLVideoElement, status: (text: string) => void): Promise<Hands> {
   try {
@@ -44,7 +48,7 @@ function run(view: TopicView, video: HTMLVideoElement, tracker: HandTracker, tun
     const w = wide ? stage.width : stage.height * aspect, h = w / aspect;
     return { x: (stage.width - w) / 2, y: (stage.height - h) / 2, w, h };
   };
-  view.before = (now, dt) => {
+  const work = (now: number, dt: number) => {
     if (painter.w !== stage.width || painter.h !== stage.height) painter.resize(stage.width, stage.height);
     const r = rect();
     stage.setVideoRect(r, false);
@@ -56,16 +60,29 @@ function run(view: TopicView, video: HTMLVideoElement, tracker: HandTracker, tun
     for (const h of hands) painter.skeleton(h, fb.hands.get(h.id));
     view.root.toggleAttribute('data-nohands', now - seen > 2500);
   };
+  view.before = work;
+  const quiet = () => {
+    view.before = null;
+    gestures.clear();
+    tracker.clear();
+    stage.finger = null;
+    painter.begin();
+    view.root.removeAttribute('data-nohands');
+  };
   return {
+    rest(on) {
+      if (on) { quiet(); return; }
+      seen = performance.now();
+      view.before = work;
+    },
     stop() {
-      view.before = null;
-      gestures.clear();
-      tracker.clear();
-      stage.finger = null;
+      quiet();
+      // Bez obrazu w pamięci scena nie pokaże już ostatniej klatki z kamery.
       stage.backdrop.uOn.value = 0;
+      stage.backdrop.uMap.value?.dispose();
+      stage.backdrop.uMap.value = null;
       closeCamera(video);
       canvas.remove();
-      view.root.removeAttribute('data-nohands');
     },
   };
 }

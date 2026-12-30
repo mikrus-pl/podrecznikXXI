@@ -444,12 +444,3 @@ for (const pose of ['pinch', 'bunch'] as const) test(`tabliczka idzie za palcami
   near(it.pos.distanceTo(was), 0, 1e-6);
   near(it.quat.angleTo(turned), 0, 1e-6);
 });
-
-test('w czasie pokazu dłonie nie ruszają obiektu', () => {
-  const r = new Rig(), it = r.item('ATOM WĘGLA'), p = r.on(it), was = it.pos.clone();
-  Object.assign(r.world, { busy: true });
-  r.run(40, (k) => [[1, 'pinch', p.x + 200 * k, p.y]]);
-  r.run(90, () => [[1, 'point', p.x, p.y]]);
-  near(it.pos.distanceTo(was), 0, 1e-6);
-  assert.equal(r.world.at, null);
-});

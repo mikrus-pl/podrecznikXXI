@@ -27,15 +27,15 @@ export function processor(): Body {
 
   const a = plate.marks, s = stack.marks, g = gate.marks, f = fet.marks;
   const L = {
-    a: { text: '', at: g.a, more: 'Przewód z napięciem to 1, bez napięcia to 0. Ten sygnał przychodzi zwykle z wyjścia innej bramki.' },
-    b: { text: '', at: g.b, more: 'Działa tak samo jak wejście A. Każde wejście steruje jednym tranzystorem na dole i jednym na górze.' },
-    y: { text: '', at: g.y, more: 'Wynik pracy bramki. Biegnie stąd na wejścia następnych bramek. Ma 0 tylko wtedy, gdy A i B mają 1.' },
+    a: { text: '', at: g.a, more: 'Tym kabelkiem przychodzi sygnał, zwykle od innego takiego zespołu. Jest albo go nie ma, nic pośrodku.' },
+    b: { text: '', at: g.b, more: 'Drugi sygnał działa tak samo jak pierwszy. Każdy z nich obsługuje dwa krany: jeden na dole i jeden na górze.' },
+    y: { text: '', at: g.y, more: 'To odpowiedź całego zespołu. Biegnie stąd do następnych. Gaśnie tylko wtedy, gdy oba sygnały są włączone.' },
     n: { text: '', at: g.n, enter: true },
-    p: { text: '', at: g.p, more: 'Te tranzystory łączą wyjście z zasilaniem. Działają odwrotnie niż dolne: przewodzą, gdy dostają 0.' },
-    gate: { text: '', at: f.gate, more: 'Napięcie na bramce to polecenie: 0,7 V włącza tranzystor, 0 V go wyłącza. Od krzemu dzieli ją cienka izolacja.' },
-    channel: { text: '', at: f.channel, more: 'Gdy bramka ma napięcie, przyciąga elektrony pod powierzchnię krzemu. Tworzą tam drogę ze źródła do drenu.' },
-    source: { text: 'źródło', at: f.source, more: 'Stąd ruszają elektrony. Do krzemu dodano tu trochę atomów fosforu, które oddają swobodne elektrony.' },
-    drain: { text: 'dren', at: f.drain, more: 'Tu elektrony kończą drogę. Docierają do drenu tylko wtedy, gdy tranzystor jest włączony.' },
+    p: { text: '', at: g.p, more: 'Te dwa krany działają na odwrót: otwierają się, gdy sygnału nie ma. Wtedy wyjście dostaje prąd i świeci.' },
+    gate: { text: '', at: f.gate, more: 'To kurek kranu. Gdy przychodzi do niego sygnał, otwiera drogę pod spodem. Nazwa ze szkoły: bramka.' },
+    channel: { text: '', at: f.channel, more: 'Sygnał z góry przyciąga tu kulki prądu, jak magnes opiłki. Robi się z nich droga na drugą stronę. Nazwa ze szkoły: kanał.' },
+    source: { text: 'stąd rusza prąd', at: f.source, more: 'Tu czekają kulki prądu. Ruszają, gdy tylko otworzy się droga. Nazwa ze szkoły: źródło.' },
+    drain: { text: 'tu prąd dopływa', at: f.drain, more: 'Kulki docierają tu tylko wtedy, gdy kran jest odkręcony. Nazwa ze szkoły: dren, czyli odpływ.' },
   } satisfies Record<string, Label>;
   const tell = () => {
     L.a.text = gate.says.a; L.b.text = gate.says.b; L.y.text = gate.says.y; L.n.text = gate.says.n; L.p.text = gate.says.p;
@@ -61,42 +61,42 @@ export function processor(): Body {
 
   return {
     root,
-    show: lesson({ transistor: fet.put, gate: gate.put, labels: L }),
+    show: lesson({ transistor: fet.put, gate: gate.put, at: { way: f.channel, lid: f.gate, first: g.n, second: g.n2, cell: g.center, wire: s.pulse } }),
     levels: [
       {
-        show: 'Pokaż, jak liczy 2 + 2',
-        name: 'Mikroprocesor', note: 'Kawałek krzemu wielkości paznokcia, a w nim ponad 10 miliardów przełączników. Tęczę tworzą równe rzędy drucików.',
+        show: 'Jak komputer liczy 2 + 2?',
+        name: 'Procesor', note: 'To on liczy wszystko w komputerze. Jest wielki jak paznokieć, a ma w środku ponad 10 miliardów maleńkich kranów dla prądu.',
         model: 'Układ odwrócono: w komputerze strona z połączeniami leży pod spodem, przylutowana do płytki. Rozkład części uproszczono.',
         anchor: mark(root, a.center.position.clone().add(V(-0.6, 0, 1.6)).multiplyScalar(MM)), radius: 0.5, view: V(-0.2, 1.05, 1).normalize(), up: V(0, 1, 0), look: LOOK,
         labels: [
-          { text: 'rdzeń', at: a.core, enter: true }, { text: 'wspólna pamięć podręczna', more: 'Podręczny magazyn danych dla wszystkich rdzeni. Sięga się do niego kilka razy szybciej niż do pamięci RAM.', at: a.l3 }, { text: 'układ graficzny', more: 'Liczy obraz na ekranie. Ma wiele prostych jednostek, które pracują naraz, każda nad innym kawałkiem obrazu.', at: a.gpu }, { text: 'kontrolery pamięci', more: 'Pilnują ruchu danych między procesorem a pamięcią RAM, która jest osobną częścią komputera.', at: a.edge },
-          { text: 'kondensatory', more: 'Małe zapasy ładunku. Gdy procesor nagle potrzebuje więcej prądu, oddają go od razu, zanim zareaguje zasilacz.', at: a.caps }, { text: 'płytka z miedzianymi ścieżkami', more: 'Łączy krzem z płytą główną komputera. W środku ma kilka warstw miedzianych ścieżek.', at: a.board },
+          { text: 'tu się liczy', at: a.core, enter: true }, { text: 'podręczna pamięć', more: 'Tu procesor odkłada to, co zaraz znów się przyda. Sięga tu dużo szybciej niż do zwykłej pamięci komputera.', at: a.l3 }, { text: 'część od obrazu', more: 'Liczy to, co widać na ekranie. Ma wielu małych pracowników: każdy maluje swój kawałek obrazu, wszyscy naraz.', at: a.gpu }, { text: 'drzwi do pamięci', more: 'Tędy procesor wymienia dane ze zwykłą pamięcią komputera, która jest osobną częścią.', at: a.edge },
+          { text: 'zapasy prądu', more: 'Gdy procesor nagle potrzebuje więcej prądu, dostaje go od razu stąd. Nazwa ze szkoły: kondensatory.', at: a.caps }, { text: 'płytka z kabelkami', more: 'Miedziane kreski to płaskie kabelki. Łączą procesor z resztą komputera.', at: a.board },
         ],
       },
       {
-        show: 'Pokaż, jak dodaje',
-        name: 'Pojedynczy rdzeń', note: 'Rdzeń ma ok. 2 milimetrów i ciągnie się aż po horyzont. Nad jego tranzystorami leży kilkanaście pięter miedzianych połączeń.',
-        model: 'Piętra odsłonięto, usuwając izolację. Świecące impulsy pokazują napięcie; takt zegara zwolniono ok. 10 miliardów razy.',
+        show: 'Co tu się dzieje?',
+        name: 'Z bliska: piętra kabelków', note: 'To miasto z kabelków. Na samym dole są krany dla prądu, a nad nimi kilkanaście pięter miedzianych dróg, którymi biegną sygnały.',
+        model: 'Piętra odsłonięto, żeby było je widać. Świecące impulsy to sygnały; naprawdę są ok. 10 miliardów razy szybsze.',
         anchor: s.view, radius: 6 * UM, view: V(0.2, 0.36, 1).normalize(), up: V(0, 1, 0), look: { ...LOOK, top: '#28344e', bottom: '#0a0d18', fog: [6, 160], blur: 0.15, exposure: 1.1 },
         labels: [
-          { text: 'tranzystory', at: s.floor, enter: true }, { text: 'górne piętro: zasilanie', more: 'Te ścieżki są najgrubsze, bo rozprowadzają prąd po całym układzie. W cienkich traciłoby się za dużo energii.', at: s.top }, { text: 'niższe piętra: coraz cieńsze ścieżki', more: 'Najcieńsze ścieżki, tuż nad tranzystorami, łączą sąsiednie bramki. Grubsze, wyżej, biegną dalej.', at: s.step },
-          { text: 'impuls w takt zegara', more: 'Zegar wysyła taki sygnał kilka miliardów razy na sekundę. W tym rytmie procesor wykonuje kolejne kroki.', at: s.pulse },
+          { text: 'na dole: krany dla prądu', at: s.floor, enter: true }, { text: 'na górze: grube, dla prądu', more: 'Te kabelki są najgrubsze, bo rozprowadzają prąd po całym procesorze. Przez cienkie płynąłby z trudem.', at: s.top }, { text: 'niżej: coraz cieńsze', more: 'Najcieńsze łączą sąsiadów, jak małe uliczki. Grubsze, wyżej, prowadzą dalej, jak autostrady.', at: s.step },
+          { text: 'sygnał w drodze', more: 'Procesor pracuje w równym rytmie, kilka miliardów uderzeń na sekundę. Z każdym uderzeniem sygnały ruszają dalej.', at: s.pulse },
         ],
       },
       {
-        show: 'Pokaż, jak działa bramka', pace: 0.5,
-        name: 'Bramka logiczna', note: 'Cztery tranzystory tworzą bramkę NAND. Jej wyjście ma 0 tylko wtedy, gdy oba wejścia mają 1.',
-        model: 'Bursztynowy metal ma napięcie (1), błękitne grzbiety przewodzą, białe kulki to elektrony. Izolację i część metalu usunięto.',
+        show: 'Co tu się dzieje?', pace: 0.5,
+        name: 'Cztery krany razem', note: 'Cztery krany pilnują jednej zasady: wyjście gaśnie tylko wtedy, gdy oba sygnały są włączone. Z samych takich zespołów można zbudować cały procesor.',
+        model: 'Świecący na żółto kabelek ma sygnał, niebieski kran jest otwarty, a białe kulki to prąd. Część kabelków zdjęto, żeby było widać środek.',
         anchor: g.center, radius: 122 * NM, view: V(0.36, 1.3, 1).normalize(), up: V(0, 1, 0), look: { ...LOOK, top: '#202a44', bottom: '#070912', blur: 0.8, fog: [1.6, 7], exposure: 1.0, power: 2.3, from: [-0.3, 0.9, 0.7] },
-        labels: [L.a, L.b, L.y, L.n, L.p, { text: 'zasilanie', more: 'Ten przewód stale ma napięcie, ok. 0,7 V. Gdy górny tranzystor przewodzi, wyjście dostaje stąd swoją jedynkę.', at: g.hi }, { text: 'masa', more: 'Ten przewód stale ma 0 V. Gdy oba dolne tranzystory przewodzą, łączą z nim wyjście i na wyjściu jest 0.', at: g.lo }],
+        labels: [L.a, L.b, L.y, L.n, L.p, { text: 'stąd płynie prąd', more: 'Tu prąd jest zawsze. Gdy otworzy się górny kran, wyjście dostaje go stąd i się zapala. Nazwa ze szkoły: zasilanie.', at: g.hi }, { text: 'tędy prąd odpływa', more: 'To jakby odpływ w zlewie. Gdy oba dolne krany się otworzą, sygnał z wyjścia ucieka tędy i wyjście gaśnie.', at: g.lo }],
       },
       {
-        show: 'Pokaż, jak działa przełącznik', pace: 0.7,
-        name: 'Tranzystor', note: 'Żeberko krzemu ma tylko 16 atomów szerokości. Napięcie na bramce tworzy w nim kanał, którym płyną elektrony.',
-        model: 'Przód bramki zdjęto. Elektrony są umownymi kulkami, a ich ruch zwolniono ok. 10 bilionów razy.',
+        show: 'Co tu się dzieje?', pace: 0.7,
+        name: 'Jeden kran dla prądu', note: 'Sygnał z góry otwiera drogę i prąd płynie. Bez sygnału droga znika. Cały kran jest szeroki na 16 atomów.',
+        model: 'Przód zdjęto, żeby było widać środek. Białe kulki to elektrony, czyli prąd; naprawdę są ok. 10 bilionów razy szybsze.',
         anchor: f.center, radius: 34 * NM, view: V(0.42, 0.5, 0.76).normalize(), up: V(0, 1, 0), look: { ...LOOK, top: '#1a2540', bottom: '#05070e', blur: 0.45, fog: [1.6, 6], exposure: 1.05 },
         labels: [
-          L.gate, L.channel, L.source, L.drain, { text: 'żeberko: 16 atomów w poprzek', more: 'Bramka obejmuje cienkie żeberko z trzech stron, więc dobrze pilnuje prądu. Stąd nazwa FinFET: „fin” to po angielsku płetwa.', at: f.section }, { text: 'cienka warstwa izolacji', more: 'Ma ok. 2 nanometrów. Działanie napięcia przez nią przechodzi, ale elektrony prawie wcale.', at: f.film },
+          L.gate, L.channel, L.source, L.drain, { text: 'szerokość: 16 atomów', more: 'Włos jest ponad 10 tysięcy razy grubszy. Dlatego na jednym paznokciu mieszczą się miliardy takich kranów.', at: f.section }, { text: 'cieniutka przegroda', more: 'Oddziela sygnał od drogi dla prądu. Sygnał działa przez nią, tak jak magnes działa przez kartkę.', at: f.film },
         ],
       },
     ],

@@ -54,8 +54,6 @@ export interface SpaceWorld<I extends SpaceItem> {
   /** Rzeczy na ekranie przed przedmiotem (podpisy, przyciski, tabliczki): mają pierwszeństwo przed nim. */
   aim?(x: number, y: number): Aim | null;
   grab?(x: number, y: number): Grip | null;
-  /** Trwa pokaz: przedmiotu nie da się ruszyć, działa tylko wskazywanie, tabliczka i złożenie dłoni (`rise`). */
-  readonly busy?: boolean;
 }
 
 export type GestureId = 'drag' | 'scale' | 'depth' | 'rotate' | 'orbit' | 'nail' | 'knob' | 'zoom' | 'focus' | 'dive' | 'rise';
@@ -219,15 +217,6 @@ export class SpaceGestures<I extends SpaceItem> {
     const fb: Feedback<I> = { hands: new Map(), hovered: null, pins: [], axis: null, joining: null, active: new Set() };
     this.world.finger = null;
     this.release(hands, now);
-    if (this.world.busy) {
-      this.holds.clear();
-      this.scaling = this.orbiting = this.zooming = null;
-      for (const h of hands) this.start(h, hands, now);
-      if (this.pull(hands, fb)) return fb;
-      this.point(hands, now, fb);
-      this.join(hands, now, fb);
-      return fb;
-    }
     if (!this.grips.size && this.jump(hands, now, fb)) return fb;
     for (const h of hands) this.start(h, hands, now);
     if (this.pull(hands, fb)) return fb;
@@ -292,7 +281,7 @@ export class SpaceGestures<I extends SpaceItem> {
     const at = h.pose === 'bunch' ? bunchPoint(h) : pinchPoint(h);
     const grip = this.grips.has(h.id) ? null : this.world.grab?.(at.x, at.y);
     if (grip) this.grips.set(h.id, grip);
-    if (this.grips.has(h.id) || this.world.busy) return;
+    if (this.grips.has(h.id)) return;
     if (h.pose === 'bunch') {
       const p = bunchPoint(h);
       const item = this.on('rotate') ? this.world.pick(p.x, p.y) : null;
@@ -647,7 +636,7 @@ export class SpaceGestures<I extends SpaceItem> {
     this.world.finger = h ? new THREE.Vector2((h.pts[8].x / this.world.width) * 2 - 1, 1 - (h.pts[8].y / this.world.height) * 2) : null;
     if (!h) { this.dwell = null; return; }
     const aim = this.world.aim?.(h.pts[8].x, h.pts[8].y) ?? null;
-    const item = aim || this.world.busy ? null : this.world.pick(h.pts[8].x, h.pts[8].y, 1.8);
+    const item = aim ? null : this.world.pick(h.pts[8].x, h.pts[8].y, 1.8);
     const on = aim?.key ?? item;
     // Po zmianie poziomu ten sam palec niczego już nie uruchamia: inaczej schodziłby coraz głębiej.
     if (!this.dwell?.leap) {

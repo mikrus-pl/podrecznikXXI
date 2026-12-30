@@ -59,7 +59,7 @@ const LATTICE = /* glsl */ `
 /** Czy tu jest domieszkowane źródło albo dren. */
 const DOPED = 'float doped(vec3 p) { float e = abs(p.x - 28.5) < abs(p.x + 28.5) ? abs(p.x - 28.5) : abs(p.x + 28.5); return 1.0 - smoothstep(14.5, 17.5, e + 0.8 * noise3(p * 0.6)); }';
 
-export interface Transistor { group: THREE.Group; marks: Record<string, THREE.Object3D>; tick: (t: number, level: number, dt: number) => void; says: { gate: string; channel: string }; /** Pokaz włącza i wyłącza tranzystor sam; `null` oddaje go zwykłemu rytmowi. */ put: (on: number | null) => void }
+export interface Transistor { group: THREE.Group; marks: Record<string, THREE.Object3D>; tick: (t: number, level: number, dt: number) => void; says: { gate: string; channel: string }; /** Pokaz włącza i wyłącza tranzystor sam; `null` oddaje go zwykłemu rytmowi. */ put: (on: 0 | 1 | 'blink' | null) => void }
 
 export function finfet(): Transistor {
   const group = fading(new THREE.Group(), between(3.6, 4));
@@ -177,7 +177,7 @@ export function finfet(): Transistor {
   group.add(balls, sticks);
 
   // --- elektrony ---
-  const COUNT = 86, e = Array.from({ length: COUNT }, (_, i) => ({ x: -44 + (i / COUNT) * 96, y: 7 + r() * 42, v: r() < 0.5 ? 9 : -9, turn: -9.5 - r() * 3.5, s: r() * 40 }));
+  const COUNT = 86, e = Array.from({ length: COUNT }, (_, i) => ({ x: -44 + (i / COUNT) * 96, y: 7 + r() * 42, v: r() < 0.5 ? 9 : -9, turn: -9.5 - r() * 3.5, s: r() * 40, k: 1 }));
   const cloud = new THREE.InstancedMesh(new THREE.SphereGeometry(0.42, 16, 12), matter({ color: '#ffffff', roughness: 0.3, shine: 'vec3 shine(vec3 p, vec3 c) { return vec3(0.55, 0.88, 1.0) * 1.5; }' }), COUNT);
   cloud.frustumCulled = false;
   cloud.userData.untouchable = true;
@@ -186,18 +186,18 @@ export function finfet(): Transistor {
   const says = { gate: '', channel: '' };
   const CYCLE = 11;
   const m4 = new THREE.Matrix4(), p = V(0, 0, 0), none = new THREE.Quaternion(), one = V(1, 1, 1);
-  let fixed: number | null = null, turned = 0;
+  let fixed: 0 | 1 | 'blink' | null = null, turned = 0;
   const tick = (t: number, level: number, dt: number) => {
     if (level < 3.4) return;
     time.value = t;
     // 0–4,5 s wyłączony, potem napięcie rośnie, 5–10,5 s włączony, potem spada.
     const f = ((t % CYCLE) + CYCLE) % CYCLE, k = Math.min(1, Math.max(0, (f - 4.5) / 0.9)) * (1 - Math.min(1, Math.max(0, (f - 10.2) / 0.8)));
-    turned += Math.max(-dt * 0.8, Math.min(dt * 0.8, (fixed ?? 0) - turned));
+    turned += Math.max(-dt * 0.8, Math.min(dt * 0.8, (fixed === 'blink' ? Math.floor(t / 2.4) % 2 : fixed ?? 0) - turned));
     const j = fixed === null ? k : turned;
     gate.value = j * j * (3 - 2 * j);
     const on = gate.value > 0.5;
-    says.gate = on ? 'bramka: 0,7 V' : 'bramka: 0 V';
-    says.channel = on ? 'kanał: elektrony płyną' : 'brak kanału: elektrony zawracają';
+    says.gate = on ? 'kurek: jest sygnał' : 'kurek: nie ma sygnału';
+    says.channel = on ? 'droga otwarta: prąd płynie' : 'droga zamknięta';
     e.forEach((q, i) => {
       if (on) q.v += (15 - q.v) * Math.min(1, dt * 3);
       else if (Math.abs(q.x) < 9.5 && q.x > -8) q.v = q.x < 0 ? -10 : 12;
@@ -208,7 +208,11 @@ export function finfet(): Transistor {
       if (q.x > CUT + 1.5) q.x -= 97;
       if (q.x < -44) { q.x = -44; q.v = Math.max(9, q.v); }
       p.set(q.x, q.y + 1.1 * Math.sin(q.s * 3 + t * 2.3) + 0.5 * Math.sin(q.s + t * 5.1), HALF + 0.12);
-      cloud.setMatrixAt(i, m4.compose(p, none, one));
+      // W pokazie za zamkniętym kranem robi się pusto: kulki z prawej strony gasną i wracają na początek drogi.
+      const gone = fixed !== null && !on && q.x > 8;
+      q.k += ((gone ? 0 : 1) - q.k) * Math.min(1, dt * 5);
+      if (gone && q.k < 0.03) { q.x = -44 + ((q.s * 7) % 30); q.v = 9; }
+      cloud.setMatrixAt(i, m4.compose(p, none, one.setScalar(Math.max(0.001, q.k))));
     });
     cloud.instanceMatrix.needsUpdate = true;
   };

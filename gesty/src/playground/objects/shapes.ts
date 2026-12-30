@@ -141,15 +141,24 @@ export interface Label {
 /** Krok pokazu. W trakcie pokazu użytkownik tylko patrzy, a model robi to, o czym mówi krok. */
 export interface Step {
   level: number;
-  /** Jedno zdanie dużym drukiem i dwa, trzy zdania wyjaśnienia. */
+  /**
+   * Jedno zdanie dużym drukiem i jedno, dwa zdania wyjaśnienia. Dla kogoś, kto widzi to pierwszy raz: bez fachowych słów,
+   * z porównaniem do czegoś, co zna z domu.
+   */
   say: string;
   more: string;
   /** Ustawia model w stanie, o którym mowa. Zawsze ten sam stan, także po cofnięciu. */
   set?: () => void;
-  /** Plansza: gotowy rysunek SVG jako tekst (ruch w `view.css`), więc model dalej działa bez przeglądarki. */
-  board?: string;
-  /** Podpisy, które zostają przy modelu. */
-  labels?: Label[];
+  /** Nazwa ze szkoły, małym drukiem, gdy wiadomo już, o co chodzi. */
+  term?: string;
+  /** Jedno zdanie małym drukiem o tym, co w obrazie jest umowne. */
+  note?: string;
+  /** Tylko dla pokazu swojego poziomu: w całości odciągałoby od odpowiedzi na pytanie. */
+  only?: boolean;
+  /** Rysunek: SVG jako tekst (ruch w `view.css`), więc model dalej działa bez przeglądarki. */
+  picture: string;
+  /** Najwyżej dwa krótkie dopiski wprost na modelu: strzałka stoi w miejscu, o którym mowa. */
+  tags?: { text: string; at: THREE.Object3D }[];
   /** Zbliżenie na to, o czym mowa; bez tego kamera stoi jak na poziomie. */
   focus?: { at: THREE.Object3D; radius: number; view?: THREE.Vector3; up?: THREE.Vector3 };
 }

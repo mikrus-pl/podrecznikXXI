@@ -383,33 +383,33 @@ export function atom(): Body {
 
   const levels: Level[] = [
       {
-        show: 'Pokaż, jak zbudowany jest atom',
-        name: 'Atom węgla', note: 'Sześć elektronów otacza jądro. Nie krążą po torach: chmura pokazuje, gdzie najczęściej można je zastać.',
+        show: 'Z czego jest zrobiony świat?',
+        name: 'Atom węgla', note: 'Okruszek, z którego zrobiony jest ołówek. Każda kropka to miejsce, w którym można zastać jeden z sześciu elektronów.',
         model: 'Skala jest prawdziwa, dlatego jądra nie widać. Barwy są umowne.',
         anchor: root, radius: 0.92, view: V(0.25, 0.42, 1), look: LOOK,
         labels: [
-          { text: 'jądro: 30 tysięcy razy mniejsze', at: nucleus, enter: true }, { text: 'bliżej jądra: 2 elektrony', more: 'Jądro przyciąga te dwa elektrony najmocniej, więc trzymają się blisko. Bardzo trudno je oderwać.', at: kMark }, { text: 'dalej: 4 elektrony', more: 'Są najsłabiej związane z jądrem. To dzięki nim węgiel łączy się z innymi atomami, np. w cukrze i w naszym ciele.', at: pMark },
+          { text: 'środek: 30 tysięcy razy mniejszy', at: nucleus, enter: true }, { text: 'bliżej jądra: 2 elektrony', more: 'Jądro przyciąga te dwa elektrony najmocniej, więc trzymają się blisko. Bardzo trudno je oderwać.', at: kMark }, { text: 'dalej: 4 elektrony', more: 'Są najsłabiej związane z jądrem. To dzięki nim węgiel łączy się z innymi atomami, np. w cukrze i w naszym ciele.', at: pMark },
           { text: 'kropka: możliwe miejsce elektronu', more: 'Nie da się śledzić drogi elektronu. Da się policzyć, gdzie bywa najczęściej: tam kropek jest więcej.', at: dotMark },
         ],
       },
       {
-        pace: 0.4, show: 'Pokaż, co trzyma jądro',
-        name: 'Jądro z protonami i neutronami', note: 'Sześć protonów i sześć neutronów, ciasno obok siebie i w ciągłym ruchu. Tu jest prawie cała masa atomu.',
+        pace: 0.4, show: 'Co tu się dzieje?',
+        name: 'Środek atomu, czyli jądro', note: 'Garść sklejonych kulek, które ciągle się ruszają. Prawie cały ciężar atomu jest właśnie tutaj.',
         model: 'Barwy są umowne, a ruch bardzo zwolniony. Prawdziwe jądro nie ma ostrej powierzchni.',
         anchor: mark(nucleus, V(0, 0, 0)), radius: 3.1 * FM, look: { ...LOOK, top: '#1c1626', bottom: '#060409', glow: 0.3 },
-        labels: [{ text: 'proton: ładunek dodatni', at: nuclei[0], enter: true }, { text: 'neutron: bez ładunku', more: 'Waży prawie tyle samo co proton. Neutrony pomagają utrzymać jądro w całości, bo protony wzajemnie się odpychają.', at: nuclei[firstNeutron] }],
+        labels: [{ text: 'proton', at: nuclei[0], enter: true }, { text: 'neutron', more: 'Niebieskie kulki są jak dodatkowy klej. Bez nich pomarańczowe rozepchnęłyby się na boki.', at: nuclei[firstNeutron] }],
       },
       {
-        pace: 0.22, show: 'Pokaż wnętrze protonu',
-        name: 'Kwarki i gluony wewnątrz protonu', note: 'Trzy kwarki i pole gluonów, które je wiąże. To energia tego pola daje protonowi prawie całą masę.',
+        pace: 0.22, show: 'Co tu się dzieje?',
+        name: 'Wnętrze jednej kulki', note: 'Trzy ziarenka i coś, co trzyma je razem jak na gumkach. Prawie cały ciężar to energia tych „gumek”.',
         model: 'Obraz umowny: kwarki nie mają znanego rozmiaru ani zwykłych barw. Ruch jest bardzo zwolniony.',
         anchor: inside, radius: 1.02 * NUCLEON * FM, look: { ...LOOK, top: '#24130e', bottom: '#070303', glow: 0.35 },
         labels: [
-          { text: 'kwark u: ładunek +2/3', more: 'W protonie są dwa kwarki u i jeden d. Razem: 2/3 + 2/3 − 1/3 = 1. Tyle wynosi ładunek protonu.', at: quarkMarks[0] }, { text: 'kwark u: ładunek +2/3', more: 'Nikt nigdy nie wyjął z protonu pojedynczego kwarka. Przy takiej próbie z energii powstają od razu nowe kwarki.', at: quarkMarks[1] }, { text: 'kwark d: ładunek −1/3', more: 'W protonie jest jeden kwark d i dwa u. W neutronie odwrotnie: dwa kwarki d i jeden u.', at: quarkMarks[2] },
-          { text: 'pole gluonów', more: 'Gluony przenoszą siłę, która wiąże kwarki. Gdy kwarki się oddalają, ta siła nie słabnie, inaczej niż przyciąganie magnesów.', at: glueMark }, { text: 'para kwark–antykwark', more: 'Z energii pola na chwilę powstają kwark i jego przeciwieństwo, antykwark. Zaraz potem oba znikają.', at: pairMark },
+          { text: 'pierwsze ziarenko (kwark u)', more: 'Dwa takie ziarenka i jedno innego rodzaju tworzą całą kulkę. Mniejszych części nikt dotąd nie znalazł.', at: quarkMarks[0] }, { text: 'drugie ziarenko (kwark u)', more: 'Nikt nigdy nie wyjął stąd pojedynczego ziarenka. Przy takiej próbie z energii od razu powstają nowe.', at: quarkMarks[1] }, { text: 'trzecie ziarenko (kwark d)', more: 'Jest innego rodzaju niż dwa pozostałe. W niebieskich kulkach, neutronach, takie ziarenka są dwa, a tamto jedno.', at: quarkMarks[2] },
+          { text: 'to, co trzyma je razem', more: 'Nazwa ze szkoły: gluony. Działa jak guma: gdy ziarenka się oddalają, wcale nie puszcza.', at: glueMark }, { text: 'drobiny, które zaraz znikną', more: 'Z energii co chwilę powstają dwie bliźniacze drobiny. Zaraz potem obie znikają i oddają energię z powrotem.', at: pairMark },
         ],
       },
     ];
-  return { root, levels, show: lesson(levels, { crowd, stretch: (on) => { pulled = on; }, center: nucleus }) };
+  return { root, levels, show: lesson({ crowd, stretch: (on) => { pulled = on; }, at: { center: nucleus, proton: nuclei[0], neutron: nuclei[firstNeutron], quark: quarkMarks[0] } }) };
 }
 

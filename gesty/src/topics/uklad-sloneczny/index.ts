@@ -100,7 +100,7 @@ export function solarSystem(): Body {
   const DEEP: Look = { ...LOOK, power: 4, from, ambient: 0.05, sky: '#ffdfae', ground: '#2a2a33', env: 0.05, hollow: 0.9, shadow: 1, glow: 0.22 };
   const levels: Level[] = [
       {
-        show: 'Pokaż, dlaczego planety krążą',
+        show: 'Dlaczego nie spadamy na Słońce?',
         name: 'Układ Słoneczny', note: 'Osiem planet krąży wokół Słońca: im dalej, tym wolniej. Pierścienie Saturna wyglądają stąd jak gładka tarcza.',
         model: 'Odległości i rozmiary są umowne, planetoidy powiększone. Rok na Ziemi trwa tu minutę.',
         anchor: mark(root, V(0.05, 0, 0.02)), radius: 0.59, view: V(0.05, 0.55, 1).normalize(), look: LOOK, enter: () => { still = false; },
@@ -110,26 +110,26 @@ export function solarSystem(): Body {
         ],
       },
       {
-        show: 'Pokaż, skąd są przerwy',
-        name: 'Saturn i jego księżyce', note: 'Z bliska tarcza dzieli się na setki pasm i przerw. Pierścienie mają ok. 280 tysięcy kilometrów średnicy, a mimo to prześwitują.',
+        show: 'Co tu się dzieje?',
+        name: 'Saturn i jego księżyce', note: 'Pierścienie wyglądają jak płyta, ale to rój kawałków lodu. Są szerokie jak 22 Ziemie ustawione w rzędzie.',
         model: 'Pierścienie mają prawdziwe proporcje. Księżyce powiększono i przysunięto, ich kolejność jest prawdziwa.',
         anchor: m.center, radius: 1.98 * ORBITS.saturn.size, view: local(0, 0.35, 1), up, look: { ...LOOK, power: 0, from, exposure: 0.95, glow: 0.12 }, enter: () => { still = true; },
         labels: [
-          { text: 'pierścień A', at: m.patch, enter: true }, { text: 'przerwa Cassiniego', more: 'Ma ok. 4800 km szerokości. Bryły lodu wytrąca stąd przyciąganie księżyca Mimas.', at: m.cassini }, { text: 'pierścień B', more: 'Najjaśniejszy i najgęstszy z pierścieni. W nim jest najwięcej lodu.', at: m.b }, { text: 'sześciokąt na biegunie', more: 'To wiatr, który ułożył się w sześciokąt. Każdy bok jest dłuższy niż średnica Ziemi.', at: m.hexagon },
+          { text: 'zewnętrzny pierścień', at: m.patch, enter: true }, { text: 'ciemna przerwa', more: 'Szeroka na 4800 km. Zrobił ją księżyc Mimas, który wytrąca stąd lód. Nazwa: przerwa Cassiniego.', at: m.cassini }, { text: 'najjaśniejszy pierścień', more: 'Jest w nim najwięcej lodu, więc odbija najwięcej światła.', at: m.b }, { text: 'sześciokąt na biegunie', more: 'To wiatr, który ułożył się w sześciokąt. Każdy bok jest dłuższy niż średnica Ziemi.', at: m.hexagon },
           { text: 'Mimas: krater Herschel', more: 'Krater zajmuje jedną trzecią szerokości księżyca. Trochę silniejsze uderzenie mogłoby go rozbić.', at: m.mimas }, { text: 'Enceladus: gejzery', more: 'Spod lodu tryska woda z ukrytego oceanu. Zamarza w kosmosie i tworzy kolejny pierścień Saturna.', at: m.enceladus }, { text: 'Tytan: gęsta mgła', more: 'Jest większy od Merkurego. Pod mgłą ma rzeki i jeziora, ale nie z wody, tylko z ciekłego metanu.', at: m.titan },
         ],
       },
       {
-        show: 'Pokaż, jak krążą bryły',
-        name: 'Pierścienie Saturna', note: 'Pierścienie nie są jednolite: to rój osobnych brył lodu, od ziaren po kilkunastometrowe głazy, w warstwie grubej na ok. 10 metrów. Bryły skupiają się, zderzają i znów rozpraszają.',
+        show: 'Co tu się dzieje?',
+        name: 'Pierścienie Saturna', note: 'Z bliska nie ma żadnej płyty, tylko tysiące osobnych brył lodu. Skupiają się, zderzają i znów rozchodzą.',
         model: 'Bryły są ogromnie powiększone względem Saturna, a ruch przyspieszono ok. 200 razy.',
         anchor: s.center, radius: 29 * meter, view: local(0, 0.235, 1), up, look: { ...DEEP, blur: 0 }, enter: () => { still = true; },
         labels: [
-          { text: 'bryła lodu', at: inside.hero.group, enter: true }, { text: 'Saturn', more: 'Przyciąga każdą bryłę osobno i utrzymuje ją na jej własnej drodze.', at: disc }, { text: 'skupisko brył', more: 'Bryły przyciągają się bardzo słabo, więc takie skupisko trwa krótko. Saturn zaraz je rozciąga i rozprasza.', at: s.clump }, { text: 'bliżej Saturna: szybciej', more: 'Im bliżej planety, tym silniej ona przyciąga. Trzeba krążyć szybciej, żeby na nią nie spaść.', at: s.inner }, { text: 'dalej: wolniej', more: 'Tu przyciąganie Saturna jest trochę słabsze, więc wystarcza mniejsza prędkość.', at: s.outer },
+          { text: 'bryła lodu', at: inside.hero.group, enter: true }, { text: 'Saturn', more: 'Przyciąga każdą bryłę osobno i utrzymuje ją na jej własnej drodze.', at: disc }, { text: 'grupka brył', more: 'Bryły przyciągają się bardzo słabo, więc takie skupisko trwa krótko. Saturn zaraz je rozciąga i rozprasza.', at: s.clump }, { text: 'bliżej Saturna: szybciej', more: 'Im bliżej planety, tym silniej ona przyciąga. Trzeba krążyć szybciej, żeby na nią nie spaść.', at: s.inner }, { text: 'dalej: wolniej', more: 'Tu przyciąganie Saturna jest trochę słabsze, więc wystarcza mniejsza prędkość.', at: s.outer },
         ],
       },
       {
-        show: 'Pokaż, z czego jest bryła',
+        show: 'Co tu się dzieje?',
         name: 'Pojedyncza bryła lodu', note: 'Ma ok. 6 metrów, tyle co mały autobus. To zlepek śniegu i mniejszych brył lodu z odrobiną pyłu.',
         model: 'Kształt jest przykładowy: z tak bliska nikt jeszcze żadnej bryły nie sfotografował. Ruch przyspieszono.',
         anchor: inside.hero.group, radius: 3.7 * meter, view: local(-0.1, 0.3, 1), up, look: { ...DEEP, blur: 0.3 },
@@ -139,5 +139,5 @@ export function solarSystem(): Body {
         ],
       },
     ];
-  return { root, levels, show: lesson(levels, { rush: (times) => { rush = times; }, star: star.group, cassini: m.cassini }) };
+  return { root, levels, show: lesson({ rush: (times) => { rush = times; }, at: { star: star.group, earth: planet('Ziemia'), neptune: planet('Neptun'), gap: m.cassini, block: inside.hero.group }, near: levels[1].radius }) };
 }

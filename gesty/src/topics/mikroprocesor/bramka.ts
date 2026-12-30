@@ -240,9 +240,9 @@ export function nand(): Gate {
     const out = (s: [number, number]) => (s[0] && s[1] ? 0 : 1), y0 = out(was), y1 = out(now), late = slow(Math.max(0, Math.min(1, (f - 0.4) / 1.1)));
     volt.A.value = level > 3.5 ? 0 : a; volt.B.value = level > 3.5 ? 0 : b; volt.Y.value = y0 + (y1 - y0) * late;
     for (const c of channels) c.on.value = c.open(volt[c.net].value);
-    says.a = `wejście A = ${now[0]}`; says.b = `wejście B = ${now[1]}`; says.y = `wyjście = ${late > 0.5 ? y1 : y0}`;
-    says.n = now[0] ? 'tranzystor A przewodzi' : 'tranzystor A nie przewodzi';
-    says.p = `górna para: ${2 - now[0] - now[1] === 2 ? 'przewodzą oba' : now[0] + now[1] === 1 ? 'przewodzi jeden' : 'żaden nie przewodzi'}`;
+    says.a = `sygnał A: ${now[0] ? 'jest' : 'nie ma'}`; says.b = `sygnał B: ${now[1] ? 'jest' : 'nie ma'}`; says.y = `odpowiedź: ${(late > 0.5 ? y1 : y0) ? 'świeci' : 'nie świeci'}`;
+    says.n = now[0] ? 'ten kran jest otwarty' : 'ten kran jest zamknięty';
+    says.p = `dwa górne krany: ${2 - now[0] - now[1] === 2 ? 'oba otwarte' : now[0] + now[1] === 1 ? 'jeden otwarty' : 'oba zamknięte'}`;
     if (level < 2.6) return;
     const moving = y0 !== y1 && f > 0.3 && f < 1.9;
     for (let i = 0; i < COUNT; i++) {
@@ -269,7 +269,7 @@ export function nand(): Gate {
     put: (inputs) => { fixed = inputs && { was: last, now: inputs, at: NaN }; },
     marks: {
       center: mark(group, V(28, 70, -78)), a: mark(group, V(-4, 143, -75)), b: mark(group, V(52, 143, -67)), y: mark(group, V(D[2], 205, -60)),
-      n: mark(group, V(0, 50, 0)), p: mark(group, V(3, 54, -120)), hi: mark(group, V(-50, 143, VDD)), lo: mark(group, V(-40, 143, VSS)),
+      n: mark(group, V(0, 50, 0)), n2: mark(group, V(CPP, 50, 0)), p: mark(group, V(3, 54, -120)), hi: mark(group, V(-50, 143, VDD)), lo: mark(group, V(-40, 143, VSS)),
     },
   };
 }

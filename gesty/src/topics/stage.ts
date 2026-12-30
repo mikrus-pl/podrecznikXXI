@@ -68,12 +68,14 @@ export class TopicStage extends Stage {
   /** Rzeczy na ekranie, na których zatrzymuje się palec albo które można złapać; zna je widok. */
   aim: (x: number, y: number) => Aim | null = () => null;
   grab: (x: number, y: number) => Grip | null = () => null;
-  /** Trwa pokaz: model słucha tylko jego, a „poziom wyżej” dłońmi go kończy. */
+  /** Trwa pokaz: model i kamera słuchają tylko jego. */
   busy = false;
-  onQuit: () => void = () => {};
+  /** Jak mocno widać obraz z kamery (0–1); w pokazie znika. */
+  mirror = 1;
   /** O jaką część szerokości ekranu odsunąć model w lewo, żeby zrobić miejsce na planszę. */
   aside = 0;
   private asideNow = 0;
+  private sway = 0;
   /** Jakość wybrana ręcznie nie zmienia się sama. */
   chosen = false;
 
@@ -151,7 +153,7 @@ export class TopicStage extends Stage {
   }
 
   override home() { if (this.item) this.enter(this.item, 1); }
-  override rise() { if (this.busy) this.onQuit(); else if (this.at && this.at.level > 1) this.enter(this.item, this.at.level - 1); else this.home(); }
+  override rise() { if (this.at && this.at.level > 1) this.enter(this.item, this.at.level - 1); else this.home(); }
   override canDive(): boolean { return !!this.at && this.at.level < this.item.levels.length; }
 
   /** Zbliżenie pokazu na jedno miejsce poziomu; poza pokazem oglądamy cały poziom. */
@@ -198,9 +200,12 @@ export class TopicStage extends Stage {
   protected override follow(dt: number) {
     const f = this.flight, v = this.view, g = this.goal;
     if (!f) {
-      // W pokazie kamera idzie za tym, o czym mowa, np. za planetą.
-      if (this.busy && this.at) v.target.copy(this.seen.anchor.getWorldPosition(g.target));
-      super.follow(dt);
+      if (!this.busy || !this.at) { super.follow(dt); return; }
+      // W pokazie kamera idzie za tym, o czym mowa, np. za planetą, i lekko kołysze się na boki, żeby było widać głębię.
+      v.target.copy(this.seen.anchor.getWorldPosition(g.target));
+      v.dist = g.dist;
+      this.sway += dt;
+      if (!this.calm) v.yaw = g.yaw + 0.1 * Math.sin(this.sway * 0.35);
       return;
     }
     f.t = Math.min(f.time, f.t + dt);
@@ -216,7 +221,7 @@ export class TopicStage extends Stage {
     v.pitch = f.from.pitch + (g.pitch - f.from.pitch) * u;
     v.roll = f.from.roll + (g.roll - f.from.roll) * u;
     this.item.level = Math.abs(this.item.levelTarget - f.from.level) > 1.01 ? this.passing(v.dist) : f.from.level + (this.item.levelTarget - f.from.level) * u;
-    if (f.t >= f.time) this.flight = null;
+    if (f.t >= f.time) { this.flight = null; this.sway = 0; }
   }
 
   /** Przelot przez kilka poziomów: każdy z nich pojawia się w tej odległości, w której normalnie się go ogląda. */
@@ -230,9 +235,6 @@ export class TopicStage extends Stage {
 
   /** Przybliża w granicach poziomu; do zmiany poziomu służą przyciski i strzałki. */
   zoom(factor: number) { if (!this.flight && !this.busy) this.distance = this.goal.dist * factor; }
-
-  /** Promień tego, na co patrzymy, w pikselach. */
-  get size() { const f = this.focus, l = this.item.levels[this.at!.level - 1]; return this.apparent(this.item) * (f ? f.radius / l.radius : 1); }
 
   /** Najbliższa i najdalsza kamera na tym poziomie dla modelu w zwykłym rozmiarze. */
   private reach(): [number, number] {
@@ -331,6 +333,7 @@ export class TopicStage extends Stage {
       this.shift();
     }
     super.step(now, dt);
+    if (this.backdrop.uMap.value) this.backdrop.uOn.value += (this.mirror - this.backdrop.uOn.value) * (1 - Math.exp(-4 * dt));
     if (this.item) this.light();
   }
 

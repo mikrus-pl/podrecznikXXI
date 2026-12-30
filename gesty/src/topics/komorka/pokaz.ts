@@ -1,52 +1,52 @@
-import type { Level, Show } from '../../playground/objects/shapes';
 import type * as THREE from 'three';
-import { arrow, board, circle, group, moving, path, pick, text } from '../plansza';
+import type { Show } from '../../playground/objects/shapes';
+import { arrow, battery, circle, group, moving, path, person, pic, rect, text } from '../plansza';
 
-/** Pokaz komórki: droga energii z jedzenia do ATP. */
-const chain = (x: number, y: number, n: number, cls = '') => `<rect x="${x}" y="${y - 26}" width="92" height="52" rx="12" class="cold-fill"/>${text(x + 46, y + 9, n === 3 ? 'ATP' : 'ADP', 26, 'dark')}`
-  + Array.from({ length: n }, (_, i) => path(`M${x + 92 + i * 38} ${y}h12`, 'link') + circle(x + 118 + i * 38, y, 14, `warm-ball ${i === 2 ? cls : ''}`)).join('');
+/** Pokaz „Skąd masz siłę”: w komórce pracuje elektrownia wodna, tylko zamiast wody płyną w niej kulki. */
 
-/** Bateryjka: ATP oddaje energię i zostaje ADP, a mitochondrium ładuje je z powrotem. */
-const battery = () => board(520, 290,
-  chain(26, 64, 3), text(142, 118, 'naładowana', 20, 'dim'), chain(280, 226, 2), text(374, 280, 'rozładowana', 20, 'dim'),
-  group('r2', arrow(262, 64, 372, 178, 'warm', 6), text(508, 82, 'energia dla mięśni', 20, 'one', 'end')),
-  group('r4', arrow(262, 226, 142, 134, 'cold', 6), text(116, 214, 'ładowanie', 20, 'zero'), text(116, 240, 'w mitochondrium', 20, 'zero')));
-
-/** Błona fałdu jak zapora: po jednej stronie tłok protonów, po drugiej mało. */
-const dam = (turbine: boolean) => {
-  const spots = [[50, 40], [96, 72], [150, 34], [200, 82], [252, 42], [306, 74], [352, 32], [404, 80], [452, 40], [76, 104], [226, 112], [330, 112], [486, 84]];
-  return board(520, 300,
-    ...spots.map(([x, y], i) => moving('drift', 3 + (i % 4) * 0.5, [x, y], circle(x, y, 10, 'plus'), -i * 0.6, 'ease-in-out infinite alternate')),
-    text(16, 20, 'wnętrze fałdu: tłok', 20, 'dim', 'start'), text(16, 286, 'na zewnątrz: luźno', 20, 'dim', 'start'),
-    '<rect x="0" y="140" width="520" height="40" class="lipid"/>', '<rect x="116" y="130" width="62" height="60" rx="12" class="cold-fill"/>', text(188, 214, 'pompa', 20, '', 'start'),
-    ...[0, 1, 2].map((i) => moving('up', 3.6, [147, 250], circle(147, 262, 10, 'plus'), -i * 1.2)),
-    turbine ? '<rect x="348" y="122" width="54" height="76" rx="10" class="warm-fill"/>' + [0, 1, 2].map((i) => moving('down', 3.6, [375, 60], circle(375, 62, 10, 'plus'), -i * 1.2)).join('')
-      + moving('turn', 3.6, [375, 232], path('M345 232h60M375 202v60', 'blade') + circle(375, 232, 8, 'knot')) + text(422, 240, 'turbina', 20, '', 'start') : '',
-    circle(290, 250, 10, 'plus'));
+/** Człowiek i komórka pod lupą. */
+const body = () => pic(person(120, 396, 340), path('M150 190L318 92M150 214L318 316', 'rule'), circle(134, 202, 13, 'mark-ring'), circle(410, 204, 128, 'cell'), circle(384, 190, 46, 'core'), ...[[470, 150, 20], [488, 236, -30], [420, 286, 60], [348, 268, 10]].map(([x, y, a]) => `<rect x="${x - 26}" y="${y - 13}" width="52" height="26" rx="13" class="plus" transform="rotate(${a} ${x} ${y})"/>`));
+/** Jedzenie i powietrze wchodzą, bateryjki wychodzą. */
+const plant = () => pic(circle(80, 118, 40, 'apple'), path('M80 78q4 -22 22 -28', 'stem-thin'), text(80, 200, 'jedzenie', 28, 'dim'), path('M36 286q24 -20 46 0t46 0M36 316q24 -20 46 0t46 0', 'air'), text(82, 368, 'powietrze', 28, 'dim'),
+  arrow(150, 130, 210, 168, '', 7), arrow(150, 296, 210, 258, '', 7), path('M224 320V150l44 34v-34l44 34v-34l44 34V96h36V320z', 'house'), rect(262, 236, 34, 34, 4, 'warm-fill'), rect(320, 236, 34, 34, 4, 'warm-fill'), arrow(402, 212, 448, 212, 'warm', 7), battery(500, 212, true, 66), text(500, 312, 'energia', 28, 'one'));
+/** Elektrownia wodna z boku: woda spiętrzona za tamą, turbina i odpływ. */
+const river = () => pic(rect(0, 86, 226, 270, 0, 'water'), path('M226 40h52l54 316h-106z', 'wall'), path('M226 296H372', 'pipe-water'), rect(338, 320, 222, 36, 0, 'water'), rect(0, 356, 560, 40, 0, 'ground'),
+  moving('turn', 3, [400, 296], circle(400, 296, 44, 'wheel') + [0, 60, 120].map((a) => `<path d="M356 296h88" class="blade" transform="rotate(${a} 400 296)"/>`).join('')),
+  ...[0, 1, 2, 3].map((i) => moving('across', 2.4, [40, 296], circle(200, 296, 7, 'drop'), -i * 0.6)), text(112, 60, 'dużo wody', 30, 'dim'), text(452, 236, 'turbina', 30, 'one'));
+/** Ściana z pompami: z jednej strony robi się tłok. */
+const wall = (turbine: boolean) => {
+  const spots = [[44, 58], [96, 100], [150, 48], [206, 104], [262, 60], [318, 106], [372, 52], [428, 104], [486, 60], [524, 112], [64, 136], [286, 138], [480, 146]];
+  return pic(...spots.map(([x, y], i) => moving('drift', 3 + (i % 4) * 0.5, [x, y], circle(x, y, 13, 'plus'), -i * 0.6, 'ease-in-out infinite alternate')),
+    text(280, 26, 'tu robi się ciasno', 28, 'one'), rect(0, 180, 560, 50, 0, 'lipid'), text(280, 404, 'a tu jest luźno', 28, 'dim'),
+    rect(112, 166, 76, 78, 14, 'cold-fill'), ...[0, 1, 2].map((i) => moving('up', 3.6, [150, 330], circle(150, 330, 13, 'plus'), -i * 1.2)), text(206, 290, 'pompa', 30, '', 'start'),
+    turbine ? rect(372, 156, 66, 98, 12, 'warm-fill') + [0, 1, 2].map((i) => moving('down', 3.6, [405, 92], circle(405, 92, 13, 'plus'), -i * 1.2)).join('') + moving('turn', 3, [405, 306], path('M365 306h80M405 266v80', 'blade') + circle(405, 306, 11, 'knot')) + text(462, 316, 'koło', 30, 'one', 'start') : '');
 };
-
-/** Osiem protonów = jeden obrót = trzy ATP. */
-const gear = () => {
-  const [cx, cy, r] = [120, 122, 82], at = (i: number, k: number) => [cx + k * Math.cos((i / 8) * Math.PI * 2 - Math.PI / 2), cy + k * Math.sin((i / 8) * Math.PI * 2 - Math.PI / 2)].map((v) => v.toFixed(1)).join(' ');
-  return board(520, 250,
-    moving('steps', 8, [cx, cy], circle(cx, cy, r, 'box') + Array.from({ length: 8 }, (_, i) => path(`M${at(i + 0.5, 30)}L${at(i + 0.5, r)}`, 'rule') + `<circle cx="${at(i, 60).split(' ')[0]}" cy="${at(i, 60).split(' ')[1]}" r="11" class="plus"/>`).join('') + circle(cx, cy, 24, 'cold-ball'), 0, 'infinite'),
-    text(cx, 238, '8 protonów', 20, 'dim'), text(236, 134, '=', 36, 'dim'), text(306, 118, '1', 40, 'one'), text(306, 146, 'obrót', 20, 'dim'), text(372, 134, '=', 36, 'dim'),
-    ...[0, 1, 2].map((i) => group(`r${i + 2}`, `<rect x="404" y="${28 + i * 64}" width="100" height="48" rx="10" class="warm-fill"/>${text(454, 61 + i * 64, 'ATP', 26, 'dark')}`)));
+/** Karuzela widziana z góry: kulka wsiada na dole, jedzie prawie dookoła i wysiada. */
+const carousel = () => {
+  const seat = (i: number, r: number) => { const a = (i / 8) * Math.PI * 2; return [280 + Math.cos(a) * r, 186 + Math.sin(a) * r] as const; };
+  return pic(moving('turn', 9.6, [280, 186], circle(280, 186, 140, 'deck') + Array.from({ length: 8 }, (_, i) => { const [x, y] = seat(i, 140), [p, q] = seat(i + 0.5, 104); return path(`M280 186L${x.toFixed(1)} ${y.toFixed(1)}`, 'plank') + circle(+p.toFixed(1), +q.toFixed(1), 15, 'plus'); }).join('') + circle(280, 186, 26, 'knot')),
+    ...[0, 1, 2].map((i) => `<g style="animation:topic-board-in 3.6s ${(-i * 1.2).toFixed(1)}s linear infinite">${circle(500, 400, 15, 'plus')}</g><g style="animation:topic-board-out 3.6s ${(-i * 1.2).toFixed(1)}s linear infinite">${circle(230, 330, 15, 'plus')}</g>`),
+    text(552, 306, 'wsiada', 30, 'one', 'end'), text(20, 350, 'wysiada', 30, 'dim', 'start'));
 };
+/** Jeden obrót = trzy naładowane bateryjki. */
+const charge = () => pic(moving('turn', 6, [130, 190], path('M130 96a94 94 0 1 1 -81 47', 'round') + path('M30 150l18 -32l20 32z', 'round-tip')), text(130, 184, '1', 64, 'one'), text(130, 222, 'obrót', 28, 'dim'), text(276, 204, '=', 52, 'dim'),
+  ...[0, 1, 2].map((i) => battery(350 + i * 82, 190, false, 58) + group(`r${i + 2}`, battery(350 + i * 82, 190, true, 58))), text(432, 304, '3 bateryjki', 32, 'one'));
+/** Bateryjka krąży: siła dla ciała, a potem ładowanie. */
+const loop = () => pic(battery(110, 130, true, 78), text(110, 238, 'pełna', 30, 'one'), arrow(190, 100, 372, 100, 'warm', 9), text(280, 48, 'biegniesz, myślisz, śpisz', 30), battery(450, 130, false, 78), text(450, 238, 'pusta', 30, 'dim'),
+  path('M450 262v66q0 24 -24 24H134q-24 0 -24 -24v-46', 'return'), path('M110 262l-17 30h34z', 'return-tip'), text(280, 396, 'z powrotem do ładowania', 30, 'zero'));
 
-export function lesson([one, two, three, four]: Level[], m: Record<string, THREE.Object3D>): Show {
+export function lesson(m: Record<string, THREE.Object3D>): Show {
   return {
     end: () => {},
     steps: [
-      { level: 1, board: battery(), say: 'Skąd mięśnie mają siłę?', more: 'Z ATP: małej cząsteczki, która działa jak bateryjka. Oddaje energię, a potem trzeba ją znowu naładować.' },
-      { level: 1, labels: pick(one, 'mitochondrium'), focus: { at: m.center, radius: 0.3 }, say: 'Ładują ją mitochondria.', more: 'Potrzebują do tego resztek cukrów i tłuszczów z jedzenia oraz tlenu. Właśnie po to oddychasz.' },
-      { level: 2, labels: pick(two, 'macierz'), say: 'W środku komórka spala jedzenie.', more: 'Dzieje się to powoli i bez ognia, a uwolniona energia nie ucieka: napędza maszyny ustawione w błonie.' },
-      { level: 2, labels: pick(two, 'fałd', 'ATP'), focus: { at: m.fold, radius: 0.07 }, say: 'Błona jest pofałdowana.', more: 'W fałdach mieści się dużo więcej maszyn, tak jak w złożonym ręczniku więcej materiału. Zobaczmy brzeg jednego fałdu.' },
-      { level: 3, labels: pick(three, 'pompa'), focus: { at: m.f_pump, radius: 0.004 }, board: dam(false), say: 'Pompy wpychają protony do fałdu.', more: 'Protonów robi się tam bardzo dużo i napierają na błonę, jak woda na zaporę. Przez samą błonę nie przejdą.' },
-      { level: 3, labels: pick(three, 'syntaza'), focus: { at: m.f_head, radius: 0.0042 }, board: dam(true), say: 'Wracają tylko przez turbinę.', more: 'Nazywa się syntaza ATP. Płynące protony ją obracają, tak jak woda obraca turbinę w elektrowni.' },
-      { level: 4, labels: pick(four, 'pierścień', 'wejście'), focus: { at: m.s_ring, radius: 0.00085 }, say: 'Każdy proton popycha pierścień.', more: 'Wsiada na wolne miejsce, jedzie prawie cały obrót i wysiada po drugiej stronie błony.' },
-      { level: 4, labels: pick(four, 'głowa', 'ADP'), focus: { at: m.s_head, radius: 0.00095 }, board: gear(), say: 'Obrót składa nowe ATP.', more: 'Trzon porusza częściami głowy. Do otwartej wpadają ADP i fosforan, zamknięta je łączy, a potem wypuszcza gotowe ATP.' },
-      { level: 1, board: battery(), say: 'I bateryjka jest znowu naładowana.', more: 'Jedna turbina robi ponad sto obrotów na sekundę. Przez dobę w ciele powstaje mniej więcej tyle ATP, ile to ciało waży.' },
+      { level: 1, picture: body(), say: 'Twoje ciało jest z takich drobin.', more: 'Masz ich biliony. Każda żyje: je, pracuje i sprząta po sobie. Zobaczmy, skąd bierze na to siłę.', term: 'komórka' },
+      { level: 1, focus: { at: m.center, radius: 0.3 }, tags: [{ text: 'elektrownia', at: m.center }], picture: plant(), say: 'Ma w środku własne elektrownie.', more: 'To te pomarańczowe kształty. Wyciągają energię z jedzenia. Potrzebują do tego powietrza, którym oddychasz.', term: 'mitochondria' },
+      { level: 2, picture: river(), say: 'Działają jak elektrownia na rzece.', more: 'Na rzece tama zatrzymuje wodę, a gdy woda spływa, kręci kołem. Tu jest tak samo, tylko zamiast wody są kulki.' },
+      { level: 3, focus: { at: m.f_pump, radius: 0.004 }, tags: [{ text: 'pompa', at: m.f_pump }], picture: wall(false), say: 'Najpierw pompy robią ścisk.', more: 'Przepychają kulki na drugą stronę ściany. Siłę do pompowania dają okruchy Twojego śniadania.', term: 'protony (te kulki)' },
+      { level: 3, focus: { at: m.f_head, radius: 0.0042 }, tags: [{ text: 'tędy kulki wracają', at: m.f_head }], picture: wall(true), say: 'Kulki chcą wrócić, a droga jest jedna.', more: 'W ścisku kulki się odpychają, więc pchają się tam, gdzie luźno. Przejść mogą tylko przez żółte maszynki z kołem.' },
+      { level: 4, focus: { at: m.s_ring, radius: 0.00085 }, tags: [{ text: 'koło', at: m.s_ring }], picture: carousel(), say: 'Każda kulka popycha koło.', more: 'To koło leży płasko, jak karuzela. Kulka wsiada, popycha je, jedzie prawie cały obrót i wysiada po drugiej stronie.' },
+      { level: 4, focus: { at: m.s_head, radius: 0.00095 }, tags: [{ text: 'tu ładują się bateryjki', at: m.s_head }], picture: charge(), say: 'Koło ładuje maleńkie bateryjki.', more: 'Kręci się, a góra maszynki ściska i puszcza. Po każdym obrocie wypadają trzy naładowane.', term: 'ATP' },
+      { level: 1, picture: loop(), say: 'I stąd masz siłę.', more: 'Bateryjki rozchodzą się po całej komórce. Zużyte wracają do ładowania, i tak setki razy dziennie.' },
     ],
   };
 }

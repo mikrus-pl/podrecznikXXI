@@ -128,13 +128,17 @@ for (const topic of TOPICS) test(`temat „${topic.title}”: pokaz da się obej
     while (w.at!.level > s.level) w.rise();
     s.set?.();
     for (let t = 0; t < 2; t += 1 / 20) w.step((now += 50), 1 / 20);
-    assert.ok(s.say.length <= 60 && s.more.length <= 170, `za długi krok: ${s.say} (${s.more.length})`);
-    for (const x of s.labels ?? []) assert.ok(l.labels.includes(x), `${s.say}: podpis „${x.text}” nie jest z tego poziomu`);
-    if (s.board) {
-      assert.ok(!/NaN|undefined/.test(s.board), `${s.say}: błąd w rysunku`);
-      const [, wide] = /viewBox="0 0 (\d+)/.exec(s.board)!, size = Math.min(...[...s.board.matchAll(/font-size="([\d.]+)"/g)].map((m) => Number(m[1])));
-      assert.ok(size / Number(wide) >= 17.9 / 640, `${s.say}: napis na planszy nie da się przeczytać na telefonie`);
+    assert.ok(s.say.length <= 46 && s.more.length <= 150, `za długi krok: ${s.say} (${s.say.length}, ${s.more.length})`);
+    // Pokaz jest dla kogoś, kto widzi to pierwszy raz: fachowe nazwy mogą stać tylko w `term`.
+    const hard = /tranzystor|dren|napięci|bramk|NAND|mitochondri|syntaz|ATP|proton|neutron|kwark|gluon|nukleotyd|aminokwas|wodorow|magm|oliwin|jądr|orbit|rezonans/i.exec(`${s.say} ${s.more} ${s.picture.replace(/<[^>]*>/g, ' ')} ${(s.tags ?? []).map((t) => t.text)}`);
+    assert.equal(hard, null, `${s.say}: trudne słowo „${hard?.[0]}”`);
+    assert.ok((s.tags?.length ?? 0) <= 2, `${s.say}: za dużo dopisków`);
+    for (const { text, at } of s.tags ?? []) {
+      assert.ok(text.length <= 26, `za długi dopisek: ${text}`);
+      assert.ok(at.getWorldPosition(p).distanceTo((s.focus?.at ?? l.anchor).getWorldPosition(q)) < (s.focus?.radius ?? l.radius) * 2.2, `dopisek „${text}” jest poza kadrem`);
     }
+    assert.ok(s.picture.startsWith('<svg viewBox="0 0 560 420">') && !/NaN|undefined/.test(s.picture), `${s.say}: błąd w obrazku`);
+    for (const [, size] of s.picture.matchAll(/font-size="([\d.]+)"/g)) assert.ok(Number(size) >= 26, `${s.say}: za mały napis na obrazku (${size})`);
     // Zbliżenie zostaje w obrębie swojego poziomu; inaczej mgła, światło i szczegóły byłyby z innego miejsca.
     if (s.focus) {
       s.focus.at.getWorldPosition(p);
@@ -147,29 +151,24 @@ for (const topic of TOPICS) test(`temat „${topic.title}”: pokaz da się obej
   end();
 });
 
-test('pokaz procesora: każdy krok ustawia model tak, jak mówi plansza', async () => {
+test('pokaz procesora: krany i lampki robią to, co mówi plansza', async () => {
   const topic = TOPICS.find((t) => t.id === 'mikroprocesor')!, body = (await topic.load())(), w = new TopicWorld(topic.title, body);
   const { steps, end } = body.show!;
   let now = 0;
   const run = (seconds: number) => { for (let t = 0; t < seconds; t += 1 / 20) w.step((now += 50), 1 / 20); };
-  const seen: string[] = [];
+  const go = (level: number) => { while (w.at!.level < level) w.dive(w.item); while (w.at!.level > level) w.rise(); };
+  const state = (level: number) => body.levels[level - 1].labels.slice(0, level === 3 ? 3 : 2).map((l) => l.text).join(', ');
   // Najpierw po kolei, potem od końca: po cofnięciu stan ma być ten sam.
-  for (const s of [...steps, ...[...steps].reverse()]) {
-    while (w.at!.level < s.level) w.dive(w.item);
-    while (w.at!.level > s.level) w.rise();
-    s.set?.();
-    run(5);
-    seen.push((s.labels ?? []).map((x) => x.text).join(', '));
-  }
+  const seen = [...steps, ...[...steps].reverse()].map((s) => { go(s.level); s.set?.(); run(5); return s.level > 2 && !/dwie cyfry/.test(s.say) ? state(s.level) : ''; });
   assert.deepEqual(seen.slice(0, steps.length), seen.slice(steps.length).reverse());
-  assert.deepEqual([...new Set(seen)].filter(Boolean).slice(0, 7), [
-    'źródło, dren, bramka: 0 V', 'bramka: 0 V, brak kanału: elektrony zawracają', 'bramka: 0,7 V, kanał: elektrony płyną',
-    'wejście A = 0, wejście B = 0, wyjście = 1', 'wejście A = 1, wejście B = 0, wyjście = 1', 'wejście A = 0, wejście B = 1, wyjście = 1', 'wejście A = 1, wejście B = 1, wyjście = 0',
+  assert.deepEqual([...new Set(seen)].filter(Boolean), [
+    'kurek: nie ma sygnału, droga zamknięta', 'kurek: jest sygnał, droga otwarta: prąd płynie',
+    'sygnał A: jest, sygnał B: nie ma, odpowiedź: świeci', 'sygnał A: jest, sygnał B: jest, odpowiedź: nie świeci',
   ]);
-  // Po pokazie bramka wraca do zwykłego rytmu.
-  while (w.at!.level < 3) w.dive(w.item);
+  // Po pokazie krany wracają do zwykłego rytmu.
+  go(3);
   end();
   const states = new Set<string>();
   for (let i = 0; i < 40; i++) { run(0.5); states.add(body.levels[2].labels[2].text); }
-  assert.equal(states.size, 2, 'wyjście znowu się zmienia');
+  assert.equal(states.size, 2, 'odpowiedź znowu się zmienia');
 });
