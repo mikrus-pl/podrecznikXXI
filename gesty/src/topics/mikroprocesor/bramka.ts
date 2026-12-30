@@ -43,6 +43,8 @@ export interface Gate {
   tick: (t: number, level: number) => void;
   /** Teksty podpisów zmieniające się w czasie. */
   says: { a: string; b: string; y: string; n: string; p: string };
+  /** Pokaz ustawia wejścia sam; `null` oddaje bramkę zwykłemu rytmowi. */
+  put: (inputs: [number, number] | null) => void;
 }
 
 export function nand(): Gate {
@@ -225,9 +227,15 @@ export function nand(): Gate {
   const STATE: [number, number][] = [[0, 0], [1, 0], [1, 1], [0, 1]], HOLD = 3.4;
   const says = { a: '', b: '', y: '', n: '', p: '' };
   const m4 = new THREE.Matrix4(), pt = V(0, 0, 0), size = V(1, 1, 1), none = new THREE.Quaternion();
+  let last = STATE[0], fixed: { was: [number, number]; now: [number, number]; at: number } | null = null;
   const tick = (t: number, level: number) => {
+    if (fixed && Number.isNaN(fixed.at)) fixed.at = t;
     if (level < 2.2) return;
-    const k = Math.floor(t / HOLD), f = t - k * HOLD, now = STATE[((k % 4) + 4) % 4], was = STATE[(((k - 1) % 4) + 4) % 4];
+    const k = Math.floor(t / HOLD);
+    let f = t - k * HOLD, now = STATE[((k % 4) + 4) % 4], was = STATE[(((k - 1) % 4) + 4) % 4];
+    // W pokazie zmiana czeka chwilę, aż wzrok wróci z planszy.
+    if (fixed) { f = Math.max(0, t - fixed.at - 0.6); now = fixed.now; was = fixed.was; }
+    last = now;
     const ease = slow(Math.min(1, f / 0.35)), a = was[0] + (now[0] - was[0]) * ease, b = was[1] + (now[1] - was[1]) * ease;
     const out = (s: [number, number]) => (s[0] && s[1] ? 0 : 1), y0 = out(was), y1 = out(now), late = slow(Math.max(0, Math.min(1, (f - 0.4) / 1.1)));
     volt.A.value = level > 3.5 ? 0 : a; volt.B.value = level > 3.5 ? 0 : b; volt.Y.value = y0 + (y1 - y0) * late;
@@ -258,6 +266,7 @@ export function nand(): Gate {
 
   return {
     group, tick, says,
+    put: (inputs) => { fixed = inputs && { was: last, now: inputs, at: NaN }; },
     marks: {
       center: mark(group, V(28, 70, -78)), a: mark(group, V(-4, 143, -75)), b: mark(group, V(52, 143, -67)), y: mark(group, V(D[2], 205, -60)),
       n: mark(group, V(0, 50, 0)), p: mark(group, V(3, 54, -120)), hi: mark(group, V(-50, 143, VDD)), lo: mark(group, V(-40, 143, VSS)),

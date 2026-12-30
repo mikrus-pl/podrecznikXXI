@@ -1,5 +1,6 @@
 import * as THREE from 'three';
-import type { Body, Look } from '../playground/objects/shapes';
+import type { Body, Level, Look, Step } from '../playground/objects/shapes';
+import type { Aim, Grip } from '../adapters/space';
 import { Stage } from '../playground/stage';
 import { FOV, Item } from '../playground/world';
 import { LensPass } from './lens';
@@ -64,6 +65,15 @@ export class TopicStage extends Stage {
   /** Wołane, gdy komputer nie nadąża i jakość sama schodzi o próg. */
   onQuality: (q: Quality) => void = () => {};
   quality: Quality = 'high';
+  /** Rzeczy na ekranie, na których zatrzymuje się palec albo które można złapać; zna je widok. */
+  aim: (x: number, y: number) => Aim | null = () => null;
+  grab: (x: number, y: number) => Grip | null = () => null;
+  /** Trwa pokaz: model słucha tylko jego, a „poziom wyżej” dłońmi go kończy. */
+  busy = false;
+  onQuit: () => void = () => {};
+  /** O jaką część szerokości ekranu odsunąć model w lewo, żeby zrobić miejsce na planszę. */
+  aside = 0;
+  private asideNow = 0;
   /** Jakość wybrana ręcznie nie zmienia się sama. */
   chosen = false;
 
@@ -119,24 +129,51 @@ export class TopicStage extends Stage {
     return this.item;
   }
 
-  protected override room(): number { return Math.max(1, ROOMY / Math.max(0.2, this.camera.aspect)) ** 0.85; }
+  protected override room(): number {
+    // Obok planszy pokazu zostaje mniej miejsca, więc kamera staje dalej.
+    return Math.max(1, ROOMY / Math.max(0.2, this.camera.aspect)) ** 0.85 * (this.aside > 0 ? 1.22 : 1);
+  }
 
   override setSize(w: number, h: number) {
     super.setSize(w, h);
+    this.shift();
     // Zmiana kształtu okna: ten sam poziom, tylko z innej odległości.
-    const l = this.at?.item.levels[this.at.level - 1];
-    if (l && !this.flight) this.goal.dist = this.view.dist = l.radius * this.item.scale * 3.8 * this.room();
+    if (!this.at || this.flight) return;
+    const l = this.seen;
+    this.goal.dist = this.view.dist = l.radius * this.item.scale * 3.8 * this.room();
+  }
+
+  /** Przesuwa obraz w lewo bez zmiany perspektywy. */
+  private shift() {
+    const c = this.camera;
+    c.filmOffset = this.asideNow * 2 * this.half * c.aspect * c.getFilmWidth();
+    c.updateProjectionMatrix();
   }
 
   override home() { if (this.item) this.enter(this.item, 1); }
-  override rise() { if (this.at && this.at.level > 1) this.enter(this.item, this.at.level - 1); else this.home(); }
+  override rise() { if (this.busy) this.onQuit(); else if (this.at && this.at.level > 1) this.enter(this.item, this.at.level - 1); else this.home(); }
   override canDive(): boolean { return !!this.at && this.at.level < this.item.levels.length; }
+
+  /** Zbliżenie pokazu na jedno miejsce poziomu; poza pokazem oglądamy cały poziom. */
+  private focus: Step['focus'];
+  /** Przelot na wskazany poziom, także przez kilka naraz, i ewentualnie na jego fragment; tylko dla pokazu. */
+  visit(level: number, focus?: Step['focus']) {
+    this.focus = focus;
+    this.enter(this.item, level);
+  }
+  /** To, na co teraz patrzymy: cały poziom albo jego fragment. */
+  get seen(): Pick<Level, 'anchor' | 'radius' | 'view' | 'up'> {
+    const l = this.item.levels[this.at!.level - 1], f = this.focus;
+    return f ? { anchor: f.at, radius: f.radius, view: f.view ?? l.view, up: f.up ?? l.up } : l;
+  }
 
   protected override enter(it: Item, level: number) {
     const v = this.view;
     const from = { dist: v.dist, target: v.target.clone(), yaw: v.yaw, pitch: v.pitch, roll: v.roll, level: it.level };
+    if (!this.busy) this.focus = undefined;
     super.enter(it, level);
-    const l = it.levels[level - 1], g = this.goal;
+    const l = this.seen, g = this.goal;
+    if (this.focus) this.face(it, l);
     if (l.view && l.up) {
       // Kamera przechyla się tak, żeby wskazany kierunek był na ekranie pionowo.
       const u = l.up.clone().applyQuaternion(it.quat), right = new THREE.Vector3(Math.cos(g.yaw), 0, -Math.sin(g.yaw));
@@ -145,7 +182,7 @@ export class TopicStage extends Stage {
       g.roll += Math.round((v.roll - g.roll) / (2 * Math.PI)) * 2 * Math.PI;
     }
     const zoom = Math.abs(Math.log(this.goal.dist / from.dist));
-    this.flight = { t: 0, time: Math.min(4.6, 1.1 + zoom * 0.36), from };
+    this.flight = { t: 0, time: Math.min(this.busy ? 6.5 : 4.6, 1.1 + zoom * 0.36), from };
     if (this.calm) this.arrive();
     this.onLevel(level);
   }
@@ -160,10 +197,15 @@ export class TopicStage extends Stage {
   /** Przelot idzie prosto do celu i w równym tempie zbliżenia, z miękkim startem i końcem. */
   protected override follow(dt: number) {
     const f = this.flight, v = this.view, g = this.goal;
-    if (!f) { super.follow(dt); return; }
+    if (!f) {
+      // W pokazie kamera idzie za tym, o czym mowa, np. za planetą.
+      if (this.busy && this.at) v.target.copy(this.seen.anchor.getWorldPosition(g.target));
+      super.follow(dt);
+      return;
+    }
     f.t = Math.min(f.time, f.t + dt);
     // Cel bywa w ruchu, gdy się do niego leci (np. proton w jądrze), więc lecimy tam, gdzie jest teraz.
-    this.item.levels[this.at!.level - 1].anchor.getWorldPosition(g.target);
+    this.seen.anchor.getWorldPosition(g.target);
     const x = f.t / f.time, u = x * x * x * (x * (x * 6 - 15) + 10);
     v.dist = Math.exp(Math.log(f.from.dist) + (Math.log(g.dist) - Math.log(f.from.dist)) * u);
     const span = f.from.dist - g.dist;
@@ -173,14 +215,24 @@ export class TopicStage extends Stage {
     v.yaw = f.from.yaw + (g.yaw - f.from.yaw) * u;
     v.pitch = f.from.pitch + (g.pitch - f.from.pitch) * u;
     v.roll = f.from.roll + (g.roll - f.from.roll) * u;
-    this.item.level = f.from.level + (this.item.levelTarget - f.from.level) * u;
+    this.item.level = Math.abs(this.item.levelTarget - f.from.level) > 1.01 ? this.passing(v.dist) : f.from.level + (this.item.levelTarget - f.from.level) * u;
     if (f.t >= f.time) this.flight = null;
+  }
+
+  /** Przelot przez kilka poziomów: każdy z nich pojawia się w tej odległości, w której normalnie się go ogląda. */
+  private passing(dist: number): number {
+    const at = this.item.levels.map((l) => Math.log(l.radius * this.item.scale * 3.8 * this.room())), x = Math.log(dist);
+    for (let i = 1; i < at.length; i++) if (x >= at[i]) return i + THREE.MathUtils.clamp((at[i - 1] - x) / (at[i - 1] - at[i]), 0, 1);
+    return at.length;
   }
 
   get flying() { return this.flight !== null; }
 
   /** Przybliża w granicach poziomu; do zmiany poziomu służą przyciski i strzałki. */
-  zoom(factor: number) { if (!this.flight) this.distance = this.goal.dist * factor; }
+  zoom(factor: number) { if (!this.flight && !this.busy) this.distance = this.goal.dist * factor; }
+
+  /** Promień tego, na co patrzymy, w pikselach. */
+  get size() { const f = this.focus, l = this.item.levels[this.at!.level - 1]; return this.apparent(this.item) * (f ? f.radius / l.radius : 1); }
 
   /** Najbliższa i najdalsza kamera na tym poziomie dla modelu w zwykłym rozmiarze. */
   private reach(): [number, number] {
@@ -218,7 +270,7 @@ export class TopicStage extends Stage {
   private keep() {
     const it = this.item;
     it.spin.set(0, 0, 0);
-    if (!this.at || this.flight) return;
+    if (!this.at || this.flight || this.busy) return;
     const [near, far] = this.reach();
     const at = this.spot(), size = THREE.MathUtils.clamp(it.scale, this.goal.dist / far, this.goal.dist / near);
     if (size !== it.scale) { it.pos.sub(at).multiplyScalar(size / it.scale).add(at); it.scale = size; }
@@ -274,6 +326,10 @@ export class TopicStage extends Stage {
 
   override step(now: number, dt: number) {
     if (this.item) this.keep();
+    if (Math.abs(this.aside - this.asideNow) > 1e-4) {
+      this.asideNow += (this.aside - this.asideNow) * (this.calm ? 1 : 1 - Math.exp(-4 * dt));
+      this.shift();
+    }
     super.step(now, dt);
     if (this.item) this.light();
   }
@@ -323,7 +379,7 @@ export class TopicStage extends Stage {
 
   /** Czy widok już stoi: przy zatrzymanym ruchu nie trzeba wtedy rysować kolejnych klatek. */
   get still(): boolean {
-    if (this.flight || this.flow > 0 || !this.item) return false;
+    if (this.flight || this.flow > 0 || !this.item || Math.abs(this.aside - this.asideNow) > 1e-4) return false;
     const v = this.view, g = this.goal, it = this.item, near = (a: number, b: number) => Math.abs(a - b) < 2e-4;
     return near(v.yaw, g.yaw) && near(v.pitch, g.pitch) && near(v.roll, g.roll) && near(Math.log(v.dist / g.dist), 0)
       && v.target.distanceTo(g.target) < v.dist * 2e-4 && it.spin.lengthSq() < 1e-5 && it.root.position.distanceTo(it.pos) < v.dist * 2e-4

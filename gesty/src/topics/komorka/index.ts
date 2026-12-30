@@ -1,8 +1,9 @@
 import * as THREE from 'three';
-import { between, type Body, fading, type Look, mark, rng, V } from '../../playground/objects/shapes';
+import { between, type Body, fading, type Level, type Look, mark, rng, V } from '../../playground/objects/shapes';
 import { matter } from '../matter';
 import { bend, copies, type Copy, noise, shuffle, sparse, weld } from '../mesh';
 import { mitochondrion } from './mitochondrium';
+import { lesson } from './pokaz';
 
 /**
  * Komórka zwierzęca w przekroju, 1 jednostka = 10 µm. Cztery poziomy w prawdziwej skali względem siebie:
@@ -354,45 +355,47 @@ export function cell(): Body {
   const m = mito.marks, turn = mito.group.quaternion;
   const on = (d: THREE.Vector3, rad: number) => mark(root, d.normalize().multiplyScalar(rad).add(NUCLEUS.at));
   const S = { ...LOOK };
-  return {
-    root,
-    levels: [
+  const levels: Level[] = [
       {
+        show: 'Pokaż, skąd komórka ma energię',
         name: 'Komórka zwierzęca', note: 'Fabryka o średnicy 20 mikrometrów. Energię dają jej pomarańczowe mitochondria.',
         model: 'Kolory są umowne. Błonę i rybosomy pogrubiono, żeby było je widać.',
         anchor: mark(root, V(0, 0.0, 0)), radius: 0.92, view: V(0.06, 0.3, 1).normalize(), look: S,
         labels: [
-          { text: 'mitochondrium', at: m.center, enter: true }, { text: 'jądro komórkowe', at: on(V(-0.45, 0.35, 0.35), 0.3) }, { text: 'siateczka śródplazmatyczna', at: on(V(-0.85, -0.45, 0.15), 0.47) },
-          { text: 'aparat Golgiego', at: mark(root, GOLGI.clone().addScaledVector(FACE, 0.05)) }, { text: 'lizosom', at: mark(root, bags.map((b) => b.at).reduce((a, b) => (b.distanceTo(V(0.55, -0.6, 0.2)) < a.distanceTo(V(0.55, -0.6, 0.2)) ? b : a))) }, { text: 'błona komórkowa', at: mark(root, edge[52]) },
-          { text: 'jąderko', at: mark(root, core.clone().addScaledVector(FACE, 0.09)) },
+          { text: 'mitochondrium', at: m.center, enter: true }, { text: 'jądro komórkowe', more: 'Przechowuje DNA, czyli przepisy na białka. Przez otwory w jego osłonie wychodzą kopie tych przepisów.', at: on(V(-0.45, 0.35, 0.35), 0.3) }, { text: 'siateczka śródplazmatyczna', more: 'Sieć błon, w której powstaje wiele białek i tłuszczów komórki.', at: on(V(-0.85, -0.45, 0.15), 0.47) },
+          { text: 'aparat Golgiego', more: 'Sortownia komórki: wykańcza białka, pakuje je w pęcherzyki i wysyła tam, gdzie są potrzebne.', at: mark(root, GOLGI.clone().addScaledVector(FACE, 0.05)) }, { text: 'lizosom', more: 'Pęcherzyk z enzymami. Trawi zużyte części komórki i to, co komórka wchłonęła.', at: mark(root, bags.map((b) => b.at).reduce((a, b) => (b.distanceTo(V(0.55, -0.6, 0.2)) < a.distanceTo(V(0.55, -0.6, 0.2)) ? b : a))) }, { text: 'błona komórkowa', more: 'Cienka granica komórki. Decyduje, co wchodzi do środka, a co wychodzi.', at: mark(root, edge[52]) },
+          { text: 'jąderko', more: 'Miejsce w jądrze, w którym powstają części rybosomów, czyli maszyn budujących białka.', at: mark(root, core.clone().addScaledVector(FACE, 0.09)) },
         ],
       },
       {
+        pace: 0.6, show: 'Pokaż, co dzieje się w środku',
         name: 'Mitochondrium', note: 'Długie na 3 mikrometry. Wewnętrzna błona układa się w fałdy, a na ich brzegach błyszczą rzędy syntaz ATP.',
         model: 'Cząsteczki ATP (żółte) powiększono ok. 10 razy.',
         anchor: m.center, radius: 0.122, view: V(-0.62, -0.3, 1).normalize().applyQuaternion(turn), up: V(0.42, 1, 0).applyQuaternion(turn), look: { ...S, top: '#2a1a26', bottom: '#0a0609', blur: 0.8, exposure: 1.2, from: [0.75, 0.45, 0.9], shadow: 0.75, ambient: 0.95 },
         labels: [
-          { text: 'fałd wewnętrznej błony', at: m.fold, enter: true }, { text: 'błona zewnętrzna', at: m.outer }, { text: 'DNA mitochondrium', at: m.dna },
-          { text: 'macierz', at: m.matrix }, { text: 'ATP płynie do komórki', at: m.atp },
+          { text: 'fałd wewnętrznej błony', at: m.fold, enter: true }, { text: 'błona zewnętrzna', more: 'Otacza całe mitochondrium. Małe cząsteczki przechodzą przez nią łatwo; błona wewnętrzna jest dużo szczelniejsza.', at: m.outer }, { text: 'DNA mitochondrium', more: 'Mitochondrium ma własne, małe DNA. To ślad po bakterii, od której prawdopodobnie pochodzi.', at: m.dna },
+          { text: 'macierz', more: 'Wnętrze mitochondrium. Tu komórka rozkłada resztki cukrów i tłuszczów, a uwolniona energia napędza pompy w błonie.', at: m.matrix }, { text: 'ATP płynie do komórki', more: 'ATP przenosi energię, trochę jak naładowana bateryjka. Zużywają je mięśnie, nerwy i wszystkie inne części ciała.', at: m.atp },
         ],
       },
       {
+        pace: 0.7, show: 'Pokaż pompę i turbinę',
         name: 'Brzeg fałdu', note: 'Pompy wtłaczają protony do wnętrza fałdu. Uciec mogą tylko przez syntazy ATP, więc je obracają.',
         model: 'Protony są narysowane dużo większe niż w rzeczywistości, a ruch jest zwolniony.',
         anchor: m.f_center, radius: 0.0068, view: mito.views.fold.applyQuaternion(turn), up: mito.views.foldUp.applyQuaternion(turn), look: { ...S, top: '#2c1a14', bottom: '#0b0605', blur: 1, fog: [1.2, 3], exposure: 1.1, shadow: 0.7 },
         labels: [
-          { text: 'syntaza ATP', at: m.f_head, enter: true }, { text: 'pompa protonowa', at: m.f_pump }, { text: 'protony w środku fałdu', at: m.f_lumen }, { text: 'błona: dwie warstwy lipidów', at: m.f_membrane },
+          { text: 'syntaza ATP', at: m.f_head, enter: true }, { text: 'pompa protonowa', more: 'Używa energii z pożywienia, żeby przepchnąć protony przez błonę do wnętrza fałdu.', at: m.f_pump }, { text: 'protony w środku fałdu', more: 'Jest ich tu więcej niż po drugiej stronie błony, więc napierają na nią jak woda na zaporę.', at: m.f_lumen }, { text: 'błona: dwie warstwy lipidów', more: 'Protony prawie nie potrafią przez nią przejść. Zostaje im droga przez syntazę ATP.', at: m.f_membrane },
         ],
       },
       {
+        pace: 0.6, show: 'Pokaż, jak działa turbina',
         name: 'Syntaza ATP', note: 'Turbina wysoka na ok. 20 nanometrów. Osiem protonów to jeden obrót, a jeden obrót to trzy cząsteczki ATP.',
         model: 'Obrót zwolniono ok. tysiąc razy, protony powiększono. Kształt białek jest uproszczony, a przód głowy przezroczysty.',
         anchor: m.s_center, radius: 0.00133, view: mito.views.synthase.applyQuaternion(turn), up: mito.views.synthaseUp.applyQuaternion(turn), look: { ...S, top: '#17263a', bottom: '#05080e', blur: 0.7, fog: [1.3, 2.4], exposure: 1.05 },
         labels: [
-          { text: 'pierścień: obracają go protony', at: m.s_subunit }, { text: 'trzon obraca się razem z nim', at: m.s_rotor }, { text: 'głowa: tu powstaje ATP', at: m.s_head },
-          { text: 'podpora trzyma głowę w miejscu', at: m.s_stalk }, { text: 'wejście dla protonów', at: m.s_way }, { text: 'ADP i fosforan → ATP', at: m.s_atp },
+          { text: 'pierścień: obracają go protony', more: 'Każdy proton przesuwa pierścień o jedną część. Osiem protonów to pełny obrót.', at: m.s_subunit }, { text: 'trzon obraca się razem z nim', more: 'To oś turbiny. Przenosi obrót z błony do głowy.', at: m.s_rotor }, { text: 'głowa: tu powstaje ATP', more: 'Obracający się trzon po kolei zmienia kształt jej części. Wtedy ADP i fosforan łączą się w ATP.', at: m.s_head },
+          { text: 'podpora trzyma głowę w miejscu', more: 'Bez niej głowa kręciłaby się razem z trzonem i ATP by nie powstawało.', at: m.s_stalk }, { text: 'wejście dla protonów', more: 'Proton wchodzi tędy na pierścień, jedzie z nim prawie cały obrót i wychodzi po drugiej stronie błony.', at: m.s_way }, { text: 'ADP i fosforan → ATP', more: 'ADP jest jak rozładowana bateryjka. Dołączenie fosforanu ją ładuje i powstaje ATP.', at: m.s_atp },
         ],
       },
-    ],
-  };
+    ];
+  return { root, levels, show: lesson(levels, m) };
 }

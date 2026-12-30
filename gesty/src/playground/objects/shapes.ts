@@ -129,6 +129,33 @@ export interface Look {
   hollow?: number; blur?: number; shadow?: number;
 }
 
+export interface Label {
+  text: string;
+  at: THREE.Object3D;
+  /** Ta rzecz to wejście na następny poziom. */
+  enter?: boolean;
+  /** Krótkie wyjaśnienie na tabliczkę: jedno albo dwa zdania. */
+  more?: string;
+}
+
+/** Krok pokazu. W trakcie pokazu użytkownik tylko patrzy, a model robi to, o czym mówi krok. */
+export interface Step {
+  level: number;
+  /** Jedno zdanie dużym drukiem i dwa, trzy zdania wyjaśnienia. */
+  say: string;
+  more: string;
+  /** Ustawia model w stanie, o którym mowa. Zawsze ten sam stan, także po cofnięciu. */
+  set?: () => void;
+  /** Plansza: gotowy rysunek SVG jako tekst (ruch w `view.css`), więc model dalej działa bez przeglądarki. */
+  board?: string;
+  /** Podpisy, które zostają przy modelu. */
+  labels?: Label[];
+  /** Zbliżenie na to, o czym mowa; bez tego kamera stoi jak na poziomie. */
+  focus?: { at: THREE.Object3D; radius: number; view?: THREE.Vector3; up?: THREE.Vector3 };
+}
+
+export interface Show { steps: Step[]; /** Oddaje modelowi zwykły ruch. */ end: () => void }
+
 export interface Level {
   name: string;
   /** Jedno zdanie o tym, co widać, z rzeczywistym rozmiarem. */
@@ -140,8 +167,11 @@ export interface Level {
   view?: THREE.Vector3;
   /** Co ma być na ekranie u góry, w osiach obiektu; liczy się razem z `view`, tylko na stronie jednego tematu. */
   up?: THREE.Vector3;
-  /** `enter`: ta rzecz to wejście na następny poziom. */
-  labels: { text: string; at: THREE.Object3D; enter?: boolean }[];
+  labels: Label[];
+  /** Tempo ruchu na stronie tematu (domyślnie 1): tam, gdzie dużo się dzieje, wolniej, żeby dało się patrzeć i czytać. */
+  pace?: number;
+  /** Napis na przycisku pokazu; pokaz odtwarza kroki tego poziomu, a na poziomie 1 wszystkie. */
+  show?: string;
   /** Jedno krótkie zdanie o tym, co w obrazie jest umowne. */
   model?: string;
   look?: Look;
@@ -149,7 +179,7 @@ export interface Level {
   enter?: (camera: THREE.Vector3) => void;
 }
 
-export interface Body { root: THREE.Object3D; levels: Level[] }
+export interface Body { root: THREE.Object3D; levels: Level[]; show?: Show }
 export interface Kind { name: string; note: string; build: () => Body }
 
 /** Półprzezroczysta sfera jak bańka: środek prawie niewidoczny, brzeg wyraźny. */

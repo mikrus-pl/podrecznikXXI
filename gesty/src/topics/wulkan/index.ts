@@ -1,11 +1,12 @@
 import * as THREE from 'three';
-import { between, type Body, fading, type Look, mark, V } from '../../playground/objects/shapes';
+import { between, type Body, fading, type Level, type Look, mark, V } from '../../playground/objects/shapes';
 import { chamberRoom, TARGET } from './komora';
 import { BEAT, conduit, plume, sparks, SUN } from './erupcja';
 import { olivine, passage } from './oliwin';
 import { land, PARASITE } from './teren';
 import { veil } from '../matter';
 import { f, FLOOR, HALF, noiseTexture, profile, TEXNOISE, way } from './wspolne';
+import { lesson } from './pokaz';
 
 /**
  * Wulkan zasilany magmą bazaltową, budową zbliżony do Etny. 1 jednostka = 5 km.
@@ -96,40 +97,44 @@ export function volcano(): Body {
   const SUNSET: [number, number, number] = [SUN.x, SUN.y, SUN.z];
   const UP = V(0, 1, 0);
   const S: Look = { key: '#ffb884', power: 3.6, from: SUNSET, fixed: 1, sky: '#8fa9e0', ground: '#4a2c22', ambient: 0.7, env: 0.5, glow: 0.3 };
-  return {
-    root,
-    levels: [
+  const levels: Level[] = [
       {
+        show: 'Pokaż, dlaczego wybucha',
         name: 'Wulkan w przekroju', note: 'Góra zbudowana z zastygłej lawy i popiołu. Gaz w magmie tworzy pęcherze, a one wypychają ją kominem w górę.',
         model: 'Komin i szczeliny poszerzono, zbocza są trochę za strome, a ruch jest przyspieszony.',
         anchor: mark(root, V(-0.03, 0.02, 0)), radius: 0.75, view: V(-0.60, 0.29, 1), up: UP,
         look: { ...S, top: '#46536f', bottom: '#10131f', blur: 0, exposure: 1.05, shadow: 0.9, hollow: 0.9 },
         labels: [
-          { text: 'komora magmowa', at: mark(root, TARGET), enter: true }, { text: 'komin', at: mark(root, V(0, -0.16, 0.015)) },
-          { text: 'warstwy lawy i popiołu', at: mark(root, face(1, 0.24, profile(0.24) - 0.09)) }, { text: 'stożek pasożytniczy', at: mark(root, top(HALF + 0.02, PARASITE.r - 0.05)) },
-          { text: 'potok lawy', at: mark(root, flow) }, { text: 'krater', at: mark(root, V(-0.02, FLOOR + 0.03, 0.02)) },
+          { text: 'komora magmowa', at: mark(root, TARGET), enter: true }, { text: 'komin', more: 'Droga magmy na powierzchnię. Im wyżej, tym mniejszy nacisk, więc pęcherze gazu rosną i pchają magmę coraz szybciej.', at: mark(root, V(0, -0.16, 0.015)) },
+          { text: 'warstwy lawy i popiołu', more: 'Odkładały się przy kolejnych erupcjach, raz lawa, raz popiół. Tak urosła cała góra.', at: mark(root, face(1, 0.24, profile(0.24) - 0.09)) }, { text: 'stożek pasożytniczy', more: 'Mniejszy wulkan na zboczu. Powstaje, gdy magma znajdzie boczną szczelinę.', at: mark(root, top(HALF + 0.02, PARASITE.r - 0.05)) },
+          { text: 'potok lawy', more: 'Lawa to magma, która wypłynęła na powierzchnię. Z wierzchu stygnie i ciemnieje, a pod skorupą płynie dalej.', at: mark(root, flow) }, { text: 'krater', more: 'Zagłębienie u wylotu komina. Tędy wydobywają się lawa, popiół i gazy.', at: mark(root, V(-0.02, FLOOR + 0.03, 0.02)) },
         ],
       },
       {
+        show: 'Pokaż, co pcha magmę w górę',
         name: 'Komora magmowa', note: 'Magma ma tu ok. 1100–1200 stopni Celsjusza. W płynnym stopie rosną kryształy, a cięższe od niego opadają na dno.',
         model: 'W prawdziwej magmie nic nie widać: tu narysowano ją jako przejrzystą, a kryształy bardzo powiększono.',
         anchor: mark(root, V(0.01, -0.6, 0)), radius: R2, view: V(-0.16, 0.16, 1), up: UP,
         look: { ...S, top: '#2a1712', bottom: '#0c0605', key: '#ffdcc0', power: 1.7, from: [-0.5, 0.75, 0.8], fixed: 0, sky: '#c9b0a4', ground: '#7a2c10', ambient: 0.7, blur: 0.35, exposure: 1.05, shadow: 0.6, glow: 0.25 },
         labels: [
-          { text: 'kryształ oliwinu', at: mark(root, TARGET), enter: true }, { text: 'gęsta masa kryształów', at: mark(root, room.marks.mush) }, { text: 'osad z ciężkich kryształów', at: mark(root, room.marks.floor) },
-          { text: 'płynny stop', at: mark(root, room.marks.melt) }, { text: 'pęcherzyki gazu', at: mark(root, room.marks.gas) }, { text: 'dopływ świeżej magmy', at: mark(root, room.marks.feed) },
+          { text: 'kryształ oliwinu', at: mark(root, TARGET), enter: true }, { text: 'gęsta masa kryształów', more: 'Kryształy leżą tu tak ciasno, że magma prawie nie płynie. Przypomina mokry piasek.', at: mark(root, room.marks.mush) }, { text: 'osad z ciężkich kryształów', more: 'Oliwin jest gęstszy od płynnego stopu, więc opada na dno. Z takich osadów powstają całe warstwy skał.', at: mark(root, room.marks.floor) },
+          { text: 'płynny stop', more: 'Roztopiona skała, w której rosną kryształy. Im więcej ich powstaje, tym bardziej zmienia się skład reszty.', at: mark(root, room.marks.melt) }, { text: 'pęcherzyki gazu', more: 'Gaz był rozpuszczony w magmie jak w zamkniętej butelce napoju. Gdy nacisk maleje, pojawiają się bąble.', at: mark(root, room.marks.gas) }, { text: 'dopływ świeżej magmy', more: 'Gorętsza magma z głębi podgrzewa i miesza tę w komorze. Taki dopływ może rozpocząć erupcję.', at: mark(root, room.marks.feed) },
         ],
       },
       {
+        pace: 0.6, show: 'Pokaż, co wiemy z kryształu',
         name: 'Kryształ oliwinu w magmie', note: 'Ma ok. 2 milimetry i rośnie warstwa po warstwie. Zamyka w sobie krople magmy, dzięki którym wiemy, co jest pod wulkanem.',
         model: 'Wzrost przyspieszono dziesiątki tysięcy razy. W prawdziwej magmie kryształ też by się żarzył; tu widać jego własną barwę.',
         anchor: small, radius: R3, view: V(0.1, 0.12, 1), up: UP,
         look: { top: '#7d2a0b', bottom: '#5a1807', key: '#fff1e0', power: 2.2, from: [-0.55, 0.72, 0.5], fixed: 0, sky: '#ffd2b0', ground: '#ff7a30', ambient: 0.55, env: 0.8, blur: 0.5, glow: 0.22, hollow: 0.5, shadow: 0, exposure: 1.05, fog: [1.1, 2.3] },
         labels: [
-          { text: 'zamknięta kropla magmy', at: gem.marks.inclusion }, { text: 'spinel chromowy', at: gem.marks.spinel }, { text: 'nowa warstwa kryształu', at: gem.marks.rim },
-          { text: 'listewka plagioklazu', at: gem.marks.lath }, { text: 'pęcherzyk gazu', at: gem.marks.bubble },
+          { text: 'zamknięta kropla magmy', more: 'Rosnący kryształ zamknął w sobie trochę magmy. Badacze odczytują z niej, ile gazu było w głębi.', at: gem.marks.inclusion }, { text: 'spinel chromowy', more: 'Drobny, ciemny minerał z chromem. Powstał wcześniej, a oliwin obrósł go dookoła.', at: gem.marks.spinel }, { text: 'nowa warstwa kryształu', more: 'Atomy z magmy dołączają do powierzchni. Skład kolejnych warstw się różni, więc można je czytać jak słoje drzewa.', at: gem.marks.rim },
+          { text: 'listewka plagioklazu', more: 'Inny minerał, który rośnie w tej samej magmie. Plagioklazy to najczęstsze minerały skorupy Ziemi.', at: gem.marks.lath }, { text: 'pęcherzyk gazu', more: 'W środku jest głównie para wodna i dwutlenek węgla. Taki gaz napędza wybuchy wulkanów.', at: gem.marks.bubble },
         ],
       },
-    ],
-  };
+    ];
+  return { root, levels, show: lesson(levels, {
+    vent: mark(root, V(0, 0.02, 0)), crater: mark(root, V(-0.02, FLOOR + 0.06, 0.02)), layers: mark(root, face(1, 0.24, profile(0.24) - 0.09)),
+    gas: mark(root, room.marks.gas), drop: gem.marks.inclusion, rim: gem.marks.rim,
+  }) };
 }

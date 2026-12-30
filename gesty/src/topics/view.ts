@@ -1,9 +1,19 @@
 import './view.css';
-import type { Level } from '../playground/objects/shapes';
+import type { Aim } from '../adapters/space';
+import type { Label, Level, Step } from '../playground/objects/shapes';
+import { Card, el, over, press } from './card';
 import type { Topic } from './index';
+import { length, Player } from './player';
+import { Pull } from './pull';
 import { type Quality, QUALITIES, TopicStage } from './stage';
 
-interface Tag { el: HTMLElement; line: SVGPolylineElement; dot: SVGCircleElement; level: Level['labels'][number]; w: number; h: number; text: string }
+interface Tag {
+  el: HTMLElement; line: SVGPolylineElement; dot: SVGCircleElement; level: Label; w: number; h: number; text: string;
+  /** Kolumna, w której podpis stoi, i jego miejsce; null = jeszcze nieustawiony. */
+  side: number; x: number | null; y: number;
+  /** Opisane miejsce modelu na ekranie. */
+  px: number; py: number;
+}
 
 export type Control = 'hands' | 'pointer';
 
@@ -33,11 +43,12 @@ function savedQuality(): Quality | null {
 
 /** Najważniejsze gesty: tyle wystarczy, żeby obejrzeć cały temat. */
 const HELP = [
-  ['Dziubek z palców', 'obraca model'], ['Szczypnięcie', 'przesuwa model'], ['Wskazanie palcem', 'przytrzymaj: poziom głębiej'],
+  ['Wskazanie palcem', 'przytrzymaj: wyjaśnienie albo poziom głębiej'], ['Dziubek z palców', 'obraca model'], ['Szczypnięcie', 'przesuwa model'],
   ['Dwie dłonie „stop”', 'złóż je: poziom wyżej'],
 ];
 
-const el = <K extends keyof HTMLElementTagNameMap>(tag: K, className = '', text = '') => Object.assign(document.createElement(tag), { className, textContent: text });
+/** Szerokość planszy pokazu; reszta ekranu zostaje dla modelu. */
+const PANEL = 0.42;
 
 /**
  * Widok jednego tematu: scena, podpisy, opis poziomu i sterowanie myszką, dotykiem i klawiaturą.
@@ -60,19 +71,34 @@ export class TopicView {
   private hand = el('button', 'topic-hand', 'Steruj dłońmi');
   private full = el('button', '', 'Cały ekran');
   private quality = el('select');
+  private play = el('button', 'topic-play');
+  private card = new Card(() => this.closeCard());
+  private player = new Player((step) => this.perform(step), () => this.endShow());
+  private pulls: Pull[];
   private ask = el('dialog', 'topic-ask');
   private choice = el('dialog', 'topic-ask topic-choice');
   private help = el('ul', 'topic-help');
   private video = el('video');
   private hands: { stop: () => void } | null = null;
   private status = el('p', 'topic-status', 'Buduję model…');
+  private stop = new AbortController();
   private tags: Tag[] = [];
+  /** Podpis, którego tabliczka jest otwarta; na który ktoś wskazuje; nad którym stoi kursor. */
+  private opened: Tag | null = null;
+  private aimed: Tag | null = null;
+  private hover: Tag | null = null;
+  /** Ile sekund temu był palec wskazujący cokolwiek i osobno: planszę albo tabliczkę. */
+  private since = { point: 9, sheet: 9 };
+  /** Poziom sprzed pokazu. */
+  private origin = 1;
+  private paused = false;
+  /** Krok pokazu, przed którym stoi kamera. */
+  private staged: Step | null = null;
   private time = 0;
   private last = 0;
   private raf = 0;
   private shown = true;
   private dead = false;
-  private stop = new AbortController();
   private pointers = new Map<number, { x: number; y: number }>();
   /** Wołane w każdej klatce przed rysowaniem; tu wpina się rozpoznawanie dłoni. */
   before: ((now: number, dt: number) => void) | null = null;
@@ -108,15 +134,23 @@ export class TopicView {
     this.question();
     this.choices();
     const view = el('div', 'topic-view');
-    view.append(this.canvas, this.svg, this.labels, this.help, this.status);
-    this.root.append(view, place, tools, this.ask, this.choice, this.video);
+    this.play.type = 'button';
+    this.play.hidden = true;
+    this.card.el.id = 'topic-card';
+    view.append(this.canvas, this.svg, this.labels, this.card.el, this.help, this.status);
+    this.root.append(view, this.play, place, tools, this.player.el, this.ask, this.choice, this.video);
+    const far = () => Math.max(70, this.stage.width * 0.08);
+    this.pulls = [new Pull(this.card.el, far, () => this.closeCard(), this.stop.signal), new Pull(this.player.el, far, () => this.endShow(), this.stop.signal)];
     host.append(this.root);
     this.root.dataset.busy = '';
 
     this.stage = new TopicStage(this.canvas);
     this.stage.calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (this.stage.calm) this.pause(true);
+    if (this.stage.calm) { this.pause(true); this.stage.flow = 0; }
     this.stage.onLevel = () => this.describe();
+    this.stage.aim = (x, y) => this.aim(x, y);
+    this.stage.grab = (x, y) => this.grab(x, y);
+    this.stage.onQuit = () => this.endShow();
     this.stage.onQuality = (q) => { found = q; this.quality.value = q; };
     this.listen();
   }
@@ -162,11 +196,11 @@ export class TopicView {
   get level() { return this.stage.at?.level ?? 1; }
   get levels(): Level[] { return this.stage.item?.levels ?? []; }
 
-  deeper() { if (this.ready) this.stage.dive(this.stage.item); }
-  higher() { if (this.ready && this.level > 1) this.stage.rise(); }
+  deeper() { if (this.ready && !this.player.open) this.stage.dive(this.stage.item); }
+  higher() { if (this.ready && !this.player.open && this.level > 1) this.stage.rise(); }
 
-  pause(on = this.stage.flow > 0) {
-    this.stage.flow = on ? 0 : 1;
+  pause(on = !this.paused) {
+    this.paused = on;
     this.hold.textContent = on ? 'Włącz ruch' : 'Zatrzymaj ruch';
     this.hold.setAttribute('aria-pressed', String(on));
   }
@@ -184,20 +218,34 @@ export class TopicView {
     this.down.disabled = !next;
     this.down.textContent = next ? 'Głębiej' : 'To już najgłębiej';
     this.down.title = next?.name ?? '';
+    this.closeCard();
+    this.hover = this.aimed = null;
+    this.play.hidden = !l.show || this.player.open;
+    // Obok nazwy pokazu jest czas, żeby było wiadomo, na co się ktoś decyduje.
+    this.play.replaceChildren(l.show ?? '', el('small', '', length(this.steps())));
     this.svg.replaceChildren();
     this.labels.replaceChildren();
     this.legend.replaceChildren();
     this.tags = l.labels.map((label, i) => {
-      const e = label.enter ? el('button', 'topic-label topic-enter') : el('span', 'topic-label');
+      const e = label.enter ? el('button', 'topic-label topic-enter') : label.more ? el('button', 'topic-label topic-tell') : el('span', 'topic-label');
       e.append(el('b', '', String(i + 1)), el('span', '', label.text));
-      if (label.enter) { (e as HTMLButtonElement).type = 'button'; e.addEventListener('click', () => this.deeper()); }
       const line = document.createElementNS('http://www.w3.org/2000/svg', 'polyline');
       const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
       dot.setAttribute('r', '3.5');
+      dot.setAttribute('cx', '-99');
+      // Do pierwszego ustawienia podpis nie ma swojego miejsca, więc go nie widać.
+      e.style.visibility = 'hidden';
       this.svg.append(line, dot);
       this.labels.append(e);
       this.legend.append(el('li', '', label.text));
-      return { el: e, line, dot, level: label, w: 0, h: 0, text: label.text };
+      const tag: Tag = { el: e, line, dot, level: label, w: 0, h: 0, text: label.text, side: 0, x: null, y: 0, px: -99, py: -99 };
+      if (e instanceof HTMLButtonElement) {
+        e.type = 'button';
+        e.addEventListener('click', (c) => { this.choose(tag); if (!c.detail && this.card.open) this.card.close.focus(); });
+        e.addEventListener('pointerenter', (c) => { if (c.pointerType === 'mouse') this.hover = tag; });
+        e.addEventListener('pointerleave', () => { if (this.hover === tag) this.hover = null; });
+      }
+      return tag;
     });
     this.measure();
     this.options.onLevel?.(this.level, this.levels.length);
@@ -207,17 +255,21 @@ export class TopicView {
   private floors = { left: 0, right: 0 };
   /** Zajęty lewy górny róg: jak nisko i jak daleko w prawo sięga. */
   private corner = { bottom: 0, right: 0 };
+  /** Dół przycisku pokazu w prawym górnym rogu. */
+  private ceiling = 14;
   private measure() {
     for (const t of this.tags) { t.w = t.el.offsetWidth; t.h = t.el.offsetHeight; }
     const { top, left } = this.root.getBoundingClientRect(), taken = this.options.corner?.getBoundingClientRect();
     this.corner = taken ? { bottom: taken.bottom - top + 12, right: taken.right - left + 12 } : { bottom: 0, right: 0 };
     this.root.style.setProperty('--topic-corner', `${this.corner.bottom}px`);
-    this.floors = { left: this.count.getBoundingClientRect().top - top - 12, right: this.up.getBoundingClientRect().top - top - 12 };
+    const bottom = this.stage.height - 14;
+    this.floors = this.player.open ? { left: bottom, right: bottom } : { left: this.count.getBoundingClientRect().top - top - 12, right: this.up.getBoundingClientRect().top - top - 12 };
+    this.ceiling = this.play.hidden ? 14 : this.play.getBoundingClientRect().bottom - top + 12;
   }
 
   /** Podpisy stoją w kolumnach po bokach, jak w atlasie; na wąskim ekranie na modelu są same numery, a opisy pod nim. */
-  private arrange() {
-    const s = this.stage, l = this.levels[this.level - 1];
+  private arrange(dt: number) {
+    const s = this.stage;
     const seen = s.flying ? 0 : 1;
     this.labels.style.opacity = this.svg.style.opacity = String(seen);
     this.labels.inert = !seen;
@@ -229,44 +281,203 @@ export class TopicView {
       changed = true;
     }
     if (changed) this.measure();
-    const narrow = s.width < 720, center = s.toScreen(l.anchor);
-    const spots = this.tags.map((t) => ({ t, ...s.toScreen(t.level.at) }));
+    const narrow = s.width < 720, center = s.toScreen(s.seen.anchor), show = this.player.open;
+    // W pokazie przy modelu zostają tylko podpisy, o których mowa, a po prawej jest plansza.
+    const wide = show && !narrow ? s.width * (1 - PANEL) - 14 : s.width;
+    for (const t of this.tags) {
+      const { x, y } = s.toScreen(t.level.at);
+      t.px = x;
+      t.py = y;
+      const off = this.opened ? t !== this.opened : show && !this.player.now.labels?.includes(t.level);
+      t.el.toggleAttribute('data-off', off || (!!this.opened && !narrow));
+      t.line.toggleAttribute('data-off', off);
+      t.dot.toggleAttribute('data-off', off);
+      t.el.toggleAttribute('data-aim', t === this.aimed || t === this.hover);
+      t.dot.toggleAttribute('data-aim', t === this.aimed || t === this.hover || t === this.opened);
+    }
+    const spots = this.tags.filter((t) => !show || this.player.now.labels?.includes(t.level));
     // Kolumny stoją za modelem i za najdalszym opisanym miejscem.
-    const r = Math.min(s.width * 0.43, Math.max(s.apparent(s.item), ...spots.map((p) => Math.abs(p.x - center.x) + 30)));
+    const r = Math.min(wide * 0.43, Math.max(s.size, ...spots.map((t) => Math.abs(t.px - center.x) + 30)));
     const lim = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
+    const put = (t: Tag, x: number, y: number) => { t.x = x; t.y = y; t.el.style.visibility = ''; t.el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`; };
     if (narrow) {
-      const put: { x: number; y: number }[] = [];
-      for (const p of spots.sort((a, b) => a.y - b.y)) {
-        let x = lim(p.x, 18, s.width - 18), y = lim(p.y, x < this.corner.right + 18 ? this.corner.bottom + 18 : 18, s.height - 18);
-        for (const q of put) if (Math.abs(q.x - x) < 28 && Math.abs(q.y - y) < 28) y = q.y + 29;
-        put.push({ x, y });
-        x -= p.t.w / 2; y -= p.t.h / 2;
-        p.t.el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
-        p.t.line.setAttribute('points', '');
-        p.t.dot.setAttribute('cx', '-99');
+      // Na wąskim ekranie na modelu są numery. W pokazie nie ma listy z opisami, więc zamiast numeru stoi krótki podpis nad kropką.
+      const taken: Tag[] = [];
+      for (const t of spots.sort((a, b) => a.py - b.py)) {
+        const x = lim(t.px, t.w / 2 + 5, s.width - t.w / 2 - 5), least = (x - t.w / 2 < this.corner.right ? this.corner.bottom : 0) + t.h / 2 + 5;
+        let y = lim(show ? t.py - t.h / 2 - 9 : t.py, least, s.height - t.h / 2 - 5);
+        for (const q of taken) {
+          const qy = q.y + q.h / 2;
+          if (Math.abs(q.x! + q.w / 2 - x) < (q.w + t.w) / 2 + 3 && Math.abs(qy - y) < (q.h + t.h) / 2 + 3) y = qy + (q.h + t.h) / 2 + 3;
+        }
+        taken.push(t);
+        put(t, x - t.w / 2, y - t.h / 2);
+        t.line.setAttribute('points', '');
+        t.dot.setAttribute('cx', show ? t.px.toFixed(1) : '-99');
+        t.dot.setAttribute('cy', t.py.toFixed(1));
       }
       return;
     }
+    // Podpis zmienia stronę dopiero, gdy jego miejsce wyraźnie ją zmieni; inaczej przy środku skakałby tam i z powrotem.
+    for (const t of spots) if (!t.side || (t.px - center.x) * t.side < -Math.min(90, s.width * 0.07)) t.side = t.px < center.x ? -1 : 1;
+    const glide = 1 - Math.exp(-dt * 7);
     for (const side of [-1, 1]) {
-      const column = spots.filter((p) => (p.x < center.x ? -1 : 1) === side).sort((a, b) => a.y - b.y);
-      const gap = 10, all = column.reduce((h, p) => h + p.t.h + gap, 0);
+      const column = spots.filter((t) => t.side === side).sort((a, b) => a.py - b.py);
+      const gap = 10, all = column.reduce((h, t) => h + t.h + gap, 0);
       let last = -Infinity;
-      const top = side < 0 ? Math.max(14, this.corner.bottom) : 14, bottom = Math.max(top + 60, side < 0 ? this.floors.left : this.floors.right);
-      column.forEach((p, i) => {
-        const rest = column.slice(i).reduce((h, q) => h + q.t.h + gap, 0) - gap;
-        let y = Math.max(last, p.y - p.t.h / 2, top);
+      const top = side < 0 ? Math.max(14, this.corner.bottom) : this.ceiling, bottom = Math.max(top + 60, side < 0 ? this.floors.left : this.floors.right);
+      const place = (w: number) => (side > 0 ? lim(center.x + r + 40, 12, wide - w - 14) : lim(center.x - r - 40 - w, 14, wide - w - 12));
+      column.forEach((t, i) => {
+        const rest = column.slice(i).reduce((h, q) => h + q.h + gap, 0) - gap;
+        let y = Math.max(last, t.py - t.h / 2, top);
         // Dolne podpisy muszą się jeszcze zmieścić.
         y = Math.min(y, Math.max(top, bottom - rest));
         if (all < s.height && y < last) y = last;
-        last = y + p.t.h + gap;
-        const x = side > 0 ? lim(center.x + r + 40, 12, s.width - p.t.w - 14) : lim(center.x - r - 40 - p.t.w, 14, s.width - p.t.w - 12);
-        p.t.el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
-        const ex = side > 0 ? x - 4 : x + p.t.w + 4, ey = y + p.t.h / 2;
-        p.t.line.setAttribute('points', `${p.x.toFixed(1)},${p.y.toFixed(1)} ${(ex - side * 16).toFixed(1)},${ey.toFixed(1)} ${ex.toFixed(1)},${ey.toFixed(1)}`);
-        p.t.dot.setAttribute('cx', p.x.toFixed(1));
-        p.t.dot.setAttribute('cy', p.y.toFixed(1));
+        last = y + t.h + gap;
+        const x = place(t.w);
+        // Podpis podjeżdża na nowe miejsce, zamiast skakać: da się go czytać także wtedy, gdy model się rusza.
+        const was = t.x ?? x;
+        if (t.x !== null && Math.hypot(x - was, y - t.y) > 0.4) this.stale = true;
+        put(t, was + (x - was) * (t.x === null ? 1 : glide), t.x === null ? y : t.y + (y - t.y) * glide);
+        let ex = side > 0 ? t.x! - 4 : t.x! + t.w + 4, ey = t.y + t.h / 2;
+        if (t === this.opened) {
+          const c = this.card.el, w = c.offsetWidth, h = c.offsetHeight, cx = place(w), cy = lim(t.py - h / 2, top, Math.max(top, bottom - h));
+          c.style.transform = `translate(${cx.toFixed(1)}px, ${cy.toFixed(1)}px)`;
+          ex = side > 0 ? cx - 4 : cx + w + 4;
+          ey = cy + h / 2;
+        }
+        t.line.setAttribute('points', `${t.px.toFixed(1)},${t.py.toFixed(1)} ${(ex - side * 16).toFixed(1)},${ey.toFixed(1)} ${ex.toFixed(1)},${ey.toFixed(1)}`);
+        t.dot.setAttribute('cx', t.px.toFixed(1));
+        t.dot.setAttribute('cy', t.py.toFixed(1));
       });
     }
+  }
+
+  // --- tabliczki i wskazywanie ---
+
+  /** Wybrany podpis: wejście głębiej albo tabliczka z wyjaśnieniem. */
+  private choose(t: Tag) {
+    if (this.player.open || this.stage.flying) return;
+    if (t.level.enter) { this.deeper(); return; }
+    if (!t.level.more) return;
+    if (this.opened === t) { this.closeCard(); return; }
+    this.closeCard();
+    this.opened = t;
+    this.root.dataset.card = '';
+    this.card.el.style.transform = '';
+    this.card.show(t.text, t.level.more, !!this.hands);
+    this.stale = true;
+  }
+
+  private closeCard() {
+    if (!this.opened) return;
+    const { el: label } = this.opened, back = this.card.el.contains(document.activeElement);
+    this.opened = this.hover = null;
+    this.card.hide();
+    delete this.root.dataset.card;
+    if (back) { label.removeAttribute('data-off'); label.focus({ preventScroll: true }); }
+    this.stale = true;
+  }
+
+  /** Najbliższy podpis albo opisane miejsce, nie dalej niż `reach` pikseli. Ten wskazywany dotąd ma pierwszeństwo, żeby palec nie skakał. */
+  private nearest(x: number, y: number, reach: number, labels = true): Tag | null {
+    let best: Tag | null = null, least = reach;
+    for (const t of this.tags) {
+      if (!t.level.enter && !t.level.more) continue;
+      const box = labels && t.x !== null ? Math.hypot(Math.max(t.x - x, 0, x - t.x - t.w), Math.max(t.y - y, 0, y - t.y - t.h)) : Infinity;
+      const d = Math.min(box, Math.hypot(t.px - x, t.py - y)) * (t === this.aimed ? 0.65 : 1);
+      if (d < least) { least = d; best = t; }
+    }
+    return best;
+  }
+
+  /** Na czym zatrzymał się palec przed kamerą. Sam palec już uspokaja model, a po chwili działa to, na co wskazuje. */
+  private aim(x: number, y: number): Aim | null {
+    this.since.point = 0;
+    this.aimed = null;
+    if (!this.ready) return null;
+    const root = this.canvas.getBoundingClientRect();
+    if (this.player.open) {
+      const aim = this.player.aim(root, x, y);
+      if (aim) this.since.sheet = 0;
+      return aim;
+    }
+    if (this.stage.flying) return null;
+    if (this.card.open) {
+      if (over(this.card.close, root, x, y, 14)) { this.since.sheet = 0; return press(this.card.close, 'Zamknij'); }
+      if (over(this.card.el, root, x, y)) { this.since.sheet = 0; return { key: 'tabliczka', text: 'CZEKAM' }; }
+    }
+    for (const b of [this.play, this.up, this.down]) if (!b.hidden && !b.disabled && over(b, root, x, y, 12)) return { ...press(b), leap: true };
+    // Na najgłębszym poziomie palec nie ma dokąd wejść, więc łapie najbliższe wyjaśnienie z większej odległości.
+    const t = this.nearest(x, y, this.stage.height * (this.level === this.levels.length ? 0.14 : 0.06));
+    if (!t) return null;
+    this.aimed = t;
+    if (t.level.enter) return { key: 'wejście', text: 'ZBLIŻ', run: () => this.deeper(), leap: true };
+    return { key: `podpis ${this.tags.indexOf(t)}`, text: 'WYJAŚNIJ', run: () => { if (this.opened !== t) this.choose(t); } };
+  }
+
+  private grab(x: number, y: number) {
+    const root = this.canvas.getBoundingClientRect();
+    for (const p of this.pulls) if (!p.el.hidden && over(p.el, root, x, y, 24)) return p.grip();
+    return null;
+  }
+
+  // --- pokaz ---
+
+  /** Kroki pokazu dla tego poziomu: na pierwszym wszystkie, głębiej tylko o nim. */
+  private steps(): Step[] {
+    return this.stage.item?.body.show?.steps.filter((s) => this.level === 1 || s.level === this.level) ?? [];
+  }
+
+  startShow() {
+    const steps = this.steps();
+    if (!this.ready || !steps.length || this.player.open) return;
+    this.closeCard();
+    this.origin = this.level;
+    this.pointers.clear();
+    this.stage.busy = true;
+    this.root.dataset.show = '';
+    this.player.start(steps);
+  }
+
+  /** Krok pokazu: model ustawia się w opisanym stanie, a kamera staje przed właściwym poziomem. */
+  private perform(step: Step) {
+    if (this.stage.width >= 720) this.stage.aside = PANEL / 2;
+    step.set?.();
+    // Kamera rusza tylko wtedy, gdy krok mówi o czymś innym niż poprzedni.
+    if (this.level !== step.level || !this.staged || this.staged.focus !== step.focus) this.stage.visit(step.level, step.focus);
+    this.staged = step;
+    this.measure();
+    this.stale = true;
+  }
+
+  private endShow() {
+    if (!this.player.open) return;
+    const back = this.player.el.contains(document.activeElement);
+    this.player.stop();
+    this.stage.item.body.show!.end();
+    this.stage.busy = false;
+    this.staged = null;
+    this.stage.aside = 0;
+    delete this.root.dataset.show;
+    this.stage.visit(this.origin);
+    if (back) this.play.focus({ preventScroll: true });
+  }
+
+  /** To, co płynie także przy nieruchomym obrazie: czas tabliczki i pokazu oraz tempo modelu. */
+  private pass(dt: number) {
+    this.since.point += dt;
+    this.since.sheet += dt;
+    if (this.since.point > 0.3) this.aimed = null;
+    const [card, panel] = this.pulls;
+    this.card.tick(dt, card.held || this.since.sheet < 0.3);
+    this.player.tick(dt, this.stage.flying || panel.held || this.since.sheet < 0.3);
+    // Model staje, gdy ktoś na coś wskazuje albo czyta, i rusza dalej z tego samego miejsca.
+    const reading = !!this.opened || !!this.hover || this.since.point < 0.3;
+    const pace = this.player.open ? this.levels[this.level - 1]?.pace ?? 1 : this.paused || (reading && !this.stage.flying) ? 0 : this.levels[this.level - 1]?.pace ?? 1;
+    const s = this.stage;
+    s.flow += (pace - s.flow) * (1 - Math.exp(-dt * 9));
+    if (Math.abs(s.flow - pace) < 0.01) s.flow = pace;
   }
 
   // --- dłonie: tylko na wyraźne życzenie ---
@@ -336,6 +547,7 @@ export class TopicView {
     this.hands = null;
     this.hand.textContent = 'Steruj dłońmi';
     this.help.hidden = true;
+    this.since.point = this.since.sheet = 9;
     delete this.root.dataset.hands;
   }
 
@@ -346,6 +558,7 @@ export class TopicView {
     this.down.addEventListener('click', () => this.deeper(), { signal });
     this.up.addEventListener('click', () => this.higher(), { signal });
     this.hold.addEventListener('click', () => this.pause(), { signal });
+    this.play.addEventListener('click', () => this.startShow(), { signal });
     this.hand.addEventListener('click', () => { if (this.hands) { this.stopHands(); this.options.onControl?.('pointer'); } else this.ask.showModal(); }, { signal });
     this.quality.addEventListener('change', () => {
       const q = this.quality.value as Quality;
@@ -366,7 +579,11 @@ export class TopicView {
       if (!this.options.globalKeys && !over && !this.root.contains(at) && document.fullscreenElement !== this.host) return;
       // Spacja na przycisku ma go nacisnąć, a nie zatrzymać ruch.
       if (e.key === ' ' && at?.closest?.('button, a')) return;
-      const run: Record<string, () => void> = {
+      if (e.key === 'Escape' && this.opened) { this.closeCard(); return; }
+      const p = this.player;
+      const run: Record<string, () => void> = p.open ? {
+        ArrowRight: () => p.move(1), ArrowLeft: () => p.move(-1), ' ': () => p.hold(), Escape: () => this.endShow(),
+      } : {
         ArrowDown: () => this.deeper(), ArrowUp: () => this.higher(), ' ': () => this.pause(),
         ArrowLeft: () => this.stage.orbit(-0.18, 0, 0), ArrowRight: () => this.stage.orbit(0.18, 0, 0),
         '+': () => this.stage.zoom(0.85), '=': () => this.stage.zoom(0.85), '-': () => this.stage.zoom(1.18),
@@ -374,20 +591,31 @@ export class TopicView {
       const go = run[e.key];
       if (!go || !this.ready) return;
       e.preventDefault();
-      if (!e.repeat || !/Down|Up| /.test(e.key)) go();
+      if (!e.repeat || (!p.open && !/Down|Up| /.test(e.key))) go();
     }, { signal });
+    let press: { x: number; y: number; at: number } | null = null;
     const release = (e: PointerEvent) => { this.pointers.delete(e.pointerId); if (!this.pointers.size) delete c.dataset.held; };
     const spot = (e: PointerEvent) => { const b = c.getBoundingClientRect(); return { x: e.clientX - b.left, y: e.clientY - b.top }; };
     c.addEventListener('pointerdown', (e) => {
       // Po kliknięciu modelu strzałki sterują nim także wtedy, gdy kursor z niego zjedzie.
       this.root.focus({ preventScroll: true });
+      if (this.player.open) return;
+      press = this.pointers.size ? null : { ...spot(e), at: e.timeStamp };
       this.pointers.set(e.pointerId, spot(e));
       c.setPointerCapture(e.pointerId);
       c.dataset.held = '';
     }, { signal });
     c.addEventListener('pointermove', (e) => {
       const p = spot(e), was = this.pointers.get(e.pointerId);
-      if (!was) return;
+      if (!was) {
+        // Kursor przy opisanym miejscu: model staje, a kliknięcie otwiera wyjaśnienie.
+        if (e.pointerType === 'mouse' && this.ready && !this.player.open) {
+          this.hover = this.stage.flying ? null : this.nearest(p.x, p.y, 22, false);
+          c.style.cursor = this.hover ? 'pointer' : '';
+        }
+        return;
+      }
+      if (press && Math.hypot(p.x - press.x, p.y - press.y) > 7) { press = null; this.hover = null; }
       // Puszczenie przycisku poza oknem potrafi nie dotrzeć; bez tego model jechałby za samym kursorem.
       if (e.pointerType === 'mouse' && !e.buttons) { release(e); return; }
       if (!this.ready || this.stage.flying) { this.pointers.set(e.pointerId, p); return; }
@@ -401,6 +629,15 @@ export class TopicView {
       this.stage.orbit((p.x - was.x) * k, (p.y - was.y) * k, 0);
       this.pointers.set(e.pointerId, p);
     }, { signal });
+    c.addEventListener('pointerup', (e) => {
+      if (press && e.timeStamp - press.at < 500 && !this.stage.flying) {
+        const t = this.nearest(press.x, press.y, e.pointerType === 'mouse' ? 22 : 34, false);
+        // Kliknięcie obok zamyka otwartą tabliczkę.
+        if (t) this.choose(t); else this.closeCard();
+      }
+      press = null;
+    }, { signal });
+    c.addEventListener('pointerleave', () => { this.hover = null; }, { signal });
     for (const type of ['pointerup', 'pointercancel', 'lostpointercapture'] as const) c.addEventListener(type, release, { signal });
     c.addEventListener('webglcontextlost', () => { this.status.textContent = 'Karta graficzna przerwała rysowanie. Odśwież stronę.'; }, { signal });
     c.addEventListener('wheel', (e) => {
@@ -427,10 +664,11 @@ export class TopicView {
   /** Jedna klatka; testy wołają ją wprost, z własnym czasem. */
   frame(dt: number, now = performance.now()) {
     if (this.resized) this.resize();
+    this.pass(dt);
     this.time += dt * this.stage.flow;
     this.before?.(now, dt);
     this.stage.render(this.time * 1000, dt);
-    this.arrange();
+    this.arrange(dt);
   }
 
   /** Przesuwa czas o tyle sekund bez rysowania; do testów. */
@@ -447,7 +685,7 @@ export class TopicView {
     this.last = now;
     if (!this.shown || !this.running) return;
     // Zatrzymany ruch i nieruchomy widok: obraz na ekranie jest aktualny, więc nie ma czego liczyć.
-    if (this.stage.still && !this.before && !this.stale && !this.resized) return;
+    if (this.stage.still && !this.before && !this.stale && !this.resized) { this.pass(ms / 1000); return; }
     this.stale = false;
     this.stage.keepUp(ms);
     this.frame(Math.min(0.05, Math.max(0.001, ms / 1000)), now);

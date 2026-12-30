@@ -9,6 +9,7 @@ const direct: { title: string; rows: [string, string][] }[] = [
     rows: [
       ["przeciągnij", "obrót modelu"],
       ["kółko", "przybliżanie i oddalanie"],
+      ["podpis z „i”", "wyjaśnienie"],
       ["podpis ze strzałką", "poziom głębiej"],
     ],
   },
@@ -20,6 +21,7 @@ const direct: { title: string; rows: [string, string][] }[] = [
       ["← →", "obrót modelu"],
       ["+ −", "przybliżanie i oddalanie"],
       ["spacja", "zatrzymanie ruchu"],
+      ["Esc", "zamknięcie wyjaśnienia lub pokazu"],
     ],
   },
   {
@@ -27,7 +29,8 @@ const direct: { title: string; rows: [string, string][] }[] = [
     rows: [
       ["jeden palec", "obrót modelu"],
       ["dwa palce", "przybliżanie i oddalanie"],
-      ["numer w ramce", "poziom głębiej"],
+      ["numer", "wyjaśnienie"],
+      ["numer w żółtej ramce", "poziom głębiej"],
     ],
   },
 ];

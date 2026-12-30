@@ -410,3 +410,46 @@ test('samouczek zalicza zadania po skutku gestu', () => {
   assert.ok(m.update(r.fb), 'powrót');
   assert.equal(MISSIONS.length, 6);
 });
+
+test('palec najpierw trafia w podpis, a po przytrzymaniu działa raz', () => {
+  const r = new Rig();
+  let opened = 0, deep = 0;
+  const at = r.on(r.item('ATOM WĘGLA'));
+  Object.assign(r.world, { aim: (x: number) => (x < 100 ? { key: 'podpis', text: 'WYJAŚNIJ', run: () => { opened++; } } : x < 200 ? { key: 'głębiej', text: 'ZBLIŻ', run: () => { deep++; }, leap: true } : null) });
+  r.run(20, () => [[1, 'point', 50, 300]]);
+  assert.equal(r.fb.hands.get(1)!.label, 'WYJAŚNIJ');
+  assert.ok(r.fb.hands.get(1)!.progress > 0.2 && opened === 0);
+  r.run(200, () => [[1, 'point', 50, 300]]);
+  assert.equal(opened, 1);
+  // Po zmianie poziomu ten sam palec niczego już nie uruchamia, dopóki nie zniknie.
+  r.run(80, () => [[1, 'point', 150, 300]]);
+  assert.equal(deep, 1);
+  r.run(200, () => [[1, 'point', at.x, at.y]]);
+  assert.equal(r.world.at, null);
+  r.wait(5);
+  r.run(80, () => [[1, 'point', at.x, at.y]]);
+  assert.equal((r.world.at as World['at'])?.item.name, 'ATOM WĘGLA');
+});
+
+for (const pose of ['pinch', 'bunch'] as const) test(`tabliczka idzie za palcami (${pose}), a obiekt pod nią stoi`, () => {
+  const r = new Rig(), it = r.item('ATOM WĘGLA'), p = r.on(it), was = it.pos.clone(), turned = it.quat.clone(), way: number[] = [];
+  let dropped = 0;
+  Object.assign(r.world, { grab: () => ({ move: (x: number) => way.push(x), drop: () => { dropped++; } }) });
+  r.run(5, () => [[1, 'loose' as Pose, p.x, p.y]]);
+  r.run(40, (k) => [[1, pose, p.x + 200 * k, p.y]]);
+  assert.equal(dropped, 0);
+  near(way.at(-1)! - way[0], 195, 6, 'droga tabliczki');
+  r.run(3, () => [[1, 'palm', p.x + 200, p.y]]);
+  assert.equal(dropped, 1);
+  near(it.pos.distanceTo(was), 0, 1e-6);
+  near(it.quat.angleTo(turned), 0, 1e-6);
+});
+
+test('w czasie pokazu dłonie nie ruszają obiektu', () => {
+  const r = new Rig(), it = r.item('ATOM WĘGLA'), p = r.on(it), was = it.pos.clone();
+  Object.assign(r.world, { busy: true });
+  r.run(40, (k) => [[1, 'pinch', p.x + 200 * k, p.y]]);
+  r.run(90, () => [[1, 'point', p.x, p.y]]);
+  near(it.pos.distanceTo(was), 0, 1e-6);
+  assert.equal(r.world.at, null);
+});

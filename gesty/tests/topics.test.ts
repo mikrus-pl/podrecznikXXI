@@ -37,7 +37,8 @@ for (const topic of TOPICS) test(`temat „${topic.title}”: poziomy, podpisy i
     assert.ok(p.toArray().every(Number.isFinite), l.name);
     if (i) assert.ok(p.distanceTo(was) < before * 1.6, `${l.name}: leży poza poprzednim poziomem`);
     assert.ok(l.labels.length >= 2 && l.labels.length <= 8, `${l.name}: ${l.labels.length} podpisów`);
-    for (const { text, at } of l.labels) {
+    for (const { text, at, enter, more } of l.labels) {
+      assert.ok(enter || (more && more.length > 25 && more.length <= 150), `${l.name}: podpis „${text}” potrzebuje krótkiego wyjaśnienia (${more?.length ?? 0} znaków)`);
       assert.ok(text.length > 1 && text.length <= 44, `za długi podpis: ${text}`);
       assert.ok(at.getWorldPosition(new THREE.Vector3()).distanceTo(p) < l.radius * 2.2, `${l.name}: podpis „${text}” jest poza kadrem`);
     }
@@ -113,4 +114,62 @@ for (const topic of TOPICS) test(`temat „${topic.title}”: gesty nie gubią m
     s.item.scale = 1;
     s.zoom(1);
   }
+});
+
+for (const topic of TOPICS) test(`temat „${topic.title}”: pokaz da się obejrzeć od początku do końca`, async () => {
+  const body = (await topic.load())(), w = new TopicWorld(topic.title, body), { steps, end } = body.show!;
+  let now = 0;
+  const p = new THREE.Vector3(), q = new THREE.Vector3();
+  assert.equal(steps[0].level, 1, 'pokaz zaczyna się od całości');
+  assert.ok(steps.length >= 6 && steps.length <= 18, `${steps.length} kroków`);
+  for (const s of steps) {
+    const l = body.levels[s.level - 1];
+    while (w.at!.level < s.level) w.dive(w.item);
+    while (w.at!.level > s.level) w.rise();
+    s.set?.();
+    for (let t = 0; t < 2; t += 1 / 20) w.step((now += 50), 1 / 20);
+    assert.ok(s.say.length <= 60 && s.more.length <= 170, `za długi krok: ${s.say} (${s.more.length})`);
+    for (const x of s.labels ?? []) assert.ok(l.labels.includes(x), `${s.say}: podpis „${x.text}” nie jest z tego poziomu`);
+    if (s.board) {
+      assert.ok(!/NaN|undefined/.test(s.board), `${s.say}: błąd w rysunku`);
+      const [, wide] = /viewBox="0 0 (\d+)/.exec(s.board)!, size = Math.min(...[...s.board.matchAll(/font-size="([\d.]+)"/g)].map((m) => Number(m[1])));
+      assert.ok(size / Number(wide) >= 17.9 / 640, `${s.say}: napis na planszy nie da się przeczytać na telefonie`);
+    }
+    // Zbliżenie zostaje w obrębie swojego poziomu; inaczej mgła, światło i szczegóły byłyby z innego miejsca.
+    if (s.focus) {
+      s.focus.at.getWorldPosition(p);
+      l.anchor.getWorldPosition(q);
+      assert.ok(p.toArray().every(Number.isFinite) && p.distanceTo(q) < l.radius * 1.5, `${s.say}: zbliżenie poza poziomem`);
+      assert.ok(s.focus.radius <= l.radius && s.focus.radius > l.radius * 0.2, `${s.say}: zbliżenie ${(s.focus.radius / l.radius).toFixed(2)} poziomu`);
+    }
+  }
+  for (const [i, l] of body.levels.entries()) assert.ok(l.show && steps.some((s) => s.level === i + 1), `${l.name}: przycisk i pokaz muszą iść w parze`);
+  end();
+});
+
+test('pokaz procesora: każdy krok ustawia model tak, jak mówi plansza', async () => {
+  const topic = TOPICS.find((t) => t.id === 'mikroprocesor')!, body = (await topic.load())(), w = new TopicWorld(topic.title, body);
+  const { steps, end } = body.show!;
+  let now = 0;
+  const run = (seconds: number) => { for (let t = 0; t < seconds; t += 1 / 20) w.step((now += 50), 1 / 20); };
+  const seen: string[] = [];
+  // Najpierw po kolei, potem od końca: po cofnięciu stan ma być ten sam.
+  for (const s of [...steps, ...[...steps].reverse()]) {
+    while (w.at!.level < s.level) w.dive(w.item);
+    while (w.at!.level > s.level) w.rise();
+    s.set?.();
+    run(5);
+    seen.push((s.labels ?? []).map((x) => x.text).join(', '));
+  }
+  assert.deepEqual(seen.slice(0, steps.length), seen.slice(steps.length).reverse());
+  assert.deepEqual([...new Set(seen)].filter(Boolean).slice(0, 7), [
+    'źródło, dren, bramka: 0 V', 'bramka: 0 V, brak kanału: elektrony zawracają', 'bramka: 0,7 V, kanał: elektrony płyną',
+    'wejście A = 0, wejście B = 0, wyjście = 1', 'wejście A = 1, wejście B = 0, wyjście = 1', 'wejście A = 0, wejście B = 1, wyjście = 1', 'wejście A = 1, wejście B = 1, wyjście = 0',
+  ]);
+  // Po pokazie bramka wraca do zwykłego rytmu.
+  while (w.at!.level < 3) w.dive(w.item);
+  end();
+  const states = new Set<string>();
+  for (let i = 0; i < 40; i++) { run(0.5); states.add(body.levels[2].labels[2].text); }
+  assert.equal(states.size, 2, 'wyjście znowu się zmienia');
 });

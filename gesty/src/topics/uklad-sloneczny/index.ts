@@ -1,9 +1,10 @@
 import * as THREE from 'three';
-import { between, type Body, fading, type Look, mark, V } from '../../playground/objects/shapes';
+import { between, type Body, fading, type Level, type Look, mark, V } from '../../playground/objects/shapes';
 import { belt, ORBITS, place, planets, track } from './planety';
 import { swarm } from './roj';
 import { saturn, SUN } from './saturn';
 import { stars, sun } from './slonce';
+import { lesson } from './pokaz';
 
 /**
  * Układ Słoneczny. Poziom 1: umowna skala odległości i rozmiarów, prawdziwe okresy, mimośrody i nachylenia.
@@ -11,7 +12,7 @@ import { stars, sun } from './slonce';
  * względem planety ok. 7500 razy, bo w prawdziwej skali pierścień byłby cieńszy niż da się policzyć.
  */
 /** Jeden rok ziemski w sekundach. */
-const YEAR = 30;
+const YEAR = 60;
 
 const LOOK: Look = { top: '#070a12', bottom: '#010204', key: '#fff3e2', power: 0, ambient: 0, env: 0, fixed: 1, hollow: 0, blur: 0, shadow: 0, glow: 0.24, exposure: 1 };
 
@@ -56,11 +57,13 @@ export function solarSystem(): Body {
   const disc = mark(ringed.site, V(0, 0, 0)), eye = V(0, 0, 0), spot = V(0, 0, 0);
 
   // Na poziomie 1 planety krążą; przy wejściu do Saturna orbity stają, żeby cel przelotu nie uciekał.
-  let still = false;
+  let still = false, rush = 1, haste = 1;
   const at = V(0, 0, 0), light = V(0, 0, 0), far = V(0, 0, 0), toward = V(0, 0, 0);
   root.userData.tick = (t: number, level: number, dt: number, look?: { camera?: THREE.Camera }) => {
     time.value = t;
-    if (!still) years.value += dt / YEAR;
+    // W pokazie planety na chwilę przyspieszają, żeby było widać różnicę między bliskimi a dalekimi.
+    haste += (rush - haste) * Math.min(1, dt * 1.5);
+    if (!still) years.value += (dt / YEAR) * haste;
     if (level < 1.5) {
       for (const p of list) {
         place(p.orbit, years.value, p.holder.position);
@@ -95,44 +98,46 @@ export function solarSystem(): Body {
   const meter = ORBITS.saturn.size * 1.25e-4;
   const from: [number, number, number] = [steady.x, steady.y, steady.z];
   const DEEP: Look = { ...LOOK, power: 4, from, ambient: 0.05, sky: '#ffdfae', ground: '#2a2a33', env: 0.05, hollow: 0.9, shadow: 1, glow: 0.22 };
-  return {
-    root,
-    levels: [
+  const levels: Level[] = [
       {
+        show: 'Pokaż, dlaczego planety krążą',
         name: 'Układ Słoneczny', note: 'Osiem planet krąży wokół Słońca: im dalej, tym wolniej. Pierścienie Saturna wyglądają stąd jak gładka tarcza.',
-        model: 'Odległości i rozmiary są umowne, planetoidy powiększone. Rok na Ziemi trwa tu 30 sekund.',
+        model: 'Odległości i rozmiary są umowne, planetoidy powiększone. Rok na Ziemi trwa tu minutę.',
         anchor: mark(root, V(0.05, 0, 0.02)), radius: 0.59, view: V(0.05, 0.55, 1).normalize(), look: LOOK, enter: () => { still = false; },
         labels: [
-          { text: 'Saturn', at: m.center, enter: true }, { text: 'Ziemia', at: planet('Ziemia') }, { text: 'Mars', at: planet('Mars') }, { text: 'Jowisz', at: planet('Jowisz') },
-          { text: 'Uran', at: planet('Uran') }, { text: 'Neptun', at: planet('Neptun') }, { text: 'pas planetoid', at: mark(system, V(-0.36, 0, 0.34)) },
+          { text: 'Saturn', at: m.center, enter: true }, { text: 'Ziemia', more: 'Trzecia planeta od Słońca i jedyne znane miejsce, w którym jest życie. Okrąża Słońce w rok.', at: planet('Ziemia') }, { text: 'Mars', more: 'Jest czerwony od rdzy, czyli tlenków żelaza. Jego rok trwa prawie dwa lata ziemskie.', at: planet('Mars') }, { text: 'Jowisz', more: 'Największa planeta. Waży ponad dwa razy więcej niż wszystkie pozostałe razem.', at: planet('Jowisz') },
+          { text: 'Uran', more: 'Jego oś jest prawie położona, więc krąży wokół Słońca, jakby się toczył. Jeden obieg trwa 84 lata.', at: planet('Uran') }, { text: 'Neptun', more: 'Najdalsza planeta. Światło ze Słońca leci do niej ponad 4 godziny, a jeden obieg trwa 165 lat.', at: planet('Neptun') }, { text: 'pas planetoid', more: 'Miliony skał między Marsem a Jowiszem. Naprawdę są tak daleko od siebie, że sondy przelatują tędy bez przeszkód.', at: mark(system, V(-0.36, 0, 0.34)) },
         ],
       },
       {
+        show: 'Pokaż, skąd są przerwy',
         name: 'Saturn i jego księżyce', note: 'Z bliska tarcza dzieli się na setki pasm i przerw. Pierścienie mają ok. 280 tysięcy kilometrów średnicy, a mimo to prześwitują.',
         model: 'Pierścienie mają prawdziwe proporcje. Księżyce powiększono i przysunięto, ich kolejność jest prawdziwa.',
         anchor: m.center, radius: 1.98 * ORBITS.saturn.size, view: local(0, 0.35, 1), up, look: { ...LOOK, power: 0, from, exposure: 0.95, glow: 0.12 }, enter: () => { still = true; },
         labels: [
-          { text: 'pierścień A', at: m.patch, enter: true }, { text: 'przerwa Cassiniego', at: m.cassini }, { text: 'pierścień B', at: m.b }, { text: 'sześciokąt na biegunie', at: m.hexagon },
-          { text: 'Mimas: krater Herschel', at: m.mimas }, { text: 'Enceladus: gejzery', at: m.enceladus }, { text: 'Tytan: gęsta mgła', at: m.titan },
+          { text: 'pierścień A', at: m.patch, enter: true }, { text: 'przerwa Cassiniego', more: 'Ma ok. 4800 km szerokości. Bryły lodu wytrąca stąd przyciąganie księżyca Mimas.', at: m.cassini }, { text: 'pierścień B', more: 'Najjaśniejszy i najgęstszy z pierścieni. W nim jest najwięcej lodu.', at: m.b }, { text: 'sześciokąt na biegunie', more: 'To wiatr, który ułożył się w sześciokąt. Każdy bok jest dłuższy niż średnica Ziemi.', at: m.hexagon },
+          { text: 'Mimas: krater Herschel', more: 'Krater zajmuje jedną trzecią szerokości księżyca. Trochę silniejsze uderzenie mogłoby go rozbić.', at: m.mimas }, { text: 'Enceladus: gejzery', more: 'Spod lodu tryska woda z ukrytego oceanu. Zamarza w kosmosie i tworzy kolejny pierścień Saturna.', at: m.enceladus }, { text: 'Tytan: gęsta mgła', more: 'Jest większy od Merkurego. Pod mgłą ma rzeki i jeziora, ale nie z wody, tylko z ciekłego metanu.', at: m.titan },
         ],
       },
       {
+        show: 'Pokaż, jak krążą bryły',
         name: 'Pierścienie Saturna', note: 'Pierścienie nie są jednolite: to rój osobnych brył lodu, od ziaren po kilkunastometrowe głazy, w warstwie grubej na ok. 10 metrów. Bryły skupiają się, zderzają i znów rozpraszają.',
         model: 'Bryły są ogromnie powiększone względem Saturna, a ruch przyspieszono ok. 200 razy.',
         anchor: s.center, radius: 29 * meter, view: local(0, 0.235, 1), up, look: { ...DEEP, blur: 0 }, enter: () => { still = true; },
         labels: [
-          { text: 'bryła lodu', at: inside.hero.group, enter: true }, { text: 'Saturn', at: disc }, { text: 'skupisko brył', at: s.clump }, { text: 'bliżej Saturna: szybciej', at: s.inner }, { text: 'dalej: wolniej', at: s.outer },
+          { text: 'bryła lodu', at: inside.hero.group, enter: true }, { text: 'Saturn', more: 'Przyciąga każdą bryłę osobno i utrzymuje ją na jej własnej drodze.', at: disc }, { text: 'skupisko brył', more: 'Bryły przyciągają się bardzo słabo, więc takie skupisko trwa krótko. Saturn zaraz je rozciąga i rozprasza.', at: s.clump }, { text: 'bliżej Saturna: szybciej', more: 'Im bliżej planety, tym silniej ona przyciąga. Trzeba krążyć szybciej, żeby na nią nie spaść.', at: s.inner }, { text: 'dalej: wolniej', more: 'Tu przyciąganie Saturna jest trochę słabsze, więc wystarcza mniejsza prędkość.', at: s.outer },
         ],
       },
       {
+        show: 'Pokaż, z czego jest bryła',
         name: 'Pojedyncza bryła lodu', note: 'Ma ok. 6 metrów, tyle co mały autobus. To zlepek śniegu i mniejszych brył lodu z odrobiną pyłu.',
         model: 'Kształt jest przykładowy: z tak bliska nikt jeszcze żadnej bryły nie sfotografował. Ruch przyspieszono.',
         anchor: inside.hero.group, radius: 3.7 * meter, view: local(-0.1, 0.3, 1), up, look: { ...DEEP, blur: 0.3 },
         labels: [
-          { text: 'śnieg i szron', at: inside.hero.labels.snow }, { text: 'przyklejona mniejsza bryła', at: inside.hero.labels.lump },
-          { text: 'odsłonięty lód', at: inside.hero.labels.ice }, { text: 'okruchy na powierzchni', at: inside.hero.labels.crumb },
+          { text: 'śnieg i szron', more: 'Lodowy pył osiada na bryle po zderzeniach. Dlatego pierścienie są jasne i dobrze odbijają światło.', at: inside.hero.labels.snow }, { text: 'przyklejona mniejsza bryła', more: 'Po łagodnym zderzeniu bryły potrafią się skleić. Mocniejsze znowu je rozdziela.', at: inside.hero.labels.lump },
+          { text: 'odsłonięty lód', more: 'Tu uderzenie strąciło śnieg. Pierścienie to prawie czysty lód z wody.', at: inside.hero.labels.ice }, { text: 'okruchy na powierzchni', more: 'Trzyma je tylko bardzo słabe przyciąganie bryły. Wystarczy lekkie trącenie, żeby odleciały.', at: inside.hero.labels.crumb },
         ],
       },
-    ],
-  };
+    ];
+  return { root, levels, show: lesson(levels, { rush: (times) => { rush = times; }, star: star.group, cassini: m.cassini }) };
 }

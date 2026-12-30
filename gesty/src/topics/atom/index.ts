@@ -1,6 +1,7 @@
 import * as THREE from 'three';
-import { between, type Body, fading, type Look, mark, rng, V } from '../../playground/objects/shapes';
+import { between, type Body, fading, type Level, type Look, mark, rng, V } from '../../playground/objects/shapes';
 import { veil } from '../matter';
+import { lesson } from './pokaz';
 
 /**
  * Atom węgla-12 w prawdziwej skali: 1 jednostka = 150 pikometrów. Jądro jest ok. 30 tysięcy razy mniejsze od atomu,
@@ -55,23 +56,25 @@ function cloudOfPlaces(count: number) {
   g.setAttribute('seed', new THREE.BufferAttribute(seed, 1));
   const m = new THREE.ShaderMaterial({
     transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
-    uniforms: { uTime: { value: 0 }, uFade: { value: 1 }, uSize: { value: 1 } },
+    uniforms: { uTime: { value: 0 }, uFade: { value: 1 }, uSize: { value: 1 }, uFew: { value: 0 } },
     vertexShader: /* glsl */ `
       attribute vec3 second, third;
       attribute float kind, seed;
-      uniform float uTime, uSize;
+      uniform float uTime, uSize, uFew;
       varying vec3 vTint;
       varying float vLight;
       void main() {
-        float beat = uTime * (0.16 + 0.1 * seed) + seed * 3.0, k = fract(beat), n = mod(floor(beat), 3.0);
+        float beat = uTime * (0.16 + 0.1 * seed) + seed * 3.0, k = fract(beat), n = uFew > 0.5 ? 0.0 : mod(floor(beat), 3.0);
         vec3 p = n < 0.5 ? position : n < 1.5 ? second : third;
         vec4 mv = modelViewMatrix * vec4(p, 1.0);
         gl_Position = projectionMatrix * mv;
         float flash = exp(-k * 9.0);
-        gl_PointSize = clamp(uSize * (0.0085 + 0.012 * flash) / max(1e-6, -mv.z), 1.0, 26.0);
+        // Pierwsze kropki pokazu są duże i nie gasną, żeby dało się je zobaczyć pojedynczo.
+        gl_PointSize = clamp(uSize * mix(0.0085 + 0.012 * flash, 0.036, uFew) / max(1e-6, -mv.z), 1.0, 40.0);
         vTint = kind < 0.5 ? vec3(1.0, 0.72, 0.38) : kind < 1.5 ? vec3(0.42, 0.7, 1.0) : vec3(0.3, 0.92, 0.9);
         vTint = mix(vTint, vec3(1.0), flash * 0.45);
         vLight = smoothstep(0.0, 0.015, k) * (0.13 * smoothstep(1.0, 0.55, k) + 0.75 * flash) * (kind < 0.5 ? 0.3 : 1.0);
+        vLight = mix(vLight, 0.95, uFew);
       }`,
     fragmentShader: /* glsl */ `
       varying vec3 vTint; varying float vLight; uniform float uFade;
@@ -124,6 +127,8 @@ function density() {
 const COLOR = [[1, 0.2, 0.16], [0.25, 0.95, 0.35], [0.25, 0.45, 1]];
 const ORDERS = [[0, 1, 2], [1, 0, 2], [1, 2, 0], [2, 1, 0], [2, 0, 1], [0, 2, 1]];
 const NUCLEON = 0.84;
+/** Okolica pary kwark–antykwark, która ma podpis. */
+const SPOT = V(-0.42, -0.5, 0.42);
 
 /** Promień patrzenia w układzie obiektu, liczony w procesorze: w shaderze zabrakłoby dokładności przy tak małej skali. */
 const RAY = 'varying vec3 vAt; void main() { vAt = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }';
@@ -246,6 +251,16 @@ export function atom(): Body {
   const mist = fading(density(), between(0, 1.3));
   const places = fading(cloudOfPlaces(21000), between(0, 1.3));
   root.add(mist, places);
+  // Pokaz zaczyna od jednej kropki i dokłada następne, aż zrobi się z nich chmura. Liczba rośnie wykładniczo, więc liczymy jej logarytm.
+  const ALL = Math.log(21000), cast = { now: ALL, goal: ALL, rate: 4 };
+  const few = () => 1 - THREE.MathUtils.smoothstep(cast.now, Math.log(60), Math.log(6000));
+  const misty = between(0, 1.3);
+  mist.userData.fade = (level: number) => misty(level) * (1 - few());
+  const crowd = (part: number | null) => {
+    if (part === 0) Object.assign(cast, { now: 0, goal: Math.log(16), rate: 0.3 });
+    else Object.assign(cast, { goal: ALL, rate: part === null ? 5 : 1.15 });
+  };
+  let pull = 0, pulled = false;
   // Niewidzialny uchwyt, żeby chmurę dało się złapać palcami.
   const handle = new THREE.Mesh(new THREE.SphereGeometry(0.62, 24, 16), new THREE.MeshBasicMaterial({ visible: false }));
   root.add(handle);
@@ -307,7 +322,7 @@ export function atom(): Body {
     (o.material.uniforms.uEye.value as THREE.Vector3).copy(eye.setFromMatrixPosition(camera.matrixWorld)).applyMatrix4(inverse.copy(o.matrixWorld).invert());
   };
   const hash = (n: number) => { const x = Math.sin(n * 127.1) * 43758.5453; return x - Math.floor(x); };
-  root.userData.tick = (t: number, level: number, _dt: number, l?: { camera: THREE.PerspectiveCamera }) => {
+  root.userData.tick = (t: number, level: number, dt: number, l?: { camera: THREE.PerspectiveCamera }) => {
     if (l?.camera) {
       root.updateWorldMatrix(true, true);
       for (const o of [mist, skin, field]) if (o.visible) look(o, l.camera);
@@ -318,6 +333,11 @@ export function atom(): Body {
       (skin.material.uniforms.uLight.value as THREE.Vector3).copy(lamp);
     }
     places.material.uniforms.uTime.value = t;
+    if (cast.now !== cast.goal) {
+      cast.now = Math.min(cast.goal, cast.now + dt * cast.rate);
+      places.geometry.setDrawRange(0, Math.round(Math.exp(cast.now)));
+    }
+    places.material.uniforms.uFew.value = few();
     if (level < 1.2) return;
     skin.material.uniforms.uTime.value = t;
     // Im bliżej jednego protonu, tym spokojniej: ten na środku kadru nie może uciekać.
@@ -331,8 +351,11 @@ export function atom(): Body {
     if (level < 2.3) return;
     field.material.uniforms.uTime.value = t;
     hub.set(0, 0, 0);
+    // Pokaz: kwarki oddalają się od siebie i zawsze wracają.
+    pull += ((pulled ? 1 : 0) - pull) * Math.min(1, dt * 6);
+    const apart = 1 + pull * 0.5 * Math.sin(t * 5);
     quarks.forEach((q, i) => {
-      const a = t * 0.55 + (i / 3) * TAU, d = 0.46 + 0.12 * Math.sin(t * 0.9 + i * 2.1);
+      const a = t * 0.55 + (i / 3) * TAU, d = (0.46 + 0.12 * Math.sin(t * 0.9 + i * 2.1)) * apart;
       q.set(Math.cos(a) * d, Math.sin(t * 0.67 + i * 2.4) * 0.34, Math.sin(a) * d * 0.85);
       hub.addScaledVector(q, 1 / 3);
       quarkMarks[i].position.copy(q);
@@ -346,8 +369,10 @@ export function atom(): Body {
       const life = 1.1 + hash(i) * 1.2, a = t / life + hash(i + 40), c = Math.floor(a), f = a - c, s = i * 13 + c * 7;
       const u = hash(s) * 2 - 1, v = hash(s + 1) * TAU, q = Math.sqrt(1 - u * u), rad = 0.82 * Math.cbrt(0.12 + 0.88 * hash(s + 2));
       from.set(q * Math.cos(v) * rad, u * rad, q * Math.sin(v) * rad);
+      // Para z podpisem rodzi się zawsze w tej samej okolicy: inaczej podpis skakałby po całym protonie.
+      if (i === 2) from.multiplyScalar(0.12).add(SPOT);
       way.set(hash(s + 3) - 0.5, hash(s + 4) - 0.5, hash(s + 5) - 0.5).normalize();
-      const open = Math.max(0, Math.sin(Math.PI * Math.min(1, f * 1.5)));
+      const open = Math.max(0, Math.sin(Math.PI * Math.min(1, f * (i === 2 ? 1 : 1.5))));
       for (const side of [0, 1]) dots.setMatrixAt(i * 2 + side, m4.compose(p.copy(from).addScaledVector(way, (side ? -1 : 1) * open * 0.1), none, size.setScalar(Math.max(1e-4, 0.032 * open))));
       if (i === 2) pairMark.position.copy(from);
     }
@@ -356,34 +381,35 @@ export function atom(): Body {
   root.userData.tick(0, 3, 0);
   const firstNeutron = homes.findIndex((h, i) => !plus[i] && h.x > 0.3);
 
-  return {
-    root,
-    levels: [
+  const levels: Level[] = [
       {
+        show: 'Pokaż, jak zbudowany jest atom',
         name: 'Atom węgla', note: 'Sześć elektronów otacza jądro. Nie krążą po torach: chmura pokazuje, gdzie najczęściej można je zastać.',
         model: 'Skala jest prawdziwa, dlatego jądra nie widać. Barwy są umowne.',
         anchor: root, radius: 0.92, view: V(0.25, 0.42, 1), look: LOOK,
         labels: [
-          { text: 'jądro: 30 tysięcy razy mniejsze', at: nucleus, enter: true }, { text: 'bliżej jądra: 2 elektrony', at: kMark }, { text: 'dalej: 4 elektrony', at: pMark },
-          { text: 'kropka: możliwe miejsce elektronu', at: dotMark },
+          { text: 'jądro: 30 tysięcy razy mniejsze', at: nucleus, enter: true }, { text: 'bliżej jądra: 2 elektrony', more: 'Jądro przyciąga te dwa elektrony najmocniej, więc trzymają się blisko. Bardzo trudno je oderwać.', at: kMark }, { text: 'dalej: 4 elektrony', more: 'Są najsłabiej związane z jądrem. To dzięki nim węgiel łączy się z innymi atomami, np. w cukrze i w naszym ciele.', at: pMark },
+          { text: 'kropka: możliwe miejsce elektronu', more: 'Nie da się śledzić drogi elektronu. Da się policzyć, gdzie bywa najczęściej: tam kropek jest więcej.', at: dotMark },
         ],
       },
       {
+        pace: 0.4, show: 'Pokaż, co trzyma jądro',
         name: 'Jądro z protonami i neutronami', note: 'Sześć protonów i sześć neutronów, ciasno obok siebie i w ciągłym ruchu. Tu jest prawie cała masa atomu.',
         model: 'Barwy są umowne, a ruch bardzo zwolniony. Prawdziwe jądro nie ma ostrej powierzchni.',
         anchor: mark(nucleus, V(0, 0, 0)), radius: 3.1 * FM, look: { ...LOOK, top: '#1c1626', bottom: '#060409', glow: 0.3 },
-        labels: [{ text: 'proton: ładunek dodatni', at: nuclei[0], enter: true }, { text: 'neutron: bez ładunku', at: nuclei[firstNeutron] }],
+        labels: [{ text: 'proton: ładunek dodatni', at: nuclei[0], enter: true }, { text: 'neutron: bez ładunku', more: 'Waży prawie tyle samo co proton. Neutrony pomagają utrzymać jądro w całości, bo protony wzajemnie się odpychają.', at: nuclei[firstNeutron] }],
       },
       {
+        pace: 0.22, show: 'Pokaż wnętrze protonu',
         name: 'Kwarki i gluony wewnątrz protonu', note: 'Trzy kwarki i pole gluonów, które je wiąże. To energia tego pola daje protonowi prawie całą masę.',
         model: 'Obraz umowny: kwarki nie mają znanego rozmiaru ani zwykłych barw. Ruch jest bardzo zwolniony.',
         anchor: inside, radius: 1.02 * NUCLEON * FM, look: { ...LOOK, top: '#24130e', bottom: '#070303', glow: 0.35 },
         labels: [
-          { text: 'kwark u: ładunek +2/3', at: quarkMarks[0] }, { text: 'kwark u: ładunek +2/3', at: quarkMarks[1] }, { text: 'kwark d: ładunek −1/3', at: quarkMarks[2] },
-          { text: 'pole gluonów', at: glueMark }, { text: 'para kwark–antykwark', at: pairMark },
+          { text: 'kwark u: ładunek +2/3', more: 'W protonie są dwa kwarki u i jeden d. Razem: 2/3 + 2/3 − 1/3 = 1. Tyle wynosi ładunek protonu.', at: quarkMarks[0] }, { text: 'kwark u: ładunek +2/3', more: 'Nikt nigdy nie wyjął z protonu pojedynczego kwarka. Przy takiej próbie z energii powstają od razu nowe kwarki.', at: quarkMarks[1] }, { text: 'kwark d: ładunek −1/3', more: 'W protonie jest jeden kwark d i dwa u. W neutronie odwrotnie: dwa kwarki d i jeden u.', at: quarkMarks[2] },
+          { text: 'pole gluonów', more: 'Gluony przenoszą siłę, która wiąże kwarki. Gdy kwarki się oddalają, ta siła nie słabnie, inaczej niż przyciąganie magnesów.', at: glueMark }, { text: 'para kwark–antykwark', more: 'Z energii pola na chwilę powstają kwark i jego przeciwieństwo, antykwark. Zaraz potem oba znikają.', at: pairMark },
         ],
       },
-    ],
-  };
+    ];
+  return { root, levels, show: lesson(levels, { crowd, stretch: (on) => { pulled = on; }, center: nucleus }) };
 }
 

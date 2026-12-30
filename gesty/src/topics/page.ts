@@ -46,6 +46,14 @@ if (!topic) {
           if (to > from) view.deeper(); else view.higher();
           for (let i = 0; i < part * 90 && view.stage.flying; i++) view.frame(1 / 45);
         },
+        /** Pokaz: przechodzi do kroku i-tego i przesuwa czas. */
+        async lesson(i: number, seconds: number) {
+          view.running = false;
+          view.startShow();
+          for (let k = 1; k < i; k++) (document.querySelector('.topic-show .topic-main') as HTMLElement).click();
+          view.stage.arrive();
+          for (let t = 0; t < seconds; t += 1 / 30) view.frame(1 / 30);
+        },
         faults: () => view.stage.faults(), bench: (n?: number) => view.stage.bench(n),
       } });
     }

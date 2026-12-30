@@ -11,15 +11,24 @@
 .topic svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; transition: opacity .25s; }
 .topic polyline { fill: none; stroke: rgb(255 255 255 / .62); stroke-width: 1.4; }
 .topic circle { fill: #fff; stroke: rgb(0 0 0 / .5); stroke-width: 1.5; }
+.topic circle[data-aim] { stroke: var(--topic-accent); stroke-width: 3; r: 6px; }
 .topic-labels { position: absolute; inset: 0; pointer-events: none; transition: opacity .25s; }
 .topic-label {
   position: absolute; left: 0; top: 0; max-width: min(17em, 28%); padding: .32em .7em; border-radius: .5em; border: 1px solid transparent;
   font: inherit; font-size: clamp(15px, 1.25vw, 24px); line-height: 1.25; text-align: left; text-wrap: balance; color: var(--topic-ink); background: rgb(6 8 12 / .66);
 }
 .topic-label b { display: none; }
-.topic-enter { pointer-events: auto; cursor: pointer; border-color: var(--topic-accent); color: var(--topic-accent); }
+:is(.topic-enter, .topic-tell) { pointer-events: auto; cursor: pointer; }
+.topic-enter { border-color: var(--topic-accent); color: var(--topic-accent); }
+/* „i” w kółku: ten podpis otwiera wyjaśnienie. */
+.topic-tell { border-color: rgb(255 255 255 / .18); }
+.topic-tell span::after {
+  content: "i" / ""; display: inline-grid; place-content: center; width: 1.25em; height: 1.25em; margin-left: .55em; vertical-align: .08em;
+  border: 1px solid currentColor; border-radius: 50%; font: 600 .68em/1 system-ui, sans-serif; color: var(--topic-accent);
+}
+.topic-tell:hover, .topic-tell[data-aim] { border-color: var(--topic-accent); }
 .topic-enter span::after { content: "  →"; }
-.topic-enter:hover { background: var(--topic-accent); color: #1c1203; }
+.topic-enter:is(:hover, [data-aim]) { background: var(--topic-accent); color: #1c1203; }
 .topic-place {
   position: absolute; left: 0; bottom: 0; max-width: min(46%, 40em); padding: clamp(40px, 5vw, 90px) clamp(40px, 5vw, 90px) clamp(14px, 2vw, 32px) clamp(14px, 2vw, 32px); pointer-events: none; text-shadow: 0 0 10px #000, 0 0 3px #000;
   background: radial-gradient(120% 120% at 0% 100%, rgb(4 6 9 / .86) 25%, rgb(4 6 9 / .55) 55%, rgb(4 6 9 / 0) 78%);
@@ -37,7 +46,7 @@
 }
 .topic-tools :is(button, select):hover:not(:disabled) { border-color: #fff; }
 .topic-tools button:active:not(:disabled) { transform: translateY(1px); }
-.topic-tools :is(button, select):focus-visible, .topic-enter:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.topic-tools :is(button, select):focus-visible, :is(.topic-enter, .topic-tell):focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 .topic-tools button:disabled { opacity: .45; cursor: default; }
 /* Lista jakości wygląda jak przyciski obok; strzałka jest własna, żeby wszędzie była ta sama. */
 .topic-tools select {
@@ -48,6 +57,157 @@
 .topic-tools .topic-main:not(:disabled) { background: var(--topic-accent); border-color: var(--topic-accent); color: #1c1203; font-weight: 600; }
 .topic-status { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); margin: 0; font-size: clamp(18px, 1.6vw, 30px); color: var(--topic-dim); }
 .topic-status:empty { display: none; }
+
+/* --- tabliczka z wyjaśnieniem --- */
+.topic :is(.topic-label, polyline, circle) { transition: opacity .18s; }
+.topic [data-off] { opacity: 0; pointer-events: none; }
+.topic-card {
+  position: absolute; left: 0; top: 0; z-index: 3; box-sizing: border-box; width: min(24em, 34%); padding: .85em 1.1em 1em; overflow: hidden;
+  font-size: clamp(16px, 1.3vw, 26px); line-height: 1.42; background: rgb(12 16 23 / .94); border: 1px solid var(--topic-accent); border-radius: .6em;
+  cursor: grab; touch-action: none; user-select: none; animation: topic-in .2s ease-out;
+}
+:is(.topic-card, .topic-show)[hidden] { display: none; }
+:is(.topic-card, .topic-show) { transition: translate .22s ease-out, opacity .16s; }
+:is(.topic-card, .topic-show)[data-pulled] { cursor: grabbing; transition: none; }
+:is(.topic-card, .topic-show) :is(h3, p) { margin: 0; }
+.topic-card h3 { padding-right: 1.6em; margin-bottom: .35em; font-size: 1.05em; font-weight: 600; line-height: 1.25; color: var(--topic-accent); text-wrap: balance; }
+.topic-hint { margin-top: .6em !important; font-size: .8em; color: var(--topic-dim); }
+.topic-hint:empty { display: none; }
+/* Pasek pokazuje, ile czasu zostało. */
+:is(.topic-card, .topic-show) > i { display: block; height: 3px; background: var(--topic-accent); transform-origin: left; }
+.topic-card > i { position: absolute; left: 0; right: 0; bottom: 0; }
+.topic-x {
+  position: absolute; right: 6px; top: 6px; width: 36px; height: 36px; display: grid; place-content: center; padding: 0; border: 0; border-radius: 8px;
+  font: 400 26px/1 system-ui, sans-serif; color: var(--topic-ink); background: none; cursor: pointer;
+}
+.topic-x:hover { background: rgb(255 255 255 / .12); }
+.topic-x:focus-visible { outline: 3px solid #fff; outline-offset: -3px; }
+@keyframes topic-in { from { opacity: 0; } }
+
+/* --- pokaz --- */
+.topic-play {
+  position: absolute; right: clamp(12px, 1.6vw, 28px); top: clamp(12px, 1.6vw, 28px); z-index: 1; min-height: 38px; padding: 0 16px 0 12px; border-radius: 8px; cursor: pointer;
+  display: flex; align-items: center; gap: 9px; font: inherit; font-size: 15px; font-weight: 600; color: #1c1203; background: var(--topic-accent); border: 1px solid var(--topic-accent);
+}
+.topic-play small { font-size: 13px; font-weight: 400; opacity: .8; }
+.topic-play[hidden] { display: none; }
+.topic-play::before { content: ""; border: solid transparent; border-width: 6px 0 6px 10px; border-left-color: currentColor; }
+.topic-play:hover { background: #ffd591; }
+.topic-play:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.topic[data-show] :is(.topic-place, .topic-tools, .topic-help) { visibility: hidden; }
+.topic[data-show] canvas { cursor: default; }
+.topic[data-show] .topic-label { pointer-events: none; }
+.topic[data-show] .topic-label span::after { display: none; }
+.topic[data-show] .topic-enter { color: inherit; border-color: rgb(255 255 255 / .18); }
+.topic-show {
+  /* Od dołu: przyciski zostają w miejscu, gdy plansza rośnie. */
+  position: absolute; right: clamp(12px, 1.6vw, 28px); bottom: clamp(12px, 7vh, 90px); z-index: 3; box-sizing: border-box; width: calc(42% - clamp(12px, 1.6vw, 28px)); max-height: calc(100% - clamp(24px, 9vh, 110px)); overflow: auto;
+  padding: clamp(18px, 1.9vw, 38px); background: rgb(12 16 23 / .93); border: 1px solid var(--topic-line); border-radius: 14px; outline: none; cursor: grab; touch-action: pan-y; user-select: none; animation: topic-in .3s ease-out;
+}
+.topic-show h3 { padding-right: 24px; font-size: clamp(22px, 2.1vw, 42px); font-weight: 600; line-height: 1.18; letter-spacing: -.01em; text-wrap: balance; }
+.topic-say p { margin-top: .6em; font-size: clamp(16px, 1.35vw, 27px); line-height: 1.45; color: #d9dbe0; }
+/* Dwa najdłuższe teksty wyznaczają wysokość, żeby przyciski nie jeździły między krokami. */
+.topic-say { min-height: clamp(150px, 12.6vw, 250px); }
+.topic-show > i { margin-top: 14px; border-radius: 2px; }
+.topic-show .topic-row { align-items: center; gap: 8px; margin-top: 14px; }
+.topic-show .topic-row button { font-size: 15px; min-height: 40px; border-radius: 8px; }
+.topic-show .topic-row button:disabled { opacity: .4; cursor: default; }
+.topic-steps { margin-left: auto; font-size: 15px; color: var(--topic-dim); white-space: nowrap; }
+
+.topic-board { overflow: hidden; }
+.topic-board svg { padding: 14px 0 clamp(14px, 1.4vw, 26px); box-sizing: border-box; }
+.topic-board svg { position: static; display: block; width: 100%; height: auto; max-height: 48vh; font-family: inherit; font-weight: 600; }
+.topic-board text { fill: var(--topic-ink); }
+.topic-board .dim { fill: var(--topic-dim); font-weight: 400; }
+.topic-board .one { fill: var(--topic-accent); }
+.topic-board .zero { fill: #8fb4e8; }
+.topic-board .dark { fill: #1c1203; }
+.topic-board path { fill: none; }
+.topic-board circle { stroke: none; }
+.topic-board .box { fill: #1c2532; stroke: rgb(255 255 255 / .45); stroke-width: 1.5; }
+.topic-board .wire-box { fill: #22304a; stroke: #6f93c8; stroke-width: 1.5; }
+.topic-board .wire-box.v1 { fill: var(--topic-accent); stroke: var(--topic-accent); }
+.topic-board .way { fill: #2f6fd6; }
+.topic-board .mark { fill: rgb(255 196 107 / .13); }
+.topic-board .rule { stroke: rgb(255 255 255 / .22); stroke-width: 1.5; }
+.topic-board .wire { stroke: #3a4759; stroke-width: 4; stroke-linejoin: round; }
+.topic-board .wire.v0 { stroke: #6f93c8; }
+.topic-board .wire.v1 { stroke: var(--topic-accent); }
+.topic-board .knot { fill: #cfd6e2; }
+.topic-board .carry { stroke: var(--topic-accent); stroke-width: 3; }
+/* Elektrony: przez otwartą drogę płyną, przed zamkniętą zawracają. */
+.topic-board :is(.run, .bounce) { fill: #d7f0ff; }
+.topic-board .run { animation: topic-run 3s linear infinite; }
+.topic-board .bounce { animation: topic-bounce 2.4s ease-in-out infinite alternate; }
+@keyframes topic-run { from { transform: translateX(34px); } to { transform: translateX(396px); } }
+@keyframes topic-bounce { from { transform: translateX(38px); } to { transform: translateX(166px); } }
+/* Wspólne klocki plansz. */
+.topic-board .plus, .topic-board .warm-ball, .topic-board .hot { fill: #ff9a5c; }
+.topic-board .cold-ball { fill: #7fb0f0; }
+.topic-board .warm-fill { fill: var(--topic-accent); }
+.topic-board .cold-fill { fill: #8fb4e8; }
+.topic-board .back { fill: #0c1017; }
+.topic-board .mist { fill: rgb(90 150 230 / .16); stroke: rgb(143 180 232 / .5); stroke-width: 1.5; }
+.topic-board .lens { fill: #1c2532; stroke: rgb(255 255 255 / .5); stroke-width: 2; }
+.topic-board .link { stroke: #cfd6e2; stroke-width: 5; }
+.topic-board .bond { stroke: var(--topic-accent); stroke-width: 6; stroke-dasharray: 9 7; }
+.topic-board .spine { stroke: #cfd6e2; stroke-width: 7; stroke-linecap: round; }
+.topic-board .spine.new { stroke: var(--topic-accent); }
+.topic-board .lipid { fill: #4a4130; }
+.topic-board .blade { stroke: #cfd6e2; stroke-width: 8; stroke-linecap: round; }
+.topic-board .glass { fill: rgb(200 225 255 / .1); stroke: rgb(220 235 255 / .75); stroke-width: 3; }
+.topic-board .soda { fill: #8a4a24; }
+.topic-board .bubble { fill: rgb(255 240 220 / .75); stroke: #fff; stroke-width: 1; }
+.topic-board .cap { stroke: var(--topic-accent); stroke-width: 11; stroke-linecap: round; }
+.topic-board .magma { fill: #b8421a; }
+.topic-board .track { fill: none; stroke: rgb(255 255 255 / .28); stroke-width: 1.5; }
+.topic-board .dash { stroke: rgb(255 255 255 / .5); stroke-width: 2; stroke-dasharray: 8 8; }
+.topic-board .halo { fill: rgb(255 196 107 / .25); }
+.topic-board .earth { fill: #5fb0ff; stroke: #d9ecff; stroke-width: 2; }
+.topic-board .ghost { fill: rgb(95 176 255 / .35); stroke: #d9ecff; stroke-width: 1.5; stroke-dasharray: 4 3; }
+.topic-board .dot-a { fill: #c9b49a; }
+.topic-board .saturn { fill: #e6cfa0; }
+.topic-board .moon { fill: #cfd3da; }
+.topic-board .ice { fill: #bfe3ff; }
+.topic-board .pull { stroke: var(--topic-accent); stroke-width: 7; stroke-linecap: round; animation: topic-tug 8s linear infinite; }
+.topic-board .arrow path { stroke: currentColor; fill: none; }
+.topic-board .arrow .tip { fill: currentColor; stroke: none; }
+.topic-board .arrow { color: #cfd6e2; }
+.topic-board .arrow.dim { color: var(--topic-dim); }
+.topic-board .arrow.warm { color: var(--topic-accent); }
+.topic-board .arrow.cold { color: #8fb4e8; }
+@keyframes topic-orbit { to { transform: rotate(-360deg); } }
+@keyframes topic-leave { 0%, 2% { transform: none; opacity: 0; } 8% { opacity: 1; } 55% { opacity: 1; } 65%, 100% { transform: translateX(400px); opacity: 0; } }
+@keyframes topic-lane { to { transform: translateX(496px); } }
+@keyframes topic-tug { 0%, 5% { opacity: 1; } 12%, 90% { opacity: 0; } 98%, 100% { opacity: 1; } }
+@keyframes topic-drift { from { transform: translate(-7px, -4px); } to { transform: translate(8px, 5px); } }
+@keyframes topic-up { 0% { opacity: 0; } 12% { opacity: 1; } 85% { opacity: 1; } 100% { transform: translateY(-196px); opacity: 0; } }
+@keyframes topic-down { 0% { opacity: 0; } 12% { opacity: 1; } 80% { opacity: 1; } 100% { transform: translateY(190px); opacity: 0; } }
+@keyframes topic-turn { to { transform: rotate(360deg); } }
+@keyframes topic-rise { 0% { transform: scale(.4); opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { transform: translateY(-104px) scale(1.15); opacity: 0; } }
+@keyframes topic-swell { 0% { transform: scale(.12); opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { transform: translateY(-262px) scale(1.15); opacity: 0; } }
+/* Pierścień rusza skokami, po jednym protonie. */
+@keyframes topic-steps {
+  0%, 7% { transform: rotate(0); } 12.5%, 19.5% { transform: rotate(-45deg); } 25%, 32% { transform: rotate(-90deg); } 37.5%, 44.5% { transform: rotate(-135deg); }
+  50%, 57% { transform: rotate(-180deg); } 62.5%, 69.5% { transform: rotate(-225deg); } 75%, 82% { transform: rotate(-270deg); } 87.5%, 94.5% { transform: rotate(-315deg); } 100% { transform: rotate(-360deg); }
+}
+/* Suwak DNA: rozpięte nici startują zapięte, a nowe litery dochodzą po kolei. */
+.topic-board .part { animation: topic-part 1s cubic-bezier(.4, 0, .2, 1) both; }
+.topic-board .fresh { animation: topic-in .6s both; }
+@keyframes topic-part { from { transform: translateY(var(--y)); } }
+.topic-board .grow { transform-origin: 25px 0; animation: topic-grow 1.8s 1s ease-out both; }
+@keyframes topic-grow { from { transform: scaleX(0); } }
+/* Kolejność: sygnał dochodzi do następnych bramek po kolei, a wynik pojawia się po pytaniu. */
+.topic-board :is(.r1, .r2, .r3, .r4, .r5, .r6) { animation: topic-in .5s both; }
+.topic-board :is(.flow, .carry) { stroke-dasharray: 1; }
+.topic-board :is(.flow, .carry.r4) { animation: topic-draw 1.1s ease-in-out both; }
+.topic-board .r1 { animation-delay: .8s; }
+.topic-board .r2 { animation-delay: 2.3s; }
+.topic-board .r3 { animation-delay: 3.8s; }
+.topic-board .r4 { animation-delay: 5.3s; }
+.topic-board .r5 { animation-delay: 6.3s; }
+.topic-board .r6 { animation-delay: 7.3s; }
+@keyframes topic-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 
 .topic-camera { position: absolute; width: 2px; height: 2px; opacity: 0; pointer-events: none; }
 .topic canvas.topic-hands { pointer-events: none; }
@@ -93,14 +253,59 @@
   .topic-label { max-width: none; padding: 0; width: 26px; height: 26px; display: grid; place-content: center; border-radius: 50%; border-color: var(--topic-line); background: rgb(6 8 12 / .8); }
   .topic-label b { display: block; font-size: 14px; }
   .topic-label span { display: none; }
+  /* Numer jest mały, ale trafić w niego można z większej odległości. */
+  .topic-label:is(button)::before { content: ""; position: absolute; inset: -8px; }
+  .topic-card { left: 10px; right: 10px; top: auto; bottom: 10px; width: auto; transform: none !important; }
+  .topic-play { position: static; order: 1; justify-content: center; margin: 10px 16px 0; min-height: 44px; }
+  .topic[data-show] :is(.topic-place, .topic-tools, .topic-help) { display: none; }
+  /* Model ma w pokazie stałą wysokość: inaczej każda zmiana planszy przerysowywałaby go w innym rozmiarze. */
+  .topic[data-show] .topic-view { flex: 0 0 38%; }
+  .topic-show { position: relative; order: 5; right: auto; bottom: auto; width: auto; max-height: none; margin: 0 8px 8px; padding: 14px 16px; flex: 1 0 auto; }
+  .topic-show:not([hidden]) { display: flex; flex-direction: column; }
+  .topic-show > i { margin-top: auto; }
+  .topic-board svg { max-height: 34vh; padding: 10px 0; }
+  .topic-say { min-height: 9.5em; }
+  /* Krok bez rysunku: tekst jest większy i stoi pośrodku wolnego miejsca. */
+  .topic-show[data-plain] .topic-say { margin: auto 0; min-height: 0; padding: 12px 0; }
+  .topic-show[data-plain] h3 { font-size: 28px; }
+  .topic-show[data-plain] .topic-say p { font-size: 19px; }
+  .topic-show[data-plain] > i { margin-top: 0; }
   .topic-enter { width: 34px; height: 34px; }
+  .topic[data-show] .topic-label { display: block; width: max-content; max-width: 62vw; height: auto; padding: 3px 8px; border-radius: 6px; font-size: 14px; }
+  .topic[data-show] .topic-label b { display: none; }
+  .topic[data-show] .topic-label span { display: inline; }
   .topic-help { position: static; order: 4; padding: 4px 16px 14px; }
   .topic-place { position: static; max-width: none; padding: 14px 16px 4px; order: 3; background: none; }
   .topic-tools { position: static; padding: 10px 16px; justify-content: flex-start; order: 2; }
   .topic-legend { display: block; margin: .7em 0; padding-left: 1.5em; font-size: 15px; line-height: 1.55; color: var(--topic-dim); }
 }
+@container (max-width: 719px) {
+  @media (max-height: 740px) {
+    .topic[data-show] .topic-view { flex-basis: 30%; }
+    .topic-board svg { max-height: 29vh; }
+    .topic-say { min-height: 0; }
+    .topic-show { padding: 10px 14px; }
+  }
+  @media (max-height: 660px) { .topic-board svg { max-height: 23vh; } }
+}
+/* Telefon trzymany poziomo: mniej miejsca w pionie, a przyciski mają zostać na ekranie. */
+@container (min-width: 720px) {
+  @media (max-height: 520px) {
+    .topic-show { bottom: 8px; max-height: calc(100% - 16px); padding: 10px 16px; }
+    .topic-board svg { max-height: 32vh; padding: 4px 0 8px; }
+    .topic-say { min-height: 0; }
+    .topic-show h3 { font-size: 18px; }
+    .topic-say p { margin-top: .3em; font-size: 14px; line-height: 1.35; }
+    .topic-show :is(.topic-row, i) { margin-top: 8px; }
+  }
+}
 /* Palec potrzebuje trochę wyższych przycisków niż kursor. */
 @media (pointer: coarse) { .topic-tools :is(button, select) { min-height: 40px; } }
 .topic-host { container-type: inline-size; }
 
-@media (prefers-reduced-motion: reduce) { .topic canvas, .topic svg, .topic-labels { transition: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .topic canvas, .topic svg, .topic-labels, .topic-card, .topic-show { transition: none; }
+  /* Bez ruchu plansza od razu pokazuje wynik, a elektrony stoją po właściwej stronie. */
+  .topic-board * { animation: none !important; }
+  .topic-board :is(.run, .bounce, .ghost) { display: none; }
+}

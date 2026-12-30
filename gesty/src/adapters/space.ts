@@ -17,6 +17,11 @@ export interface SpaceItem {
   glowTarget: number;
 }
 
+/** Miejsce, na którym palec może się zatrzymać: `run` rusza po przytrzymaniu, a bez niego palec tylko tam odpoczywa. */
+export interface Aim { key: string; text: string; run?: () => void; /** Zmienia widok: dalsze przytrzymanie nic już nie robi, aż palec zniknie. */ leap?: boolean }
+/** Coś, co dłoń trzyma i ciągnie po ekranie, np. tabliczka. */
+export interface Grip { move(x: number, y: number): void; drop(): void }
+
 /** To musi umieć scena, żeby dało się nią sterować dłońmi. Współrzędne ekranu są w pikselach. */
 export interface SpaceWorld<I extends SpaceItem> {
   readonly items: readonly I[];
@@ -46,6 +51,11 @@ export interface SpaceWorld<I extends SpaceItem> {
   rise(): void;
   /** Przywraca przedmiotowi rozmiar i miejsce, przestawiając kamerę tak, żeby obraz nie drgnął. */
   handOver(item: I, scale: number, pos: THREE.Vector3): void;
+  /** Rzeczy na ekranie przed przedmiotem (podpisy, przyciski, tabliczki): mają pierwszeństwo przed nim. */
+  aim?(x: number, y: number): Aim | null;
+  grab?(x: number, y: number): Grip | null;
+  /** Trwa pokaz: przedmiotu nie da się ruszyć, działa tylko wskazywanie, tabliczka i złożenie dłoni (`rise`). */
+  readonly busy?: boolean;
 }
 
 export type GestureId = 'drag' | 'scale' | 'depth' | 'rotate' | 'orbit' | 'nail' | 'knob' | 'zoom' | 'focus' | 'dive' | 'rise';
@@ -178,7 +188,8 @@ export class SpaceGestures<I extends SpaceItem> {
   private apart: { t: number; d: number }[] = [];
   /** Po skoku między poziomami czekamy, aż palce się otworzą. */
   private spent = false;
-  private dwell: { item: I; at: number; done: boolean } | null = null;
+  private dwell: { on: I | string; at: number; done: boolean; leap: boolean } | null = null;
+  private grips = new Map<number, Grip>();
   private palms = new PalmsTogether();
 
   private off: ReadonlySet<GestureId>;
@@ -192,6 +203,8 @@ export class SpaceGestures<I extends SpaceItem> {
 
   /** Puszcza wszystko bez rozpędu. */
   clear() {
+    for (const g of this.grips.values()) g.drop();
+    this.grips.clear();
     this.holds.clear();
     this.seen.clear();
     this.fists.clear();
@@ -206,8 +219,18 @@ export class SpaceGestures<I extends SpaceItem> {
     const fb: Feedback<I> = { hands: new Map(), hovered: null, pins: [], axis: null, joining: null, active: new Set() };
     this.world.finger = null;
     this.release(hands, now);
-    if (this.jump(hands, now, fb)) return fb;
+    if (this.world.busy) {
+      this.holds.clear();
+      this.scaling = this.orbiting = this.zooming = null;
+      for (const h of hands) this.start(h, hands, now);
+      if (this.pull(hands, fb)) return fb;
+      this.point(hands, now, fb);
+      this.join(hands, now, fb);
+      return fb;
+    }
+    if (!this.grips.size && this.jump(hands, now, fb)) return fb;
     for (const h of hands) this.start(h, hands, now);
+    if (this.pull(hands, fb)) return fb;
 
     const bunches = hands.filter((h) => h.pose === 'bunch');
     const orbit = bunches.length === 2 && this.on('orbit') && this.orbit(bunches[0], bunches[1], dt, fb);
@@ -266,6 +289,10 @@ export class SpaceGestures<I extends SpaceItem> {
     if (known === h.poseSince) return;
     this.seen.set(h.id, h.poseSince);
     this.holds.delete(h.id);
+    const at = h.pose === 'bunch' ? bunchPoint(h) : pinchPoint(h);
+    const grip = this.grips.has(h.id) ? null : this.world.grab?.(at.x, at.y);
+    if (grip) this.grips.set(h.id, grip);
+    if (this.grips.has(h.id) || this.world.busy) return;
     if (h.pose === 'bunch') {
       const p = bunchPoint(h);
       const item = this.on('rotate') ? this.world.pick(p.x, p.y) : null;
@@ -285,6 +312,21 @@ export class SpaceGestures<I extends SpaceItem> {
       const q = pinchPoint(waiting);
       if (this.world.isNear(item, q.x, q.y)) this.holdDrag(waiting, item);
     }
+  }
+
+  /** Tabliczka idzie za palcami, dopóki są złączone. Położenie bierzemy z kciuka: nie skacze przy zmianie szczypnięcia w dziubek. */
+  private pull(hands: Hand[], fb: Feedback<I>): boolean {
+    for (const [id, grip] of this.grips) {
+      const h = hands.find((x) => x.id === id);
+      if (h && (h.pose === 'pinch' || h.pose === 'bunch')) {
+        grip.move(h.pts[4].x, h.pts[4].y);
+        fb.hands.set(id, { label: 'POCIĄGNIJ I PUŚĆ', progress: 0 });
+      } else { grip.drop(); this.grips.delete(id); }
+    }
+    if (!this.grips.size) return false;
+    this.dwell = null;
+    this.palms.clear();
+    return true;
   }
 
   private holdDrag(h: Hand, item: I) {
@@ -603,21 +645,26 @@ export class SpaceGestures<I extends SpaceItem> {
     if (!this.on('focus')) { this.dwell = null; return; }
     const h = hands.find((x) => x.pose === 'point');
     this.world.finger = h ? new THREE.Vector2((h.pts[8].x / this.world.width) * 2 - 1, 1 - (h.pts[8].y / this.world.height) * 2) : null;
-    const item = h ? this.world.pick(h.pts[8].x, h.pts[8].y, 1.8) : null;
-    if (!h || !item) {
-      if (h) fb.hands.set(h.id, { label: 'WSKAŻ', progress: 0 });
-      this.dwell = null;
-      return;
+    if (!h) { this.dwell = null; return; }
+    const aim = this.world.aim?.(h.pts[8].x, h.pts[8].y) ?? null;
+    const item = aim || this.world.busy ? null : this.world.pick(h.pts[8].x, h.pts[8].y, 1.8);
+    const on = aim?.key ?? item;
+    // Po zmianie poziomu ten sam palec niczego już nie uruchamia: inaczej schodziłby coraz głębiej.
+    if (!this.dwell?.leap) {
+      if (!on) this.dwell = null;
+      else if (this.dwell?.on !== on) this.dwell = { on, at: now, done: false, leap: false };
     }
-    if (this.dwell?.item !== item) this.dwell = { item, at: now, done: false };
-    const further = this.world.canDive(item);
-    const progress = Math.min(1, (now - this.dwell.at) / DWELL);
-    if (progress === 1 && !this.dwell.done) {
-      this.dwell.done = true;
-      this.world.dive(item);
+    const d = this.dwell;
+    if (!d || !on) { fb.hands.set(h.id, { label: 'WSKAŻ', progress: 0 }); return; }
+    const can = aim ? !!aim.run : this.world.canDive(item!);
+    const progress = Math.min(1, (now - d.at) / DWELL);
+    if (progress === 1 && !d.done && can) {
+      d.done = true;
+      d.leap = aim ? !!aim.leap : !!this.world.aim;
+      if (aim) aim.run!(); else this.world.dive(item!);
     }
-    fb.hovered = item;
-    fb.hands.set(h.id, { label: this.dwell.done ? item.name : further ? 'ZBLIŻ' : 'NAJGŁĘBSZY POZIOM', progress: this.dwell.done || !further ? 0 : progress });
+    if (item) fb.hovered = item;
+    fb.hands.set(h.id, { label: aim ? aim.text : d.done ? item!.name : can ? 'ZBLIŻ' : 'NAJGŁĘBSZY POZIOM', progress: d.done || !can ? 0 : progress });
     fb.active.add('focus');
   }
 

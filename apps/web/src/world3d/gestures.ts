@@ -93,8 +93,8 @@ export const gestures: Gesture[] = [
   {
     id: "wejscie",
     name: "Wskazanie palcem",
-    does: "wchodzi o poziom głębiej",
-    text: "Wskaż model i przytrzymaj palec przez sekundę, aż zamknie się kółko. Żeby zejść dalej, opuść palec i wskaż jeszcze raz.",
+    does: "wyjaśnia albo wchodzi głębiej",
+    text: "Pod palcem model się zatrzymuje. Przytrzymaj, aż zamknie się kółko: przy podpisie otworzy się wyjaśnienie, w innym miejscu wejdziesz głębiej. Tabliczkę z wyjaśnieniem możesz chwycić i odciągnąć.",
     seconds: 5,
     still: 0.42,
     draw: t => ({

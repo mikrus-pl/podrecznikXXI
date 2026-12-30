@@ -59,7 +59,7 @@ const LATTICE = /* glsl */ `
 /** Czy tu jest domieszkowane źródło albo dren. */
 const DOPED = 'float doped(vec3 p) { float e = abs(p.x - 28.5) < abs(p.x + 28.5) ? abs(p.x - 28.5) : abs(p.x + 28.5); return 1.0 - smoothstep(14.5, 17.5, e + 0.8 * noise3(p * 0.6)); }';
 
-export interface Transistor { group: THREE.Group; marks: Record<string, THREE.Object3D>; tick: (t: number, level: number, dt: number) => void; says: { gate: string; channel: string } }
+export interface Transistor { group: THREE.Group; marks: Record<string, THREE.Object3D>; tick: (t: number, level: number, dt: number) => void; says: { gate: string; channel: string }; /** Pokaz włącza i wyłącza tranzystor sam; `null` oddaje go zwykłemu rytmowi. */ put: (on: number | null) => void }
 
 export function finfet(): Transistor {
   const group = fading(new THREE.Group(), between(3.6, 4));
@@ -186,12 +186,15 @@ export function finfet(): Transistor {
   const says = { gate: '', channel: '' };
   const CYCLE = 11;
   const m4 = new THREE.Matrix4(), p = V(0, 0, 0), none = new THREE.Quaternion(), one = V(1, 1, 1);
+  let fixed: number | null = null, turned = 0;
   const tick = (t: number, level: number, dt: number) => {
     if (level < 3.4) return;
     time.value = t;
     // 0–4,5 s wyłączony, potem napięcie rośnie, 5–10,5 s włączony, potem spada.
     const f = ((t % CYCLE) + CYCLE) % CYCLE, k = Math.min(1, Math.max(0, (f - 4.5) / 0.9)) * (1 - Math.min(1, Math.max(0, (f - 10.2) / 0.8)));
-    gate.value = k * k * (3 - 2 * k);
+    turned += Math.max(-dt * 0.8, Math.min(dt * 0.8, (fixed ?? 0) - turned));
+    const j = fixed === null ? k : turned;
+    gate.value = j * j * (3 - 2 * j);
     const on = gate.value > 0.5;
     says.gate = on ? 'bramka: 0,7 V' : 'bramka: 0 V';
     says.channel = on ? 'kanał: elektrony płyną' : 'brak kanału: elektrony zawracają';
@@ -213,6 +216,7 @@ export function finfet(): Transistor {
 
   return {
     group, tick, says,
+    put: (on) => { fixed = on; },
     marks: {
       center: mark(group, V(20, 40, 0)), gate: mark(group, V(0, T, -6)), channel: mark(group, V(0, 34, HALF)), source: mark(group, V(-30, 30, HALF)), drain: mark(group, V(28, 34, HALF)),
       section: mark(group, V(CUT + 0.8, 42, 0)), film: mark(group, V(CUT, 38, HALF + 1.6)),

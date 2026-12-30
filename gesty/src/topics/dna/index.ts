@@ -1,8 +1,9 @@
 import * as THREE from 'three';
 import backbone from '../../playground/objects/backbone.json' with { type: 'json' };
 import { BASES, HYDROGEN, SUGAR } from '../../playground/objects/dna';
-import { between, type Body, fading, type Look, mark, V } from '../../playground/objects/shapes';
+import { between, type Body, fading, type Level, type Look, mark, V } from '../../playground/objects/shapes';
 import { matter, veil } from '../matter';
+import { lesson } from './pokaz';
 
 /**
  * DNA w formie B, atom po atomie: zasady z układu odniesienia Olsona i in. (2001), szkielet policzony z długości
@@ -165,7 +166,7 @@ export function dna(): Body {
 
   // --- poziom 3: jedna para, która się rozchyla ---
   /** Rozchylenie połówek pary w ångströmach i lekkie drgania. */
-  let gap = 0;
+  let gap = 0, forced: number | null = null, wide = 0;
   const open = (a: Atom, o: THREE.Vector3) => {
     flex(a.p, o);
     const sign = a.strand ? 1 : -1, wag = 0.035 * Math.sin(time * 5.1 + a.strand * 2) + 0.02 * Math.sin(time * 8.3 + a.strand);
@@ -261,12 +262,14 @@ export function dna(): Body {
   const center = mark(root, put(0, 0, 0, PAIR, 0));
   const step = (x: number) => { const k = Math.max(0, Math.min(1, x)); return k * k * (3 - 2 * k); };
 
-  root.userData.tick = (t: number, level: number) => {
+  root.userData.tick = (t: number, level: number, dt = 0) => {
     time = t;
     // Im głębiej, tym spokojniej: cząsteczka nie może uciekać z kadru.
     calm = 1 - 0.75 * step(level - 1);
     const beat = t % 11;
-    gap = step(level - 2.3) * 2.6 * step((beat - 4) / 1.6) * (1 - step((beat - 7.6) / 1.6));
+    const usual = step((beat - 4) / 1.6) * (1 - step((beat - 7.6) / 1.6));
+    wide = forced === null ? usual : wide + Math.max(-dt * 0.6, Math.min(dt * 0.6, forced - wide));
+    gap = step(level - 2.3) * 2.6 * (forced === null ? usual : step(wide));
     force.value = Math.max(0, 1 - gap / 1.5);
     for (const u of updates) u();
     for (const s of spots) s.o.position.copy(s.p());
@@ -275,37 +278,38 @@ export function dna(): Body {
 
   const pairOf = (kind: string) => { for (let k = 1; k <= NEAR; k++) for (const i of [PAIR + k, PAIR - k]) if ('AT'.includes(ORDER[i]) === (kind === 'AT')) return i; return PAIR + 1; };
   const back = put(-1, 0, 0, PAIR, 0).sub(put(0, 0, 0, PAIR, 0)).normalize();
-  return {
-    root,
-    levels: [
+  const levels: Level[] = [
       {
+        show: 'Pokaż, jak DNA się kopiuje',
         name: 'Podwójna helisa', note: 'Dwie nici owinięte wokół siebie, szerokie na 2 nanometry. Każda kulka to jeden atom.',
         model: 'Barwy nici i zasad są umowne. Atomów wodoru nie narysowano.',
         anchor: mark(root, V(0, 0, 0)), radius: 0.72, view: V(0.25, 0.1, 1), up: V(-0.42, 1, 0), look: LOOK,
         labels: [
-          { text: 'para zasad G–C', at: groove(5.5, PAIR), enter: true }, { text: 'pierwsza nić', at: near(at(0, 23, 'P')) }, { text: 'druga nić biegnie w przeciwną stronę', at: near(at(1, 13, 'P')) },
-          { text: 'bruzda większa', at: groove(8.5, 21) }, { text: 'bruzda mniejsza', at: groove(-8, 17) },
+          { text: 'para zasad G–C', at: groove(5.5, PAIR), enter: true }, { text: 'pierwsza nić', more: 'Kolejność zasad A, T, G i C wzdłuż nici to zapis informacji, trochę jak kolejność liter w zdaniu.', at: near(at(0, 23, 'P')) }, { text: 'druga nić biegnie w przeciwną stronę', more: 'Obie nici do siebie pasują, więc z jednej można odtworzyć drugą. Tak komórka kopiuje DNA.', at: near(at(1, 13, 'P')) },
+          { text: 'bruzda większa', more: 'Szerszy z dwóch rowków. Białka rozpoznają w nim zasady bez rozplatania nici.', at: groove(8.5, 21) }, { text: 'bruzda mniejsza', more: 'Węższy rowek po drugiej stronie. Niektóre białka i leki wsuwają się właśnie tutaj.', at: groove(-8, 17) },
         ],
       },
       {
+        show: 'Pokaż, jak czytać DNA',
         name: 'Nukleotydy obu nici', note: 'Nić to łańcuch nukleotydów: fosforan, cukier i zasada. Zasady obu nici łączą się w pary: A z T, G z C.',
         model: 'Pokazano środki atomów i wiązania między nimi. W środku drabiny nie ma pustki: atomy naprawdę się stykają.',
         anchor: center, radius: 0.32, view: V(0.75, 0.12, 0.7), up: V(-0.1, 1, 0), look: { ...LOOK, blur: 0.7 },
         labels: [
-          { text: 'para G–C', at: middle(PAIR, 1), enter: true }, { text: 'fosforan', at: near(at(0, PAIR + 1, 'P')) }, { text: 'cukier (deoksyryboza)', at: near(at(1, PAIR + 1, "C4'")) },
-          { text: 'para A–T: dwa wiązania wodorowe', at: middle(pairOf('AT')) }, { text: 'para G–C: trzy wiązania wodorowe', at: middle(pairOf('GC'), 1) },
+          { text: 'para G–C', at: middle(PAIR, 1), enter: true }, { text: 'fosforan', more: 'Łączy cukry w jeden długi łańcuch. Ma ładunek ujemny, dlatego całe DNA jest naładowane ujemnie.', at: near(at(0, PAIR + 1, 'P')) }, { text: 'cukier (deoksyryboza)', more: 'Od jego nazwy pochodzi litera D w skrócie DNA. Do każdego cukru przyczepiona jest jedna zasada.', at: near(at(1, PAIR + 1, "C4'")) },
+          { text: 'para A–T: dwa wiązania wodorowe', more: 'Adenina pasuje do tyminy. Dwa wiązania trzymają słabiej niż trzy, więc tutaj nici łatwiej rozdzielić.', at: middle(pairOf('AT')) }, { text: 'para G–C: trzy wiązania wodorowe', more: 'Guanina pasuje do cytozyny. Im więcej takich par, tym trudniej rozdzielić nici.', at: middle(pairOf('GC'), 1) },
         ],
       },
       {
+        pace: 0.8, show: 'Pokaż, jak rozpinają się nici',
         name: 'Para zasad: guanina i cytozyna', note: 'Nici łączą wiązania wodorowe: wodór jednej zasady przyciąga tlen lub azot drugiej. Pojedyncze jest słabe, więc para czasem się rozchyla i wraca.',
         model: 'Węgiel ma barwę zasady, azot jest niebieski, tlen czerwony, fosfor pomarańczowy, wodór biały. Tempo jest umowne.',
         anchor: center, radius: 0.168, view: back.clone().multiplyScalar(0.55).add(V(0, 1, 0)), up: back.clone().negate(), look: { ...LOOK, blur: 0.3, from: [-0.4, 0.9, 0.8] },
         labels: [
-          { text: 'guanina', at: ringOf(first) }, { text: 'cytozyna', at: ringOf(1 - first) }, { text: 'wiązanie wodorowe', at: middle(PAIR, 0) },
-          { text: 'wodór', at: nearPair(bridge[2].h) }, { text: 'cukier', at: nearPair(at(first, PAIR, "C3'")) }, { text: 'fosforan', at: nearPair(at(1 - first, PAIR, 'P')) },
+          { text: 'guanina', more: 'Większa z dwóch zasad: ma dwa połączone pierścienie.', at: ringOf(first) }, { text: 'cytozyna', more: 'Mniejsza zasada, z jednym pierścieniem. Duża zawsze łączy się z małą, więc drabina wszędzie ma tę samą szerokość.', at: ringOf(1 - first) }, { text: 'wiązanie wodorowe', more: 'Jest dużo słabsze niż wiązania wewnątrz zasady. Dlatego nici da się rozpiąć jak suwak i ich nie zniszczyć.', at: middle(PAIR, 0) },
+          { text: 'wodór', more: 'Należy do jednej zasady, ale przyciąga go też atom drugiej. To właśnie trzyma parę razem.', at: nearPair(bridge[2].h) }, { text: 'cukier', more: 'Trzyma swoją zasadę, a z sąsiednimi cukrami łączą go fosforany. Tak powstaje nić.', at: nearPair(at(first, PAIR, "C3'")) }, { text: 'fosforan', more: 'Atom fosforu otoczony czterema atomami tlenu. Spina cukry sąsiednich nukleotydów.', at: nearPair(at(1 - first, PAIR, 'P')) },
         ],
       },
-    ],
-  };
+    ];
+  return { root, levels, show: lesson(levels, { open: (part) => { forced = part; }, pair: middle(pairOf('AT')), tint: LETTER }) };
 }
 

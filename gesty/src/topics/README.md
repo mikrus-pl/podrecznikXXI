@@ -28,6 +28,20 @@ bez Reacta, bez DOM i bez plików z sieci: ten sam model działa w podglądzie, 
 - Ruch: `root.userData.tick = (t, level, dt) => …`, czas w sekundach. Licz tylko to, co widać na tym poziomie. Nie używaj `Math.random`
   ani zegara; losowość z `rng(ziarno)`. Bez `new` w każdej klatce.
 
+- `more` przy podpisie: wyjaśnienie na tabliczkę, jedno albo dwa krótkie zdania (do 150 znaków). Mają je wszystkie podpisy poza wejściem.
+- `pace`: tempo poziomu. Gdzie dużo się rusza, ustaw wolniej (wnętrze protonu ma 0,22), żeby dało się patrzeć i czytać.
+- Podpis ma wskazywać miejsce, które nie skacze. Coś, co znika i rodzi się gdzie indziej, trzymaj w jednej okolicy.
+
+## Tabliczki i pokaz
+
+- Palec, kursor na podpisie i otwarta tabliczka zatrzymują model (`TopicView.pass`). Po przytrzymaniu palca, kliknięciu albo dotknięciu
+  otwiera się tabliczka (`card.ts`). Znika sama po czasie potrzebnym na przeczytanie, a czeka, gdy ktoś na nią wskazuje lub ją trzyma.
+  Zamyka ją też „×”, Esc i odciągnięcie myszką albo dłonią (`pull.ts`).
+- Palec trafia w to, co zwróci `TopicView.aim`: podpis, opisane miejsce, przycisk. Dopiero gdy nic tam nie ma, schodzi poziom głębiej.
+- `Body.show`: pokaz, w którym użytkownik tylko patrzy. Krok (`Step`) ma poziom, zdanie, wyjaśnienie, stan modelu (`set`) i planszę:
+  rysunek SVG jako tekst, z klasami opisanymi w `view.css`. `Level.show` to napis na przycisku; na poziomie 1 lecą wszystkie kroki, głębiej
+  tylko kroki tego poziomu. Kroki zmieniają się same (`player.ts`), można je zatrzymać i cofnąć, a ostatni czeka. Wzorzec: `mikroprocesor/pokaz.ts`.
+
 ## Narzędzia
 
 - `matter()`: materiał fizyczny z fakturą z shadera: `relief` (wypukłości), `tint` (kolor), `shine` (własne światło), `keep` (wycięcie),

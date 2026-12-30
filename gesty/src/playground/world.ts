@@ -27,7 +27,7 @@ export class Item implements SpaceItem {
   levelTarget = 1;
   /** 0 = ukryty, bo oglądamy wnętrze innego obiektu. */
   presence = 1;
-  constructor(public name: string, public note: string, body: Body) {
+  constructor(public name: string, public note: string, readonly body: Body) {
     this.root.add(body.root);
     this.levels = body.levels;
     this.root.updateMatrixWorld(true);
@@ -256,6 +256,11 @@ export class World implements SpaceWorld<Item> {
       return;
     }
     l.enter?.(this.camera.position);
+    this.face(it, l);
+  }
+
+  /** Ustawia cel kamery tak, żeby wskazane miejsce wypełniło kadr z zalecanej strony. */
+  protected face(it: Item, l: Pick<Level, 'anchor' | 'radius' | 'view'>) {
     this.snap(it);
     it.root.updateMatrixWorld(true);
     l.anchor.getWorldPosition(this.goal.target);
