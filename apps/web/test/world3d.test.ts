@@ -7,15 +7,17 @@ import { world3DPath } from "../src/components/World3DMark";
 import World3DPage from "../src/world3d/World3D";
 
 // W teście nie ma karty graficznej: model zastępuje pusty widok, a sprawdzamy, że strona go otwiera i zamyka.
-const view = vi.hoisted(() => ({ opened: [] as string[], hands: [] as boolean[], closed: 0 }));
+const view = vi.hoisted(() => ({ opened: [] as string[], hands: [] as boolean[], control: [] as string[], choose: (_: string) => {}, closed: 0 }));
 vi.mock("swiat-3d", async () => {
   const { worldTopics } = await import("../src/world3d/catalog");
   return {
     TOPICS: worldTopics,
     TopicView: {
-      open: async (_host: HTMLElement, topic: { id: string }, options: { hands: boolean }) => {
+      open: async (_host: HTMLElement, topic: { id: string }, options: { hands: boolean; control: string; onControl: (c: string) => void }) => {
         view.opened.push(topic.id);
         view.hands.push(options.hands);
+        view.control.push(options.control);
+        view.choose = options.onControl;
         return { dispose: () => { view.closed++; } };
       },
     },
@@ -52,22 +54,21 @@ it("pozwala przejrzeć wszystkie tematy i wrócić do powitania bez włączania 
     "Atom", "Komórka", "Układ Słoneczny", "DNA", "Wulkan", "Mikroprocesor",
   ]);
   expect(new Set(links.map(link => link.pathname)).size).toBe(links.length);
-  for (const link of links) {
+  // Na stronie trybu są opisy gestów z rysunkami.
+  expect(document.querySelectorAll(".world-gestures button svg").length).toBe(7);
+  for (const [i, name] of links.map(link => link.querySelector("strong")!.textContent!).entries()) {
+    const link = document.querySelectorAll<HTMLAnchorElement>("nav a")[i]!;
+    const id = link.pathname.split("/").at(-1);
     await act(async () => link.click());
-    expect(router.state.location.pathname).toBe(link.pathname);
-    expect(link.getAttribute("aria-current")).toBe("page");
-    expect(document.querySelector("h1")?.textContent).toBe(link.querySelector("strong")?.textContent);
-    // Pod każdym modelem są opisy gestów z rysunkami.
-    expect(document.querySelectorAll(".world-gestures button svg").length).toBe(7);
-    const levels = document.querySelectorAll("ol li");
-    expect(levels.length).toBeGreaterThanOrEqual(2);
-    expect(levels.length).toBeLessThanOrEqual(4);
-    expect(link.textContent).toContain(`${levels.length} poziomy zbliżenia`);
-    await vi.waitFor(() => expect(view.opened.at(-1)).toBe(link.pathname.split("/").at(-1)));
-    expect(levels[0]?.getAttribute("aria-current")).toBe("step");
+    expect(router.state.location.pathname).toBe(`${world3DPath}/${id}`);
+    expect(document.querySelector("h1")?.textContent).toContain(name);
+    await vi.waitFor(() => expect(view.opened.at(-1)).toBe(id));
+    // Poza modelem jest tylko powrót na stronę trybu.
+    const around = [...document.querySelectorAll<HTMLAnchorElement>("a, button")];
+    expect(around.map(item => item.textContent)).toEqual(["← Świat 3D"]);
+    await act(async () => around[0]!.click());
+    expect(router.state.location.pathname).toBe(world3DPath);
   }
-  await act(async () => document.querySelector<HTMLAnchorElement>("header a")!.click());
-  expect(router.state.location.pathname).toBe(world3DPath);
   expect(view.closed).toBe(view.opened.length);
   expect(getUserMedia).not.toHaveBeenCalled();
 });
@@ -75,7 +76,6 @@ it("pozwala przejrzeć wszystkie tematy i wrócić do powitania bez włączania 
 it("otwiera bezpośredni adres tematu, a dla nieznanego tematu pokazuje 404", async () => {
   const { router, getUserMedia } = await openWorld(`${world3DPath}/atom`);
   expect(document.title).toBe("Atom · Świat 3D · Podręcznik XXI");
-  expect(document.querySelector("ol")?.textContent).toContain("Kwarki");
   await act(async () => router.navigate(`${world3DPath}/nieznany`));
   expect(document.title).toBe("404 · Podręcznik XXI");
   expect(getUserMedia).not.toHaveBeenCalled();
@@ -93,20 +93,31 @@ it.each([["pionowo", 390, 844], ["poziomo", 844, 390]])(
     const { router } = await openWorld();
     const info = "Dostępne tylko na komputerze stacjonarnym, laptopie albo tablecie.";
     expect(document.querySelector(".world-modes")?.textContent).toContain(info);
+    expect(document.querySelector(".world-controls")?.textContent).toContain(info);
+    expect(document.querySelector(".world-gestures")).toBeNull();
     await act(async () => router.navigate(`${world3DPath}/atom`));
     await vi.waitFor(() => expect(view.opened.at(-1)).toBe("atom"));
     expect(view.hands.at(-1)).toBe(false);
-    expect(document.querySelector(".world-gestures")).toBeNull();
-    expect(document.querySelector(".world-controls")?.textContent).toContain(info);
-    expect(document.body.textContent).not.toContain("Steruj dłońmi");
+    expect(view.control.at(-1)).toBe("pointer");
   });
 
-it.each([["tablecie", true, 768, 1024], ["laptopie", false, 1440, 900]])(
-  "na %s sterowanie dłońmi zostaje", async (_, coarse, width, height) => {
+it.each([["tablecie", true, 768, 1024, "pointer"], ["laptopie", false, 1440, 900, "ask"]])(
+  "na %s sterowanie dłońmi zostaje, a pytanie dostaje tylko komputer", async (_, coarse, width, height, control) => {
     device(coarse, width, height);
     const opened = view.opened.length;
     await openWorld(`${world3DPath}/dna`);
     await vi.waitFor(() => expect(view.opened.length).toBe(opened + 1));
     expect(view.hands.at(-1)).toBe(true);
-    expect(document.querySelector(".world-gestures")).not.toBeNull();
+    expect(view.control.at(-1)).toBe(control);
   });
+
+it("pyta o sterowanie raz: kolejny model otwiera się z tym samym wyborem", async () => {
+  device(false, 1440, 900);
+  const { router } = await openWorld(`${world3DPath}/dna`);
+  await vi.waitFor(() => expect(view.opened.at(-1)).toBe("dna"));
+  expect(view.control.at(-1)).toBe("ask");
+  view.choose("hands");
+  await act(async () => router.navigate(`${world3DPath}/wulkan`));
+  await vi.waitFor(() => expect(view.opened.at(-1)).toBe("wulkan"));
+  expect(view.control.at(-1)).toBe("hands");
+});

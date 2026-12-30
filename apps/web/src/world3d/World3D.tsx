@@ -1,5 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
-import { Link, NavLink, useParams } from "react-router";
+import { Link, useParams } from "react-router";
 import { ParticleFigure } from "../hero/ParticleFigure";
 import { world3DName, world3DPath } from "../components/World3DMark";
 import { useDocumentTitle } from "../lib/hooks";
@@ -26,7 +25,7 @@ function Welcome() {
         <strong>Dłońmi przed kamerą.</strong>{" "}
         {phone
           ? handsElsewhere
-          : "Włączysz ją przyciskiem „Steruj dłońmi” przy modelu. Obraz z kamery zostaje na Twoim urządzeniu."}
+          : "Włączysz ją po otwarciu modelu. Obraz z kamery zostaje na Twoim urządzeniu."}
       </p>
     </div>
   );
@@ -68,29 +67,14 @@ function Welcome() {
   );
 }
 
-function TopicPreview({ topic }: { topic: WorldTopic }) {
+/** Model na całym ekranie. Poza nim jest tylko powrót; menu, opisy sterowania i wybór tematu zostają na stronie trybu. */
+function TopicPage({ topic }: { topic: WorldTopic }) {
   useDocumentTitle(`${topic.title} · ${world3DName}`);
-  const heading = useRef<HTMLHeadingElement>(null);
-  useEffect(() => {
-    heading.current?.focus({ preventScroll: true });
-  }, [topic]);
-
-  const [level, setLevel] = useState(1);
-  const follow = useCallback((next: number) => setLevel(next), []);
-
   return (
-    <header className="world-preview">
-      <div className="world-intro">
-        <Link className="world-back" to={world3DPath}><span aria-hidden="true">←</span> {world3DName}</Link>
-        <h1 ref={heading} tabIndex={-1}>{topic.title}</h1>
-        <p className="world-lead">{topic.question}</p>
-      </div>
-      <TopicStage topic={topic} onLevel={follow} />
-      <ol aria-label="Poziomy zbliżenia">
-        {topic.levels.map((name, i) => <li key={name} aria-current={level === i + 1 ? "step" : undefined}>{name}</li>)}
-      </ol>
-      <Controls />
-    </header>
+    <main id="main">
+      <h1 className="sr-only">{topic.title}: {topic.question}</h1>
+      <TopicStage topic={topic} />
+    </main>
   );
 }
 
@@ -102,7 +86,7 @@ function TopicMenu() {
       </div>
       <div className="world-menu">
         {worldTopics.map(topic => (
-          <NavLink key={topic.id} to={`${world3DPath}/${topic.id}`} className="world-topic">
+          <Link key={topic.id} to={`${world3DPath}/${topic.id}`} className="world-topic">
             <span className="world-illustration" data-topic={topic.id} aria-hidden="true" />
             <span>
               <strong>{topic.title}</strong>
@@ -112,7 +96,7 @@ function TopicMenu() {
               strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="m9 5 7 7-7 7" />
             </svg>
-          </NavLink>
+          </Link>
         ))}
       </div>
     </nav>
@@ -124,11 +108,13 @@ export default function World3DPage() {
   const topic = worldTopics.find(item => item.id === topicId);
   if (topicId && !topic) return <NotFoundPage />;
 
+  if (topic) return <TopicPage key={topic.id} topic={topic} />;
+
   return (
     <div className="page world3d">
-      {topic ? <TopicPreview key={topic.id} topic={topic} /> : <Welcome />}
+      <Welcome />
       <TopicMenu />
-      {!topic && <Controls />}
+      <Controls />
     </div>
   );
 }

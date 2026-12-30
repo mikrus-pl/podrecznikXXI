@@ -8,6 +8,10 @@ bez Reacta, bez DOM i bez plików z sieci: ten sam model działa w podglądzie, 
 - Zrzuty i pomiary: `npm run zrzuty -- komorka` (opcje w nagłówku `tools/zrzuty.mts`; `--pomiar --skad` mówi, co ile kosztuje).
   Zrzut sam liczy błędne piksele (NaN i nieskończone).
 - Wzorzec: `komorka/`.
+- W portalu model zajmuje cały ekran, a poza nim jest tylko powrót (`corner`). Na komputerze widok pyta raz na wizytę, czym sterować
+  (`control: 'ask'`); telefon i tablet nie dostają tego pytania.
+- Żaden gest nie może zgubić modelu (`TopicStage`: `distance`, `around`, `keep`): zbliżenie i przesunięcie mają granice, obrót idzie wokół
+  oglądanego miejsca, a po puszczeniu nic nie kręci się z rozpędu. Pilnują tego testy w `tests/topics.test.ts`.
 - Telefony nie mają kamery ani gestów dłoni (decyzja autora, 30 grudnia 2026): portal otwiera widok z `hands: false`, a zamiast
   przycisku jest informacja, że to działa na komputerze, laptopie i tablecie. Rozstrzyga `isPhone()` w `apps/web/src/world3d/phone.ts`.
 

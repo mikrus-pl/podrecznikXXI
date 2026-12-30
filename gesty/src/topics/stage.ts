@@ -162,6 +162,8 @@ export class TopicStage extends Stage {
     const f = this.flight, v = this.view, g = this.goal;
     if (!f) { super.follow(dt); return; }
     f.t = Math.min(f.time, f.t + dt);
+    // Cel bywa w ruchu, gdy się do niego leci (np. proton w jądrze), więc lecimy tam, gdzie jest teraz.
+    this.item.levels[this.at!.level - 1].anchor.getWorldPosition(g.target);
     const x = f.t / f.time, u = x * x * x * (x * (x * 6 - 15) + 10);
     v.dist = Math.exp(Math.log(f.from.dist) + (Math.log(g.dist) - Math.log(f.from.dist)) * u);
     const span = f.from.dist - g.dist;
@@ -178,11 +180,50 @@ export class TopicStage extends Stage {
   get flying() { return this.flight !== null; }
 
   /** Przybliża w granicach poziomu; do zmiany poziomu służą przyciski i strzałki. */
-  zoom(factor: number) {
-    const l = this.at && this.item.levels[this.at.level - 1];
-    if (!l || this.flight) return;
-    const usual = l.radius * this.item.scale * 3.8 * this.room();
-    this.goal.dist = THREE.MathUtils.clamp(this.goal.dist * factor, usual * 0.34, usual * (this.at!.level === 1 ? 1.7 : 2.4));
+  zoom(factor: number) { if (!this.flight) this.distance = this.goal.dist * factor; }
+
+  /** Najbliższa i najdalsza kamera na tym poziomie dla modelu w zwykłym rozmiarze. */
+  private reach(): [number, number] {
+    const usual = this.item.levels[this.at!.level - 1].radius * 3.8 * this.room();
+    // Z głębszych poziomów wychodzi się też oddalaniem dłonią, więc tam trzeba móc odjechać dalej.
+    return [usual * 0.34, usual * (this.at!.level === 1 ? 1.7 : 3.8)];
+  }
+
+  /** Tę samą granicę ma myszka i dłoń: bez niej kamera wjeżdżała w środek modelu i nie było jak wrócić. */
+  override get distance() { return this.goal.dist; }
+  override set distance(d: number) {
+    if (!this.at || this.flight) return;
+    const [near, far] = this.reach(), k = this.item.scale;
+    this.goal.dist = THREE.MathUtils.clamp(d, near * k, far * k);
+  }
+
+  /** Gdzie jest oglądane miejsce, gdy model dojedzie tam, dokąd ciągną go gesty. */
+  private spot(): THREE.Vector3 {
+    const it = this.item, p = this.item.levels[this.at!.level - 1].anchor.getWorldPosition(new THREE.Vector3());
+    return it.root.worldToLocal(p).multiplyScalar(it.scale).applyQuaternion(it.quat).add(it.pos);
+  }
+
+  /** Model obraca się wokół tego, na co patrzymy. Wokół własnego środka wyrzuciłby z kadru każdy głębszy poziom. */
+  private around(turn: () => THREE.Quaternion): THREE.Quaternion {
+    const at = this.spot(), q = turn();
+    this.item.pos.sub(at).applyQuaternion(q).add(at);
+    // Położenie i obrót muszą zmienić się razem: w głębi najmniejsza różnica między nimi to cały ekran.
+    this.snap(this.item);
+    return q;
+  }
+  override rotate(it: Item, x: number, y: number, z: number) { return this.around(() => super.rotate(it, x, y, z)); }
+  override rotateAxis(it: Item, axis: THREE.Vector3, angle: number) { return this.around(() => super.rotateAxis(it, axis, angle)); }
+
+  /** Żaden gest nie może zgubić modelu: bez rozpędu po puszczeniu, a rozmiar i przesunięcie tylko w obrębie kadru. */
+  private keep() {
+    const it = this.item;
+    it.spin.set(0, 0, 0);
+    if (!this.at || this.flight) return;
+    const [near, far] = this.reach();
+    const at = this.spot(), size = THREE.MathUtils.clamp(it.scale, this.goal.dist / far, this.goal.dist / near);
+    if (size !== it.scale) { it.pos.sub(at).multiplyScalar(size / it.scale).add(at); it.scale = size; }
+    const off = at.sub(this.goal.target), most = this.goal.dist * 0.22;
+    if (off.length() > most) it.pos.addScaledVector(off, most / off.length() - 1);
   }
 
   private light() {
@@ -193,7 +234,8 @@ export class TopicStage extends Stage {
     const u = this.back.material.uniforms, v = this.view;
     mix(u.uTop.value, 'top');
     mix(u.uBottom.value, 'bottom');
-    u.uOver.value = 1 - 0.75 * this.backdrop.uOn.value;
+    // Obraz z kamery jest półprzezroczysty: tło tematu przebija przez niego, a model zostaje na pierwszym planie.
+    u.uOver.value = 1 - 0.5 * this.backdrop.uOn.value;
     mix(this.key.color, 'key');
     this.key.intensity = n('power');
     mix(this.sky.color, 'sky');
@@ -231,6 +273,7 @@ export class TopicStage extends Stage {
   }
 
   override step(now: number, dt: number) {
+    if (this.item) this.keep();
     super.step(now, dt);
     if (this.item) this.light();
   }
@@ -269,9 +312,10 @@ export class TopicStage extends Stage {
   private lag = { ms: 16, frames: 0 };
   /** Gdy mimo to obraz się zacina (inny poziom, kamera, inne programy), jakość schodzi o próg. */
   override keepUp(ms: number) {
-    if (ms > 200 || this.flight) return;
+    if (this.flight) return;
     const l = this.lag;
-    l.ms += (ms - l.ms) * 0.03;
+    // Pojedyncza długa przerwa (np. powrót do karty) waży mało, ale stale bardzo wolny obraz musi obniżyć jakość.
+    l.ms += (Math.min(ms, 200) - l.ms) * 0.03;
     if (++l.frames < 90 || l.ms < 23 || this.chosen || this.quality === 'low') return;
     this.setQuality(QUALITIES[QUALITIES.indexOf(this.quality) - 1]);
     this.onQuality(this.quality);

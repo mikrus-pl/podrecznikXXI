@@ -30,9 +30,9 @@
 .topic-note { font-size: clamp(15px, 1.25vw, 24px); line-height: 1.4; }
 .topic-model { font-size: clamp(13px, .95vw, 18px); line-height: 1.4; color: var(--topic-dim); margin-top: .5em !important; }
 .topic-model:empty, .topic-legend { display: none; }
-.topic-tools { position: absolute; right: 0; bottom: 0; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; padding: clamp(14px, 2vw, 32px); }
+.topic-tools { position: absolute; right: 0; bottom: 0; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; padding: clamp(12px, 1.6vw, 28px); }
 .topic-tools :is(button, select) {
-  font: inherit; font-size: clamp(15px, 1.15vw, 22px); min-height: 44px; padding: .5em 1.05em; border-radius: .55em; cursor: pointer;
+  font: inherit; font-size: 14px; line-height: 1.2; min-height: 34px; padding: 0 12px; border-radius: 8px; cursor: pointer;
   color: var(--topic-ink); background: rgb(10 13 18 / .78); border: 1px solid var(--topic-line);
 }
 .topic-tools :is(button, select):hover:not(:disabled) { border-color: #fff; }
@@ -41,8 +41,8 @@
 .topic-tools button:disabled { opacity: .45; cursor: default; }
 /* Lista jakości wygląda jak przyciski obok; strzałka jest własna, żeby wszędzie była ta sama. */
 .topic-tools select {
-  appearance: none; padding-right: 2.1em;
-  background: rgb(10 13 18 / .78) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%23f3f1ec' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1.5 1.5 4.5 4.5 4.5-4.5'/%3E%3C/svg%3E") no-repeat right .85em center / .7em;
+  appearance: none; padding-right: 28px;
+  background: rgb(10 13 18 / .78) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%23f3f1ec' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1.5 1.5 4.5 4.5 4.5-4.5'/%3E%3C/svg%3E") no-repeat right 11px center / 9px;
 }
 .topic-tools option { color: #111; background: #fff; }
 .topic-tools .topic-main:not(:disabled) { background: var(--topic-accent); border-color: var(--topic-accent); color: #1c1203; font-weight: 600; }
@@ -52,7 +52,7 @@
 .topic-camera { position: absolute; width: 2px; height: 2px; opacity: 0; pointer-events: none; }
 .topic canvas.topic-hands { pointer-events: none; }
 .topic-help {
-  position: absolute; left: 0; top: 0; margin: 0; padding: clamp(14px, 1.6vw, 28px); list-style: none; pointer-events: none;
+  position: absolute; left: 0; top: var(--topic-corner, 0px); margin: 0; padding: clamp(14px, 1.6vw, 28px); list-style: none; pointer-events: none;
   font-size: clamp(14px, 1.05vw, 20px); line-height: 1.7; text-shadow: 0 0 8px #000, 0 0 2px #000;
 }
 .topic-help b { color: var(--topic-accent); font-weight: 600; margin-right: .3em; }
@@ -63,6 +63,18 @@
 .topic-ask::backdrop { background: rgb(0 0 0 / .65); }
 .topic-ask h2 { margin: 0 0 .5em; font-size: 26px; font-weight: 600; }
 .topic-ask p { margin: 0 0 .8em; font-size: 17px; line-height: 1.5; color: #d9dbe0; }
+/* Dwie równorzędne odpowiedzi obok siebie. */
+.topic-choice { width: min(680px, calc(100vw - 32px)); }
+.topic-choice > p { margin: 16px 0 0; font-size: 15px; color: var(--topic-dim, #b9bdc6); }
+.topic-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 12px; margin-top: 16px; }
+.topic-options button {
+  display: grid; align-content: start; gap: 6px; padding: 16px 18px; border: 1px solid rgb(255 255 255 / .3); border-radius: 10px;
+  font: inherit; text-align: left; color: #f3f1ec; background: rgb(255 255 255 / .04); cursor: pointer;
+}
+.topic-options button:hover { border-color: #ffc46b; background: rgb(255 255 255 / .08); }
+.topic-options button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.topic-options strong { font-size: 20px; font-weight: 600; color: #ffc46b; }
+.topic-options span { font-size: 15px; line-height: 1.45; color: #d9dbe0; }
 .topic-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
 .topic-row button { font: inherit; font-size: 17px; min-height: 44px; padding: .5em 1.05em; border-radius: .55em; cursor: pointer; color: #f3f1ec; background: none; border: 1px solid rgb(255 255 255 / .3); }
 .topic-row .topic-main { background: #ffc46b; border-color: #ffc46b; color: #1c1203; font-weight: 600; }
@@ -84,10 +96,11 @@
   .topic-enter { width: 34px; height: 34px; }
   .topic-help { position: static; order: 4; padding: 4px 16px 14px; }
   .topic-place { position: static; max-width: none; padding: 14px 16px 4px; order: 3; background: none; }
-  .topic-tools { position: static; padding: 10px 16px; justify-content: flex-start; order: 2; gap: 8px; }
-  .topic-tools :is(button, select) { padding: .45em .8em; }
+  .topic-tools { position: static; padding: 10px 16px; justify-content: flex-start; order: 2; }
   .topic-legend { display: block; margin: .7em 0; padding-left: 1.5em; font-size: 15px; line-height: 1.55; color: var(--topic-dim); }
 }
+/* Palec potrzebuje trochę wyższych przycisków niż kursor. */
+@media (pointer: coarse) { .topic-tools :is(button, select) { min-height: 40px; } }
 .topic-host { container-type: inline-size; }
 
 @media (prefers-reduced-motion: reduce) { .topic canvas, .topic svg, .topic-labels { transition: none; } }

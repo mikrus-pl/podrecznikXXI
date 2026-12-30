@@ -1,13 +1,20 @@
+import type { Control } from "swiat-3d";
 import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router";
+import { world3DName, world3DPath } from "../components/World3DMark";
 import type { WorldTopic } from "./catalog";
-import { isPhone } from "./phone";
+import { isComputer, isPhone } from "./phone";
+
+/** Wybór z tej wizyty: pytanie pada raz, a kolejne modele otwierają się z tym samym sterowaniem. */
+let control: Control | undefined;
 
 /**
- * Model tematu w portalu. Kod modeli i three.js pobierają się dopiero tutaj, po otwarciu tematu,
+ * Model tematu na całym ekranie, z przyciskiem powrotu w rogu. Kod modeli i three.js pobierają się dopiero tutaj, po otwarciu tematu,
  * a rozpoznawanie dłoni jeszcze później: gdy ktoś sam włączy kamerę.
  */
-export function TopicStage({ topic, onLevel }: { topic: WorldTopic; onLevel: (level: number) => void }) {
+export function TopicStage({ topic }: { topic: WorldTopic }) {
   const host = useRef<HTMLDivElement>(null);
+  const back = useRef<HTMLAnchorElement>(null);
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
@@ -21,7 +28,11 @@ export function TopicStage({ topic, onLevel }: { topic: WorldTopic; onLevel: (le
         const model = TOPICS.find(item => item.id === topic.id);
         if (gone || !model) return;
         const phone = isPhone();
-        const view = await TopicView.open(box, model, { onLevel, hands: !phone, quality: phone ? "medium" : "high" });
+        const view = await TopicView.open(box, model, {
+          globalKeys: true, corner: back.current, hands: !phone, quality: phone ? "medium" : "high",
+          control: control ?? (isComputer() ? "ask" : "pointer"),
+          onControl: next => { control = next; },
+        });
         if (gone) view.dispose();
         else close = () => view.dispose();
       })
@@ -32,10 +43,11 @@ export function TopicStage({ topic, onLevel }: { topic: WorldTopic; onLevel: (le
       gone = true;
       close();
     };
-  }, [topic, onLevel]);
+  }, [topic]);
 
   return (
     <div className="world-stage topic-host" ref={host}>
+      <Link className="world-back" to={world3DPath} ref={back}><span aria-hidden="true">←</span> {world3DName}</Link>
       {failed && (
         <p className="world-stage-failed" role="status">
           Nie udało się pokazać modelu. Ta przeglądarka może nie wyświetlać grafiki 3D.

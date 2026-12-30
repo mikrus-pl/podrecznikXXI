@@ -9,14 +9,21 @@ declare module "swiat-3d" {
     question: string;
   }
   export const TOPICS: Topic[];
+  export type Control = "hands" | "pointer";
   export class TopicView {
     static open(
       host: HTMLElement,
       topic: Topic,
       options: {
-        onLevel?: (level: number, count: number) => void;
+        /** Klawisze działają od razu, bez klikania w model. */
+        globalKeys?: boolean;
+        /** Element portalu w lewym górnym rogu: podpisy i ściąga gestów go omijają. */
+        corner?: HTMLElement | null;
         /** Czy pokazać przycisk „Steruj dłońmi” (kamera). Na telefonie: nie. */
         hands: boolean;
+        /** Czym zacząć; `ask` pyta przy otwarciu modelu. */
+        control: Control | "ask";
+        onControl: (control: Control) => void;
         /** Najwyższa jakość, od której widok zaczyna dobieranie do szybkości urządzenia. */
         quality?: "low" | "medium" | "high";
       },

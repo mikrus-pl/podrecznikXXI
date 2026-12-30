@@ -39,7 +39,7 @@ function Gestures() {
 
   return (
     <>
-      <p className="world-status">Najpierw przycisk „Steruj dłońmi” przy modelu. Kliknij gest, żeby zobaczyć go w ruchu.</p>
+      <p className="world-status">Włączysz je po otwarciu modelu. Kliknij gest, żeby zobaczyć go w ruchu.</p>
       <div className="world-gestures">
         <figure>
           <GestureDrawing gesture={gesture} play />
@@ -96,7 +96,7 @@ export function Controls() {
       </div>
       {phone
         ? <><h3>Gesty dłoni przed kamerą</h3><p className="world-status">{handsElsewhere}</p></>
-        : <p className="world-status">Klawisze działają, gdy kursor jest nad modelem albo po jego kliknięciu.</p>}
+        : <p className="world-status">Klawisze działają od razu po otwarciu modelu.</p>}
     </section>
   );
 }

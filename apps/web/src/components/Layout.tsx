@@ -2,6 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, typ
 import { NavLink, Outlet, ScrollRestoration, useLocation } from "react-router";
 import { TopicsMark, topicsName, topicsPath } from "./TopicsMark";
 import { World3DMark, world3DName, world3DPath } from "./World3DMark";
+import { worldTopics } from "../world3d/catalog";
 import { CosmicBackground } from "./CosmicBackground";
 import { Logo } from "./Logo";
 import { SearchDialog } from "./SearchDialog";
@@ -67,8 +68,12 @@ export function Layout() {
   const location = useLocation();
   const inTopics = location.pathname === topicsPath || location.pathname.startsWith(`${topicsPath}/`);
 
+  // Model „Świata 3D” zajmuje cały ekran: bez paska, stopki i tła, z własnym przyciskiem powrotu.
+  const inModel = worldTopics.some((t) => location.pathname.replace(/\/$/, "") === `${world3DPath}/${t.id}`);
+  const bare = inTopics || inModel;
+
   useEffect(() => {
-    if (inTopics) return;
+    if (bare) return;
     const onKey = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
@@ -81,7 +86,7 @@ export function Layout() {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [inTopics]);
+  }, [bare]);
 
   // pasek jest przezroczysty na samej górze strony (scena i niebo sięgają pod niego), gęstnieje po przewinięciu
   useEffect(() => {
@@ -112,7 +117,7 @@ export function Layout() {
   }, [isApp]);
   const shell = useMemo(() => ({ openSearch: () => setSearchOpen(true) }), []);
 
-  if (inTopics) {
+  if (bare) {
     return <>
       <Outlet />
       <ScrollRestoration />

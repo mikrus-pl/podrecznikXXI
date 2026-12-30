@@ -5,12 +5,20 @@ import { type Quality, QUALITIES, TopicStage } from './stage';
 
 interface Tag { el: HTMLElement; line: SVGPolylineElement; dot: SVGCircleElement; level: Level['labels'][number]; w: number; h: number; text: string }
 
+export type Control = 'hands' | 'pointer';
+
 export interface TopicViewOptions {
   onLevel?: (level: number, count: number) => void;
   /** Klawisze działają zawsze. Bez tego: gdy widok ma fokus, jest pod kursorem albo zajmuje cały ekran. */
   globalKeys?: boolean;
   /** `false`: bez przycisku „Steruj dłońmi”, więc kamery nie da się włączyć. Portal ustawia tak na telefonach. */
   hands?: boolean;
+  /** Czym zacząć: `ask` pyta przy otwarciu (komputer), `hands` od razu włącza kamerę, bo ktoś już ją wybrał w poprzednim temacie. */
+  control?: Control | 'ask';
+  /** Wybór albo zmiana sterowania przez użytkownika. */
+  onControl?: (control: Control) => void;
+  /** Element strony w lewym górnym rogu (np. powrót): podpisy, numery i ściąga gestów go omijają. */
+  corner?: HTMLElement | null;
   /** Od jakiej jakości zacząć dobieranie; na telefonie niżej, żeby nie grzać go bez potrzeby. */
   quality?: Quality;
 }
@@ -53,6 +61,7 @@ export class TopicView {
   private full = el('button', '', 'Cały ekran');
   private quality = el('select');
   private ask = el('dialog', 'topic-ask');
+  private choice = el('dialog', 'topic-ask topic-choice');
   private help = el('ul', 'topic-help');
   private video = el('video');
   private hands: { stop: () => void } | null = null;
@@ -69,7 +78,7 @@ export class TopicView {
   before: ((now: number, dt: number) => void) | null = null;
   ready = false;
 
-  constructor(host: HTMLElement, readonly topic: Topic, private options: TopicViewOptions = {}) {
+  constructor(private host: HTMLElement, readonly topic: Topic, private options: TopicViewOptions = {}) {
     this.root.tabIndex = 0;
     this.root.setAttribute('role', 'group');
     this.root.setAttribute('aria-label', `Model 3D: ${topic.title}`);
@@ -97,9 +106,10 @@ export class TopicView {
       this.help.append(li);
     }
     this.question();
+    this.choices();
     const view = el('div', 'topic-view');
     view.append(this.canvas, this.svg, this.labels, this.help, this.status);
-    this.root.append(view, place, tools, this.ask, this.video);
+    this.root.append(view, place, tools, this.ask, this.choice, this.video);
     host.append(this.root);
     this.root.dataset.busy = '';
 
@@ -144,6 +154,9 @@ export class TopicView {
     this.describe();
     this.last = performance.now();
     this.raf = requestAnimationFrame(this.tick);
+    if (!this.hand.isConnected) return;
+    if (this.options.control === 'ask') this.choice.showModal();
+    else if (this.options.control === 'hands') void this.startHands();
   }
 
   get level() { return this.stage.at?.level ?? 1; }
@@ -192,9 +205,13 @@ export class TopicView {
 
   /** Dokąd mogą sięgać podpisy po lewej (nad opisem poziomu) i po prawej (nad przyciskami). */
   private floors = { left: 0, right: 0 };
+  /** Zajęty lewy górny róg: jak nisko i jak daleko w prawo sięga. */
+  private corner = { bottom: 0, right: 0 };
   private measure() {
     for (const t of this.tags) { t.w = t.el.offsetWidth; t.h = t.el.offsetHeight; }
-    const top = this.root.getBoundingClientRect().top;
+    const { top, left } = this.root.getBoundingClientRect(), taken = this.options.corner?.getBoundingClientRect();
+    this.corner = taken ? { bottom: taken.bottom - top + 12, right: taken.right - left + 12 } : { bottom: 0, right: 0 };
+    this.root.style.setProperty('--topic-corner', `${this.corner.bottom}px`);
     this.floors = { left: this.count.getBoundingClientRect().top - top - 12, right: this.up.getBoundingClientRect().top - top - 12 };
   }
 
@@ -220,7 +237,7 @@ export class TopicView {
     if (narrow) {
       const put: { x: number; y: number }[] = [];
       for (const p of spots.sort((a, b) => a.y - b.y)) {
-        let x = lim(p.x, 18, s.width - 18), y = lim(p.y, 18, s.height - 18);
+        let x = lim(p.x, 18, s.width - 18), y = lim(p.y, x < this.corner.right + 18 ? this.corner.bottom + 18 : 18, s.height - 18);
         for (const q of put) if (Math.abs(q.x - x) < 28 && Math.abs(q.y - y) < 28) y = q.y + 29;
         put.push({ x, y });
         x -= p.t.w / 2; y -= p.t.h / 2;
@@ -234,7 +251,7 @@ export class TopicView {
       const column = spots.filter((p) => (p.x < center.x ? -1 : 1) === side).sort((a, b) => a.y - b.y);
       const gap = 10, all = column.reduce((h, p) => h + p.t.h + gap, 0);
       let last = -Infinity;
-      const top = 14, bottom = Math.max(top + 60, side < 0 ? this.floors.left : this.floors.right);
+      const top = side < 0 ? Math.max(14, this.corner.bottom) : 14, bottom = Math.max(top + 60, side < 0 ? this.floors.left : this.floors.right);
       column.forEach((p, i) => {
         const rest = column.slice(i).reduce((h, q) => h + q.t.h + gap, 0) - gap;
         let y = Math.max(last, p.y - p.t.h / 2, top);
@@ -270,6 +287,28 @@ export class TopicView {
     no.addEventListener('click', () => this.ask.close());
   }
 
+  /** Pytanie przy otwarciu: dłonie czy myszka. Zamknięcie klawiszem Esc to myszka. */
+  private choices() {
+    const option = (title: string, text: string) => {
+      const b = el('button');
+      b.type = 'button';
+      b.append(el('strong', '', title), el('span', '', text));
+      return b;
+    };
+    const hands = option('Dłońmi', 'Potrzebna jest kamera. Obraz zostaje na tym urządzeniu: nikt go nie ogląda i nigdzie się nie zapisuje. Za pierwszym razem pobierze się ok. 20 MB, w tym model dłoni z serwera Google.');
+    const pointer = option('Myszką i klawiaturą', 'Od razu, bez kamery.');
+    pointer.autofocus = true;
+    const row = el('div', 'topic-options');
+    row.append(hands, pointer);
+    const title = el('h2', '', 'Czym chcesz sterować?');
+    title.id = 'topic-choice-title';
+    this.choice.setAttribute('aria-labelledby', title.id);
+    this.choice.append(title, row, el('p', '', 'Możesz to zmienić w każdej chwili. Myszka i klawiatura działają także razem z dłońmi.'));
+    hands.addEventListener('click', () => { this.choice.close('hands'); void this.startHands(); });
+    pointer.addEventListener('click', () => this.choice.close());
+    this.choice.addEventListener('close', () => { if (this.choice.returnValue !== 'hands') this.options.onControl?.('pointer'); });
+  }
+
   private async startHands() {
     this.hand.disabled = true;
     try {
@@ -281,9 +320,11 @@ export class TopicView {
       this.hand.textContent = 'Wyłącz kamerę';
       this.help.hidden = false;
       this.root.dataset.hands = '';
+      this.options.onControl?.('hands');
     } catch (e) {
       const text = e instanceof Error ? e.message : 'Nie udało się włączyć kamery.';
       this.status.textContent = text;
+      this.options.onControl?.('pointer');
       setTimeout(() => { if (this.status.textContent === text) this.status.textContent = ''; }, 8000);
     } finally {
       this.hand.disabled = false;
@@ -305,7 +346,7 @@ export class TopicView {
     this.down.addEventListener('click', () => this.deeper(), { signal });
     this.up.addEventListener('click', () => this.higher(), { signal });
     this.hold.addEventListener('click', () => this.pause(), { signal });
-    this.hand.addEventListener('click', () => { if (this.hands) this.stopHands(); else this.ask.showModal(); }, { signal });
+    this.hand.addEventListener('click', () => { if (this.hands) { this.stopHands(); this.options.onControl?.('pointer'); } else this.ask.showModal(); }, { signal });
     this.quality.addEventListener('change', () => {
       const q = this.quality.value as Quality;
       try { localStorage.setItem(QUALITY_KEY, q); } catch { /* prywatne okno: wybór działa do zamknięcia strony */ }
@@ -314,15 +355,15 @@ export class TopicView {
       this.stage.setQuality(q);
       this.stale = true;
     }, { signal });
-    this.full.addEventListener('click', () => { if (document.fullscreenElement) void document.exitFullscreen(); else void this.root.requestFullscreen(); }, { signal });
-    document.addEventListener('fullscreenchange', () => { this.full.textContent = document.fullscreenElement === this.root ? 'Zamknij cały ekran' : 'Cały ekran'; }, { signal });
+    this.full.addEventListener('click', () => { if (document.fullscreenElement) void document.exitFullscreen(); else void this.host.requestFullscreen(); }, { signal });
+    document.addEventListener('fullscreenchange', () => { this.full.textContent = document.fullscreenElement === this.host ? 'Zamknij cały ekran' : 'Cały ekran'; }, { signal });
     let over = false;
     this.root.addEventListener('pointerenter', (e) => { over = e.pointerType === 'mouse'; }, { signal });
     this.root.addEventListener('pointerleave', () => { over = false; }, { signal });
     window.addEventListener('keydown', (e) => {
       const at = e.target as HTMLElement | null;
-      if (e.metaKey || e.ctrlKey || e.altKey || e.defaultPrevented || this.ask.open || at?.closest?.('input, textarea, select, [contenteditable]')) return;
-      if (!this.options.globalKeys && !over && !this.root.contains(at) && document.fullscreenElement !== this.root) return;
+      if (e.metaKey || e.ctrlKey || e.altKey || e.defaultPrevented || this.ask.open || this.choice.open || at?.closest?.('input, textarea, select, [contenteditable]')) return;
+      if (!this.options.globalKeys && !over && !this.root.contains(at) && document.fullscreenElement !== this.host) return;
       // Spacja na przycisku ma go nacisnąć, a nie zatrzymać ruch.
       if (e.key === ' ' && at?.closest?.('button, a')) return;
       const run: Record<string, () => void> = {
@@ -335,6 +376,7 @@ export class TopicView {
       e.preventDefault();
       if (!e.repeat || !/Down|Up| /.test(e.key)) go();
     }, { signal });
+    const release = (e: PointerEvent) => { this.pointers.delete(e.pointerId); if (!this.pointers.size) delete c.dataset.held; };
     const spot = (e: PointerEvent) => { const b = c.getBoundingClientRect(); return { x: e.clientX - b.left, y: e.clientY - b.top }; };
     c.addEventListener('pointerdown', (e) => {
       // Po kliknięciu modelu strzałki sterują nim także wtedy, gdy kursor z niego zjedzie.
@@ -346,6 +388,8 @@ export class TopicView {
     c.addEventListener('pointermove', (e) => {
       const p = spot(e), was = this.pointers.get(e.pointerId);
       if (!was) return;
+      // Puszczenie przycisku poza oknem potrafi nie dotrzeć; bez tego model jechałby za samym kursorem.
+      if (e.pointerType === 'mouse' && !e.buttons) { release(e); return; }
       if (!this.ready || this.stage.flying) { this.pointers.set(e.pointerId, p); return; }
       const others = [...this.pointers].filter(([id]) => id !== e.pointerId).map(([, q]) => q);
       if (others.length) {
@@ -357,10 +401,8 @@ export class TopicView {
       this.stage.orbit((p.x - was.x) * k, (p.y - was.y) * k, 0);
       this.pointers.set(e.pointerId, p);
     }, { signal });
-    for (const type of ['pointerup', 'pointercancel'] as const) c.addEventListener(type, (e) => {
-      this.pointers.delete(e.pointerId);
-      if (!this.pointers.size) delete c.dataset.held;
-    }, { signal });
+    for (const type of ['pointerup', 'pointercancel', 'lostpointercapture'] as const) c.addEventListener(type, release, { signal });
+    c.addEventListener('webglcontextlost', () => { this.status.textContent = 'Karta graficzna przerwała rysowanie. Odśwież stronę.'; }, { signal });
     c.addEventListener('wheel', (e) => {
       e.preventDefault();
       this.stage.zoom(Math.exp(Math.max(-60, Math.min(60, e.deltaY)) * (e.ctrlKey ? 0.012 : 0.0035)));

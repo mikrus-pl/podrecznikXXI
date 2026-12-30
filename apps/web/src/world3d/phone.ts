@@ -7,4 +7,9 @@ export function isPhone(): boolean {
   return Boolean(window.matchMedia?.("(pointer: coarse)").matches) && Math.min(screen.width, screen.height) < 600;
 }
 
+/** Komputer: głównym wskaźnikiem jest myszka albo gładzik. Tylko tu pytamy, czym sterować; tablet ma sam przycisk. */
+export function isComputer(): boolean {
+  return !window.matchMedia?.("(pointer: coarse)").matches;
+}
+
 export const handsElsewhere = "Dostępne tylko na komputerze stacjonarnym, laptopie albo tablecie.";
