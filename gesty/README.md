@@ -33,7 +33,7 @@ w zbudowanej wersji zostaje w pamięci przeglądarki.
 
 ## Podgląd jednego tematu, bez kamery
 
-`http://localhost:5191/?temat=komorka` (także `atom`, `dna`, `uklad-sloneczny`, `wulkan`, `mikroprocesor`; `&poziom=3` od razu
+`http://localhost:5191/?temat=komorka` (także `atom`, `dna`, `uklad-sloneczny`, `wulkan`, `mikroprocesor`, `serce`, `oko`; `&poziom=3` od razu
 na poziomie 3). Strzałki w dół i w górę zmieniają poziom, w lewo i w prawo obracają, `+` i `-` przybliżają; działa też myszka i dotyk.
 Spacja zatrzymuje ruch. Przycisk „Steruj dłońmi” włącza kamerę; myszka i klawiatura działają dalej.
 Domyślne progi gestów na tej stronie to wynik skanu właściciela (`src/topics/tuning.ts`); pole treningowe ma ustawienia fabryczne. Zrzuty poziomów i pomiar czasu klatki: `npm run zrzuty -- komorka`.

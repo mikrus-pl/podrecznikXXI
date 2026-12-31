@@ -169,6 +169,19 @@ export function matter(o: MatterOptions): THREE.MeshStandardMaterial {
   return m;
 }
 
+/** Cień bryły, którą porusza `move` w shaderze: bez tego cień zostałby w miejscu spoczynku. */
+export function shadowOf(o: Pick<MatterOptions, 'move' | 'head' | 'uniforms' | 'keep'>): THREE.MeshDepthMaterial {
+  const m = new THREE.MeshDepthMaterial({ side: THREE.DoubleSide });
+  const code = `${NOISE}\n${Object.entries(o.uniforms ?? {}).map(([k, u]) => `uniform ${typeOf(u.value)} ${k};`).join('\n')}\n${o.head ?? ''}\n${o.move ?? ''}`;
+  m.onBeforeCompile = (s) => {
+    Object.assign(s.uniforms, o.uniforms);
+    s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>\nvarying vec3 vAt;\n${code}`).replace('#include <begin_vertex>', '#include <begin_vertex>\nvAt = position;\ntransformed += move(position);');
+    if (o.keep) s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec3 vAt;\n${code}\n${o.keep}`).replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\nif (keep(vAt) < 0.0) discard;');
+  };
+  m.customProgramCacheKey = () => code + (o.keep ?? '');
+  return m;
+}
+
 function typeOf(v: unknown): string {
   if (typeof v === 'number') return 'float';
   if (v instanceof THREE.Color || v instanceof THREE.Vector3) return 'vec3';

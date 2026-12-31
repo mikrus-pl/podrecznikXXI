@@ -61,6 +61,9 @@ bez Reacta, bez DOM i bez plików z sieci: ten sam model działa w podglądzie, 
   Znika przez rzednące próbki, więc jednego materiału nie dziel między części o różnym `fading`.
 - `veil()`: przezroczysta warstwa z własnym shaderem (dym, blask, mgła). Musi mnożyć krycie przez `uFade`; `uTime` ustaw w `tick`.
 - `mesh.ts`: `surface` (bryła z funkcji odległości), `pipe`, `copies` (InstancedMesh), `weld`, `bend`, `dye`, `noise`, `along`.
+- `surface(…, skip)`: gdy funkcja jest odległością, omija puste obszary i bierze normalne z siatki; kilka razy szybciej (serce: 1,3 s zamiast 6 s).
+  W funkcjach liczonych miliony razy pisz `Math.sqrt` zamiast `Math.hypot`.
+- `shadowOf()`: cień bryły, którą porusza `move` albo wycina `keep`; przypisz go do `customDepthMaterial`.
 - `molecule.ts`: białka i cząsteczki jako powierzchnie.
 - Obiektyw sam dodaje cienie w zagłębieniach, cienie rzucane (`castShadow`/`receiveShadow` ustawia model), nieostrość i poświatę
   (świeci to, co jaśniejsze niż 1).
@@ -75,7 +78,19 @@ bez Reacta, bez DOM i bez plików z sieci: ten sam model działa w podglądzie, 
 - Przy zatrzymanym ruchu i nieruchomym widoku nic się nie rysuje, a na ekranie 120 Hz rysuje się co druga klatka.
 - Pomiar progu: `npm run zrzuty -- komorka --pomiar --jakosc=low`; start na wolnym procesorze: `--wolno=4`.
 
+## Dobór tematu (autor, 31 grudnia 2026)
+
+- Jeden konkretny przedmiot, w który się wchodzi (atom, procesor, serce, oko), a nie wędrówka przez kilka bytów. Głębsze poziomy to jego
+  własne części, a na końcu jest coś, co się rusza i wyjaśnia działanie.
+- Miniatura na stronie „Świat 3D”: arkusz `apps/web/src/world3d/tematy.webp`, 4 × 2 pola po 512 px na czarnym tle; serce i oko to zrzuty modeli.
+
 ## Granice i pułapki
+
+- Wycinanie w shaderze (`keep`) wyłącza szybkie odrzucanie zasłoniętych punktów. Dużą bryłę podziel: tnij tylko pas przy cięciu
+  (`trim` w `serce/ksztalt.ts`), a płaski przekrój zbuduj osobno (`slice`), wtedy jego krawędź jest ostra z każdej odległości.
+- `between(od, do)` gaśnie dopiero 0,56 poziomu dalej: przy `od` = 1,55 rzecz ma na poziomie 1 jeszcze 1% krycia i kosztuje jak cała.
+- Ruchome miejsce nie może być `anchor` poziomu ani `focus`: kadr kołysze się razem z nim. W pokazie stan modelu musi się zgadzać
+  z dopiskiem przez cały krok (serce: `open` i `closed` zatrzymują zastawkę, a krew płynie dalej).
 
 - Najgłębszy poziom kładź możliwie blisko początku układu `root` i nie rób go mniejszego niż promień ok. 2e-5: bliska płaszczyzna
   kamery kończy się na 1e-6, a cienie liczą się w pojedynczej precyzji. Jeśli skala musi być przez to umowna, napisz to w `model`.

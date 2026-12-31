@@ -112,7 +112,7 @@
 
 .world-menu {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: clamp(12px, 1.5vw, 20px);
 }
 
@@ -156,22 +156,24 @@
   color: var(--lime);
 }
 
-/* Miniatury korzystają z jednego arkusza 3 × 2. */
+/* Miniatury korzystają z jednego arkusza 4 × 2, w kolejności katalogu. */
 .world-illustration {
   display: block;
   aspect-ratio: 1;
   width: 100%;
   background: url("./tematy.webp") no-repeat;
-  background-size: 300% 200%;
+  background-size: 400% 200%;
   mix-blend-mode: screen;
 }
 
 .world-illustration[data-topic="atom"] { background-position: 0 0; }
-.world-illustration[data-topic="komorka"] { background-position: 50% 0; }
-.world-illustration[data-topic="uklad-sloneczny"] { background-position: 100% 0; }
-.world-illustration[data-topic="dna"] { background-position: 0 100%; }
-.world-illustration[data-topic="wulkan"] { background-position: 50% 100%; }
-.world-illustration[data-topic="mikroprocesor"] { background-position: 100% 100%; }
+.world-illustration[data-topic="komorka"] { background-position: 33.333% 0; }
+.world-illustration[data-topic="uklad-sloneczny"] { background-position: 66.667% 0; }
+.world-illustration[data-topic="dna"] { background-position: 100% 0; }
+.world-illustration[data-topic="wulkan"] { background-position: 0 100%; }
+.world-illustration[data-topic="mikroprocesor"] { background-position: 33.333% 100%; }
+.world-illustration[data-topic="serce"] { background-position: 66.667% 100%; }
+.world-illustration[data-topic="oko"] { background-position: 100% 100%; }
 
 .world-topic .world-illustration {
   margin-block: -6%;
@@ -310,6 +312,13 @@
   padding: 24px;
   text-align: center;
   color: #d9dbe0;
+}
+
+/* Cztery kafelki w rzędzie są węższe: strzałka ustępuje miejsca nazwie. */
+@media (min-width: 1061px) {
+  .world-topic { grid-template-columns: 36% 1fr; min-height: 104px; }
+  .world-topic strong { font-size: clamp(15px, 1.2vw, 17px); }
+  .world-topic svg { display: none; }
 }
 
 @media (max-width: 1060px) {

@@ -51,7 +51,7 @@ it("pozwala przejrzeć wszystkie tematy i wrócić do powitania bez włączania 
   expect(document.body.textContent).toContain("Jak sterować modelem");
   const links = [...document.querySelectorAll<HTMLAnchorElement>("nav a")];
   expect(links.map(link => link.querySelector("strong")?.textContent)).toEqual([
-    "Atom", "Komórka", "Układ Słoneczny", "DNA", "Wulkan", "Mikroprocesor",
+    "Atom", "Komórka", "Układ Słoneczny", "DNA", "Wulkan", "Mikroprocesor", "Serce", "Oko",
   ]);
   expect(new Set(links.map(link => link.pathname)).size).toBe(links.length);
   // Na stronie trybu są opisy gestów z rysunkami.

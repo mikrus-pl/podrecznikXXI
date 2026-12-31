@@ -208,6 +208,7 @@
 .topic-board .way-on { stroke: #cfd6e2; stroke-width: 5; stroke-linecap: round; stroke-dasharray: 2 12; }
 /* komórka */
 .topic-board .mark-ring { fill: none; stroke: var(--topic-accent); stroke-width: 4; }
+.topic-board .stem-grey { stroke: #aeb7c4; stroke-width: 6; stroke-linecap: round; }
 .topic-board .stem-thin { stroke: #6cc58f; stroke-width: 6; stroke-linecap: round; }
 .topic-board .air { stroke: #8fb4e8; stroke-width: 7; stroke-linecap: round; }
 .topic-board .house { fill: #56647a; }
@@ -250,6 +251,48 @@
 .topic-board .tire { fill: #0a0d12; stroke: #8b97a8; stroke-width: 4; }
 .topic-board .pull { stroke: var(--topic-accent); stroke-width: 9; stroke-linecap: round; animation: topic-tug 8s linear infinite; }
 
+/* serce */
+.topic-board .flesh { fill: #a8433a; }
+.topic-board .cavity { fill: #3a1518; }
+.topic-board .blood { fill: #ff5a4a; }
+.topic-board .flap { stroke: #ffe0cf; stroke-width: 11; stroke-linecap: round; }
+.topic-board .cordline { stroke: #ffe0cf; stroke-width: 3; }
+.topic-board .side-b { fill: #3f5aa8; }
+.topic-board .side-r { fill: #d2453a; }
+.topic-board .shine { fill: rgb(255 255 255 / .28); }
+.topic-board .cup-ear { stroke: rgb(220 235 255 / .8); stroke-width: 7; }
+.topic-board .pulse { stroke: #ff7a68; stroke-width: 7; stroke-linejoin: round; stroke-linecap: round; }
+.topic-board .stream { stroke-width: 11; stroke-linecap: round; stroke-dasharray: 1 23; animation: topic-stream 1s linear infinite; }
+.topic-board .stream.b { stroke: #7f9cf0; }
+.topic-board .stream.r { stroke: #ff5a4a; }
+.topic-board :is(.wall-thin, .wall-thick) { stroke: #a8433a; }
+.topic-board .wall-thin { stroke-width: 13; }
+.topic-board .wall-thick { stroke-width: 46; }
+.topic-board .ring-line { fill: none; stroke: var(--topic-accent); stroke-width: 6; }
+
+/* oko */
+.topic-board .white { fill: #f3efe6; }
+.topic-board .iris { fill: #4d8aa0; }
+.topic-board .red-apple { fill: #e5533f; }
+.topic-board .grey-apple { fill: #8b97a8; }
+.topic-board .eye-wall { fill: #1b2534; stroke: #e9e4dc; stroke-width: 9; }
+.topic-board .cornea { stroke: #a9cbdc; stroke-width: 8; stroke-linecap: round; }
+.topic-board .loupe { fill: none; stroke: #aeb7c4; stroke-width: 12; }
+.topic-board :is(.beam-y, .beam-b) { stroke: #ffd98a; stroke-width: 6; stroke-linecap: round; }
+.topic-board .beam-b { stroke: #7fc4ff; }
+.topic-board .beam-y.wide { stroke-width: 14; }
+.topic-board .rod { fill: #b05fae; }
+.topic-board .pale { fill: #e2b4d2; }
+.topic-board .neck { stroke: #e2b4d2; stroke-width: 8; }
+.topic-board .cone-r { fill: #e0705c; }
+.topic-board .on { animation: topic-in .5s both; }
+.topic-board .coin { fill: #b05fae; stroke: #e2b4d2; stroke-width: 5; }
+.topic-board .coin.hit { animation: topic-hit 3s infinite both; }
+.topic-board .mid-cell { fill: #3fa7a0; }
+.topic-board .send-cell { fill: #e0a545; }
+.topic-board .stream.y { stroke: #ffd98a; }
+.topic-board .brain { fill: #d99a92; }
+
 /* Ruch. Obrazek robi to, o czym mówi zdanie, i robi to w kółko, żeby nie trzeba było się spieszyć. */
 .topic-board .run { animation: topic-run 4.2s linear infinite; }
 .topic-board .bounce { animation: topic-bounce 1.9s ease-in-out infinite alternate; }
@@ -290,6 +333,16 @@
 @keyframes topic-fly { 0%, 12% { transform: none; } 82%, 100% { transform: translateX(-370px); opacity: 0; } }
 @keyframes topic-lane { to { transform: translateX(532px); } }
 @keyframes topic-tug { 0%, 5% { opacity: 1; } 12%, 90% { opacity: 0; } 98%, 100% { opacity: 1; } }
+@keyframes topic-ride { 0% { opacity: 0; } 12%, 84% { opacity: 1; } 100% { transform: translate(var(--x), var(--y)); opacity: 0; } }
+@keyframes topic-nudge { from { transform: translateY(14px); } to { transform: translateY(-34px); } }
+@keyframes topic-squash { 0%, 62%, 100% { transform: none; } 26% { transform: scale(1.04, .62); } }
+@keyframes topic-jet { 0%, 12% { transform: none; opacity: 0; } 18% { opacity: 1; } 34% { transform: translate(84px, 22px); opacity: 1; } 46%, 100% { transform: translate(110px, 116px); opacity: 0; } }
+@keyframes topic-thump { 0% { transform: scale(.7); opacity: .15; } 7% { transform: scale(1.12); opacity: 1; } 16% { transform: none; } 45%, 100% { opacity: .15; } }
+@keyframes topic-stream { to { stroke-dashoffset: -24; } }
+@keyframes topic-ring { 0% { transform: scale(.08); opacity: 1; } 100% { transform: scale(1); opacity: 0; } }
+@keyframes topic-pierce { 0% { transform: none; opacity: 0; } 10% { opacity: 1; } 55% { transform: translateX(318px); opacity: 1; } 60%, 100% { transform: translateX(326px); opacity: 0; } }
+@keyframes topic-hit { 0%, 54% { fill: #b05fae; } 60%, 82% { fill: #ffd98a; } 100% { fill: #b05fae; } }
+@keyframes topic-tap { 0% { transform: translateX(-30px); opacity: 0; } 20% { opacity: 1; } 50% { transform: translateX(74px); opacity: 1; } 58%, 100% { transform: translateX(82px); opacity: 0; } }
 /* Kolejność: co ma się pojawić najpierw, a co dopiero, gdy wiadomo, o co chodzi. */
 .topic-board :is(.r1, .r2, .r3, .r4, .r5, .r6) { animation: topic-in .5s both; }
 .topic-board .flow { stroke-dasharray: 1; animation: topic-draw 1.1s ease-in-out both; }

@@ -43,4 +43,16 @@ export const worldTopics: WorldTopic[] = [
     question: "Jak mały jest przełącznik w sercu komputera?",
     levels: ["Mikroprocesor", "Pojedynczy rdzeń", "Bramka logiczna", "Tranzystor"],
   },
+  {
+    id: "serce",
+    title: "Serce",
+    question: "Po co serce bije?",
+    levels: ["Bijące serce", "Serce w przekroju", "Zastawka z bliska"],
+  },
+  {
+    id: "oko",
+    title: "Oko",
+    question: "Co robi światło, gdy wpada do oka?",
+    levels: ["Oko w przekroju", "Siatkówka z pręcikami i czopkami", "Pojedynczy pręcik", "Rodopsyna, która łapie światło"],
+  },
 ];

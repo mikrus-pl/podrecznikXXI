@@ -10,4 +10,6 @@ export const TOPICS: Topic[] = [
   { id: 'dna', title: 'DNA', question: 'Co łączy dwie nici DNA?', load: async () => (await import('./dna/index')).dna },
   { id: 'wulkan', title: 'Wulkan', question: 'Co można znaleźć w magmie pod wulkanem?', load: async () => (await import('./wulkan/index')).volcano },
   { id: 'mikroprocesor', title: 'Mikroprocesor', question: 'Jak mały jest przełącznik w sercu komputera?', load: async () => (await import('./mikroprocesor/index')).processor },
+  { id: 'serce', title: 'Serce', question: 'Po co serce bije?', load: async () => (await import('./serce/index')).heart },
+  { id: 'oko', title: 'Oko', question: 'Co robi światło, gdy wpada do oka?', load: async () => (await import('./oko/index')).eye },
 ];

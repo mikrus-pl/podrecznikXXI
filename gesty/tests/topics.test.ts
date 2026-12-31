@@ -130,7 +130,7 @@ for (const topic of TOPICS) test(`temat „${topic.title}”: pokaz da się obej
     for (let t = 0; t < 2; t += 1 / 20) w.step((now += 50), 1 / 20);
     assert.ok(s.say.length <= 46 && s.more.length <= 150, `za długi krok: ${s.say} (${s.say.length}, ${s.more.length})`);
     // Pokaz jest dla kogoś, kto widzi to pierwszy raz: fachowe nazwy mogą stać tylko w `term`.
-    const hard = /tranzystor|dren|napięci|bramk|NAND|mitochondri|syntaz|ATP|proton|neutron|kwark|gluon|nukleotyd|aminokwas|wodorow|magm|oliwin|jądr|orbit|rezonans/i.exec(`${s.say} ${s.more} ${s.picture.replace(/<[^>]*>/g, ' ')} ${(s.tags ?? []).map((t) => t.text)}`);
+    const hard = /tranzystor|dren|napięci|bramk|NAND|mitochondri|syntaz|ATP|proton|neutron|kwark|gluon|nukleotyd|aminokwas|wodorow|magm|oliwin|jądr|orbit|rezonans|zastawk|przedsion|komora|komory|aort|tętnic|skurcz|wieńcow|siatków|pręcik|czop[ek]|rodops|retinal|rogów|tęczów|źrenic/i.exec(`${s.say} ${s.more} ${s.picture.replace(/<[^>]*>/g, ' ')} ${(s.tags ?? []).map((t) => t.text)}`);
     assert.equal(hard, null, `${s.say}: trudne słowo „${hard?.[0]}”`);
     assert.ok((s.tags?.length ?? 0) <= 2, `${s.say}: za dużo dopisków`);
     for (const { text, at } of s.tags ?? []) {

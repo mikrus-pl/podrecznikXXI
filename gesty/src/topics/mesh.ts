@@ -7,15 +7,22 @@ export type Field = (x: number, y: number, z: number) => number;
 /**
  * Siatka powierzchni f = 0 (ujemne w środku), metodą „surface nets”: gładka i bez schodków.
  * `n` to liczba oczek w każdym kierunku. Normalne pochodzą z samej funkcji.
+ * `skip`: gdy f jest odległością, bloki dalsze od powierzchni niż ich rozmiar plus ten zapas liczy się jednym pomiarem.
  */
-export function surface(f: Field, min: THREE.Vector3, max: THREE.Vector3, n: [number, number, number]): THREE.BufferGeometry {
+export function surface(f: Field, min: THREE.Vector3, max: THREE.Vector3, n: [number, number, number], skip = 0): THREE.BufferGeometry {
   const [nx, ny, nz] = n;
   const sx = (max.x - min.x) / nx, sy = (max.y - min.y) / ny, sz = (max.z - min.z) / nz;
   const wx = nx + 1, wy = ny + 1;
   const v = new Float32Array(wx * wy * (nz + 1));
-  for (let k = 0, i = 0; k <= nz; k++) for (let j = 0; j <= ny; j++) for (let x = 0; x <= nx; x++) v[i++] = f(min.x + x * sx, min.y + j * sy, min.z + k * sz);
+  const step = skip > 0 ? 5 : nx + ny + nz + 3, far = Math.hypot(sx, sy, sz) * 2.6 + skip;
+  for (let c = 0; c <= nz; c += step) for (let b = 0; b <= ny; b += step) for (let a = 0; a <= nx; a += step) {
+    const near = skip > 0 ? f(min.x + (a + 2) * sx, min.y + (b + 2) * sy, min.z + (c + 2) * sz) : 0, one = Math.abs(near) > far;
+    for (let k = c; k <= nz && k < c + step; k++) for (let j = b; j <= ny && j < b + step; j++) for (let x = a; x <= nx && x < a + step; x++) {
+      v[x + wx * (j + wy * k)] = one ? near : f(min.x + x * sx, min.y + j * sy, min.z + k * sz);
+    }
+  }
   const at = new Int32Array(nx * ny * nz).fill(-1);
-  const pos: number[] = [], index: number[] = [];
+  const pos: number[] = [], index: number[] = [], slope: number[] = [];
   const corner = [0, 1, wx, wx + 1, wx * wy, wx * wy + 1, wx * wy + wx, wx * wy + wx + 1];
   const edges = [[0, 1], [2, 3], [4, 5], [6, 7], [0, 2], [1, 3], [4, 6], [5, 7], [0, 4], [1, 5], [2, 6], [3, 7]];
   for (let k = 0; k < nz; k++) for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
@@ -35,6 +42,11 @@ export function surface(f: Field, min: THREE.Vector3, max: THREE.Vector3, n: [nu
     }
     at[i + nx * (j + ny * k)] = pos.length / 3;
     pos.push(min.x + (i + x / m) * sx, min.y + (j + y / m) * sy, min.z + (k + z / m) * sz);
+    if (skip > 0) {
+      // Normalna z wartości w rogach oczka: bez sześciu dodatkowych pomiarów na każdy wierzchołek.
+      const u = x / m, w = y / m, q = z / m, c = (n: number) => v[o + corner[n]], mix = (a: number, b: number, t: number) => a + (b - a) * t;
+      slope.push(mix(mix(c(1) - c(0), c(3) - c(2), w), mix(c(5) - c(4), c(7) - c(6), w), q) / sx, mix(mix(c(2) - c(0), c(3) - c(1), u), mix(c(6) - c(4), c(7) - c(5), u), q) / sy, mix(mix(c(4) - c(0), c(5) - c(1), u), mix(c(6) - c(2), c(7) - c(3), u), w) / sz);
+    }
   }
   const quad = (a: number, b: number, c: number, d: number, flip: boolean) => {
     if (a < 0 || b < 0 || c < 0 || d < 0) return;
@@ -52,8 +64,9 @@ export function surface(f: Field, min: THREE.Vector3, max: THREE.Vector3, n: [nu
   const e = Math.min(sx, sy, sz) * 0.5;
   for (let i = 0; i < p.length; i += 3) {
     const x = p[i], y = p[i + 1], z = p[i + 2];
-    const a = f(x + e, y, z) - f(x - e, y, z), b = f(x, y + e, z) - f(x, y - e, z), c = f(x, y, z + e) - f(x, y, z - e);
-    const l = Math.hypot(a, b, c) || 1;
+    const own = skip > 0;
+    const a = own ? slope[i] : f(x + e, y, z) - f(x - e, y, z), b = own ? slope[i + 1] : f(x, y + e, z) - f(x, y - e, z), c = own ? slope[i + 2] : f(x, y, z + e) - f(x, y, z - e);
+    const l = Math.sqrt(a * a + b * b + c * c) || 1;
     nrm[i] = a / l; nrm[i + 1] = b / l; nrm[i + 2] = c / l;
   }
   g.setAttribute('position', new THREE.BufferAttribute(p, 3));
