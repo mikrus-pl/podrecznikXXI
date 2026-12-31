@@ -242,8 +242,8 @@ export function finfet(): Transistor {
     const j = fixed === null ? k : turned;
     gate.value = j * j * (3 - 2 * j);
     const on = gate.value > 0.5;
-    says.gate = on ? 'kurek: jest sygnał' : 'kurek: nie ma sygnału';
-    says.channel = on ? 'droga otwarta: prąd płynie' : 'droga zamknięta';
+    says.gate = on ? 'kurek kranu dla prądu: jest sygnał' : 'kurek kranu dla prądu: nie ma sygnału';
+    says.channel = on ? 'droga prądu przez kran: otwarta' : 'droga prądu przez kran: zamknięta';
     knob.open.value = gate.value;
     knob.on.value = toward(knob.on.value, sent, dt * 5);
     knob.turn();

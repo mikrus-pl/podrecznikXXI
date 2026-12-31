@@ -64,15 +64,15 @@ export function processor(): Body {
 
   const a = plate.marks, s = stack.marks, g = gate.marks, f = fet.marks;
   const L = {
-    a: { text: '', at: g.a, more: 'Tym kabelkiem przychodzi sygnał, zwykle od innego takiego zespołu. Jest albo go nie ma, nic pośrodku.' },
-    b: { text: '', at: g.b, more: 'Drugi sygnał działa tak samo jak pierwszy. Każdy z nich obsługuje dwa krany: jeden na dole i jeden na górze.' },
-    y: { text: '', at: g.y, more: 'To odpowiedź całego zespołu. Biegnie stąd do następnych. Gaśnie tylko wtedy, gdy oba sygnały są włączone.' },
+    a: { text: '', at: g.a, more: 'Procesor to część komputera, która liczy. Maleńkie krany przepuszczają w nim prąd albo go zatrzymują, a sterują nimi dwa kabelki, A i B. Sygnał to po prostu prąd: jest albo go nie ma.' },
+    b: { text: '', at: g.b, more: 'Procesor to część komputera, która liczy. Maleńkie krany przepuszczają w nim prąd albo go zatrzymują, a sterują nimi dwa kabelki, A i B. Sygnał z kabelka B jeden kran otwiera, a drugi zamyka.' },
+    y: { text: '', at: g.y, more: 'Procesor to część komputera, która liczy. Kabelek z prądem znaczy w nim „tak”, a bez prądu „nie”. Ten gaśnie tylko wtedy, gdy prąd przyjdzie naraz dwoma innymi kabelkami, A i B.' },
     n: { text: '', at: g.n, enter: true },
-    p: { text: '', at: g.p, more: 'Te dwa krany działają na odwrót: otwierają się, gdy sygnału nie ma. Wtedy wyjście dostaje prąd i świeci.' },
-    gate: { text: '', at: f.gate, more: 'To kurek kranu. Gdy przychodzi do niego sygnał, otwiera drogę pod spodem. Nazwa ze szkoły: bramka.' },
-    channel: { text: '', at: f.channel, more: 'Sygnał z góry przyciąga tu kulki prądu, jak magnes opiłki. Robi się z nich droga na drugą stronę. Nazwa ze szkoły: kanał.' },
-    source: { text: 'stąd rusza prąd', at: f.source, more: 'Tu czekają kulki prądu. Ruszają, gdy tylko otworzy się droga. Nazwa ze szkoły: źródło.' },
-    drain: { text: 'tu prąd dopływa', at: f.drain, more: 'Kulki docierają tu tylko wtedy, gdy kran jest odkręcony. Nazwa ze szkoły: dren, czyli odpływ.' },
+    p: { text: '', at: g.p, more: 'W procesorze komputera są dwa rodzaje maleńkich kranów. Dolne otwierają się, gdy przychodzi sygnał, a te górne odwrotnie: gdy sygnału nie ma.' },
+    gate: { text: '', at: f.gate, more: 'W procesorze komputera są maleńkie krany, które zamiast wody puszczają prąd. Kurkiem nie kręci ręka, tylko sygnał, czyli prąd z innego kabelka. Nazwa ze szkoły: bramka.' },
+    channel: { text: '', at: f.channel, more: 'W procesorze komputera są maleńkie krany, które puszczają prąd albo go zatrzymują. To jest droga przez środek takiego kranu. Otwiera ją sygnał. Nazwa ze szkoły: kanał.' },
+    source: { text: 'początek kranu: stąd rusza prąd', at: f.source, more: 'W procesorze komputera są maleńkie krany, które puszczają prąd albo go zatrzymują. Na początku kranu czeka prąd, czyli białe kulki. Rusza, gdy kran się otworzy. Nazwa ze szkoły: źródło.' },
+    drain: { text: 'koniec kranu: tu prąd dopływa', at: f.drain, more: 'To koniec maleńkiego kranu dla prądu. Takich kranów są w procesorze komputera miliardy. Białe kulki, czyli prąd, docierają tu tylko wtedy, gdy kran jest otwarty. Nazwa ze szkoły: dren.' },
   } satisfies Record<string, Label>;
   const tell = () => {
     L.a.text = gate.says.a; L.b.text = gate.says.b; L.y.text = gate.says.y; L.n.text = gate.says.n; L.p.text = gate.says.p;
@@ -109,38 +109,38 @@ export function processor(): Body {
     levels: [
       {
         show: 'Jak komputer liczy 2 + 2?',
-        name: 'Procesor', note: 'To on liczy wszystko w komputerze. Jest wielki jak paznokieć, a ma w środku ponad 10 miliardów maleńkich kranów dla prądu.',
-        model: 'Układ odwrócono: w komputerze strona z połączeniami leży pod spodem, przylutowana do płytki. Rozkład części uproszczono.',
+        name: 'Procesor komputera', note: 'Procesor to część komputera i telefonu, która wszystko liczy. Ma wielkość paznokcia, a w środku ponad 10 miliardów maleńkich kranów: puszczają prąd albo go zatrzymują.',
+        model: 'Procesor odwrócono: w komputerze strona z połączeniami leży pod spodem, przylutowana do płytki. Rozkład części uproszczono.',
         anchor: mark(root, a.center.position.clone().add(V(-0.6, 0, 1.6)).multiplyScalar(MM)), radius: 0.5, view: V(-0.2, 1.05, 1).normalize(), up: V(0, 1, 0), look: LOOK,
         labels: [
-          { text: 'tu się liczy', at: a.core, enter: true }, { text: 'podręczna pamięć', more: 'Tu procesor odkłada to, co zaraz znów się przyda. Sięga tu dużo szybciej niż do zwykłej pamięci komputera.', at: a.l3 }, { text: 'część od obrazu', more: 'Liczy to, co widać na ekranie. Ma wielu małych pracowników: każdy maluje swój kawałek obrazu, wszyscy naraz.', at: a.gpu }, { text: 'drzwi do pamięci', more: 'Tędy procesor wymienia dane ze zwykłą pamięcią komputera, która jest osobną częścią.', at: a.edge },
-          { text: 'zapasy prądu', more: 'Gdy procesor nagle potrzebuje więcej prądu, dostaje go od razu stąd. Nazwa ze szkoły: kondensatory.', at: a.caps }, { text: 'płytka z kabelkami', more: 'Miedziane kreski to płaskie kabelki. Łączą procesor z resztą komputera.', at: a.board },
+          { text: 'część procesora, która liczy', at: a.core, enter: true }, { text: 'podręczna pamięć procesora', more: 'Procesor to część komputera, która liczy. Tu odkłada to, co zaraz znów się przyda. Sięga tu dużo szybciej niż do zwykłej pamięci komputera.', at: a.l3 }, { text: 'część procesora, która rysuje obraz', more: 'Dzieli obraz na ekranie komputera na małe kawałki i dla wszystkich naraz wylicza kolory. Dzięki temu ruch w grach jest płynny.', at: a.gpu }, { text: 'drzwi z procesora do pamięci komputera', more: 'Procesor to część komputera, która liczy. Tędy pobiera z pamięci liczby i odsyła do niej gotowe wyniki. Pamięć to osobna część, która leży obok.', at: a.edge },
+          { text: 'zapasy prądu dla procesora', more: 'Procesor to część komputera, która liczy. Gdy nagle potrzebuje więcej prądu, dostaje go od razu stąd. Nazwa ze szkoły: kondensatory.', at: a.caps }, { text: 'płytka z kabelkami pod procesorem', more: 'Procesor to część komputera, która liczy. Miedziane kreski na płytce to płaskie kabelki, które łączą go z resztą komputera.', at: a.board },
         ],
       },
       {
-        show: 'Co tu się dzieje?',
-        name: 'Z bliska: piętra kabelków', note: 'To miasto z kabelków. Na samym dole są krany dla prądu, a nad nimi kilkanaście pięter miedzianych dróg, którymi biegną sygnały.',
-        model: 'Piętra odsłonięto, żeby było je widać. Świecące impulsy to sygnały; naprawdę są ok. 10 miliardów razy szybsze.',
+        show: 'Jak komputer zapisuje liczby?',
+        name: 'Piętra kabelków w procesorze komputera', note: 'Procesor to część komputera, która liczy. Na dole ma maleńkie krany, które puszczają albo zatrzymują prąd. Nad nimi jest kilkanaście pięter kabelków, którymi biegną sygnały.',
+        model: 'Piętra kabelków odsłonięto, żeby było je widać. Świecące punkty to sygnały; naprawdę są ok. 10 miliardów razy szybsze.',
         anchor: s.view, radius: 6 * UM, view: V(0.2, 0.36, 1).normalize(), up: V(0, 1, 0), look: { ...LOOK, top: '#28344e', bottom: '#0a0d18', fog: [6, 160], blur: 0.15, exposure: 1.1 },
         labels: [
-          { text: 'na dole: krany dla prądu', at: s.floor, enter: true }, { text: 'na górze: grube, dla prądu', more: 'Te kabelki są najgrubsze, bo rozprowadzają prąd po całym procesorze. Przez cienkie płynąłby z trudem.', at: s.top }, { text: 'niżej: coraz cieńsze', more: 'Najcieńsze łączą sąsiadów, jak małe uliczki. Grubsze, wyżej, prowadzą dalej, jak autostrady.', at: s.step },
-          { text: 'sygnał w drodze', more: 'Procesor pracuje w równym rytmie, kilka miliardów uderzeń na sekundę. Z każdym uderzeniem sygnały ruszają dalej.', at: s.pulse },
+          { text: 'krany dla prądu na dnie procesora', at: s.floor, enter: true }, { text: 'najgrubsze kabelki w procesorze komputera', more: 'Leżą na samej górze procesora i rozprowadzają prąd po całym jego wnętrzu. Przez cienkie kabelki prąd płynąłby z trudem.', at: s.top }, { text: 'cienkie kabelki w procesorze komputera', more: 'Prowadzą prąd między miliardami maleńkich kranów, które go puszczają albo zatrzymują. Najcieńsze są jak uliczki do sąsiada, a grubsze, położone wyżej, jak autostrady.', at: s.step },
+          { text: 'sygnał biegnie kabelkiem w procesorze', more: 'Procesor to część komputera, która liczy. Robi to krótkimi porcjami prądu, czyli sygnałami. Wysyła je kilka miliardów razy na sekundę.', at: s.pulse },
         ],
       },
       {
-        show: 'Co tu się dzieje?', pace: 0.5,
-        name: 'Cztery krany razem', note: 'Cztery krany pilnują jednej zasady: wyjście gaśnie tylko wtedy, gdy oba sygnały są włączone. Z samych takich zespołów można zbudować cały procesor.',
+        show: 'Jak liczą krany dla prądu?', pace: 0.5,
+        name: 'Cztery krany dla prądu w procesorze', note: 'Procesor to część komputera, która liczy. Ma miliardy maleńkich kranów: puszczają prąd albo go zatrzymują. Te cztery razem sprawdzają jedno: czy prąd przyszedł dwoma kabelkami naraz.',
         model: 'Świecący na żółto kabelek ma sygnał, niebieski kran jest otwarty, a białe kulki to prąd. Część kabelków zdjęto, żeby było widać środek.',
         anchor: g.center, radius: 122 * NM, view: V(0.36, 1.3, 1).normalize(), up: V(0, 1, 0), look: { ...LOOK, top: '#202a44', bottom: '#070912', blur: 0.8, fog: [1.6, 7], exposure: 1.0, power: 2.3, from: [-0.3, 0.9, 0.7] },
-        labels: [L.a, L.b, L.y, L.n, L.p, { text: 'stąd płynie prąd', more: 'Tu prąd jest zawsze. Gdy otworzy się górny kran, wyjście dostaje go stąd i się zapala. Nazwa ze szkoły: zasilanie.', at: g.hi }, { text: 'tędy prąd odpływa', more: 'To jakby odpływ w zlewie. Gdy oba dolne krany się otworzą, sygnał z wyjścia ucieka tędy i wyjście gaśnie.', at: g.lo }],
+        labels: [L.a, L.b, L.y, L.n, L.p, { text: 'stąd prąd płynie do kranów w procesorze', more: 'Prąd jest tu zawsze, jak w gniazdku. Gdy maleńki kran w procesorze komputera się otworzy, prąd płynie stąd dalej, do następnego kabelka. Nazwa ze szkoły: zasilanie.', at: g.hi }, { text: 'odpływ dla prądu w procesorze', more: 'Procesor to część komputera, która liczy. Są w nim maleńkie krany dla prądu. Gdy otworzą się oba krany nad tym miejscem, prąd ucieka tędy jak woda w zlewie, a kabelek z odpowiedzią gaśnie.', at: g.lo }],
       },
       {
-        show: 'Co tu się dzieje?', pace: 0.7,
-        name: 'Jeden kran dla prądu', note: 'Sygnał z góry otwiera drogę i prąd płynie. Bez sygnału droga znika. Cały kran jest szeroki na 16 atomów.',
-        model: 'Przód zdjęto, żeby było widać środek. Białe kulki to elektrony, czyli prąd; naprawdę są ok. 10 bilionów razy szybsze.',
+        show: 'Jak działa kran dla prądu?', pace: 0.7,
+        name: 'Kran dla prądu, czyli tranzystor', note: 'Procesor, czyli część komputera, która liczy, ma miliardy takich maleńkich kranów. Sygnał otwiera kran i prąd płynie, a bez sygnału stoi. Kran jest szeroki tylko na 16 atomów.',
+        model: 'Przód kranu zdjęto, żeby było widać środek. Białe kulki to elektrony, czyli prąd; naprawdę są ok. 10 bilionów razy szybsze.',
         anchor: f.center, radius: 34 * NM, view: V(0.42, 0.5, 0.76).normalize(), up: V(0, 1, 0), look: { ...LOOK, top: '#1a2540', bottom: '#05070e', blur: 0.45, fog: [1.6, 6], exposure: 1.05 },
         labels: [
-          L.gate, L.channel, L.source, L.drain, { text: 'szerokość: 16 atomów', more: 'Włos jest ponad 10 tysięcy razy grubszy. Dlatego na jednym paznokciu mieszczą się miliardy takich kranów.', at: f.section }, { text: 'cieniutka przegroda', more: 'Oddziela sygnał od drogi dla prądu. Sygnał działa przez nią, tak jak magnes działa przez kartkę.', at: f.film },
+          L.gate, L.channel, L.source, L.drain, { text: 'kran dla prądu szeroki na 16 atomów', more: 'Taki kran przepuszcza prąd albo go zatrzymuje. Włos jest od niego ponad 10 tysięcy razy grubszy, dlatego procesor komputera, mały jak paznokieć, mieści miliardy kranów.', at: f.section }, { text: 'cienka przegroda w kranie dla prądu', more: 'W procesorze komputera są maleńkie krany dla prądu. Kurek takiego kranu nie dotyka prądu, bo dzieli je ta przegroda. Działa przez nią jak magnes przez kartkę.', at: f.film },
         ],
       },
     ],

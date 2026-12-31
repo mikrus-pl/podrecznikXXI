@@ -315,8 +315,17 @@ export class TopicView {
   private corner = { bottom: 0, right: 0 };
   /** Dół przycisku pokazu w prawym górnym rogu. */
   private ceiling = 14;
+  /** Podpis zawinięty do dwóch linii miałby z boku pustkę, bo przeglądarka zostawia mu pełną szerokość. */
+  private tighten(e: HTMLElement) {
+    e.style.width = '';
+    const lines = [...e.lastElementChild!.getClientRects()];
+    if (lines.length < 2) return;
+    const box = e.getBoundingClientRect(), left = Math.min(...lines.map((r) => r.left)) - box.left;
+    e.style.width = `${Math.ceil(Math.max(...lines.map((r) => r.right)) - box.left + left)}px`;
+  }
+
   private measure() {
-    for (const t of this.tags) { t.w = t.el.offsetWidth; t.h = t.el.offsetHeight; }
+    for (const t of this.tags) { this.tighten(t.el); t.w = t.el.offsetWidth; t.h = t.el.offsetHeight; }
     this.notes.measure();
     const { top, left } = this.root.getBoundingClientRect(), taken = this.options.corner?.getBoundingClientRect();
     this.corner = taken ? { bottom: taken.bottom - top + 12, right: taken.right - left + 12 } : { bottom: 0, right: 0 };

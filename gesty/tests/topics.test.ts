@@ -50,14 +50,18 @@ for (const topic of TOPICS) test(`temat „${topic.title}”: poziomy, podpisy i
       assert.equal(w.at?.level, i + 1);
       run(3);
       assert.ok(l.name && l.note && l.model, `${l.name}: brakuje nazwy, opisu albo zdania o umowności`);
+      begins(l.note);
+      if (l.show) assert.ok(!/co tu się dzieje|jak to działa/i.test(l.show) && l.show.length <= 40, `przycisk „${l.show}” ma pytać o konkret`);
       assert.ok(l.radius > 0 && l.radius < before, `${l.name}: głębszy poziom ma pokazywać mniejszy fragment`);
       l.anchor.getWorldPosition(p);
       assert.ok(p.toArray().every(Number.isFinite), l.name);
       if (i) assert.ok(p.distanceTo(was) < before * (places ? 2.2 : 1.6), `${l.name}: leży poza poprzednim poziomem`);
       assert.ok(l.labels.length >= 2 && l.labels.length <= (places && !i ? 10 : 8), `${l.name}: ${l.labels.length} podpisów`);
       for (const { text, at, enter, more } of l.labels) {
-        assert.ok(enter || (more && more.length > 25 && more.length <= 150), `${l.name}: podpis „${text}” potrzebuje krótkiego wyjaśnienia (${more?.length ?? 0} znaków)`);
+        assert.ok(enter || (more && more.length > 25 && more.length <= 200), `${l.name}: podpis „${text}” potrzebuje krótkiego wyjaśnienia (${more?.length ?? 0} znaków)`);
         assert.ok(text.length > 1 && text.length <= 44, `za długi podpis: ${text}`);
+        alone(text);
+        if (more) begins(more);
         assert.ok(at.getWorldPosition(new THREE.Vector3()).distanceTo(p) < l.radius * 2.2, `${l.name}: podpis „${text}” jest poza kadrem`);
         if (typeof enter === 'string') assert.ok(places?.some((x) => x.id === enter && !x.hidden), `${l.name}: „${text}” prowadzi donikąd`);
       }
@@ -84,6 +88,16 @@ for (const topic of TOPICS) test(`temat „${topic.title}”: poziomy, podpisy i
  * Zachowanie prawdziwej sceny tematu bez karty graficznej: metody `TopicStage` na świecie, który nie rysuje.
  * Sprawdza to, co widzi uczeń: oglądane miejsce ma zostać w kadrze, cokolwiek zrobią dłonie.
  */
+/** Uczeń czyta jedną tabliczkę i nie zna reszty („wybuch CZEGO?”). Jedno słowo wystarcza tylko nazwie własnej, np. Mars. */
+function alone(text: string) {
+  assert.ok(/\s/.test(text.trim()) || /^[A-ZŁŚŻŹĆ][a-ząćęłńóśżź]+$/.test(text), `„${text}”: czego? Samo to słowo nic nie mówi komuś bez kontekstu`);
+}
+/** Zdanie zaczęte od środka odsyła do czegoś, czego czytelnik nie widział. */
+function begins(text: string) {
+  const loose = /^(ona?|oni|one|ono|jego|jej|ich|też|także|potem|dlatego|więc|bo|aż|ale|i|a potem|w dodatku|stąd|drug[aie]|ważą|ma|są)(?=[\s,…])/i.exec(text);
+  assert.equal(loose, null, `„${text}” zaczyna się od środka („${loose?.[0]}”)`);
+}
+
 function stageOf(name: string, body: ConstructorParameters<typeof Item>[2]) {
   const w = new TopicWorld(name, body);
   for (const k of ['zoom', 'reach', 'distance', 'spot', 'around', 'rotate', 'rotateAxis', 'keep', 'room']) {
@@ -160,14 +174,16 @@ for (const topic of TOPICS) test(`temat „${topic.title}”: pokazy da się obe
       const l = w.item.levels[s.level - 1];
       s.set?.();
       for (let t = 0; t < 2; t += 1 / 20) w.step((now += 50), 1 / 20);
-      assert.ok(s.say.length <= 46 && s.more.length <= 150, `za długi krok: ${s.say} (${s.say.length}, ${s.more.length})`);
+      assert.ok(s.say.length <= 46 && s.more.length <= 180, `za długi krok: ${s.say} (${s.say.length}, ${s.more.length})`);
+      begins(s.say);
       // Pokaz jest dla kogoś, kto widzi to pierwszy raz: fachowe nazwy mogą stać tylko w `term`.
       const hard = /tranzystor|dren|napięci|bramk|NAND|mitochondri|syntaz|ATP|proton|neutron|kwark|gluon|nukleotyd|aminokwas|wodorow|magm|oliwin|jądr|orbit|rezonans|zastawk|przedsion|komora|komory|aort|tętnic|skurcz|wieńcow|siatków|pręcik|czop[ek]|rodops|retinal|rogów|tęczów|źrenic|magnetosfer|magnetopauz|koronaln|rozbłysk|plazm|protuberancj|(^|\s)jon(y|ów|ami)\b|cieplarnian|stycz(n|nej)|bezwładnoś/i.exec(`${s.say} ${s.more} ${(s.tags ?? []).map((t) => (typeof t.text === 'string' ? t.text : t.text()))}`);
       assert.equal(hard, null, `${s.say}: trudne słowo „${hard?.[0]}”`);
       assert.ok((s.tags?.length ?? 0) <= 4, `${s.say}: za dużo dopisków`);
       for (const { text: t, at } of s.tags ?? []) {
         const text = typeof t === 'string' ? t : t();
-        assert.ok(text.length <= 26, `za długi dopisek: ${text}`);
+        assert.ok(text.length <= 28, `za długi dopisek: ${text}`);
+        alone(text);
         assert.ok(at.getWorldPosition(p).distanceTo((s.focus?.at ?? l.anchor).getWorldPosition(q)) < (s.focus?.radius ?? l.radius) * 2.2, `dopisek „${text}” jest poza kadrem`);
       }
       // Zbliżenie zostaje w obrębie swojego poziomu; inaczej mgła, światło i szczegóły byłyby z innego miejsca.
@@ -201,8 +217,9 @@ test('pokaz procesora: krany i lampki robią to, co mówią słowa', async () =>
   const seen = [...steps, ...[...steps].reverse()].map((s) => { go(s.level); s.set?.(); run(5); return s.level > 2 && !/dwie cyfry/.test(s.say) ? state(s.level) : ''; });
   assert.deepEqual(seen.slice(0, steps.length), seen.slice(steps.length).reverse());
   assert.deepEqual([...new Set(seen)].filter(Boolean), [
-    'kurek: nie ma sygnału, droga zamknięta', 'kurek: jest sygnał, droga otwarta: prąd płynie',
-    'sygnał A: jest, sygnał B: nie ma, odpowiedź: świeci', 'sygnał A: jest, sygnał B: jest, odpowiedź: nie świeci',
+    'kurek kranu dla prądu: nie ma sygnału, droga prądu przez kran: zamknięta', 'kurek kranu dla prądu: jest sygnał, droga prądu przez kran: otwarta',
+    'kabelek A w procesorze: jest sygnał, kabelek B w procesorze: nie ma sygnału, odpowiedź kranów: kabelek świeci',
+    'kabelek A w procesorze: jest sygnał, kabelek B w procesorze: jest sygnał, odpowiedź kranów: kabelek nie świeci',
   ]);
   // Po pokazie krany wracają do zwykłego rytmu.
   go(3);

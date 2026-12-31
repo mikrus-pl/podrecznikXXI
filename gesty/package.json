@@ -48,7 +48,8 @@
     "build:paczka": "vite build --config vite.lib.config.ts && tsc -p tsconfig.lib.json",
     "sprawdz": "tsx tools/sprawdz.mts",
     "kalibracja": "tsx tools/kalibracja.mts",
-    "zrzuty": "tsx tools/zrzuty.mts"
+    "zrzuty": "tsx tools/zrzuty.mts",
+    "teksty": "tsx tools/teksty.mts"
   },
   "dependencies": {
     "@mediapipe/tasks-vision": "0.10.35"

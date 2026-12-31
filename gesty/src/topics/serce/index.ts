@@ -13,7 +13,7 @@ import { valves } from './zastawki';
  */
 const ease = (x: number) => { const t = Math.max(0, Math.min(1, x)); return t * t * (3 - 2 * t); };
 const hill = (f: number, a: number, b: number, c: number, d: number) => ease((f - a) / (b - a)) * (1 - ease((f - c) / (d - c)));
-const SHUT = 'drzwiczki są zamknięte', OPEN = 'drzwiczki są otwarte: krew wpływa';
+const SHUT = 'drzwiczki w sercu: zamknięte', OPEN = 'drzwiczki w sercu: otwarte';
 /** Serce z naczyniami jest wyższe niż szersze; środek bryły ma wypaść w zerze. */
 const BASE = V(-0.05, -0.09, 0.05), SIZE = 0.93;
 
@@ -70,43 +70,43 @@ export function heart(): Body {
   const levels: Level[] = [
     {
       show: 'Po co serce bije?',
-      name: 'Serce', note: 'Pompa z mięśnia, wielkości Twojej pięści. Bije tu mniej więcej w prawdziwym tempie: raz na sekundę.',
-      model: 'Kolory naczyń są umowne. Dookoła serca jest jeszcze cienki worek, którego nie narysowano.',
+      name: 'Serce', note: 'Serce to mięsień, który pompuje krew po całym ciele. Jest wielkości Twojej pięści. Na modelu bije mniej więcej w prawdziwym tempie: raz na sekundę.',
+      model: 'Kolory rur z krwią wybraliśmy sami. Dookoła serca jest jeszcze cienki worek, którego nie narysowano.',
       anchor: center, radius: 1.0, view: V(0.1, 0.1, 1).normalize(), up: V(0, 1, 0), look: LOOK,
       labels: [
         { text: 'środek serca', at: at.front, enter: true },
-        { text: 'rura do całego ciała (aorta)', more: 'Najgrubsza tętnica. Wychodzi z serca i rozgałęzia się aż do głowy, rąk i stóp.', at: ride(0.03, 0.93, 0.04) },
-        { text: 'rura do płuc', more: 'Tędy krew jedzie do płuc po tlen. Nazwa ze szkoły: tętnica płucna.', at: ride(0.1, 0.52, 0.29) },
-        { text: 'powrót z góry ciała', more: 'Tędy wraca krew z głowy i rąk. Oddała już część tlenu. Nazwa ze szkoły: żyła główna górna.', at: ride(-0.46, 0.8, 0.04) },
-        { text: 'naczynia, które karmią serce', more: 'Serce też musi jeść i oddychać. Gdy taka rurka się zatka, dochodzi do zawału. Nazwa ze szkoły: naczynia wieńcowe.', at: ride(0.29, -0.3, 0.3) },
-        { text: 'żółte: tłuszcz', more: 'Cienka, miękka warstwa. Osłania naczynia i jest zapasem energii dla mięśnia.', at: ride(-0.27, 0.12, 0.27) },
+        { text: 'rura z krwią dla całego ciała (aorta)', more: 'Wychodzi z serca. To najgrubsza rura z krwią, jaką masz, a jej odnogi sięgają głowy, rąk i stóp.', at: ride(0.03, 0.93, 0.04) },
+        { text: 'rura, którą krew płynie do płuc', more: 'Serce wypycha tędy krew do płuc, żeby wzięła tam tlen z powietrza. Nazwa ze szkoły: tętnica płucna.', at: ride(0.1, 0.52, 0.29) },
+        { text: 'rura, którą krew wraca z głowy i rąk', more: 'Krew oddała głowie i rękom część tlenu i wraca tędy do serca. Nazwa ze szkoły: żyła główna górna.', at: ride(-0.46, 0.8, 0.04) },
+        { text: 'rurki z krwią, które karmią serce', more: 'Serce też potrzebuje jedzenia i tlenu. Gdy taka rurka się zatka, dochodzi do zawału. Nazwa ze szkoły: naczynia wieńcowe.', at: ride(0.29, -0.3, 0.3) },
+        { text: 'warstwa tłuszczu na sercu', more: 'Cienką, miękką warstwę tłuszczu ma każde zdrowe serce. Osłania ona rurki z krwią i jest zapasem energii.', at: ride(-0.27, 0.12, 0.27) },
       ],
     },
     {
-      pace: PACE[1], show: 'Jak to działa?',
-      name: 'Serce w środku', note: 'Dwie pompy obok siebie. Niebieska wysyła krew do płuc po tlen, a czerwona rozsyła ją po całym ciele.',
-      model: 'Krew narysowano jako krople, a ruch zwolniono ponad trzy razy. Naprawdę krew wypełnia wszystko, a ta uboga w tlen jest ciemnoczerwona, nie niebieska.',
+      pace: PACE[1], show: 'Jak serce pompuje krew?',
+      name: 'Serce od środka', note: 'Serce to dwie pompy obok siebie. Niebieska wysyła krew do płuc po tlen, a czerwona rozsyła ją po całym ciele. Krew płynie w nich zawsze w jedną stronę.',
+      model: 'Krew narysowano jako krople, a ruch zwolniono ponad trzy razy. Naprawdę krew wypełnia całe serce, a ta uboga w tlen jest ciemnoczerwona, nie niebieska.',
       anchor: middle, radius: 0.76, view: V(0.02, 0.1, 1).normalize(), up: V(0, 1, 0), look: { ...LOOK, blur: 0.25, exposure: 1.08, ambient: 0.8, from: [-0.45, 0.6, 0.95] },
       labels: [
-        { text: 'drzwiczki (zastawka)', at: m.left, enter: true },
-        { text: 'mocna pompa: do ciała', more: 'Pcha krew aż do głowy i stóp, dlatego ma najgrubszą ścianę. Nazwa ze szkoły: lewa komora.', at: at.left },
-        { text: 'słabsza pompa: do płuc', more: 'Płuca są tuż obok, więc wystarczy lekkie pchnięcie i cienka ściana. Nazwa ze szkoły: prawa komora.', at: at.right },
-        { text: 'poczekalnia (przedsionek)', more: 'Tu zbiera się krew, która wraca z ciała. Czeka, aż pompa pod spodem się rozluźni.', at: at.hallR },
-        { text: 'druga poczekalnia', more: 'Tu wraca krew z płuc, już z tlenem. Nazwa ze szkoły: lewy przedsionek.', at: at.hallL },
-        { text: 'wyjście do ciała', more: 'Też ma drzwiczki. Otwierają się, gdy pompa pcha, i zamykają, żeby krew nie wróciła.', at: m.out },
+        { text: 'drzwiczki w sercu (zastawka)', at: m.left, enter: true },
+        { text: 'mocniejsza pompa serca: do całego ciała', more: 'Serce to dwie pompy obok siebie. Ta pcha krew aż do głowy i stóp, dlatego ma grubszą ścianę. Nazwa ze szkoły: lewa komora.', at: at.left },
+        { text: 'słabsza pompa serca: do płuc', more: 'Serce to dwie pompy obok siebie. Ta pcha krew tylko do płuc, czyli blisko, więc wystarcza jej cieńszy mięsień. Nazwa ze szkoły: prawa komora.', at: at.right },
+        { text: 'poczekalnia w sercu dla krwi z ciała', more: 'W tej części serca zbiera się krew, która wróciła z całego ciała. Zaraz spłynie do pompy poniżej, a ta wyśle ją do płuc. Nazwa ze szkoły: prawy przedsionek.', at: at.hallR },
+        { text: 'poczekalnia w sercu dla krwi z płuc', more: 'W tej części serca zbiera się krew z tlenem, która wróciła z płuc. Zaraz spłynie do pompy poniżej, a ta wyśle ją do całego ciała. Nazwa ze szkoły: lewy przedsionek.', at: at.hallL },
+        { text: 'tędy krew wypływa z serca do ciała', more: 'W tym miejscu serce ma drzwiczki. Otwierają się, gdy serce pcha krew, a potem się zamykają, żeby krew nie wróciła do środka.', at: m.out },
       ],
     },
     {
-      pace: PACE[2], show: 'Jak to działa?',
-      name: 'Drzwiczki, czyli zastawka', note: 'Dwa cienkie płatki. Krew sama je otwiera i sama zamyka, więc płynie tylko w jedną stronę.',
-      model: 'Ruch jest zwolniony ponad trzy razy, a linek jest naprawdę więcej. Krew narysowano jako krople.',
+      pace: PACE[2], show: 'Skąd krew wie, którędy płynąć?',
+      name: 'Drzwiczki w sercu, czyli zastawka', note: 'Krew z góry otwiera te drzwiczki, a krew od dołu dociska je i zamyka. Dzięki temu płynie przez serce tylko w jedną stronę.',
+      model: 'Ruch jest zwolniony ponad trzy razy, a sznurków, które trzymają drzwiczki, jest naprawdę więcej. Krew narysowano jako krople.',
       anchor: gate, radius: 0.245, view: V(0.06, 0.16, 1).normalize(), up: V(0, 1, 0), look: { ...LOOK, blur: 0.55, exposure: 1.12, ambient: 0.8, from: [-0.4, 0.65, 0.95] },
       labels: [
-        { text: SHUT, more: 'Gdy krew napiera z góry, płatki się rozchylają. Gdy napiera od dołu, dociska je do siebie.', at: m.leaf },
-        { text: 'linki', more: 'Mocne jak sznurki. Trzymają płatki, żeby nie wywinęły się do góry jak parasol na wietrze.', at: m.cord },
-        { text: 'mięsień, który napina linki', more: 'Napina się razem z całą pompą, więc linki są napięte dokładnie wtedy, gdy trzeba.', at: m.peg },
-        { text: 'poczekalnia', more: 'Stąd krew wpływa do pompy, gdy drzwiczki są otwarte.', at: ride(0.42, 0.33, -0.03) },
-        { text: 'pompa', more: 'Gdy się ściska, krew napiera do góry. Drzwiczki się zamykają i zostaje jej tylko wyjście do ciała.', at: ride(0.4, -0.12, -0.02) },
+        { text: SHUT, more: 'Drzwiczki to dwa cienkie płatki. Krew z góry je rozchyla, a krew od dołu dociska do siebie i zamyka. Dzięki temu nie może zawrócić.', at: m.leaf },
+        { text: 'sznurki przy drzwiczkach w sercu', more: 'Drzwiczki w sercu puszczają krew tylko w jedną stronę. Mocne sznurki trzymają je, żeby nie wywinęły się jak parasol na wietrze.', at: m.cord },
+        { text: 'mięsień, który pilnuje drzwiczek w sercu', more: 'Drzwiczki w sercu puszczają krew tylko w jedną stronę. Ten mięsień trzyma je na sznurkach, żeby krew nie wypchnęła ich na drugą stronę.', at: m.peg },
+        { text: 'poczekalnia dla krwi w sercu', more: 'W tej części serca zbiera się krew, zanim spłynie niżej, do pompy, która pcha ją do całego ciała. Nazwa ze szkoły: lewy przedsionek.', at: ride(0.42, 0.33, -0.03) },
+        { text: 'pompa w sercu, która pcha krew do ciała', more: 'Gdy ta część serca się ściska, krew domyka drzwiczki, którymi wpłynęła. Może więc wyjść tylko drugą stroną: do całego ciała. Nazwa ze szkoły: lewa komora.', at: ride(0.4, -0.12, -0.02) },
       ],
     },
   ];

@@ -255,9 +255,9 @@ export function nand(): Gate {
     const out = (s: [number, number]) => (s[0] && s[1] ? 0 : 1), y0 = out(was), y1 = out(now), late = slow(Math.max(0, Math.min(1, (f - 0.4) / 1.1)));
     volt.A.value = level > 3.5 ? 0 : a; volt.B.value = level > 3.5 ? 0 : b; volt.Y.value = y0 + (y1 - y0) * late;
     for (const c of channels) c.on.value = c.open(volt[c.net].value);
-    says.a = `sygnał A: ${now[0] ? 'jest' : 'nie ma'}`; says.b = `sygnał B: ${now[1] ? 'jest' : 'nie ma'}`; says.y = `odpowiedź: ${(late > 0.5 ? y1 : y0) ? 'świeci' : 'nie świeci'}`;
-    says.n = now[0] ? 'ten kran jest otwarty' : 'ten kran jest zamknięty';
-    says.p = `dwa górne krany: ${2 - now[0] - now[1] === 2 ? 'oba otwarte' : now[0] + now[1] === 1 ? 'jeden otwarty' : 'oba zamknięte'}`;
+    says.a = `kabelek A w procesorze: ${now[0] ? 'jest sygnał' : 'nie ma sygnału'}`; says.b = `kabelek B w procesorze: ${now[1] ? 'jest sygnał' : 'nie ma sygnału'}`; says.y = `odpowiedź kranów: kabelek ${(late > 0.5 ? y1 : y0) ? 'świeci' : 'nie świeci'}`;
+    says.n = now[0] ? 'kran dla prądu w procesorze: otwarty' : 'kran dla prądu w procesorze: zamknięty';
+    says.p = `dwa górne krany dla prądu: ${2 - now[0] - now[1] === 2 ? 'oba otwarte' : now[0] + now[1] === 1 ? 'jeden otwarty' : 'oba zamknięte'}`;
     if (level < 2.6) return;
     const moving = y0 !== y1 && f > 0.3 && f < 1.9;
     for (let i = 0; i < COUNT; i++) {

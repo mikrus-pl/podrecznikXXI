@@ -2,6 +2,11 @@
 
 Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersje: [SemVer](https://semver.org/lang/pl/).
 
+## [0.6.1] – 2026-12-31
+
+### Zmieniono
+- Model „Co by było, gdyby Słońce znikło?” w lekcji `t-5-p1-1`: pokaz działa na całym modelu, bez karty obok, a każde zdanie i dopisek są zrozumiałe bez poprzednich kroków.
+
 ## [0.6.0] – 2026-12-31
 
 ### Dodano

@@ -19,7 +19,8 @@ function words() {
     set(s: Step) {
       say.textContent = s.say;
       more.textContent = s.more;
-      term.textContent = [s.term && `${s.rare ? 'Nazwa naukowa' : 'Nazwa ze szkoły'}: ${s.term}.`, s.note].filter(Boolean).join(' ');
+      const [one, many] = s.rare ? ['Nazwa naukowa', 'Nazwy naukowe'] : ['Nazwa ze szkoły', 'Nazwy ze szkoły'];
+      term.textContent = [s.term && `${/ i |, a /.test(s.term) ? many : one}: ${s.term}.`, s.note].filter(Boolean).join(' ');
     },
   };
 }

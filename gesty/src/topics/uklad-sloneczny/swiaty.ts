@@ -75,12 +75,12 @@ export function worlds(list: Planet[], time: { value: number }, fade: (id: strin
 
   // --- Merkury ---
   add('merkury',
-    ['dzień: 430°C', out.merkury.day, 'Od wschodu do wschodu Słońca mija tu 176 naszych dni, więc grunt ma czas porządnie się nagrzać.'],
-    ['noc: −180°C', out.merkury.night, 'Nie ma powietrza, które jak kołdra zatrzymałoby ciepło. Po zachodzie Słońca całe ucieka w kosmos.'],
-    ['ślad wielkiego uderzenia', at('merkury', 170, 30.5), 'Uderzyła tu ogromna skała. Krater ma 1550 km szerokości: tyle co dwie Polski obok siebie. Nazwa: basen Caloris.'],
-    ['kratery', at('merkury', 138, 2), 'Nie ma tu wiatru ani deszczu, które by je zatarły. Dlatego niektóre mają miliardy lat.'],
-    ['urwisko', at('merkury', 118.6, -13), 'Merkury stygnie i się kurczy, a jego skorupa marszczy się jak skórka wysychającego jabłka.'],
-    ['lód w wiecznym cieniu', at('merkury', 165, 76), 'Na dno tych kraterów Słońce nie zagląda nigdy. Dlatego nawet na tak gorącej planecie jest tam najpewniej lód z wody.'],
+    ['dzień na Merkurym: 430°C', out.merkury.day, 'Słońce świeci na Merkurym bardzo mocno i bardzo długo: od jednego wschodu do drugiego mija 176 naszych dni. Grunt zdąży się nagrzać.'],
+    ['noc na Merkurym: −180°C', out.merkury.night, 'Merkury prawie nie ma powietrza, które jak kołdra zatrzymałoby ciepło. Po zachodzie Słońca całe ciepło ucieka w kosmos.'],
+    ['krater po uderzeniu skały w Merkurego', at('merkury', 170, 30.5), 'Dawno temu w tę planetę uderzyła ogromna skała. Krater ma 1550 km szerokości, tyle co dwie Polski obok siebie. Nazwa: basen Caloris.'],
+    ['kratery na Merkurym', at('merkury', 138, 2), 'To ślady po uderzeniach skał z kosmosu. Na tej planecie nie ma wiatru ani deszczu, które by je zatarły, więc niektóre mają miliardy lat.'],
+    ['urwisko na Merkurym', at('merkury', 118.6, -13), 'Ta planeta stygnie i się kurczy, więc jej skorupa marszczy się jak skórka wysychającego jabłka. Stąd takie długie urwiska.'],
+    ['lód w kraterach Merkurego', at('merkury', 165, 76), 'Na dno kraterów przy biegunie Słońce nigdy nie zagląda. Dlatego nawet na tak gorącej planecie leży tam najpewniej zamarznięta woda.'],
   );
 
   // --- Wenus ---
@@ -88,11 +88,11 @@ export function worlds(list: Planet[], time: { value: number }, fade: (id: strin
   // Oś jest odwrócona prawie do góry nogami, więc ten sam obrót wokół niej daje kierunek przeciwny niż na innych planetach.
   out.wenus.near.add(fading(turning(0.86, out.wenus.front - 0.85, out.wenus.front + 0.75, 0.64), aside));
   add('wenus',
-    ['gruba warstwa gazu', at('wenus', -52, 34), 'To prawie sam dwutlenek węgla. Wpuszcza światło, ale ciepła prawie nie wypuszcza, więc jest tu najgoręcej ze wszystkich planet.'],
-    ['chmury z kwasu', at('wenus', 38, -38), 'To kropelki kwasu siarkowego. Kwaśny deszcz wyparowuje, zanim dotrze do gruntu.'],
-    ['pod chmurami: zastygła lawa', at('wenus', -4, -10), 'Tu zdjęliśmy kawałek chmur. Grunt znamy głównie z radaru, bo przez chmury prawie nic nie widać.'],
-    ['wulkan', at('wenus', -17, 3), 'Na Wenus jest ok. 85 tysięcy wulkanów. Jeden z nich, Maat Mons, zmienił kształt w ciągu ośmiu miesięcy, więc pewnie był czynny.'],
-    ['kręci się odwrotnie', mark(out.wenus.near, V(Math.cos(out.wenus.front + 0.75) * 0.86, 0.64, -Math.sin(out.wenus.front + 0.75) * 0.86)), 'Wenus obraca się w przeciwną stronę niż Ziemia, więc Słońce wschodzi tam na zachodzie.'],
+    ['gruba warstwa gazu wokół Wenus', at('wenus', -52, 34), 'To prawie sam dwutlenek węgla. Wpuszcza światło Słońca, ale prawie nie wypuszcza ciepła, więc Wenus jest najgorętszą planetą.'],
+    ['chmury z kwasu na Wenus', at('wenus', 38, -38), 'Chmury tej planety to kropelki kwasu siarkowego. Pada z nich kwaśny deszcz, ale wyparowuje, zanim dotrze do gruntu.'],
+    ['zastygła lawa pod chmurami Wenus', at('wenus', -4, -10), 'Grunt tej planety to zastygła lawa. Rozsunęliśmy tu chmury, żeby było go widać. Znamy go głównie z radaru, bo chmury wszystko zasłaniają.'],
+    ['wulkan na Wenus', at('wenus', -17, 3), 'Na Wenus jest ok. 85 tysięcy wulkanów. Jeden z nich, Maat Mons, na zdjęciach zrobionych w odstępie ośmiu miesięcy ma inny kształt, więc pewnie wtedy wybuchał.'],
+    ['Wenus kręci się odwrotnie', mark(out.wenus.near, V(Math.cos(out.wenus.front + 0.75) * 0.86, 0.64, -Math.sin(out.wenus.front + 0.75) * 0.86)), 'Wenus obraca się w przeciwną stronę niż Ziemia, więc Słońce wschodzi tam na zachodzie.'],
   );
 
   // --- Ziemia ---
@@ -110,23 +110,23 @@ export function worlds(list: Planet[], time: { value: number }, fade: (id: strin
   };
   out.ziemia.light(-1);
   add('ziemia',
-    ['tu jest Polska', at('ziemia', 19.4, 52.1), 'Z kosmosu nie widać granic, za to dobrze widać Bałtyk. Leży tuż nad nami, na północy.'],
-    ['Księżyc', luna, 'Okrąża Ziemię w 27 dni. Naprawdę jest dużo dalej: po drodze zmieściłoby się 30 takich kul jak Ziemia.'],
-    ['zorza', glow, 'Cząstki ze Słońca wpadają przy biegunie w powietrze, a ono świeci, jak gaz w kolorowym neonie.'],
-    ['ocean', sea, 'Woda zakrywa 71% Ziemi. Bez niej nie byłoby żadnego znanego nam życia.'],
-    ['światła miast', out.ziemia.night, 'Po nocnej stronie widać, gdzie mieszkają ludzie: najjaśniej świecą wielkie miasta.'],
+    ['tu jest Polska', at('ziemia', 19.4, 52.1), 'Z kosmosu nie widać granic państw, za to dobrze widać Morze Bałtyckie. Leży tuż przy Polsce, na północ od niej.'],
+    ['Księżyc, sąsiad Ziemi', luna, 'Księżyc okrąża Ziemię w 27 dni. Naprawdę jest dużo dalej niż na modelu: między nimi zmieściłoby się 30 takich kul jak Ziemia.'],
+    ['zorza, czyli świecące powietrze', glow, 'Przy biegunach drobinki gazu ze Słońca wpadają w powietrze nad Ziemią, a ono świeci jak kolorowy neon.'],
+    ['oceany na Ziemi', sea, 'Woda zakrywa 71% powierzchni Ziemi. Bez niej nie byłoby żadnego znanego nam życia.'],
+    ['światła miast w nocy', out.ziemia.night, 'Na nocnej stronie Ziemi widać, gdzie mieszkają ludzie: najjaśniej świecą wielkie miasta.'],
   );
 
   // --- Mars ---
   out.mars.around.add(out.mars.sky = air('#e8a878', 0.008, 0.4, out.mars.lit));
   const phobos = orbiter('mars', moon('rock', { at: 1.5, size: 0.055, days: 0.319, start: 205, seconds: 170, shape: [1.2, 0.82, 1] }, time)), deimos = orbiter('mars', moon('rock', { at: 2.05, size: 0.036, days: 1.263, start: 318, seconds: 170, shape: [1.15, 0.8, 0.95] }, time));
   add('mars',
-    ['najwyższy wulkan', at('mars', -133.8, 18.6), 'Olympus Mons ma ok. 22 km, czyli dwa i pół Mount Everestu. Jest tak szeroki, że zakryłby prawie całą Polskę.'],
-    ['wielki kanion', at('mars', -66, -11.5), 'Valles Marineris ma ok. 4000 km długości, czyli tyle, ile z Warszawy do Dubaju. Miejscami jest głębszy niż 7 km.'],
-    ['czapa z lodu', at('mars', -100, 84), 'To zamarznięta woda, a zimą także zamarznięty dwutlenek węgla, czyli suchy lód.'],
-    ['rdzawy pył', at('mars', -92, 26), 'W marsjańskim piasku jest żelazo, które zardzewiało. Stąd czerwony kolor.'],
-    ['Fobos', phobos, 'Księżyc wielkości miasta. Okrąża Marsa trzy razy na dobę i co sto lat zbliża się do niego o 2 metry.'],
-    ['Deimos', deimos, 'Drugi księżyc, jeszcze mniejszy. Tak słabo przyciąga, że z rozbiegu dałoby się z niego wyskoczyć w kosmos.'],
+    ['najwyższy wulkan na Marsie', at('mars', -133.8, 18.6), 'Wulkan Olympus Mons ma ok. 22 km wysokości, czyli dwa i pół Mount Everestu. Jest tak szeroki, że zakryłby prawie całą Polskę.'],
+    ['wielki kanion na Marsie', at('mars', -66, -11.5), 'Kanion Valles Marineris ma ok. 4000 km długości, czyli tyle, ile z Warszawy do Dubaju. Miejscami jest głębszy niż 7 km.'],
+    ['czapa lodu na biegunie Marsa', at('mars', -100, 84), 'Leży tu zamarznięta woda, a zimą także zamarznięty dwutlenek węgla, czyli suchy lód.'],
+    ['rdzawy pył na Marsie', at('mars', -92, 26), 'W piasku na Marsie jest żelazo, które zardzewiało. Dlatego cała planeta jest czerwona.'],
+    ['Fobos, księżyc Marsa', phobos, 'Fobos jest wielkości miasta. Okrąża Marsa trzy razy na dobę i z każdym stuleciem jest o 2 metry bliżej niego.'],
+    ['Deimos, mniejszy księżyc Marsa', deimos, 'Deimos tak słabo przyciąga, że z rozbiegu dałoby się z niego wyskoczyć w kosmos.'],
   );
 
   // --- Jowisz ---
@@ -142,13 +142,13 @@ export function worlds(list: Planet[], time: { value: number }, fade: (id: strin
   out.jowisz.moons.push({ holder: new THREE.Group(), mesh: twin, orbit: new THREE.Group(), line: new THREE.Group(), place: () => {} });
   out.jowisz.twin = twin;
   add('jowisz',
-    ['burza szersza od Ziemi', at('jowisz', 22.9, -22), 'Wielka Czerwona Plama to wir, który kręci się od prawie 200 lat. Na Ziemi huragan żyje najwyżej kilka tygodni.'],
-    ['pasy chmur', at('jowisz', -14, 11), 'W sąsiednich pasach wiatr wieje w przeciwne strony, nawet ponad 500 km/h. Pod chmurami nie ma gruntu, tylko gaz.'],
-    ['Ziemia w tej samej skali', twin, 'Jowisz jest 11 razy szerszy od Ziemi. Waży dwa i pół raza więcej niż wszystkie inne planety razem.'],
-    ['Io: setki wulkanów', io, 'Jowisz i sąsiednie księżyce ugniatają Io swoim przyciąganiem, aż w środku topi się skała. Wulkanów jest tam ok. 400.'],
-    ['Europa: ocean pod lodem', europa, 'Pod popękanym lodem jest najpewniej słony ocean. Może mieć dwa razy więcej wody niż wszystkie oceany Ziemi.'],
-    ['Ganimedes', ganymede, 'Największy księżyc w Układzie Słonecznym. Jest większy od planety Merkury.'],
-    ['Kallisto', callisto, 'Księżyc najgęściej pokryty kraterami. Od miliardów lat prawie nic się na nim nie zmienia.'],
+    ['burza na Jowiszu, szersza od Ziemi', at('jowisz', 22.9, -22), 'Wielka Czerwona Plama to wir, który kręci się od prawie 200 lat. Na Ziemi huragan żyje najwyżej kilka tygodni.'],
+    ['pasy chmur na Jowiszu', at('jowisz', -14, 11), 'W sąsiednich pasach wiatr wieje w przeciwne strony, z prędkością nawet ponad 500 km/h. Pod chmurami Jowisza nie ma gruntu, tylko gaz.'],
+    ['Ziemia przy Jowiszu, w tej samej skali', twin, 'Jowisz jest 11 razy szerszy od Ziemi. Waży dwa i pół raza więcej niż wszystkie inne planety razem.'],
+    ['Io, księżyc Jowisza z setkami wulkanów', io, 'Jowisz przyciąga Io raz mocniej, raz słabiej i tak go ugniata. Od tego topią się skały w środku księżyca. Wulkanów jest tam ok. 400.'],
+    ['Europa, lodowy księżyc Jowisza', europa, 'Pod popękanym lodem tego księżyca jest najpewniej słony ocean. Może mieć dwa razy więcej wody niż wszystkie oceany Ziemi.'],
+    ['Ganimedes, największy księżyc Jowisza', ganymede, 'To największy księżyc w całym Układzie Słonecznym, większy nawet od planety Merkury.'],
+    ['Kallisto, księżyc Jowisza pełen kraterów', callisto, 'Jest cały w śladach po uderzeniach kosmicznych skał. Od miliardów lat prawie nic się na nim nie zmienia.'],
   );
 
   // --- Uran ---
@@ -156,23 +156,23 @@ export function worlds(list: Planet[], time: { value: number }, fade: (id: strin
   out.uran.near.add(rings([[1.637, 0.004, 0.3], [1.652, 0.004, 0.3], [1.666, 0.004, 0.32], [1.75, 0.005, 0.42], [1.786, 0.005, 0.42], [1.846, 0.004, 0.32], [1.863, 0.004, 0.34], [1.89, 0.005, 0.42], [1.957, 0.003, 0.22], [2.006, 0.012, 0.75]], '#9aa7b4', out.uran.lean, 0.98));
   const miranda = orbiter('uran', moon('miranda', { at: 2.45, size: 0.1, days: 1.413, start: 205, seconds: 45 }, time)), titania = orbiter('uran', moon('titania', { at: 3, size: 0.13, days: 8.706, start: 12, seconds: 14 }, time));
   add('uran',
-    ['przewrócona oś', mark(out.uran.near, V(0, 1.42, 0)), 'Inne planety kręcą się jak bączki, a Uran toczy się na boku. Być może przewróciło go dawne zderzenie.'],
-    ['42 lata dnia', mark(out.uran.near, V(0, 0.985, 0)), 'Gdy ten biegun patrzy na Słońce, jest tu ciągły dzień przez 42 lata. Potem przychodzą 42 lata nocy.'],
-    ['ciemne pierścienie', mark(out.uran.near, V(-0.62, 0, 1.908)), 'Uran ma 13 wąskich pierścieni, ciemnych jak węgiel. Pierwsze odkryto dopiero w 1977 roku.'],
-    ['zielonkawy kolor', at('uran', 60, 30), 'To sprawka metanu. Ten gaz pochłania czerwone światło, a zostaje niebieskie i zielone.'],
-    ['Miranda', miranda, 'Mały księżyc z jednym z najwyższych znanych urwisk. Przyciąga tak słabo, że kamień spadałby z tego urwiska ok. 10 minut.'],
-    ['Tytania', titania, 'Największy księżyc Urana, a i tak ponad dwa razy mniejszy od naszego Księżyca.'],
+    ['oś planety Uran, która leży na boku', mark(out.uran.near, V(0, 1.42, 0)), 'Oś to linia, wokół której planeta się kręci. Inne planety kręcą się jak bączki, a Uran na leżąco. Może kiedyś uderzyła w niego inna planeta.'],
+    ['biegun planety Uran: dzień trwa 42 lata', mark(out.uran.near, V(0, 0.985, 0)), 'Uran krąży przewrócony na bok, więc ten biegun długo jest zwrócony do Słońca. Dzień trwa tu 42 lata, a potem 42 lata trwa noc.'],
+    ['ciemne pierścienie planety Uran', mark(out.uran.near, V(-0.62, 0, 1.908)), 'Uran ma 13 wąskich pierścieni, ciemnych jak węgiel. Pierwsze odkryto dopiero w 1977 roku.'],
+    ['zielonkawy kolor planety Uran', at('uran', 60, 30), 'To przez metan, gaz wokół Urana. Pochłania czerwoną część światła Słońca, więc wraca do nas głównie niebieska i zielona.'],
+    ['Miranda, mały księżyc planety Uran', miranda, 'Ten księżyc ma jedno z najwyższych znanych urwisk. Przyciąga tak słabo, że kamień spadałby z tego urwiska ok. 10 minut.'],
+    ['Tytania, największy księżyc Urana', titania, 'Jest ponad dwa razy mniejsza od naszego Księżyca, a pozostałe księżyce planety Uran są jeszcze mniejsze.'],
   );
 
   // --- Neptun ---
   out.neptun.near.add(rings([[1.69, 0.02, 0.05], [2.15, 0.006, 0.14], [2.541, 0.006, 0.2]], '#9ab0cc', out.neptun.lean, 0.983, true));
   const triton = orbiter('neptun', moon('triton', { at: 2.3, size: 0.15, days: -5.877, start: 338, tilt: 23, seconds: 18 }, time));
   add('neptun',
-    ['najszybszy wiatr', at('neptun', -26, 2), 'Wieje tu ponad 2000 km/h, szybciej niż na jakiejkolwiek innej planecie. Najsilniejszy huragan na Ziemi ma ok. 300 km/h.'],
-    ['ciemna plama', at('neptun', 17, -20.6), 'Burza szeroka mniej więcej jak Ziemia. Takie plamy pojawiają się tu i znikają po kilku latach.'],
-    ['białe obłoki', at('neptun', 2, 26), 'To kryształki zamarzniętego metanu, unoszące się wysoko nad resztą chmur.'],
-    ['Tryton: krąży pod prąd', triton, 'Krąży w przeciwną stronę, niż obraca się Neptun. Pewnie był osobnym światem, który planeta złapała.'],
-    ['znaleziony na papierze', at('neptun', 40, -48), 'Najpierw obliczono, gdzie powinien być, a dopiero potem zobaczono go przez teleskop. To był 1846 rok.'],
+    ['Neptun, planeta najszybszych wiatrów', at('neptun', -26, 2), 'Wiatr pędzi tam ponad 2000 km/h, szybciej niż na jakiejkolwiek innej planecie. Najsilniejszy huragan na Ziemi ma ok. 300 km/h.'],
+    ['ciemna plama na Neptunie', at('neptun', 17, -20.6), 'To burza szeroka mniej więcej jak Ziemia. Takie plamy pojawiają się na Neptunie i znikają po kilku latach.'],
+    ['białe obłoki na Neptunie', at('neptun', 2, 26), 'To kryształki zamarzniętego metanu, czyli gazu z kuchenki. Unoszą się wysoko nad innymi chmurami tej planety.'],
+    ['Tryton, księżyc Neptuna krążący na opak', triton, 'Krąży w przeciwną stronę, niż kręci się Neptun. Pewnie był kiedyś osobną małą planetą, aż Neptun przyciągnął go do siebie i nie puścił.'],
+    ['Neptun, planeta znaleziona na papierze', at('neptun', 40, -48), 'Najpierw obliczono, gdzie powinna być, a dopiero potem zobaczono ją przez teleskop. To był 1846 rok.'],
   );
   return out;
 }
@@ -199,13 +199,13 @@ export function speckOf(earth: Planet, parent: THREE.Object3D, fade: Fade): Skin
 }
 
 const TEXTS: Record<PlanetId, Pick<Level, 'name' | 'note' | 'model'>> = {
-  merkury: { name: 'Merkury', note: 'Najbliżej Słońca i najmniejszy. Prawie nie ma powietrza, więc w dzień jest tu piekarnik, a w nocy zamrażarka.', model: 'Lód w kraterach podświetliliśmy na niebiesko: naprawdę leży w całkowitej ciemności.' },
-  wenus: { name: 'Wenus', note: 'Wielkości Ziemi, a gorętsza niż piekarnik: ok. 465°C w dzień i w nocy. Chmury nigdy się tu nie rozchodzą.', model: 'Otwór w chmurach zrobiliśmy my. Barwy gruntu są umowne, a wulkany wyższe niż naprawdę.' },
-  ziemia: { name: 'Ziemia', note: 'Jedyne znane miejsce, w którym jest życie. Nie za gorąco i nie za zimno, więc woda może płynąć.', model: 'Księżyc przysunęliśmy, a powietrze i zorzę narysowaliśmy grubsze niż naprawdę.' },
-  mars: { name: 'Mars', note: 'Zimna i sucha pustynia. Kiedyś płynęły tu rzeki, a dziś woda jest prawie tylko w postaci lodu.', model: 'Góry i kanion są wyższe i głębsze niż naprawdę, a księżyce większe i bliżej.' },
-  jowisz: { name: 'Jowisz', note: 'Największa planeta. Gaz jest w głębi coraz gęstszy, ale nigdzie nie ma gruntu, na którym dałoby się stanąć.', model: 'Księżyce powiększyliśmy dwa razy i przysunęliśmy: naprawdę każdy jest dużo mniejszy od Ziemi. Ich kolejność jest prawdziwa.' },
-  uran: { name: 'Uran', note: 'Lodowy olbrzym, który leży na boku. Krąży wokół Słońca tak, jakby się toczył.', model: 'Oś i strzałka to rysunek. Pierścienie rozjaśniliśmy, a księżyce powiększyliśmy i przysunęliśmy.' },
-  neptun: { name: 'Neptun', note: 'Najdalsza planeta. Słońce świeci tu 900 razy słabiej niż u nas, a rok trwa 165 naszych lat.', model: 'Tryton jest większy i bliżej niż naprawdę. Światła jest tu tyle, co u nas o zmierzchu.' },
+  merkury: { name: 'Merkury', note: 'Merkury to najmniejsza planeta i najbliższa Słońcu. Prawie nie ma na nim powietrza, więc w dzień jest jak w piekarniku, a w nocy jak w zamrażarce.', model: 'Na dnie głębokich kraterów, gdzie nigdy nie świeci Słońce, jest lód. Podświetliliśmy go na niebiesko.' },
+  wenus: { name: 'Wenus', note: 'Wenus jest wielkości Ziemi, ale gorętsza niż piekarnik: ok. 465°C w dzień i w nocy. Całą planetę zawsze zasłaniają chmury.', model: 'Chmury Wenus rozsunęliśmy, żeby było widać grunt. Jego kolory wybraliśmy sami, a wulkany narysowaliśmy wyższe, niż są.' },
+  ziemia: { name: 'Ziemia', note: 'Ziemia to jedyne znane miejsce, w którym jest życie. Nie jest tu za gorąco ani za zimno, więc woda może płynąć.', model: 'Księżyc przysunęliśmy, a powietrze i zorzę, czyli świecące niebo, narysowaliśmy grubsze niż naprawdę.' },
+  mars: { name: 'Mars', note: 'Mars to zimna i sucha pustynia. Kiedyś płynęły po nim rzeki, a dziś prawie cała jego woda to lód.', model: 'Na modelu góry Marsa są wyższe, kanion głębszy, a księżyce większe i bliższe niż naprawdę.' },
+  jowisz: { name: 'Jowisz', note: 'Jowisz to największa planeta krążąca wokół Słońca. Składa się z gazu, w głębi coraz gęstszego, ale nigdzie nie ma gruntu, na którym dałoby się stanąć.', model: 'Księżyce Jowisza powiększyliśmy dwa razy i przysunęliśmy do planety: naprawdę każdy jest dużo mniejszy od Ziemi. Ich kolejność jest prawdziwa.' },
+  uran: { name: 'Uran', note: 'Uran to wielka, lodowata planeta, która kręci się na leżąco. Krąży wokół Słońca tak, jakby się toczyła.', model: 'Oś i strzałkę dorysowaliśmy. Pierścienie Urana rozjaśniliśmy, a jego księżyce powiększyliśmy i przysunęliśmy.' },
+  neptun: { name: 'Neptun', note: 'Neptun to planeta najdalsza od Słońca. Słońce świeci tam 900 razy słabiej niż na Ziemi, a rok trwa 165 naszych lat.', model: 'Tryton, księżyc Neptuna, jest na modelu większy i bliżej niż naprawdę. Światła jest na Neptunie tyle, co u nas o zmierzchu.' },
 };
 
 /** Punkt na pierścieniu zorzy od strony `toward_`, w osiach modelu i w promieniach Ziemi; Ziemia stoi wtedy tak, jak ogląda się ją z bliska. */

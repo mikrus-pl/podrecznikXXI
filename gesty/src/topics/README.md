@@ -28,7 +28,7 @@ bez Reacta, bez DOM i bez plików z sieci: ten sam model działa w podglądzie, 
 - Ruch: `root.userData.tick = (t, level, dt) => …`, czas w sekundach. Licz tylko to, co widać na tym poziomie. Nie używaj `Math.random`
   ani zegara; losowość z `rng(ziarno)`. Bez `new` w każdej klatce.
 
-- `more` przy podpisie: wyjaśnienie na tabliczkę, jedno albo dwa krótkie zdania (do 150 znaków), bez słów, które same wymagają wyjaśnienia. Mają je wszystkie podpisy poza wejściem.
+- `more` przy podpisie: wyjaśnienie na tabliczkę, dwa albo trzy krótkie zdania (do 200 znaków), bez słów, które same wymagają wyjaśnienia. Mają je wszystkie podpisy poza wejściem.
 - `pace`: tempo poziomu. Gdzie dużo się rusza, ustaw wolniej (wnętrze protonu ma 0,22), żeby dało się patrzeć i czytać.
 - Podpis ma wskazywać miejsce, które nie skacze. Coś, co znika i rodzi się gdzie indziej, trzymaj w jednej okolicy.
 
@@ -82,6 +82,26 @@ bez Reacta, bez DOM i bez plików z sieci: ten sam model działa w podglądzie, 
   Wzorzec: `uklad-sloneczny/wyjasnienia.ts`. Poza pokazem nic z tego nie widać.
 - Sprawdzanie: `npm run zrzuty -- serce --pokaz=wszystkie --arkusz=3 --rozmiar=1440x900`, potem to samo z `--rozmiar=375x812`,
   a na końcu `--sprawdz` (czy słowa i dopiski się mieszczą). Drogę kamery między krokami pokazuje `--pokaz=2,3 --wlocie=0.35,0.5,0.65`.
+
+### Każdy tekst rozumie ktoś bez kontekstu (autor, 31 grudnia 2026, trzecia taka uwaga)
+
+„Wybuch, ale wybuch CZEGO?” Uczeń podchodzi do jednej tabliczki. Nie zna tematu, nie czytał pozostałych i nie wie, na co patrzy.
+Dotyczy to tytułów, tabliczek, dopisków, kroków, opisów poziomów i przycisków.
+
+- Próba: przeczytaj tekst na głos komuś w drugim pokoju. Jeśli zapyta „czego?”, „kto?” albo „gdzie?”, tekst jest do poprawy.
+- Tytuł mówi, co to jest i czego część: „wybuch na Słońcu”, „oś turbiny”, „kratery na Merkurym”; nie „wybuch”, „oś”, „dalej: wolniej”.
+  Jedno słowo wystarcza tylko nazwie własnej (Mars). Pilnuje tego test.
+- Pierwsze zdanie nazywa rzecz. „On”, „ta”, „tu”, „druga” muszą mieć swój rzeczownik w tym samym tekście, a nie w tabliczce obok.
+- Pierwsze zdanie mówi też, gdzie jesteśmy: „Procesor to część komputera, która liczy.”, „DNA to drabinka z przepisem na Twoje ciało.”
+  Powtórzenie w kilku tabliczkach nie szkodzi, bo mało kto czyta wszystkie. Słowo „oko”, „serce” albo „wulkan” ma paść w każdej.
+- Przezwisko („kulka”, „kran”, „bateryjka”) za każdym razem dostaje dopowiedzenie, co to jest i gdzie.
+- Uwaga na słowa, które bez kontekstu znaczą co innego: „komórka” to telefon (pisz „komórka ciała”), „Uran” to pierwiastek („planeta Uran”),
+  „burza” ma pioruny, „tłok” jest w silniku. Zamiast „umowne” i „w skali”: „kolory wybraliśmy sami”, „rozmiary nie są prawdziwe”.
+- Krok pokazu też czyta się osobno: „W roztopionej skale siedzi gaz”, a nie „W dodatku siedzi w niej gaz”.
+- Przycisk pyta o konkret („Dlaczego wulkan wybucha?”), nigdy „Co tu się dzieje?”.
+- Własne czytanie tego nie wyłapuje. Po napisaniu daj teksty nowym czytelnikom (osobnym agentom, a najlepiej też ludziom), którzy nie widzą modelu ani tematu:
+  `npm run teksty -- --bez-kontekstu --czesc=1/4` wypisuje je wymieszane i bez nazw. Popraw i daj następnym (31 grudnia 2026: 225 niejasnych
+  z 345 przy pierwszym czytaniu, 29 przy drugim).
 
 ### Jak pisać pokaz (uwagi autora z 30 grudnia 2026)
 

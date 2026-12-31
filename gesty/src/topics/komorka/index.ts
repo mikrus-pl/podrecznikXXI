@@ -392,31 +392,31 @@ export function cell(): Body {
   const levels: Level[] = [
       {
         show: 'Skąd masz siłę?',
-        name: 'Komórka', note: 'Z takich drobin zbudowane jest Twoje ciało. Pomarańczowe kształty to jej elektrownie.',
-        model: 'Kolory są umowne. Błonę i rybosomy pogrubiono, żeby było je widać.',
+        name: 'Komórka ciała', note: 'Twoje ciało jest zbudowane z bilionów takich maleńkich komórek. Każda żyje: je, pracuje i sprząta po sobie. Pomarańczowe kształty to jej elektrownie.',
+        model: 'Kolory wybraliśmy sami. Osłonkę komórki i jej najdrobniejsze części pogrubiliśmy, żeby było je widać.',
         anchor: mark(root, V(0, 0.0, 0)), radius: 0.92, view: V(0.06, 0.3, 1).normalize(), look: S,
         labels: [
-          { text: 'elektrownia (mitochondrium)', at: m.center, enter: true }, { text: 'biblioteka (jądro)', more: 'Leżą tu instrukcje, jak wszystko zbudować, czyli DNA. Na zewnątrz wychodzą tylko ich kopie.', at: on(V(-0.45, 0.35, 0.35), 0.3) }, { text: 'warsztat (siateczka)', more: 'Tu powstają nowe części komórki: białka i tłuszcze. Nazwa ze szkoły: siateczka śródplazmatyczna.', at: on(V(-0.85, -0.45, 0.15), 0.47) },
-          { text: 'poczta (aparat Golgiego)', more: 'Pakuje gotowe części i wysyła je tam, gdzie są potrzebne.', at: mark(root, GOLGI.clone().addScaledVector(FACE, 0.05)) }, { text: 'śmieciarka (lizosom)', more: 'Rozkłada zużyte części na kawałki, z których można zrobić coś nowego.', at: mark(root, bags.map((b) => b.at).reduce((a, b) => (b.distanceTo(V(0.55, -0.6, 0.2)) < a.distanceTo(V(0.55, -0.6, 0.2)) ? b : a))) }, { text: 'ściana (błona)', more: 'Pilnuje, co wchodzi do środka, a co wychodzi.', at: mark(root, edge[52]) },
-          { text: 'jąderko', more: 'Powstają tu maszynki, które potem składają białka w całej komórce.', at: mark(root, core.clone().addScaledVector(FACE, 0.09)) },
+          { text: 'elektrownia komórki (mitochondrium)', at: m.center, enter: true }, { text: 'biblioteka komórki (jądro)', more: 'W samym środku komórki ciała leży DNA, czyli instrukcja budowy całego ciała. Poza tę bibliotekę wychodzą tylko jej kopie.', at: on(V(-0.45, 0.35, 0.35), 0.3) }, { text: 'warsztat komórki (siateczka)', more: 'Ciało składa się z maleńkich komórek. W tym miejscu komórka robi swoje nowe części: białka i tłuszcze. Nazwa ze szkoły: siateczka śródplazmatyczna.', at: on(V(-0.85, -0.45, 0.15), 0.47) },
+          { text: 'poczta komórki (aparat Golgiego)', more: 'Ciało składa się z maleńkich komórek. Ta część komórki pakuje to, co w niej powstało, i wysyła tam, gdzie trzeba.', at: mark(root, GOLGI.clone().addScaledVector(FACE, 0.05)) }, { text: 'śmieciarka komórki (lizosom)', more: 'Ciało składa się z maleńkich komórek. Tu komórka rozkłada swoje stare, zużyte części na kawałki, z których zrobi coś nowego.', at: mark(root, bags.map((b) => b.at).reduce((a, b) => (b.distanceTo(V(0.55, -0.6, 0.2)) < a.distanceTo(V(0.55, -0.6, 0.2)) ? b : a))) }, { text: 'osłonka komórki (błona komórkowa)', more: 'Ciało składa się z maleńkich komórek. Każdą otacza taka cienka warstwa i pilnuje, co wchodzi do środka, a co wychodzi.', at: mark(root, edge[52]) },
+          { text: 'wytwórnia maszynek w komórce (jąderko)', more: 'Tu komórka ciała robi maleńkie maszynki. Potem składają one białka, czyli części, z których są mięśnie, skóra i włosy.', at: mark(root, core.clone().addScaledVector(FACE, 0.09)) },
         ],
       },
       {
-        pace: 0.6, show: 'Co tu się dzieje?',
-        name: 'Elektrownia, czyli mitochondrium', note: 'Elektrownia komórki w przekroju. Pofałdowana ściana w środku mieści tysiące maszynek robiących energię.',
-        model: 'Żółte kropki to bateryjki (ATP). Naprawdę są ok. 10 razy mniejsze.',
+        pace: 0.6, show: 'Po co komórce elektrownie?',
+        name: 'Elektrownia w komórce, czyli mitochondrium', note: 'Twoje ciało składa się z maleńkich komórek, a w nich pracują takie elektrownie. Na pofałdowanej ścianie w środku tysiące maszynek ładują bateryjki, z których masz siłę.',
+        model: 'Żółte kropki to bateryjki, czyli cząsteczki ATP, które przenoszą energię. Naprawdę są ok. 10 razy mniejsze.',
         anchor: m.center, radius: 0.122, view: views.inside, up: views.insideUp,
         // W pokazie dalsza część komórki tonie w mroku, żeby było widać tylko elektrownię.
         look: { ...S, top: '#2a1a26', bottom: '#0a0609', blur: 0.8, get fog(): [number, number] { return show.is('dostawa', 'falda') ? [1.04, 1.5] : [0, 0]; }, exposure: 1.2, from: [0.75, 0.45, 0.9], shadow: 0.75, ambient: 0.95 },
         labels: [
-          { text: 'fałda z maszynkami', at: m.fold, enter: true }, { text: 'ściana z zewnątrz', more: 'Przepuszcza drobne rzeczy, np. okruchy jedzenia. Ta w środku jest dużo szczelniejsza.', at: m.outer }, { text: 'własna instrukcja (DNA)', more: 'Elektrownia ma swoją małą instrukcję. To pamiątka: dawno temu była prawdopodobnie osobną bakterią.', at: m.dna },
-          { text: 'wnętrze', more: 'Tu jedzenie zmienia się w energię, powoli i bez ognia. Ta energia napędza pompy w ścianie.', at: m.matrix }, { text: 'naładowane bateryjki', more: 'Rozwożą energię po całej komórce. Korzystają z nich mięśnie, mózg i wszystko inne. Nazwa ze szkoły: ATP.', at: m.atp },
+          { text: 'maszynki, które ładują bateryjki ciała', at: m.fold, enter: true }, { text: 'zewnętrzna ściana elektrowni komórki', more: 'W komórkach ciała są maleńkie elektrownie. Ta ściana otacza jedną z nich i wpuszcza do środka drobne rzeczy, np. okruchy jedzenia, z których bierze się energia.', at: m.outer }, { text: 'instrukcja elektrowni komórki (własne DNA)', more: 'W komórkach ciała są maleńkie elektrownie. Pochodzą prawdopodobnie od bakterii, które dawno temu zamieszkały w komórkach. Dlatego każda ma własną instrukcję budowy.', at: m.dna },
+          { text: 'wnętrze elektrowni komórki', more: 'Elektrownia w komórce ciała bierze tu energię z okruchów jedzenia, powoli i bez ognia. Dzięki tej energii możesz się ruszać, rosnąć i myśleć.', at: m.matrix }, { text: 'bateryjki, które zasilają ciało (ATP)', more: 'To cząsteczki, które każda komórka ciała ładuje energią jak bateryjki. Rozwożą energię tam, gdzie jest potrzebna, i dzięki temu mięśnie i mózg mogą pracować.', at: m.atp },
         ],
       },
       {
-        pace: 0.7, show: 'Co tu się dzieje?',
-        name: 'Pompy i turbiny', note: 'Fioletowe pompy przepychają kulki na drugą stronę ściany. Wrócić mogą tylko przez żółte turbiny, więc je kręcą.',
-        model: 'Kulki narysowano dużo większe niż naprawdę, a ruch jest zwolniony.',
+        pace: 0.7, show: 'Po co w komórce pompy i turbiny?',
+        name: 'Pompy i turbiny w elektrowni komórki', note: 'W komórkach ciała są maleńkie elektrownie. Fioletowe pompy tłoczą drobinki, białe kulki, na drugą stronę ściany, a te wracają przez żółte turbiny i kręcą nimi. Stąd masz energię.',
+        model: 'Białe kulki to te drobinki, protony, narysowane dużo większe niż naprawdę. Ruch jest zwolniony.',
         anchor: m.f_center, radius: 0.0068, view: views.fold, up: views.foldUp,
         // Na przekrój w pokazie patrzymy trochę od dołu, więc potrzebuje światła z tamtej strony i ostrego tła.
         look: {
@@ -424,17 +424,17 @@ export function cell(): Body {
           get blur() { return show.playing ? 0.1 : 1; }, get exposure() { return show.playing ? 1.3 : 1.1; }, get ambient() { return show.playing ? 1.5 : S.ambient; }, get ground() { return show.playing ? '#b9b4d6' : S.ground; },
         },
         labels: [
-          { text: 'turbina', at: m.f_head, enter: true }, { text: 'pompa', more: 'Używa energii z jedzenia, żeby przepchnąć kulki na drugą stronę. Nazwa ze szkoły: pompa protonowa.', at: m.f_pump }, { text: 'stłoczone kulki', more: 'Jest ich tu tak dużo, że napierają na ścianę jak woda na tamę. Nazwa ze szkoły: protony.', at: m.f_lumen }, { text: 'ściana', more: 'Kulki same przez nią nie przejdą. Zostaje im droga przez turbinę.', at: m.f_membrane },
+          { text: 'turbina, która ładuje bateryjki ciała', at: m.f_head, enter: true }, { text: 'pompa w elektrowni komórki', more: 'W komórkach ciała są maleńkie elektrownie. Ta pompa bierze energię z jedzenia i przepycha drobinki, protony, za ścianę. Gdy stamtąd wracają, kręcą turbiną.', at: m.f_pump }, { text: 'ścisk drobinek w elektrowni komórki', more: 'W komórkach ciała są maleńkie elektrownie. Pompy upchnęły tu drobinki, protony. Napierają na ścianę jak woda na tamę, a gdy uciekają, kręcą turbiną.', at: m.f_lumen }, { text: 'szczelna ściana w elektrowni komórki', more: 'W komórkach ciała są maleńkie elektrownie. Pompy wypychają za tę ścianę drobinki, protony. Wrócić mogą tylko przez turbinę: kręcą nią i tak powstaje zapas energii dla ciała.', at: m.f_membrane },
         ],
       },
       {
-        pace: 0.6, show: 'Co tu się dzieje?',
-        name: 'Jedna turbina', note: 'Kulki kręcą kołem na dole, a góra ładuje bateryjki. Osiem kulek to jeden obrót, a jeden obrót to trzy bateryjki.',
-        model: 'Naprawdę kręci się ok. tysiąc razy szybciej. Kształty uproszczono, a przód jest przezroczysty.',
+        pace: 0.6, show: 'Jak działa turbina w komórce?',
+        name: 'Maleńka turbina w komórce ciała', note: 'W komórkach Twojego ciała kręcą się takie maleńkie turbiny. Popychają je przepływające drobinki, a każdy obrót ładuje energią trzy cząsteczki, które działają jak bateryjki. Stąd masz siłę.',
+        model: 'Naprawdę turbina kręci się ok. tysiąc razy szybciej. Kształty uproszczono, a przód jest przezroczysty.',
         anchor: m.s_center, radius: 0.00133, view: views.synthase, up: views.synthaseUp, look: { ...S, top: '#17263a', bottom: '#05080e', get blur() { return show.playing ? 0.1 : 0.7; }, fog: [1.3, 2.4], exposure: 1.05 },
         labels: [
-          { text: 'koło, które kręcą kulki', more: 'Każda kulka przesuwa je o jedną ósmą obrotu.', at: m.s_subunit }, { text: 'oś', more: 'Przenosi obrót z dołu na górę, jak wał w młynie.', at: m.s_rotor }, { text: 'tu ładują się bateryjki', more: 'Kręcąca się oś ściska te części po kolei. W ściśniętej składa się nowa bateryjka.', at: m.s_head },
-          { text: 'podpora', more: 'Trzyma górę w miejscu. Bez niej wszystko kręciłoby się razem i nic by nie powstało.', at: m.s_stalk }, { text: 'wejście dla kulek', more: 'Tędy kulka wsiada na koło. Jedzie prawie cały obrót i wysiada po drugiej stronie.', at: m.s_way }, { text: 'bateryjka', more: 'Pusta bateryjka i brakujący kawałek łączą się tu w pełną. Nazwa ze szkoły: ATP.', at: m.s_atp },
+          { text: 'koło turbiny w komórce ciała', more: 'W komórkach ciała kręcą się maleńkie turbiny i stąd masz energię. Białe kulki, czyli protony, wsiadają na to koło i popychają je jedna po drugiej. Osiem kulek to jeden obrót.', at: m.s_subunit }, { text: 'oś turbiny w komórce ciała', more: 'W komórkach ciała kręcą się maleńkie turbiny. Ta oś przenosi obrót z dołu na górę, a tam ładują się cząsteczki, które jak bateryjki dają Ci siłę.', at: m.s_rotor }, { text: 'góra turbiny: tu ładują się bateryjki', more: 'W komórkach ciała kręcą się maleńkie turbiny. Obracająca się oś ściska tu po kolei trzy kieszenie i w każdej ładuje cząsteczkę, która niesie energię jak bateryjka.', at: m.s_head },
+          { text: 'podpora turbiny w komórce ciała', more: 'W komórkach ciała kręcą się maleńkie turbiny. Podpora trzyma górę turbiny w miejscu. Bez niej góra kręciłaby się razem z dołem i nie powstałby zapas energii dla ciała.', at: m.s_stalk }, { text: 'wejście do turbiny w komórce ciała', more: 'W ścianie elektrowni w komórce ciała kręci się maleńka turbina. Tędy wpada drobinka (proton), jedzie na kole prawie cały obrót i wypada po drugiej stronie ściany.', at: m.s_way }, { text: 'bateryjka, która daje siłę ciału (ATP)', more: 'To cząsteczka, którą maleńka turbina w komórce ciała ładuje energią. Dzięki takim bateryjkom mięśnie i mózg mogą pracować.', at: m.s_atp },
         ],
       },
     ];

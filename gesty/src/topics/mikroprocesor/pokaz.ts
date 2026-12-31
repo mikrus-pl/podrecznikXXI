@@ -32,48 +32,48 @@ export function lesson({ play, end, asked, rows, pair, five, tap, floor }: Stage
   const chip = look(asked.middle, 9.6 * MM, -0.1, 0.6), one = look(tap.marks.middle, 50 * NM, 0.08, 0.45), count = look(rows.marks.row, 0.9 * UM, 0.06, 0.8, 1.36), sum = look(rows.marks.middle, 1.24 * UM, 0.06, 0.85);
   const team = look(pair.marks.middle, 78 * NM, 0.05, 0.42), both = look(pair.marks.both, 112 * NM, 0.03, 0.42, 1.44), all = look(five.marks.middle, 174 * NM, 0.03, 1.1), near = look(tap.marks.top, 38 * NM, 0.05, 0.4);
   const steps: Step[] = [
-    step(1, { ask: 'pytanie' }, { focus: chip, say: 'To on liczy wszystko w komputerze.', more: 'Gra, film i wiadomość to dla niego rachunki. Damy mu coś prostego: 2 + 2. Pytanie biegnie do niego po ścieżkach.', term: 'procesor' }),
+    step(1, { ask: 'pytanie' }, { focus: chip, say: 'Procesor liczy wszystko w komputerze.', more: 'Gra, film i wiadomość to dla niego rachunki. Dajmy mu coś prostego: 2 + 2. Pytanie biegnie do niego jako prąd, po cienkich złotych ścieżkach.' }),
 
     step(4, { tap: 0 }, {
-      focus: one, tags: [{ text: 'kurek', at: tap.marks.hub, side: 1, tone: 'plain' }, { text: 'zasuwa', at: tap.marks.plate, side: 1, tone: 'plain' }, { text: 'prąd', at: tap.marks.crowd, side: -1 }],
-      say: 'W środku są maleńkie krany.', more: 'Jest ich ponad 10 miliardów. Ten jest zakręcony: prąd, czyli białe kulki, odbija się od zasuwy. Lampka nie świeci.', term: 'tranzystor', note: 'Kurek, zasuwę, kabelek i lampkę dorysowaliśmy.',
+      focus: one, tags: [{ text: 'kurek kranu', at: tap.marks.hub, side: 1, tone: 'plain' }, { text: 'zasuwa zatrzymuje prąd', at: tap.marks.plate, side: 1, tone: 'plain' }, { text: 'prąd, czyli białe kulki', at: tap.marks.crowd, side: -1 }],
+      say: 'W procesorze są maleńkie krany dla prądu.', more: 'Procesor to część komputera, która liczy. Ma ponad 10 miliardów kranów. Ten jest zakręcony: prąd, czyli białe kulki, odbija się i nie dociera do lampki.', term: 'tranzystor', note: 'Kurek, zasuwę, kabelek i lampkę dorysowaliśmy.',
     }),
     step(4, { tap: 1 }, {
-      focus: one, tags: [{ text: 'sygnał', at: tap.marks.wire, side: -1 }, { text: 'prąd dopływa', at: tap.marks.drain, side: 1, when: () => tap.flowing }],
-      say: 'Sygnał odkręca kran i prąd płynie.', more: 'Sygnał to też prąd, tylko z innego kabelka. Dlatego jeden kran może odkręcić następny.', note: 'Naprawdę nic się tu nie kręci: sygnał przyciąga kulki i otwiera im drogę.',
+      focus: one, tags: [{ text: 'sygnał z innego kabelka', at: tap.marks.wire, side: -1 }, { text: 'prąd dopływa do lampki', at: tap.marks.drain, side: 1, when: () => tap.flowing }],
+      say: 'W komputerze prąd otwiera kran dla prądu.', more: 'Taki kran przepuszcza prąd albo go zatrzymuje. Otwiera go sygnał, czyli prąd z innego kabelka. Dzięki temu jeden kran otwiera następny i robi się z nich maszyna do liczenia.', note: 'Naprawdę nic się tu nie kręci: sygnał przyciąga białe kulki, czyli prąd, i otwiera im drogę.',
     }),
     step(4, { tap: 'blink' }, {
       focus: near, tags: [{ text: () => (tap.flowing ? 'jest prąd: 1' : 'nie ma prądu: 0'), at: tap.marks.bulb, side: 1 }],
-      say: 'Komputer zna tylko dwie cyfry.', more: 'Jest prąd i lampka świeci: to 1. Nie ma prądu i lampka jest ciemna: to 0. Komputerowi to wystarcza.',
+      say: 'Komputer zna tylko dwie cyfry: 0 i 1.', more: 'Prąd w kabelku komputera oznacza 1 i wtedy lampka na obrazku świeci. Brak prądu oznacza 0. Tak zapisane są zdjęcia, filmy i gry.',
     }),
 
     step(2, { rows: 'licz' }, {
-      focus: count, tags: [{ text: 'tyle jest warta', at: rows.marks.worth, side: -1, tone: 'plain' }],
-      say: 'Z lampek układa się liczby.', more: 'Każda jest coś warta: 4, 2 albo 1. Liczą się tylko te, które świecą. Dwa i jeden to trzy.', term: 'system binarny', note: 'Lampki dorysowaliśmy, żeby było widać, w których kabelkach jest prąd.',
+      focus: count, tags: [{ text: 'tyle warta jest lampka', at: rows.marks.worth, side: -1, tone: 'plain' }],
+      say: 'Komputer układa liczby z zer i jedynek.', more: 'Jedynka to lampka zapalona, a zero zgaszona. Lampki są warte 4, 2 i 1. Gdy świecą 2 i 1, razem to 3. W komputerze zamiast lampek jest prąd w kabelkach.', term: 'system binarny', note: 'Lampki dorysowaliśmy, żeby było widać, w których kabelkach jest prąd.',
     }),
-    step(2, { rows: 'dodaj' }, { focus: sum, say: 'A teraz 2 + 2.', more: 'Dwie dwójki to jedna czwórka. W wyniku ma więc świecić tylko lampka warta 4. Kto o tym decyduje?' }),
+    step(2, { rows: 'dodaj' }, { focus: sum, say: 'Tak komputer zapisuje 2 + 2 = 4.', more: 'Komputer zapisuje liczby jakby rzędem lampek wartych 4, 2 i 1. Dwójka to zapalona lampka warta 2. Dwa i dwa to cztery, więc ma się zapalić lampka warta 4. Co ją zapali?' }),
     step(2, {}, {
-      only: true, focus: look(floor, 1.3 * UM, 0.1, 0.9), tags: [{ text: 'tu są krany', at: floor }],
-      say: 'Decydują krany na samym dole.', more: 'Sygnały schodzą do nich piętro po piętrze. Krany zapalają i gaszą lampki wyniku. Z bliska widać je poziom głębiej.',
+      only: true, focus: look(floor, 1.3 * UM, 0.1, 0.9), tags: [{ text: 'tu są krany dla prądu', at: floor }],
+      say: 'Procesor liczy maleńkimi kranami dla prądu.', more: 'Procesor to część komputera, która liczy. Prąd schodzi kabelkami, piętro po piętrze, a na dole krany puszczają go albo zatrzymują. Tak powstaje wynik.',
     }),
 
     step(3, { pair: 'jeden', inputs: [1, 0] }, {
-      focus: team, tags: [{ text: 'odpływ', at: pair.one.marks.drain, side: -1, tone: 'plain' }, { text: 'zakręcony', at: pair.one.marks.shut, side: 1 }, { text: 'lampka świeci', at: pair.one.marks.lamp, side: 1 }],
-      say: 'O lampce decydują dwa krany.', more: 'Sterują nimi dwie dwójki u góry. Świeci tylko jedna, więc drugi kran jest zakręcony. Prąd nie ucieka do odpływu i zapala lampkę.', note: 'Lampki, kurki i odpływ dorysowaliśmy. Strzałki pokazują umowny kierunek prądu, a kulki biegną w drugą stronę.',
+      focus: team, tags: [{ text: 'odpływ dla prądu', at: pair.one.marks.drain, side: -1, tone: 'plain' }, { text: 'ten kran jest zamknięty', at: pair.one.marks.shut, side: 1 }, { text: 'lampka świeci', at: pair.one.marks.lamp, side: 1 }],
+      say: 'Dwa krany dla prądu sterują jedną lampką.', more: 'Procesor, czyli część komputera, która liczy, dodaje 2 + 2. Pierwsza dwójka otworzyła swój kran, druga jeszcze nie. Prąd nie ma którędy uciec, więc zapala lampkę.', note: 'Lampki, kurki i odpływ dorysowaliśmy. Strzałki rysuje się od plusa do minusa, choć białe kulki biegną odwrotnie.',
     }),
     step(3, { pair: 'oba', inputs: [1, 1] }, {
-      focus: team, tags: [{ text: 'prąd ucieka', at: pair.one.marks.drain, side: -1, when: () => pair.one.dark }, { text: 'lampka gaśnie', at: pair.one.marks.lamp, side: 1, tone: 'cold', when: () => pair.one.dark }],
-      say: 'Dwa sygnały naraz? Lampka gaśnie.', more: 'Świecą obie dwójki, więc oba krany są odkręcone i prąd ucieka do odpływu. Krany niczego nie rozumieją, a jednak zdecydowały.', term: 'bramka logiczna', note: 'Naprawdę dwa inne krany odcinają wtedy jeszcze dopływ.',
+      focus: team, tags: [{ text: 'prąd ucieka do odpływu', at: pair.one.marks.drain, side: -1, when: () => pair.one.dark }, { text: 'lampka gaśnie', at: pair.one.marks.lamp, side: 1, tone: 'cold', when: () => pair.one.dark }],
+      say: 'Dwa otwarte krany dla prądu gaszą lampkę.', more: 'Procesor, czyli część komputera, która liczy, dodaje 2 + 2. Obie dwójki otworzyły swoje krany, więc prąd ucieka do odpływu i lampka gaśnie. Z takich kroków składa się liczenie.', term: 'bramka logiczna', note: 'Naprawdę dwa inne krany odcinają wtedy dopływ prądu.',
     }),
     step(3, { pair: 'nastepna', inputs: [1, 1] }, {
-      focus: both, tags: [{ text: 'brak sygnału', at: pair.marks.wire, tone: 'cold', near: true, when: () => pair.one.dark }],
-      say: 'Zgasła? To następna się zapala.', more: 'Lampka pierwszej grupki steruje drugą. Teraz jest ciemna, więc druga para kranów jest zakręcona, a prąd zapala lampkę wartą 4.',
+      focus: both, tags: [{ text: 'tu nie ma sygnału', at: pair.marks.wire, tone: 'cold', near: true, when: () => pair.one.dark }],
+      say: 'Gdy jedna lampka gaśnie, zapala się następna.', more: 'Krany w procesorze komputera podają sobie sygnał. Pierwsza lampka zgasła, więc następne krany się zamknęły. Prąd nie ma którędy uciec i zapala lampkę, która oznacza 4.',
     }),
     step(3, { five: true, inputs: [1, 1] }, {
       focus: all, tags: [{ text: '2 + 0 = 2', at: five.marks.two, side: 1, when: () => five.sum === 2 }, { text: '2 + 2 = 4', at: five.marks.four, side: -1, when: () => five.sum === 4 }],
-      say: 'Pięć takich grupek umie dodawać.', more: 'Najpierw świeci jedna dwójka i wynik to 2. Zapala się druga, grupki podają sobie sygnał: 2 gaśnie, a zapala się 4.', term: 'półsumator', rare: true,
+      say: 'Pięć grup kranów dla prądu umie dodawać.', more: 'W procesorze krany puszczają prąd albo go zatrzymują. Mają dodać dwie lampki, każda warta 2. Gdy świeci jedna, zapalają wynik 2. Gdy świecą obie, zapalają wynik 4.', term: 'półsumator', rare: true,
     }),
-    step(1, { ask: 'odpowiedz' }, { focus: chip, say: 'I to cały sekret.', more: 'Komputer nie myśli. Bardzo szybko odkręca i zakręca miliardy maleńkich kranów.' }),
+    step(1, { ask: 'odpowiedz' }, { focus: chip, say: 'Procesor policzył, że 2 + 2 = 4.', more: 'Procesor to część komputera, która liczy. Nie myśli: bardzo szybko otwiera i zamyka miliardy maleńkich kranów dla prądu i tak wychodzi wynik.' }),
   ];
   return { steps, end };
 }

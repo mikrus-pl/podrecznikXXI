@@ -12,13 +12,13 @@ export const worldTopics: WorldTopic[] = [
   {
     id: "atom",
     title: "Atom",
-    question: "Co kryje się wewnątrz protonu?",
+    question: "Z czego jest zrobiony świat?",
     levels: ["Atom węgla", "Jądro z protonami i neutronami", "Kwarki i gluony wewnątrz protonu"],
   },
   {
     id: "komorka",
     title: "Komórka",
-    question: "Gdzie w komórce pracuje maleńka turbina?",
+    question: "Skąd Twoje ciało ma siłę?",
     levels: ["Komórka zwierzęca", "Mitochondrium", "Fałd wewnętrznej błony", "Syntaza ATP"],
   },
   {
@@ -31,19 +31,19 @@ export const worldTopics: WorldTopic[] = [
   {
     id: "dna",
     title: "DNA",
-    question: "Co łączy dwie nici DNA?",
+    question: "Skąd ciało wie, jak ma wyglądać?",
     levels: ["Podwójna helisa", "Nukleotydy obu nici", "Para zasad – guanina i cytozyna"],
   },
   {
     id: "wulkan",
     title: "Wulkan",
-    question: "Co można znaleźć w magmie pod wulkanem?",
+    question: "Dlaczego wulkan wybucha?",
     levels: ["Wulkan w przekroju", "Komora magmowa", "Kryształ oliwinu w magmie"],
   },
   {
     id: "mikroprocesor",
     title: "Mikroprocesor",
-    question: "Jak mały jest przełącznik w sercu komputera?",
+    question: "Jak komputer liczy 2 + 2?",
     levels: ["Mikroprocesor", "Pojedynczy rdzeń", "Bramka logiczna", "Tranzystor"],
   },
   {
@@ -55,7 +55,7 @@ export const worldTopics: WorldTopic[] = [
   {
     id: "oko",
     title: "Oko",
-    question: "Co robi światło, gdy wpada do oka?",
+    question: "Jak to się dzieje, że widzisz?",
     levels: ["Oko w przekroju", "Siatkówka z pręcikami i czopkami", "Pojedynczy pręcik", "Rodopsyna, która łapie światło"],
   },
 ];

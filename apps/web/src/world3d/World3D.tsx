@@ -48,8 +48,8 @@ function Welcome() {
         <h1>Witaj w świecie <span className="gradient-text">3D</span></h1>
         <p className="world-lead">
           {phone
-            ? "Obróć palcem atom, zajrzyj do jego jądra i zobacz, z czego składa się proton."
-            : "Obróć atom, zajrzyj do jego jądra i zobacz, z czego składa się proton. Dłońmi albo myszką."}
+            ? "Obróć palcem atom, zajrzyj do jego środka i zobacz, z czego jest zrobiony świat."
+            : "Obróć atom, zajrzyj do jego środka i zobacz, z czego jest zrobiony świat. Dłońmi albo myszką."}
         </p>
       </div>
       <div className="world-hand">

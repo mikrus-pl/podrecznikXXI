@@ -283,32 +283,32 @@ export function dna(): Body {
   const levels: Level[] = [
       {
         show: 'Skąd ciało wie, jak ma wyglądać?',
-        name: 'DNA', note: 'Skręcona drabinka z instrukcją, jak zbudować ciało. Każda kulka to jeden atom.',
-        model: 'Barwy nici i zasad są umowne. Atomów wodoru nie narysowano.',
+        name: 'DNA, czyli przepis na ciało', note: 'W prawie każdej komórce ciała jest taka nitka. To skręcona drabinka, na której zapisano, jak zbudować Twoje ciało. Każda kulka na modelu to jeden atom.',
+        model: 'Kolory wybraliśmy sami. Najmniejszych atomów (wodoru) nie narysowaliśmy.',
         anchor: mark(root, V(0, 0, 0)), radius: 0.72, view: V(0.25, 0.1, 1), up: V(-0.42, 1, 0), look: LOOK,
         labels: [
-          { text: 'jeden szczebel drabinki', at: groove(5.5, PAIR), enter: true }, { text: 'jeden bok drabinki', more: 'Litery ułożone wzdłuż tego boku to treść instrukcji. Kolejność ma znaczenie, tak jak w zdaniu.', at: near(at(0, 23, 'P')) }, { text: 'drugi bok', more: 'Pasuje do pierwszego jak zamek do klucza. Z jednego boku da się odtworzyć drugi.', at: near(at(1, 13, 'P')) },
-          { text: 'szerszy rowek', more: 'Tędy białka „czytają” litery bez rozkręcania całej drabinki.', at: groove(8.5, 21) }, { text: 'węższy rowek', more: 'Druga strona tej samej drabinki. Wsuwają się tu niektóre leki.', at: groove(-8, 17) },
+          { text: 'szczebel drabinki DNA', at: groove(5.5, PAIR), enter: true }, { text: 'bok drabinki DNA', more: 'DNA to drabinka z przepisem na Twoje ciało. Wzdłuż boku stoją cztery rodzaje cząsteczek. Ich kolejność coś znaczy, tak jak kolejność liter w słowie.', at: near(at(0, 23, 'P')) }, { text: 'drugi bok drabinki DNA', more: 'DNA to drabinka z przepisem na Twoje ciało. Oba jej boki pasują do siebie jak klucz do zamka, więc komórka potrafi z jednego odtworzyć drugi.', at: near(at(1, 13, 'P')) },
+          { text: 'szerszy rowek w skręconym DNA', more: 'DNA to skręcona drabinka z przepisem na ciało. Wzdłuż niej biegną dwa rowki. Przez ten szerszy białka, takie maszynki w komórce, czytają przepis bez rozkręcania drabinki.', at: groove(8.5, 21) }, { text: 'węższy rowek w skręconym DNA', more: 'DNA to skręcona drabinka z przepisem na ciało. Wzdłuż niej biegną dwa rowki, szeroki i wąski. W ten wąski wsuwają się niektóre leki.', at: groove(-8, 17) },
         ],
       },
       {
-        show: 'Co tu się dzieje?',
-        name: 'Szczeble drabinki', note: 'Każdy szczebel to para liter. A zawsze łączy się z T, a G z C.',
-        model: 'Pokazano środki atomów i wiązania między nimi. W środku drabiny nie ma pustki: atomy naprawdę się stykają.',
+        show: 'Dlaczego litery DNA pasują do siebie?',
+        name: 'Szczeble drabinki DNA', note: 'DNA to drabinka z przepisem na Twoje ciało. Każdy szczebel składa się z dwóch połówek, zwanych literami: A pasuje tylko do T, a G tylko do C.',
+        model: 'Widać tylko środki atomów i to, co je łączy. Naprawdę atomy się stykają i nie ma między nimi pustych miejsc.',
         anchor: center, radius: 0.32, view: V(0.75, 0.12, 0.7), up: V(-0.1, 1, 0), look: { ...LOOK, blur: 0.7 },
         labels: [
-          { text: 'para G i C', at: middle(PAIR, 1), enter: true }, { text: 'łącznik (fosforan)', more: 'Spina kolejne części boku drabinki w jeden długi łańcuch.', at: near(at(0, PAIR + 1, 'P')) }, { text: 'cukier', more: 'Trzyma swoją literę. To od jego nazwy pochodzi litera D w skrócie DNA.', at: near(at(1, PAIR + 1, "C4'")) },
-          { text: 'para A i T: dwa zaczepy', more: 'Trzyma słabiej, bo ma tylko dwa zaczepy. W takich miejscach drabinka rozpina się najłatwiej.', at: middle(pairOf('AT')) }, { text: 'para G i C: trzy zaczepy', more: 'Trzyma mocniej, bo ma trzy zaczepy. Tu drabinkę rozpiąć trudniej.', at: middle(pairOf('GC'), 1) },
+          { text: 'szczebel DNA z liter G i C', at: middle(PAIR, 1), enter: true }, { text: 'łącznik w boku drabinki DNA (fosforan)', more: 'DNA to drabinka z przepisem na Twoje ciało. Jej bok to długi łańcuch, a ten kawałek łączy jego ogniwa.', at: near(at(0, PAIR + 1, 'P')) }, { text: 'cukier w boku drabinki DNA', more: 'DNA to drabinka z przepisem na Twoje ciało. W jej bokach jest cukier, deoksyryboza. To od niego pochodzi litera D w nazwie DNA.', at: near(at(1, PAIR + 1, "C4'")) },
+          { text: 'słabszy szczebel DNA: litery A i T', more: 'DNA to drabinka z przepisem na ciało, a połówki jej szczebli nazywamy literami. A i T łączą tylko dwa zaczepy, a nie trzy, więc tu drabinka rozpina się najłatwiej.', at: middle(pairOf('AT')) }, { text: 'mocniejszy szczebel DNA: litery G i C', more: 'DNA to drabinka z przepisem na ciało, a połówki jej szczebli nazywamy literami. G i C łączą aż trzy zaczepy, a nie dwa, więc ten szczebel trudniej rozpiąć.', at: middle(pairOf('GC'), 1) },
         ],
       },
       {
-        pace: 0.8, show: 'Co tu się dzieje?', play: words.alone,
-        name: 'Jedna para liter: G i C', note: 'Dwie litery trzymają się na lekkich zaczepach. Puszczają, gdy drabinka ma się rozpiąć, a potem łapią z powrotem.',
-        model: 'Węgiel ma barwę zasady, azot jest niebieski, tlen czerwony, fosfor pomarańczowy, wodór biały. Tempo jest umowne.',
+        pace: 0.8, show: 'Co trzyma litery DNA razem?', play: words.alone,
+        name: 'Jeden szczebel DNA: litery G i C', note: 'DNA to drabinka z przepisem na Twoje ciało. Ten szczebel ma dwie połówki, G i C. Trzymają się lekko, jak rzep, żeby drabinkę dało się rozpiąć i odczytać.',
+        model: 'Kulki to atomy: tlen jest czerwony, azot niebieski, fosfor pomarańczowy, wodór biały, a węgiel ma kolor swojej połówki. Naprawdę ruch jest dużo szybszy.',
         anchor: center, radius: 0.168, view: back.clone().multiplyScalar(0.55).add(V(0, 1, 0)), up: back.clone().negate(), look: { ...LOOK, blur: 0.3, from: [-0.4, 0.9, 0.8] },
         labels: [
-          { text: 'litera G', more: 'Większa z tych dwóch. Nazwa ze szkoły: guanina.', at: ringOf(first) }, { text: 'litera C', more: 'Mniejsza. Duża zawsze łączy się z małą, więc drabinka wszędzie jest tak samo szeroka. Nazwa ze szkoły: cytozyna.', at: ringOf(1 - first) }, { text: 'zaczep (wiązanie wodorowe)', more: 'Trzyma lekko, jak rzep. Dzięki temu drabinkę można rozpiąć i jej nie zniszczyć.', at: middle(PAIR, 0) },
-          { text: 'wodór', more: 'Należy do jednej litery, ale ciągnie go też do drugiej. Dlatego obie trzymają się razem.', at: nearPair(bridge[2].h) }, { text: 'cukier', more: 'Trzyma swoją zasadę, a z sąsiednimi cukrami łączą go fosforany. Tak powstaje nić.', at: nearPair(at(first, PAIR, "C3'")) }, { text: 'fosforan', more: 'Atom fosforu otoczony czterema atomami tlenu. Spina cukry sąsiednich nukleotydów.', at: nearPair(at(1 - first, PAIR, 'P')) },
+          { text: 'litera G z DNA (guanina)', more: 'DNA to drabinka z przepisem na ciało, zapisanym czterema rodzajami cząsteczek. Nazywamy je literami: A, T, G i C. To jest G, większa część szczebla.', at: ringOf(first) }, { text: 'litera C z DNA (cytozyna)', more: 'DNA to drabinka z przepisem na ciało, a części jej szczebli nazywamy literami. C to mniejsza część. Zawsze łączy się z większą, G, więc drabinka wszędzie jest tak samo szeroka.', at: ringOf(1 - first) }, { text: 'zaczep w szczeblu DNA (wiązanie wodorowe)', more: 'Trzyma razem dwie połówki szczebla, ale lekko, jak rzep. Dzięki temu komórka może rozpiąć drabinkę DNA, odczytać z niej przepis na ciało i znowu ją zapiąć.', at: middle(PAIR, 0) },
+          { text: 'atom wodoru, który spina DNA', more: 'DNA to drabinka z przepisem na ciało, a każdy jej szczebel ma dwie połówki. Ten atom siedzi w jednej połówce, ale przyciąga go też druga, więc obie trzymają się razem.', at: nearPair(bridge[2].h) }, { text: 'cukier w boku drabinki DNA', more: 'DNA to skręcona drabinka z przepisem na ciało. Jej boki są zrobione z takich cukrów. Każdy cukier trzyma jedną połówkę szczebla, czyli jedną „literę” przepisu.', at: nearPair(at(first, PAIR, "C3'")) }, { text: 'łącznik w boku drabinki DNA (fosforan)', more: 'DNA to skręcona drabinka z przepisem na ciało. Ten łącznik spina dwa sąsiednie kawałki jej boku. To atom fosforu otoczony czterema atomami tlenu.', at: nearPair(at(1 - first, PAIR, 'P')) },
         ],
       },
     ];

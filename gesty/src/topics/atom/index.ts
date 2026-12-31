@@ -331,29 +331,29 @@ export function atom(): Body {
   const levels: Level[] = [
       {
         show: 'Z czego jest zrobiony świat?',
-        name: 'Atom węgla', note: 'Okruszek, z którego zrobiony jest ołówek. Każda kropka to miejsce, w którym można zastać jeden z sześciu elektronów.',
-        model: 'Skala jest prawdziwa, dlatego jądra nie widać. Barwy są umowne.',
+        name: 'Atom węgla', note: 'Atomy to maleńkie okruszki, z których zrobione jest wszystko: stół, powietrze i Ty. To atom węgla, a z węgla jest rysik ołówka. Kropki pokazują, gdzie bywają elektrony, czyli drobiny wokół środka.',
+        model: 'Proporcje są prawdziwe: środek atomu jest tak mały, że go nie widać. Kolory wybraliśmy sami.',
         anchor: root, radius: 0.92, view: V(0.25, 0.42, 1), look: LOOK,
         labels: [
-          { text: 'środek: 30 tysięcy razy mniejszy', at: nucleus.group, enter: true }, { text: 'bliżej jądra: 2 elektrony', more: 'Jądro przyciąga te dwa elektrony najmocniej, więc trzymają się blisko. Bardzo trudno je oderwać.', at: kMark }, { text: 'dalej: 4 elektrony', more: 'Są najsłabiej związane z jądrem. To dzięki nim węgiel łączy się z innymi atomami, np. w cukrze i w naszym ciele.', at: pMark },
-          { text: 'kropka: możliwe miejsce elektronu', more: 'Nie da się śledzić drogi elektronu. Da się policzyć, gdzie bywa najczęściej: tam kropek jest więcej.', at: dotMark },
+          { text: 'środek atomu: 30 tysięcy razy mniejszy', at: nucleus.group, enter: true }, { text: 'dwa elektrony najbliżej środka atomu', more: 'Wszystko składa się z maleńkich okruszków, atomów. Wokół środka atomu są drobiny, elektrony. Te dwa są najbliżej, więc środek trzyma je najmocniej i trudno je oderwać.', at: kMark }, { text: 'cztery zewnętrzne elektrony atomu węgla', more: 'Elektrony to drobiny wokół środka atomu. Te cztery są najdalej i trzymają się najsłabiej, więc to one łączą węgiel z innymi atomami. Tak powstaje np. cukier.', at: pMark },
+          { text: 'kropka: tu bywa elektron', more: 'Wszystko składa się z atomów, a w atomach są maleńkie drobiny, elektrony. Nie widać, gdzie elektron jest teraz. Gdzie kropek jest więcej, tam bywa częściej.', at: dotMark },
         ],
       },
       {
-        pace: PACE[1], show: 'Co tu się dzieje?',
-        name: 'Środek atomu, czyli jądro', note: 'Garść sklejonych kulek, które ciągle się ruszają. Prawie cały ciężar atomu jest właśnie tutaj.',
-        model: 'Barwy są umowne, a ruch bardzo zwolniony. Prawdziwe jądro nie ma ostrej powierzchni.',
+        pace: PACE[1], show: 'Co trzyma środek atomu w całości?',
+        name: 'Środek atomu, czyli jądro', note: 'Wszystko składa się z atomów. W środku każdego jest garść sklejonych kulek: protonów i neutronów. Waży prawie tyle co cały atom, choć jest 30 tysięcy razy mniejsza.',
+        model: 'Kolory wybraliśmy sami, a ruch bardzo zwolniliśmy. Prawdziwy środek atomu nie ma wyraźnego brzegu.',
         anchor: mark(nucleus.group, V(0, 0, 0)), radius: 3.1 * FM, look: { ...LOOK, top: '#1c1626', bottom: '#060409', glow: 0.3 },
-        labels: [{ text: 'proton', at: balls[0], enter: true }, { text: 'neutron', more: 'Niebieskie kulki są jak dodatkowy klej. Bez nich pomarańczowe rozepchnęłyby się na boki.', at: nucleus.neutron }],
+        labels: [{ text: 'kulka ze środka atomu (proton)', at: balls[0], enter: true }, { text: 'niebieska kulka ze środka atomu (neutron)', more: 'W środku atomu są dwa rodzaje kulek. Pomarańczowe odpychają się od siebie, a niebieskie działają jak klej, który trzyma je razem.', at: nucleus.neutron }],
       },
       {
-        pace: PACE[2], show: 'Co tu się dzieje?',
-        name: 'Wnętrze jednej kulki', note: 'Trzy ziarenka i coś, co trzyma je razem jak na gumkach. Prawie cały ciężar to energia tych „gumek”.',
-        model: 'Obraz umowny: kwarki nie mają znanego rozmiaru ani zwykłych barw. Ruch jest bardzo zwolniony.',
+        pace: PACE[2], show: 'Co jest w środku protonu?',
+        name: 'Proton, czyli kulka ze środka atomu', note: 'Wszystko jest z atomów, a w środku każdego atomu są takie kulki, protony. Każdą tworzą trzy ziarenka. Gdy któreś się oddala, potężna siła ściąga je z powrotem jak gumka.',
+        model: 'Tak to sobie wyobrażamy: ziarenka (kwarki) nie mają koloru ani znanego rozmiaru. Ruch bardzo zwolniliśmy.',
         anchor: inside, radius: 1.02 * NUCLEON * FM, look: { ...LOOK, top: '#24130e', bottom: '#070303', glow: 0.35 },
         labels: [
-          { text: 'pierwsze ziarenko (kwark u)', more: 'Dwa takie ziarenka i jedno innego rodzaju tworzą całą kulkę. Mniejszych części nikt dotąd nie znalazł.', at: quarkMarks[0] }, { text: 'drugie ziarenko (kwark u)', more: 'Nikt nigdy nie wyjął stąd pojedynczego ziarenka. Przy takiej próbie z energii od razu powstają nowe.', at: quarkMarks[1] }, { text: 'trzecie ziarenko (kwark d)', more: 'Jest innego rodzaju niż dwa pozostałe. W niebieskich kulkach, neutronach, takie ziarenka są dwa, a tamto jedno.', at: quarkMarks[2] },
-          { text: 'to, co trzyma je razem', more: 'Nazwa ze szkoły: gluony. Działa jak guma: gdy ziarenka się oddalają, wcale nie puszcza.', at: glueMark }, { text: 'drobiny, które zaraz znikną', more: 'Z energii co chwilę powstają dwie bliźniacze drobiny. Zaraz potem obie znikają i oddają energię z powrotem.', at: pairMark },
+          { text: 'ziarenko w środku protonu (kwark)', more: 'Proton to maleńka kulka ze środka atomu. Siedzą w niej trzy takie ziarenka. Mniejszych części nikt dotąd nie znalazł.', at: quarkMarks[0] }, { text: 'ziarenko, którego nie da się wyjąć (kwark)', more: 'Proton to kulka ze środka atomu, a w niej są trzy ziarenka. Nikomu nie udało się wyjąć ani jednego: gdy ktoś próbuje, od razu powstają nowe i żadne nie zostaje samo.', at: quarkMarks[1] }, { text: 'inne ziarenko w protonie (kwark)', more: 'Proton, kulka ze środka atomu, ma trzy ziarenka: dwa takie same i to jedno trochę inne. Naukowcy nazwali je kwarkami.', at: quarkMarks[2] },
+          { text: 'klej między ziarenkami protonu (gluony)', more: 'Proton to kulka ze środka atomu, a w niej trzy ziarenka. Ten klej trzyma je razem jak guma: gdy się oddalają, wcale nie puszcza.', at: glueMark }, { text: 'drobiny, które pojawiają się i znikają', more: 'Dzieje się to w protonie, maleńkiej kulce ze środka atomu. Co chwilę z samej energii powstają tam dwie drobiny i zaraz znikają.', at: pairMark },
         ],
       },
     ];

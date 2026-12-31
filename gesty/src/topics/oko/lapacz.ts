@@ -140,7 +140,7 @@ export function catcher(act: Act) {
   pop.renderOrder = 10;
   group.add(pop);
 
-  const says = { hook: 'haczyk zgięty: czeka' };
+  const says = { hook: 'haczyk w oku czeka na światło' };
   return {
     group, says,
     is: { struck: () => seen() > 0.5 },
@@ -154,7 +154,7 @@ export function catcher(act: Act) {
       const shake = f > 2.4 && f < 7.4 ? 0.05 * Math.exp(-(f - 2.4) * 1.6) * sin((f - 2.4) * 16) : 0;
       on.value += (k - on.value) * min(1, dt * 14);
       hook(min(1.06, on.value + shake + 0.012 * sin(t * 1.9)));
-      says.hook = on.value > 0.5 ? 'haczyk się wyprostował' : 'haczyk zgięty: czeka';
+      says.hook = on.value > 0.5 ? 'haczyk w oku trafiony światłem' : 'haczyk w oku czeka na światło';
       const go = f < 0 ? 0 : ease(f * 3) * (1 - ease((f - 1.98) / 0.12));
       holder.visible = go > 0.001;
       holder.position.set(-17 + 16.6 * min(1, max(0, f) / 2.05), pts[5].y, 0);
