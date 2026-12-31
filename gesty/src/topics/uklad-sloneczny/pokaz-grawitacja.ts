@@ -27,7 +27,7 @@ export function gravityShow(play: (act: GravityAct) => void, at: Record<'earth' 
   return {
     end: () => play('strzalki'),
     steps: [
-      step('krazy', { tags: [{ text: 'tu jesteśmy', at: at.earth }], picture: jump(), say: 'Słońce ciągnie Ziemię do siebie.', more: 'Bez przerwy, tak jak Ziemia ściąga Cię w dół, gdy podskoczysz. Czemu więc na nie nie spadamy?', term: 'grawitacja', note: 'Rozmiary i odległości nie są w skali.' }),
+      step('krazy', { tags: [{ text: 'tu jesteśmy', at: at.earth }], picture: jump(), say: 'Słońce ciągnie Ziemię do siebie.', more: 'Bez przerwy, tak jak Ziemia ściąga Cię w dół, gdy podskoczysz. Czemu więc Ziemia nie spada na Słońce?', term: 'grawitacja', note: 'Rozmiary i odległości nie są w skali.' }),
       step('strzalki', { picture: string(), say: 'Bo cały czas pędzimy w bok.', more: 'Niebieska strzałka to nasz pęd: 30 km na sekundę. Żółta to siła Słońca. Nie hamuje Ziemi, tylko zakręca jej drogę.' }),
       step('znika', { picture: late(), say: 'A gdyby Słońce nagle znikło?', more: 'Przez 8 minut nic byśmy nie zauważyli. Tyle leci do nas ostatnie światło, a zmiana przyciągania biegnie tak samo szybko.' }),
       step('prosto', { picture: cut(), say: 'Potem Ziemia poleciałaby prosto.', more: 'Nic już nie zakręca jej drogi, więc leci tam, dokąd właśnie pędziła. Tak jak piłka, gdy puścisz sznurek.', note: dim }),

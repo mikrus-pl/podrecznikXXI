@@ -183,7 +183,7 @@ export function solarSystem(): Body {
   const north = V(0, 1, 0).applyQuaternion(home.quaternion), dark = V(0.75, 0, 0.8).addScaledVector(north, -V(0.75, 0, 0.8).dot(north)).normalize();
   const pole = mark(home, north.multiplyScalar(Math.cos(0.42)).addScaledVector(dark, Math.sin(0.42)).multiplyScalar(1.07).applyQuaternion(home.quaternion.clone().invert()));
   const tempest = {
-    show: 'Co chroni nas przed Słońcem?',
+    show: 'Co nas chroni przed wybuchami na Słońcu?',
     play: stormShow(blow.play, { site: mark(star.group, SITE.clone().multiplyScalar(1.16)), cloud: blow.stream.cloud, earth: mark(home, V(0, 0.9, 0)), nose: blow.stream.nose, core: blow.core, pole }, {
       loops: { at: spotOf(0.112, 0.02, 0.03), radius: 0.062 }, planet: { at: spotOf(STAGE.x - 0.012, 0, 0), radius: 0.118 },
       inside: { at: spotOf(STAGE.x, 0, 0), radius: 0.043 }, north: { at: spotOf(STAGE.x + 0.006, 0.02, 0.004), radius: 0.038, view: V(0.62, 0.95, 1), up: V(0, 1, 0) },
@@ -259,7 +259,7 @@ export function solarSystem(): Body {
       anchor: mark(root, V(0.03, 0, 0.07)), radius: 0.33, view: V(0, 0.8, 1), up: V(0, 1, 0), look: LOOK, enter: () => { still = true; if (here !== 'grawitacja') pull.play('strzalki'); here = 'grawitacja'; },
       labels: [
         { text: 'Ziemia pędzi w bok', more: 'Leci 30 km na sekundę. W kosmosie nic jej nie hamuje, więc nie potrzebuje silnika.', at: pull.rush },
-        { text: 'Słońce ją ciągnie', more: 'Ta siła jest zawsze skierowana ku Słońcu. Nie przyspiesza Ziemi ani jej nie hamuje, tylko zakręca jej drogę.', at: pull.pull },
+        { text: 'Słońce ją ciągnie', more: 'Ta siła jest zawsze skierowana ku Słońcu. Nie zmienia szybkości Ziemi, tylko zakręca jej drogę.', at: pull.pull },
         { text: 'Mars', more: 'Jest dalej, więc Słońce ciągnie go słabiej. Krąży wolniej, a jego rok trwa prawie dwa ziemskie.', at: planetOf('mars').holder },
         { text: 'Merkury', more: 'Najbliżej Słońca siła jest największa. Merkury musi pędzić najszybciej ze wszystkich, żeby nie spaść.', at: planetOf('merkury').holder },
       ],

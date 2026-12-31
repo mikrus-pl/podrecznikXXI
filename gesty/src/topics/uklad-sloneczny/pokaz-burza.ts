@@ -4,7 +4,7 @@ import { battery, circle, earth, moving, path, pic, rect, sun, text } from '../p
 import type { ActName } from './burza';
 
 /**
- * Pokaz „Co chroni nas przed wybuchami na Słońcu?”. Najpierw zagadka: chmura omija Ziemię, choć nic tam nie widać. Dopiero potem
+ * Pokaz „Co nas chroni przed wybuchami na Słońcu?”. Najpierw zagadka: chmura opływa Ziemię, choć nic tam nie widać. Dopiero potem
  * pojawia się tarcza i od razu wiadomo, dlaczego. Model zajmuje całą szerokość ekranu, a plansza stoi pod nim.
  */
 
