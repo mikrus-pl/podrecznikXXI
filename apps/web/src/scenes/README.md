@@ -84,6 +84,10 @@ export default function MojaScena() {
 kształt, przemiana. Scena to kilka linijek z `<ParticleFigure>` (`apps/web/src/hero/`, bez three.js); wzorzec:
 `chemia/atom-z-czastek.scene.tsx`, opis: `apps/web/src/hero/README.md`.
 
+**Model ze „Świata 3D”** (`gesty/src/topics/`) w lekcji: gdy temat ma już gotowy model z pokazem krok po kroku. Scena pokazuje
+plakat, a model wczytuje się po kliknięciu; wzorzec: `fizyka/slonce-znika.scene.tsx`. Kroki i podpisy są w modelu, więc w YAML-u
+lekcji wystarczą `model`, `title`, `caption` i `height`.
+
 Numerowane znaczniki elementów rysuje widżet (nakładka DOM nad płótnem) – wystarczy `anchor` w `<Part>`.
 **Telefon:** kadr (`camera`, `target`, `distance` w krokach) ustawiaj na komputerze – płótno obok panelu kroków ma
 proporcje ok. 1,1 : 1. Na węższym płótnie `SceneCanvas` sam odsuwa kamerę tak, żeby w poziomie mieściło się tyle samo

@@ -217,7 +217,9 @@ function checkWidget(name: string, spec: Record<string, unknown>): string[] {
           errs.push("syncSteps: opcje wyboru i ustawienia kroków muszą się pokrywać");
       }
     }
-    if (parts.length === 0 && steps.length === 0 && controls.length === 0)
+    // Model ze „Świata 3D” ma własny pokaz krok po kroku i własne podpisy, więc lekcja nie musi ich dopisywać.
+    const ownShow = readFileSync(file, "utf8").includes('import("swiat-3d")');
+    if (parts.length === 0 && steps.length === 0 && controls.length === 0 && !ownShow)
       errs.push("scena bez parts, steps i controls — dodaj elementy do odkrycia, przewodnik albo suwaki");
   }
   if (name === "steps") {

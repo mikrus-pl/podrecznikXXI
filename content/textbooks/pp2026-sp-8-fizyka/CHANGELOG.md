@@ -2,6 +2,11 @@
 
 Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersje: [SemVer](https://semver.org/lang/pl/).
 
+## [0.6.0] – 2026-12-31
+
+### Dodano
+- „Działo Newtona: dlaczego planety i satelity nie spadają?” (`t-5-p1-1`): po zadaniu o znikającym Słońcu model 3D „Co by było, gdyby Słońce znikło?” (scena `fizyka/slonce-znika`). Pokaz w siedmiu krokach: Słońce ciągnie i pęd w bok, 8 minut do ostatniego światła, lot po prostej, zderzenie z Marsem jako zabawa (z informacją, że szansa jest mniejsza niż jedna na milion) i sklejanie się okruchów, od którego najpewniej wziął się Księżyc.
+
 ## [0.5.1] – 2026-11-30
 
 ### Zmieniono
