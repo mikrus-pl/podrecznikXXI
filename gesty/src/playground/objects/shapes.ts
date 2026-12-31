@@ -136,6 +136,10 @@ export interface Label {
   enter?: boolean | string;
   /** Krótkie wyjaśnienie na tabliczkę: jedno albo dwa zdania. */
   more?: string;
+  /** Opisana rzecz to zdarzenie: otwarta tabliczka puszcza je od początku i nie zatrzymuje modelu, więc widać to, o czym mówi. */
+  live?: () => void;
+  /** Miejsca, których tabliczka nie może zasłonić oprócz samego `at`, gdy opisana rzecz jest większa niż punkt, np. droga wybuchu. */
+  clear?: THREE.Object3D[];
 }
 
 /** Dopisek pokazu: krótki napis z boku i kreska do miejsca, o którym mowa. */

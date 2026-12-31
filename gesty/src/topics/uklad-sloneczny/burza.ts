@@ -120,6 +120,10 @@ export function storm(star: ReturnType<typeof sun>, earth: World, time: { value:
   stream.group.position.copy(STAGE);
   stream.group.scale.setScalar(EARTH);
   let act: ActName = 'zwykle', began = 0, cut = 0, guest = 0, aurora = 0, shield = 0, guard = 1, faint = 0;
+  /** Sekundy od ostatniego wybuchu, a tuż przed następnym liczba ujemna. */
+  let phase = 0;
+  /** Wybuch poza kolejnością: kiedy ktoś o niego poprosił i co było widać w tej chwili. To, co było, łagodnie znika. */
+  let asked = -9, was = { phase: -1, twist: 0, snap: 0, heat: 0 };
   const inner = core(earth, time), drawn = signs(earth, stream.group, inner.group, time, () => act), front = mark(stream.group, V(0, 0, 0));
   const step = THREE.MathUtils.smoothstep;
   return {
@@ -129,6 +133,15 @@ export function storm(star: ReturnType<typeof sun>, earth: World, time: { value:
     core: mark(inner.group, turnOf(earth.front).multiplyScalar(0.5).setY(0.12)),
     get guest() { return guest; },
     play(name: ActName) { act = name; began = time.value; },
+    /** Wybuch od początku: pętle się napinają i po półtorej sekundy pękają. Woła to tabliczka, która o nim mówi. */
+    again() {
+      // Zaraz wybuchnie albo właśnie wybucha: wystarczy patrzeć.
+      if (phase > -2.5 && phase < 0.8) return;
+      const { twist, snap, heat } = star.main;
+      was = { phase, twist: twist.value, snap: snap.value, heat: heat.value };
+      began = time.value + 1.5;
+      asked = time.value;
+    },
     /** Przy wejściu w to miejsce wszystko jest od razu na swoim miejscu, także gdy ruch jest zatrzymany. */
     settle() { const o: Act = ACTS[act]; shield = o.shield ?? 0; guard = o.guard ?? 1; cut = o.cut ?? 0; guest = o.guest ?? 0; faint = o.faint ?? 0; },
     /** `scene`: jesteśmy w miejscu, w którym widać także Ziemię; na samym Słońcu tarczy nie rysujemy. `calm`: Słońce ma tylko świecić. */
@@ -138,17 +151,21 @@ export function storm(star: ReturnType<typeof sun>, earth: World, time: { value:
       if (o.every) { c = t - began + (o.from ?? 0); if (c >= o.every) c = (c % o.every); }
       // --- pętle: skręcają się przed wybuchem, a po nim zostają niskie i rozżarzone ---
       const m = star.main, since = c < 0 ? 99 : c, before = o.every ? (c < 0 ? -c : o.every - c) : 99;
-      m.twist.value = o.wind ? step(t - began, 0.3, o.wind) * (1 + 0.02 * Math.sin(t * 17)) : o.every ? 0.15 + 0.85 * step(5 - before, 0, 4.9) * (since > 0.3 ? 1 : 1 - since / 0.3) : (o.twist ?? 0.15);
-      m.snap.value = since < 0.3 ? since / 0.3 : 1 - step(since, 2.5, 6.5);
-      if (!o.every) m.snap.value = 0;
-      m.heat.value = Math.exp(-since / 1.9) + 0.16 * m.twist.value;
+      phase = o.every && c > o.every - 2.5 ? c - o.every : c;
+      const twist = o.wind ? step(t - began, 0.3, o.wind) * (1 + 0.02 * Math.sin(t * 17)) : o.every ? 0.15 + 0.85 * step(5 - before, 0, 4.9) * (since > 0.3 ? 1 : 1 - since / 0.3) : (o.twist ?? 0.15);
+      const asks = t - asked, soft = (from: number, to: number) => from + (to - from) * step(asks, 0, 0.9);
+      m.twist.value = soft(was.twist, twist);
+      m.snap.value = soft(was.snap, !o.every ? 0 : since < 0.3 ? since / 0.3 : 1 - step(since, 2.5, 6.5));
+      m.heat.value = soft(was.heat, Math.exp(-since / 1.9) + 0.16 * m.twist.value);
       star.blast.power.value = since > 20 ? 0 : step(since, 0, 0.14) * (Math.exp(-since / 0.5) + 0.22 * Math.exp(-since / 2.4));
       // --- chmura ---
-      const life = o.short ? 1 - step(c, 7.4, 8.2) : 1, stop = 3.35;
+      const life = o.short ? 1 - step(c, 7.4, 8.2) : 1, stop = 3.35, old = was.phase > 0 && asks < 0.6 ? 1 - asks / 0.6 : 0;
       stream.clock.value = c > 0 && life > 0.01 ? (o.short && c > stop ? stop + 0.62 * (1 - Math.exp(-(c - stop) / 0.62)) : c) : -1;
-      stream.dim.value = life;
+      stream.dim.value = old || life;
+      if (old) stream.clock.value = was.phase + asks;
       front.position.set(ahead(Math.max(0, stream.clock.value)), 1.6, 0);
-      stream.press.value = o.every && (o.guard ?? 1) > 0 ? step(c, ARRIVAL - 0.7, ARRIVAL + 0.8) * (1 - step(c, ARRIVAL + 2.4, ARRIVAL + 5.6)) : 0;
+      const press = (x: number) => step(x, ARRIVAL - 0.7, ARRIVAL + 0.8) * (1 - step(x, ARRIVAL + 2.4, ARRIVAL + 5.6));
+      stream.press.value = o.every && (o.guard ?? 1) > 0 ? soft(press(was.phase), press(c)) : 0;
       // --- tarcza, przekrój, Mars i zorza dochodzą do swoich wartości powoli ---
       shield = scene ? ease(shield, o.shield ?? 0, 1.3) : 0;
       guard = ease(guard, o.guard ?? 1, 4);

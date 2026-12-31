@@ -256,6 +256,8 @@ export function dna(): Body {
   const middle = (i: number, k = 0) => { const [a, b] = hydrogenBonds(i)[k]; const o = V(0, 0, 0); return spot(() => where(a, o).add(where(b, s2)).multiplyScalar(0.5)); };
   const groove = (x: number, i: number) => near({ el: '', name: '', at: V(x, 0, 0), pair: i, strand: 0, side: 0, rail: false });
   const center = mark(root, put(0, 0, PAIR));
+  /** Końce szczebla z bliska: tabliczki mają stać nad nim albo pod nim, żeby było widać go całego. */
+  const rung = [0, 1].flatMap((s) => ['P', "C5'", "C3'", "C1'"].map((n) => nearPair(at(s, PAIR, n))));
 
   const show = film({ shape, letter, tint: LETTER, strand: STRAND, follow: near, hook: middle, rings: [ringOf(0), ringOf(1)], center });
   const words = lesson(show, { hydrogen: nearPair(bridge[0].h), oxygen: nearPair(bridge[0].a) });
@@ -309,7 +311,7 @@ export function dna(): Body {
         labels: [
           { text: 'litera G z DNA (guanina)', more: 'DNA to drabinka z przepisem na ciało, zapisanym czterema rodzajami cząsteczek. Nazywamy je literami: A, T, G i C. To jest G, większa część szczebla.', at: ringOf(first) }, { text: 'litera C z DNA (cytozyna)', more: 'DNA to drabinka z przepisem na ciało, a części jej szczebli nazywamy literami. C to mniejsza część. Zawsze łączy się z większą, G, więc drabinka wszędzie jest tak samo szeroka.', at: ringOf(1 - first) }, { text: 'zaczep w szczeblu DNA (wiązanie wodorowe)', more: 'Trzyma razem dwie połówki szczebla, ale lekko, jak rzep. Dzięki temu komórka może rozpiąć drabinkę DNA, odczytać z niej przepis na ciało i znowu ją zapiąć.', at: middle(PAIR, 0) },
           { text: 'atom wodoru, który spina DNA', more: 'DNA to drabinka z przepisem na ciało, a każdy jej szczebel ma dwie połówki. Ten atom siedzi w jednej połówce, ale przyciąga go też druga, więc obie trzymają się razem.', at: nearPair(bridge[2].h) }, { text: 'cukier w boku drabinki DNA', more: 'DNA to skręcona drabinka z przepisem na ciało. Jej boki są zrobione z takich cukrów. Każdy cukier trzyma jedną połówkę szczebla, czyli jedną „literę” przepisu.', at: nearPair(at(first, PAIR, "C3'")) }, { text: 'łącznik w boku drabinki DNA (fosforan)', more: 'DNA to skręcona drabinka z przepisem na ciało. Ten łącznik spina dwa sąsiednie kawałki jej boku. To atom fosforu otoczony czterema atomami tlenu.', at: nearPair(at(1 - first, PAIR, 'P')) },
-        ],
+        ].map((l) => ({ ...l, clear: rung })),
       },
     ];
   return { root, levels, show: words.show };

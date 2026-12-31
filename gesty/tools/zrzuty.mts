@@ -11,6 +11,8 @@
  *   npm run zrzuty -- serce --pokaz=7 --czas=1,3,5  jeden krok w kilku chwilach
  *   npm run zrzuty -- serce --pokaz=7,8 --wlocie=0.3,0.5,0.7   kadry w drodze do kroku, licząc przelot od 0 do 1
  *   npm run zrzuty -- serce --pokaz=wszystkie --sprawdz --rozmiar=375x812   bez zrzutów: czy słowa i dopiski mieszczą się i nie nachodzą
+ *   npm run zrzuty -- oko --tabliczki --rozmiar=375x812   sprawdza podpisy, otwiera po kolei każdą tabliczkę i mówi, co na coś nachodzi
+ *   npm run zrzuty -- oko --tabliczki --arkusz=5          to samo i zdjęcie każdej, wszystkie w jednym obrazku
  *   npm run zrzuty -- komorka --pomiar              czas klatki przy 2560×1440 (krótko)
  *   npm run zrzuty -- komorka --pomiar --skad --poziom=3   co ile kosztuje
  *   --kod='wyrażenie'  uruchamiane przed zrzutem, np. do prób w shaderze
@@ -126,6 +128,34 @@ const CHECK = `(() => {
   return out;
 })()`;
 
+/** Podpisy, które wchodzą na siebie albo na opis poziomu, przyciski i pasek miejsc. */
+const LABELS = `(() => {
+  const v = __temat.view, box = (e) => e.getBoundingClientRect(), hit = (a, b) => a.width && b.width && Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 1, out = [];
+  const text = (e) => { const r = document.createRange(); r.selectNodeContents(e); return box(r); }, seen = v.tags.filter((t) => !t.el.hasAttribute('data-off')).map((t) => ({ name: t.text, r: box(t.el) }));
+  const rest = [['nazwę poziomu', v.name, text], ['numer poziomu', v.count, text], ['przycisk pokazu', v.play, box], ['pasek miejsc', v.strip, box], ...[v.up, v.down, v.hold, v.hand, v.full, v.quality].map((b) => ['przyciski', b, box])];
+  seen.forEach((a, i) => {
+    for (const [name, e, of] of rest) if (!e.hidden && e.isConnected && hit(a.r, of(e))) out.push('podpis „' + a.name + '” wchodzi na ' + name);
+    for (const b of seen.slice(i + 1)) if (hit(a.r, b.r)) out.push('podpisy „' + a.name + '” i „' + b.name + '” nachodzą na siebie');
+    if (a.r.left < 0 || a.r.top < 0 || a.r.right > innerWidth) out.push('podpis „' + a.name + '” wystaje poza ekran');
+  });
+  return out;
+})()`;
+/** Otwiera tabliczkę i-tego podpisu (`-1` zamyka) i mówi, co jest nie tak. Zdarzenia dostają trzy sekundy, żeby się zaczęły. */
+const CARD = (i: number) => `(() => {
+  const v = __temat.view, t = v.tags[${i}];
+  v.closeCard();
+  if (!t?.level.more) { v.frame(1 / 30); return null; }
+  v.choose(t);
+  for (let k = 0; k < (t.level.live ? 95 : 3); k++) v.frame(1 / 30);
+  const root = v.canvas.getBoundingClientRect(), c = v.card.el.getBoundingClientRect(), out = [], hit = (b) => b.width && Math.min(c.right, b.right) - Math.max(c.left, b.left) > 1 && Math.min(c.bottom, b.bottom) - Math.max(c.top, b.top) > 1;
+  const covers = (o) => { const p = v.stage.toScreen(o); return p.x + root.left > c.left && p.x + root.left < c.right && p.y + root.top > c.top && p.y + root.top < c.bottom; };
+  if (covers(t.level.at)) out.push('zasłania swoje miejsce');
+  if ((t.level.clear ?? []).some(covers)) out.push('zasłania coś, co ma być obok widać');
+  if (c.left < 0 || c.top < 0 || c.right > innerWidth || c.bottom > innerHeight) out.push('nie mieści się na ekranie');
+  for (const [name, e] of [['przycisk pokazu', v.play], ['pasek miejsc', v.strip], ['nazwę poziomu', v.name]]) if (!e.hidden && getComputedStyle(e).visibility !== 'hidden' && hit(e.getBoundingClientRect())) out.push('zasłania ' + name);
+  return { text: t.text, out };
+})()`;
+
 const ABLATION = `(() => {
   const st = __temat.view.stage, ms = () => st.bench(8).ms, all = ms(), out = [];
   const without = (name, off, on) => { off(); const d = all - ms(); on(); if (d > 0.4) out.push([d, name]); };
@@ -171,6 +201,28 @@ if (film) {
     await shot(`krok${steps[i]}${times.length > 1 ? 'abcdefgh'[j] : ''}`);
   }
   if (args.includes('--sprawdz')) console.log(`${W}x${H}: sprawdzone kroki: ${steps.length}`);
+} else if (args.includes('--tabliczki')) {
+  let cards = 0;
+  const places = (opt('miejsce', '') ? [opt('miejsce', '')] : await run('__temat.view.stage.item.body.places?.map((p) => p.id) ?? [null]')) as (string | null)[];
+  for (const place of places) for (let l = 1, last = 1; l <= last; l++) {
+    // Poziom pierwszy jest wspólny dla wszystkich miejsc.
+    if (l === 1 && place !== places[0]) { last = 2; continue; }
+    await run(`__temat.show(${l}, 2, 0, 0, 1${place ? `, '${place}'` : ''})`);
+    last = await run('__temat.view.levels.length');
+    if (opt('poziom', '') && !levels.includes(l)) continue;
+    const where = `${W}x${H} ${place ? `${place}, ` : ''}poziom ${l}`;
+    await run('for (let i = 0; i < 40; i++) __temat.view.frame(1 / 30)');
+    for (const x of (await run(LABELS)) as string[]) console.log(`${where}: ${x}`);
+    for (let i = 0; i < (await run('__temat.view.tags.length')); i++) {
+      const card = (await run(CARD(i))) as { text: string; out: string[] } | null;
+      if (!card) continue;
+      cards++;
+      for (const x of card.out) console.log(`${where} „${card.text}”: ${x}`);
+      if (columns) await shot(`tabliczka${cards}`);
+    }
+    await run(CARD(-1));
+  }
+  console.log(`${W}x${H}: sprawdzone tabliczki: ${cards}`);
 } else if (flight) {
   for (const part of opt('przelot', '').split(':')[1].split(',')) {
     await run(`__temat.fly(${flight[1]}, ${flight[2]}, ${part})`);

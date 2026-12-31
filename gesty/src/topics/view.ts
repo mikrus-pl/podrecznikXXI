@@ -5,6 +5,7 @@ import { Card, el, over, press } from './card';
 import { Notes } from './dopiski';
 import type { Hands } from './hands';
 import type { Topic } from './index';
+import { best, columns, hides, type Try } from './miejsce';
 import { length, Player } from './player';
 import { Pull } from './pull';
 import { type Quality, QUALITIES, TopicStage } from './stage';
@@ -94,6 +95,8 @@ export class TopicView {
   private tags: Tag[] = [];
   /** Podpis, którego tabliczka jest otwarta; na który ktoś wskazuje; nad którym stoi kursor. */
   private opened: Tag | null = null;
+  /** Miejsce otwartej tabliczki i to, gdzie jest teraz, gdy do niego dojeżdża. */
+  private seat: { x: number; y: number; now: { x: number; y: number } } | null = null;
   private aimed: Tag | null = null;
   private hover: Tag | null = null;
   /** Ile sekund temu był palec wskazujący cokolwiek i osobno: planszę albo tabliczkę. */
@@ -332,7 +335,9 @@ export class TopicView {
     this.root.style.setProperty('--topic-corner', `${this.corner.bottom}px`);
     this.root.style.setProperty('--topic-corner-right', `${this.corner.right}px`);
     this.root.style.setProperty('--topic-play-left', `${this.play.hidden ? 14 : this.play.offsetWidth + 28}px`);
-    this.floors = { left: this.count.getBoundingClientRect().top - top - 12, right: this.up.getBoundingClientRect().top - top - 12 };
+    // Na niskim ekranie z paskiem miejsc numeru poziomu nie ma, więc opis zaczyna się od nazwy.
+    const head = this.count.offsetHeight ? this.count : this.name;
+    this.floors = { left: head.getBoundingClientRect().top - top - 12, right: this.up.getBoundingClientRect().top - top - 12 };
     this.ceiling = this.play.hidden ? 14 : this.play.getBoundingClientRect().bottom - top + 12;
     if (this.options.embed) {
       // W ramce lekcji przycisk pokazu stoi na dole, a nie w rogu.
@@ -393,14 +398,27 @@ export class TopicView {
         t.line.setAttribute('points', '');
         t.dot.setAttribute('cx', '-99');
       }
+      if (this.opened) {
+        // Na telefonie słowa stoją pod modelem, jak w pokazie. W ramce lekcji nie ma tam miejsca, więc u dołu albo u góry obrazu.
+        const { offsetWidth: w, offsetHeight: h } = this.card.el, under = s.height + 8, seen = this.root.scrollTop + this.root.clientHeight;
+        const tries = [{ x: 10, y: s.height - h - 10, cost: 10 }, { x: 10, y: Math.max(10, this.corner.bottom), cost: 20 }];
+        this.sit(this.opened, w, h, under + h + 8 <= seen ? [{ x: 10, y: under, cost: 0 }] : tries, dt);
+      }
       return;
     }
     // Podpis zmienia stronę dopiero, gdy jego miejsce wyraźnie ją zmieni; inaczej przy środku skakałby tam i z powrotem.
     for (const t of spots) if (!t.side || (t.px - center.x) * t.side < -Math.min(90, s.width * 0.07)) t.side = t.px < center.x ? -1 : 1;
-    const glide = 1 - Math.exp(-dt * 7);
+    const glide = 1 - Math.exp(-dt * 7), gap = s.height < 560 ? 5 : 10;
+    // Kolumna, która się nie mieści, oddaje drugiej stronie podpis rzeczy najbliższej środka, o ile tam jest miejsce.
+    const tall = (side: number) => spots.reduce((n, t) => n + (t.side === side ? t.h + gap : 0), -gap), room = (side: number) => (side < 0 ? this.floors.left - Math.max(14, this.corner.bottom) : this.floors.right - this.ceiling);
+    for (const side of [-1, 1]) while (tall(side) > room(side)) {
+      const next = spots.filter((t) => t.side === side).sort((a, b) => Math.abs(a.px - center.x) - Math.abs(b.px - center.x))[0];
+      if (!next || tall(-side) + gap + next.h > room(-side)) break;
+      next.side = -side;
+    }
     for (const side of [-1, 1]) {
       const column = spots.filter((t) => t.side === side).sort((a, b) => a.py - b.py);
-      const gap = 10, all = column.reduce((h, t) => h + t.h + gap, 0);
+      const all = column.reduce((h, t) => h + t.h + gap, 0);
       let last = -Infinity;
       const top = side < 0 ? Math.max(14, this.corner.bottom) : this.ceiling, bottom = Math.max(top + 60, side < 0 ? this.floors.left : this.floors.right);
       const place = (w: number) => (side > 0 ? lim(center.x + r + 40, 12, s.width - w - 14) : lim(center.x - r - 40 - w, 14, s.width - w - 12));
@@ -416,18 +434,44 @@ export class TopicView {
         const was = t.x ?? x;
         if (t.x !== null && Math.hypot(x - was, y - t.y) > 0.4) this.stale = true;
         put(t, was + (x - was) * (t.x === null ? 1 : glide), t.x === null ? y : t.y + (y - t.y) * glide);
-        let ex = side > 0 ? t.x! - 4 : t.x! + t.w + 4, ey = t.y + t.h / 2;
-        if (t === this.opened) {
-          const c = this.card.el, w = c.offsetWidth, h = c.offsetHeight, cx = place(w), cy = lim(t.py - h / 2, top, Math.max(top, bottom - h));
-          c.style.transform = `translate(${cx.toFixed(1)}px, ${cy.toFixed(1)}px)`;
-          ex = side > 0 ? cx - 4 : cx + w + 4;
-          ey = cy + h / 2;
-        }
-        t.line.setAttribute('points', `${t.px.toFixed(1)},${t.py.toFixed(1)} ${(ex - side * 16).toFixed(1)},${ey.toFixed(1)} ${ex.toFixed(1)},${ey.toFixed(1)}`);
+        const ex = side > 0 ? t.x! - 4 : t.x! + t.w + 4, ey = t.y + t.h / 2;
+        if (t !== this.opened) t.line.setAttribute('points', `${t.px.toFixed(1)},${t.py.toFixed(1)} ${(ex - side * 16).toFixed(1)},${ey.toFixed(1)} ${ex.toFixed(1)},${ey.toFixed(1)}`);
         t.dot.setAttribute('cx', t.px.toFixed(1));
         t.dot.setAttribute('cy', t.py.toFixed(1));
       });
     }
+    const t = this.opened;
+    if (!t) return;
+    const w = this.card.el.offsetWidth, h = this.card.el.offsetHeight, column = (side: number) => {
+      const top = side < 0 ? Math.max(14, this.corner.bottom) : this.ceiling;
+      return { x: side > 0 ? lim(center.x + r + 40, 12, s.width - w - 14) : lim(center.x - r - 40 - w, 14, s.width - w - 12), top, bottom: Math.max(top, (side < 0 ? this.floors.left : this.floors.right) - h) };
+    };
+    const { x, y } = this.sit(t, w, h, columns(column(t.side), column(-t.side), t.py - h / 2, s.height), dt);
+    if (t.px > x && t.px < x + w) {
+      // Tabliczka stoi nad miejscem albo pod nim, więc kreska idzie pionowo.
+      const ex = lim(t.px, x + 24, x + w - 24), ey = t.py < y ? y - 3 : y + h + 3;
+      t.line.setAttribute('points', `${t.px.toFixed(1)},${t.py.toFixed(1)} ${ex.toFixed(1)},${ey.toFixed(1)}`);
+    } else {
+      const to = t.px < x ? 1 : -1, ex = to > 0 ? x - 4 : x + w + 4, ey = lim(t.py, y + 20, y + h - 20);
+      t.line.setAttribute('points', `${t.px.toFixed(1)},${t.py.toFixed(1)} ${(ex - to * 16).toFixed(1)},${ey.toFixed(1)} ${ex.toFixed(1)},${ey.toFixed(1)}`);
+    }
+  }
+
+  /**
+   * Tabliczka staje blisko tego, co opisuje, ale nigdy tego nie zasłania. Z podanych miejsc bierze najlepsze: takie, z którego widać opisaną
+   * rzecz, w miarę możności także pozostałe opisane miejsca, i jak najbliższe. Raz wybrane zmienia tylko wtedy, gdy coś by zasłaniało,
+   * np. po obróceniu modelu.
+   */
+  private sit(t: Tag, w: number, h: number, tries: Try[], dt: number) {
+    const s = this.stage, keep = [{ x: t.px, y: t.py, r: Math.max(30, s.extent(t.level.at) + 14) }, ...(t.level.clear ?? []).map((o) => ({ ...s.toScreen(o), r: Math.max(12, s.extent(o) + 8) }))];
+    if (!this.seat || hides(keep, this.seat.x, this.seat.y, w, h) > 0) {
+      const { x, y } = best(tries, w, h, keep, this.tags.filter((q) => q !== t).map((q) => ({ x: q.px, y: q.py, r: Math.max(24, s.extent(q.level.at) + 8) })));
+      this.seat = { x, y, now: this.seat?.now ?? { x, y } };
+    }
+    const { x, y, now } = this.seat, glide = 1 - Math.exp(-dt * 9);
+    if (Math.hypot(x - now.x, y - now.y) > 0.4) { now.x += (x - now.x) * glide; now.y += (y - now.y) * glide; this.stale = true; } else { now.x = x; now.y = y; }
+    this.card.el.style.transform = `translate(${now.x.toFixed(1)}px, ${now.y.toFixed(1)}px)`;
+    return now;
   }
 
   // --- tabliczki i wskazywanie ---
@@ -440,9 +484,10 @@ export class TopicView {
     if (this.opened === t) { this.closeCard(); return; }
     this.closeCard();
     this.opened = t;
+    this.seat = null;
     this.root.dataset.card = '';
-    this.card.el.style.transform = '';
     this.card.show(t.text, t.level.more, !!this.hands);
+    t.level.live?.();
     this.stale = true;
   }
 
@@ -564,7 +609,7 @@ export class TopicView {
     this.card.tick(dt, this.pull.held || this.since.sheet < 0.3);
     this.player.tick(dt, this.stage.flying);
     // Model staje, gdy ktoś na coś wskazuje albo czyta, i rusza dalej z tego samego miejsca.
-    const reading = !!this.opened || !!this.hover || this.since.point < 0.3;
+    const on = this.opened ?? this.hover ?? this.aimed, reading = on ? !on.level.live : this.since.point < 0.3;
     const pace = this.player.open ? this.levels[this.level - 1]?.pace ?? 1 : this.paused || (reading && !this.stage.flying) ? 0 : this.levels[this.level - 1]?.pace ?? 1;
     const s = this.stage;
     s.flow += (pace - s.flow) * (1 - Math.exp(-dt * 9));
@@ -763,6 +808,7 @@ export class TopicView {
     if (this.player.open) this.player.fit();
     this.stage.resize(Math.max(1, box.clientWidth), Math.max(1, box.clientHeight));
     if (this.player.open) this.makeRoom();
+    this.seat = null;
     this.measure();
   }
 

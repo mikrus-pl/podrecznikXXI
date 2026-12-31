@@ -216,6 +216,10 @@ export function solarSystem(): Body {
     }),
   };
 
+  /** Miejsca na Słońcu i przy nim, w jego promieniach: tabliczka ma ich nie zasłaniać. */
+  const nearSun = (...at: [number, number][]) => at.map(([x, y]) => mark(star.group, V(x, y, 0.3)));
+  // Wybuch leci w prawo i się rozszerza, więc wolna ma zostać cała jego droga.
+  const path = nearSun([1.5, 0.75], [1.5, 0.1], [1.5, -0.5], [2.1, 1.05], [2.1, 0.05], [2.1, -0.95], [2.9, 1.35], [2.9, 0.05], [2.9, -1.2]);
   const places: Place[] = [
     { id: 'slonce', name: 'Słońce', color: '#ffb54a', levels: [{
       ...tempest,
@@ -223,7 +227,7 @@ export function solarSystem(): Body {
       model: 'Bąble i pętle gazu powiększyliśmy, a ruch przyspieszyliśmy: naprawdę wybuch na Słońcu trwa od kilku minut do kilku godzin.',
       anchor: star.group, radius: 0.19, view: V(0, 0.1, 1), up: V(0, 1, 0), look: { ...LOOK, glow: 0.26 }, enter: stop,
       labels: [
-        { text: 'wybuch na Słońcu', more: 'Pętla gorącego gazu pękła jak gumka i wyrzuca gaz w kosmos. Największe wybuchy na Słońcu mają więcej energii, niż ludzie zużywają przez tysiące lat.', at: mark(star.group, SITE.clone().multiplyScalar(1.12)) },
+        { text: 'wybuch na Słońcu', more: 'Pętla gorącego gazu pękła jak gumka i wyrzuca gaz w kosmos. Największe wybuchy na Słońcu mają więcej energii, niż ludzie zużywają przez tysiące lat.', at: mark(star.group, SITE.clone().multiplyScalar(1.12)), live: blow.again, clear: path },
         { text: 'pętla gazu nad Słońcem', more: 'Słońce działa jak ogromny magnes i wygina gorący gaz w łuk. Największe takie pętle są wysokie jak kilkanaście Ziem.', at: mark(star.group, V(-0.86, 0.46, 0.2).normalize().multiplyScalar(1.09)) },
         { text: 'ciemna plama na Słońcu', more: 'Plama na Słońcu jest ciemna, bo jest chłodniejsza: ma ok. 3500°C, a dookoła jest 5500°C. Duże plamy bywają większe od Ziemi.', at: mark(star.group, V(0.2, 0.27, 0.94).normalize()) },
         { text: 'gaz na Słońcu gotuje się jak woda', more: 'Gorący gaz wypływa bąblami na wierzch Słońca, stygnie i opada jak woda w garnku. Każdy bąbel jest większy od Polski.', at: mark(star.group, V(-0.25, -0.1, 0.96).normalize()) },
@@ -270,11 +274,11 @@ export function solarSystem(): Body {
       model: 'Rozmiary nie są prawdziwe: naprawdę chmura gazu jest tysiące razy szersza od Ziemi, a magnetyczna osłona Ziemi też jest większa. Jej linii naprawdę nie widać.',
       anchor: mark(root, V(0.292, 0, 0)), radius: 0.184, wide: 1.75, view: V(0.02, 0.1, 1), up: V(0, 1, 0), look: { ...LOOK, glow: 0.24 }, enter: () => { still = true; if (here !== 'burza') blow.settle(); here = 'burza'; },
       labels: [
-        { text: 'wybuch na Słońcu', more: 'Nad Słońcem unoszą się łuki gorącego gazu, napięte jak gumki. Te przed chwilą pękły i w kosmos leci chmura gazu, która waży miliardy ton.', at: mark(star.group, SITE.clone().multiplyScalar(1.1)) },
-        { text: 'chmura gazu ze Słońca', more: 'Na Słońcu pękła pętla gorącego gazu i wyrzuciła tę chmurę w kosmos. Takie chmury docierają do Ziemi zwykle po kilku dniach, a najszybsze już po ok. 15 godzinach.', at: blow.stream.cloud },
-        { text: 'przód magnetycznej tarczy Ziemi', more: 'Ziemia działa jak magnes i to ją osłania. Tu uderza gaz wyrzucony ze Słońca. Bardzo silny podmuch tego gazu potrafi ścisnąć osłonę o połowę, tak jak w maju 2024 roku.', at: blow.stream.nose },
-        { text: 'magnetyczny ogon Ziemi', more: 'Ziemia jest jak magnes i ma wokół siebie niewidzialną osłonę. Gaz pędzący ze Słońca rozciąga ją w ogon, który sięga dużo dalej niż Księżyc.', at: blow.stream.tail },
-        { text: 'zorza, czyli świecące powietrze', more: 'Słońce wyrzuca w kosmos drobinki gazu. Przy biegunach Ziemi część z nich wpada w powietrze, a ono zaczyna świecić.', at: mark(planetOf('ziemia').holder, V(0.25, 0.98, 0.2)) },
+        { text: 'wybuch na Słońcu', more: 'Nad Słońcem unoszą się łuki gorącego gazu, napięte jak gumki. Te przed chwilą pękły i w kosmos leci chmura gazu, która waży miliardy ton.', at: mark(star.group, SITE.clone().multiplyScalar(1.1)), live: blow.again, clear: path },
+        { text: 'chmura gazu ze Słońca', more: 'Na Słońcu pękła pętla gorącego gazu i wyrzuciła tę chmurę w kosmos. Takie chmury docierają do Ziemi zwykle po kilku dniach, a najszybsze już po ok. 15 godzinach.', at: blow.stream.cloud, live: blow.again, clear: path },
+        { text: 'przód magnetycznej tarczy Ziemi', more: 'Ziemia działa jak magnes i to ją osłania. Tu uderza gaz wyrzucony ze Słońca. Bardzo silny podmuch tego gazu potrafi ścisnąć osłonę o połowę, tak jak w maju 2024 roku.', at: blow.stream.nose, clear: [home] },
+        { text: 'magnetyczny ogon Ziemi', more: 'Ziemia jest jak magnes i ma wokół siebie niewidzialną osłonę. Gaz pędzący ze Słońca rozciąga ją w ogon, który sięga dużo dalej niż Księżyc.', at: blow.stream.tail, clear: [home] },
+        { text: 'zorza, czyli świecące powietrze', more: 'Słońce wyrzuca w kosmos drobinki gazu. Przy biegunach Ziemi część z nich wpada w powietrze, a ono zaczyna świecić.', at: mark(planetOf('ziemia').holder, V(0.25, 0.98, 0.2)), clear: [home] },
       ],
     }] },
     // Otwiera je lekcja, a nie pasek: samo w sobie to doświadczenie z jednej lekcji, a nie opowieść o całym układzie.
@@ -284,8 +288,8 @@ export function solarSystem(): Body {
       model: 'Widać tylko cztery planety najbliższe Słońca. Rozmiary i odległości nie są prawdziwe, a drogi planet narysowaliśmy jako okręgi.',
       anchor: mark(root, V(0.03, 0, 0.07)), radius: 0.33, wide: 1.25, view: V(0, 0.8, 1), up: V(0, 1, 0), look: LOOK, enter: () => { still = true; if (here !== 'grawitacja') pull.play('strzalki'); here = 'grawitacja'; },
       labels: [
-        { text: 'Ziemia pędzi w bok, a nie na Słońce', more: 'Ziemia przelatuje 30 km w sekundę, ale nie w stronę Słońca, tylko w bok. Dlatego krąży wokół niego, zamiast na nie spaść. W kosmosie nic jej nie hamuje, więc nie potrzebuje silnika.', at: pull.rush },
-        { text: 'Słońce przyciąga Ziemię', more: 'Ziemia pędzi przez kosmos, a Słońce cały czas ciągnie ją do siebie. Dlatego krąży ona wokół niego i nie odlatuje. Ta siła to grawitacja.', at: pull.pull },
+        { text: 'Ziemia pędzi w bok, a nie na Słońce', more: 'Ziemia przelatuje 30 km w sekundę, ale nie w stronę Słońca, tylko w bok. Dlatego krąży wokół niego, zamiast na nie spaść. W kosmosie nic jej nie hamuje, więc nie potrzebuje silnika.', at: pull.rush, clear: [home] },
+        { text: 'Słońce przyciąga Ziemię', more: 'Ziemia pędzi przez kosmos, a Słońce cały czas ciągnie ją do siebie. Dlatego krąży ona wokół niego i nie odlatuje. Ta siła to grawitacja.', at: pull.pull, clear: [home] },
         { text: 'Mars krąży wolniej niż Ziemia', more: 'Mars jest dalej od Słońca, więc Słońce ciągnie go słabiej i Mars krąży wolniej. Jego rok trwa prawie tyle co dwa lata na Ziemi.', at: planetOf('mars').holder },
         { text: 'Merkury krąży wokół Słońca najszybciej', more: 'To planeta najbliżej Słońca, a z bliska Słońce ciągnie najmocniej. Merkury nie spada, bo pędzi szybciej niż inne planety.', at: planetOf('merkury').holder },
       ],

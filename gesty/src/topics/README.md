@@ -49,6 +49,15 @@ bez Reacta, bez DOM i bez plików z sieci: ten sam model działa w podglądzie, 
 - Palec, kursor na podpisie i otwarta tabliczka zatrzymują model (`TopicView.pass`). Po przytrzymaniu palca, kliknięciu albo dotknięciu
   otwiera się tabliczka (`card.ts`). Znika sama po czasie potrzebnym na przeczytanie, a czeka, gdy ktoś na nią wskazuje lub ją trzyma.
   Zamyka ją też „×”, Esc i odciągnięcie myszką albo dłonią (`pull.ts`).
+- **Tabliczka nie zasłania tego, co opisuje** (`miejsce.ts`). Staje z boku na wysokości swojego miejsca, a gdy by je zasłoniła, ustępuje:
+  wyżej, niżej albo na drugą stronę modelu. Omija też w miarę możności pozostałe opisane miejsca. Na telefonie stoi pod modelem, tak jak
+  słowa pokazu. Raz ustawiona nie rusza się, dopóki ktoś nie obróci modelu tak, że zaczęłaby coś zasłaniać.
+- Opisana rzecz bywa większa niż jej punkt. Wtedy `clear` w podpisie wymienia miejsca, które też mają zostać odsłonięte: droga wybuchu na
+  Słońcu, obrys przedniej szybki oka, końce szczebla DNA, Ziemia przy strzałkach.
+- Opisana rzecz bywa zdarzeniem. Wtedy `live` puszcza je od początku, a model się nie zatrzymuje: kto otworzy „wybuch na Słońcu”, zobaczy
+  wybuch, a nie zastygłe Słońce bez niego.
+- Sprawdzanie: `npm run zrzuty -- oko --tabliczki --rozmiar=375x812` (co się zasłania albo nie mieści), z `--arkusz=5` także zdjęcie każdej.
+  Przed tą zmianą (31 grudnia 2026) swoje miejsce zasłaniało 41 ze 181 tabliczek na dużym ekranie i 66 na mniejszym komputerze.
 - Palec trafia w to, co zwróci `TopicView.aim`: podpis, opisane miejsce, przycisk. Dopiero gdy nic tam nie ma, schodzi poziom głębiej.
 - `Body.show`: pokaz dla kogoś, kto widzi to pierwszy raz. Użytkownik tylko patrzy, a kamera sama podchodzi do rzeczy, o której mowa.
   Krok (`Step`) ma zdanie, krótkie wyjaśnienie, stan modelu (`set`), zbliżenie (`focus`) i najwyżej cztery dopiski (`tags`).

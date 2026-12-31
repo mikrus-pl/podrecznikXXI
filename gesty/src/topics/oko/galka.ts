@@ -355,6 +355,8 @@ export function eyeball() {
   const irisMark = at(IRIS.x - 0.02, 0.29), hollow = at(IRIS.x, 0);
   return {
     group,
+    /** Obrys przedniej szybki oka: tabliczki o przodzie oka mają go nie zasłaniać. */
+    front: [-0.74, -0.4, 0, 0.4, 0.74].map((a) => at(CORNEA.x - Math.cos(a) * CORNEA.r, Math.sin(a) * CORNEA.r)),
     marks: {
       cornea: at(CORNEA.x - 0.505, -0.12), pupil: hollow, iris: irisMark, lens: at(LENS.x + 0.06, -0.17), nerve: at(root.x + away.x * 0.4, root.y + away.y * 0.4), muscle: at(0.4, 0.85), white: at(-0.05, -0.79), image: at(spot, 0.0),
     },

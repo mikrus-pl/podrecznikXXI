@@ -304,6 +304,19 @@ export class TopicStage extends Stage {
   }
 
   get flying() { return this.flight !== null; }
+
+  /** Promień na ekranie, w pikselach, tego, na co wskazuje podpis. Bryła (np. księżyc) ma swój, a sam punkt ma 0. */
+  extent(o: THREE.Object3D): number {
+    const at = o.getWorldPosition(new THREE.Vector3()), c = new THREE.Vector3(), k = new THREE.Vector3();
+    let r = 0;
+    o.traverseVisible((m) => {
+      const g = (m as THREE.Mesh).geometry as THREE.BufferGeometry | undefined;
+      if (!g) return;
+      if (!g.boundingSphere) g.computeBoundingSphere();
+      r = Math.max(r, c.copy(g.boundingSphere!.center).applyMatrix4(m.matrixWorld).distanceTo(at) + g.boundingSphere!.radius * Math.max(...m.getWorldScale(k).toArray()));
+    });
+    return (r * this.height) / (2 * this.half * Math.max(this.closest.near, this.depthOf(at)));
+  }
   /** Jaka część przelotu już minęła; 1 na miejscu. */
   get way() { return this.flight ? this.flight.t / this.flight.time : 1; }
   /** Obraz jeszcze się przesuwa, żeby zrobić miejsce na słowa. */

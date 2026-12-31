@@ -229,6 +229,38 @@ test('pokaz procesora: krany i lampki robią to, co mówią słowa', async () =>
   assert.equal(states.size, 2, 'odpowiedź znowu się zmienia');
 });
 
+test('tabliczka o wybuchu na Słońcu pokazuje go od początku, kiedykolwiek ktoś ją otworzy', async () => {
+  const topic = TOPICS.find((t) => t.id === 'uklad-sloneczny')!, body = (await topic.load())(), w = new TopicWorld(topic.title, body);
+  let now = 0;
+  const run = (seconds: number) => { for (let t = 0; t < seconds; t += 1 / 20) w.step((now += 50), 1 / 20); };
+  const loops: Record<'uSnap' | 'uTwist', { value: number }>[] = [];
+  body.root.traverse((o) => { const u = ((o as THREE.Mesh).material as THREE.ShaderMaterial | undefined)?.uniforms as (typeof loops)[number] | undefined; if (u?.uSnap && u.uTwist) loops.push(u); });
+  const snap = () => Math.max(...loops.map((u) => u.uSnap.value)), twist = () => loops.map((u) => u.uTwist.value);
+  for (const place of ['slonce', 'burza']) {
+    while (w.at!.level > 1) w.rise();
+    w.item.choose(place);
+    body.turn?.(place);
+    w.dive(w.item);
+    const events = w.item.levels[1].labels.filter((l) => /wybuch|chmura gazu/.test(l.text));
+    assert.ok(events.length > 0 && events.every((l) => l.live && l.clear?.length), 'zdarzenie rusza razem z tabliczką i ma wolną drogę');
+    for (const pause of [0.4, 3, 5.5, 8, 11, 12.9]) for (const l of events) {
+      run(pause);
+      l.live!();
+      let most = 0, jump = 0, before = twist();
+      for (let i = 0; i < 75; i++) {
+        run(1 / 20);
+        const after = twist();
+        // Pętle mają się napinać płynnie. Puszczają nagle, ale wtedy pękają.
+        jump = Math.max(jump, ...after.map((v, k) => v - before[k]));
+        before = after;
+        most = Math.max(most, snap());
+      }
+      assert.ok(most > 0.9, `${place}, po ${pause} s: nic nie wybuchło`);
+      assert.ok(jump < 0.12, `${place}, po ${pause} s: pętle przeskakują o ${jump.toFixed(2)}`);
+    }
+  }
+});
+
 test('burza słoneczna: żadna drobinka nie przenika przez tarczę Ziemi', () => {
   const at = lanes(NOSE);
   let near = Infinity, wide = 0;
