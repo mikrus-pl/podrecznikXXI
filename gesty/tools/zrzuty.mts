@@ -5,6 +5,7 @@
  *   npm run zrzuty -- komorka --poziom=2,3 --czas=4 --obrot=0.6 --wzniesienie=0.3 --zblizenie=0.5
  *   npm run zrzuty -- komorka --przelot=1-2:0.5     kadr w połowie przelotu z poziomu 1 na 2
  *   npm run zrzuty -- komorka --rozmiar=375x812     inny rozmiar okna
+ *   npm run zrzuty -- uklad-sloneczny --miejsce=mars --poziom=2   wybrane miejsce tematu, który ma ich kilka
  *   npm run zrzuty -- komorka --pomiar              czas klatki przy 2560×1440 (krótko)
  *   npm run zrzuty -- komorka --pomiar --skad --poziom=3   co ile kosztuje
  *   --kod='wyrażenie'  uruchamiane przed zrzutem, np. do prób w shaderze
@@ -125,7 +126,7 @@ if (flight) {
     await shot(`przelot-${flight[1]}-${flight[2]}-${part}`);
   }
 } else for (const l of levels) {
-  await run(`__temat.show(${l}, ${opt('czas', '3')}, ${opt('obrot', '0')}, ${opt('wzniesienie', '0')}, ${opt('zblizenie', '1')})`);
+  await run(`__temat.show(${l}, ${opt('czas', '3')}, ${opt('obrot', '0')}, ${opt('wzniesienie', '0')}, ${opt('zblizenie', '1')}${opt('miejsce', '') && `, '${opt('miejsce', '')}'`})`);
   if (bench) {
     // Bez własnego kodu: ile kosztuje cała klatka i ile zyskujemy bez cieni, obiektywu, poświaty oraz bez każdej drogiej bryły.
     if (args.includes('--skad')) console.log(await run(opt("kod", "") || ABLATION));

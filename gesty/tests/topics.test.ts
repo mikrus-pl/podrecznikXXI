@@ -5,6 +5,8 @@ import { SpaceGestures } from '../src/adapters/space';
 import { FOV, Item, World } from '../src/playground/world';
 import { TopicStage } from '../src/topics/stage';
 import { TOPICS } from '../src/topics';
+import { leave, MEET, where } from '../src/topics/uklad-sloneczny/grawitacja';
+import { edge, lanes, NOSE } from '../src/topics/uklad-sloneczny/oplyw';
 
 /** Świat z jednym tematem, bez rysowania: tak jak na stronie tematu, ale bez karty graficznej. */
 class TopicWorld extends World {
@@ -19,34 +21,53 @@ class TopicWorld extends World {
   }
 }
 
+/** Drogi w głąb tematu: jedna albo, gdy temat ma miejsca do wyboru, po jednej na każde z nich. */
+const routes = (w: TopicWorld) => (w.item.body.places ?? [undefined]).map((place) => ({
+  name: place?.name ?? '',
+  /** Wraca na poziom 1 i ustawia miejsce, tak jak robi to scena. */
+  start() {
+    while (w.at!.level > 1) w.rise();
+    if (place) { w.item.choose(place.id); w.item.body.turn?.(place.id); }
+  },
+}));
+
 for (const topic of TOPICS) test(`temat „${topic.title}”: poziomy, podpisy i ruch bez błędnych liczb`, async () => {
-  const w = new TopicWorld(topic.title, (await topic.load())());
-  const { levels } = w.item;
-  assert.ok(levels.length >= 3 && levels.length <= 4, `${levels.length} poziomy`);
+  const w = new TopicWorld(topic.title, (await topic.load())()), { places } = w.item.body;
   let now = 0;
   const run = (seconds: number) => { for (let t = 0; t < seconds; t += 1 / 20) w.step((now += 50), 1 / 20); };
   const p = new THREE.Vector3(), was = new THREE.Vector3();
-  let before = Infinity;
-  levels.forEach((l, i) => {
-    if (i) assert.ok(w.dive(w.item), 'wejście o poziom niżej');
-    assert.equal(w.at?.level, i + 1);
-    run(3);
-    assert.ok(l.name && l.note && l.model, `${l.name}: brakuje nazwy, opisu albo zdania o umowności`);
-    assert.ok(l.radius > 0 && l.radius < before, `${l.name}: głębszy poziom ma pokazywać mniejszy fragment`);
-    l.anchor.getWorldPosition(p);
-    assert.ok(p.toArray().every(Number.isFinite), l.name);
-    if (i) assert.ok(p.distanceTo(was) < before * 1.6, `${l.name}: leży poza poprzednim poziomem`);
-    assert.ok(l.labels.length >= 2 && l.labels.length <= 8, `${l.name}: ${l.labels.length} podpisów`);
-    for (const { text, at, enter, more } of l.labels) {
-      assert.ok(enter || (more && more.length > 25 && more.length <= 150), `${l.name}: podpis „${text}” potrzebuje krótkiego wyjaśnienia (${more?.length ?? 0} znaków)`);
-      assert.ok(text.length > 1 && text.length <= 44, `za długi podpis: ${text}`);
-      assert.ok(at.getWorldPosition(new THREE.Vector3()).distanceTo(p) < l.radius * 2.2, `${l.name}: podpis „${text}” jest poza kadrem`);
-    }
-    assert.equal(l.labels.filter((x) => x.enter).length, i < levels.length - 1 ? 1 : 0, `${l.name}: jedno wejście na następny poziom`);
-    before = l.radius;
-    was.copy(p);
-  });
-  assert.equal(w.dive(w.item), false, 'poniżej ostatniego poziomu nic nie ma');
+  if (places) {
+    assert.equal(new Set(places.map((x) => x.id)).size, places.length, 'każde miejsce ma własną nazwę');
+    assert.ok(places.every((x) => x.name.length <= 16), 'nazwy miejsc mieszczą się na pasku');
+  }
+  for (const route of routes(w)) {
+    route.start();
+    const { levels } = w.item;
+    assert.ok(levels.length >= (places ? 2 : 3) && levels.length <= 4, `${route.name}: ${levels.length} poziomy`);
+    let before = Infinity;
+    levels.forEach((l, i) => {
+      if (i) assert.ok(w.dive(w.item), 'wejście o poziom niżej');
+      assert.equal(w.at?.level, i + 1);
+      run(3);
+      assert.ok(l.name && l.note && l.model, `${l.name}: brakuje nazwy, opisu albo zdania o umowności`);
+      assert.ok(l.radius > 0 && l.radius < before, `${l.name}: głębszy poziom ma pokazywać mniejszy fragment`);
+      l.anchor.getWorldPosition(p);
+      assert.ok(p.toArray().every(Number.isFinite), l.name);
+      if (i) assert.ok(p.distanceTo(was) < before * (places ? 2.2 : 1.6), `${l.name}: leży poza poprzednim poziomem`);
+      assert.ok(l.labels.length >= 2 && l.labels.length <= (places && !i ? 10 : 8), `${l.name}: ${l.labels.length} podpisów`);
+      for (const { text, at, enter, more } of l.labels) {
+        assert.ok(enter || (more && more.length > 25 && more.length <= 150), `${l.name}: podpis „${text}” potrzebuje krótkiego wyjaśnienia (${more?.length ?? 0} znaków)`);
+        assert.ok(text.length > 1 && text.length <= 44, `za długi podpis: ${text}`);
+        assert.ok(at.getWorldPosition(new THREE.Vector3()).distanceTo(p) < l.radius * 2.2, `${l.name}: podpis „${text}” jest poza kadrem`);
+        if (typeof enter === 'string') assert.ok(places?.some((x) => x.id === enter && !x.hidden), `${l.name}: „${text}” prowadzi donikąd`);
+      }
+      // Z poziomu wspólnego wchodzi się do wybranego miejsca, a dalej jest jedno wejście na poziom.
+      assert.equal(l.labels.filter((x) => x.enter === true).length, i < levels.length - 1 && !(places && !i) ? 1 : 0, `${l.name}: jedno wejście na następny poziom`);
+      before = l.radius;
+      was.copy(p);
+    });
+    assert.equal(w.dive(w.item), false, 'poniżej ostatniego poziomu nic nie ma');
+  }
   w.item.root.traverse((o) => {
     const g = (o as THREE.Mesh).geometry as THREE.BufferGeometry | undefined;
     const at = g?.attributes.position;
@@ -84,10 +105,14 @@ function stageOf(name: string, body: ConstructorParameters<typeof Item>[2]) {
 for (const topic of TOPICS) test(`temat „${topic.title}”: gesty nie gubią modelu i nic nie rusza się po puszczeniu`, async () => {
   const { s, run, seen } = stageOf(topic.title, (await topic.load())());
   assert.equal(FOV, 42);
-  for (let level = 1; level <= s.item.levels.length; level++) {
+  for (const [k, route] of routes(s).entries()) for (let level = 1; level <= (k ? s.item.levels.length : 4); level++) {
+    if (level === 1) route.start();
+    if (level > s.item.levels.length) break;
+    // Poziom 1 jest wspólny dla wszystkich miejsc: wystarczy sprawdzić go raz.
+    if (k && level === 1) continue;
     if (level > 1) s.dive(s.item);
     run(4);
-    const name = `poziom ${level}`;
+    const name = `${route.name} poziom ${level}`;
     const start = seen().off;
     // Obrót dziubkiem: dużo i we wszystkich osiach.
     for (let i = 0; i < 40; i++) { s.rotate(s.item, 0.11, 0.17, 0.05); run(1 / 30); }
@@ -116,39 +141,50 @@ for (const topic of TOPICS) test(`temat „${topic.title}”: gesty nie gubią m
   }
 });
 
-for (const topic of TOPICS) test(`temat „${topic.title}”: pokaz da się obejrzeć od początku do końca`, async () => {
-  const body = (await topic.load())(), w = new TopicWorld(topic.title, body), { steps, end } = body.show!;
+for (const topic of TOPICS) test(`temat „${topic.title}”: pokazy da się obejrzeć od początku do końca`, async () => {
+  const body = (await topic.load())(), w = new TopicWorld(topic.title, body);
   let now = 0;
   const p = new THREE.Vector3(), q = new THREE.Vector3();
-  assert.equal(steps[0].level, 1, 'pokaz zaczyna się od całości');
-  assert.ok(steps.length >= 6 && steps.length <= 18, `${steps.length} kroków`);
-  for (const s of steps) {
-    const l = body.levels[s.level - 1];
-    while (w.at!.level < s.level) w.dive(w.item);
-    while (w.at!.level > s.level) w.rise();
-    s.set?.();
-    for (let t = 0; t < 2; t += 1 / 20) w.step((now += 50), 1 / 20);
-    assert.ok(s.say.length <= 46 && s.more.length <= 150, `za długi krok: ${s.say} (${s.say.length}, ${s.more.length})`);
-    // Pokaz jest dla kogoś, kto widzi to pierwszy raz: fachowe nazwy mogą stać tylko w `term`.
-    const hard = /tranzystor|dren|napięci|bramk|NAND|mitochondri|syntaz|ATP|proton|neutron|kwark|gluon|nukleotyd|aminokwas|wodorow|magm|oliwin|jądr|orbit|rezonans|zastawk|przedsion|komora|komory|aort|tętnic|skurcz|wieńcow|siatków|pręcik|czop[ek]|rodops|retinal|rogów|tęczów|źrenic/i.exec(`${s.say} ${s.more} ${s.picture.replace(/<[^>]*>/g, ' ')} ${(s.tags ?? []).map((t) => t.text)}`);
-    assert.equal(hard, null, `${s.say}: trudne słowo „${hard?.[0]}”`);
-    assert.ok((s.tags?.length ?? 0) <= 2, `${s.say}: za dużo dopisków`);
-    for (const { text, at } of s.tags ?? []) {
-      assert.ok(text.length <= 26, `za długi dopisek: ${text}`);
-      assert.ok(at.getWorldPosition(p).distanceTo((s.focus?.at ?? l.anchor).getWorldPosition(q)) < (s.focus?.radius ?? l.radius) * 2.2, `dopisek „${text}” jest poza kadrem`);
+  /** Poziomy razem z miejscem, do którego należą. */
+  const all = [{ place: undefined as string | undefined, level: 1, l: body.levels[0] }, ...(body.places ? body.places.flatMap((x) => x.levels.map((l, i) => ({ place: x.id as string | undefined, level: i + 2, l }))) : body.levels.slice(1).map((l, i) => ({ place: undefined, level: i + 2, l })))];
+  assert.equal(body.show!.steps[0].level, 1, 'pokaz zaczyna się od całości');
+  assert.ok(body.show!.steps.length >= 6, 'pokaz całości ma co najmniej 6 kroków');
+  const shows = [...new Set([body.show!, ...all.flatMap(({ l }) => l.play ?? [])])];
+  for (const { steps, end } of shows) {
+    assert.ok(steps.length >= 1 && steps.length <= 18, `${steps.length} kroków`);
+    for (const s of steps) {
+      if (s.place && w.item.place !== s.place) { while (w.at!.level > 1) w.rise(); w.item.choose(s.place); body.turn?.(s.place); }
+      while (w.at!.level < s.level) w.dive(w.item);
+      while (w.at!.level > s.level) w.rise();
+      const l = w.item.levels[s.level - 1];
+      s.set?.();
+      for (let t = 0; t < 2; t += 1 / 20) w.step((now += 50), 1 / 20);
+      assert.ok(s.say.length <= 46 && s.more.length <= 150, `za długi krok: ${s.say} (${s.say.length}, ${s.more.length})`);
+      // Pokaz jest dla kogoś, kto widzi to pierwszy raz: fachowe nazwy mogą stać tylko w `term`.
+      const hard = /tranzystor|dren|napięci|bramk|NAND|mitochondri|syntaz|ATP|proton|neutron|kwark|gluon|nukleotyd|aminokwas|wodorow|magm|oliwin|jądr|orbit|rezonans|zastawk|przedsion|komora|komory|aort|tętnic|skurcz|wieńcow|siatków|pręcik|czop[ek]|rodops|retinal|rogów|tęczów|źrenic|magnetosfer|magnetopauz|koronaln|rozbłysk|plazm|protuberancj|(^|\s)jon(y|ów|ami)\b|cieplarnian|stycz(n|nej)|bezwładnoś/i.exec(`${s.say} ${s.more} ${s.picture.replace(/<[^>]*>/g, ' ')} ${(s.tags ?? []).map((t) => t.text)}`);
+      assert.equal(hard, null, `${s.say}: trudne słowo „${hard?.[0]}”`);
+      assert.ok((s.tags?.length ?? 0) <= 2, `${s.say}: za dużo dopisków`);
+      for (const { text, at } of s.tags ?? []) {
+        assert.ok(text.length <= 26, `za długi dopisek: ${text}`);
+        assert.ok(at.getWorldPosition(p).distanceTo((s.focus?.at ?? l.anchor).getWorldPosition(q)) < (s.focus?.radius ?? l.radius) * 2.2, `dopisek „${text}” jest poza kadrem`);
+      }
+      assert.ok(s.picture.startsWith('<svg viewBox="0 0 560 420">') && !/NaN|undefined/.test(s.picture), `${s.say}: błąd w obrazku`);
+      for (const [, size] of s.picture.matchAll(/font-size="([\d.]+)"/g)) assert.ok(Number(size) >= 26, `${s.say}: za mały napis na obrazku (${size})`);
+      // Zbliżenie zostaje w obrębie swojego poziomu; inaczej mgła, światło i szczegóły byłyby z innego miejsca.
+      if (s.focus) {
+        s.focus.at.getWorldPosition(p);
+        l.anchor.getWorldPosition(q);
+        assert.ok(p.toArray().every(Number.isFinite) && p.distanceTo(q) < l.radius * 1.5, `${s.say}: zbliżenie poza poziomem`);
+        assert.ok(s.focus.radius <= l.radius && s.focus.radius > l.radius * 0.2, `${s.say}: zbliżenie ${(s.focus.radius / l.radius).toFixed(2)} poziomu`);
+      }
     }
-    assert.ok(s.picture.startsWith('<svg viewBox="0 0 560 420">') && !/NaN|undefined/.test(s.picture), `${s.say}: błąd w obrazku`);
-    for (const [, size] of s.picture.matchAll(/font-size="([\d.]+)"/g)) assert.ok(Number(size) >= 26, `${s.say}: za mały napis na obrazku (${size})`);
-    // Zbliżenie zostaje w obrębie swojego poziomu; inaczej mgła, światło i szczegóły byłyby z innego miejsca.
-    if (s.focus) {
-      s.focus.at.getWorldPosition(p);
-      l.anchor.getWorldPosition(q);
-      assert.ok(p.toArray().every(Number.isFinite) && p.distanceTo(q) < l.radius * 1.5, `${s.say}: zbliżenie poza poziomem`);
-      assert.ok(s.focus.radius <= l.radius && s.focus.radius > l.radius * 0.2, `${s.say}: zbliżenie ${(s.focus.radius / l.radius).toFixed(2)} poziomu`);
-    }
+    end();
   }
-  for (const [i, l] of body.levels.entries()) assert.ok(l.show && steps.some((s) => s.level === i + 1), `${l.name}: przycisk i pokaz muszą iść w parze`);
-  end();
+  // Przycisk i pokaz muszą iść w parze. Miejsce do wyboru może nie mieć własnego pokazu.
+  for (const { place, level, l } of all) {
+    const own = l.play?.steps ?? body.show!.steps.filter((s) => s.level === level && (level === 1 || (!body.places && !place)));
+    assert.equal(!!l.show, own.length > 0, `${l.name}: przycisk pokazu bez pokazu albo pokaz bez przycisku`);
+  }
 });
 
 test('pokaz procesora: krany i lampki robią to, co mówi plansza', async () => {
@@ -171,4 +207,28 @@ test('pokaz procesora: krany i lampki robią to, co mówi plansza', async () => 
   const states = new Set<string>();
   for (let i = 0; i < 40; i++) { run(0.5); states.add(body.levels[2].labels[2].text); }
   assert.equal(states.size, 2, 'odpowiedź znowu się zmienia');
+});
+
+test('burza słoneczna: żadna drobinka nie przenika przez tarczę Ziemi', () => {
+  const at = lanes(NOSE);
+  let near = Infinity, wide = 0;
+  for (let i = 0; i < at.length; i += 4) {
+    const x = at[i], y = at[i + 1], r = Math.hypot(x, y), a = Math.acos(x / r);
+    near = Math.min(near, r - edge(a));
+    if (x > 8) wide = Math.max(wide, y);
+  }
+  assert.ok(near > -0.02, `tor wchodzi pod tarczę o ${(-near).toFixed(3)} promienia Ziemi`);
+  assert.ok(wide > NOSE * 2, 'za Ziemią chmura płynie bokami tarczy');
+});
+
+test('znikające Słońce: Ziemia krąży, dopóki nie dotrze do niej wieść, potem leci prosto i spotyka Marsa', () => {
+  const v = (t: number, id: 'ziemia' | 'mars' = 'ziemia') => where(id, t, new THREE.Vector3()), go = leave('ziemia');
+  for (const t of [-20, 0, go / 2, go]) assert.ok(Math.abs(v(t).length() - v(0).length()) < 1e-9, 'do tej chwili nic się nie zmienia');
+  const a = v(go), b = v(go + 1), c = v(go + 2);
+  assert.ok(b.clone().sub(a).distanceTo(c.clone().sub(b)) < 1e-9, 'droga jest prosta, a prędkość stała');
+  assert.ok(Math.abs(b.sub(a).normalize().dot(a.clone().normalize())) < 1e-6, 'odlatuje w bok, a nie od Słońca');
+  // Tuż przed odlotem i tuż po nim prędkość jest ta sama: nic jej nie popchnęło.
+  assert.ok(Math.abs(v(go).distanceTo(v(go - 0.01)) - v(go + 0.01).distanceTo(v(go))) < 1e-6, 'bez szarpnięcia');
+  assert.ok(leave('mars') > go, 'do dalszej planety wieść dociera później');
+  assert.ok(v(MEET).distanceTo(v(MEET, 'mars')) < 1e-6, 'Ziemia i Mars trafiają w to samo miejsce');
 });

@@ -26,8 +26,14 @@ declare module "swiat-3d" {
         onControl: (control: Control) => void;
         /** Najwyższa jakość, od której widok zaczyna dobieranie do szybkości urządzenia. */
         quality?: "low" | "medium" | "high";
+        /** Miejsce, w którym otworzyć temat, np. planeta w Układzie Słonecznym. */
+        place?: string;
+        /** Ramka w lekcji: sam model z pokazem, bez przycisków i paska miejsc; strona dalej się przewija. */
+        embed?: boolean;
       },
     ): Promise<TopicView>;
+    /** Puszcza pokaz miejsca, w którym jesteśmy. */
+    startShow(): void;
     dispose(): void;
   }
 }

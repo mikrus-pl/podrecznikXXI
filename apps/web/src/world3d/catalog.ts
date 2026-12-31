@@ -3,6 +3,8 @@ export interface WorldTopic {
   title: string;
   question: string;
   levels: readonly [string, string] | readonly [string, string, string] | readonly [string, string, string, string];
+  /** Co jest w środku, gdy temat ma miejsca do wyboru, a nie jedną drogę w głąb. */
+  summary?: string;
 }
 
 /** Pierwszy poziom pokazuje cały obiekt. Każdy kolejny odsłania detal poprzedniego. */
@@ -22,7 +24,8 @@ export const worldTopics: WorldTopic[] = [
   {
     id: "uklad-sloneczny",
     title: "Układ Słoneczny",
-    question: "Czy pierścienie Saturna są jednolite?",
+    question: "Czy dałoby się żyć na innej planecie?",
+    summary: "Słońce i 8 planet",
     levels: ["Układ Słoneczny", "Saturn i jego księżyce", "Pierścienie Saturna", "Pojedyncza bryła lodu"],
   },
   {

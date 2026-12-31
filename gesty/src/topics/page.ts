@@ -1,7 +1,7 @@
 import { TOPICS } from './index';
 import { TopicView } from './view';
 
-/** Podgląd jednego tematu na cały ekran: `?temat=komorka`, opcjonalnie `&poziom=2`. */
+/** Podgląd jednego tematu na cały ekran: `?temat=komorka`, opcjonalnie `&poziom=2` albo `&miejsce=mars`. */
 const params = new URLSearchParams(location.search);
 const topic = TOPICS.find((t) => t.id === params.get('temat'));
 document.body.replaceChildren();
@@ -21,14 +21,15 @@ if (!topic) {
 } else {
   document.title = `${topic.title} · Świat 3D`;
   void TopicView.open(host, topic, {
-    globalKeys: true, quality: (['low', 'medium', 'high'] as const).find((q) => q === params.get('jakosc')) }).then((view) => {
+    globalKeys: true, place: params.get('miejsce') ?? undefined, quality: (['low', 'medium', 'high'] as const).find((q) => q === params.get('jakosc')) }).then((view) => {
     for (let i = 1; i < Number(params.get('poziom') ?? 1); i++) view.deeper();
     if (import.meta.env.DEV) {
       // Uchwyt dla zrzutów i pomiarów: czas przesuwa skrypt, a nie zegar.
       Object.assign(window, { __temat: {
         view,
-        async show(level: number, seconds: number, yaw = 0, pitch = 0, zoom = 1) {
+        async show(level: number, seconds: number, yaw = 0, pitch = 0, zoom = 1, place = view.stage.item.place) {
           view.running = false;
+          if (level > 1 && place) view.stage.travel(place, level);
           while (view.level < level) view.deeper();
           while (view.level > level) view.higher();
           view.stage.arrive();

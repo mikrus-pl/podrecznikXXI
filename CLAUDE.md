@@ -46,7 +46,8 @@ npm run check:bundle         # po buildzie: sceny SVG i strona startowa nie ład
 - `apps/web/src/scenes/<przedmiot>/<nazwa>.scene.tsx` — sceny 3D/SVG (rejestracja automatyczna); zestaw w `scenes/kit/`,
   instrukcja w `apps/web/src/scenes/README.md`, przykłady na stronie `/pracownia`.
 - `apps/web/src/world3d/` — strona „Świat 3D” (`/swiat-3d`); modele i widok tematu są w `gesty/src/topics/` (czysty three.js,
-  konwencje w tamtejszym `README.md`), ładowane dopiero po otwarciu tematu.
+  konwencje w tamtejszym `README.md`), ładowane dopiero po otwarciu tematu. Ten sam model można wstawić do lekcji
+  (`scenes/fizyka/slonce-znika.scene.tsx`).
 - `apps/web/src/hero/` — scena otwarcia strony głównej (czysty WebGL, bez three.js; instrukcja w `hero/README.md`).
 - Wzorcowy podręcznik: `content/textbooks/pp2026-sp-4-matematyka/` (lekcje o ułamkach pokazują docelowy styl).
 

@@ -2,27 +2,9 @@ import * as THREE from 'three';
 import { rng } from '../../playground/objects/shapes';
 import { noise } from '../mesh';
 
-/** Mapy liczone w kodzie: zarys lądów Ziemi, pasy planet olbrzymów i profil pierścieni Saturna. */
+/** Obrazy liczone w kodzie: pasy planet olbrzymów i profil pierścieni Saturna (mapa Ziemi jest w `mapa.ts`). */
 
-/** Uproszczone wybrzeża: długość i szerokość geograficzna w stopniach. */
-const LANDS: number[][] = [
-  // Ameryka Północna i Środkowa
-  [-168, 66, -156, 71, -130, 70, -110, 68, -95, 72, -82, 68, -94, 59, -85, 55, -80, 51, -78, 60, -70, 61, -64, 58, -56, 52, -65, 48, -65, 44, -70, 42, -75, 38, -76, 35, -81, 31, -80, 26, -83, 29, -90, 30, -97, 27, -97, 21, -91, 18, -87, 21, -88, 16, -83, 14, -82, 9, -78, 8, -85, 11, -94, 16, -105, 20, -112, 29, -115, 31, -110, 23, -117, 33, -124, 40, -124, 48, -134, 57, -150, 60, -160, 55, -165, 60],
-  // Ameryka Południowa
-  [-78, 8, -72, 12, -60, 10, -51, 4, -48, -1, -35, -6, -39, -15, -41, -22, -48, -27, -54, -34, -58, -38, -65, -42, -67, -50, -69, -55, -75, -50, -73, -38, -70, -20, -76, -14, -81, -5, -79, 2],
-  // Grenlandia
-  [-55, 60, -44, 60, -22, 70, -20, 80, -35, 83, -60, 81, -70, 77, -55, 70],
-  // Afryka
-  [-6, 36, 10, 37, 11, 33, 20, 31, 32, 31, 35, 27, 43, 12, 51, 12, 41, -2, 40, -15, 35, -24, 31, -30, 20, -35, 14, -23, 13, -8, 9, 4, -8, 4, -17, 14, -16, 23],
-  // Europa i Azja
-  [-9, 37, -9, 43, -2, 44, -4, 48, 4, 52, 9, 54, 12, 56, 20, 55, 24, 59, 30, 60, 22, 61, 24, 66, 18, 62, 18, 57, 12, 56, 6, 58, 6, 62, 15, 68, 27, 71, 42, 67, 60, 69, 70, 73, 90, 76, 105, 78, 130, 72, 160, 70, 180, 69, 178, 63, 163, 60, 157, 51, 155, 59, 141, 59, 140, 52, 131, 43, 128, 35, 121, 40, 122, 31, 115, 23, 107, 21, 109, 12, 104, 9, 103, 2, 100, 7, 97, 17, 91, 22, 87, 21, 80, 15, 78, 8, 73, 16, 70, 22, 60, 25, 51, 28, 56, 26, 60, 22, 52, 16, 43, 13, 35, 28, 35, 36, 27, 37, 27, 40, 41, 42, 30, 46, 23, 40, 22, 37, 14, 45, 18, 40, 15, 38, 8, 44, 3, 42, -2, 37],
-  [114, -22, 122, -18, 130, -12, 136, -12, 141, -17, 143, -11, 146, -19, 153, -26, 150, -37, 141, -38, 131, -32, 116, -35],
-  [131, -1, 141, -3, 150, -10, 138, -8], [109, 1, 117, 7, 118, 1, 114, -4], [95, 5, 104, -2, 106, -6, 98, 1], [44, -16, 50, -15, 47, -25, 44, -23],
-  [-6, 50, 1, 51, -2, 56, -5, 58], [-10, 52, -6, 53, -8, 55], [-24, 65, -14, 65, -18, 63], [130, 31, 140, 35, 142, 40, 145, 44, 140, 42, 136, 36], [167, -46, 174, -41, 178, -38, 174, -36, 172, -42], [120, 18, 126, 7, 122, 8],
-  [105, -7, 114, -8, 106, -6], [-85, 22, -75, 20, -80, 23], [-74, 18, -68, 19, -72, 20], [80, 9, 82, 7, 80, 6], [120, 0, 125, 1, 121, -5], [-85, 73, -65, 68, -75, 83, -95, 80], [-120, 72, -105, 70, -105, 73],
-];
-
-const texture = (data: Uint8Array | Uint16Array, w: number, h: number, half: boolean) => {
+export const texture = (data: Uint8Array | Uint16Array, w: number, h: number, half: boolean) => {
   const t = new THREE.DataTexture(data, w, h, THREE.RGBAFormat, half ? THREE.HalfFloatType : THREE.UnsignedByteType);
   t.minFilter = THREE.LinearMipmapLinearFilter;
   t.magFilter = THREE.LinearFilter;
@@ -31,65 +13,6 @@ const texture = (data: Uint8Array | Uint16Array, w: number, h: number, half: boo
   t.needsUpdate = true;
   return t;
 };
-
-/** R: ląd (miękki brzeg), G: suchość, B: wysokość. Południk 0 w środku obrazu. */
-export function earthMap(): THREE.DataTexture {
-  const w = 512, h = 256;
-  let land = new Float32Array(w * h);
-  // Postrzępione wybrzeże: kształt z wielokąta, drobne zatoki z szumu.
-  const jogX = new Float32Array(w * h), jogY = new Float32Array(w * h);
-  for (let j = 0, k = 0; j < h; j++) for (let i = 0; i < w; i++, k++) {
-    const x = ((i + 0.5) / w * 360 - 180) * 0.16, y = ((j + 0.5) / h * 180 - 90) * 0.16;
-    jogX[k] = 2.2 * noise(x, y, 3);
-    jogY[k] = 1.8 * noise(x, y, 9);
-  }
-  for (const p of LANDS) {
-    const n = p.length / 2;
-    let south = 90, north = -90, west = 180, east = -180;
-    for (let i = 0; i < n; i++) { south = Math.min(south, p[i * 2 + 1]); north = Math.max(north, p[i * 2 + 1]); west = Math.min(west, p[i * 2]); east = Math.max(east, p[i * 2]); }
-    for (let j = 0; j < h; j++) {
-      const lat = (j + 0.5) / h * 180 - 90;
-      if (lat < south || lat > north) continue;
-      for (let i = 0; i < w; i++) {
-        const lon = (i + 0.5) / w * 360 - 180;
-        if (lon < west - 3 || lon > east + 3) continue;
-        const x = lon + jogX[j * w + i], y = lat + jogY[j * w + i];
-        let inside = false;
-        for (let a = 0, b = n - 1; a < n; b = a++) {
-          const ax = p[a * 2], ay = p[a * 2 + 1], bx = p[b * 2], by = p[b * 2 + 1];
-          if (ay > y !== by > y && x < (bx - ax) * (y - ay) / (by - ay) + ax) inside = !inside;
-        }
-        if (inside) land[j * w + i] = 1;
-      }
-    }
-  }
-  for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
-    const lat = (j + 0.5) / h * 180 - 90;
-    if (lat < -68 - 5 * noise(i * 0.03, 1, 1) + (i > 270 || i < 60 ? 0 : -4)) land[j * w + i] = 1;
-  }
-  const soft = new Float32Array(w * h);
-  for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
-    let s = 0;
-    for (let b = -1; b <= 1; b++) for (let a = -1; a <= 1; a++) s += land[Math.max(0, Math.min(h - 1, j + b)) * w + ((i + a + w) % w)];
-    soft[j * w + i] = s / 9;
-  }
-  land = soft;
-  // Pustynie: Sahara, Arabia, Azja Środkowa, Australia, południowy zachód Ameryki, Kalahari, Atakama.
-  const DRY = [[5, 23, 28, 9], [47, 23, 11, 9], [62, 38, 16, 8], [95, 42, 18, 7], [133, -25, 13, 7], [-110, 32, 9, 7], [20, -24, 7, 6], [-69, -24, 4, 9]];
-  const HIGH = [[85, 32, 14, 5], [-70, -20, 4, 22], [-112, 45, 9, 14], [10, 46, 5, 2]];
-  const spot = (list: number[][], lon: number, lat: number) => list.reduce((m, [a, b, x, y]) => Math.max(m, 1 - Math.hypot((lon - a) / x, (lat - b) / y) * 0.62), 0);
-  const out = new Uint8Array(w * h * 4);
-  for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
-    const lon = (i + 0.5) / w * 360 - 180, lat = (j + 0.5) / h * 180 - 90, k = (j * w + i) * 4;
-    out[k] = land[j * w + i] * 255;
-    out[k + 1] = Math.min(1, spot(DRY, lon, lat) * 1.9) * 255;
-    out[k + 2] = spot(HIGH, lon, lat) * 255;
-    out[k + 3] = 255;
-  }
-  const t = texture(out, w, h, false);
-  t.wrapS = THREE.RepeatWrapping;
-  return t;
-}
 
 /** Barwy pasów: pary [szerokość geograficzna, kolor] od bieguna południowego; na osi obrazu sinus szerokości. */
 export function bands(list: [number, string][], fine: number, seed: number): THREE.DataTexture {

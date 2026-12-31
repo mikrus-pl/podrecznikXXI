@@ -27,9 +27,12 @@ export class Item implements SpaceItem {
   levelTarget = 1;
   /** 0 = ukryty, bo oglądamy wnętrze innego obiektu. */
   presence = 1;
+  /** Wybrane miejsce, gdy obiekt ma ich kilka. */
+  place: string | undefined;
   constructor(public name: string, public note: string, readonly body: Body) {
     this.root.add(body.root);
     this.levels = body.levels;
+    this.place = body.places?.[0].id;
     this.root.updateMatrixWorld(true);
     const parts: THREE.Object3D[] = [];
     // Do łapania liczy się tylko to, co widać z zewnątrz.
@@ -57,6 +60,14 @@ export class Item implements SpaceItem {
         this.shell.push(p.applyMatrix4(o.matrixWorld));
       }
     }
+  }
+
+  /** Pod poziom wspólny podstawia poziomy wybranego miejsca. Sam model przestawia dopiero `body.turn`. */
+  choose(id: string) {
+    const p = this.body.places?.find((x) => x.id === id);
+    if (!p) throw new Error(`Nie ma miejsca „${id}”`);
+    this.levels.splice(1, Infinity, ...p.levels);
+    this.place = id;
   }
 }
 

@@ -132,8 +132,8 @@ export interface Look {
 export interface Label {
   text: string;
   at: THREE.Object3D;
-  /** Ta rzecz to wejście na następny poziom. */
-  enter?: boolean;
+  /** Ta rzecz to wejście: `true` prowadzi poziom głębiej, a nazwa do jednego z miejsc (`Body.places`). */
+  enter?: boolean | string;
   /** Krótkie wyjaśnienie na tabliczkę: jedno albo dwa zdania. */
   more?: string;
 }
@@ -141,6 +141,8 @@ export interface Label {
 /** Krok pokazu. W trakcie pokazu użytkownik tylko patrzy, a model robi to, o czym mówi krok. */
 export interface Step {
   level: number;
+  /** Miejsce, w którym dzieje się krok, gdy model ma ich kilka (`Body.places`). */
+  place?: string;
   /**
    * Jedno zdanie dużym drukiem i jedno, dwa zdania wyjaśnienia. Dla kogoś, kto widzi to pierwszy raz: bez fachowych słów,
    * z porównaniem do czegoś, co zna z domu.
@@ -163,7 +165,13 @@ export interface Step {
   focus?: { at: THREE.Object3D; radius: number; view?: THREE.Vector3; up?: THREE.Vector3 };
 }
 
-export interface Show { steps: Step[]; /** Oddaje modelowi zwykły ruch. */ end: () => void }
+export interface Show {
+  steps: Step[];
+  /** Oddaje modelowi zwykły ruch. */
+  end: () => void;
+  /** Plansza stoi pod modelem, a nie obok: gdy rzecz dzieje się na całej szerokości ekranu. */
+  wide?: boolean;
+}
 
 export interface Level {
   name: string;
@@ -181,6 +189,8 @@ export interface Level {
   pace?: number;
   /** Napis na przycisku pokazu; pokaz odtwarza kroki tego poziomu, a na poziomie 1 wszystkie. */
   show?: string;
+  /** Własny pokaz tego poziomu zamiast kroków wspólnego. */
+  play?: Show;
   /** Jedno krótkie zdanie o tym, co w obrazie jest umowne. */
   model?: string;
   look?: Look;
@@ -188,7 +198,28 @@ export interface Level {
   enter?: (camera: THREE.Vector3) => void;
 }
 
-export interface Body { root: THREE.Object3D; levels: Level[]; show?: Show }
+/** Jedno z kilku miejsc pod wspólnym poziomem pierwszym, np. planeta w Układzie Słonecznym. Ma własne poziomy w głąb. */
+export interface Place {
+  id: string;
+  /** Krótka nazwa na pasek miejsc. */
+  name: string;
+  /** Barwa kropki na pasku: taka, jaką to miejsce ma w modelu. */
+  color?: string;
+  /** Poziomy od drugiego w dół. */
+  levels: Level[];
+  /** Nie ma go na pasku: otwiera je tylko strona, która o nie poprosi. */
+  hidden?: boolean;
+}
+
+export interface Body {
+  root: THREE.Object3D;
+  /** Przy kilku miejscach: poziom wspólny, a za nim poziomy wybranego miejsca. */
+  levels: Level[];
+  show?: Show;
+  places?: Place[];
+  /** Wybrano miejsce: na głębszych poziomach model pokazuje tylko je. */
+  turn?: (id: string) => void;
+}
 export interface Kind { name: string; note: string; build: () => Body }
 
 /** Półprzezroczysta sfera jak bańka: środek prawie niewidoczny, brzeg wyraźny. */

@@ -1,0 +1,194 @@
+import * as THREE from 'three';
+import { fading, type Fade, type Label, type Level, type Look, mark, type Place, V } from '../../playground/objects/shapes';
+import { air, aurora, axle, type Moon, moon, rings, toward, turning } from './dodatki';
+import { ball, type Planet, type PlanetId, spot } from './planety';
+import { PLANETS } from './powierzchnie';
+import type { Skin } from './skora';
+
+/** Planety z bliska: jak je wtedy ustawić, co przy nich widać i co o tym powiedzieć. Saturn ma osobny plik. */
+
+/** Ustawienie planety na poziomie 2. */
+interface Pose {
+  /** Który południk patrzy na widza. */
+  lon: number;
+  /** Skąd patrzeć i ile promieni planety ma się zmieścić. */
+  view: THREE.Vector3; radius: number;
+  /** Kąt między kierunkiem do Słońca a kierunkiem do widza: im większy, tym więcej widać nocy. */
+  phase: number;
+}
+const POSES: Record<PlanetId, Pose> = {
+  merkury: { lon: 146, view: V(0, 0.4, 1), radius: 1.3, phase: 56 },
+  wenus: { lon: -8, view: V(0, 0.1, 1), radius: 1.3, phase: 34 },
+  ziemia: { lon: 14, view: V(0, 0.14, 1), radius: 1.5, phase: 58 },
+  mars: { lon: -99, view: V(0, -0.12, 1), radius: 1.38, phase: 40 },
+  jowisz: { lon: 8, view: V(0, 0.16, 1), radius: 1.7, phase: 36 },
+  uran: { lon: 0, view: V(-0.3, 0.12, 1), radius: 2.05, phase: 34 },
+  neptun: { lon: 6, view: V(0, -0.16, 1), radius: 1.55, phase: 40 },
+};
+const COLORS: Record<PlanetId, string> = { merkury: '#a8a099', wenus: '#e8d3a2', ziemia: '#5a9be6', mars: '#d0713f', jowisz: '#d9b48c', uran: '#9fdbe0', neptun: '#5b8ee0' };
+
+export interface World {
+  planet: Planet; pose: Pose;
+  /** Otoczenie, które się nie obraca (`around`), i to, co ma oś razem z planetą (`near`). */
+  around: THREE.Group; near: THREE.Group;
+  /** Kierunek do Słońca na poziomie 2: w osiach modelu i w osiach pochylonej planety. */
+  lit: THREE.Vector3; lean: THREE.Vector3;
+  moons: Moon[];
+  /** Kiedy ktoś tu wszedł: księżyce ruszają zawsze z tych samych miejsc. */
+  since: number;
+  labels: Label[];
+  /** Kąt wokół osi planety, który patrzy na widza. */
+  front: number;
+  /** Ustawia światło po tej stronie, po której naprawdę jest Słońce (−1 z lewej, 1 z prawej). */
+  light: (side: number) => void;
+}
+
+export function worlds(list: Planet[], time: { value: number }, fade: (id: string) => Fade): Record<PlanetId, World> & { force: { value: number } } {
+  const force = { value: 0 }, out = { force } as Record<PlanetId, World> & { force: { value: number } };
+  for (const planet of list) {
+    const { id, holder } = planet, pose = POSES[id], around = fading(new THREE.Group(), fade(id)), near = fading(new THREE.Group(), fade(id));
+    const lit = V(1, 0, 0), lean = V(1, 0, 0), back = holder.quaternion.clone().invert(), eye = pose.view.clone().normalize(), across = V(0, 1, 0).cross(eye).normalize();
+    const day = toward(around), night = toward(around);
+    const light = (side: number) => {
+      const a = THREE.MathUtils.degToRad(pose.phase);
+      // Słońce świeci z boku i trochę z góry, więc widać zarówno dzień, jak i kawałek nocy.
+      lit.copy(eye).multiplyScalar(Math.cos(a)).addScaledVector(across, Math.sin(a) * side * 0.94).addScaledVector(V(0, 1, 0), Math.sin(a) * 0.34).normalize();
+      lean.copy(lit).applyQuaternion(back);
+      day.set(eye.x * 0.75 + lit.x, eye.y * 0.75 + lit.y - 0.95, eye.z * 0.75 + lit.z);
+      night.set(eye.x * 0.62 - across.x * side * 0.95, eye.y * 0.62 - 0.12, eye.z * 0.62 - across.z * side * 0.95);
+    };
+    light(-1);
+    const seen = eye.clone().applyQuaternion(back), front = Math.atan2(-seen.z, seen.x);
+    around.scale.copy(holder.scale);
+    holder.parent!.add(around);
+    holder.add(near);
+    out[id] = { planet, pose, around, near, lit, lean, moons: [], since: 0, labels: [], front, light };
+    Object.assign(out[id], { day: day.mark, night: night.mark });
+  }
+  const at = (id: PlanetId, lon: number, lat: number, r = 1) => mark(out[id].planet.spin, spot(lon, lat, r));
+  const add = (id: PlanetId, ...labels: [string, THREE.Object3D, string][]) => { for (const [text, where, more] of labels) out[id].labels.push({ text, at: where, more }); };
+  const side = (id: PlanetId, which: 'day' | 'night') => (out[id] as unknown as Record<string, THREE.Object3D>)[which];
+  const orbiter = (id: PlanetId, m: Moon, tilted = true) => { out[id].moons.push(m); (tilted ? out[id].near : out[id].around).add(m.orbit); return m.holder; };
+
+  // --- Merkury ---
+  add('merkury',
+    ['dzień: 430°C', side('merkury', 'day'), 'Od wschodu do wschodu Słońca mija tu 176 naszych dni, więc grunt ma czas porządnie się nagrzać.'],
+    ['noc: −180°C', side('merkury', 'night'), 'Nie ma powietrza, które jak kołdra zatrzymałoby ciepło. Po zachodzie Słońca wszystko ucieka w kosmos.'],
+    ['ślad wielkiego uderzenia', at('merkury', 170, 30.5), 'Uderzyła tu ogromna skała. Krater ma 1550 km szerokości: tyle co dwie Polski obok siebie. Nazwa: basen Caloris.'],
+    ['kratery', at('merkury', 138, 2), 'Nie ma tu wiatru ani deszczu, które by je zatarły. Dlatego niektóre mają miliardy lat.'],
+    ['urwisko', at('merkury', 118.6, -13), 'Merkury stygnie i się kurczy, a jego skorupa marszczy się jak skórka wysychającego jabłka.'],
+    ['lód w wiecznym cieniu', at('merkury', 165, 76), 'Na dno tych kraterów Słońce nie zagląda nigdy. Dlatego nawet na tak gorącej planecie jest tam najpewniej lód z wody.'],
+  );
+
+  // --- Wenus ---
+  out.wenus.around.add(air('#ffe2a6', 0.012, 0.55, out.wenus.lit));
+  // Oś jest odwrócona prawie do góry nogami, więc ten sam obrót wokół niej daje kierunek przeciwny niż na innych planetach.
+  out.wenus.near.add(turning(0.86, out.wenus.front - 0.85, out.wenus.front + 0.75, 0.64));
+  add('wenus',
+    ['gruba kołdra chmur', at('wenus', -52, 34), 'Powietrze to prawie sam dwutlenek węgla. Wpuszcza światło, ale nie wypuszcza ciepła, więc jest tu najgoręcej ze wszystkich planet.'],
+    ['chmury z kwasu', at('wenus', 38, -38), 'To kropelki kwasu siarkowego. Kwaśny deszcz wyparowuje, zanim dotrze do gruntu.'],
+    ['pod chmurami: zastygła lawa', at('wenus', -4, -10), 'Tu zdjęliśmy kawałek chmur. Grunt znamy głównie z radaru, bo przez chmury prawie nic nie widać.'],
+    ['wulkan', at('wenus', -17, 3), 'Na Wenus jest ok. 85 tysięcy wulkanów. Jeden z nich, Maat Mons, zmienił kształt w ciągu ośmiu miesięcy, więc pewnie był czynny.'],
+    ['kręci się odwrotnie', mark(out.wenus.near, V(Math.cos(out.wenus.front + 0.75) * 0.86, 0.64, -Math.sin(out.wenus.front + 0.75) * 0.86)), 'Wenus obraca się w przeciwną stronę niż Ziemia, więc Słońce wschodzi tam na zachodzie.'],
+  );
+
+  // --- Ziemia ---
+  out.ziemia.around.add(air('#5ea2ff', 0.013, 0.95, out.ziemia.lit));
+  const light = aurora(out.ziemia.planet.mesh.sun, force, time);
+  out.ziemia.planet.spin.add(fading(light, fade('ziemia')));
+  const luna = orbiter('ziemia', moon('moon', { at: 1.95, size: 0.273, days: 27.32, start: 38, tilt: 5.1, seconds: 9 }, time), false);
+  add('ziemia',
+    ['tu jest Polska', at('ziemia', 19.4, 52.1), 'Z kosmosu nie widać granic, za to dobrze widać Bałtyk. Leży tuż nad nami, na północy.'],
+    ['Księżyc', luna, 'Okrąża Ziemię w 27 dni. Naprawdę jest dużo dalej: po drodze zmieściłoby się 30 takich kul jak Ziemia.'],
+    ['zorza', at('ziemia', -36, 71, 1.04), 'Cząstki ze Słońca wpadają przy biegunie w powietrze, a ono świeci, jak gaz w kolorowym neonie.'],
+    ['ocean', at('ziemia', -24, 4), 'Woda zakrywa 71% Ziemi. Bez niej nie byłoby żadnego znanego nam życia.'],
+    ['światła miast', side('ziemia', 'night'), 'Po nocnej stronie widać, gdzie mieszkają ludzie: najjaśniej świecą wielkie miasta.'],
+  );
+
+  // --- Mars ---
+  out.mars.around.add(air('#e8a878', 0.008, 0.4, out.mars.lit));
+  const phobos = orbiter('mars', moon('rock', { at: 1.5, size: 0.055, days: 0.319, start: 205, seconds: 170, shape: [1.2, 0.82, 1] }, time)), deimos = orbiter('mars', moon('rock', { at: 2.05, size: 0.036, days: 1.263, start: 318, seconds: 170, shape: [1.15, 0.8, 0.95] }, time));
+  add('mars',
+    ['najwyższy wulkan', at('mars', -133.8, 18.6), 'Olympus Mons ma ok. 22 km, czyli dwa i pół Mount Everestu. Jest tak szeroki, że zakryłby prawie całą Polskę.'],
+    ['wielki kanion', at('mars', -66, -11.5), 'Valles Marineris ma ok. 4000 km długości, czyli tyle, ile z Warszawy do Dubaju. Miejscami jest głębszy niż 7 km.'],
+    ['czapa z lodu', at('mars', -100, 84), 'To zamarznięta woda, a zimą także zamarznięty dwutlenek węgla, czyli suchy lód.'],
+    ['rdzawy pył', at('mars', -92, 26), 'W marsjańskim piasku jest żelazo, które zardzewiało. Stąd czerwony kolor.'],
+    ['Fobos', phobos, 'Księżyc wielkości miasta. Okrąża Marsa trzy razy na dobę i co sto lat zbliża się do niego o 2 metry.'],
+    ['Deimos', deimos, 'Drugi księżyc, jeszcze mniejszy. Tak słabo przyciąga, że z rozbiegu dałoby się z niego wyskoczyć w kosmos.'],
+  );
+
+  // --- Jowisz ---
+  const jove = { tilt: 0, seconds: 26 };
+  const io = orbiter('jowisz', moon('io', { at: 1.42, size: 0.1, days: 1.769, start: 158, ...jove }, time)), europa = orbiter('jowisz', moon('europa', { at: 1.78, size: 0.086, days: 3.551, start: 322, ...jove }, time));
+  const ganymede = orbiter('jowisz', moon('ganymede', { at: 2.16, size: 0.145, days: 7.155, start: 24, ...jove }, time)), callisto = orbiter('jowisz', moon('callisto', { at: 2.6, size: 0.133, days: 16.69, start: 192, ...jove }, time));
+  // Ziemia obok Jowisza w prawdziwej proporcji.
+  const earth = out.ziemia.planet.mesh.material.uniforms, twin = ball(PLANETS.earth, { uTime: time, uMap: earth.uMap, uCut: { value: 0 }, uCutA: { value: V(1, 0, 0) }, uCutB: { value: V(1, 0, 0) } }, 48);
+  twin.scale.setScalar(0.0892);
+  twin.position.copy(V(-1.42, -0.86, 0.35));
+  twin.rotation.set(0.3, -1.9, 0);
+  out.jowisz.around.add(twin);
+  out.jowisz.moons.push({ holder: new THREE.Group(), mesh: twin, orbit: new THREE.Group(), place: () => {} });
+  add('jowisz',
+    ['burza szersza od Ziemi', at('jowisz', 22.9, -22), 'Wielka Czerwona Plama to wir, który kręci się od prawie 200 lat. Na Ziemi huragan żyje najwyżej kilka tygodni.'],
+    ['pasy chmur', at('jowisz', -14, 11), 'W sąsiednich pasach wiatr wieje w przeciwne strony, nawet ponad 500 km/h. Pod chmurami nie ma gruntu, tylko gaz.'],
+    ['Ziemia w tej samej skali', twin, 'Jowisz jest 11 razy szerszy od Ziemi. Waży dwa i pół raza więcej niż wszystkie inne planety razem.'],
+    ['Io: setki wulkanów', io, 'Jowisz i sąsiednie księżyce ugniatają Io swoim przyciąganiem, aż w środku topi się skała. Wulkanów jest tam ok. 400.'],
+    ['Europa: ocean pod lodem', europa, 'Pod popękanym lodem jest najpewniej słony ocean. Może mieć dwa razy więcej wody niż wszystkie oceany Ziemi.'],
+    ['Ganimedes', ganymede, 'Największy księżyc w Układzie Słonecznym. Jest większy od planety Merkury.'],
+    ['Kallisto', callisto, 'Księżyc najgęściej pokryty kraterami. Od miliardów lat prawie nic się na nim nie zmienia.'],
+  );
+
+  // --- Uran ---
+  out.uran.near.add(axle(1.5), turning(1.13, out.uran.front - 1.1, out.uran.front + 0.75));
+  out.uran.near.add(rings([[1.637, 0.004, 0.3], [1.652, 0.004, 0.3], [1.666, 0.004, 0.32], [1.75, 0.005, 0.42], [1.786, 0.005, 0.42], [1.846, 0.004, 0.32], [1.863, 0.004, 0.34], [1.89, 0.005, 0.42], [1.957, 0.003, 0.22], [2.006, 0.012, 0.75]], '#9aa7b4', out.uran.lean, 0.98));
+  const miranda = orbiter('uran', moon('miranda', { at: 2.45, size: 0.1, days: 1.413, start: 205, seconds: 45 }, time)), titania = orbiter('uran', moon('titania', { at: 3, size: 0.13, days: 8.706, start: 12, seconds: 14 }, time));
+  add('uran',
+    ['przewrócona oś', mark(out.uran.near, V(0, 1.42, 0)), 'Inne planety kręcą się jak bąki, a Uran toczy się na boku. Być może przewróciło go dawne zderzenie.'],
+    ['42 lata dnia', mark(out.uran.near, V(0, 0.985, 0)), 'Gdy ten biegun patrzy na Słońce, jest tu ciągły dzień przez 42 lata. Potem przychodzą 42 lata nocy.'],
+    ['ciemne pierścienie', mark(out.uran.near, V(-0.62, 0, 1.908)), 'Uran ma 13 wąskich pierścieni, ciemnych jak węgiel. Pierwsze odkryto dopiero w 1977 roku.'],
+    ['zielonkawy kolor', at('uran', 60, 30), 'To sprawka metanu. Ten gaz pochłania czerwone światło, a zostaje niebieskie i zielone.'],
+    ['Miranda', miranda, 'Mały księżyc z jednym z najwyższych znanych urwisk. Przyciąga tak słabo, że kamień spadałby z niego ok. 10 minut.'],
+    ['Tytania', titania, 'Największy księżyc Urana, a i tak ponad dwa razy mniejszy od naszego Księżyca.'],
+  );
+
+  // --- Neptun ---
+  out.neptun.near.add(rings([[1.69, 0.02, 0.05], [2.15, 0.006, 0.14], [2.541, 0.006, 0.2]], '#9ab0cc', out.neptun.lean, 0.983, true));
+  const triton = orbiter('neptun', moon('triton', { at: 2.3, size: 0.15, days: -5.877, start: 338, tilt: 23, seconds: 18 }, time));
+  add('neptun',
+    ['najszybszy wiatr', at('neptun', -26, 2), 'Wieje tu ponad 2000 km/h, szybciej niż na jakiejkolwiek innej planecie. Najsilniejszy huragan na Ziemi ma ok. 300 km/h.'],
+    ['ciemna plama', at('neptun', 17, -20.6), 'Burza szeroka mniej więcej jak Ziemia. Takie plamy pojawiają się tu i znikają po kilku latach.'],
+    ['białe obłoki', at('neptun', 2, 26), 'To kryształki zamarzniętego metanu, unoszące się wysoko nad resztą chmur.'],
+    ['Tryton: krąży pod prąd', triton, 'Krąży w przeciwną stronę, niż obraca się Neptun. Pewnie był osobnym światem, który planeta złapała.'],
+    ['znaleziony na papierze', at('neptun', 40, -48), 'Najpierw obliczono, gdzie powinien być, a dopiero potem zobaczono go przez teleskop. To był 1846 rok.'],
+  );
+  return out;
+}
+
+/** Maleńka Ziemia obok Słońca, w tej samej skali co ono. */
+export function speckOf(earth: Planet, parent: THREE.Object3D, fade: Fade): Skin {
+  const m = fading(ball(PLANETS.earth, { uTime: { value: 0 }, uMap: earth.mesh.material.uniforms.uMap, uCut: { value: 0 }, uCutA: { value: V(1, 0, 0) }, uCutB: { value: V(1, 0, 0) } }, 40), fade);
+  m.position.set(1.32, -0.62, 0.4);
+  m.rotation.set(0.35, -1.9, 0);
+  m.scale.setScalar(1 / 109);
+  parent.add(m);
+  return m;
+}
+
+const TEXTS: Record<PlanetId, Pick<Level, 'name' | 'note' | 'model'>> = {
+  merkury: { name: 'Merkury', note: 'Najbliżej Słońca i najmniejszy. Prawie nie ma powietrza, więc w dzień jest tu piekarnik, a w nocy zamrażarka.', model: 'Lód w kraterach podświetliliśmy na niebiesko: naprawdę leży w całkowitej ciemności.' },
+  wenus: { name: 'Wenus', note: 'Wielkości Ziemi, a gorętsza niż piekarnik: ok. 465°C w dzień i w nocy. Chmury nigdy się tu nie rozchodzą.', model: 'Otwór w chmurach zrobiliśmy my. Barwy gruntu są umowne, a wulkany wyższe niż naprawdę.' },
+  ziemia: { name: 'Ziemia', note: 'Jedyne znane miejsce, w którym jest życie. Nie za gorąco i nie za zimno, więc woda może płynąć.', model: 'Księżyc przysunęliśmy, a powietrze i zorzę narysowaliśmy grubsze niż naprawdę.' },
+  mars: { name: 'Mars', note: 'Zimna i sucha pustynia. Kiedyś płynęły tu rzeki, a dziś woda jest prawie tylko w postaci lodu.', model: 'Góry i kanion są wyższe i głębsze niż naprawdę, a księżyce większe i bliżej.' },
+  jowisz: { name: 'Jowisz', note: 'Największa planeta i cała z gazu. Nie ma tu gruntu, na którym dałoby się stanąć.', model: 'Księżyce powiększyliśmy i przysunęliśmy, ich kolejność jest prawdziwa.' },
+  uran: { name: 'Uran', note: 'Lodowy olbrzym, który leży na boku. Krąży wokół Słońca tak, jakby się toczył.', model: 'Oś i strzałka to rysunek. Księżyce powiększyliśmy i przysunęliśmy.' },
+  neptun: { name: 'Neptun', note: 'Najdalsza planeta. Słońce świeci tu 900 razy słabiej niż u nas, a rok trwa 165 naszych lat.', model: 'Tryton jest większy i bliżej niż naprawdę. Światła jest tu tyle, co u nas o zmierzchu.' },
+};
+
+/** Miejsce na pasku dla każdej z siedmiu planet. */
+export function placeOf(w: World, look: Look, enter: () => void, more: Partial<Level> = {}, extra: Label[] = []): Place {
+  const { planet, pose } = w;
+  return {
+    id: planet.id, name: planet.orbit.name, color: COLORS[planet.id],
+    levels: [{ ...TEXTS[planet.id], anchor: planet.holder, radius: pose.radius * planet.orbit.size, view: pose.view, up: V(0, 1, 0), look, enter, labels: [...w.labels, ...extra], ...more }],
+  };
+}

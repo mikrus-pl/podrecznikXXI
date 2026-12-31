@@ -1,48 +1,63 @@
 import * as THREE from 'three';
 import { rng, V } from '../../playground/objects/shapes';
 import { veil } from '../matter';
-import { weld } from '../mesh';
+import { arcade, flash } from './petle';
 import { skin } from './skora';
 
-/** Słońce o promieniu 1: fotosfera z granulami i plamami, korona i protuberancje. Wygładzone rozmiary granul są umowne. */
+/** Miejsce głównego wybuchu: prawy brzeg tarczy, po stronie, po której w pokazie stoi Ziemia. */
+export const SITE = V(0.93, 0.17, 0.325).normalize();
+/** Grupy plam: kierunek i rozmiar. Pierwsza leży pod pętlami, które wybuchają, druga pośrodku tarczy. */
+const SPOTS: [number, number, number, number][] = [
+  [0.93, 0.17, 0.325, 0.085], [0.87, 0.1, 0.48, 0.05], [0.2, 0.27, 0.94, 0.1], [0.345, 0.225, 0.91, 0.062], [0.29, 0.325, 0.9, 0.036],
+  [-0.56, -0.3, 0.77, 0.072], [-0.43, -0.265, 0.86, 0.042], [0.3, 0.24, -0.92, 0.07], [-0.8, 0.22, -0.55, 0.05],
+];
+
+/** Słońce o promieniu 1: wrząca powierzchnia z plamami, korona i pętle gazu. Bąble są większe niż naprawdę, bo prawdziwych by nie było widać. */
 export function sun(time: { value: number }) {
   const group = new THREE.Group();
-  const ball = skin(new THREE.SphereGeometry(1, 96, 64), /* glsl */ `
-    /** Grupy plam w dwóch pasach po obu stronach równika. */
-    float spots(vec3 n, float px) {
-      float s = 0.0;
-      vec3 at[7] = vec3[7](vec3(0.62, 0.3, 0.72), vec3(0.72, 0.26, 0.64), vec3(-0.35, 0.21, 0.91), vec3(-0.75, -0.3, 0.58), vec3(0.12, -0.27, 0.95), vec3(0.3, 0.24, -0.92), vec3(-0.8, 0.22, -0.55));
-      float size[7] = float[7](0.075, 0.035, 0.05, 0.06, 0.04, 0.07, 0.05);
-      vec3 q = n + 0.012 * vec3(noise3(n * 24.0), noise3(n * 24.0 + 9.0), noise3(n * 24.0 + 31.0));
-      for (int i = 0; i < 7; i++) {
-        float d = distance(q, normalize(at[i])) / size[i];
-        s = max(s, 0.5 * smoothstep(1.0, 0.8, d) + 0.5 * smoothstep(0.55, 0.42, d));
+  const ball = skin(new THREE.SphereGeometry(1, 160, 100), /* glsl */ `
+    /** x: ciemność plamy, y: jasny gaz dookoła niej. */
+    vec2 spots(vec3 n, float px) {
+      float dark = 0.0, warm = 0.0;
+      vec4 at[${SPOTS.length}] = vec4[${SPOTS.length}](${SPOTS.map((s) => `vec4(${s.map((x) => x.toFixed(3)).join(', ')})`).join(', ')});
+      vec3 q = n + 0.014 * vec3(noise3(n * 24.0), noise3(n * 24.0 + 9.0), noise3(n * 24.0 + 31.0));
+      for (int i = 0; i < ${SPOTS.length}; i++) {
+        vec3 c = normalize(at[i].xyz);
+        float r = distance(q, c), d = r / at[i].w;
+        if (d > 5.0) continue;
+        // Półcień z promienistych włókien i czarny środek.
+        float hair = noise3(normalize(q - c + 1e-5) * 11.0 + d * 0.7 + at[i].w * 50.0) * (1.0 - smoothstep(0.2, 0.6, px / at[i].w * 6.0));
+        float half_ = smoothstep(1.05, 0.88, d) * (0.42 + 0.17 * hair), core = smoothstep(0.62, 0.46, d + 0.07 * hair);
+        dark = max(dark, max(half_, 0.96 * core));
+        warm = max(warm, exp(-pow(d / 2.6, 2.0)));
       }
-      return s;
+      return vec2(dark, warm);
     }`, { uTime: time }, { raw: /* glsl */ `
       void main() {
         vec3 n = normalize(vAt), v = normalize(uEye - vAt);
         float px = max(length(dFdx(vAt)), length(dFdy(vAt))), mu = max(0.0, dot(n, v));
         vec3 flow = vec3(0.0, uTime * 0.05, uTime * 0.03);
-        float big = fbm(n * 5.0 + flow, 3, px * 5.0);
-        vec3 c = cells(n * 34.0 + 0.6 * big + flow * 2.2);
-        float seen = 1.0 - smoothstep(0.25, 0.7, px * 34.0);
-        // Granula: jasny środek i ciemniejsze brzegi, w których gaz opada.
-        float grains = mix(0.62, 0.3 + 0.7 * smoothstep(0.0, 0.3, c.y - c.x) * (0.75 + 0.5 * c.z), seen);
-        float spot = spots(n, px);
-        float faculae = smoothstep(0.12, 0.5, big) * (1.0 - mu) * 1.1;
-        float heat = (0.62 + 0.5 * grains + 0.55 * big + faculae) * (1.0 - 0.9 * spot);
+        float big = fbm(n * 4.6 + flow, 3, px * 4.6), mid = fbm(n * 13.0 + 1.4 * big + flow * 2.0, 3, px * 13.0);
+        // Bąbel: jasny środek i ciemniejsze brzegi, w których gaz opada.
+        vec3 c = cells(n * 58.0 + 1.6 * mid + flow * 3.4);
+        float seen = 1.0 - smoothstep(0.25, 0.75, px * 58.0), grain = mix(0.62, 0.5 + 0.34 * smoothstep(0.0, 0.5, c.y - c.x) * (0.5 + 0.9 * c.z) + 0.16 * fbm(n * 120.0 + flow * 5.0, 2, px * 120.0), seen);
+        vec2 s = spots(n, px);
+        // Ciemne nitki chłodniejszego gazu zawieszone nad tarczą.
+        float thread = smoothstep(0.93, 0.99, 1.0 - abs(noise3(n * vec3(2.6, 5.2, 2.6) + 3.0 + 0.35 * mid))) * smoothstep(0.1, 0.45, noise3(n * 1.7 + 11.0));
+        float heat = 0.34 + 0.46 * grain + 0.42 * big + 0.24 * mid + s.y * (0.22 + 0.5 * max(0.0, mid + 0.25)) + smoothstep(0.1, 0.5, big) * (1.0 - mu) * 0.8;
+        heat *= (1.0 - 0.93 * s.x) * (1.0 - 0.5 * thread * (1.0 - s.x));
         // Ku brzegowi tarczy patrzymy w wyższe, chłodniejsze warstwy.
-        float limb = 0.3 + 0.93 * mu - 0.23 * mu * mu;
-        vec3 col = mix(vec3(1.0, 0.16, 0.015), vec3(1.0, 0.5, 0.13), sat(heat * limb * 1.1));
-        col = mix(col, vec3(1.0, 0.78, 0.42), smoothstep(0.85, 1.6, heat * limb));
-        gl_FragColor = vec4(col * heat * limb * 1.5, cover(uFade));
+        float limb = 0.3 + 0.93 * mu - 0.23 * mu * mu, h = heat * limb;
+        vec3 col = mix(vec3(0.42, 0.045, 0.004), vec3(1.0, 0.33, 0.045), smoothstep(0.05, 0.62, h));
+        col = mix(col, vec3(1.0, 0.72, 0.34), smoothstep(0.6, 1.35, h));
+        gl_FragColor = vec4(col * (0.22 + h) * mix(1.45, 1.22, uNear), cover(uFade));
       }` });
   group.add(ball);
 
   // Korona: światło słabnące szybko z odległością, z promienistymi smugami. Płat zawsze zwrócony do oka.
+  const near = { value: 0 };
   const corona = veil(new THREE.PlaneGeometry(2, 2), {
-    add: true, uniforms: { uTime: time },
+    add: true, uniforms: { uTime: time, uNear: near },
     vertex: /* glsl */ `
       varying vec2 vP;
       void main() {
@@ -53,49 +68,27 @@ export function sun(time: { value: number }) {
       }`,
     fragment: /* glsl */ `
       varying vec2 vP;
-      uniform float uTime, uFade;
+      uniform float uTime, uFade, uNear;
       void main() {
         float r = length(vP);
         vec2 d = vP / max(r, 1e-4);
         float ray = noise3(vec3(d * 2.6, uTime * 0.02 + r * 0.12)) + 0.6 * noise3(vec3(d * 7.0, 4.0 + uTime * 0.03 + r * 0.1)) + 0.35 * noise3(vec3(d * 18.0, 9.0 + r * 0.15));
         float a = smoothstep(0.9, 1.02, r);
         float fall = 0.55 * exp(-(r - 1.0) * 5.0) + 0.17 * exp(-(r - 1.0) * 1.5) * max(0.0, 1.0 + 0.75 * ray);
-        fall *= smoothstep(5.0, 2.2, r) * a;
-        gl_FragColor = vec4(mix(vec3(1.0, 0.46, 0.17), vec3(1.0, 0.74, 0.5), sat01(r * 0.4 - 0.35)) * fall, uFade);
-      }`.replace('sat01(', 'smoothstep(0.0, 1.0, '),
+        // Z bliska przygaszona, żeby nie zalewała pętli przy brzegu tarczy.
+        fall *= smoothstep(5.0, 2.2, r) * a * mix(1.0, 0.62, uNear);
+        gl_FragColor = vec4(mix(vec3(1.0, 0.46, 0.17), vec3(1.0, 0.74, 0.5), smoothstep(0.0, 1.0, r * 0.4 - 0.35)) * fall, uFade);
+      }`,
   });
   corona.frustumCulled = false;
   corona.renderOrder = 1;
   group.add(corona);
 
-  // Protuberancje: pętle gazu na niewidocznych liniach pola magnetycznego.
-  const r = rng(77), loops: THREE.BufferGeometry[] = [];
-  const feet: [number, number, number, number][] = [[0.95, 0.3, 0.1, 0.17], [-0.9, 0.42, 0.12, 0.13], [-0.6, -0.8, 0.1, 0.1], [0.45, 0.9, -0.05, 0.12], [0.75, -0.62, 0.2, 0.09]];
-  for (const [x, y, z, high] of feet) {
-    const up = V(x, y, z).normalize(), side = V(-y, x, 0.5 * (r() - 0.5)).cross(up).cross(up).normalize();
-    for (let k = 0; k < 11; k++) {
-      const wide = high * (0.45 + 0.75 * r()), h = high * (0.5 + 0.75 * r()), lean = up.clone().cross(side).multiplyScalar((r() - 0.5) * high * 0.7).addScaledVector(side, (r() - 0.5) * high * 0.5);
-      const pts = Array.from({ length: 15 }, (_, i) => {
-        const a = (i / 14) * Math.PI;
-        return up.clone().addScaledVector(side, -Math.cos(a) * wide).normalize().multiplyScalar(0.985 + Math.sin(a) ** 0.8 * h).add(lean.clone().multiplyScalar(1 + 3 * Math.sin(a) * r()));
-      });
-      loops.push(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 40, 0.0025 + 0.011 * r() ** 2, 6));
-    }
-  }
-  const arcs = veil(weld(loops), {
-    add: true, uniforms: { uTime: time },
-    fragment: /* glsl */ `
-      varying vec3 vAt, vN, vV;
-      uniform float uTime, uFade;
-      void main() {
-        float k = 0.12 + 0.8 * max(0.0, 0.3 + fbm(vAt * 13.0 + vec3(0.0, uTime * 0.35, uTime * 0.2), 3, 0.0) * 2.2);
-        k *= pow(abs(dot(normalize(vN), normalize(vV))), 1.3);
-        gl_FragColor = vec4(vec3(1.0, 0.24, 0.07) * k * 1.25, uFade);
-      }`,
-  });
-  arcs.renderOrder = 2;
-  group.add(arcs);
-  return { group, ball };
+  const main = arcade(SITE, 0.19, 30, 77, time, 0.5), blast = flash(SITE.clone().multiplyScalar(1.07), 0.62);
+  const others = [arcade(V(-0.86, 0.46, 0.2), 0.15, 20, 12, time, 1.1), arcade(V(-0.62, -0.74, 0.25), 0.12, 16, 31, time, 0.2), arcade(V(0.32, 0.93, 0.16), 0.13, 16, 45, time, 0.8), arcade(V(0.55, -0.8, 0.22), 0.1, 14, 58, time, 1.4)];
+  group.add(main.mesh, blast.mesh, ...others.map((o) => o.mesh));
+  others.forEach((o, i) => { o.twist.value = 0.15 + 0.12 * i; });
+  return { group, ball, main, blast, near, others };
 }
 
 /** Gwiazdy: małe i nieruchome, gęstsze wzdłuż smugi Drogi Mlecznej, w barwach zależnych od temperatury. */

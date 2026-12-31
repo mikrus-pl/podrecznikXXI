@@ -1,6 +1,6 @@
 import './view.css';
 import type { Aim } from '../adapters/space';
-import type { Label, Level, Step } from '../playground/objects/shapes';
+import type { Label, Level, Place, Show, Step } from '../playground/objects/shapes';
 import { Card, el, over, press } from './card';
 import type { Hands } from './hands';
 import type { Topic } from './index';
@@ -32,6 +32,10 @@ export interface TopicViewOptions {
   corner?: HTMLElement | null;
   /** Od jakiej jakości zacząć dobieranie; na telefonie niżej, żeby nie grzać go bez potrzeby. */
   quality?: Quality;
+  /** Otwórz od razu w tym miejscu (`Body.places`). */
+  place?: string;
+  /** Ramka w lekcji: bez paska miejsc, przycisków i opisu poziomu, a kółko i palec dalej przewijają stronę. */
+  embed?: boolean;
 }
 
 const QUALITY_NAMES: Record<Quality, string> = { low: 'niska', medium: 'średnia', high: 'wysoka' };
@@ -50,6 +54,8 @@ const HELP = [
 
 /** Szerokość planszy pokazu; reszta ekranu zostaje dla modelu. */
 const PANEL = 0.46;
+/** Wysokość planszy, która stoi pod modelem; na niskim ekranie (telefon w poziomie) musi zająć więcej. Te same liczby ma `view.css`. */
+const low = (height: number) => (height <= 560 ? 0.47 : 0.36);
 
 /**
  * Widok jednego tematu: scena, podpisy, opis poziomu i sterowanie myszką, dotykiem i klawiaturą.
@@ -73,6 +79,9 @@ export class TopicView {
   private full = el('button', '', 'Cały ekran');
   private quality = el('select');
   private play = el('button', 'topic-play');
+  /** Pasek miejsc: całość i wszystko, co można obejrzeć z bliska, zawsze o jedno kliknięcie. */
+  private strip = el('nav', 'topic-places');
+  private stops: { id: string | null; button: HTMLButtonElement }[] = [];
   private card = new Card(() => this.closeCard());
   private player = new Player((step) => this.perform(step), () => this.endShow());
   private pull: Pull;
@@ -92,8 +101,9 @@ export class TopicView {
   private hover: Tag | null = null;
   /** Ile sekund temu był palec wskazujący cokolwiek i osobno: planszę albo tabliczkę. */
   private since = { point: 9, sheet: 9 };
-  /** Poziom sprzed pokazu. */
-  private origin = 1;
+  /** Skąd zaczął się pokaz i który to pokaz. */
+  private origin: { level: number; place?: string } = { level: 1 };
+  private film: Show | null = null;
   private paused = false;
   /** Krok pokazu, przed którym stoi kamera. */
   private staged: Step | null = null;
@@ -111,6 +121,7 @@ export class TopicView {
     this.root.tabIndex = 0;
     this.root.setAttribute('role', 'group');
     this.root.setAttribute('aria-label', `Model 3D: ${topic.title}`);
+    if (options.embed) this.root.dataset.embed = '';
     this.canvas.setAttribute('role', 'img');
     this.canvas.setAttribute('aria-label', topic.title);
     this.svg.setAttribute('aria-hidden', 'true');
@@ -141,7 +152,9 @@ export class TopicView {
     this.play.hidden = true;
     this.card.el.id = 'topic-card';
     view.append(this.canvas, this.svg, this.labels, this.pins, this.card.el, this.help, this.status);
-    this.root.append(view, this.play, place, tools, this.player.el, this.ask, this.choice, this.video);
+    this.strip.setAttribute('aria-label', 'Miejsca');
+    this.strip.hidden = true;
+    this.root.append(view, this.strip, this.play, place, tools, this.player.el, this.ask, this.choice, this.video);
     const far = () => Math.max(70, this.stage.width * 0.08);
     this.pull = new Pull(this.card.el, far, () => this.closeCard(), this.stop.signal);
     host.append(this.root);
@@ -170,6 +183,8 @@ export class TopicView {
     if (this.dead) return;
     this.resize();
     this.stage.open(this.topic.title, build());
+    this.places();
+    if (this.options.place) { this.stage.travel(this.options.place); this.stage.arrive(); }
     this.stage.step(0, 0);
     const saved = savedQuality();
     this.stage.chosen = !!saved;
@@ -198,8 +213,41 @@ export class TopicView {
   get level() { return this.stage.at?.level ?? 1; }
   get levels(): Level[] { return this.stage.item?.levels ?? []; }
 
-  deeper() { if (this.ready && !this.player.open) this.stage.dive(this.stage.item); }
+  /** Poziom głębiej, a z najgłębszego do następnego miejsca na pasku. */
+  deeper() {
+    if (!this.ready || this.player.open) return;
+    const next = this.onward;
+    if (next) this.goTo(next.id); else this.stage.dive(this.stage.item);
+  }
+  /** Następne miejsce na pasku, gdy w tym nie ma już głębszego poziomu. */
+  private get onward(): Place | null {
+    if (!this.stops.length || this.level < this.levels.length || this.level === 1) return null;
+    const i = this.stops.findIndex((s) => s.id === this.stage.item.place);
+    return (i > 0 && this.stage.item.body.places!.find((p) => p.id === this.stops[i + 1]?.id)) || null;
+  }
   higher() { if (this.ready && !this.player.open && this.level > 1) this.stage.rise(); }
+  /** Do wybranego miejsca z dowolnego innego; `null` to widok całości. */
+  goTo(id: string | null) {
+    if (!this.ready || this.player.open) return;
+    if (id) { if (this.level !== 2 || this.stage.item.place !== id) this.stage.travel(id); }
+    else if (this.level > 1) this.stage.home();
+  }
+
+  private places() {
+    const places = this.stage.item.body.places?.filter((p) => !p.hidden) ?? [];
+    if (!places.length) return;
+    this.strip.hidden = false;
+    this.root.dataset.places = '';
+    for (const p of [{ id: null, name: 'cały układ', color: undefined }, ...places]) {
+      const button = el('button');
+      button.type = 'button';
+      if (p.color) { const dot = el('i'); dot.style.background = p.color; button.append(dot); }
+      button.append(el('span', '', p.name));
+      button.addEventListener('click', () => this.goTo(p.id));
+      this.strip.append(button);
+      this.stops.push({ id: p.id, button });
+    }
+  }
 
   pause(on = !this.paused) {
     this.paused = on;
@@ -211,15 +259,26 @@ export class TopicView {
 
   private describe() {
     if (!this.ready) return;
+    // Przy ograniczonym ruchu kamera jest od razu na miejscu, więc nic innego nie poprosiłoby o nowy obraz.
+    this.stale = true;
     const l = this.levels[this.level - 1], next = this.levels[this.level];
-    this.count.textContent = `Poziom ${this.level} z ${this.levels.length}`;
+    // Z całości widać, ile jest miejsc, a nie ile poziomów ma ostatnio oglądane.
+    const whole = this.stops.length > 0 && this.level === 1, onward = this.onward, chosen = this.stage.item.body.places?.find((p) => p.id === this.stage.item.place);
+    this.count.textContent = whole ? 'Poziom 1' : `Poziom ${this.level} z ${this.levels.length}`;
     this.name.textContent = l.name;
     this.note.textContent = l.note;
     this.model.textContent = l.model ?? '';
     this.up.disabled = this.level === 1;
-    this.down.disabled = !next;
-    this.down.textContent = next ? 'Głębiej' : 'To już najgłębiej';
-    this.down.title = next?.name ?? '';
+    this.down.disabled = !next && !onward;
+    this.down.textContent = onward ? `Dalej: ${onward.name}` : whole ? `Zbliż: ${chosen!.name}` : next ? 'Głębiej' : 'To już najgłębiej';
+    this.down.title = onward?.levels[0].name ?? next?.name ?? '';
+    const here = this.level > 1 ? this.stage.item.place : null;
+    for (const s of this.stops) {
+      if (s.id !== here) { s.button.removeAttribute('aria-current'); continue; }
+      s.button.setAttribute('aria-current', 'true');
+      // Na telefonie pasek się przewija: wybrane miejsce ma być na nim widać.
+      this.strip.scrollTo?.({ left: s.button.offsetLeft - (this.strip.clientWidth - s.button.offsetWidth) / 2, behavior: this.stage.calm ? 'auto' : 'smooth' });
+    }
     this.closeCard();
     this.hover = this.aimed = null;
     this.play.hidden = !l.show || this.player.open;
@@ -229,7 +288,7 @@ export class TopicView {
     this.labels.replaceChildren();
     this.legend.replaceChildren();
     this.tags = l.labels.map((label, i) => {
-      const e = label.enter ? el('button', 'topic-label topic-enter') : label.more ? el('button', 'topic-label topic-tell') : el('span', 'topic-label');
+      const e = label.enter ? el('button', `topic-label topic-enter${whole ? ' topic-go' : ''}`) : label.more ? el('button', 'topic-label topic-tell') : el('span', 'topic-label');
       e.append(el('b', '', String(i + 1)), el('span', '', label.text));
       const line = document.createElementNS('http://www.w3.org/2000/svg', 'polyline');
       const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
@@ -264,8 +323,21 @@ export class TopicView {
     const { top, left } = this.root.getBoundingClientRect(), taken = this.options.corner?.getBoundingClientRect();
     this.corner = taken ? { bottom: taken.bottom - top + 12, right: taken.right - left + 12 } : { bottom: 0, right: 0 };
     this.root.style.setProperty('--topic-corner', `${this.corner.bottom}px`);
+    this.root.style.setProperty('--topic-corner-right', `${this.corner.right}px`);
+    this.root.style.setProperty('--topic-play-left', `${this.play.hidden ? 14 : this.play.offsetWidth + 28}px`);
     this.floors = { left: this.count.getBoundingClientRect().top - top - 12, right: this.up.getBoundingClientRect().top - top - 12 };
     this.ceiling = this.play.hidden ? 14 : this.play.getBoundingClientRect().bottom - top + 12;
+    if (this.options.embed) {
+      // W ramce lekcji przycisk pokazu stoi na dole, a nie w rogu.
+      this.floors.left = this.floors.right = this.play.getBoundingClientRect().top - top - 12;
+      this.ceiling = 14;
+      return;
+    }
+    if (this.strip.hidden || this.stage.width < 720) return;
+    // Podpisy zaczynają się pod paskiem miejsc.
+    const strip = this.strip.getBoundingClientRect().bottom - top + 12;
+    this.ceiling = Math.max(this.ceiling, strip);
+    this.corner.bottom = Math.max(this.corner.bottom, strip);
   }
 
   /** Podpisy stoją w kolumnach po bokach, jak w atlasie; na wąskim ekranie na modelu są same numery, a opisy pod nim. */
@@ -356,7 +428,7 @@ export class TopicView {
    * a zmieniają się tylko razem z krokiem, więc nic nie jeździ po ekranie.
    */
   private pinUp() {
-    const s = this.stage, wide = s.width < 720 ? s.width : s.width * (1 - PANEL), tags = this.staged?.tags ?? [];
+    const s = this.stage, wide = s.width < 720 || this.film?.wide ? s.width : s.width * (1 - PANEL), tags = this.staged?.tags ?? [];
     this.pins.toggleAttribute('data-on', !s.flying);
     const placed: { x: number; w: number; y: number; below: boolean }[] = [];
     tags.forEach((t, i) => {
@@ -376,7 +448,7 @@ export class TopicView {
   /** Wybrany podpis: wejście głębiej albo tabliczka z wyjaśnieniem. */
   private choose(t: Tag) {
     if (this.player.open || this.stage.flying) return;
-    if (t.level.enter) { this.deeper(); return; }
+    if (t.level.enter) { this.follow(t.level.enter); return; }
     if (!t.level.more) return;
     if (this.opened === t) { this.closeCard(); return; }
     this.closeCard();
@@ -386,6 +458,8 @@ export class TopicView {
     this.card.show(t.text, t.level.more, !!this.hands);
     this.stale = true;
   }
+
+  private follow(enter: true | string) { if (enter === true) this.deeper(); else this.goTo(enter); }
 
   private closeCard() {
     if (!this.opened) return;
@@ -419,12 +493,13 @@ export class TopicView {
       if (over(this.card.close, root, x, y, 14)) { this.since.sheet = 0; return press(this.card.close, 'Zamknij'); }
       if (over(this.card.el, root, x, y)) { this.since.sheet = 0; return { key: 'tabliczka', text: 'CZEKAM' }; }
     }
-    for (const b of [this.play, this.up, this.down]) if (!b.hidden && !b.disabled && over(b, root, x, y, 12)) return { ...press(b), leap: true };
-    // Na najgłębszym poziomie palec nie ma dokąd wejść, więc łapie najbliższe wyjaśnienie z większej odległości.
-    const t = this.nearest(x, y, this.stage.height * (this.level === this.levels.length ? 0.14 : 0.06));
+    for (const b of [this.play, this.up, this.down, ...this.stops.map((s) => s.button)]) if (!b.hidden && !b.disabled && over(b, root, x, y, 12)) return { ...press(b), leap: true };
+    // Na najgłębszym poziomie palec nie ma dokąd wejść, a przy kilku miejscach musi wybrać któreś, więc sięga dalej.
+    const t = this.nearest(x, y, this.stage.height * (this.level === this.levels.length || (this.level === 1 && this.stops.length) ? 0.14 : 0.06));
     if (!t) return null;
     this.aimed = t;
-    if (t.level.enter) return { key: 'wejście', text: 'ZBLIŻ', run: () => this.deeper(), leap: true };
+    const enter = t.level.enter;
+    if (enter) return { key: `wejście ${t.text}`, text: 'ZBLIŻ', run: () => this.follow(enter), leap: true };
     return { key: `podpis ${this.tags.indexOf(t)}`, text: 'WYJAŚNIJ', run: () => { if (this.opened !== t) this.choose(t); } };
   }
 
@@ -435,20 +510,25 @@ export class TopicView {
 
   // --- pokaz ---
 
+  /** Pokaz tego poziomu: własny albo wspólny. */
+  private get show(): Show | undefined { return this.levels[this.level - 1]?.play ?? this.stage.item?.body.show; }
   /** Kroki pokazu dla tego poziomu: na pierwszym wszystkie, głębiej tylko o nim. */
   private steps(): Step[] {
-    return this.stage.item?.body.show?.steps.filter((s) => (this.level === 1 ? !s.only : s.level === this.level)) ?? [];
+    const l = this.levels[this.level - 1], place = this.stage.item?.place;
+    if (l?.play) return l.play.steps;
+    return this.show?.steps.filter((s) => (this.level === 1 ? !s.only : s.level === this.level && (!s.place || s.place === place))) ?? [];
   }
 
   startShow() {
     const steps = this.steps();
     if (!this.ready || !steps.length || this.player.open) return;
     this.closeCard();
-    this.origin = this.level;
+    this.origin = { level: this.level, place: this.stage.item.place };
+    this.film = this.show!;
     this.pointers.clear();
     this.stage.busy = true;
     this.stage.mirror = 0;
-    this.root.dataset.show = '';
+    this.root.dataset.show = this.film.wide ? 'wide' : '';
     // Dłonie na chwilę się wyłączają: w ruchu łatwo coś trącić i przerwać pokaz.
     this.hands?.rest(true);
     this.player.start(steps, !!this.hands);
@@ -456,10 +536,11 @@ export class TopicView {
 
   /** Krok pokazu: model ustawia się w opisanym stanie, a kamera staje przed właściwym poziomem. */
   private perform(step: Step) {
-    if (this.stage.width >= 720) this.stage.aside = PANEL / 2;
+    if (this.stage.width >= 720) { if (this.film?.wide) this.stage.lift = low(this.stage.height) / 2; else this.stage.aside = PANEL / 2; }
     step.set?.();
     // Kamera rusza tylko wtedy, gdy krok mówi o czymś innym niż poprzedni.
-    if (this.level !== step.level || !this.staged || this.staged.focus !== step.focus) this.stage.visit(step.level, step.focus);
+    const place = step.place ?? this.stage.item.place;
+    if (this.level !== step.level || !this.staged || this.staged.focus !== step.focus || (step.level > 1 && place !== this.stage.item.place)) this.stage.visit(step.level, step.focus, place);
     this.staged = step;
     this.pins.replaceChildren(...(step.tags ?? []).map((t) => el('span', '', t.text)));
     this.stale = true;
@@ -469,15 +550,16 @@ export class TopicView {
     if (!this.player.open) return;
     const back = this.player.el.contains(document.activeElement);
     this.player.stop();
-    this.stage.item.body.show!.end();
+    this.film?.end();
+    this.film = null;
     this.stage.busy = false;
     this.stage.mirror = 1;
     this.staged = null;
     this.pins.replaceChildren();
     this.hands?.rest(false);
-    this.stage.aside = 0;
+    this.stage.aside = this.stage.lift = 0;
     delete this.root.dataset.show;
-    this.stage.visit(this.origin);
+    this.stage.visit(this.origin.level, undefined, this.origin.place);
     if (back) this.play.focus({ preventScroll: true });
   }
 
@@ -598,6 +680,8 @@ export class TopicView {
       if (e.key === ' ' && at?.closest?.('button, a')) return;
       if (e.key === 'Escape' && this.opened) { this.closeCard(); return; }
       const p = this.player;
+      // W lekcji strzałki w górę i w dół przewijają stronę, a model ma jeden poziom.
+      if (this.options.embed && !p.open && /Down|Up/.test(e.key)) return;
       const run: Record<string, () => void> = p.open ? {
         ArrowRight: () => p.move(1), ArrowLeft: () => p.move(-1), ' ': () => p.hold(), Escape: () => this.endShow(),
       } : {
@@ -657,7 +741,18 @@ export class TopicView {
     c.addEventListener('pointerleave', () => { this.hover = null; }, { signal });
     for (const type of ['pointerup', 'pointercancel', 'lostpointercapture'] as const) c.addEventListener(type, release, { signal });
     c.addEventListener('webglcontextlost', () => { this.status.textContent = 'Karta graficzna przerwała rysowanie. Odśwież stronę.'; }, { signal });
+    // Przewijana strona nie może utknąć na modelu: w lekcji kółko przybliża dopiero, gdy ktoś poruszył nad nim kursorem i zaczyna nowy ruch.
+    let meant = !this.options.embed, turned = -1e9, zooming = false, seen = { x: NaN, y: NaN };
+    if (this.options.embed) {
+      c.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse' && !Number.isNaN(seen.x) && (e.clientX !== seen.x || e.clientY !== seen.y)) meant = true; seen = { x: e.clientX, y: e.clientY }; }, { signal });
+      c.addEventListener('pointerleave', () => { meant = false; seen = { x: NaN, y: NaN }; }, { signal });
+    }
     c.addEventListener('wheel', (e) => {
+      if (this.options.embed) {
+        if (e.timeStamp - turned > 260) zooming = meant && !this.player.open;
+        turned = e.timeStamp;
+        if (!zooming) return;
+      }
       e.preventDefault();
       this.stage.zoom(Math.exp(Math.max(-60, Math.min(60, e.deltaY)) * (e.ctrlKey ? 0.012 : 0.0035)));
     }, { signal, passive: false });

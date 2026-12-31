@@ -32,6 +32,18 @@ bez Reacta, bez DOM i bez plików z sieci: ten sam model działa w podglądzie, 
 - `pace`: tempo poziomu. Gdzie dużo się rusza, ustaw wolniej (wnętrze protonu ma 0,22), żeby dało się patrzeć i czytać.
 - Podpis ma wskazywać miejsce, które nie skacze. Coś, co znika i rodzi się gdzie indziej, trzymaj w jednej okolicy.
 
+## Miejsca do wyboru (Układ Słoneczny)
+
+- Zwykły temat ma jedną drogę w głąb. Gdy temat to kilka równorzędnych rzeczy, daj `Body.places`: każde miejsce ma własne poziomy
+  od drugiego w dół, a `levels[0]` jest wspólny. Widok sam dodaje pasek miejsc, a główny przycisk prowadzi dalej, także z ostatniego
+  poziomu jednego miejsca do następnego.
+- `turn(id)` mówi modelowi, które miejsce pokazać głębiej. Na poziomie 1 widać wszystko, więc widoczność licz jako
+  `chosen === id ? 1 : between(0, 1.3)(level)`.
+- `enter: 'mars'` w podpisie prowadzi do miejsca; `enter: true` jak dotąd poziom głębiej.
+- Lot między miejscami (`glide.ts`, `TopicStage.travel`) najpierw się oddala, w połowie widać całość i wtedy model się przestawia.
+- `hidden: true`: miejsca nie ma na pasku, otwiera je tylko strona, która o nie poprosi (np. lekcja).
+- Testy przechodzą wszystkie miejsca same; `npm run zrzuty -- uklad-sloneczny --miejsce=mars --poziom=2` robi zrzut jednego.
+
 ## Tabliczki i pokaz
 
 - Palec, kursor na podpisie i otwarta tabliczka zatrzymują model (`TopicView.pass`). Po przytrzymaniu palca, kliknięciu albo dotknięciu
@@ -42,6 +54,10 @@ bez Reacta, bez DOM i bez plików z sieci: ten sam model działa w podglądzie, 
   Krok (`Step`) ma zdanie, krótkie wyjaśnienie, obrazek, stan modelu (`set`), zbliżenie (`focus`) i najwyżej dwa dopiski na modelu (`tags`).
   Kroki zmieniają się same (`player.ts`), można je zatrzymać i cofnąć, a ostatni czeka. Na poziomie 1 leci całość, głębiej tylko ten poziom,
   więc każdy krok musi być zrozumiały także bez poprzednich poziomów.
+- `Level.play`: własny pokaz poziomu zamiast kroków wspólnego. `Show.wide`: plansza stoi pod modelem, gdy rzecz dzieje się na całej
+  szerokości ekranu (burza słoneczna). `Step.place`: miejsce, w którym dzieje się krok; kamera sama tam przeleci.
+- Coś, co trwa chwilę (wybuch, zderzenie), powtarzaj w kółko tak długo, jak trwa krok, i zaczynaj zawsze od tej samej chwili
+  (`burza.ts`, `grawitacja.ts`). Widoczność części ustawiaj przez `fading`, bo własne `visible` widok nadpisuje w każdej klatce.
 - W pokazie dłonie są wyłączone (`Hands.rest`), bo łatwo coś trącić i go przerwać. Wracają po nim, a pokaz kończy się wtedy sam.
 
 ### Jak pisać pokaz (uwagi autora z 30 grudnia 2026)
@@ -78,7 +94,17 @@ bez Reacta, bez DOM i bez plików z sieci: ten sam model działa w podglądzie, 
 - Przy zatrzymanym ruchu i nieruchomym widoku nic się nie rysuje, a na ekranie 120 Hz rysuje się co druga klatka.
 - Pomiar progu: `npm run zrzuty -- komorka --pomiar --jakosc=low`; start na wolnym procesorze: `--wolno=4`.
 
+## Model w lekcji
+
+- `TopicView.open(…, { place: 'grawitacja', embed: true })`: sam model z podpisami i przyciskiem pokazu, bez paska miejsc i przycisków;
+  kółko i palec dalej przewijają stronę. `startShow()` puszcza pokaz od razu. Wzór: `apps/web/src/scenes/fizyka/slonce-znika.scene.tsx`
+  (plakat, a kod modelu dopiero po kliknięciu, bo budowanie blokuje przewijanie).
+- Rozmiary w `view.css` liczą się od szerokości widoku (`cqw`), a nie okna, więc ten sam pokaz mieści się w ramce i na całym ekranie.
+
 ## Dobór tematu (autor, 31 grudnia 2026)
+
+- Duży temat pokazuj szeroko. Pokaz całego Układu Słonecznego nie może sprowadzać się do jednego pytania („dlaczego nie spadamy na
+  Słońce?”): każda planeta ma własne zbliżenie i 3–7 rzeczy do odkrycia, a pytanie z jednej lekcji idzie do tej lekcji.
 
 - Jeden konkretny przedmiot, w który się wchodzi (atom, procesor, serce, oko), a nie wędrówka przez kilka bytów. Głębsze poziomy to jego
   własne części, a na końcu jest coś, co się rusza i wyjaśnia działanie.
@@ -92,6 +118,9 @@ bez Reacta, bez DOM i bez plików z sieci: ten sam model działa w podglądzie, 
 - Ruchome miejsce nie może być `anchor` poziomu ani `focus`: kadr kołysze się razem z nim. W pokazie stan modelu musi się zgadzać
   z dopiskiem przez cały krok (serce: `open` i `closed` zatrzymują zastawkę, a krew płynie dalej).
 
+- Kratery i inna drobnica na dużej planecie: licz nachylenie wprost (`slope`, `craterSlope` w `skora.ts`), a nie z trzech pomiarów
+  wysokości. Merkury kosztował 26 ms, teraz 8.
+- `pow(1.0 - abs(szum), n)` też potrafi wyjść poza dziedzinę o ułamek: zawsze `max(0.0, …)`.
 - Najgłębszy poziom kładź możliwie blisko początku układu `root` i nie rób go mniejszego niż promień ok. 2e-5: bliska płaszczyzna
   kamery kończy się na 1e-6, a cienie liczą się w pojedynczej precyzji. Jeśli skala musi być przez to umowna, napisz to w `model`.
 - `veil()` nie zapisuje głębi: przy `blur` większym od zera daleka mgła przed bryłą rozmyje się razem z tłem.

@@ -90,7 +90,7 @@ function TopicMenu() {
             <span className="world-illustration" data-topic={topic.id} aria-hidden="true" />
             <span>
               <strong>{topic.title}</strong>
-              <span>{topic.levels.length} poziomy zbliżenia</span>
+              <span>{topic.summary ?? `${topic.levels.length} poziomy zbliżenia`}</span>
             </span>
             <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
               strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

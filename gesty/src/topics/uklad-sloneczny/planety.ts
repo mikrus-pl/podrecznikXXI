@@ -1,7 +1,9 @@
 import * as THREE from 'three';
 import { rng, V } from '../../playground/objects/shapes';
 import { noise } from '../mesh';
-import { bands, earthMap } from './obrazy';
+import { earthMap } from './mapa';
+import { bands } from './obrazy';
+import { LIGHT, PLANETS, type Surface } from './powierzchnie';
 import { type Skin, skin } from './skora';
 
 /** Siedem planet (Saturn ma osobny plik), ich orbity i pas planetoid. Barwy zbliżone do naturalnych. */
@@ -41,155 +43,44 @@ export function place(o: Orbit, years: number, out: THREE.Vector3): THREE.Vector
   return out.set(r * (Math.cos(n) * Math.cos(u) - Math.sin(n) * Math.sin(u) * Math.cos(i)), r * Math.sin(u) * Math.sin(i), -r * (Math.sin(n) * Math.cos(u) + Math.cos(n) * Math.sin(u) * Math.cos(i)));
 }
 
-const LIGHT = 'const float SUN = 1.35;\n';
-/** Tarcza gazowego olbrzyma ciemnieje ku brzegowi. */
-const GAS = /* glsl */ `
-  uniform sampler2D uBands;
-  vec3 band(float y) { return texture2D(uBands, vec2(y * 0.5 + 0.5, 0.5)).rgb; }
-  float gas(float mu0, float mu) { return pow(mu0, 0.95) * pow(max(mu, 0.05), 0.28); }`;
-
-const BODY: Record<string, string> = {
-  mercury: /* glsl */ `
-    float height(vec3 n, float px) { return 0.05 * pits(n * 5.0, px * 5.0) + 0.022 * pits(n * 13.0 + 3.0, px * 13.0) + 0.012 * fbm(n * 9.0, 3, px * 9.0); }
-    vec3 look(vec3 n, vec3 N, float mu0, float mu, float px) {
-      float f = fbm(n * 3.0, 4, px * 3.0);
-      // Jasne promienie świeżych kraterów.
-      vec3 c = normalize(vec3(0.5, -0.3, 0.8)), q = n - c;
-      float d = length(q), ray = exp(-d * 3.2) * smoothstep(0.1, 0.75, noise3(normalize(q + 1e-4) * 6.0) + 0.3);
-      return mix(vec3(0.2, 0.18, 0.165), vec3(0.36, 0.33, 0.3), sat(0.5 + 0.9 * f) ) * (1.0 + 1.3 * ray) * mu0 * SUN;
-    }`,
-  venus: /* glsl */ `
-    float height(vec3 n, float px) { return 0.0; }
-    vec3 look(vec3 n, vec3 N, float mu0, float mu, float px) {
-      // Smugi chmur układają się w poziomą literę Y.
-      float lon = atan(n.z, n.x), w = n.y + 0.22 * abs(n.y) * cos(lon * 1.0 + 0.5) * 1.6;
-      float s = fbm(vec3(n.x * 1.6, w * 7.0, n.z * 1.6), 4, px * 7.0) + 0.5 * fbm(vec3(n.x * 4.0, w * 18.0, n.z * 4.0), 3, px * 18.0);
-      vec3 c = mix(vec3(0.62, 0.43, 0.22), vec3(0.93, 0.82, 0.58), sat(0.62 + 1.0 * s));
-      return c * pow(mu0, 0.85) * pow(max(mu, 0.05), 0.2) * SUN;
-    }`,
-  earth: /* glsl */ `
-    uniform sampler2D uMap;
-    vec3 ground(vec3 n) { return textureLod(uMap, vec2(0.5 + atan(-n.z, n.x) / 6.2831853, 0.5 + asin(clamp(n.y, -1.0, 1.0)) / 3.14159265), 0.0).rgb; }
-    float height(vec3 n, float px) { vec3 g = ground(n); return smoothstep(0.4, 0.6, g.r) * (0.004 + 0.02 * g.b * (0.6 + fbm(n * 30.0, 2, px * 30.0)) + 0.006 * fbm(n * 18.0, 2, px * 18.0)); }
-    float clouds(vec3 n, float px) {
-      // Pasma niżów z zawirowaniami: szum przesuwa sam siebie, więc chmury mają pierzaste brzegi.
-      vec3 t = vec3(uTime * 0.008, 0.0, -uTime * 0.005), q = n * vec3(2.2, 3.4, 2.2) + t;
-      vec3 w = vec3(fbm(q + 3.0, 3, px * 3.4), fbm(q + 17.0, 3, px * 3.4), fbm(q + 31.0, 3, px * 3.4));
-      float f = fbm(q * 1.5 + 2.6 * w, 6, px * 5.0) + 0.3 * fbm(q * 7.0 + 5.0 * w, 3, px * 24.0);
-      float belt = 0.13 * cos(n.y * 9.5) - 0.1 * smoothstep(0.3, 0.45, abs(n.y)) * smoothstep(0.62, 0.45, abs(n.y));
-      return smoothstep(-0.02, 0.62, f + belt);
-    }
-    vec3 look(vec3 n, vec3 N, float mu0, float mu, float px) {
-      vec3 g = ground(n);
-      float land = smoothstep(0.4, 0.6, g.r), lat = abs(n.y), f = fbm(n * 7.0, 3, px * 7.0);
-      vec3 sea = mix(vec3(0.012, 0.045, 0.13), vec3(0.02, 0.11, 0.2), smoothstep(0.05, 0.4, g.r));
-      vec3 green = mix(vec3(0.035, 0.105, 0.025), vec3(0.13, 0.15, 0.05), smoothstep(0.35, 0.8, lat + 0.3 * f));
-      vec3 soil = mix(green, vec3(0.5, 0.33, 0.16), sat(g.g + 0.5 * f * g.g));
-      soil = mix(soil, vec3(0.28, 0.24, 0.2), g.b * 0.7);
-      float ice = smoothstep(0.9, 0.95, lat + 0.05 * f) * step(0.0, n.y) + smoothstep(0.905, 0.93, lat + 0.02 * f) * step(n.y, 0.0);
-      ice = max(ice, land * smoothstep(0.84, 0.93, lat + 0.08 * f + (n.x > 0.0 && n.z > 0.0 ? 0.05 : 0.0)));
-      vec3 c = mix(mix(sea, soil, land), vec3(0.8, 0.85, 0.9), sat(ice));
-      float cl = clouds(n, px), shade = clouds(normalize(n + uSun * 0.012), px);
-      vec3 v = normalize(uEye - vAt), h = normalize(v + uSun);
-      vec3 col = c * mu0 * (1.0 - 0.45 * shade) + (1.0 - land) * (1.0 - cl) * vec3(1.0, 0.86, 0.66) * 0.5 * pow(max(0.0, dot(n, h)), 260.0) * step(0.0, dot(n, uSun));
-      float day = max(0.0, dot(n, uSun) + 0.06);
-      col = mix(col, vec3(0.92, 0.94, 0.97) * day, cl * 0.92);
-      // Powietrze: niebieska poświata rosnąca ku brzegowi i czerwonawy zmierzch.
-      float air = pow(1.0 - mu, 2.6);
-      col = mix(col, vec3(0.22, 0.46, 1.0) * smoothstep(-0.12, 0.5, dot(n, uSun)), 0.1 + 0.68 * air);
-      return col * SUN;
-    }`,
-  mars: /* glsl */ `
-    float height(vec3 n, float px) { return 0.02 * pits(n * 6.0, px * 6.0) + 0.025 * fbm(n * 5.0, 4, px * 5.0); }
-    vec3 look(vec3 n, vec3 N, float mu0, float mu, float px) {
-      vec3 w = n + 0.35 * vec3(fbm(n * 3.0, 3, px * 3.0), fbm(n * 3.0 + 5.0, 3, px * 3.0), fbm(n * 3.0 + 11.0, 3, px * 3.0));
-      float f = fbm(w * 2.1 + 4.0, 4, px * 2.1), g = fbm(n * 9.0, 3, px * 9.0);
-      vec3 c = mix(vec3(0.62, 0.27, 0.11), vec3(0.78, 0.43, 0.21), sat(0.5 + g));
-      // Ciemne równiny bazaltowe, głównie na południe od równika.
-      c = mix(c, vec3(0.2, 0.105, 0.07), smoothstep(0.02, 0.2, f + 0.12 * g - 0.16 * n.y - 0.04) * 0.85);
-      // Doliny Marinera: długa ciemna szrama przy równiku.
-      float lon = atan(n.z, n.x);
-      c *= 1.0 - 0.55 * smoothstep(0.035, 0.0, abs(n.y + 0.13 + 0.03 * sin(lon * 5.0))) * smoothstep(0.62, 0.4, abs(lon - 1.2));
-      float cap = max(smoothstep(0.94, 0.965, n.y + 0.03 * g), smoothstep(0.965, 0.98, -n.y + 0.03 * g));
-      c = mix(c, vec3(0.92, 0.9, 0.87), cap);
-      return mix(c * mu0, vec3(0.75, 0.55, 0.42) * mu0, 0.25 * pow(1.0 - mu, 3.0)) * SUN;
-    }`,
-  jupiter: /* glsl */ `
-    ${GAS}
-    float height(vec3 n, float px) { return 0.0; }
-    vec3 look(vec3 n, vec3 N, float mu0, float mu, float px) {
-      float lat = asin(clamp(n.y, -1.0, 1.0)), lon = atan(-n.z, n.x);
-      // Wielka Czerwona Plama: 22° na południe od równika, z zawirowaniem po zachodniej stronie.
-      vec2 s = vec2(lon - 0.4, lat + 0.385);
-      s.x = mod(s.x + 3.14159, 6.28318) - 3.14159;
-      float d = length(s / vec2(0.165, 0.098));
-      float turn = atan(s.y * 1.7, s.x) + 2.2 * d - uTime * 0.25;
-      vec3 q = vec3(n.x * 2.2, lat * 9.0, n.z * 2.2);
-      float swirl = fbm(q + 0.5 * fbm(q * 2.0 + uTime * 0.01, 2, px * 18.0), 3, px * 9.0);
-      float wake = exp(-pow(s.y / 0.1, 2.0)) * smoothstep(0.1, 0.35, -s.x) * smoothstep(1.6, 0.5, -s.x);
-      float edge = 0.018 * swirl + 0.014 * noise3(vec3(n.x * 9.0, lat * 22.0, n.z * 9.0)) + 0.012 * sin(lon * 13.0 + 3.0 * swirl) * exp(-pow((lat - 0.12) / 0.07, 2.0));
-      edge += wake * 0.05 * noise3(vec3(n.x * 14.0, lat * 26.0, n.z * 14.0));
-      // Pasy opływają plamę.
-      edge += 0.07 * sign(s.y) * exp(-d * d * 0.55);
-      vec3 c = band(sin(lat + edge));
-      c *= 1.0 + 0.16 * fbm(vec3(n.x * 5.0, lat * 46.0, n.z * 5.0) + edge * 30.0, 3, px * 46.0) + 0.1 * swirl;
-      float spot = smoothstep(1.06, 0.82, d);
-      c = mix(c, vec3(0.9, 0.82, 0.72), 0.7 * smoothstep(1.55, 1.1, d) * (1.0 - spot));
-      c = mix(c, mix(vec3(0.66, 0.22, 0.11), vec3(0.78, 0.36, 0.2), 0.5 + 0.5 * sin(turn * 2.0 + d * 5.0)), spot);
-      // Łańcuszek jasnych owali na południu.
-      float o = length(vec2(mod(lon * 6.0, 6.28318) - 3.14159, (lat + 0.7) * 38.0)) ;
-      c = mix(c, vec3(0.92, 0.88, 0.82), 0.75 * smoothstep(1.35, 0.9, o));
-      return c * (gas(mu0, mu) * SUN + 0.012);
-    }`,
-  uranus: /* glsl */ `
-    ${GAS}
-    float height(vec3 n, float px) { return 0.0; }
-    vec3 look(vec3 n, vec3 N, float mu0, float mu, float px) {
-      vec3 c = mix(vec3(0.22, 0.5, 0.56), vec3(0.46, 0.68, 0.7), smoothstep(0.35, 0.85, n.y));
-      c *= 1.0 + 0.09 * fbm(vec3(n.x, n.y * 9.0, n.z), 3, px * 9.0) + 0.04 * sin(n.y * 21.0);
-      vec3 q = vec3(n.x * 6.0, n.y * 30.0, n.z * 6.0);
-      c += 0.3 * smoothstep(0.32, 0.6, fbm(q, 3, px * 30.0)) * smoothstep(0.25, 0.4, n.y) * smoothstep(0.6, 0.5, n.y);
-      return c * gas(mu0, mu) * SUN;
-    }`,
-  neptune: /* glsl */ `
-    ${GAS}
-    float height(vec3 n, float px) { return 0.0; }
-    vec3 look(vec3 n, vec3 N, float mu0, float mu, float px) {
-      float lat = asin(clamp(n.y, -1.0, 1.0)), lon = atan(-n.z, n.x);
-      vec3 c = mix(vec3(0.12, 0.28, 0.6), vec3(0.22, 0.44, 0.74), 0.5 + 0.5 * sin(lat * 7.0 + 0.6)) * (1.0 + 0.16 * fbm(vec3(n.x * 2.0, lat * 13.0, n.z * 2.0), 3, px * 13.0));
-      // Ciemny owal i białe smugi wysokich chmur; takie plamy pojawiają się i znikają co kilka lat.
-      float d = length(vec2(mod(lon - 0.4 + 3.14159, 6.28318) - 3.14159, (lat + 0.36) * 1.9) / 0.27);
-      c *= 1.0 - 0.42 * smoothstep(1.1, 0.7, d);
-      float wisp = smoothstep(0.16, 0.42, fbm(vec3(n.x * 3.0, lat * 26.0, n.z * 3.0) + 5.0, 3, px * 26.0));
-      c += vec3(0.8, 0.85, 0.9) * wisp * (exp(-pow((lat + 0.55) / 0.08, 2.0)) + 0.6 * exp(-pow((lat - 0.45) / 0.09, 2.0)));
-      return c * gas(mu0, mu) * SUN;
-    }`,
-};
-
 const JUPITER: [number, string][] = [[-90, '#6f655c'], [-66, '#8f8173'], [-56, '#a99782'], [-50, '#c9b9a0'], [-44, '#b09070'], [-39, '#dfd2bb'], [-32, '#b98f6c'], [-28, '#e6dac4'], [-23, '#e9dcc6'], [-20, '#9a5f3c'], [-13, '#8c4f30'], [-8, '#b07c50'], [-5, '#ecdfc8'], [0, '#f1e7d4'], [5, '#e8d6b6'], [8, '#a8683f'], [13, '#7f4526'], [18, '#a56c45'], [20, '#e6d6ba'], [26, '#e9dfcc'], [29, '#a98261'], [33, '#dccdb3'], [40, '#ab8f74'], [46, '#c9b79d'], [56, '#9d8d7c'], [70, '#82776b'], [90, '#6c645d']];
 
-export interface Planet { orbit: Orbit; mesh: Skin; spin: THREE.Group; holder: THREE.Group }
+export type PlanetId = 'merkury' | 'wenus' | 'ziemia' | 'mars' | 'jowisz' | 'uran' | 'neptun';
+export interface Planet {
+  id: PlanetId; orbit: Orbit; mesh: Skin;
+  /** Obraca się razem z planetą: tu wiszą miejsca na powierzchni. */
+  spin: THREE.Group;
+  /** Stoi w miejscu planety, z pochyloną osią: tu wiszą księżyce i pierścienie. */
+  holder: THREE.Group;
+  /** Obrót na poziomie 1, w radianach. */
+  angle: number;
+}
+/** Miejsce na kuli o promieniu 1: długość i szerokość geograficzna w stopniach, tak jak liczą je shadery planet. */
+export const spot = (lon: number, lat: number, r = 1): THREE.Vector3 =>
+  V(Math.cos(lat * DEG) * Math.cos(lon * DEG), Math.sin(lat * DEG), -Math.cos(lat * DEG) * Math.sin(lon * DEG)).multiplyScalar(r);
+
+/** Kula z podaną powierzchnią; wspólna dla planet i ich księżyców. */
+export function ball(s: Surface, uniforms: Record<string, THREE.IUniform>, detail = 96): Skin {
+  const flat = s.flat ?? 1;
+  return skin(new THREE.SphereGeometry(1, detail, Math.round(detail * 0.64)).scale(1, flat, 1), LIGHT + s.body, uniforms, { bump: s.bump, flat, first: s.first, slope: s.slope });
+}
 
 export function planets(time: { value: number }): Planet[] {
   const jove = bands(JUPITER, 0.07, 3), map = earthMap(), plain = bands([[-90, '#ffffff'], [90, '#ffffff']], 0, 1);
-  const list = (['mercury', 'venus', 'earth', 'mars', 'jupiter', 'uranus', 'neptune'] as const).map((k) => {
-    const o = ORBITS[k];
-    const flat = k === 'jupiter' ? 0.935 : k === 'uranus' || k === 'neptune' ? 0.98 : 1;
-    const g = new THREE.SphereGeometry(1, 72, 48).scale(1, flat, 1);
-    const uniforms: Record<string, THREE.IUniform> = { uTime: time };
-    if (k === 'earth') uniforms.uMap = { value: map };
+  const ids = { mercury: 'merkury', venus: 'wenus', earth: 'ziemia', mars: 'mars', jupiter: 'jowisz', uranus: 'uran', neptune: 'neptun' } as const;
+  return (Object.keys(ids) as (keyof typeof ids)[]).map((k) => {
+    const o = ORBITS[k], uniforms: Record<string, THREE.IUniform> = { uTime: time };
+    if (k === 'earth') Object.assign(uniforms, { uMap: { value: map }, uCut: { value: 0 }, uCutA: { value: V(1, 0, 0) }, uCutB: { value: V(1, 0, 0) } });
     if (k === 'jupiter') uniforms.uBands = { value: jove };
     if (k === 'uranus' || k === 'neptune') uniforms.uBands = { value: plain };
-    const mesh = skin(g, LIGHT + BODY[k], uniforms, { bump: k === 'mercury' || k === 'mars' || k === 'earth', flat });
-    const spin = new THREE.Group(), holder = new THREE.Group();
+    const mesh = ball(PLANETS[k], uniforms, 160), spin = new THREE.Group(), holder = new THREE.Group();
     spin.add(mesh);
     holder.add(spin);
     holder.scale.setScalar(o.size);
     // Kierunek pochylenia osi jest umowny, sam kąt prawdziwy.
     holder.quaternion.setFromAxisAngle(V(0.62, 0, -0.78), o.tilt * DEG);
-    return { orbit: o, mesh, spin, holder };
+    return { id: ids[k], orbit: o, mesh, spin, holder, angle: o.turn };
   });
-  return list;
 }
 
 /** Cienka linia orbity: rysunek pomocniczy, nieco jaśniejszy tuż za planetą. */

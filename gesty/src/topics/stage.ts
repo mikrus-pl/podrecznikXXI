@@ -3,6 +3,7 @@ import type { Body, Level, Look, Step } from '../playground/objects/shapes';
 import type { Aim, Grip } from '../adapters/space';
 import { Stage } from '../playground/stage';
 import { FOV, Item } from '../playground/world';
+import { glide } from './glide';
 import { LensPass } from './lens';
 
 /** Progi jakości: ile punktów obrazu, ile próbek na krawędziach, jak duża mapa cieni i które efekty. */
@@ -49,7 +50,12 @@ function studio(renderer: THREE.WebGLRenderer): THREE.Texture {
   return out;
 }
 
-interface Flight { t: number; time: number; from: { dist: number; target: THREE.Vector3; yaw: number; pitch: number; roll: number; level: number } }
+interface Flight {
+  t: number; time: number;
+  from: { dist: number; target: THREE.Vector3; yaw: number; pitch: number; roll: number; level: number };
+  /** Lot do innego miejsca: w połowie widać całość i wtedy model przestawia się na nowe miejsce. Tu są poziomy miejsca, z którego lecimy. */
+  hop?: { was: Level[]; way: ReturnType<typeof glide> };
+}
 
 /** Scena jednego tematu: jeden obiekt na środku, światło dobrane do poziomu i spokojne przeloty między poziomami. */
 export class TopicStage extends Stage {
@@ -72,9 +78,11 @@ export class TopicStage extends Stage {
   busy = false;
   /** Jak mocno widać obraz z kamery (0–1); w pokazie znika. */
   mirror = 1;
-  /** O jaką część szerokości ekranu odsunąć model w lewo, żeby zrobić miejsce na planszę. */
+  /** O jaką część ekranu odsunąć model w lewo albo w górę, żeby zrobić miejsce na planszę. */
   aside = 0;
+  lift = 0;
   private asideNow = 0;
+  private liftNow = 0;
   private sway = 0;
   /** Jakość wybrana ręcznie nie zmienia się sama. */
   chosen = false;
@@ -125,7 +133,7 @@ export class TopicStage extends Stage {
   open(name: string, body: Body): Item {
     this.item = this.add(new Item(name, '', body));
     this.item.reveal = 1;
-    this.looks = body.levels.map((l) => ({ ...BASE, ...l.look }));
+    this.turn();
     this.enter(this.item, 1);
     this.arrive();
     return this.item;
@@ -133,23 +141,48 @@ export class TopicStage extends Stage {
 
   protected override room(): number {
     // Obok planszy pokazu zostaje mniej miejsca, więc kamera staje dalej.
-    return Math.max(1, ROOMY / Math.max(0.2, this.camera.aspect)) ** 0.85 * (this.aside > 0 ? 1.22 : 1);
+    return Math.max(1, ROOMY / Math.max(0.2, this.camera.aspect)) ** 0.85 * (this.aside > 0 ? 1.22 : this.lift > 0 ? 1.12 : 1);
+  }
+
+  /** Poziomy miejsca, które model teraz pokazuje; w pierwszej połowie lotu do innego miejsca to jeszcze to poprzednie. */
+  private shownLevels: Level[] = [];
+  /** Model i światła przestawiają się na wybrane miejsce. */
+  private turn() {
+    const it = this.item;
+    this.shownLevels = [...it.levels];
+    this.looks = it.levels.map((l) => ({ ...BASE, ...l.look }));
+    if (it.place) it.body.turn?.(it.place);
+  }
+
+  /** Skąd zaczyna się lot do innego miejsca; ustawia go tylko `travel`. */
+  private leaving: Level[] | null = null;
+  /** Leci do wybranego miejsca. Z innego miejsca najpierw oddala się, żeby było widać, dokąd. */
+  travel(id: string, level = 2) {
+    const it = this.item, inside = it.level > 1.02;
+    if (it.place !== id) {
+      it.choose(id);
+      if (inside && !this.calm) this.leaving = this.shownLevels;
+    }
+    this.enter(it, level);
   }
 
   override setSize(w: number, h: number) {
     super.setSize(w, h);
     this.shift();
-    // Zmiana kształtu okna: ten sam poziom, tylko z innej odległości.
-    if (!this.at || this.flight) return;
-    const l = this.seen;
-    this.goal.dist = this.view.dist = l.radius * this.item.scale * 3.8 * this.room();
+    // Zmiana kształtu okna: ten sam poziom, tylko z innej odległości. W trakcie przelotu zmienia się sam cel, np. gdy plansza
+    // pokazu zabrała modelowi miejsce.
+    if (!this.at) return;
+    const f = this.flight, to = this.seen.radius * this.item.scale * 3.8 * this.room();
+    this.goal.dist = to;
+    if (!f) this.view.dist = to;
+    else if (f.hop) f.hop.way = glide(f.from.dist, to, Math.max(1e-6, f.from.target.distanceTo(this.goal.target)));
   }
 
-  /** Przesuwa obraz w lewo bez zmiany perspektywy. */
+  /** Przesuwa obraz w lewo i w górę bez zmiany perspektywy. */
   private shift() {
-    const c = this.camera;
-    c.filmOffset = this.asideNow * 2 * this.half * c.aspect * c.getFilmWidth();
-    c.updateProjectionMatrix();
+    const { camera: c, width: w, height: h } = this;
+    if (this.asideNow || this.liftNow) c.setViewOffset(w, h, this.asideNow * w, this.liftNow * h, w, h);
+    else c.clearViewOffset();
   }
 
   override home() { if (this.item) this.enter(this.item, 1); }
@@ -159,9 +192,10 @@ export class TopicStage extends Stage {
   /** Zbliżenie pokazu na jedno miejsce poziomu; poza pokazem oglądamy cały poziom. */
   private focus: Step['focus'];
   /** Przelot na wskazany poziom, także przez kilka naraz, i ewentualnie na jego fragment; tylko dla pokazu. */
-  visit(level: number, focus?: Step['focus']) {
+  visit(level: number, focus?: Step['focus'], place = this.item.place) {
     this.focus = focus;
-    this.enter(this.item, level);
+    if (level > 1 && place) this.travel(place, level);
+    else this.enter(this.item, level);
   }
   /** To, na co teraz patrzymy: cały poziom albo jego fragment. */
   get seen(): Pick<Level, 'anchor' | 'radius' | 'view' | 'up'> {
@@ -171,8 +205,10 @@ export class TopicStage extends Stage {
 
   protected override enter(it: Item, level: number) {
     const v = this.view;
-    const from = { dist: v.dist, target: v.target.clone(), yaw: v.yaw, pitch: v.pitch, roll: v.roll, level: it.level };
+    const from = { dist: v.dist, target: v.target.clone(), yaw: v.yaw, pitch: v.pitch, roll: v.roll, level: it.level }, was = this.leaving;
+    this.leaving = null;
     if (!this.busy) this.focus = undefined;
+    if (!was && level > 1) this.turn();
     super.enter(it, level);
     const l = this.seen, g = this.goal;
     if (this.focus) this.face(it, l);
@@ -183,8 +219,13 @@ export class TopicStage extends Stage {
       g.roll = -Math.atan2(u.dot(right), u.dot(top));
       g.roll += Math.round((v.roll - g.roll) / (2 * Math.PI)) * 2 * Math.PI;
     }
-    const zoom = Math.abs(Math.log(this.goal.dist / from.dist));
+    const zoom = Math.abs(Math.log(this.goal.dist / from.dist)), gap = from.target.distanceTo(g.target);
     this.flight = { t: 0, time: Math.min(this.busy ? 6.5 : 4.6, 1.1 + zoom * 0.36), from };
+    if (was && gap > 1e-6) {
+      const way = glide(from.dist, g.dist, gap);
+      this.flight.hop = { was, way };
+      this.flight.time = Math.min(this.busy ? 7 : 5.2, 1.5 + way.long * 0.7);
+    } else if (was) this.turn();
     if (this.calm) this.arrive();
     this.onLevel(level);
   }
@@ -212,6 +253,13 @@ export class TopicStage extends Stage {
     // Cel bywa w ruchu, gdy się do niego leci (np. proton w jądrze), więc lecimy tam, gdzie jest teraz.
     this.seen.anchor.getWorldPosition(g.target);
     const x = f.t / f.time, u = x * x * x * (x * (x * 6 - 15) + 10);
+    if (f.hop) this.cross(f, f.hop, u);
+    else this.approach(f, u);
+    if (f.t >= f.time) { this.flight = null; this.sway = 0; }
+  }
+
+  private approach(f: Flight, u: number) {
+    const v = this.view, g = this.goal;
     v.dist = Math.exp(Math.log(f.from.dist) + (Math.log(g.dist) - Math.log(f.from.dist)) * u);
     const span = f.from.dist - g.dist;
     const w = Math.abs(span) > 0.02 * g.dist ? (f.from.dist - v.dist) / span : u;
@@ -221,17 +269,33 @@ export class TopicStage extends Stage {
     v.pitch = f.from.pitch + (g.pitch - f.from.pitch) * u;
     v.roll = f.from.roll + (g.roll - f.from.roll) * u;
     this.item.level = Math.abs(this.item.levelTarget - f.from.level) > 1.01 ? this.passing(v.dist) : f.from.level + (this.item.levelTarget - f.from.level) * u;
-    if (f.t >= f.time) { this.flight = null; this.sway = 0; }
+  }
+
+  /** Lot do innego miejsca: odjazd, przejazd nad całością i zbliżenie. */
+  private cross(f: Flight, hop: NonNullable<Flight['hop']>, u: number) {
+    const v = this.view, g = this.goal, [dist, share] = hop.way.at(u), first = u < 0.5;
+    v.dist = dist;
+    v.target.lerpVectors(f.from.target, g.target, share);
+    v.yaw = f.from.yaw + (g.yaw - f.from.yaw) * u;
+    // W połowie drogi patrzymy trochę bardziej z góry, żeby było widać, gdzie co leży.
+    v.pitch = f.from.pitch + (g.pitch - f.from.pitch) * u + 0.22 * Math.sin(Math.PI * u);
+    v.roll = f.from.roll + (g.roll - f.from.roll) * u;
+    if (!first && this.shownLevels[1] !== this.item.levels[1]) this.turn();
+    const deep = first ? 1 - THREE.MathUtils.smoothstep(u, 0.18, 0.46) : THREE.MathUtils.smoothstep(u, 0.54, 0.82);
+    const top = first ? f.from.level : this.item.levelTarget;
+    this.item.level = 1 + (Math.min(top, this.passing(dist, first ? hop.was : this.item.levels)) - 1) * deep;
   }
 
   /** Przelot przez kilka poziomów: każdy z nich pojawia się w tej odległości, w której normalnie się go ogląda. */
-  private passing(dist: number): number {
-    const at = this.item.levels.map((l) => Math.log(l.radius * this.item.scale * 3.8 * this.room())), x = Math.log(dist);
+  private passing(dist: number, levels = this.item.levels): number {
+    const at = levels.map((l) => Math.log(l.radius * this.item.scale * 3.8 * this.room())), x = Math.log(dist);
     for (let i = 1; i < at.length; i++) if (x >= at[i]) return i + THREE.MathUtils.clamp((at[i - 1] - x) / (at[i - 1] - at[i]), 0, 1);
     return at.length;
   }
 
   get flying() { return this.flight !== null; }
+  /** Obraz jeszcze się przesuwa, żeby zrobić miejsce planszy. */
+  private get sliding() { return this.aside !== this.asideNow || this.lift !== this.liftNow; }
 
   /** Przybliża w granicach poziomu; do zmiany poziomu służą przyciski i strzałki. */
   zoom(factor: number) { if (!this.flight && !this.busy) this.distance = this.goal.dist * factor; }
@@ -328,8 +392,10 @@ export class TopicStage extends Stage {
 
   override step(now: number, dt: number) {
     if (this.item) this.keep();
-    if (Math.abs(this.aside - this.asideNow) > 1e-4) {
-      this.asideNow += (this.aside - this.asideNow) * (this.calm ? 1 : 1 - Math.exp(-4 * dt));
+    if (this.sliding) {
+      const near = (to: number, at: number) => (Math.abs(to - at) < 1e-4 || this.calm ? to : at + (to - at) * (1 - Math.exp(-4 * dt)));
+      this.asideNow = near(this.aside, this.asideNow);
+      this.liftNow = near(this.lift, this.liftNow);
       this.shift();
     }
     super.step(now, dt);
@@ -382,7 +448,7 @@ export class TopicStage extends Stage {
 
   /** Czy widok już stoi: przy zatrzymanym ruchu nie trzeba wtedy rysować kolejnych klatek. */
   get still(): boolean {
-    if (this.flight || this.flow > 0 || !this.item || Math.abs(this.aside - this.asideNow) > 1e-4) return false;
+    if (this.flight || this.flow > 0 || !this.item || this.sliding) return false;
     const v = this.view, g = this.goal, it = this.item, near = (a: number, b: number) => Math.abs(a - b) < 2e-4;
     return near(v.yaw, g.yaw) && near(v.pitch, g.pitch) && near(v.roll, g.roll) && near(Math.log(v.dist / g.dist), 0)
       && v.target.distanceTo(g.target) < v.dist * 2e-4 && it.spin.lengthSq() < 1e-5 && it.root.position.distanceTo(it.pos) < v.dist * 2e-4
