@@ -40,6 +40,9 @@ export function air(color: string, thick: number, power: number, sun: THREE.Vect
   return mesh;
 }
 
+/** Biegun magnetyczny nie leży tam, gdzie geograficzny: jest odsunięty o ok. 9°, w stronę Kanady. W osiach obracającej się Ziemi. */
+export const POLE = V(Math.sin(0.16) * Math.cos(-1.27), Math.cos(0.16), -Math.sin(0.16) * Math.sin(-1.27));
+
 /** Zorza: świecąca zasłona wokół bieguna magnetycznego. Zieleń u dołu, czerwień i fiolet wyżej. */
 export function aurora(sun: THREE.Vector3, force: { value: number }, time: { value: number }): THREE.Group {
   const n = 260, m = 7, pos: number[] = [], up: number[] = [], index: number[] = [];
@@ -72,11 +75,11 @@ export function aurora(sun: THREE.Vector3, force: { value: number }, time: { val
           float a = vP.x * 6.2831853;
           vec3 q = vec3(cos(a), sin(a), 0.0);
           float beam = 0.5 + 0.5 * noise3(vec3(q.xy * 34.0, uTime * 0.35)), patch_ = smoothstep(-0.35, 0.5, noise3(vec3(q.xy * 2.6, uTime * 0.07)));
-          float h = vP.y, low = smoothstep(0.0, 0.06, h) * exp(-h * 4.2), high = smoothstep(0.1, 0.4, h) * exp(-h * 2.6);
+          float h = vP.y, low = smoothstep(0.0, 0.06, h) * exp(-h * 4.6), high = smoothstep(0.18, 0.5, h) * exp(-h * 2.2);
           // Po stronie dziennej zorza też jest, ale ginie w blasku.
           float night = 0.16 + 0.84 * smoothstep(0.35, -0.2, dot(normalize(vN), uSun));
-          vec3 c = vec3(0.07, 1.0, 0.34) * low + vec3(0.7, 0.09, 0.42) * high * 0.55;
-          gl_FragColor = vec4(c * (0.25 + 1.1 * beam) * mix(patch_, 0.35 + 0.65 * patch_, uForce) * night * (0.7 + 1.15 * uForce), uFade);
+          vec3 c = vec3(0.07, 1.0, 0.34) * low + vec3(0.95, 0.07, 0.24) * high * 0.95;
+          gl_FragColor = vec4(c * (0.25 + 1.1 * beam) * (0.4 + 0.6 * patch_) * night * (0.95 + 0.9 * uForce), uFade);
         }`,
     });
     mesh.frustumCulled = false;
@@ -85,20 +88,20 @@ export function aurora(sun: THREE.Vector3, force: { value: number }, time: { val
   };
   const group = new THREE.Group();
   group.add(make(1), make(-1));
-  // Biegun magnetyczny nie leży tam, gdzie geograficzny: jest odsunięty o ok. 9°, w stronę Kanady.
-  group.quaternion.setFromUnitVectors(V(0, 1, 0), V(Math.sin(0.16) * Math.cos(-1.27), Math.cos(0.16), -Math.sin(0.16) * Math.sin(-1.27)));
+  group.quaternion.setFromUnitVectors(V(0, 1, 0), POLE);
   return group;
 }
 
 export interface Moon {
   /** Obracający się uchwyt: miejsce księżyca. */
-  holder: THREE.Group; mesh: Skin; orbit: THREE.Group; place: (t: number) => void;
+  holder: THREE.Group; mesh: Skin; orbit: THREE.Group; line: THREE.Object3D; place: (t: number) => void;
 }
 
+/** Droga księżyca: kropkowana, żeby nikt nie wziął jej za pierścień. */
 const THREAD = {
   transparent: true, depthWrite: false,
-  vertexShader: 'void main() { gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
-  fragmentShader: 'uniform float uFade, uStrong; void main() { gl_FragColor = vec4(vec3(0.5, 0.62, 0.8), uStrong * uFade); }',
+  vertexShader: 'attribute float way; varying float vWay; void main() { vWay = way; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+  fragmentShader: 'varying float vWay; uniform float uFade, uStrong; void main() { gl_FragColor = vec4(vec3(0.6, 0.72, 0.9), uStrong * step(0.62, fract(vWay)) * uFade); }',
 };
 
 /** Księżyc na swojej drodze; `days` ujemne, gdy krąży w przeciwną stronę. Zawsze tą samą stroną do planety. */
@@ -109,11 +112,12 @@ export function moon(kind: MoonName, o: { at: number; size: number; days: number
   if (o.shape) mesh.scale.set(...o.shape);
   orbit.rotation.x = THREE.MathUtils.degToRad(o.tilt ?? 0);
   orbit.add(holder);
-  const n = 200, ring = new Float32Array(n * 3);
-  for (let i = 0; i < n; i++) { const a = (i / n) * Math.PI * 2; ring.set([Math.cos(a) * o.at, 0, Math.sin(a) * o.at], i * 3); }
+  const n = 360, ring = new Float32Array(n * 3), way = new Float32Array(n), dots = Math.round(o.at * 46);
+  for (let i = 0; i < n; i++) { const a = (i / n) * Math.PI * 2; ring.set([Math.cos(a) * o.at, 0, Math.sin(a) * o.at], i * 3); way[i] = (i / n) * dots; }
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.BufferAttribute(ring, 3));
-  const line = new THREE.LineLoop(g, new THREE.ShaderMaterial({ ...THREAD, uniforms: { uFade: { value: 1 }, uStrong: { value: 0.13 } } }));
+  g.setAttribute('way', new THREE.BufferAttribute(way, 1));
+  const line = new THREE.LineLoop(g, new THREE.ShaderMaterial({ ...THREAD, uniforms: { uFade: { value: 1 }, uStrong: { value: 0.34 } } }));
   line.userData.untouchable = true;
   orbit.add(line);
   const place = (t: number) => {
@@ -122,7 +126,7 @@ export function moon(kind: MoonName, o: { at: number; size: number; days: number
     holder.rotation.y = a + Math.PI;
   };
   place(0);
-  return { holder, mesh, orbit, place };
+  return { holder, mesh, orbit, line, place };
 }
 
 /**

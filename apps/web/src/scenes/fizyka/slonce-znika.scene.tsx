@@ -29,6 +29,8 @@ export default function SlonceZnika() {
         close = () => view.dispose();
         setState("model");
         view.startShow();
+        // Na telefonie rama zajmuje prawie cały ekran, więc dosuwamy ją tak, żeby było widać i model, i przyciski.
+        box.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
       })
       .catch(() => {
         if (!gone) setState("blad");

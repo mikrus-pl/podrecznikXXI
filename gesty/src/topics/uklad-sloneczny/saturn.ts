@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { between, fading, mark, V } from '../../playground/objects/shapes';
+import { between, type Fade, fading, mark, V } from '../../playground/objects/shapes';
 import { NOISE, veil } from '../matter';
 import { FLOW } from './roj';
 import { bands, RING, ringProfile } from './obrazy';
@@ -82,7 +82,8 @@ const MOONS: Moon[] = [
     }` },
 ];
 
-export function saturn(time: { value: number }) {
+/** `lines`: jak mocno widać drogi księżyców. */
+export function saturn(time: { value: number }, lines: Fade) {
   const group = new THREE.Group();
   const profile = ringProfile();
   const open = { value: 0 }, clump = { value: 0 };
@@ -227,11 +228,12 @@ float grains(vec2 m, float s) {
     g.setAttribute('position', new THREE.BufferAttribute(at, 3));
     const line = new THREE.LineLoop(g, new THREE.ShaderMaterial({
       transparent: true, depthWrite: false, uniforms: { uFade: { value: 1 } },
-      vertexShader: 'void main() { gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
-      fragmentShader: 'uniform float uFade; void main() { gl_FragColor = vec4(vec3(0.5, 0.6, 0.78), 0.075 * uFade); }',
+      // Kropki, a nie ciągła linia: przy prawdziwych pierścieniach droga księżyca wyglądałaby jak jeszcze jeden.
+      vertexShader: `varying float vWay; void main() { vWay = atan(position.z, position.x) * ${Math.round(m.at * 7.3)}.0; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+      fragmentShader: 'varying float vWay; uniform float uFade; void main() { gl_FragColor = vec4(vec3(0.6, 0.7, 0.88), 0.24 * step(0.62, fract(vWay)) * uFade); }',
     }));
     line.userData.untouchable = true;
-    orbit.add(line);
+    orbit.add(fading(line, lines));
     family.add(orbit);
     return { ...m, holder, ball, orbit };
   });

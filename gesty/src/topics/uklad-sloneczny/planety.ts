@@ -83,8 +83,8 @@ export function planets(time: { value: number }): Planet[] {
   });
 }
 
-/** Cienka linia orbity: rysunek pomocniczy, nieco jaśniejszy tuż za planetą. */
-export function track(o: Orbit): THREE.LineLoop {
+/** Cienka linia orbity: rysunek pomocniczy, nieco jaśniejszy tuż za planetą. `strong`: ile razy wyraźniejsza niż zwykle. */
+export function track(o: Orbit, strong = 1): THREE.LineLoop {
   const n = 360, pos = new Float32Array(n * 3), at = new Float32Array(n), p = V(0, 0, 0);
   for (let i = 0; i < n; i++) { place(o, (i / n) * o.years, p).toArray(pos, i * 3); at[i] = i / n; }
   const g = new THREE.BufferGeometry();
@@ -93,7 +93,7 @@ export function track(o: Orbit): THREE.LineLoop {
   const line = new THREE.LineLoop(g, new THREE.ShaderMaterial({
     transparent: true, depthWrite: false, uniforms: { uFade: { value: 1 }, uNow: { value: 0 } },
     vertexShader: 'attribute float at; varying float vA; uniform float uNow; void main() { vA = fract(uNow - at); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
-    fragmentShader: 'varying float vA; uniform float uFade; void main() { gl_FragColor = vec4(vec3(0.5, 0.62, 0.8), (0.1 + 0.3 * exp(-vA * 7.0)) * uFade); }',
+    fragmentShader: 'varying float vA; uniform float uFade; void main() { gl_FragColor = vec4(vec3(0.5, 0.62, 0.8), (' + (0.1 * strong).toFixed(3) + ' + 0.3 * exp(-vA * 7.0)) * uFade); }',
   }));
   line.userData.untouchable = true;
   return line;

@@ -151,8 +151,9 @@ export interface Step {
   more: string;
   /** Ustawia model w stanie, o którym mowa. Zawsze ten sam stan, także po cofnięciu. */
   set?: () => void;
-  /** Nazwa ze szkoły, małym drukiem, gdy wiadomo już, o co chodzi. */
+  /** Nazwa ze szkoły, małym drukiem, gdy wiadomo już, o co chodzi. `rare`: tej nazwy w szkole się nie używa. */
   term?: string;
+  rare?: boolean;
   /** Jedno zdanie małym drukiem o tym, co w obrazie jest umowne. */
   note?: string;
   /** Tylko dla pokazu swojego poziomu: w całości odciągałoby od odpowiedzi na pytanie. */

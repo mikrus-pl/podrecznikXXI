@@ -18,9 +18,10 @@ const stove = () => pic(rect(16, 130, 130, 200, 10, 'metal'), rect(36, 200, 90, 
 /** Piekarnik i zamrażarka obok siebie: ta sama planeta w dzień i w nocy. */
 const kitchen = () => pic(rect(24, 70, 230, 240, 14, 'box'), rect(50, 140, 178, 140, 8, 'glow-box'), path('M66 266h146M66 236h146', 'rule'), ...[0, 1, 2, 3].map((i) => circle(66 + i * 48, 104, 11, 'warm-fill')), text(139, 222, '430°C', 46, 'dark'),
   rect(306, 40, 230, 270, 14, 'cold-box'), rect(306, 130, 230, 5, 0, 'hole'), rect(326, 66, 10, 46, 4, 'metal'), rect(326, 160, 10, 70, 4, 'metal'), text(432, 232, '−180°C', 46, 'zero'), text(139, 372, 'w dzień', 34, 'one'), text(421, 372, 'w nocy', 34, 'zero'));
-/** Gruba kołdra: ciepło wchodzi i nie wychodzi. */
-const duvet = () => pic(rect(20, 300, 520, 40, 10, 'house'), rect(28, 340, 18, 40, 3, 'house'), rect(514, 340, 18, 40, 3, 'house'), rect(40, 246, 110, 56, 22, 'white'), circle(116, 236, 34, 'skin'), path('M150 300q-10 -96 90 -100h210q92 4 86 100z', 'duvet'), path('M206 222q60 26 130 4t130 14', 'seam'),
-  ...[0, 1, 2].map((i) => moving('bounce-back', 2.8, [0, 0], path(`M${250 + i * 84} 268q-14 -12 0 -24t0 -24`, 'heat'), -i * 0.8, 'ease-in-out infinite')), arrow(300, 50, 300, 150, 'warm', 9), text(336, 92, 'ciepło wchodzi', 30, 'one', 'start'), text(336, 128, 'i już nie wyjdzie', 30, '', 'start'));
+/** Auto na słońcu z zamkniętymi oknami: światło wpada, a ciepło zostaje w środku. */
+const car = () => pic(sun(62, 66, 40), arrow(112, 98, 214, 176, 'warm', 9), arrow(142, 66, 292, 150, 'warm', 9), text(330, 74, 'światło wpada', 32, 'one', 'start'),
+  path('M60 316V262q0 -22 26 -28l70 -14l56 -62q14 -14 36 -14h126q22 0 36 16l44 58l34 12q22 8 22 30v56z', 'house'), path('M186 222l44 -52q8 -8 20 -8h42v60z', 'glass-dark'), path('M306 162h60q14 0 24 12l34 48H306z', 'glass-dark'),
+  circle(150, 318, 34, 'tire'), circle(420, 318, 34, 'tire'), ...[0, 1, 2, 3].map((i) => moving('bounce-back', 2.4, [0, 0], path(`M${232 + i * 46} 214q-9 -9 0 -18t0 -18`, 'heat'), -i * 0.6, 'ease-in-out infinite')), text(285, 398, 'a ciepło zostaje', 34, 'one'));
 /** Trzy szklanki: lód, woda i para. Tylko w środkowej da się pływać. */
 const glasses = () => pic(...['ice', 'water', 'steam'].map((kind, i) => {
   const x = 40 + i * 180, box = path(`M${x} 110l14 200h92l14 -200`, 'glass');
@@ -30,40 +31,44 @@ const glasses = () => pic(...['ice', 'water', 'steam'].map((kind, i) => {
 }));
 /** Zamarznięty kran. */
 const frozen = () => pic(rect(60, 60, 26, 280, 6, 'metal'), path('M86 132H262a30 30 0 0 1 30 30v24', 'faucet'), path('M176 116V78M146 78h60', 'stem'), path('M268 188h48l-10 74l-10 -30l-8 78l-10 -66z', 'ice'), ...[[380, 110], [470, 170], [420, 250], [500, 300], [360, 320]].map(([x, y]) => path(`M${x - 16} ${y}h32M${x - 8} ${y - 14}l16 28M${x + 8} ${y - 14}l-16 28`, 'flake')), text(300, 392, 'woda jest, ale zamarznięta', 32, 'zero'));
-/** Skoczek, który nie ma gdzie wylądować. */
+/** Lądownik na spadochronie, który nie ma gdzie usiąść. */
 const falling = () => pic(...[[60, 90, 60], [430, 60, 70], [420, 196, 64], [50, 230, 76], [400, 316, 70], [110, 340, 58]].map(([x, y, w], i) => moving('drift', 5 + i % 3, [x, y], circle(x, y, w * 0.4, 'cloud') + circle(x + w * 0.5, y - 8, w * 0.5, 'cloud') + circle(x + w, y, w * 0.38, 'cloud') + rect(x - w * 0.34, y - 2, w * 1.68, w * 0.38, w * 0.19, 'cloud'), -i, 'ease-in-out infinite alternate')),
-  moving('sink', 6, [280, 200], person(290, 160, 110) + arrow(290, 172, 290, 236, 'warm', 9)), text(280, 412, 'gruntu nie ma', 34, 'one'));
+  moving('sink', 6, [280, 200], path('M214 96q66 -76 132 0q-16 -10 -33 0q-16 -10 -33 0q-16 -10 -33 0q-16 -10 -33 0z', 'warm-fill') + path('M214 96L262 176M247 96L272 176M313 96L288 176M346 96L298 176', 'cord') + path('M250 176h60l12 40h-84z', 'metal') + path('M246 216l-12 22M314 216l12 22', 'stem-grey') + arrow(280, 246, 280, 300, 'warm', 9)), text(280, 412, 'gruntu nie ma', 34, 'one'));
 /** Pierścień wygląda jak płyta, a pod lupą to osobne kawałki. */
 const plate = () => pic('<ellipse cx="190" cy="150" rx="176" ry="62" class="ring"/><ellipse cx="190" cy="150" rx="98" ry="33" class="hole"/>', circle(190, 146, 58, 'saturn'), path('M328 176L388 210M318 192L330 330', 'rule'), circle(416, 288, 112, 'lens'),
-  ...[[360, 250, 15], [404, 224, 10], [452, 244, 19], [492, 290, 11], [428, 294, 13], [376, 306, 20], [462, 336, 16], [414, 356, 11], [344, 290, 8], [398, 268, 7], [446, 372, 8]].map(([x, y, r]) => circle(x, y, r, 'ice')), text(100, 330, 'z daleka: płyta', 28, 'dim'), text(100, 366, 'z bliska: kawałki', 28, 'one'));
-/** Bąk stoi prosto, a kula się toczy. */
-const rolling = () => pic(path('M140 90v220', 'axle'), moving('wobble', 3, [140, 300], path('M58 196Q140 128 222 196Q214 250 140 306Q66 250 58 196z', 'dot-a') + path('M62 206Q140 150 218 206', 'seam'), 0, 'ease-in-out infinite alternate'), rect(0, 312, 560, 6, 3, 'metal'), moving('roll-on', 7, [0, 0], moving('turn', 3.5, [350, 250], circle(350, 250, 60, 'ice-ball') + path('M350 190v120M298 220l104 60M298 280l104 -60', 'seam')), 0, 'ease-in-out infinite alternate'),
-  text(140, 372, 'inne planety: jak bąk', 28, 'dim'), text(424, 372, 'Uran: jak piłka', 30, 'zero'));
+  ...[[360, 250, 15], [404, 224, 10], [452, 244, 19], [492, 290, 11], [428, 294, 13], [376, 306, 20], [462, 336, 16], [414, 356, 11], [344, 290, 8], [398, 268, 7], [446, 372, 8]].map(([x, y, r]) => circle(x, y, r, 'ice')), text(2, 330, 'z daleka: płyta', 28, 'dim', 'start'), text(2, 366, 'z bliska: kawałki', 28, 'one', 'start'));
+/** Uran po dwóch stronach Słońca. Oś leży zawsze tak samo, więc ten sam biegun raz ma dzień, a raz noc. */
+const sideways = () => {
+  const planet = (x: number, day: number) => circle(x, 190, 54, 'ice-ball') + path(`M${x} 136a54 54 0 0 ${day > 0 ? 0 : 1} 0 108z`, 'night') + path(`M${x - 92} 190H${x + 92}`, 'axle') + circle(x + 54, 190, 11, day > 0 ? 'warm-fill' : 'cold-fill');
+  return pic(sun(280, 190, 44), planet(108, 1), planet(452, -1), text(150, 104, 'tu dzień', 34, 'one'), text(478, 104, 'tu noc', 34, 'zero'), arrow(166, 118, 164, 168, 'warm', 6), arrow(506, 118, 506, 168, 'cold', 6), text(280, 350, 'ten sam biegun,', 32, 'dim'), text(280, 390, '42 lata później', 32, ''));
+};
 /** Samolot i wiatr na Neptunie na jednym torze, w prawdziwej proporcji prędkości. */
 const race = () => pic(...([['samolot', 900, '900 km/h', path('M-34 0h50q16 2 20 8q-8 6 -26 6h-44zM-4 0l-22 -26h12l30 26M-32 0l-12 -16h10l14 16', 'metal')], ['tutejszy wiatr', 2100, 'ponad 2000 km/h', path('M-44 0q14 -14 28 0t28 0t28 0M-44 20q14 -14 28 0t28 0', 'air')]] as const).map(([name, v, how, shape], i) => {
   const y = 130 + i * 170;
   return text(14, y - 54, name, 34, '', 'start') + text(546, y - 54, how, 32, i ? 'one' : 'dim', 'end') + path(`M14 ${y + 34}H546`, 'track') + moving('lane', 4200 / v, [14, y], `<g transform="translate(20 ${y})">${shape}</g>`);
 }));
 /** Lista rzeczy, bez których nie dałoby się żyć. */
-const list = () => pic(earth(130, 190, 104), circle(130, 190, 138, 'shield-ring'), ...['ciekła woda', 'powietrze', 'nie za gorąco', 'tarcza'].map((t, i) => `<g class="r${i + 1}">${path(`M306 ${84 + i * 82}l14 16l26 -32`, 'tick')}${text(364, 96 + i * 82, t, 34, '', 'start')}</g>`));
+const list = () => pic(earth(96, 190, 72), circle(96, 190, 92, 'shield-ring'), ...['ciekła woda', 'powietrze', 'nie za gorąco', 'magnetyczna tarcza'].map((t, i) => `<g class="r${i + 1}">${path(`M214 ${84 + i * 82}l13 15l24 -30`, 'tick')}${text(266, 96 + i * 82, t, 32, '', 'start')}</g>`));
 
-export interface Stops { star: THREE.Object3D; earth: THREE.Object3D }
-export function journey(at: Stops): Show {
-  const stop = (place: string, s: Omit<Step, 'level' | 'place'>): Step => ({ level: 2, place, ...s });
+/** `earth`: Ziemia na poziomie 1; `speck` i `twin`: Ziemia obok Słońca i obok Jowisza, w ich skali; `clouds`: brzeg otworu w chmurach Wenus. */
+export interface Stops { earth: THREE.Object3D; speck: THREE.Object3D; twin: THREE.Object3D; clouds: THREE.Object3D }
+/** `tour`: na czas podróży model chowa rysunki pomocnicze, o których żaden krok nie mówi. */
+export function journey(at: Stops, tour: (on: boolean) => void): Show {
+  const set = () => tour(true), stop = (place: string, s: Omit<Step, 'level' | 'place' | 'set'>): Step => ({ level: 2, place, set, ...s });
   return {
-    end: () => {},
+    end: () => tour(false),
     steps: [
-      { level: 1, tags: [{ text: 'tu mieszkamy', at: at.earth }], picture: street(), say: 'Osiem planet krąży wokół Słońca.', more: 'Mieszkamy na trzeciej. A czy dałoby się żyć na innej? Polecimy po kolei i sprawdzimy, zaczynając od Słońca.', note: 'Rozmiary i odległości planet nie są w skali.' },
-      stop('slonce', { picture: stove(), say: 'Słońce to piec dla nich wszystkich.', more: 'Daje światło i ciepło. Im dalej od pieca, tym zimniej. Tak by się wydawało, ale zaraz będzie niespodzianka.' }),
-      stop('merkury', { picture: kitchen(), say: 'Merkury: piekarnik i zamrażarka.', more: 'Jest najbliżej Słońca, ale prawie nie ma powietrza. Nic nie trzyma ciepła, więc w nocy całe ucieka w kosmos.' }),
-      stop('wenus', { picture: duvet(), say: 'Wenus jest dalej, a jeszcze gorętsza!', more: 'To ta niespodzianka. Otula ją gruba warstwa gazu, jak kołdra. Ciepło wchodzi, ale nie wychodzi: 465°C dniem i nocą.', term: 'efekt cieplarniany' }),
+      { level: 1, set, tags: [{ text: 'tu mieszkamy', at: at.earth }], picture: street(), say: 'Osiem planet krąży wokół Słońca.', more: 'Mieszkamy na trzeciej. A czy dałoby się żyć na innej? Polecimy po kolei i sprawdzimy, zaczynając od Słońca.', note: 'Rozmiary i odległości planet nie są w skali.' },
+      stop('slonce', { tags: [{ text: 'Ziemia w tej samej skali', at: at.speck }], picture: stove(), say: 'Słońce grzeje wszystkie planety.', more: 'To gwiazda, a dla planet piec. Im dalej od niego, tym zimniej. Tak by się wydawało, ale zaraz będzie niespodzianka.' }),
+      stop('merkury', { picture: kitchen(), say: 'Merkury: piekarnik i zamrażarka.', more: 'Jest najbliżej Słońca, ale prawie nie ma powietrza. Nic nie trzyma ciepła, więc w nocy całe ucieka w kosmos.', note: 'Na niebiesko zaznaczyliśmy lód w wiecznie ciemnych kraterach.' }),
+      stop('wenus', { tags: [{ text: 'tu odsunęliśmy chmury', at: at.clouds }], picture: car(), say: 'Wenus jest dalej, a jeszcze gorętsza!', more: 'Światło wpada przez grubą warstwę gazu i grzeje grunt, ale ciepło prawie nie ucieka. Jak w aucie na słońcu, tylko że tu jest 465°C dniem i nocą.', term: 'efekt cieplarniany' }),
       stop('ziemia', { picture: glasses(), say: 'Ziemia: w sam raz.', more: 'Powietrze trzyma tyle ciepła, ile trzeba. Woda nie zamarzła i się nie wygotowała, a bez niej nie ma życia.' }),
-      stop('mars', { picture: frozen(), say: 'Mars: zimno i nie ma czym oddychać.', more: 'Kiedyś płynęły tu rzeki. Potem Mars stracił większość powietrza, a woda zamarzła. Został suchy, rdzawy piasek.' }),
-      stop('jowisz', { picture: falling(), say: 'Na Jowiszu nie ma na czym stanąć.', more: 'To kula gazu, w której zmieściłoby się ponad tysiąc Ziem. Lądownik spadałby coraz głębiej, aż by go zgniotło.' }),
-      stop('saturn', { picture: plate(), say: 'Saturn też jest z gazu.', more: 'Za to ma pierścienie. Wyglądają jak płyta, a to miliardy kawałków lodu: od ziarenek po bryły wielkie jak dom.' }),
-      stop('uran', { picture: rolling(), say: 'Uran przewrócił się na bok.', more: 'Dlatego przy biegunie dzień trwa 42 lata, a potem tyle samo trwa noc. Do tego mróz: ponad 200 stopni poniżej zera.' }),
-      stop('neptun', { picture: race(), say: 'Neptun: wieczny zmierzch i wichura.', more: 'Słońce wygląda stąd jak bardzo jasna gwiazda. Wiatr pędzi ponad dwa razy szybciej niż samolot pasażerski.' }),
-      stop('ziemia', { picture: list(), say: 'Drugiego takiego domu nie znamy.', more: 'Na innych planetach jest za gorąco, za zimno albo nie ma na czym stanąć. A nas chroni jeszcze niewidzialna tarcza.' }),
+      stop('mars', { picture: frozen(), say: 'Mars: zimno i nie ma czym oddychać.', more: 'Kiedyś płynęły tu rzeki. Potem Mars stracił większość powietrza, a woda zamarzła. Został rdzawy piasek i lód.' }),
+      stop('jowisz', { tags: [{ text: 'Ziemia w tej samej skali', at: at.twin }], picture: falling(), say: 'Na Jowiszu nie ma na czym stanąć.', more: 'To kula gazu, w której zmieściłoby się ponad tysiąc Ziem. Lądownik spadałby coraz głębiej, aż by go zgniotło.' }),
+      stop('saturn', { picture: plate(), say: 'Saturn: też bez gruntu, za to z pierścieniami.', more: 'Z daleka wyglądają jak płyta, a to miliardy kawałków lodu: od ziarenek po bryły wielkie jak dom.' }),
+      stop('uran', { picture: sideways(), say: 'Uran leży na boku.', more: 'Raz jeden biegun patrzy na Słońce, raz drugi. Dlatego dzień trwa tam 42 lata, a potem tyle samo noc. Do tego ponad 200 stopni mrozu.' }),
+      stop('neptun', { picture: race(), say: 'Neptun: wieczny zmierzch i wichura.', more: 'Słońce wygląda stąd jak inne gwiazdy, tylko dużo jaśniej. Wiatr pędzi ponad dwa razy szybciej niż samolot pasażerski.' }),
+      stop('ziemia', { picture: list(), say: 'Drugiego takiego domu nie znamy.', more: 'Gdzie indziej jest za gorąco, za zimno albo nie ma na czym stanąć. Nas chroni jeszcze magnes Ziemi. Jak? To pokazuje „burza słoneczna”.' }),
     ],
   };
 }
@@ -85,7 +90,7 @@ const tug = () => pic(circle(230, 200, 104, 'track'), circle(230, 200, 166, 'tra
 export function ringShow(at: { gap: THREE.Object3D; block: THREE.Object3D }, radius: number): Record<2 | 3 | 4, Show> {
   const step = (level: number, s: Omit<Step, 'level' | 'place'>): Step => ({ level, place: 'saturn', ...s }), end = () => {};
   const ride = step(3, { picture: roundabout(), say: 'Każdy kawałek krąży osobno.', more: 'To bryły lodu, trochę przybrudzone. Jadą własnymi pasami, jak auta na rondzie. Te bliżej środka jadą szybciej.' });
-  const block = step(4, { tags: [{ text: 'wielka śnieżka', at: at.block }], picture: bus(), say: 'Ta jest jak mały autobus.', more: 'Większość jest jak kamyk albo śnieżka. Lód odbija światło, więc pierścienie widać z Ziemi przez teleskop.' });
+  const block = step(4, { tags: [{ text: 'wielka śnieżka', at: at.block }], picture: bus(), say: 'Ta bryła jest jak mały autobus.', more: 'Większość jest jak kamyk albo śnieżka. Lód odbija światło, więc pierścienie widać z Ziemi przez teleskop.' });
   return {
     2: { end, steps: [
       step(2, { picture: plate(), say: 'To nie jest twarda płyta.', more: 'Pierścienie Saturna tylko tak wyglądają. Naprawdę to chmara osobnych kawałków. Podlecimy bliżej.' }), ride, block,

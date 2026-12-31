@@ -85,7 +85,8 @@ export function gravity(time: { value: number }, map: THREE.IUniform) {
   boom.group.scale.setScalar(ORBITS.earth.size);
   // Zderzenie oglądamy trochę z góry, więc krążek odłamków pochyla się ku widzowi.
   boom.group.rotation.set(0.3, 0, -0.12);
-  const rush = pointer('#8fb4e8'), pull = pointer('#ffc46b');
+  // Te same barwy co w scenie z działem Newtona w tej lekcji: prędkość niebieska, siła fioletowa.
+  const rush = pointer('#5fb0ff'), pull = pointer('#a78fff');
 
   // Wieść o zniknięciu: rosnący okrąg w płaszczyźnie orbit.
   const radius = { value: 0 };
@@ -95,8 +96,8 @@ export function gravity(time: { value: number }, map: THREE.IUniform) {
       varying vec3 vAt; uniform float uR, uFade;
       void main() {
         float d = length(vAt.xz) - uR, px = max(fwidth(d), 1e-5);
-        float line = smoothstep(px * 1.6, 0.0, abs(d)), glow = exp(-max(0.0, -d) * 34.0) * step(d, 0.0) * 0.14;
-        gl_FragColor = vec4(vec3(1.0, 0.86, 0.6) * (line * 0.6 + glow), uFade * step(0.002, uR) * smoothstep(1.0, 0.45, uR));
+        float line = smoothstep(px * 1.6, 0.0, abs(d)), glow = exp(-max(0.0, -d) * 40.0) * step(d, 0.0) * 0.07;
+        gl_FragColor = vec4(vec3(1.0, 0.86, 0.6) * (line * 0.4 + glow), uFade * step(0.002, uR) * smoothstep(1.0, 0.45, uR));
       }`,
   });
   wave.renderOrder = 4;
@@ -112,6 +113,8 @@ export function gravity(time: { value: number }, map: THREE.IUniform) {
   trail.quaternion.setFromUnitVectors(V(0, 1, 0), along);
   trail.renderOrder = 4;
   let act: GravityAct = 'krazy', began = 0, now = -900, seen = 1;
+  /** Punkt na froncie ostatniego światła, od strony widza. */
+  const front = mark(group, V(0, 0, 0));
   group.add(boom.group, rush.group, pull.group, fading(wave, () => (now > GONE && now < MEET ? 1 : 0)), fading(trail, () => ((ACTS[act] as Act).trail && long.value > 0.01 && now < MEET + 0.2 ? 1 : 0)));
 
   /** O ile planety są przesunięte na orbitach względem doświadczenia: po zmianie kroku dojeżdżają na miejsce, zamiast skakać. */
@@ -119,7 +122,7 @@ export function gravity(time: { value: number }, map: THREE.IUniform) {
   const step = THREE.MathUtils.smoothstep, wrap = (a: number) => Math.atan2(Math.sin(a), Math.cos(a));
   const turnAt = (id: InnerId, t: number) => PHASE[id] + Math.min(0, t - leave(id)) * (speed(id) / INNER[id].a);
   return {
-    group, spot: mark(group, spot), rush: rush.tip, pull: pull.tip, moon: boom.moon,
+    group, front, spot: mark(group, spot), rush: rush.tip, pull: pull.tip,
     /** Jak mocno widać planety; gaśnie na chwilę, gdy doświadczenie zaczyna się od nowa. */
     presence(id: string) { return isInner(id) ? seen * ((id === 'ziemia' || id === 'mars') && now >= MEET ? 0 : 1) : 1; },
     get sun() { return now < GONE ? 1 : Math.max(0, 1 - (now - GONE) / 0.4); },
@@ -146,6 +149,7 @@ export function gravity(time: { value: number }, map: THREE.IUniform) {
       seen = Math.min(1, left / 0.35, run < span && a.from < GONE + 0.01 ? 1 : local / 0.35);
       for (const id of Object.keys(drift) as InnerId[]) drift[id] *= Math.exp(-dt * 2.6);
       radius.value = Math.max(0, now - GONE) * LIGHT;
+      front.position.set(Math.cos(0.5) * radius.value, 0, Math.sin(0.5) * radius.value);
       where('ziemia', now, v, drift.ziemia);
       const free = now > leave('ziemia'), turn = turnAt('ziemia', now) + drift.ziemia, size = ORBITS.earth.size, show = a.arrows ? seen : 0;
       dir.set(-Math.sin(turn), 0, -Math.cos(turn));

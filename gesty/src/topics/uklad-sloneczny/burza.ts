@@ -17,7 +17,7 @@ const EARTH = 0.036, STAR = 0.125;
 interface Act {
   /** Co ile sekund powtarza się wybuch i od której sekundy zacząć; bez tego nic nie wybucha. */
   every?: number; from?: number;
-  /** Chmura gaśnie, zanim doleci do Ziemi. */
+  /** Chmura zwalnia i zawisa tuż przed Ziemią. */
   short?: boolean;
   /** Skręcenie pętli, gdy nic nie wybucha: stałe albo narastające w podanym czasie. */
   twist?: number; wind?: number;
@@ -31,7 +31,7 @@ export const ACTS = {
   spokoj: { twist: 0.12 },
   skret: { wind: 7 },
   pekniecie: { every: 7.5, from: -1.4 },
-  lot: { every: 6.4, from: 0.2, short: true },
+  lot: { every: 8.4, from: 0.2, short: true },
   oplyw: { every: 11.5, from: 1.2 },
   tarcza: { twist: 0.3, shield: 1 },
   uderzenie: { every: 11, from: 1.6, shield: 1 },
@@ -112,8 +112,8 @@ export function storm(star: ReturnType<typeof sun>, earth: World, time: { value:
       m.heat.value = Math.exp(-since / 1.9) + 0.16 * m.twist.value;
       star.blast.power.value = since > 20 ? 0 : step(since, 0, 0.14) * (Math.exp(-since / 0.5) + 0.22 * Math.exp(-since / 2.4));
       // --- chmura ---
-      const life = o.short ? 1 - step(c, ARRIVAL - 0.9, ARRIVAL + 0.1) : 1;
-      stream.clock.value = c > 0 && life > 0.01 ? c : -1;
+      const life = o.short ? 1 - step(c, 7.4, 8.2) : 1, stop = 3.35;
+      stream.clock.value = c > 0 && life > 0.01 ? (o.short && c > stop ? stop + 0.62 * (1 - Math.exp(-(c - stop) / 0.62)) : c) : -1;
       stream.dim.value = life;
       stream.press.value = o.every && (o.guard ?? 1) > 0 ? step(c, ARRIVAL - 0.7, ARRIVAL + 0.8) * (1 - step(c, ARRIVAL + 2.4, ARRIVAL + 5.6)) : 0;
       // --- tarcza, przekrój, Mars i zorza dochodzą do swoich wartości powoli ---

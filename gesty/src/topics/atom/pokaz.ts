@@ -14,10 +14,10 @@ interface Handles {
 const pencil = (x: number, y: number, k = 1) => `<g transform="translate(${x} ${y}) rotate(-35) scale(${k})">${path('M0 0l44 -15v30z', 'wood')}${path('M0 0l15 -5v10z', 'lead')}${rect(44, -15, 190, 30, 0, 'warm-fill')}${rect(234, -15, 16, 30, 0, 'metal')}${rect(250, -15, 26, 30, 6, 'rubber')}</g>`;
 /** Kropka z ołówka pod lupą. */
 const dot = () => pic(pencil(150, 236, 1), circle(140, 246, 7, 'lead-dot'), path('M146 252L326 320M140 238L318 196', 'rule'), circle(400, 262, 98, 'lens'),
-  ...Array.from({ length: 5 }, (_, i) => circle(326 + i * 37, 262, 18, 'cold-ball')), text(400, 398, '2 miliony w jednym rzędzie', 28), text(20, 330, 'kropka', 28, 'dim', 'start'), text(20, 362, 'z ołówka', 28, 'dim', 'start'));
+  ...Array.from({ length: 5 }, (_, i) => circle(326 + i * 37, 262, 18, 'cold-ball')), text(388, 398, '2 miliony w jednym rzędzie', 28), text(20, 330, 'kropka', 28, 'dim', 'start'), text(20, 362, 'z ołówka', 28, 'dim', 'start'));
 
 const where = () => pic(...[[120, 120], [400, 90], [300, 230], [150, 320], [440, 300]].map(([x, y], i) =>
-  `<g class="maybe" style="animation-delay:${(i * 1.1).toFixed(1)}s">${circle(x, y, 17, 'cold-ball')}${text(x + 30, y + 10, i === 4 ? 'a może tu?' : i ? 'i tu' : 'tu', 30, 'dim', 'start')}</g>`));
+  `<g class="maybe" style="animation-delay:${(i * 1.1).toFixed(1)}s">${circle(x, y, 17, 'cold-ball')}${i === 4 ? text(x - 30, y + 10, 'a może tu?', 30, 'dim', 'end') : text(x + 30, y + 10, i ? 'i tu' : 'tu', 30, 'dim', 'start')}</g>`));
 
 /** Ćma na zdjęciach z całej nocy: im bliżej lampy, tym więcej kropek. */
 const moth = () => {

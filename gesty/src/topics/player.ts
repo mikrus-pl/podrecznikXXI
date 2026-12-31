@@ -83,7 +83,7 @@ export class Player {
     this.long = lasting(s);
     this.say.textContent = s.say;
     this.more.textContent = s.more;
-    this.term.textContent = [s.term && `Nazwa ze szkoły: ${s.term}.`, s.note].filter(Boolean).join(' ');
+    this.term.textContent = [s.term && `${s.rare ? 'Nazwa naukowa' : 'Nazwa ze szkoły'}: ${s.term}.`, s.note].filter(Boolean).join(' ');
     // Rysunki są wpisane na stałe w kodzie modeli, bez niczego od użytkownika.
     this.picture.innerHTML = s.picture;
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {

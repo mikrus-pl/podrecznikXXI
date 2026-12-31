@@ -10,8 +10,8 @@ export interface Skin extends THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMater
 const HEAD = /* glsl */ `
   varying vec3 vAt;
   uniform vec3 uEye, uSun;
-  /** uLamp: 1 w świetle Słońca, 0 po jego zniknięciu (zostaje słaby niebieskawy blask, żeby było coś widać). uNear: 0 z daleka, 1 po zbliżeniu; wtedy pokazują się rzeczy umowne, których z daleka by nie było. */
-  uniform float uFade, uTime, uNear, uLamp;
+  /** uLamp: 1 w świetle Słońca, 0 po jego zniknięciu (zostaje słaby niebieskawy blask, żeby było coś widać). uFill: ile światła dostaje nocna strona od widza. uNear: 0 z daleka, 1 po zbliżeniu; wtedy pokazują się rzeczy umowne, których z daleka by nie było. */
+  uniform float uFade, uTime, uNear, uLamp, uFill;
   ${NOISE}
   float cover(float a) {
     float grain = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))));
@@ -75,7 +75,7 @@ export function skin(geometry: THREE.BufferGeometry, body: string, uniforms: Rec
   const eye = new THREE.Vector3(), sunLocal = new THREE.Vector3(), back = new THREE.Matrix4();
   const flat = (o.flat ?? 1).toFixed(5);
   const mesh = new THREE.Mesh(geometry, new THREE.ShaderMaterial({
-    uniforms: { uFade: { value: 1 }, uTime: { value: 0 }, uNear: { value: 0 }, uLamp: { value: 1 }, uEye: { value: eye }, uSun: { value: sunLocal }, ...uniforms },
+    uniforms: { uFade: { value: 1 }, uTime: { value: 0 }, uNear: { value: 0 }, uLamp: { value: 1 }, uFill: { value: 0 }, uEye: { value: eye }, uSun: { value: sunLocal }, ...uniforms },
     vertexShader: 'varying vec3 vAt; void main() { vAt = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
     fragmentShader: `${HEAD}\n${body}\n${o.raw ?? /* glsl */ `
       void main() {
@@ -93,6 +93,7 @@ export function skin(geometry: THREE.BufferGeometry, body: string, uniforms: Rec
         vec3 V = normalize(uEye - vAt);
         // Tarcza Słońca nie jest punktem, więc granica dnia i nocy jest odrobinę miękka.
         float mu0 = max(0.0, dot(N, uSun)) * smoothstep(-0.03, 0.05, dot(g, uSun)), mu = max(0.02, dot(g, V));
+        mu0 = max(mu0, uFill * max(0.0, dot(N, V)));
         gl_FragColor = vec4(max(vec3(0.0), look(n, N, mu0, mu, px)) * mix(vec3(0.2, 0.25, 0.36), vec3(1.0), uLamp), cover(uFade));
       }`}`,
   })) as unknown as Skin;

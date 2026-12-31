@@ -58,7 +58,9 @@ export interface Flow {
   dim: { value: number };
   /** Jak bardzo przygasić tarczę i czy odsłonić to, co jest za jej przednimi liniami (0–1). */
   faint: { value: number }; open: { value: number };
-  nose: THREE.Object3D; tail: THREE.Object3D; side: THREE.Object3D; cloud: THREE.Object3D;
+  nose: THREE.Object3D; tail: THREE.Object3D; cloud: THREE.Object3D;
+  /** Smuga powietrza uciekającego z planety bez tarczy. */
+  loss: THREE.Object3D;
 }
 
 /** Ile promieni Ziemi na sekundę leci chmura i jak rusza z miejsca. */
@@ -304,7 +306,7 @@ export function flow(site: THREE.Vector3, time: { value: number }): Flow {
   group.add(loss);
 
   const point = (x: number, y: number, z: number) => { const o = new THREE.Object3D(); o.position.set(x, y, z); group.add(o); return o; };
-  return { group, clock, guard, show, press, strip, dim, faint, open, nose: point(-NOSE, 0, 0), tail: point(4.6, 1.5, 0), side: point(-0.4, 2.75, 0.6), cloud: point(-5.2, 0.5, 0) };
+  return { group, clock, guard, show, press, strip, dim, faint, open, nose: point(-NOSE, 0, 0), tail: point(4.6, 1.5, 0), cloud: point(-5.2, 0.5, 0), loss: point(2.6, 0.75, 0) };
 }
 /** Kiedy czoło chmury dochodzi do tarczy, w sekundach od wybuchu. */
 export const ARRIVAL = 4.4;

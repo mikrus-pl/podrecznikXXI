@@ -63,7 +63,11 @@ export function sun(time: { value: number }) {
       void main() {
         vP = position.xy * 5.0;
         vec4 mv = modelViewMatrix * vec4(0.0, 0.0, 0.0, 1.0);
-        mv.xy += vP * length(modelMatrix[0].xyz);
+        // Płat prostopadły do linii oko–Słońce, a nie do ekranu: przy brzegu kadru korona rozeszłaby się z tarczą. Z bliska
+        // widać też trochę mniej niż połowę kuli, więc brzeg tarczy leży dalej niż jeden promień.
+        float unit = length(modelMatrix[0].xyz), away = max(1.02, length(mv.xyz) / unit);
+        vec3 to = normalize(-mv.xyz), side = normalize(cross(vec3(0.0, 1.0, 0.0), to)), top = cross(to, side);
+        mv.xyz += (side * vP.x + top * vP.y) * unit / sqrt(1.0 - 1.0 / (away * away));
         gl_Position = projectionMatrix * mv;
       }`,
     fragment: /* glsl */ `

@@ -165,10 +165,10 @@ const EARTH = /* glsl */ `
     vec3 c = mix(mix(sea, soil, on), vec3(0.82, 0.87, 0.92), sat(ice));
     float cl = clouds(n, 6, px), shade = clouds(normalize(n + uSun * 0.014), 4, px);
     vec3 v = normalize(uEye - vAt), h = normalize(v + uSun);
-    float sun = dot(n, uSun), day = max(0.0, sun + 0.05), glint = (1.0 - on) * (1.0 - cl) * step(0.0, sun);
+    float sun = dot(n, uSun), day = max(mu0, sun + 0.05), glint = (1.0 - on) * (1.0 - cl) * step(0.0, sun);
     vec3 col = c * mu0 * (1.0 - 0.55 * shade * (1.0 - cl)) + glint * vec3(1.0, 0.85, 0.64) * (0.55 * pow(max(0.0, dot(n, h)), 320.0) + 0.07 * pow(max(0.0, dot(n, h)), 22.0));
     // Zmierzch barwi chmury i ląd na ciepło.
-    vec3 dusk = mix(vec3(0.95, 0.6, 0.42), vec3(1.0), smoothstep(-0.02, 0.2, sun));
+    vec3 dusk = mix(vec3(1.0), vec3(0.95, 0.6, 0.42), smoothstep(0.2, -0.02, sun) * smoothstep(-0.3, -0.08, sun));
     col = mix(col * dusk, vec3(0.9, 0.93, 0.97) * dusk * day * (0.72 + 0.28 * cl), cl * 0.95);
     // Powietrze: niebieska mgiełka gęstnieje ku brzegowi tarczy.
     float air = pow(1.0 - mu, 3.2);

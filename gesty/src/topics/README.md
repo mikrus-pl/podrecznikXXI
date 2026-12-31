@@ -63,7 +63,7 @@ bez Reacta, bez DOM i bez plików z sieci: ten sam model działa w podglądzie, 
 ### Jak pisać pokaz (uwagi autora z 30 grudnia 2026)
 
 - Najpierw pytanie, na końcu odpowiedź na nie. Po drodze jedna myśl na krok i zawsze „dlaczego”, a nie wykaz części.
-- Bez fachowych słów w zdaniach, dopiskach i na obrazkach; pilnuje tego test. Nazwa ze szkoły stoi małym drukiem w `term`, gdy już wiadomo, co to jest.
+- Bez fachowych słów w zdaniach, dopiskach i na obrazkach; pilnuje tego test. Nazwa ze szkoły stoi małym drukiem w `term`, gdy już wiadomo, co to jest. Nazwa, której w szkole się nie używa, dostaje jeszcze `rare: true` (wtedy pisze się „Nazwa naukowa”).
 - Porównanie do czegoś z domu (kran, lampka, butelka napoju, piłka na sznurku), a model obok robi dokładnie to samo.
 - Jedno słowo znaczy jedno: jeśli „kulka” to proton, elektron nazywa się inaczej.
 - Plansza i jej części stoją zawsze w tych samych miejscach, a dopisek tuż przy swojej rzeczy. Nic nie skacze po ekranie.
