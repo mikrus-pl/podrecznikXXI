@@ -2,6 +2,7 @@ import './view.css';
 import type { Aim } from '../adapters/space';
 import type { Label, Level, Place, Show, Step } from '../playground/objects/shapes';
 import { Card, el, over, press } from './card';
+import { Notes } from './dopiski';
 import type { Hands } from './hands';
 import type { Topic } from './index';
 import { length, Player } from './player';
@@ -52,11 +53,6 @@ const HELP = [
   ['Dwie dłonie „stop”', 'złóż je: poziom wyżej'],
 ];
 
-/** Szerokość planszy pokazu; reszta ekranu zostaje dla modelu. */
-const PANEL = 0.46;
-/** Wysokość planszy, która stoi pod modelem; na niskim ekranie (telefon w poziomie) musi zająć więcej. Te same liczby ma `view.css`. */
-const low = (height: number) => (height <= 560 ? 0.47 : 0.36);
-
 /**
  * Widok jednego tematu: scena, podpisy, opis poziomu i sterowanie myszką, dotykiem i klawiaturą.
  * Nie zna Reacta ani kamery; gesty dłoni dokłada osobny plik `hands.ts`, ładowany dopiero na życzenie.
@@ -85,8 +81,9 @@ export class TopicView {
   private card = new Card(() => this.closeCard());
   private player = new Player((step) => this.perform(step), () => this.endShow());
   private pull: Pull;
-  /** Dopiski pokazu wprost na modelu. */
-  private pins = el('div', 'topic-pins');
+  private notes = new Notes();
+  /** Ile ekranu zajmują u dołu słowa pokazu, w pikselach; na telefonie stoją pod modelem, a nie na nim. */
+  private foot = 0;
   private ask = el('dialog', 'topic-ask');
   private choice = el('dialog', 'topic-ask topic-choice');
   private help = el('ul', 'topic-help');
@@ -151,10 +148,10 @@ export class TopicView {
     this.play.type = 'button';
     this.play.hidden = true;
     this.card.el.id = 'topic-card';
-    view.append(this.canvas, this.svg, this.labels, this.pins, this.card.el, this.help, this.status);
+    view.append(this.canvas, this.svg, this.labels, this.notes.el, this.card.el, this.help, this.status);
     this.strip.setAttribute('aria-label', 'Miejsca');
     this.strip.hidden = true;
-    this.root.append(view, this.strip, this.play, place, tools, this.player.el, this.ask, this.choice, this.video);
+    this.root.append(view, this.strip, this.play, place, tools, this.player.el, this.player.close, this.ask, this.choice, this.video);
     const far = () => Math.max(70, this.stage.width * 0.08);
     this.pull = new Pull(this.card.el, far, () => this.closeCard(), this.stop.signal);
     host.append(this.root);
@@ -320,6 +317,7 @@ export class TopicView {
   private ceiling = 14;
   private measure() {
     for (const t of this.tags) { t.w = t.el.offsetWidth; t.h = t.el.offsetHeight; }
+    this.notes.measure();
     const { top, left } = this.root.getBoundingClientRect(), taken = this.options.corner?.getBoundingClientRect();
     this.corner = taken ? { bottom: taken.bottom - top + 12, right: taken.right - left + 12 } : { bottom: 0, right: 0 };
     this.root.style.setProperty('--topic-corner', `${this.corner.bottom}px`);
@@ -346,7 +344,7 @@ export class TopicView {
     const seen = s.flying ? 0 : 1;
     this.labels.style.opacity = this.svg.style.opacity = this.player.open ? '0' : String(seen);
     this.labels.inert = !seen;
-    if (this.player.open) { this.pinUp(); return; }
+    if (this.player.open) { if (this.notes.place(s, { bottom: s.height - this.foot, corner: this.corner }, dt)) this.stale = true; return; }
     if (!seen) return;
     let changed = false;
     for (const [i, t] of this.tags.entries()) if (t.text !== t.level.text) {
@@ -421,26 +419,6 @@ export class TopicView {
         t.dot.setAttribute('cy', t.py.toFixed(1));
       });
     }
-  }
-
-  /**
-   * Dopiski pokazu stoją tuż nad miejscem, o którym mowa, i ze strzałką w nie. Pojawiają się dopiero, gdy kamera stanie,
-   * a zmieniają się tylko razem z krokiem, więc nic nie jeździ po ekranie.
-   */
-  private pinUp() {
-    const s = this.stage, wide = s.width < 720 || this.film?.wide ? s.width : s.width * (1 - PANEL), tags = this.staged?.tags ?? [];
-    this.pins.toggleAttribute('data-on', !s.flying);
-    const placed: { x: number; w: number; y: number; below: boolean }[] = [];
-    tags.forEach((t, i) => {
-      const e = this.pins.children[i] as HTMLElement, { x, y } = s.toScreen(t.at), w = e.offsetWidth, h = e.offsetHeight;
-      const left = Math.max(8, Math.min(wide - w - 8, x - w / 2)), clash = placed.some((p) => !p.below && Math.abs(p.x - left) < (p.w + w) / 2 + 60 && Math.abs(p.y - y) < h + 26);
-      // Drugi dopisek obok pierwszego idzie pod swoje miejsce, a tuż przy górnej krawędzi każdy.
-      const below = clash || y - h - 30 < (left < this.corner.right ? this.corner.bottom : 8);
-      placed.push({ x: left, w, y, below });
-      e.toggleAttribute('data-below', below);
-      e.style.transform = `translate(${left.toFixed(1)}px, ${(below ? y + 24 : y - h - 24).toFixed(1)}px)`;
-      e.style.setProperty('--at', `${Math.max(12, Math.min(w - 12, x - left)).toFixed(1)}px`);
-    });
   }
 
   // --- tabliczki i wskazywanie ---
@@ -528,7 +506,7 @@ export class TopicView {
     this.pointers.clear();
     this.stage.busy = true;
     this.stage.mirror = 0;
-    this.root.dataset.show = this.film.wide ? 'wide' : '';
+    this.root.dataset.show = '';
     // Dłonie na chwilę się wyłączają: w ruchu łatwo coś trącić i przerwać pokaz.
     this.hands?.rest(true);
     this.player.start(steps, !!this.hands);
@@ -536,14 +514,20 @@ export class TopicView {
 
   /** Krok pokazu: model ustawia się w opisanym stanie, a kamera staje przed właściwym poziomem. */
   private perform(step: Step) {
-    if (this.stage.width >= 720) { if (this.film?.wide) this.stage.lift = low(this.stage.height) / 2; else this.stage.aside = PANEL / 2; }
+    this.makeRoom();
     step.set?.();
     // Kamera rusza tylko wtedy, gdy krok mówi o czymś innym niż poprzedni.
     const place = step.place ?? this.stage.item.place;
     if (this.level !== step.level || !this.staged || this.staged.focus !== step.focus || (step.level > 1 && place !== this.stage.item.place)) this.stage.visit(step.level, step.focus, place);
     this.staged = step;
-    this.pins.replaceChildren(...(step.tags ?? []).map((t) => el('span', '', t.text)));
+    this.notes.set(step.tags ?? []);
     this.stale = true;
+  }
+
+  /** Unosi model nad słowa pokazu. Góra ich tła jest przezroczysta, więc model może na nią zachodzić. */
+  private makeRoom() {
+    this.foot = this.player.open && this.stage.width >= 720 ? this.player.el.offsetHeight * 0.84 : 0;
+    this.stage.lift = this.foot / this.stage.height / 2;
   }
 
   private endShow() {
@@ -555,9 +539,9 @@ export class TopicView {
     this.stage.busy = false;
     this.stage.mirror = 1;
     this.staged = null;
-    this.pins.replaceChildren();
+    this.notes.set([]);
     this.hands?.rest(false);
-    this.stage.aside = this.stage.lift = 0;
+    this.makeRoom();
     delete this.root.dataset.show;
     this.stage.visit(this.origin.level, undefined, this.origin.place);
     if (back) this.play.focus({ preventScroll: true });
@@ -767,7 +751,9 @@ export class TopicView {
   private resize() {
     this.resized = false;
     const box = this.canvas.parentElement!;
+    if (this.player.open) this.player.fit();
     this.stage.resize(Math.max(1, box.clientWidth), Math.max(1, box.clientHeight));
+    if (this.player.open) this.makeRoom();
     this.measure();
   }
 

@@ -2,7 +2,8 @@ import * as THREE from 'three';
 import { fading, rng, V } from '../../playground/objects/shapes';
 import { matter, type MatterOptions } from '../matter';
 import { bend, copies, type Copy, noise } from '../mesh';
-import { CH, chamber, f, forms, G, HALF, HEAT, inWedge, noiseTexture, OLIVINE, OLIVINE_CELL, Polyhedron, SHAPES, TEXNOISE, way } from './wspolne';
+import { gasBalls } from './piana';
+import { CH, chamber, type Dials, f, forms, G, HALF, HEAT, inWedge, noiseTexture, OLIVINE, OLIVINE_CELL, Polyhedron, SHAPES, TEXNOISE, way } from './wspolne';
 
 /**
  * Komora magmowa: soczewka stopu w kaszy z kryształów. Magma jest narysowana jako przejrzysta: każda powierzchnia
@@ -62,7 +63,9 @@ const MELT = /* glsl */ `
     return c * clear + sum;
   }`;
 
-export interface Chamber { group: THREE.Group; tick: (t: number, level: number) => void; marks: Record<'mush' | 'floor' | 'melt' | 'block' | 'gas' | 'feed', THREE.Vector3> }
+/** Co pokaz zmienia w komorze, 0–1: bez pływających kryształów, krople płynące w górę, bąbelki gazu i jak bardzo osłabł ucisk na nie. */
+export interface ChamberShow { plain: number; drops: number; gas: number; loose: number }
+export interface Chamber { group: THREE.Group; tick: (t: number, level: number) => void; show: ChamberShow; marks: Record<'mush' | 'floor' | 'melt' | 'block' | 'gas' | 'feed', THREE.Vector3> }
 
 export const olivineShape = (uneven = 0.08, seed = 2) => new Polyhedron(forms(OLIVINE_CELL, OLIVINE, uneven, seed)).still();
 /** Augit: krótki słup o prawie kwadratowym przekroju ze ściętymi narożami. */
@@ -70,9 +73,9 @@ export const augiteShape = () => new Polyhedron(forms([9.75, 8.9, 5.27], [[1, 0,
 /** Plagioklaz: płaska listewka. */
 export const plagioclaseShape = () => new Polyhedron(forms([8.17, 12.87, 7.1], [[0, 1, 0, 0.13], [1, 0, 0, 0.46], [0, 0, 1, 0.98], [1, 0, 1, 0.86], [1, 1, 0, 0.44]], 0.12, 9)).still();
 
-export function chamberRoom(time: THREE.IUniform<number>, eye: THREE.IUniform<THREE.Vector3>): Chamber {
+export function chamberRoom(time: THREE.IUniform<number>, eye: THREE.IUniform<THREE.Vector3>, dials: Dials): Chamber {
   const group = new THREE.Group(), r = rng(911);
-  const uniforms = { uT: time, uN: { value: noiseTexture() }, uEye: eye, uThick: { value: 1 } };
+  const uniforms = { uT: time, uN: { value: noiseTexture() }, uEye: eye, uThick: { value: 1 }, uWide: dials.uWide };
   const head = `${TEXNOISE}${HEAT}${MELT}`;
   /** Materiał rzeczy zanurzonych w stopie: ciepłe światło ze wszystkich stron, a na wierzchu żar po drodze. */
   const soaked = (o: MatterOptions, warm = 1, steps = 3) => {
@@ -87,7 +90,7 @@ export function chamberRoom(time: THREE.IUniform<number>, eye: THREE.IUniform<TH
     m.customProgramCacheKey = () => `${key}|${steps}`;
     return m;
   };
-  const OUT = 'float keep(vec3 p) { return max(-dot(p, NA), -dot(p, NB)); }';
+  const OUT = `float keep(vec3 p) { return min(max(-dot(p, NA), -dot(p, NB)), uWide > 0.0 && p.y > ${f(CH.c.y)} ? length(p.xz) - pipe(p.y, uWide) : 1.0); }`;
 
   // --- ściana komory od środka ---
   const d = V(0, 0, 0);
@@ -241,7 +244,40 @@ export function chamberRoom(time: THREE.IUniform<number>, eye: THREE.IUniform<TH
   const gas = swarm(new THREE.SphereGeometry(1, 14, 10), soaked({ color: '#ffd7ae', roughness: 0.12, wet: 1, rim: '#ff9a4a', rimPower: 1.6, env: 1.1 }, 0.35), bubbles);
 
   // Na poziomie całej góry pojedynczych kryształów nie widać.
-  for (const m of [...crystals, ...falling.map((x) => x.mesh), blockMesh, gas]) fading(m, (l) => Math.max(0, Math.min(1, (l - 1.2) / 0.35)));
+  const show: ChamberShow = { plain: 0, drops: 0, gas: 0, loose: 0 }, near = (l: number) => Math.max(0, Math.min(1, (l - 1.2) / 0.35));
+  for (const m of [...crystals, gas]) fading(m, near);
+  for (const m of [...falling.map((x) => x.mesh), blockMesh]) fading(m, (l) => near(l) * (1 - show.plain));
+
+  // Tylko w pokazie: gorętsze porcje magmy wypływają z głębi do komina, jak krople oleju w wodzie.
+  const lane = new THREE.CatmullRomCurve3([way(HALF).multiplyScalar(0.184).setY(-0.872), way(HALF).multiplyScalar(0.17).setY(-0.82), way(HALF).multiplyScalar(0.15).setY(-0.745), V(0.105, -0.665, 0.05), V(0.06, -0.59, 0), V(0.012, -0.525, -0.006), V(0, -0.45, 0), V(0, -0.3, 0), V(0, -0.05, 0)], false, 'centripetal');
+  const drops = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 40, 28), soaked({ color: '#ffb04a', roughness: 0.3, wet: 0.7, env: 0.5, rim: '#ff7a1c', rimPower: 1.6, shine: 'vec3 shine(vec3 p, vec3 c) { return c * vec3(0.62, 0.5, 0.36); }' }), 17);
+  drops.frustumCulled = false;
+  group.add(fading(drops, (l) => near(l) * show.drops));
+  const ahead = V(0, 0, 0), UP = V(0, 1, 0);
+  const flow = (t: number) => {
+    for (let i = 0; i < drops.count; i++) {
+      const u = (t * 0.075 + i / drops.count) % 1, room = THREE.MathUtils.smoothstep(u, 0.16, 0.27) * (1 - THREE.MathUtils.smoothstep(u, 0.42, 0.53)), swing = i * 2.4;
+      lane.getPointAt(u, one);
+      lane.getTangentAt(u, ahead);
+      // W zbiorniku krople są duże i płyną szeroko, a w szczelinie i w kominie robią się wąskie i długie.
+      one.x += room * 0.085 * Math.sin(swing); one.z += room * (0.035 * Math.cos(swing * 1.7) - 0.01); one.y += room * 0.022 * Math.sin(swing * 2.3);
+      const wide = (0.0115 + (u > 0.4 ? 0.0065 : 0)) * (1 - room) + (0.022 + 0.01 * Math.sin(swing * 3)) * room, end = Math.min(1, u * 14, (1 - u) * 14);
+      drops.setMatrixAt(i, m4.compose(one, qt.setFromUnitVectors(UP, ahead), sv.set(wide, wide * (2.3 - 1.2 * room), wide).multiplyScalar(Math.max(1e-4, end))));
+    }
+    drops.instanceMatrix.needsUpdate = true;
+  };
+
+  // Gaz ściśnięty przez skały: maleńkie bąbelki, które ledwo widać. Gdy ucisk na chwilę słabnie, trochę puchną.
+  const { mesh: tiny, balls } = gasBalls(260), seats: THREE.Vector4[] = [];
+  while (seats.length < balls.count) {
+    p.set((r() * 2 - 1) * CH.s.x, CH.c.y + (r() * 2 - 0.8) * CH.s.y, (r() * 1.7 - 1) * CH.s.z);
+    if (chamber(p.x, p.y, p.z) < -0.012 && !inWedge(p, -0.004) && inWedge(p, 0.1)) seats.push(new THREE.Vector4(p.x, p.y, p.z, r()));
+  }
+  group.add(fading(tiny, (l) => near(l) * show.gas));
+  const breathe = (t: number) => {
+    seats.forEach((q, i) => balls.setXYZW(i, q.x + 0.004 * Math.sin(t * 0.5 + q.w * 40), q.y + 0.004 * Math.cos(t * 0.4 + q.w * 60), q.z, (0.0014 + 0.0011 * q.w) * (1 + 1.5 * show.loose)));
+    balls.needsUpdate = true;
+  };
 
   const tick = (t: number, level: number) => {
     // Z daleka stop jest gęstszy: komora ma być jednym żarzącym się ciałem.
@@ -250,11 +286,14 @@ export function chamberRoom(time: THREE.IUniform<number>, eye: THREE.IUniform<TH
     for (const x of falling) place(x.mesh, x.list, t, -1, 0.012);
     place(blockMesh, blocks, t, -1, 0.004);
     place(gas, bubbles, t, 1, 0.006);
+    if (show.drops > 0) flow(t);
+    if (show.gas > 0) breathe(t);
   };
   tick(0, 2);
+  flow(0);
   const wall = (dir: THREE.Vector3) => edge(d.copy(dir).normalize(), V(0, 0, 0));
   return {
-    group, tick, marks: {
+    group, tick, show, marks: {
       mush: wall(way(HALF).multiplyScalar(0.9).setY(-0.12)).multiplyScalar(1.008), floor: wall(way(-1.5).multiplyScalar(0.5).setY(-0.36)).add(V(0, 0.02, 0)),
       melt: V(-0.13, -0.57, -0.06), block: V(0, 0, 0), gas: wall(way(0.95).multiplyScalar(0.45).setY(0.4)).add(V(0, -0.012, 0)), feed: FEED.clone().add(V(0, 0.006, 0)),
     },

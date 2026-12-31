@@ -11,7 +11,11 @@ const PER = 84, STAGES = 5, SIDES = 2, COUNT = PER * STAGES * SIDES, SIZE = 0.01
 const { min, max } = Math;
 const ease = (x: number) => { const t = min(1, max(0, x)); return t * t * (3 - 2 * t); };
 
-interface Drop { ways: THREE.CatmullRomCurve3[]; late: number; first: number; size: number }
+interface Drop {
+  ways: THREE.CatmullRomCurve3[]; late: number; first: number; size: number;
+  /** Miejsce w tłoku pod zamkniętymi drzwiczkami; ma je co druga kropla. */
+  crowd?: Vec;
+}
 
 export function blood() {
   const spots = pools(PER * STAGES), r = rng(5), drops: Drop[] = [];
@@ -39,6 +43,9 @@ export function blood() {
       late: r(), first: i % STAGES, size: SIZE * (0.8 + r() * 0.4),
     });
   }
+  // Osobny los, żeby reszta kropli została na swoich miejscach.
+  const q0 = rng(31);
+  drops.forEach((d, i) => { if (i % 2) d.crowd = (i < COUNT / 2 ? PLACE.tricuspid : PLACE.mitral).clone().add(V((i < COUNT / 2 ? 0.03 : 0.015) + (q0() * 2 - 1) * 0.1, -0.055 - q0() * 0.1, -0.02 - q0() * 0.05)); });
   const mesh = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 18, 12), matter({ roughness: 0.28, wet: 0.7, rim: '#40100c' }), COUNT);
   // Bez cieni na ścianach: wyglądały jak dziury.
   mesh.receiveShadow = true;
@@ -62,7 +69,11 @@ export function blood() {
         else if (stage === 3) k = ease((f - 0.07 - l * 0.16) / 0.24);
         else { k = 0.75 * ease((f - 0.03 - l * 0.12) / 0.34) + 0.25 * f; s = 1 - ease((k - 0.86) / 0.14); }
         d.ways[stage].getPoint(k, p);
-        if (stream.on > 0 && stage === stream.stage) {
+        if (stream.on > 0 && stage === 3 && stream.stage === 3 && d.crowd) {
+          // Napierają na zamknięte drzwiczki i odbijają się od nich.
+          w.copy(d.crowd).y += 0.03 * max(0, Math.sin(stream.t * 9 + i * 1.7));
+          p.lerp(w, stream.on);
+        } else if (stream.on > 0 && stage === stream.stage) {
           const u = (((stream.t * 0.34 + l + i * 0.618) % 1) + 1) % 1;
           p.lerp(d.ways[stage].getPoint(u, w), stream.on);
           s *= 1 - stream.on * (1 - ease(u / 0.12) * ease((1 - u) / 0.12));

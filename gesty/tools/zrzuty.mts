@@ -6,6 +6,11 @@
  *   npm run zrzuty -- komorka --przelot=1-2:0.5     kadr w połowie przelotu z poziomu 1 na 2
  *   npm run zrzuty -- komorka --rozmiar=375x812     inny rozmiar okna
  *   npm run zrzuty -- uklad-sloneczny --miejsce=mars --poziom=2   wybrane miejsce tematu, który ma ich kilka
+ *   npm run zrzuty -- serce --pokaz=1,2,5 --czas=3  kroki pokazu, 3 sekundy po ustawieniu się kamery; --pokaz=wszystkie bierze każdy
+ *   npm run zrzuty -- serce --pokaz=wszystkie --arkusz=3   wszystko w jednym obrazku, po 3 w rzędzie (kadry w kolejności)
+ *   npm run zrzuty -- serce --pokaz=7 --czas=1,3,5  jeden krok w kilku chwilach
+ *   npm run zrzuty -- serce --pokaz=7,8 --wlocie=0.3,0.5,0.7   kadry w drodze do kroku, licząc przelot od 0 do 1
+ *   npm run zrzuty -- serce --pokaz=wszystkie --sprawdz --rozmiar=375x812   bez zrzutów: czy słowa i dopiski mieszczą się i nie nachodzą
  *   npm run zrzuty -- komorka --pomiar              czas klatki przy 2560×1440 (krótko)
  *   npm run zrzuty -- komorka --pomiar --skad --poziom=3   co ile kosztuje
  *   --kod='wyrażenie'  uruchamiane przed zrzutem, np. do prób w shaderze
@@ -86,12 +91,40 @@ const run = async (code: string) => {
   if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description ?? r.exceptionDetails.text);
   return r.result.value;
 };
-const shot = async (name: string) => {
-  const { data } = await send('Page.captureScreenshot', { format: 'jpeg', quality: 90 });
+const columns = Number(opt('arkusz', '0')), sheet: string[] = [];
+const save = (name: string, data: string) => {
   const file = join(out, `${topic}-${name}${opt('nazwa', '')}.jpg`);
   writeFileSync(file, Buffer.from(data, 'base64'));
   console.log(file);
 };
+const shot = async (name: string) => {
+  await run('document.getAnimations().forEach((a) => { if (a.effect.getComputedTiming().endTime !== Infinity) a.finish(); })');
+  const { data } = await send('Page.captureScreenshot', { format: 'jpeg', quality: 90 });
+  if (columns) sheet.push(data); else save(name, data);
+};
+/** Wszystkie kadry na jednym obrazku. */
+const paste = async () => {
+  const w = Math.min(W, Math.round(2160 / columns)), h = Math.round((H * w) / W);
+  await send('Emulation.setDeviceMetricsOverride', { width: w * columns, height: h * Math.ceil(sheet.length / columns), deviceScaleFactor: 1, mobile: false });
+  await run(`document.documentElement.innerHTML = '<body style="margin:0;display:grid;grid-template-columns:repeat(${columns},${w}px);background:#000">' + ${JSON.stringify(sheet.map((d) => `<img src="data:image/jpeg;base64,${d}" style="width:100%;display:block">`).join(''))} + '</body>'; Promise.all([...document.images].map((i) => i.decode()))`);
+  save('arkusz', (await send('Page.captureScreenshot', { format: 'jpeg', quality: 88 })).data);
+};
+/** Co w tym kroku pokazu się nie mieści albo na siebie nachodzi. */
+const CHECK = `(() => {
+  const box = (e) => e.getBoundingClientRect(), root = box(document.querySelector('.topic')), show = document.querySelector('.topic-show'), out = [], b = box(show);
+  if (b.bottom > root.bottom + 1 || b.top < root.top + root.height * 0.3) out.push('słowa zajmują ' + Math.round(b.height) + ' z ' + Math.round(root.height) + ' px');
+  const buttons = [...show.querySelectorAll('.topic-row button')].map(box).filter((x) => x.height);
+  if (buttons.some((x) => Math.abs(x.top - buttons[0].top) > 2) || buttons.at(-1).right > root.right) out.push('przyciski się nie mieszczą');
+  const text = [...document.querySelectorAll('.topic-say :is(h3, p)')].map(box).filter((x) => x.height), foot = innerWidth < 720 ? b.top : Math.min(...text.map((x) => x.top));
+  const notes = [...document.querySelectorAll('.topic-pins span:not([data-off])')].map((e) => ({ t: e.textContent, r: box(e) })), x = box(document.querySelector('.topic > .topic-x'));
+  const hit = (p, q) => Math.min(p.right, q.right) - Math.max(p.left, q.left) > 1 && Math.min(p.bottom, q.bottom) - Math.max(p.top, q.top) > 1;
+  notes.forEach(({ t, r }, i) => {
+    if (r.left < root.left || r.right > root.right || r.top < root.top || r.bottom > foot + 1) out.push('dopisek „' + t + '” poza kadrem');
+    if (hit(r, x)) out.push('dopisek „' + t + '” na przycisku ×');
+    for (const n of notes.slice(i + 1)) if (hit(r, n.r)) out.push('dopiski „' + t + '” i „' + n.t + '” nachodzą na siebie');
+  });
+  return out;
+})()`;
 
 const ABLATION = `(() => {
   const st = __temat.view.stage, ms = () => st.bench(8).ms, all = ms(), out = [];
@@ -111,6 +144,8 @@ const size = bench ? [2560, 1440] : [W, H];
 await send('Emulation.setDeviceMetricsOverride', { width: size[0], height: size[1], deviceScaleFactor: 1, mobile: false });
 const slow = Number(opt('wolno', '1'));
 if (slow > 1) await send('Emulation.setCPUThrottlingRate', { rate: slow });
+// Bez podmiany modułów na żywo: gdy ktoś obok zapisuje pliki, strona nie może się przeładować w pół zrzutu.
+await send('Page.addScriptToEvaluateOnNewDocument', { source: 'window.WebSocket = class { addEventListener() {} removeEventListener() {} send() {} close() {} };' });
 const began = Date.now();
 await send('Page.navigate', { url: url + page });
 while (!(await run('!!window.__temat').catch(() => false))) { if (broken) process.exit(1); await sleep(150); }
@@ -119,14 +154,30 @@ await run(`document.head.append(Object.assign(document.createElement('style'), {
 await run(`__temat.view.stage.chosen = true; __temat.view.stage.setQuality('${quality}')`);
 const count = await run('__temat.view.levels.length');
 const flight = /^(\d)-(\d):[\d.,]+$/.exec(opt('przelot', ''));
+const parts = opt('wlocie', ''), times = (parts || opt('czas', '3')).split(',').map(Number), film = opt('pokaz', '');
 const levels = opt('poziom', '') ? opt('poziom', '').split(',').map(Number) : Array.from({ length: count }, (_, i) => i + 1);
-if (flight) {
+if (film) {
+  await run(`__temat.show(${opt('poziom', '1')}, 0, 0, 0, 1${opt('miejsce', '') && `, '${opt('miejsce', '')}'`})`);
+  let steps = film === 'wszystkie' ? [1] : film.split(',').map(Number);
+  for (let i = 0; i < steps.length; i++) for (const [j, time] of times.entries()) {
+    // Czasy liczą się od początku kroku, więc kolejny kadr przesuwa go tylko o różnicę (0,4 s zajmuje samo ustawienie kadru).
+    const now = await run(parts ? `__temat.pass(${steps[i]}, ${time}, ${!j})` : `__temat.lesson(${steps[i]}, ${Math.max(0, j ? time - times[j - 1] - 0.45 : time)})`) as { steps: number; say: string };
+    if (film === 'wszystkie' && steps.length === 1) steps = Array.from({ length: now.steps }, (_, k) => k + 1);
+    if (args.includes('--sprawdz')) { for (const x of (await run(CHECK)) as string[]) console.log(`${W}x${H} krok ${steps[i]} „${now.say}”: ${x}`); continue; }
+    const bad = await run('__temat.faults()');
+    if (bad) console.error(`krok ${steps[i]}: BŁĘDNE PIKSELE: ${bad}`);
+    if (opt('kod', '')) console.log(await run(opt('kod', '')));
+    await run('__temat.view.frame(1 / 60)');
+    await shot(`krok${steps[i]}${times.length > 1 ? 'abcdefgh'[j] : ''}`);
+  }
+  if (args.includes('--sprawdz')) console.log(`${W}x${H}: sprawdzone kroki: ${steps.length}`);
+} else if (flight) {
   for (const part of opt('przelot', '').split(':')[1].split(',')) {
     await run(`__temat.fly(${flight[1]}, ${flight[2]}, ${part})`);
     await shot(`przelot-${flight[1]}-${flight[2]}-${part}`);
   }
 } else for (const l of levels) {
-  await run(`__temat.show(${l}, ${opt('czas', '3')}, ${opt('obrot', '0')}, ${opt('wzniesienie', '0')}, ${opt('zblizenie', '1')}${opt('miejsce', '') && `, '${opt('miejsce', '')}'`})`);
+  await run(`__temat.show(${l}, ${times[0]}, ${opt('obrot', '0')}, ${opt('wzniesienie', '0')}, ${opt('zblizenie', '1')}${opt('miejsce', '') && `, '${opt('miejsce', '')}'`})`);
   if (bench) {
     // Bez własnego kodu: ile kosztuje cała klatka i ile zyskujemy bez cieni, obiektywu, poświaty oraz bez każdej drogiej bryły.
     if (args.includes('--skad')) console.log(await run(opt("kod", "") || ABLATION));
@@ -140,5 +191,6 @@ if (flight) {
   await run('__temat.view.frame(1 / 60)');
   await shot(String(l));
 }
+if (columns && sheet.length) await paste();
 clearTimeout(limit);
 process.exit(0);

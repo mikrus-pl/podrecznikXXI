@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { between, type Fade, fading, mark, V } from '../../playground/objects/shapes';
 import { NOISE, veil } from '../matter';
+import { arrow, FORCE, ring, WARM } from '../znaki';
 import { FLOW } from './roj';
 import { bands, RING, ringProfile } from './obrazy';
 import { type Skin, skin } from './skora';
@@ -280,6 +281,23 @@ float grains(vec2 m, float s) {
     }
   };
   place(0);
+
+  // --- skąd ciemna przerwa: lód okrąża tam Saturna dwa razy szybciej niż Mimas, więc spotykają się zawsze w tym samym miejscu ---
+  const GAP = 1.99, MEET = -76 * DEG, bit = veil(new THREE.SphereGeometry(0.036, 20, 14), { fragment: 'varying vec3 vN, vV; uniform float uFade; void main() { gl_FragColor = vec4(vec3(1.0, 0.96, 0.9) * (0.7 + 0.5 * abs(dot(normalize(vN), normalize(vV)))), uFade); }' });
+  const jerk = arrow(FORCE, 0.02, true), lane = ring(0.1, WARM, time), towards = V(0, 0, 0);
+  let tugs = false, way = 0, last = 0, rush = 1, meets = 0;
+  group.add(fading(new THREE.Group(), () => (tugs ? 1 : 0)).add(bit, jerk.group, lane));
+  const pull = () => {
+    const m = moons[0], a = MEET + 0.15 + (way / DAY / m.days) * Math.PI * 2;
+    // W pokazie Mimas i lód ruszają tuż przed spotkaniem.
+    m.holder.position.set(Math.cos(a) * m.at, 0, -Math.sin(a) * m.at);
+    const b = MEET + 2 * (a - MEET);
+    bit.position.set(Math.cos(b) * GAP, 0.02, -Math.sin(b) * GAP);
+    lane.position.copy(bit.position);
+    const gap = Math.atan2(Math.sin(b - a), Math.cos(b - a)), far = towards.copy(m.holder.position).sub(bit.position).length();
+    meets = THREE.MathUtils.smoothstep(0.62 - Math.abs(gap), 0, 0.3);
+    jerk.set(bit.position, towards.normalize(), far * 0.66, meets);
+  };
   const at = (r: number, az: number, y = 0) => mark(group, V(Math.sin(az * DEG) * r, y, Math.cos(az * DEG) * r));
   const site = new THREE.Group();
   site.position.copy(patch);
@@ -294,11 +312,18 @@ float grains(vec2 m, float s) {
       mimas: moons[0].holder, enceladus: enceladus.holder, titan: moons[5].holder, iapetus: moons[6].holder,
       sky: at(0.985, -78, 0.16),
     },
+    /** Pokazuje w przyspieszeniu, jak Mimas szarpie lód w przerwie. */
+    tug(on: boolean) { if (on !== tugs) { tugs = on; way = on ? -0.16 * DAY * moons[0].days : last; rush = 1; } },
     tick(t: number, level: number) {
+      const dt = THREE.MathUtils.clamp(t - last, 0, 0.1);
+      last = t;
+      // Samo spotkanie leci wolniej, żeby było je widać.
+      rush += ((tugs ? 6 - 4.4 * meets : 1) - rush) * (1 - Math.exp(-dt * 4));
+      way = tugs ? way + dt * rush : t;
       spin.rotation.y = (t / DAY / 0.444) * Math.PI * 2;
       clump.value = THREE.MathUtils.smoothstep(level, 2.12, 2.55);
       open.value = THREE.MathUtils.smoothstep(level, 2.8, 2.97);
-      if (level > 1.4 && level < 3) place(t);
+      if (level > 1.4 && level < 3) { place(way); if (tugs) pull(); }
     },
   };
 }

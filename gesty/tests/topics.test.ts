@@ -92,7 +92,8 @@ function stageOf(name: string, body: ConstructorParameters<typeof Item>[2]) {
     Object.defineProperty(w, k, d);
   }
   let now = 0;
-  const s = w as unknown as TopicWorld & { keep(): void; zoom(k: number): void };
+  // Poza pokazem słowa nie zabierają modelowi miejsca.
+  const s = Object.assign(w, { lift: 0 }) as unknown as TopicWorld & { keep(): void; zoom(k: number): void };
   const run = (seconds: number) => { for (let t = 0; t < seconds; t += 1 / 30) { s.keep(); s.step((now += 33), 1 / 30); } };
   /** Jak daleko od środka ekranu jest oglądane miejsce (1 = brzeg) i jaką część wysokości zajmuje. */
   const seen = () => {
@@ -161,21 +162,23 @@ for (const topic of TOPICS) test(`temat „${topic.title}”: pokazy da się obe
       for (let t = 0; t < 2; t += 1 / 20) w.step((now += 50), 1 / 20);
       assert.ok(s.say.length <= 46 && s.more.length <= 150, `za długi krok: ${s.say} (${s.say.length}, ${s.more.length})`);
       // Pokaz jest dla kogoś, kto widzi to pierwszy raz: fachowe nazwy mogą stać tylko w `term`.
-      const hard = /tranzystor|dren|napięci|bramk|NAND|mitochondri|syntaz|ATP|proton|neutron|kwark|gluon|nukleotyd|aminokwas|wodorow|magm|oliwin|jądr|orbit|rezonans|zastawk|przedsion|komora|komory|aort|tętnic|skurcz|wieńcow|siatków|pręcik|czop[ek]|rodops|retinal|rogów|tęczów|źrenic|magnetosfer|magnetopauz|koronaln|rozbłysk|plazm|protuberancj|(^|\s)jon(y|ów|ami)\b|cieplarnian|stycz(n|nej)|bezwładnoś/i.exec(`${s.say} ${s.more} ${s.picture.replace(/<[^>]*>/g, ' ')} ${(s.tags ?? []).map((t) => t.text)}`);
+      const hard = /tranzystor|dren|napięci|bramk|NAND|mitochondri|syntaz|ATP|proton|neutron|kwark|gluon|nukleotyd|aminokwas|wodorow|magm|oliwin|jądr|orbit|rezonans|zastawk|przedsion|komora|komory|aort|tętnic|skurcz|wieńcow|siatków|pręcik|czop[ek]|rodops|retinal|rogów|tęczów|źrenic|magnetosfer|magnetopauz|koronaln|rozbłysk|plazm|protuberancj|(^|\s)jon(y|ów|ami)\b|cieplarnian|stycz(n|nej)|bezwładnoś/i.exec(`${s.say} ${s.more} ${(s.tags ?? []).map((t) => (typeof t.text === 'string' ? t.text : t.text()))}`);
       assert.equal(hard, null, `${s.say}: trudne słowo „${hard?.[0]}”`);
-      assert.ok((s.tags?.length ?? 0) <= 2, `${s.say}: za dużo dopisków`);
-      for (const { text, at } of s.tags ?? []) {
+      assert.ok((s.tags?.length ?? 0) <= 4, `${s.say}: za dużo dopisków`);
+      for (const { text: t, at } of s.tags ?? []) {
+        const text = typeof t === 'string' ? t : t();
         assert.ok(text.length <= 26, `za długi dopisek: ${text}`);
         assert.ok(at.getWorldPosition(p).distanceTo((s.focus?.at ?? l.anchor).getWorldPosition(q)) < (s.focus?.radius ?? l.radius) * 2.2, `dopisek „${text}” jest poza kadrem`);
       }
-      assert.ok(s.picture.startsWith('<svg viewBox="0 0 560 420">') && !/NaN|undefined/.test(s.picture), `${s.say}: błąd w obrazku`);
-      for (const [, size] of s.picture.matchAll(/font-size="([\d.]+)"/g)) assert.ok(Number(size) >= 26, `${s.say}: za mały napis na obrazku (${size})`);
       // Zbliżenie zostaje w obrębie swojego poziomu; inaczej mgła, światło i szczegóły byłyby z innego miejsca.
       if (s.focus) {
         s.focus.at.getWorldPosition(p);
         l.anchor.getWorldPosition(q);
-        assert.ok(p.toArray().every(Number.isFinite) && p.distanceTo(q) < l.radius * 1.5, `${s.say}: zbliżenie poza poziomem`);
-        assert.ok(s.focus.radius <= l.radius && s.focus.radius > l.radius * 0.2, `${s.say}: zbliżenie ${(s.focus.radius / l.radius).toFixed(2)} poziomu`);
+        // Na pierwszym poziomie pokaz może się też oddalić, np. żeby obok oka stanęło drzewo.
+        assert.ok(p.toArray().every(Number.isFinite) && p.distanceTo(q) < l.radius * (s.level === 1 ? 4 : 1.5), `${s.say}: zbliżenie poza poziomem`);
+        // Szeroka scena ma mały promień na wysokość, a liczy się to, ile jej widać w poprzek.
+        const across = s.focus.radius * (s.focus.wide ?? 1);
+        assert.ok(s.focus.radius <= l.radius * (s.level === 1 ? 5 : 1.6) && across > l.radius * 0.2, `${s.say}: zbliżenie ${(across / l.radius).toFixed(2)} poziomu`);
       }
     }
     end();
@@ -187,7 +190,7 @@ for (const topic of TOPICS) test(`temat „${topic.title}”: pokazy da się obe
   }
 });
 
-test('pokaz procesora: krany i lampki robią to, co mówi plansza', async () => {
+test('pokaz procesora: krany i lampki robią to, co mówią słowa', async () => {
   const topic = TOPICS.find((t) => t.id === 'mikroprocesor')!, body = (await topic.load())(), w = new TopicWorld(topic.title, body);
   const { steps, end } = body.show!;
   let now = 0;

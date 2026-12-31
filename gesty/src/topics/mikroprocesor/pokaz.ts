@@ -1,87 +1,79 @@
 import type * as THREE from 'three';
 import { type Show, type Step, V } from '../../playground/objects/shapes';
-import { NM } from './miary';
-import { arrow, circle, group, lamp, path, pic, rect, text } from '../plansza';
+import type { CrewAct, crews } from './grupka';
+import type { equation, NumbersAct, numbers } from './liczby';
+import { MM, NM, UM } from './miary';
+import type { adder } from './sumator';
+import type { Transistor } from './tranzystor';
 
 /**
  * Pokaz „Jak komputer liczy 2 + 2” dla kogoś, kto nigdy o tym nie słyszał. Tranzystor to kran dla prądu, sygnał to lampka,
- * a dodawanie to gaszenie i zapalanie lampek. Fachowe nazwy padają najwyżej raz, małym drukiem.
+ * a dodawanie to gaszenie i zapalanie lampek. Wszystko dzieje się na modelu: kran z kurkiem na poziomie 4, liczby z lampek na drutach
+ * poziomu 2, dwa krany przy odpływie i pięć takich grupek na poziomie 3. Fachowe nazwy padają najwyżej raz, małym drukiem.
  */
 type Bit = 0 | 1;
 
-/** Rura z zasuwą: zamknięta zatrzymuje kulki, otwarta je przepuszcza. Środek zasuwy w (280, y). */
-const valve = (y: number, open: boolean) => {
-  const up = open ? -66 : 0;
-  const balls = Array.from({ length: open ? 11 : 6 }, (_, i) => `<circle r="11" cx="0" cy="${y - 14 + (i % 2) * 28}" class="${open ? 'run' : 'bounce'}" style="animation-delay:${(-i * (open ? 0.38 : 0.55)).toFixed(2)}s"/>`).join('');
-  return rect(20, y - 36, 520, 72, 10, 'pipe') + balls
-    + `<g transform="translate(0 ${up})">${rect(268, y - 36, 24, 72, 4, open ? 'warm-fill' : 'metal')}${rect(274, y - 92, 12, 60, 0, 'metal')}${rect(232, y - 108, 96, 22, 11, open ? 'warm-fill' : 'metal')}</g>`;
-};
-/** Zwykły kran kuchenny z kapiącą wodą. */
-const tap = () => path('M30 92h110a40 40 0 0 1 40 40v26', 'faucet') + path('M96 86V52', 'stem') + path('M66 48h60', 'grip-bar')
-  + [0, 1, 2, 3].map((i) => `<ellipse cx="180" cy="176" rx="7" ry="11" class="water" style="animation:topic-fall 1.6s ${(-i * 0.4).toFixed(1)}s linear infinite"/>`).join('');
+/** Co robi model w danym kroku; czego tu nie ma, tego w pokazie nie widać. */
+export interface Scene { ask?: 'pytanie' | 'odpowiedz'; tap?: Bit | 'blink'; rows?: NumbersAct; pair?: CrewAct; five?: boolean; inputs?: [Bit, Bit] }
 
-/** Rząd lampek wartych 4, 2 i 1. */
-const row = (n: number, y: number, r = 26, cls = '', worth = false) => group(cls, ...[4, 2, 1].map((v, i) => lamp(80 + i * 110, y, !!(n & v), r) + (worth ? text(80 + i * 110, y - r - 24, String(v), 30, 'dim') : '')));
-
-const counting = () => pic(text(80, 34, '4', 32, 'one'), text(190, 34, '2', 32, 'one'), text(300, 34, '1', 32, 'one'), text(356, 33, 'tyle są warte', 26, 'dim', 'start'),
-  ...[1, 2, 3, 4].map((n, i) => row(n, 88 + i * 90, 25, `r${i + 1}`) + group(`r${i + 1}`, text(420, 100 + i * 90, `= ${n}`, 42))));
-
-/** 2 + 2: dwie lampki warte 2 gasną, a zapala się jedna warta 4. */
-const adding = () => pic(row(2, 92, 30, '', true), row(2, 206, 30), text(424, 104, '= 2', 40), text(424, 218, '= 2', 40), text(20, 160, '+', 44, 'dim'),
-  path('M30 268H500', 'rule'), group('r3', row(4, 332, 30), text(424, 344, '= 4', 46, 'one')),
-  // Dwie dwójki łączą się i wędrują na miejsce czwórki.
-  `<g class="hop">${circle(190, 92, 15, 'spark')}</g><g class="hop late">${circle(190, 206, 15, 'spark')}</g>`);
-
-/**
- * Dlaczego lampka gaśnie: prąd idzie z góry do lampki albo, gdy oba krany pod spodem są odkręcone, ucieka do odpływu.
- * Naprawdę pilnują tego jeszcze dwa górne krany, które odcinają dopływ; tu wystarczy sama zasada.
- */
-const team = (a: Bit, b: Bit) => {
-  const both = a && b, plate = (y: number, on: Bit) => `<g transform="translate(${on ? -58 : 0} 0)">${rect(222, y - 9, 76, 18, 4, on ? 'warm-fill' : 'metal')}${rect(196, y - 7, 34, 14, 3, 'metal')}</g>`;
-  const wire = (y: number, on: Bit) => path(`M112 ${y}H${on ? 138 : 196}`, `wire ${on ? 'v1' : 'v0'}`);
-  return pic(path('M226 24V372M294 24V88H372M294 128V372M372 128H294', 'channel'), wire(196, a), wire(300, b), plate(196, a), plate(300, b), lamp(72, 190, !!a, 34), lamp(72, 294, !!b, 34),
-    ...[0, 1, 2, 3, 4].map((k) => (both ? `<circle cx="260" cy="20" r="11" class="ball" style="animation:topic-drain 2.6s ${(-k * 0.52).toFixed(2)}s linear infinite"/>` : `<circle cx="260" cy="20" r="11" class="ball" style="animation:topic-feed 2.4s ${(-k * 0.48).toFixed(2)}s linear infinite"/>`)),
-    both ? '' : circle(244, 170, 11, 'ball') + circle(274, 166, 11, 'ball'), lamp(440, 102, !both, 48), text(440, 226, both ? 'gaśnie' : 'świeci', 32, both ? 'zero' : 'one'), text(318, 372, 'odpływ', 30, 'dim', 'start'), text(318, 40, 'prąd', 30, 'dim', 'start'));
-};
-
-/** Pięć grupek dodaje dwie dwójki. Układ połączeń jest prawdziwy, tylko narysowany bez znaków fachowych. */
-const chain = () => {
-  const wire = (d: string, on: Bit, step: number) => path(d, 'wire') + path(d, `wire flow ${on ? 'v1' : 'v0'} r${step}`, 'pathLength="1"');
-  const crew = (x: number, y: number) => rect(x, y - 30, 56, 60, 10, 'box') + [[28, -12], [28, 12]].map(([p, q]) => circle(x + p, y + q, 6, 'metal')).join('');
-  return pic(
-    wire('M80 80H270', 1, 1), wire('M80 250H270', 1, 1), wire('M110 80V152H150', 1, 1), wire('M110 250V178H150', 1, 1),
-    wire('M206 165H236V104H270', 0, 2), wire('M236 165V226H270', 0, 2), wire('M236 226V352H270', 0, 2),
-    wire('M326 92H356V152H380', 1, 3), wire('M326 238H356V178H380', 1, 3), wire('M326 352H440', 1, 3), wire('M436 165H452', 0, 4),
-    crew(150, 165), crew(270, 92), crew(270, 238), crew(270, 352), crew(380, 165), lamp(46, 76, true, 28), lamp(46, 246, true, 28), text(46, 32, '2', 28, 'dim'), text(46, 322, '2', 28, 'dim'),
-    group('r4', lamp(486, 162, false, 30), text(542, 172, '2', 28, 'dim')), group('r3', lamp(476, 348, true, 32), text(542, 360, '4', 32, 'one')));
-};
-
-interface Handles {
-  transistor: (on: Bit | 'blink' | null) => void;
-  gate: (inputs: [Bit, Bit] | null) => void;
-  at: Record<'way' | 'lid' | 'first' | 'second' | 'cell' | 'wire', THREE.Object3D>;
+interface Stage {
+  play: (level: number, scene: Scene) => void;
+  end: () => void;
+  asked: ReturnType<typeof equation>; rows: ReturnType<typeof numbers>; pair: ReturnType<typeof crews>; five: ReturnType<typeof adder>;
+  tap: Transistor;
+  /** Krany na dnie wykopu z poziomu 2. */
+  floor: THREE.Object3D;
 }
 
-export function lesson({ transistor, gate, at }: Handles): Show {
-  const shut = () => transistor(0), open = () => transistor(1), put = (a: Bit, b: Bit) => () => gate([a, b]);
-  // Kran oglądamy z boku, trochę z góry: widać naraz drogę i to, co nad nią.
-  const near = { at: at.way, radius: 31 * NM, view: V(0.2, 0.32, 1).normalize() }, cell = { at: at.cell, radius: 104 * NM };
+export function lesson({ play, end, asked, rows, pair, five, tap, floor }: Stage): Show {
+  const step = (level: number, scene: Scene, s: Omit<Step, 'level' | 'set'>): Step => ({ level, set: () => play(level, scene), ...s });
+  const look = (at: THREE.Object3D, radius: number, x: number, y: number, wide = 1) => ({ at, radius, view: V(x, y, 1).normalize(), wide });
+  // Kran i grupki oglądamy z boku i trochę z góry: widać naraz drogę prądu i to, co nad nią. Lampki i pięć grupek bardziej z góry.
+  const chip = look(asked.middle, 9.6 * MM, -0.1, 0.6), one = look(tap.marks.middle, 50 * NM, 0.08, 0.45), count = look(rows.marks.row, 0.9 * UM, 0.06, 0.8, 1.36), sum = look(rows.marks.middle, 1.24 * UM, 0.06, 0.85);
+  const team = look(pair.marks.middle, 78 * NM, 0.05, 0.42), both = look(pair.marks.both, 112 * NM, 0.03, 0.42, 1.44), all = look(five.marks.middle, 174 * NM, 0.03, 1.1), near = look(tap.marks.top, 38 * NM, 0.05, 0.4);
   const steps: Step[] = [
-    { level: 1, picture: pic(text(280, 210, '2 + 2 = ?', 104), text(280, 300, 'jak on to robi?', 34, 'dim')), say: 'To on liczy wszystko w komputerze.', more: 'Gra, film i wiadomość to dla niego rachunki. Zobaczmy, jak radzi sobie z czymś prostym.', term: 'procesor' },
+    step(1, { ask: 'pytanie' }, { focus: chip, say: 'To on liczy wszystko w komputerze.', more: 'Gra, film i wiadomość to dla niego rachunki. Damy mu coś prostego: 2 + 2. Pytanie biegnie do niego po ścieżkach.', term: 'procesor' }),
 
-    { level: 4, set: shut, focus: near, tags: [{ text: 'kran dla prądu', at: at.lid }], picture: pic(tap(), valve(340, false), text(330, 100, 'zwykły kran', 30, '', 'start'), text(330, 138, 'puszcza wodę', 28, 'dim', 'start'), text(540, 410, 'ten jest dla prądu', 28, 'dim', 'end')), say: 'W środku są maleńkie krany.', more: 'Jest ich ponad 10 miliardów. Zamiast wody płynie w nich prąd: te białe kulki.', term: 'tranzystor' },
-    { level: 4, set: shut, focus: near, tags: [{ text: 'tu nie ma przejścia', at: at.way }], picture: pic(valve(220, false), text(280, 340, 'zakręcony', 40, 'zero')), say: 'Kran zakręcony: prąd nie płynie.', more: 'Kulki dochodzą do zamkniętego miejsca i zawracają. Żadna nie przechodzi na drugą stronę.' },
-    { level: 4, set: open, focus: near, tags: [{ text: 'sygnał przyszedł tędy', at: at.lid }], picture: pic(arrow(280, 6, 280, 64, 'warm', 9), valve(240, true), text(320, 44, 'sygnał', 34, 'one', 'start'), text(280, 350, 'odkręcony', 40, 'one')), say: 'Kran odkręcony: prąd płynie.', more: 'Odkręca go sygnał, czyli prąd, który przyszedł innym kabelkiem. Dlatego jeden kran może odkręcić następny.' },
-    { level: 4, set: () => transistor('blink'), focus: near, picture: pic(lamp(150, 150, false, 66), lamp(410, 150, true, 66), text(150, 320, '0', 84, 'zero'), text(410, 320, '1', 84, 'one'), text(150, 380, 'nie ma prądu', 28, 'dim'), text(410, 380, 'jest prąd', 28, 'dim')), say: 'Komputer zna tylko dwie cyfry.', more: 'Kabelek z prądem to 1, kabelek bez prądu to 0. Narysujemy to jako lampkę: świeci albo nie świeci.' },
+    step(4, { tap: 0 }, {
+      focus: one, tags: [{ text: 'kurek', at: tap.marks.hub, side: 1, tone: 'plain' }, { text: 'zasuwa', at: tap.marks.plate, side: 1, tone: 'plain' }, { text: 'prąd', at: tap.marks.crowd, side: -1 }],
+      say: 'W środku są maleńkie krany.', more: 'Jest ich ponad 10 miliardów. Ten jest zakręcony: prąd, czyli białe kulki, odbija się od zasuwy. Lampka nie świeci.', term: 'tranzystor', note: 'Kurek, zasuwę, kabelek i lampkę dorysowaliśmy.',
+    }),
+    step(4, { tap: 1 }, {
+      focus: one, tags: [{ text: 'sygnał', at: tap.marks.wire, side: -1 }, { text: 'prąd dopływa', at: tap.marks.drain, side: 1, when: () => tap.flowing }],
+      say: 'Sygnał odkręca kran i prąd płynie.', more: 'Sygnał to też prąd, tylko z innego kabelka. Dlatego jeden kran może odkręcić następny.', note: 'Naprawdę nic się tu nie kręci: sygnał przyciąga kulki i otwiera im drogę.',
+    }),
+    step(4, { tap: 'blink' }, {
+      focus: near, tags: [{ text: () => (tap.flowing ? 'jest prąd: 1' : 'nie ma prądu: 0'), at: tap.marks.bulb, side: 1 }],
+      say: 'Komputer zna tylko dwie cyfry.', more: 'Jest prąd i lampka świeci: to 1. Nie ma prądu i lampka jest ciemna: to 0. Komputerowi to wystarcza.',
+    }),
 
-    { level: 2, tags: [{ text: 'sygnał biegnie kabelkiem', at: at.wire }], picture: counting(), say: 'Z lampek układa się liczby.', more: 'Każda jest coś warta: 1, 2 albo 4. Dodaj te, które świecą. Trzy to dwa i jeden.' },
-    { level: 2, picture: adding(), say: 'A teraz 2 + 2.', more: 'Dwie dwójki to cztery. Na dole ma więc świecić tylko lampka warta 4. Ale kto o tym decyduje?' },
+    step(2, { rows: 'licz' }, {
+      focus: count, tags: [{ text: 'tyle jest warta', at: rows.marks.worth, side: -1, tone: 'plain' }],
+      say: 'Z lampek układa się liczby.', more: 'Każda jest coś warta: 4, 2 albo 1. Liczą się tylko te, które świecą. Dwa i jeden to trzy.', term: 'system binarny', note: 'Lampki dorysowaliśmy, żeby było widać, w których kabelkach jest prąd.',
+    }),
+    step(2, { rows: 'dodaj' }, { focus: sum, say: 'A teraz 2 + 2.', more: 'Dwie dwójki to jedna czwórka. W wyniku ma więc świecić tylko lampka warta 4. Kto o tym decyduje?' }),
+    step(2, {}, {
+      only: true, focus: look(floor, 1.3 * UM, 0.1, 0.9), tags: [{ text: 'tu są krany', at: floor }],
+      say: 'Decydują krany na samym dole.', more: 'Sygnały schodzą do nich piętro po piętrze. Krany zapalają i gaszą lampki wyniku. Z bliska widać je poziom głębiej.',
+    }),
 
-    { level: 3, set: put(1, 0), focus: cell, tags: [{ text: 'odkręcony', at: at.first }, { text: 'zakręcony', at: at.second }], picture: team(1, 0), say: 'Skąd wiadomo, co zgasić, a co zapalić?', more: 'Prąd idzie do lampki albo do odpływu. Odpływu pilnują dwa krany, jeden za drugim. Jeden jest zakręcony, więc lampka świeci.' },
-    { level: 3, set: put(1, 1), focus: cell, tags: [{ text: 'prąd ucieka tędy', at: at.second }], picture: team(1, 1), say: 'Odkręcone oba? Lampka gaśnie.', more: 'Teraz cały prąd ucieka do odpływu. Krany niczego nie rozumieją, a jednak zdecydowały.', term: 'bramka logiczna' },
-
-    { level: 2, picture: chain(), say: 'Takie grupki kranów razem umieją dodawać.', more: 'Podają sobie sygnał, a każda decyduje o jednej rzeczy. Weszły dwie dwójki, na końcu świeci czwórka.' },
-    { level: 1, picture: pic(text(280, 200, '2 + 2 = 4', 104, 'one'), text(280, 290, 'miliardy takich rachunków', 32, 'dim'), text(280, 332, 'w każdej sekundzie', 32, 'dim')), say: 'I to cały sekret.', more: 'Komputer nie myśli. Bardzo szybko odkręca i zakręca miliardy maleńkich kranów.' },
+    step(3, { pair: 'jeden', inputs: [1, 0] }, {
+      focus: team, tags: [{ text: 'odpływ', at: pair.one.marks.drain, side: -1, tone: 'plain' }, { text: 'zakręcony', at: pair.one.marks.shut, side: 1 }, { text: 'lampka świeci', at: pair.one.marks.lamp, side: 1 }],
+      say: 'O lampce decydują dwa krany.', more: 'Sterują nimi dwie dwójki u góry. Świeci tylko jedna, więc drugi kran jest zakręcony. Prąd nie ucieka do odpływu i zapala lampkę.', note: 'Lampki, kurki i odpływ dorysowaliśmy. Strzałki pokazują umowny kierunek prądu, a kulki biegną w drugą stronę.',
+    }),
+    step(3, { pair: 'oba', inputs: [1, 1] }, {
+      focus: team, tags: [{ text: 'prąd ucieka', at: pair.one.marks.drain, side: -1, when: () => pair.one.dark }, { text: 'lampka gaśnie', at: pair.one.marks.lamp, side: 1, tone: 'cold', when: () => pair.one.dark }],
+      say: 'Dwa sygnały naraz? Lampka gaśnie.', more: 'Świecą obie dwójki, więc oba krany są odkręcone i prąd ucieka do odpływu. Krany niczego nie rozumieją, a jednak zdecydowały.', term: 'bramka logiczna', note: 'Naprawdę dwa inne krany odcinają wtedy jeszcze dopływ.',
+    }),
+    step(3, { pair: 'nastepna', inputs: [1, 1] }, {
+      focus: both, tags: [{ text: 'brak sygnału', at: pair.marks.wire, tone: 'cold', near: true, when: () => pair.one.dark }],
+      say: 'Zgasła? To następna się zapala.', more: 'Lampka pierwszej grupki steruje drugą. Teraz jest ciemna, więc druga para kranów jest zakręcona, a prąd zapala lampkę wartą 4.',
+    }),
+    step(3, { five: true, inputs: [1, 1] }, {
+      focus: all, tags: [{ text: '2 + 0 = 2', at: five.marks.two, side: 1, when: () => five.sum === 2 }, { text: '2 + 2 = 4', at: five.marks.four, side: -1, when: () => five.sum === 4 }],
+      say: 'Pięć takich grupek umie dodawać.', more: 'Najpierw świeci jedna dwójka i wynik to 2. Zapala się druga, grupki podają sobie sygnał: 2 gaśnie, a zapala się 4.', term: 'półsumator', rare: true,
+    }),
+    step(1, { ask: 'odpowiedz' }, { focus: chip, say: 'I to cały sekret.', more: 'Komputer nie myśli. Bardzo szybko odkręca i zakręca miliardy maleńkich kranów.' }),
   ];
-  return { steps, end: () => { transistor(null); gate(null); } };
+  return { steps, end };
 }

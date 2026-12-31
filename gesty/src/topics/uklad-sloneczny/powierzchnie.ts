@@ -65,7 +65,12 @@ const MERCURY = /* glsl */ `
     return mix(lit, vec3(0.16, 0.42, 0.62) * (0.75 + 0.35 * g), 0.9 * icy(n) * uNear);
   }`;
 
+/** Klin wycięty w pokazach: dwie płaszczyzny przez oś. */
+const CUT = 'uniform vec3 uCutA, uCutB; uniform float uCut;\n', CUTTING = 'if (uCut > 0.001 && dot(vAt, uCutA) > 0.0 && dot(vAt, uCutB) > 0.0) discard;';
+
 const VENUS = /* glsl */ `
+  /** 1: chmury zdjęte z całej planety. */
+  uniform float uBare;
   /** Górna warstwa chmur: smugi układają się w poziomą literę Y i płyną szybciej niż grunt. */
   vec3 clouds(vec3 n, float px) {
     float lon = atan(n.z, n.x) + uTime * 0.012, w = n.y + 0.22 * abs(n.y) * cos(lon + 0.5) * 1.6;
@@ -106,7 +111,7 @@ const VENUS = /* glsl */ `
   vec3 look(vec3 n, vec3 N, float mu0, float mu, float px) {
     vec3 day = clouds(n, px) * pow(max(mu0, 0.0), 0.85) * pow(max(mu, 0.05), 0.2) * SUN;
     if (uNear < 0.01) return day;
-    float open = hole(n) + 1.2 * (1.0 - uNear);
+    float open = hole(n) + 1.2 * (1.0 - uNear) - 9.0 * uBare;
     // Krawędź otworu: grubsze chmury rzucają cień do środka.
     day *= 1.0 - 0.35 * smoothstep(0.1, 0.0, open);
     if (open > 0.0) return day;
@@ -116,7 +121,7 @@ const VENUS = /* glsl */ `
     if (inside <= 0.0) return day * 0.4;
     vec3 q = vAt + ray * (-along - sqrt(inside));
     vec3 g = normalize(q);
-    float wall = hole(g) + 1.2 * (1.0 - uNear);
+    float wall = hole(g) + 1.2 * (1.0 - uNear) - 9.0 * uBare;
     vec3 c = ground(g, px);
     // Pod krawędzią chmur widać ich spód.
     c = mix(c, vec3(0.42, 0.24, 0.09) * (0.35 + 0.65 * max(mu0, 0.15)), smoothstep(-0.03, 0.03, wall));
@@ -125,10 +130,8 @@ const VENUS = /* glsl */ `
   }`;
 
 const EARTH = /* glsl */ `
+  ${CUT}
   uniform sampler2D uMap;
-  /** Klin wycięty w pokazie o tarczy: dwie płaszczyzny przez oś. */
-  uniform vec3 uCutA, uCutB;
-  uniform float uCut;
   vec4 map(vec3 n) { return textureLod(uMap, vec2(0.5 + atan(-n.z, n.x) / 6.2831853, 0.5 + asin(clamp(n.y, -1.0, 1.0)) / 3.14159265), 0.0); }
   /** Zatoki i półwyspy drobniejsze niż mapa. */
   vec4 land(vec3 n, float px) { return map(normalize(n + 0.011 * vec3(noise3(n * 34.0), noise3(n * 34.0 + 9.0), noise3(n * 34.0 + 21.0)) * (1.0 - smoothstep(0.25, 0.7, px * 34.0)))); }
@@ -203,6 +206,22 @@ const MARS = /* glsl */ `
     // Boczne zapadliska: Candor, Ophir i Hebes.
     return min(d, min(seg(p, vec2(-77.0, -5.0), vec2(-70.0, -6.5), 1.1, 2.0), min(seg(p, vec2(-75.0, -3.8), vec2(-71.0, -4.0), 1.0, 1.0), seg(p, vec2(-78.0, -0.8), vec2(-75.0, -1.2), 0.9, 0.9))));
   }
+  /** 1: Mars sprzed miliardów lat, z wodą. Rzeki są szersze, niż były, żeby było je widać z daleka. */
+  uniform float uWet;
+  /** Dawna woda: jezioro w kanionie i koryta, którymi spływała na północ. 1 w środku nurtu. */
+  float water(vec3 n, float cut) {
+    vec2 p = geo(n);
+    if (p.x < -112.0 || p.x > -6.0 || p.y < -26.0 || p.y > 52.0) return 0.0;
+    p += vec2(2.6, 2.2) * vec2(noise3(n * 9.0), noise3(n * 9.0 + 4.0)) + vec2(1.3, 1.1) * vec2(noise3(n * 24.0), noise3(n * 24.0 + 9.0));
+    float d = min(seg(p, vec2(-80.0, 1.0), vec2(-76.0, 14.0), 0.5, 0.9), seg(p, vec2(-76.0, 14.0), vec2(-66.0, 24.0), 0.9, 1.3));
+    d = min(d, seg(p, vec2(-66.0, 24.0), vec2(-46.0, 28.0), 1.3, 2.4));
+    d = min(d, min(seg(p, vec2(-38.0, -11.0), vec2(-36.0, 6.0), 1.0, 1.2), seg(p, vec2(-36.0, 6.0), vec2(-42.0, 27.0), 1.2, 2.4)));
+    d = min(d, min(seg(p, vec2(-22.0, -7.0), vec2(-29.0, 9.0), 0.7, 1.0), seg(p, vec2(-29.0, 9.0), vec2(-40.0, 25.0), 1.0, 1.8)));
+    d = min(d, min(seg(p, vec2(-88.0, 18.0), vec2(-72.0, 19.0), 0.3, 0.6), min(seg(p, vec2(-58.0, 4.0), vec2(-61.0, 24.0), 0.3, 0.7), seg(p, vec2(-52.0, 1.0), vec2(-38.0, 9.0), 0.3, 0.6))));
+    // Rozlewisko na nizinie, do której spływały rzeki.
+    d = min(d, (length((p - vec2(-42.0, 33.0)) / vec2(15.0, 8.5)) - 1.0) * 8.0);
+    return max(smoothstep(0.5, -0.4, d), 0.95 * smoothstep(0.2, -0.7, cut));
+  }
   float height(vec3 n, float px) {
     float cut = canyon(n), h = 0.018 * fbm(n * 5.0, 3, px * 5.0) + 0.006 * fbm(n * 26.0, 3, px * 26.0);
     h += shield(n, dir(-133.8, 18.6), 0.1, 0.07) + shield(n, dir(-120.1, -8.4), 0.075, 0.0) + shield(n, dir(-112.9, 1.5), 0.062, 0.0) + shield(n, dir(-104.5, 11.9), 0.076, 0.0) + 0.4 * shield(n, dir(-109.6, 40.5), 0.16, 0.0);
@@ -236,10 +255,20 @@ const MARS = /* glsl */ `
     c = mix(c, mix(vec3(0.93, 0.92, 0.9), vec3(0.6, 0.42, 0.32), 0.55 * smoothstep(0.55, 0.95, spiral) * smoothstep(0.996, 0.98, n.y)), max(cap, south));
     float sun = dot(n, uSun);
     vec3 col = c * mu0;
+    if (uWet > 0.0) {
+      // Gdy wody ubywa, najpierw znikają brzegi, a na końcu środek nurtu.
+      float wave = smoothstep(1.0 - uWet, 1.35 - uWet, water(n, cut));
+      vec3 h = normalize(normalize(uEye - vAt) + uSun);
+      vec3 sea = vec3(0.03, 0.19, 0.34) * max(0.0, sun) + vec3(1.0, 0.9, 0.75) * 0.7 * pow(max(0.0, dot(n, h)), 160.0) * step(0.0, sun);
+      col = mix(col, sea, wave);
+      float cloud = smoothstep(0.12, 0.62, fbm(n * vec3(3.0, 4.6, 3.0) + 1.4 * fbm(n * 4.0 + 2.0, 2, px * 4.0) + vec3(uTime * 0.01, 0.0, 0.0), 5, px * 4.6));
+      col = mix(col, vec3(0.82, 0.83, 0.86) * max(0.0, sun + 0.04), 0.72 * cloud * uWet);
+    }
     return mix(col, vec3(0.62, 0.38, 0.26) * smoothstep(-0.1, 0.5, sun), 0.02 + 0.34 * pow(1.0 - mu, 3.8)) * SUN;
   }`;
 
 const JUPITER = /* glsl */ `
+  ${CUT}
   ${GAS}
   float height(vec3 n, float px) { return 0.0; }
   vec3 look(vec3 n, vec3 N, float mu0, float mu, float px) {
@@ -316,8 +345,8 @@ const NEPTUNE = /* glsl */ `
 
 export type Surface = { body: string; bump: boolean; flat?: number; first?: string; slope?: boolean };
 export const PLANETS: Record<'mercury' | 'venus' | 'earth' | 'mars' | 'jupiter' | 'uranus' | 'neptune', Surface> = {
-  mercury: { body: MERCURY, bump: true, slope: true }, venus: { body: VENUS, bump: false }, earth: { body: EARTH, bump: true, first: 'if (uCut > 0.001 && dot(vAt, uCutA) > 0.0 && dot(vAt, uCutB) > 0.0) discard;' }, mars: { body: MARS, bump: true, slope: true },
-  jupiter: { body: JUPITER, bump: false, flat: 0.935 }, uranus: { body: URANUS, bump: false, flat: 0.98 }, neptune: { body: NEPTUNE, bump: false, flat: 0.983 },
+  mercury: { body: MERCURY, bump: true, slope: true }, venus: { body: VENUS, bump: false }, earth: { body: EARTH, bump: true, first: CUTTING }, mars: { body: MARS, bump: true, slope: true },
+  jupiter: { body: JUPITER, bump: false, flat: 0.935, first: CUTTING }, uranus: { body: URANUS, bump: false, flat: 0.98 }, neptune: { body: NEPTUNE, bump: false, flat: 0.983 },
 };
 
 // --- księżyce; +X patrzy na swoją planetę ---

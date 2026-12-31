@@ -1,9 +1,14 @@
 import * as THREE from 'three';
-import { between, fading, mark, rng, V } from '../../playground/objects/shapes';
+import { between, type Fade, fading, mark, rng, V } from '../../playground/objects/shapes';
 import { matter } from '../matter';
 import { bend, copies, type Copy, noise, shuffle, sparse, weld } from '../mesh';
 import { domain, ellipsoid, molecule } from '../molecule';
+import { APART, crest, profile, SKIN, sway } from './fald';
+import type { Film } from './film';
+import { section } from './przekroj';
+import { delivery } from './rozwozka';
 import { bilayer, smallParts, synthase } from './synteza';
+import type { Count } from './turbina';
 
 /**
  * Mitochondrium w mikrometrach (długie na 3 µm), a w nim jeden fałd w nanometrach i jedna syntaza ATP.
@@ -72,24 +77,29 @@ export interface Mitochondrion {
   tick: (t: number, level: number, dt: number) => void;
   /** Miejsca podpisów i środki poziomów. */
   marks: Record<string, THREE.Object3D>;
-  /** Kierunek patrzenia na fałd i na syntazę, w osiach mitochondrium. */
-  views: Record<'fold' | 'foldUp' | 'synthase' | 'synthaseUp', THREE.Vector3>;
+  /** Kierunki patrzenia na całość, na fałd, na jego przekrój i na jedną syntazę, w osiach mitochondrium. */
+  views: Record<'inside' | 'insideUp' | 'fold' | 'foldUp' | 'section' | 'wide' | 'sectionUp' | 'synthase' | 'wheel' | 'pocket' | 'above' | 'synthaseUp', THREE.Vector3>;
+  /** Własne światło całego mitochondrium w pokazie. */
+  glow: { value: number };
+  count: Count;
 }
 
-export function mitochondrion(): Mitochondrion {
+export function mitochondrion(film: Film): Mitochondrion {
   const group = new THREE.Group();
   const r = rng(12);
 
   // --- błony ---
+  /** Własne światło całej elektrowni i jednej fałdy; niezerowe tylko w pokazie. */
+  const glow = { value: 0 }, fold = { value: 0 }, picked = film.only('falda'), SHINE = 'vec3 shine(vec3 p, vec3 c) { return c * uGlow; }';
   const body = new THREE.Group();
   group.add(body);
   const outer = new THREE.Mesh(shell(0, 0.012), matter({
     color: PAINT.outer, inside: PAINT.outerIn, side: THREE.DoubleSide, roughness: 0.48, wet: 0.5, rim: '#4a1606', keep: KEEP, relief: GRAIN,
-    tint: 'vec3 tint(vec3 p, vec3 c, float px) { return c * (1.0 + 0.35 * noise3(p * 6.0) * 0.6); }',
+    tint: 'vec3 tint(vec3 p, vec3 c, float px) { return c * (1.0 + 0.35 * noise3(p * 6.0) * 0.6); }', shine: SHINE, uniforms: { uGlow: glow },
   }));
   const inner = new THREE.Mesh(shell(0.026, 0.01), matter({
     color: PAINT.inner, inside: '#b8501f', side: THREE.DoubleSide, roughness: 0.4, rim: '#4a1c06', keep: KEEP, relief: GRAIN,
-    tint: 'vec3 tint(vec3 p, vec3 c, float px) { return c * (1.0 + 0.3 * noise3(p * 8.0) * 0.6); }',
+    tint: 'vec3 tint(vec3 p, vec3 c, float px) { return c * (1.0 + 0.3 * noise3(p * 8.0) * 0.6); }', shine: SHINE, uniforms: { uGlow: glow },
   }));
   body.add(outer, inner);
 
@@ -103,15 +113,15 @@ export function mitochondrion(): Mitochondrion {
     folds.push({ x, side: i % 2 ? 1 : -1, top: low ? CUT - 0.03 - r() * 0.13 : 1, seed: i * 1.37 + 2, thick: 0.013 + r() * 0.003 });
   }
   const target: Fold = { x: TARGET_X, side: 1, top: CUT - 0.035, seed: 50.3, thick: 0.013 };
-  const paint = () => matter({
+  const paint = (light: { value: number }) => matter({
     color: PAINT.fold, inside: PAINT.lumen, side: THREE.DoubleSide, roughness: 0.36, rim: '#5a2607', keep: KEEP, relief: GRAIN,
-    tint: 'vec3 tint(vec3 p, vec3 c, float px) { return gl_FrontFacing ? c * (1.0 + 0.28 * noise3(p * 9.0) * 0.6) : c; }',
+    tint: 'vec3 tint(vec3 p, vec3 c, float px) { return gl_FrontFacing ? c * (1.0 + 0.28 * noise3(p * 9.0) * 0.6) : c; }', shine: SHINE, uniforms: { uGlow: light },
   });
   // Na poziomie 3 liczą się tylko najbliżsi sąsiedzi; reszta i tak ginie w głębi, a kosztowałaby najwięcej.
   const beside = (f: Fold) => Math.abs(f.x - TARGET_X) < 0.33;
-  const all = new THREE.Mesh(weld(folds.filter(beside).map(foldMesh)), paint());
-  const distant = fading(new THREE.Mesh(weld(folds.filter((f) => !beside(f)).map(foldMesh)), paint()), between(0, 2.35));
-  const one = fading(new THREE.Mesh(foldMesh(target), paint()), between(0, 2.35));
+  const all = new THREE.Mesh(weld(folds.filter(beside).map(foldMesh)), paint(glow));
+  const distant = fading(new THREE.Mesh(weld(folds.filter((f) => !beside(f)).map(foldMesh)), paint(glow)), between(0, 2.35));
+  const one = fading(new THREE.Mesh(foldMesh(target), paint(fold)), between(0, 2.35));
   body.add(all, distant, one);
 
   // --- to, co pływa w macierzy ---
@@ -123,9 +133,12 @@ export function mitochondrion(): Mitochondrion {
     while (out.length < n) { const p = V((r() * 2 - 1) * HALF, (r() * 2 - 1) * 0.55, (r() * 2 - 1) * 0.5); if (inside(p, gap) && clear(p)) out.push(p); }
     return out;
   };
+  // W pokazie sąsiednie fałdy i drobnica nie schodzą głębiej: przy przekroju odciągałyby wzrok, a w locie zasłaniały drogę.
+  const alone = film.soft(() => (film.playing ? 1 : 0)), aside = <T extends THREE.Object3D>(o: T, fade: Fade = () => 1) => fading(o, (level) => fade(level) * (1 - alone() * (1 - between(0, 2.3)(level))));
   const ribosomes = copies(new THREE.IcosahedronGeometry(1, 1), matter({ color: '#8f4a86', roughness: 0.6, rim: '#2a1026', relief: 'float relief(vec3 p, float px) { return 0.0035 * fbm(p * 170.0, 3, px * 170.0); }' }), spots(1500, 0.05).map((at) => ({ at, size: 0.0095 + r() * 0.003 })));
   const granules = copies(new THREE.IcosahedronGeometry(1, 2), matter({ color: '#4a2a3c', roughness: 0.35, wet: 0.5 }), spots(46, 0.07).map((at) => ({ at, size: 0.016 + r() * 0.008 })));
-  body.add(ribosomes, granules);
+  body.add(aside(ribosomes), aside(granules));
+  aside(all);
 
   // Kolisty DNA mitochondrium, zwinięty w kłębek.
   const loops = [-0.62, 0.72].map((x, k) => {
@@ -140,9 +153,9 @@ export function mitochondrion(): Mitochondrion {
   body.add(dna);
 
   // --- główki syntaz w rzędach na brzegach fałdów, prawdziwej wielkości (10 nm) ---
-  const heads: Copy[] = [], p = V(0, 0, 0), q = V(0, 0, 0);
-  for (const f of [...folds]) {
-    const steps = Math.round((TAU * girth(f.x)) / 0.013);
+  const p = V(0, 0, 0), q = V(0, 0, 0);
+  const rows = (f: Fold) => {
+    const steps = Math.round((TAU * girth(f.x)) / 0.013), list: Copy[] = [];
     for (let i = 0; i < steps; i++) {
       const a = (i / steps) * TAU;
       foldPoint(f, 1, a, 0, p);
@@ -151,17 +164,21 @@ export function mitochondrion(): Mitochondrion {
       if (Math.cos(a) * f.side < -0.72) continue;
       foldPoint(f, 0.9, a, 0, q);
       const out = p.clone().sub(q).normalize();
-      for (const s of [1, -1]) heads.push({ at: p.clone().addScaledVector(out, 0.008).add(V(s * 0.012, 0, 0)), size: 0.0055 });
+      for (const s of [1, -1]) list.push({ at: p.clone().addScaledVector(out, 0.008).add(V(s * 0.012, 0, 0)), size: 0.0055 });
     }
-  }
-  const crown = fading(sparse(copies(new THREE.IcosahedronGeometry(1, 1), matter({ color: '#ffe08a', roughness: 0.4, rim: '#5a3d08' }), shuffle(heads))), between(1.6, 4));
+    return list;
+  };
+  const heads = folds.flatMap(rows);
+  const crown = aside(sparse(copies(new THREE.IcosahedronGeometry(1, 1), matter({ color: '#ffe08a', roughness: 0.4, rim: '#5a3d08' }), shuffle(heads))), between(1.6, 4));
   body.add(crown);
+  // Fałda, do której wejdziemy, ma z daleka maszynki tylko w pokazie: poza nim zastępuje je dokładny model poziomu 3.
+  body.add(fading(copies(crown.geometry, crown.material as THREE.Material, rows(target)), (level) => picked() * between(1.5, 2.4)(level)));
 
   // --- ATP wypływające do komórki ---
   const FLOW = 150;
   const flow = fading(new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.0095, 2), matter({
     color: '#fff2a0', roughness: 0.4, shine: 'vec3 shine(vec3 p, vec3 c) { return vec3(1.0, 0.78, 0.2) * 1.5; }',
-  }), FLOW), between(1.7, 2.1));
+  }), FLOW), (level) => (film.is('dostawa', 'falda') ? 0 : between(1.7, 2.1)(level)));
   flow.frustumCulled = false;
   flow.userData.untouchable = true;
   const starts = Array.from({ length: FLOW }, () => {
@@ -182,7 +199,7 @@ export function mitochondrion(): Mitochondrion {
   ridge.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(V(0, 1, 0), V(0, 0, 1), V(1, 0, 0)));
   ridge.scale.setScalar(NM);
   group.add(ridge);
-  const edge = foldEdge();
+  const edge = foldEdge(film);
   ridge.add(edge.group);
 
   const marks: Record<string, THREE.Object3D> = {
@@ -192,14 +209,27 @@ export function mitochondrion(): Mitochondrion {
     ...edge.marks,
   };
 
+  // Osie ekranu, gdy patrzymy na całą elektrownię: ku widzowi, w górę i w prawo.
+  const near = V(-0.62, -0.3, 1).normalize(), tall = V(0.42, 1, 0), upward = tall.clone().addScaledVector(near, -tall.dot(near)).normalize(), clock = { value: 0 };
+  const supply = delivery(film, clock, upward.clone().cross(near), upward, near);
+  group.add(supply.group);
+  Object.assign(marks, supply.marks);
+  const row = V(TARGET_X - 0.42, 0.14, CUT);
+  marks.row = mark(group, heads.reduce((a, b) => (b.at.distanceTo(row) < a.at.distanceTo(row) ? b : a)).at.clone());
+
+  const ofFold = (x: number, y: number, z: number) => V(x, y, z).normalize().applyQuaternion(ridge.quaternion), ofMachine = (x: number, y: number, z: number) => V(x, y, z).normalize().applyQuaternion(edge.turn).applyQuaternion(ridge.quaternion);
   const m4 = new THREE.Matrix4(), one3 = V(1, 1, 1), none = new THREE.Quaternion();
   return {
-    group, marks,
+    group, marks, count: edge.count, glow,
     views: {
-      fold: V(0.8, 0.42, 1).normalize().applyQuaternion(ridge.quaternion), foldUp: V(0.12, 1, 0).normalize().applyQuaternion(ridge.quaternion),
-      synthase: edge.view.applyQuaternion(ridge.quaternion).normalize(), synthaseUp: edge.up.applyQuaternion(ridge.quaternion),
+      inside: near, insideUp: tall,
+      fold: ofFold(0.8, 0.42, 1), foldUp: ofFold(0.12, 1, 0), section: ofFold(-1, 0.14, -0.2), wide: ofFold(-1, 0.12, 0.12), sectionUp: ofFold(0, 1, 0),
+      synthase: ofMachine(0.12, 0.12, 1), wheel: ofMachine(0.12, 0.72, 1), pocket: ofMachine(-0.36, 0.16, 1), above: ofMachine(0.1, 0.62, 1), synthaseUp: ofMachine(0, 1, 0),
     },
     tick(t, level, dt) {
+      clock.value = t;
+      supply.tick(t);
+      fold.value = 0.7 * picked() * (1 + 0.25 * Math.sin(t * 2.6));
       if (level > 1.2 && level < 2.8) {
         starts.forEach((s, i) => {
           const k = ((t * 0.1 + s.phase) % 1 + 1) % 1;
@@ -217,20 +247,7 @@ export function mitochondrion(): Mitochondrion {
 
 // --- brzeg fałdu ---
 
-/** Połowa odległości między środkami obu arkuszy błony i połowa grubości błony. */
-const APART = 9.5, SKIN = 2.4;
 const LONG = 150, DEEP = 190;
-
-/** Punkt przekroju fałdu: s < 0 jeden arkusz, 0 grzbiet, s > 0 drugi. Zwraca położenie i kierunek na zewnątrz (y, z). */
-function profile(s: number): { y: number; z: number; ny: number; nz: number } {
-  const arc = (APART * Math.PI) / 2;
-  if (Math.abs(s) <= arc) { const a = s / APART; return { y: Math.cos(a) * APART, z: Math.sin(a) * APART, ny: Math.cos(a), nz: Math.sin(a) }; }
-  const d = Math.abs(s) - arc, k = Math.sign(s);
-  // Dalej od grzbietu arkusze trochę się rozchodzą i falują.
-  return { y: -d, z: k * (APART + 1.5 * (1 - Math.exp(-d / 30))), ny: 0, nz: k };
-}
-const sway = (x: number, y: number) => 7 * noise(x * 0.012, y * 0.012, 3.3) * Math.min(1, Math.max(0, -y) / 60 + 0.25);
-const crest = (x: number) => 4 * noise(x * 0.014, 7.7, 1.2) - (x * x) / 2600;
 
 function sheet(offset: number): THREE.BufferGeometry {
   const total = APART * Math.PI + DEEP * 2, ns = 220, nx = 110;
@@ -247,7 +264,7 @@ function sheet(offset: number): THREE.BufferGeometry {
   return g;
 }
 
-function foldEdge() {
+function foldEdge(film: Film) {
   const group = new THREE.Group(), marks: Record<string, THREE.Object3D> = {};
   const r = rng(5);
   const near = fading(new THREE.Group(), between(2.6, 4));
@@ -255,8 +272,9 @@ function foldEdge() {
 
   // Przedni arkusz jest wycięty przy prawym końcu: widać środek fałdu z protonami.
   // Wokół syntazy, którą oglądamy na poziomie 4, prosta błona ustępuje błonie z pojedynczych lipidów.
-  const hole = { value: new THREE.Vector4(0, 0, 0, 0) };
-  const window_ = 'float keep(vec3 p) { if (uHole.w > 0.0 && distance(p, uHole.xyz) < uHole.w) return -1.0; float e = 30.0 + 5.0 * noise3(p * 0.09); return p.z < 0.0 ? 1.0 : max(e - p.x + max(0.0, p.y + 12.0) * 6.0, -p.y - 78.0 - 6.0 * noise3(p * 0.07)); }';
+  // W pokazie wszystko przed `uSlice` jest odcięte, żeby było widać obie strony ściany; wtedy okna z boku nie ma.
+  const hole = { value: new THREE.Vector4(0, 0, 0, 0) }, slice = { value: -1e6 };
+  const window_ = 'float keep(vec3 p) { if (uHole.w > 0.0 && distance(p, uHole.xyz) < uHole.w) return -1.0; float e = 30.0 + 5.0 * noise3(p * 0.09); return min(p.x - uSlice, p.z < 0.0 || uSlice > -1e5 ? 1.0 : max(e - p.x + max(0.0, p.y + 12.0) * 6.0, -p.y - 78.0 - 6.0 * noise3(p * 0.07))); }';
   const lipids = /* glsl */ `
     float relief(vec3 p, float px) {
       float seen = 1.0 - smoothstep(0.12, 0.5, px);
@@ -265,9 +283,10 @@ function foldEdge() {
       return h;
     }`;
   const speck = 'vec3 tint(vec3 p, vec3 c, float px) { return c * (0.96 + 0.18 * noise3(p * 0.07)); }';
-  const skins = [SKIN, -SKIN].map((o) => {
+  const SKINS = [['#e58b3c', '#8d4a1c'], ['#b56a30', '#ffcf86']].map((x) => x.map((c) => new THREE.Color(c)));
+  const skins = [SKIN, -SKIN].map((o, i) => {
     const m = new THREE.Mesh(sheet(o), matter({
-      color: o > 0 ? '#e58b3c' : '#b56a30', inside: o > 0 ? '#8d4a1c' : '#ffcf86', side: THREE.DoubleSide, roughness: 0.42, wet: 0.45, rim: '#4a2208', relief: lipids, tint: speck, keep: window_, uniforms: { uHole: hole },
+      color: SKINS[i][0], inside: SKINS[i][1], side: THREE.DoubleSide, roughness: 0.42, wet: 0.45, rim: '#4a2208', relief: lipids, tint: speck, keep: window_, uniforms: { uHole: hole, uSlice: slice },
     }));
     near.add(m);
     return m;
@@ -284,7 +303,7 @@ function foldEdge() {
     g.setAttribute('position', new THREE.Float32BufferAttribute(s, 3));
     g.setIndex(idx);
     g.computeVertexNormals();
-    near.add(new THREE.Mesh(g, matter({ color: '#d8b878', side: THREE.DoubleSide, roughness: 0.6 })));
+    near.add(fading(new THREE.Mesh(g, matter({ color: '#d8b878', side: THREE.DoubleSide, roughness: 0.6 })), () => (part.on ? 0 : 1)));
   }
 
   // --- rzędy podwójnych syntaz na grzbiecie ---
@@ -304,7 +323,7 @@ function foldEdge() {
   const relief = 'float relief(vec3 p, float px) { return 0.14 * fbm(p * 1.1, 3, px * 1.1); }';
   const paints = { head: '#f0a03c', support: '#7fc08a', spin: '#5cb8ee' };
   const crowd = (['head', 'support', 'spin'] as const).map((k) => {
-    const m = copies(parts[k], matter({ color: paints[k], roughness: 0.45, wet: 0.3, relief, rim: new THREE.Color(paints[k]).multiplyScalar(0.2) }), places.map((p) => ({ at: p.at, turn: p.turn })));
+    const m = copies(parts[k], matter({ color: paints[k], roughness: 0.45, wet: 0.3, relief, rim: new THREE.Color(paints[k]).multiplyScalar(0.2) }), places.map((p) => ({ at: p.at, turn: p.turn, color: new THREE.Color('#ffffff') })));
     m.frustumCulled = false;
     near.add(m);
     return m;
@@ -339,7 +358,10 @@ function foldEdge() {
   const PROTONS = 420;
   const protons = new THREE.InstancedMesh(new THREE.SphereGeometry(0.85, 12, 9), matter({ color: '#fff', roughness: 0.3, shine: 'vec3 shine(vec3 p, vec3 c) { return vec3(1.0, 0.36, 0.3) * 0.75; }' }), PROTONS);
   protons.frustumCulled = false;
-  fading(protons, between(2.6, 3.35));
+  // Druga maszynka tej samej pary stoi w sąsiednim rzędzie.
+  const part = section(film, [places[chosen], places[chosen - 1]]);
+  near.add(part.group);
+  fading(protons, (level) => (part.on ? 0 : between(2.6, 3.35)(level)));
   near.add(protons);
   const trips = Array.from({ length: PROTONS }, () => {
     const from = pumps[Math.floor(r() * pumps.length)], to = places[Math.floor(r() * places.length)];
@@ -356,7 +378,7 @@ function foldEdge() {
   close.position.copy(spot.at);
   close.quaternion.copy(spot.turn);
   group.add(close);
-  const big = synthase();
+  const big = synthase(film);
   const membrane = bilayer(17, (x, z) => z < 0.4 + 0.25 * Math.abs(x) * 0.6);
   close.add(big.group, membrane);
   for (const [k, m] of Object.entries(big.marks)) marks[`s_${k}`] = m;
@@ -368,24 +390,27 @@ function foldEdge() {
   marks.f_pump = mark(near, V(front.x, front.y, APART + 8));
   marks.f_lumen = mark(near, V(62, -42, 0));
   marks.f_membrane = at(-86, 74, SKIN);
+  for (const [k, m] of Object.entries(part.marks)) marks[`c_${k}`] = m;
 
   const m4 = new THREE.Matrix4(), p = V(0, 0, 0), size = V(1, 1, 1), q = new THREE.Quaternion(), spin = new THREE.Quaternion(), none = new THREE.Quaternion(), UP = V(0, 1, 0);
-  const zero = V(0, 0, 0).setScalar(0.0001), full = V(1, 1, 1);
+  const zero = V(0, 0, 0).setScalar(0.0001), full = V(1, 1, 1), shade = new THREE.Color();
   /** Pierścień rusza się skokami, po jednym protonie, z krótkim odpoczynkiem. */
   const step = (x: number) => { const n = TAU / 8, k = x / n, i = Math.floor(k), f = k - i; return (i + Math.min(1, f / 0.62) ** 2 * (3 - 2 * Math.min(1, f / 0.62))) * n; };
-  let hidden = false;
-  const view = V(0.12, 0.12, 1);
+  let hidden = false, opened = false, lit = 1;
   return {
-    group, marks, view: view.applyQuaternion(spot.turn), up: V(0, 1, 0).applyQuaternion(spot.turn),
-    tick(t: number, level: number, _dt: number) {
+    group, marks, count: big.count,
+    /** Obrót syntazy, do której wchodzimy: jej oś jest odchylona od grzbietu. */
+    turn: spot.turn,
+    tick(t: number, level: number, dt: number) {
       if (level < 2.3) return;
+      part.tick(t, dt, level > 3.5);
       if (level < 3.9) {
         places.forEach((pl, i) => {
-          spin.setFromAxisAngle(UP, pl.phase + t * 1.5 * pl.speed);
-          wheels.setMatrixAt(i, m4.compose(pl.at, q.copy(pl.turn).multiply(spin), full));
+          const angle = part.on && (i === chosen || i === chosen - 1) ? part.angle : pl.phase + t * 1.5 * pl.speed;
+          wheels.setMatrixAt(i, m4.compose(pl.at, q.copy(pl.turn).multiply(spin.setFromAxisAngle(UP, angle)), part.on && pl.at.x < part.cut - 3 ? zero : full));
         });
         wheels.instanceMatrix.needsUpdate = true;
-        trips.forEach((w, i) => {
+        if (!part.on) trips.forEach((w, i) => {
           const k = ((t * w.slow + w.phase) % 1 + 1) % 1;
           // Przez pompę w głąb ściany, potem błądzenie w szczelinie i na koniec do syntazy.
           const into = Math.min(1, k / 0.12), up = Math.max(0, (k - 0.12) / 0.88);
@@ -399,15 +424,33 @@ function foldEdge() {
         });
         protons.instanceMatrix.needsUpdate = true;
       }
-      const hide = level > 3.5;
-      if (hide !== hidden) {
+      const hide = level > 3.5, dark = film.playing ? 0.32 : 1;
+      if (hide !== hidden || part.on !== opened || dark !== lit) {
         hidden = hide;
-        // Z bliska prosty model ustępuje dokładnemu, w tym samym miejscu.
-        for (const m of crowd) { for (const i of crowded) m.setMatrixAt(i, m4.compose(places[i].at, places[i].turn, hide ? zero : full)); m.instanceMatrix.needsUpdate = true; }
+        opened = part.on;
+        lit = dark;
+        // W pokazie to, o czym nie mowa, jest przygaszone i matowe.
+        if (hide || dark === 1) skins.forEach(({ material: m }, i) => {
+          m.color.copy(SKINS[i][0]).multiplyScalar(dark < 1 ? 0.2 : 1);
+          m.userData.uniforms.uInside.value.copy(SKINS[i][1]).multiplyScalar(dark * dark);
+          m.roughness = dark < 1 ? 0.95 : 0.42;
+          (m as THREE.MeshPhysicalMaterial).clearcoat = dark < 1 ? 0.01 : 0.45;
+        });
+        // Z bliska prosty model ustępuje dokładnemu, w tym samym miejscu, a na przekroju znika to, co stoi przed cięciem.
+        for (const m of crowd) {
+          places.forEach((pl, i) => {
+            m.setMatrixAt(i, m4.compose(pl.at, pl.turn, (hide && crowded.includes(i)) || (opened && pl.at.x < part.cut - 3) ? zero : full));
+            m.setColorAt(i, shade.setScalar(i === chosen || i === chosen - 1 ? 1 : dark));
+          });
+          m.instanceMatrix.needsUpdate = m.instanceColor!.needsUpdate = true;
+        }
+        machines.forEach((m, k) => { spotsFor[k].forEach((o, i) => m.setMatrixAt(i, m4.compose(o.at, o.turn!, opened && o.at.x < part.cut + 60 ? zero : full))); m.instanceMatrix.needsUpdate = true; });
         hole.value.set(spot.at.x, spot.at.y, spot.at.z, hide ? 16.5 : 0);
+        slice.value = opened ? part.cut : -1e6;
       }
       if (hide) for (const i of crowded) wheels.setMatrixAt(i, m4.compose(places[i].at, places[i].turn, zero));
-      if (level > 2.9) big.turn(step(t * 0.8), t);
+      // W pokazie każdy krok zaczyna obrót od tego samego miejsca: kulka po kulce, potem od chwili, gdy do kieszeni wpada pusta bateryjka, a na końcu szybko i równo.
+      if (level > 2.9) big.turn(film.act === 'kolo' ? step(film.t * 1.5) : film.act === 'kieszen' ? 4.3 + film.t * 1.1 : film.act === 'trzy' ? film.t * 1.9 : step(t * 0.8), t);
     },
   };
 }

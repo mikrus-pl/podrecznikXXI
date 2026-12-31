@@ -1,28 +1,34 @@
 import * as THREE from 'three';
 import { between, type Body, fading, type Level, type Look, mark, V } from '../../playground/objects/shapes';
 import { chamberRoom, TARGET } from './komora';
-import { BEAT, conduit, plume, sparks, SUN } from './erupcja';
+import { conduit, plume, sparks, SUN } from './erupcja';
 import { olivine, passage } from './oliwin';
 import { land, PARASITE } from './teren';
 import { veil } from '../matter';
-import { f, FLOOR, HALF, noiseTexture, profile, TEXNOISE, way } from './wspolne';
+import { plug } from './korek';
+import { foam } from './piana';
+import { scenes } from './sceny';
+import { BEAT, dials, f, FLOOR, HALF, noiseTexture, profile, TEXNOISE, way } from './wspolne';
 import { lesson } from './pokaz';
 
 /**
  * Wulkan zasilany magmą bazaltową, budową zbliżony do Etny. 1 jednostka = 5 km.
  * Trzy poziomy, jeden w drugim: góra w przekroju, komora magmowa ok. 3 km pod jej podstawą i kryształ oliwinu w tej komorze.
+ * Pokaz: słowa w `pokaz.ts`, ruch w `sceny.ts`, a rzeczy tylko do pokazu w `piana.ts`, `korek.ts` i `ucisk.ts`.
  */
 const R2 = 0.2, R3 = 5.2e-6, CRYSTAL = 4.1e-6, BIG = 0.017;
 
 export function volcano(): Body {
   const root = new THREE.Group();
-  const time = { value: 0 }, pulse = { value: 0 }, eye = { value: V(0, 1, 4) };
+  const time = { value: 0 }, pulse = { value: 0 }, eye = { value: V(0, 1, 4) }, sight = { value: V(0, 1, 4) }, show = dials();
 
   const out = fading(new THREE.Group(), between(0, 2.25));
-  const { group: earth, ground } = land(time, pulse);
-  const smoke = plume(time, pulse, eye);
-  const fire = sparks(time);
-  out.add(earth, conduit(time, pulse));
+  const mountain = land(time, pulse, show), { group: earth, ground } = mountain;
+  // Wybuch: słup popiołu i iskry. W pokazie wulkan bywa niższy, więc jadą razem z jego wierzchołkiem.
+  const burst = new THREE.Group();
+  burst.add(plume(time, pulse, sight, show), sparks(time, show));
+  const column = foam(eye, show), cork = plug();
+  out.add(earth, fading(conduit(time, pulse, show), () => (show.uWide.value > 0 ? 0 : 1)), column.group, cork.group);
   // Niebo po zachodzie: ciepły pas nad widnokręgiem od strony słońca, wyżej granat, smugi chmur.
   const sky = veil(new THREE.SphereGeometry(30, 48, 32), {
     side: THREE.BackSide, uniforms: { uN: { value: noiseTexture() } },
@@ -49,24 +55,24 @@ export function volcano(): Body {
   sky.renderOrder = -20;
   // Gdy schodzimy pod ziemię, dymu nie ma już w kadrze.
   const air = fading(new THREE.Group(), between(0, 1.4));
-  air.add(sky, smoke, fire);
+  air.add(sky, burst);
   root.add(out, air);
 
-  const room = chamberRoom(time, eye);
+  const room = chamberRoom(time, eye, show);
   const deep = fading(new THREE.Group(), between(0, 2.4));
   deep.add(room.group);
   root.add(deep);
 
   const distance = (level: number) => Math.exp(Math.log(R2 * 3.8) + (Math.log(R3 * 3.8) - Math.log(R2 * 3.8)) * (level - 2));
   root.add(passage(TARGET, distance));
-  const gem = olivine();
+  const gem = olivine(), scene = scenes(show, time, { column, burst, cork, room: room.show, land: mountain, gem });
+  root.add(scene.group);
   const small = fading(new THREE.Group(), (l) => Math.max(0, Math.min(1, (l - 2.74) / 0.2)));
   small.position.copy(TARGET);
   small.scale.setScalar(CRYSTAL);
   small.add(gem.around);
   // Ten sam kryształ widać już w komorze, bardzo powiększony. Im bliżej podchodzimy, tym mniejsze powiększenie.
-  let gemOn = true;
-  const jewel = fading(new THREE.Group(), (l) => (gemOn ? Math.max(0, Math.min(1, (l - 1.3) / 0.4)) : 0));
+  const jewel = fading(new THREE.Group(), (l) => (scene.gem ? Math.max(0, Math.min(1, (l - 1.3) / 0.4)) : 0));
   jewel.position.copy(TARGET);
   jewel.add(gem.crystal);
   root.add(small, jewel);
@@ -74,11 +80,13 @@ export function volcano(): Body {
   shell.position.copy(TARGET);
   root.add(shell);
 
-  root.userData.tick = (t: number, level: number, _dt: number, look?: { camera?: THREE.Camera }) => {
+  root.userData.tick = (t: number, level: number, dt: number, look?: { camera?: THREE.Camera }) => {
     time.value = t;
     const k = (t / BEAT) % 1;
     pulse.value = Math.exp(-k * 6) * Math.min(1, k * 40);
+    scene.tick(t, dt, pulse);
     if (look?.camera) root.worldToLocal(eye.value.setFromMatrixPosition(look.camera.matrixWorld));
+    sight.value.copy(eye.value).sub(burst.position).divideScalar(burst.scale.x);
     if (level < 2.4) room.tick(t, level);
     if (level > 2.1) {
       const far = distance(Math.max(2, level));
@@ -87,7 +95,8 @@ export function volcano(): Body {
     }
     if (level > 1.25) {
       const near = Math.max(0, level - 2);
-      jewel.scale.setScalar(Math.exp(Math.log(BIG) + (Math.log(CRYSTAL) - Math.log(BIG)) * near));
+      jewel.scale.setScalar(Math.exp(Math.log(BIG) + (Math.log(CRYSTAL) - Math.log(BIG)) * near) * scene.jewel.grown);
+      jewel.position.copy(TARGET).y -= scene.jewel.sunk;
       gem.tick(t, level, look?.camera);
     }
   };
@@ -134,8 +143,9 @@ export function volcano(): Body {
         ],
       },
     ];
-  return { root, levels, show: lesson((on) => { gemOn = on; }, {
-    chamber: mark(root, TARGET), vent: mark(root, V(0, 0.02, 0)), crater: mark(root, V(-0.02, FLOOR + 0.06, 0.02)), layers: mark(root, face(1, 0.24, profile(0.24) - 0.09)),
-    gas: mark(root, room.marks.gas), drop: gem.marks.inclusion, rim: gem.marks.rim,
+  return { root, levels, show: lesson(scene, {
+    chamber: mark(root, TARGET), whole: mark(root, V(-0.02, -0.08, 0)), chain: mark(root, V(-0.02, -0.03, 0)), vault: mark(root, V(0, -0.5, 0)), vent: mark(root, V(0, 0.02, 0)), slope: mark(root, V(-0.03, 0.3, 0)),
+    sky: mark(root, V(0, 0.47, 0)), young: mark(root, V(-0.02, 0.1, 0)), flow: mark(root, flow), floor: mark(root, V(0.03, -0.625, 0)),
+    drop: gem.marks.drop, bubble: gem.marks.inclusion, gem: mark(small, V(0.12, -0.12, 0)), stone: mark(small, V(-1.25, 0.1, 0)),
   }) };
 }

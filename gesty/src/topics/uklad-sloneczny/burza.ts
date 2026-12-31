@@ -1,8 +1,12 @@
 import * as THREE from 'three';
 import { fading, mark, V } from '../../playground/objects/shapes';
-import { NOISE } from '../matter';
-import { ARRIVAL, flow } from './oplyw';
-import type { World } from './swiaty';
+import { veil } from '../matter';
+import { stream as flowing, WARM } from '../znaki';
+import { POLE } from './dodatki';
+import { ahead, ARRIVAL, course, flow } from './oplyw';
+import { inside, turnOf, wedge } from './przekroj';
+import { plane } from './rysunki';
+import { auroraAt, type World } from './swiaty';
 import { SITE, type sun } from './slonce';
 
 /**
@@ -43,18 +47,7 @@ export const ACTS = {
 export type ActName = keyof typeof ACTS;
 
 /** Wnętrze Ziemi odsłonięte po wycięciu klina: płaskie ściany przekroju i kula płynnego żelaza. */
-function core(time: { value: number }) {
-  const group = new THREE.Group();
-  const paint = (geometry: THREE.BufferGeometry, fragment: string, side: THREE.Side) => {
-    const m = new THREE.Mesh(geometry, new THREE.ShaderMaterial({
-      side, uniforms: { uTime: time, uFade: { value: 1 } },
-      vertexShader: 'varying vec3 vAt, vN, vV; void main() { vAt = position; vec4 mv = modelViewMatrix * vec4(position, 1.0); vN = normalMatrix * normal; vV = -mv.xyz; gl_Position = projectionMatrix * mv; }',
-      fragmentShader: `varying vec3 vAt, vN, vV; uniform float uTime, uFade;\n${NOISE}\n${fragment}`,
-    }));
-    m.userData.untouchable = true;
-    group.add(m);
-    return m;
-  };
+function core(earth: World, time: { value: number }) {
   const wall = /* glsl */ `
     void main() {
       float r = length(vAt.xy), f = noise3(vec3(vAt.xy * 9.0, 1.0)) + 0.5 * noise3(vec3(vAt.xy * 23.0, 4.0));
@@ -64,9 +57,9 @@ function core(time: { value: number }) {
       c += vec3(1.0, 0.3, 0.05) * 0.42 * exp(-max(0.0, r - 0.546) * 10.0);
       gl_FragColor = vec4(c, uFade);
     }`;
-  const faces = [0, 1].map(() => paint(new THREE.CircleGeometry(0.997, 96, -Math.PI / 2, Math.PI), wall, THREE.DoubleSide));
+  const cut = wedge(earth, wall, time);
   // Płynne żelazo unosi się i opada w wirach ustawionych wzdłuż osi.
-  paint(new THREE.SphereGeometry(0.546, 96, 64), /* glsl */ `
+  inside(cut.group, new THREE.SphereGeometry(0.546, 96, 64), /* glsl */ `
     void main() {
       vec3 n = normalize(vAt);
       float a = uTime * 0.06, c = cos(a), s = sin(a);
@@ -77,8 +70,48 @@ function core(time: { value: number }) {
       vec3 col = mix(vec3(0.5, 0.06, 0.006), vec3(1.0, 0.33, 0.045), smoothstep(-0.55, 0.65, f));
       col = mix(col, vec3(1.0, 0.62, 0.22), 0.7 * vein);
       gl_FragColor = vec4(col * (0.16 + 0.95 * mu), uFade);
-    }`, THREE.FrontSide);
-  return { group, faces };
+    }`, time, THREE.FrontSide);
+  return cut;
+}
+
+/** Magnes sztabkowy w środku Ziemi, wzdłuż osi biegunów magnetycznych. Widać go przez planetę; połówki mają odcienie jednej barwy, żeby nikt nie wziął ich za bieguny N i S. */
+function bar() {
+  const m = veil(new THREE.BoxGeometry(0.32, 1.4, 0.32), {
+    depthTest: false,
+    fragment: /* glsl */ `
+      varying vec3 vAt, vN, vV;
+      uniform float uFade;
+      void main() {
+        float face = 0.62 + 0.38 * abs(dot(normalize(vN), normalize(vV)));
+        vec3 c = mix(vec3(0.24, 0.35, 0.56), vec3(0.72, 0.82, 0.96), step(0.0, vAt.y)) * face;
+        gl_FragColor = vec4(c, 0.78 * uFade);
+      }`,
+  });
+  m.renderOrder = 5;
+  m.quaternion.setFromUnitVectors(V(0, 1, 0), POLE);
+  return m;
+}
+
+/** Co pokaz dorysowuje przy Ziemi: drogi drobinek, prąd w płynnym żelazie, magnes i samolot dla porównania. */
+function signs(earth: World, group: THREE.Group, inner: THREE.Object3D, time: { value: number }, now: () => ActName) {
+  const only = (act: ActName, parent: THREE.Object3D, ...list: THREE.Object3D[]) => parent.add(fading(new THREE.Group(), () => (now() === act ? 1 : 0)).add(...list));
+  only('uderzenie', group, ...[0.45, 1.25, -0.45, -1.25].map((y) => flowing(course(y, -5.6, 4.2), { color: WARM, width: 0.06, time, speed: 1.4, gap: 0.62 })));
+  // Prąd krąży w płynnym żelazie dookoła osi; pierścienie leżą tuż nad jego powierzchnią.
+  only('rdzen', inner, ...[-0.24, 0.06, 0.34].map((y) => {
+    const r = Math.sqrt(0.565 ** 2 - y * y);
+    return flowing(Array.from({ length: 33 }, (_, i) => V(Math.cos((i / 32) * Math.PI * 2) * r, y, -Math.sin((i / 32) * Math.PI * 2) * r)), { color: '#fff0c4', width: 0.024, time, speed: 1.1, gap: 0.24 });
+  }));
+  // Drobinki zjeżdżają wzdłuż linii pola do pierścienia zorzy.
+  only('zorza', group, ...[V(1, 0, -0.45), V(1, 0, 0.3), V(0.45, 0, 1)].map((side) => {
+    const far = 1 / Math.sin(0.42) ** 2;
+    return flowing(Array.from({ length: 14 }, (_, i) => { const a = 0.76 - (i / 13) * 0.335; return auroraAt(earth, side, a).normalize().multiplyScalar(far * Math.sin(a) ** 2 * (1 + 0.03 * (i / 13))); }), { color: WARM, width: 0.021, time, speed: 1.3, gap: 0.27 });
+  }));
+  const magnet = bar(), jet = plane();
+  only('tarcza', earth.planet.spin, magnet);
+  jet.position.set(-8.35, 1.7, 0.6);
+  jet.scale.setScalar(0.95);
+  only('lot', group, jet);
+  return { jet, magnet: mark(earth.planet.spin, POLE.clone().multiplyScalar(0.75)) };
 }
 
 export function storm(star: ReturnType<typeof sun>, earth: World, time: { value: number }, force: { value: number }) {
@@ -87,14 +120,13 @@ export function storm(star: ReturnType<typeof sun>, earth: World, time: { value:
   stream.group.position.copy(STAGE);
   stream.group.scale.setScalar(EARTH);
   let act: ActName = 'zwykle', began = 0, cut = 0, guest = 0, aurora = 0, shield = 0, guard = 1, faint = 0;
-  const inner = core(time);
-  earth.planet.holder.add(fading(inner.group, () => (cut > 0.01 ? 1 : 0)));
-  const u = earth.planet.mesh.material.uniforms, a = u.uCutA.value as THREE.Vector3, b = u.uCutB.value as THREE.Vector3;
-  const turnOf = (angle: number, out: THREE.Vector3) => out.set(Math.cos(angle), 0, -Math.sin(angle));
+  const inner = core(earth, time), drawn = signs(earth, stream.group, inner.group, time, () => act), front = mark(stream.group, V(0, 0, 0));
   const step = THREE.MathUtils.smoothstep;
   return {
     group: stream.group, stream,
-    core: mark(inner.group, turnOf(earth.front, V(0, 0, 0)).multiplyScalar(0.5).setY(0.12)),
+    /** Samolot, magnes i czoło lecącej chmury: na dopiski. */
+    jet: drawn.jet, magnet: drawn.magnet, front,
+    core: mark(inner.group, turnOf(earth.front).multiplyScalar(0.5).setY(0.12)),
     get guest() { return guest; },
     play(name: ActName) { act = name; began = time.value; },
     /** Przy wejściu w to miejsce wszystko jest od razu na swoim miejscu, także gdy ruch jest zatrzymany. */
@@ -115,6 +147,7 @@ export function storm(star: ReturnType<typeof sun>, earth: World, time: { value:
       const life = o.short ? 1 - step(c, 7.4, 8.2) : 1, stop = 3.35;
       stream.clock.value = c > 0 && life > 0.01 ? (o.short && c > stop ? stop + 0.62 * (1 - Math.exp(-(c - stop) / 0.62)) : c) : -1;
       stream.dim.value = life;
+      front.position.set(ahead(Math.max(0, stream.clock.value)), 1.6, 0);
       stream.press.value = o.every && (o.guard ?? 1) > 0 ? step(c, ARRIVAL - 0.7, ARRIVAL + 0.8) * (1 - step(c, ARRIVAL + 2.4, ARRIVAL + 5.6)) : 0;
       // --- tarcza, przekrój, Mars i zorza dochodzą do swoich wartości powoli ---
       shield = scene ? ease(shield, o.shield ?? 0, 1.3) : 0;
@@ -130,13 +163,7 @@ export function storm(star: ReturnType<typeof sun>, earth: World, time: { value:
       stream.show.value = shield;
       stream.guard.value = guard;
       stream.strip.value = guest * (1 - step(guard, 0, 0.5)) * (0.45 + 0.55 * step(c, ARRIVAL - 0.4, ARRIVAL + 1));
-      // --- wycięty klin otwiera się w stronę widza ---
-      const open = cut * 0.9, turn = earth.planet.spin.rotation.y;
-      u.uCut.value = cut;
-      turnOf(earth.front - open - turn + Math.PI / 2, a);
-      turnOf(earth.front + open - turn - Math.PI / 2, b);
-      inner.faces[0].rotation.y = earth.front - open;
-      inner.faces[1].rotation.y = earth.front + open;
+      inner.set(cut);
     },
   };
 }

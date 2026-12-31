@@ -1,8 +1,9 @@
 import * as THREE from 'three';
 import { between, type Body, fading, type Level, type Look, mark, V } from '../../playground/objects/shapes';
-import { eyeball, SHELL, SPOT } from './galka';
+import { type BallState, eyeball, SHELL, SPOT } from './galka';
 import { catcher } from './lapacz';
-import { type Eye, lesson } from './pokaz';
+import { surroundings } from './okolica';
+import { Act, lesson } from './pokaz';
 import { retina } from './siatkowka';
 
 /**
@@ -10,13 +11,12 @@ import { retina } from './siatkowka';
  * Siatkówka i pręcik leżą w oku w swojej skali; dopiero krążki i łapacze są powiększone względem reszty.
  */
 const MICRO = 0.001, NANO = 0.0043;
-const ease = (x: number) => { const t = Math.max(0, Math.min(1, x)); return t * t * (3 - 2 * t); };
 
 export function eye(): Body {
   const root = new THREE.Group(), body = new THREE.Group();
   body.position.set(-0.12, 0, 0);
   root.add(body);
-  const ball = eyeball(), floor = retina(), trap = catcher();
+  const act = new Act(), ball = eyeball(), near = surroundings(act), floor = retina(act), trap = catcher(act);
   fading(ball.group, between(0, 1.43));
   const turn = new THREE.Quaternion().setFromAxisAngle(V(0, 0, 1), SPOT), here = V(Math.cos(SPOT), Math.sin(SPOT), 0).multiplyScalar(SHELL.inner);
   floor.group.position.copy(here);
@@ -26,19 +26,19 @@ export function eye(): Body {
   trap.group.scale.setScalar(NANO);
   fading(trap.group, between(3.6, 5));
   floor.group.add(trap.group);
-  body.add(ball.group, floor.group);
+  body.add(ball.group, near.group, floor.group);
 
-  let state: Eye = {};
-  const now = { pupil: 0.14, near: 0, light: 1, signal: 1, rain: 1 };
+  const now: BallState = { pupil: 0.14, near: 0, light: 1, signal: 1, whole: 0 };
   root.userData.tick = (t: number, level: number, dt: number) => {
+    act.tick(dt, level);
     // Bez pokazu światło raz przygasa, raz jaśnieje, a dziura robi swoje.
-    const dusk = 0.5 + 0.5 * Math.sin(t * 0.7), aim = {
-      pupil: state.pupil ?? 0.105 + 0.1 * dusk, near: state.near === 'swing' ? ease(0.5 - 0.85 * Math.cos(t * 0.9)) : state.near ?? 0, light: state.light ?? 1.05 - 0.6 * dusk, signal: state.signal ?? 1, rain: state.rain ?? 1,
-    };
-    const go = (k: keyof typeof now, speed: number) => { now[k] += (aim[k] - now[k]) * Math.min(1, dt * speed); };
-    go('pupil', 2.6); go('near', 2); go('light', 3); go('signal', 3); go('rain', 4);
+    const dusk = 0.5 + 0.5 * Math.sin(t * 0.7), aim = near.tick(t, dt) ?? { pupil: 0.105 + 0.1 * dusk, near: 0, light: 1.05 - 0.6 * dusk, signal: 1, whole: 0 };
+    const go = (k: 'pupil' | 'near' | 'light' | 'signal', speed: number) => { now[k] += (aim[k] - now[k]) * Math.min(1, dt * speed); };
+    go('pupil', act.scene ? 8 : 2.6); go('near', 8); go('light', 3); go('signal', 3);
+    now.whole = aim.whole;
+    now.fan = aim.fan;
     if (level < 2) ball.tick(t, now);
-    if (level > 1.2) floor.tick(t, level, now.rain);
+    if (level > 1.2) floor.tick(t, level, dt);
     trap.tick(t, level, dt);
   };
   for (const l of [1, 2, 3, 4]) root.userData.tick(0, l, 0);
@@ -104,5 +104,6 @@ export function eye(): Body {
   ];
   const hook = levels[3].labels[0], tick = root.userData.tick;
   root.userData.tick = (t: number, level: number, dt: number) => { tick(t, level, dt); hook.text = trap.says.hook; };
-  return { root, levels, show: lesson((s) => { state = s; trap.put(s.trap ?? null); }, { lens: b.lens, cornea: b.cornea, pupil: b.pupil, front: b.front, low: b.low, high: b.high, nerve: b.nerve, slim: f.slim, thick: f.thick, sensors: f.sensors, wires: f.wires, start: f.start, stack: f.stack, hook: c.top }) };
+  const show = lesson(act, { near: near.marks, ball: b, floor: f, trap: c }, { ...near.is, ...floor.is, ...trap.is });
+  return { root, levels, show };
 }

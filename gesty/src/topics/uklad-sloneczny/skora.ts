@@ -12,12 +12,18 @@ const HEAD = /* glsl */ `
   uniform vec3 uEye, uSun;
   /** uLamp: 1 w świetle Słońca, 0 po jego zniknięciu (zostaje słaby niebieskawy blask, żeby było coś widać). uFill: ile światła dostaje nocna strona od widza. uNear: 0 z daleka, 1 po zbliżeniu; wtedy pokazują się rzeczy umowne, których z daleka by nie było. */
   uniform float uFade, uTime, uNear, uLamp, uFill;
+  /** Obraz z kamery cieplnej: temperatura po dziennej i nocnej stronie (0: mróz, 1: żar) i jego krycie. */
+  uniform vec3 uHeat;
   ${NOISE}
   float cover(float a) {
     float grain = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))));
     return a > 0.999 ? 1.0 : clamp(a + (grain - 0.5) * 0.25, 0.0, 1.0);
   }
   float sat(float x) { return clamp(x, 0.0, 1.0); }
+  vec3 ember(float k) {
+    vec3 ice = vec3(0.05, 0.2, 0.8), mild = vec3(0.4, 0.4, 0.45), hot = vec3(1.0, 0.27, 0.03);
+    return k < 0.5 ? mix(ice, mild, k * 2.0) : mix(mild, hot, k * 2.0 - 1.0);
+  }
   /** Kierunek do miejsca o podanej długości i szerokości geograficznej, w stopniach. */
   vec3 dir(float lon, float lat) { lon = radians(lon); lat = radians(lat); return vec3(cos(lat) * cos(lon), sin(lat), -cos(lat) * sin(lon)); }
   vec2 geo(vec3 n) { return degrees(vec2(atan(-n.z, n.x), asin(clamp(n.y, -1.0, 1.0)))); }
@@ -75,7 +81,7 @@ export function skin(geometry: THREE.BufferGeometry, body: string, uniforms: Rec
   const eye = new THREE.Vector3(), sunLocal = new THREE.Vector3(), back = new THREE.Matrix4();
   const flat = (o.flat ?? 1).toFixed(5);
   const mesh = new THREE.Mesh(geometry, new THREE.ShaderMaterial({
-    uniforms: { uFade: { value: 1 }, uTime: { value: 0 }, uNear: { value: 0 }, uLamp: { value: 1 }, uFill: { value: 0 }, uEye: { value: eye }, uSun: { value: sunLocal }, ...uniforms },
+    uniforms: { uFade: { value: 1 }, uTime: { value: 0 }, uNear: { value: 0 }, uLamp: { value: 1 }, uFill: { value: 0 }, uHeat: { value: new THREE.Vector3() }, uEye: { value: eye }, uSun: { value: sunLocal }, ...uniforms },
     vertexShader: 'varying vec3 vAt; void main() { vAt = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
     fragmentShader: `${HEAD}\n${body}\n${o.raw ?? /* glsl */ `
       void main() {
@@ -94,7 +100,12 @@ export function skin(geometry: THREE.BufferGeometry, body: string, uniforms: Rec
         // Tarcza Słońca nie jest punktem, więc granica dnia i nocy jest odrobinę miękka.
         float mu0 = max(0.0, dot(N, uSun)) * smoothstep(-0.03, 0.05, dot(g, uSun)), mu = max(0.02, dot(g, V));
         mu0 = max(mu0, uFill * max(0.0, dot(N, V)));
-        gl_FragColor = vec4(max(vec3(0.0), look(n, N, mu0, mu, px)) * mix(vec3(0.2, 0.25, 0.36), vec3(1.0), uLamp), cover(uFade));
+        vec3 seen = max(vec3(0.0), look(n, N, mu0, mu, px)) * mix(vec3(0.2, 0.25, 0.36), vec3(1.0), uLamp);
+        if (uHeat.z > 0.0) {
+          vec3 warm = ember(mix(uHeat.y, uHeat.x, smoothstep(-0.1, 0.55, dot(g, uSun)))) * (0.22 + 0.62 * max(0.0, dot(N, V)));
+          seen = mix(seen, warm + 0.35 * seen, uHeat.z);
+        }
+        gl_FragColor = vec4(seen, cover(uFade));
       }`}`,
   })) as unknown as Skin;
   mesh.material.alphaToCoverage = true;

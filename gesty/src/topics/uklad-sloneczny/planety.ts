@@ -70,8 +70,11 @@ export function planets(time: { value: number }): Planet[] {
   const ids = { mercury: 'merkury', venus: 'wenus', earth: 'ziemia', mars: 'mars', jupiter: 'jowisz', uranus: 'uran', neptune: 'neptun' } as const;
   return (Object.keys(ids) as (keyof typeof ids)[]).map((k) => {
     const o = ORBITS[k], uniforms: Record<string, THREE.IUniform> = { uTime: time };
-    if (k === 'earth') Object.assign(uniforms, { uMap: { value: map }, uCut: { value: 0 }, uCutA: { value: V(1, 0, 0) }, uCutB: { value: V(1, 0, 0) } });
+    if (k === 'earth' || k === 'jupiter') Object.assign(uniforms, { uCut: { value: 0 }, uCutA: { value: V(1, 0, 0) }, uCutB: { value: V(1, 0, 0) } });
+    if (k === 'earth') uniforms.uMap = { value: map };
     if (k === 'jupiter') uniforms.uBands = { value: jove };
+    if (k === 'venus') uniforms.uBare = { value: 0 };
+    if (k === 'mars') uniforms.uWet = { value: 0 };
     if (k === 'uranus' || k === 'neptune') uniforms.uBands = { value: plain };
     const mesh = ball(PLANETS[k], uniforms, 160), spin = new THREE.Group(), holder = new THREE.Group();
     spin.add(mesh);

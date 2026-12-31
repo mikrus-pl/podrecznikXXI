@@ -27,6 +27,40 @@ export function chamber(x: number, y: number, z: number): number {
   const w = 1 + 0.07 * Math.sin(a * 3.3 + 0.6) * Math.cos(c * 2.7 + 1) + 0.045 * Math.sin(a * 7.1 + c * 5 + 2) + 0.03 * Math.sin(a * 15 + b * 6) * Math.cos(c * 13);
   return (Math.hypot(a, b, c) - w) * 0.16;
 }
+/** Co ile sekund duży pęcherz gazu dochodzi do krateru i pęka. */
+export const BEAT = 5.2;
+
+/** Pokrętła pokazu: shadery czytają je jako zmienne, a kręci nimi `sceny.ts`. Wartości początkowe dają zwykły wygląd modelu. */
+export const dials = () => ({
+  /** Wiek góry: młodszych warstw jeszcze nie ma. Dzisiejsza góra kończy się na ok. 1,2, a mały wulkan na zboczu na 1,4. */
+  uAge: { value: 9 },
+  /** Żar najmłodszej warstwy (1 = świeża lawa, 0 = zimna skała) i jak daleko od wierzchołka już dobiegła. */
+  uFresh: { value: 0 },
+  uPour: { value: 0 },
+  /** Komin w powiększeniu: 0 = zwykły, 1 = szeroka rura rozcięta razem ze skałami. */
+  uWide: { value: 0 },
+  /** Jak daleko od krateru sięga żywa lawa i o ile jest rzadsza niż zwykle. */
+  uReach: { value: 9 },
+  uRunny: { value: 0 },
+  /** Słup popiołu: dokąd dotarło jego czoło, ile już się uniósł i jak jest gęsty. */
+  uFront: { value: 9 },
+  uLift: { value: 0 },
+  uAsh: { value: 1 },
+  /** Iskry: kiedy wybuchły, co ile sekund wybuchają, z jaką siłą i czy tryskają także między wybuchami. */
+  uFrom: { value: 0 },
+  uEvery: { value: BEAT },
+  uKick: { value: 1 },
+  uJet: { value: 1 },
+});
+export type Dials = ReturnType<typeof dials>;
+
+/** Komin w powiększeniu: skąd dokąd sięga i jaki ma promień. Wzór jest wspólny dla siatki, shaderów i bąbli. */
+export const PIPE = { low: -0.5, top: 0.425, narrow: 0.0165 };
+export const pipe = (y: number) => 0.086 + 0.06 * Math.exp(-Math.max(0, y + 0.475) / 0.03) + 0.003 * Math.sin(y * 23) + 0.0016 * Math.sin(y * 57 + 1) - 0.024 * THREE.MathUtils.smoothstep(y, 0.31, 0.425);
+
+/** Wysokość góry, gdy miała wiek `a`; wzór jak w shaderze niżej. */
+export const once = (r: number, a: number) => { const d = a * 0.52 * Math.exp(-r / 0.62) - 0.062; return 0.5 * (d + Math.sqrt(d * d + 0.0004)) - 0.05; };
+
 /** Czy punkt leży w wyciętym klinie. */
 export const inWedge = (p: THREE.Vector3, gap = 0) => p.x * NA.x + p.z * NA.z > -gap && p.x * NB.x + p.z * NB.z > -gap;
 
@@ -117,7 +151,20 @@ export const SHAPES = /* glsl */ `
     float w = 1.0 + 0.07 * sin(q.x * 3.3 + 0.6) * cos(q.z * 2.7 + 1.0) + 0.045 * sin(q.x * 7.1 + q.z * 5.0 + 2.0) + 0.03 * sin(q.x * 15.0 + q.y * 6.0) * cos(q.z * 13.0);
     return (length(q) - w) * 0.16;
   }
-  float cone(float r) { return ${f(CONE.h)} * exp(-r / ${f(CONE.l)}) - ${f(CONE.low)}; }`;
+  float cone(float r) { return ${f(CONE.h)} * exp(-r / ${f(CONE.l)}) - ${f(CONE.low)}; }
+  /** Promień komina w powiększeniu; \`w\` to jego otwarcie 0–1. */
+  float pipe(float y, float w) { return mix(${f(PIPE.narrow)}, 0.086 + 0.06 * exp(-max(0.0, y + 0.475) / 0.03) + 0.003 * sin(y * 23.0) + 0.0016 * sin(y * 57.0 + 1.0) - 0.024 * smoothstep(0.31, 0.425, y), w); }
+  /** Powierzchnia góry, gdy miała wiek \`a\`: ta sama krzywa, wzdłuż której leżą jej warstwy, a pod nią równina. */
+  float once(float r, float a) { float d = a * 0.52 * exp(-r / 0.62) - 0.062; return 0.5 * (d + sqrt(d * d + 0.0004)) - 0.05; }`;
+
+/** U dołu słup magmy rozpływa się w komorze, zamiast kończyć się krawędzią. */
+export function soften(m: THREE.Material, from: number, to: number) {
+  const before = m.onBeforeCompile;
+  m.onBeforeCompile = (s, renderer) => {
+    before(s, renderer);
+    s.fragmentShader = s.fragmentShader.replace('#include <alphatest_fragment>', `#include <alphatest_fragment>\ndiffuseColor.a *= smoothstep(${f(from)}, ${f(to)}, vAt.y);`);
+  };
+}
 
 /** Kilka warstw szumu do kształtów liczonych raz przy budowaniu. */
 export function fbm(x: number, y: number, z: number, layers: number): number {

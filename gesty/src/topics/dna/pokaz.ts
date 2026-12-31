@@ -1,68 +1,33 @@
 import type * as THREE from 'three';
-import type { Show } from '../../playground/objects/shapes';
-import { circle, group, path, person, pic, rect, text } from '../plansza';
+import type { Show, Step } from '../../playground/objects/shapes';
+import type { Film } from './film';
 
-/** Pokaz „Skąd ciało wie, jak ma wyglądać”: instrukcja z czterech liter, układanka i suwak. */
-interface Handles {
-  /** Rozchylenie pary: 0 = zapięta, 1 = rozpięta, `null` = zwykły rytm. */
-  open: (part: number | null) => void;
-  /** Czy z jednej nitki mają się zrobić dwie. */
-  twins: (on: boolean) => void;
-  at: Record<'pair' | 'left' | 'right', THREE.Object3D>;
-  tint: Record<string, string>;
-}
-const MATE: Record<string, string> = { A: 'T', T: 'A', G: 'C', C: 'G' };
-
-export function lesson({ open, twins, at, tint }: Handles): Show {
-  const brick = (x: number, y: number, n: string, w = 60, h = 60) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="9" fill="${tint[n]}"/>${text(x + w / 2, y + h / 2 + 12, n, 34, 'dark')}`;
-  const word = (x: number, y: number, w: string, k = 66) => [...w].map((n, i) => brick(x + i * k, y, n)).join('');
-  const plain = (x: number, y: number, w: string) => [...w].map((n, i) => rect(x + i * 66, y, 60, 60, 9, 'box') + text(x + i * 66 + 30, y + 42, n, 34)).join('');
-
-  /** Rozwinięta nitka z jednej komórki obok człowieka. */
-  const thread = () => pic(person(150, 390, 306), path('M300 396' + Array.from({ length: 9 }, (_, i) => `q${i % 2 ? -34 : 34} -20 0 -40`).join(''), 'spine new'), path('M352 396V36M342 36h20M342 396h20', 'rule'), text(376, 226, '2 metry', 40, 'one', 'start'), text(376, 266, 'nitki', 28, 'dim', 'start'));
-  /** Te same litery w innej kolejności znaczą co innego. */
-  const order = () => pic(plain(30, 40, 'KOT'), text(290, 82, 'zwierzę', 32, '', 'start'), plain(30, 124, 'KTO'), text(290, 166, 'pytanie', 32, '', 'start'), path('M30 212H530', 'rule'),
-    group('r2', word(30, 240, 'TCA'), text(290, 282, 'jedno polecenie', 32, '', 'start')), group('r3', word(30, 324, 'ACT'), text(290, 366, 'zupełnie inne', 32, '', 'start')));
-  /** Trzy litery = jeden klocek; klocki łączą się w łańcuch. */
-  const beads = () => {
-    const forms = [(x: number) => circle(x, 262, 40, 'bead-a'), (x: number) => rect(x - 38, 224, 76, 76, 12, 'bead-b'), (x: number) => path(`M${x} 218l46 82h-92z`, 'bead-c')];
-    return pic(...['GCT', 'GGA', 'TCT'].map((w, i) => { const x = 14 + i * 186; return [...w].map((n, k) => brick(x + k * 54, 40, n, 50, 56)).join('') + group(`r${i * 2 + 1}`, path(`M${x + 79} 112v82`, 'rule'), i ? path(`M${x - 62} 262h100`, 'link') : '', forms[i](x + 79)); }),
-      group('r6', text(280, 372, 'z takich sznurów są np. włosy', 32, 'dim')));
+/**
+ * Pokaz „Skąd ciało wie, jak ma wyglądać?”: przepis z czterech liter, sznur z koralików, suwak i dwie nitki z jednej.
+ * Co się przy tym dzieje na modelu, mówi `film.ts`.
+ */
+export function lesson({ play, end, focus, at, now }: Film, poles: Record<'hydrogen' | 'oxygen', THREE.Object3D>): { show: Show; alone: Show } {
+  const loose = () => now.upper > 0.97, copied = (pair: number) => () => now.dock < pair, divided = () => now.split > 0.98;
+  const tear = {
+    level: 3, tags: [{ text: () => (now.pull > 0.4 ? 'zaczepy puściły' : 'zaczepy trzymają'), at: at.hook(15, 0), near: true }], say: 'Zaczepy trzymają lekko, jak rzep.',
+    more: 'Gdy coś pociągnie w obie strony, litery się rozchodzą, a potem łapią z powrotem. Boki drabiny się przy tym nie rwą.', term: 'wiązania wodorowe',
   };
-  /** Puzzle: A z T, G z C. */
-  const puzzle = () => {
-    const piece = (x: number, n: string, round: boolean) => { const m = MATE[n], tab = round ? 'a26 26 0 0 0 52 0' : 'l26 34l26 -34';
-      return `<path d="M${x} 40h160v116h-54${round ? 'a26 26 0 0 1 -52 0' : 'l-26 34l-26 -34'}h-54z" style="fill:${tint[n]}"/>${text(x + 80, 108, n, 52, 'dark')}<g class="fit"><path d="M${x} 166h54${tab}h54v126h-160z" style="fill:${tint[m]}"/>${text(x + 80, 268, m, 52, 'dark')}</g>`; };
-    return pic(piece(70, 'A', true), piece(330, 'G', false), text(280, 372, 'tylko tak pasują', 32, 'dim'));
-  };
-  /** Suwak od kurtki. */
-  const zip = () => pic(...Array.from({ length: 13 }, (_, i) => { const y = 24 + i * 29, gap = Math.max(0, 7 - i) * 15; return rect(280 - 58 - gap, y, 50, 15, 5, 'cold-fill') + rect(280 + 8 + gap, y + 8, 50, 15, 5, 'warm-fill'); }),
-    path('M114 14L222 216V404M446 14L338 216V404', 'cloth'), rect(252, 216, 56, 62, 14, 'metal'), rect(270, 270, 20, 66, 8, 'metal'));
-  /** Nici rozchodzą się od lewej do prawej, a do każdej dołączają pasujące litery. */
-  const copy = () => pic(...[...'ATGCCTGA'].map((n, i) => {
-    const x = 18 + i * 66, m = MATE[n], late = (1 + i * 0.4).toFixed(2), fresh = (2.8 + i * 0.4).toFixed(2), thread_ = (y: number, cls = '') => path(`M${x - 3} ${y}h66`, `spine ${cls}`);
-    return `<g class="part" style="--y:104px;animation-delay:${late}s">${thread_(24)}${brick(x, 32, n)}</g><g class="part" style="--y:-104px;animation-delay:${late}s">${thread_(396)}${brick(x, 328, m)}</g>`
-      + `<g class="fresh" style="animation-delay:${fresh}s">${thread_(168, 'new')}${thread_(252, 'new')}${brick(x, 98, m)}${brick(x, 260, n)}</g>`;
-  }));
-  /** Komórka dzieli się i każda dostaje całą instrukcję. */
-  const split = () => {
-    const helix = (x: number, y: number) => path(`M${x - 14} ${y - 42}c42 28-14 56 28 84M${x + 14} ${y - 42}c-42 28 14 56-28 84`, 'helix');
-    const cell = (x: number, y: number) => circle(x, y, 74, 'cell') + helix(x, y);
-    return pic(cell(280, 96), arrow2(236, 176, 176, 226), arrow2(324, 176, 384, 226), group('r2', cell(140, 310), cell(420, 310)));
-  };
-  const arrow2 = (x0: number, y0: number, x1: number, y1: number) => path(`M${x0} ${y0}L${x1} ${y1}`, 'way-on');
-
-  const shut = () => { open(0); twins(false); };
-  return {
-    end: () => { open(null); twins(false); },
-    steps: [
-      { level: 1, set: shut, picture: thread(), say: 'W Twoim ciele jest przepis na Ciebie.', more: 'Ciało składa się z maleńkich komórek. Prawie w każdej są dwa metry takiej nitki z przepisem. Zobaczmy, jak się go czyta.', term: 'DNA' },
-      { level: 2, set: shut, tags: [{ text: 'litery są w środku', at: at.pair }], picture: order(), say: 'Zapisany jest czterema literami.', more: 'A, T, G i C. To cztery rodzaje znaków na nitce. Liczy się ich kolejność, tak jak w zwykłych słowach.' },
-      { level: 2, set: shut, focus: { at: at.pair, radius: 0.2 }, picture: beads(), say: 'Trzy litery to jedno polecenie.', more: 'Na przykład: „dołóż taki koralik”. Komórka czyta je po kolei i nawleka koraliki. Z takich sznurów jest zrobione ciało.', term: 'białko' },
-      { level: 2, set: shut, tags: [{ text: 'para liter', at: at.pair }], picture: puzzle(), say: 'Nitka jest podwójna, jak drabina.', more: 'Każdy szczebel to para liter. A pasuje tylko do T, a G tylko do C, jak kawałki układanki.' },
-      { level: 3, set: () => { open(1); twins(false); }, tags: [{ text: 'jedna połówka', at: at.left }, { text: 'druga połówka', at: at.right }], picture: zip(), say: 'Drabinę da się rozpiąć jak suwak.', more: 'Pary trzymają się tylko trochę, więc połówki łatwo się rozchodzą i żadna się przy tym nie rwie.' },
-      { level: 1, set: () => { open(0); twins(true); }, picture: copy(), say: 'I z jednej robią się dwie.', more: 'Każda połówka dobiera brakujące litery. Wiadomo jakie, bo do A pasuje tylko T, a do G tylko C.' },
-      { level: 1, set: () => { open(0); twins(true); }, picture: split(), say: 'Dlatego rośniesz, a rany się goją.', more: 'Gdy komórka dzieli się na dwie, każda dostaje własny, cały przepis i wie, co robić.' },
-    ],
-  };
+  const steps: Step[] = [
+    { level: 1, set: play('cialo'), focus: focus.person, tags: [{ text: 'Ty', at: at.you, side: -1 }, { text: '2 metry nitki', at: at.cell, near: true, when: () => now.hand > 0.4 }], say: 'W Twoim ciele jest przepis na Ciebie.', more: 'Ciało składa się z maleńkich komórek. Prawie w każdej jest kłębek nitki z przepisem. Po prawej widać tę nitkę z bliska.', term: 'DNA', note: 'Rozmiary nie są w skali. Te dwa metry to 46 kawałków nitki.' },
+    { level: 1, set: play('skrecona'), focus: focus.twisted, tags: [{ text: 'bok', at: at.rail(21, 1), when: loose }, { text: 'szczebel', at: at.rung(20), side: -1, when: loose }, { text: 'tu jeszcze skręcona', at: at.twisted, side: 1, tone: 'plain', when: loose }], say: 'Nitka to skręcona drabina.', more: 'Rozkręćmy ją od góry. Niebieski i pomarańczowy bok łączą szczeble w różnych kolorach. Każda kulka to jeden atom.', term: 'podwójna helisa', note: 'Kolory są umowne: prawdziwe atomy ich nie mają.' },
+    { level: 1, set: play('litery'), focus: focus.reading, tags: [{ text: 'cały alfabet', at: at.alphabet, side: 1, when: () => now.abc > 0.9 }], say: 'Przepis zapisano czterema literami.', more: 'Każdy kolor to jedna litera. Czyta się je po kolei, z góry na dół, a kolejność zmienia sens, jak w słowach KOT i KTO.' },
+    { level: 1, set: play('trojki'), focus: focus.reading, say: 'Trzy litery to jedno polecenie.', more: 'Każda ramka znaczy: „dołóż taki koralik”. Tak powstaje długi sznur, a z takich sznurów są mięśnie, włosy i skóra.', term: 'białko', note: 'Po drodze komórka robi kopię przepisu i czyta z kopii.' },
+    { level: 2, set: play('pary'), focus: focus.pairs, tags: [{ text: 'dwa zaczepy', at: at.hook(17, 0), side: -1 }, { text: 'trzy zaczepy', at: at.hook(14, 1), side: 1 }], say: 'A pasuje tylko do T, a G tylko do C.', more: 'Łączą je zaczepy, te świecące kreski. A i T mają po dwa, a G i C po trzy, więc pasują do siebie jak kawałki układanki.' },
+    { level: 2, only: true, set: play('duze'), focus: focus.pairs, tags: [{ text: 'duża', at: at.base(17, 0), side: -1 }, { text: 'mała', at: at.base(17, 1), side: 1 }, { text: 'mała', at: at.base(14, 0), side: -1 }, { text: 'duża', at: at.base(14, 1), side: 1 }], say: 'Duża litera zawsze trafia na małą.', more: 'A i G są duże, a T i C małe. Dzięki temu każdy szczebel jest tak samo długi, a boki drabiny biegną równo.' },
+    { ...tear, set: play('rzep'), focus: focus.pair },
+    { level: 1, set: play('suwak'), focus: focus.whole, tags: [{ text: 'jedna połówka', at: at.rail(20, 0), side: -1 }, { text: 'druga połówka', at: at.rail(20, 1), side: 1 }], say: 'Dlatego drabina rozpina się jak suwak.', more: 'Zaczepy puszczają po kolei, od góry. Zostają dwie całe połówki, a przy każdej literze jest teraz wolne miejsce.', note: 'W komórce drabina rozpina się w wielu miejscach naraz.' },
+    { level: 1, set: play('kopia'), focus: focus.whole, tags: [{ text: 'stara połówka', at: at.rail(18, 0), side: -1, when: copied(12) }, { text: 'nowa połówka', at: at.rail(15, 1, 0), side: -1, when: copied(9) }, { text: 'stara połówka', at: at.rail(18, 1), side: 1, when: copied(12) }, { text: 'nowa połówka', at: at.rail(15, 0, 1), side: 1, when: copied(9) }], say: 'I z jednej robią się dwie.', more: 'Na wolne miejsca siadają pasujące litery: przy A tylko T, a przy G tylko C. Dlatego obie drabiny są takie same.', term: 'replikacja DNA', note: 'Naprawdę jedna z nowych połówek powstaje po kawałku.' },
+    { level: 1, set: play('podzial'), focus: focus.cells, tags: [{ text: 'cały przepis', at: at.rail(20, 0), side: -1, when: divided }, { text: 'cały przepis', at: at.rail(20, 1), side: 1, when: divided }], say: 'Dlatego rośniesz, a rany się goją.', more: 'Komórka dzieli się na dwie, a każda dostaje swoją drabinę. Tak przybywa komórek, gdy rośniesz i gdy zarasta skóra.', term: 'mitoza', note: 'Naprawdę nitka jest dużo cieńsza i zwinięta w kłębek.' },
+    { level: 1, set: play('wszedzie'), focus: focus.all, tags: at.parts.map((p, k) => ({ ...p, text: ['komórka oka', 'komórka ręki', 'komórka stopy'][k], when: () => now.parts > k + 0.4 })), say: 'Każda komórka ma ten sam przepis.', more: 'I w oku, i w ręce, i w stopie. Każda czyta z niego to, co jej potrzebne. Stąd ciało wie, jak ma wyglądać.' },
+  ];
+  const near: Step[] = [
+    { level: 3, set: play('magnesy'), focus: focus.usual, tags: [{ text: 'wodór', at: poles.hydrogen, side: 1 }, { text: 'tlen', at: poles.oxygen, side: -1, tone: 'cold' }], say: 'Litery przyciągają się jak magnesy.', more: 'Czerwone miejsca to wodór. Ciągnie on do niebieskich miejsc drugiej litery. Takie przyciąganie to właśnie zaczep.' },
+    { ...tear, set: play('jednaPara'), focus: focus.usual },
+  ];
+  return { show: { steps, end }, alone: { steps: near, end } };
 }

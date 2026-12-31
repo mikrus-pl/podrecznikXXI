@@ -1,8 +1,10 @@
 import * as THREE from 'three';
-import { mark, rng, V } from '../../playground/objects/shapes';
+import { fading, mark, rng, V } from '../../playground/objects/shapes';
 import { matter, veil } from '../matter';
 import { along, copies } from '../mesh';
 import { type Bead, bentHelix, domain, ellipsoid, helix, molecule } from '../molecule';
+import type { Film } from './film';
+import { type Count, extras, RIM } from './turbina';
 
 /**
  * Syntaza ATP ssaka w nanometrach: oś pionowa, środek błony na y = 0, macierz mitochondrium u góry.
@@ -53,7 +55,8 @@ export interface Synthase {
   group: THREE.Group;
   /** Kąt pierścienia w radianach i czas w sekundach. */
   turn: (angle: number, t: number) => void;
-  marks: Record<'ring' | 'rotor' | 'head' | 'stalk' | 'a' | 'way' | 'atp' | 'center' | 'subunit', THREE.Object3D>;
+  marks: Record<string, THREE.Object3D>;
+  count: Count;
 }
 
 const SKIN = /* glsl */ `float relief(vec3 p, float px) { return 0.055 * fbm(p * 2.6, 3, px * 2.6); }`;
@@ -122,9 +125,11 @@ function nucleotide() {
   return { g, third };
 }
 
-export function synthase(): Synthase {
+export function synthase(film: Film): Synthase {
   const group = new THREE.Group(), spin = new THREE.Group();
   group.add(spin);
+  /** Góra maszynki: w pokazie na chwilę znika, żeby było widać koło, a cząsteczki ustępują bateryjkom. */
+  const top = film.soft(() => (film.act === 'kolo' ? 0 : 1)), upper = <T extends THREE.Object3D>(o: T) => fading(o, top), plain = film.only('zwykle');
 
   const wheel = [COLORS.ring, COLORS.ringAlt].map((c) => skin(c));
   const marked = skin('#eaf6ff');
@@ -135,7 +140,7 @@ export function synthase(): Synthase {
     spin.add(m);
   }
   const rotor = new THREE.Mesh(molecule(rotorBeads(), 0.21), skin(COLORS.rotor));
-  spin.add(rotor);
+  spin.add(upper(rotor));
 
   // Głowa: cząstka α od strony widza jest pokazana tylko zarysem, żeby było widać obracający się trzon.
   const betas: { low: THREE.Object3D; angle: number }[] = [];
@@ -145,7 +150,7 @@ export function synthase(): Synthase {
     const paint = skin(beta ? COLORS.beta : COLORS.alpha);
     const piece = new THREE.Group();
     piece.rotation.y = -a;
-    group.add(piece);
+    group.add(upper(piece));
     if (i === 0) {
       piece.add(veil(h.top, { fragment: GHOST, add: true }), veil(h.low, { fragment: GHOST, add: true }));
       continue;
@@ -163,11 +168,11 @@ export function synthase(): Synthase {
 
   const support = new THREE.Mesh(molecule(stalkBeads(), 0.22), skin(COLORS.stalk));
   const a = new THREE.Mesh(molecule(aBeads(), 0.2), skin(COLORS.a));
-  group.add(support, a);
+  group.add(upper(support), a);
 
   // Protony: jeden na każdej podjednostce c, wpuszczany i wypuszczany przy podjednostce a.
   const PROTONS = 30, STEP = TAU / 8;
-  const glow = matter({ color: '#ffffff', roughness: 0.3, rim: '#ffd9c8', shine: 'vec3 shine(vec3 p, vec3 c) { return vec3(1.0, 0.36, 0.3) * 0.75; }' });
+  const bright = { value: 0.75 }, glow = matter({ color: '#ffffff', roughness: 0.3, rim: '#ffd9c8', uniforms: { uShine: bright }, shine: 'vec3 shine(vec3 p, vec3 c) { return vec3(1.0, 0.36, 0.3) * uShine; }' });
   const protons = new THREE.InstancedMesh(new THREE.SphereGeometry(0.27, 16, 12), glow, PROTONS);
   protons.frustumCulled = false;
   group.add(protons);
@@ -177,28 +182,34 @@ export function synthase(): Synthase {
 
   const sites = betas.map((b, i) => {
     const m = nucleotide();
-    group.add(m.g);
+    group.add(fading(m.g, plain));
     return { ...m, angle: b.angle - 0.5, i };
   });
 
   for (const o of group.children) o.traverse((q) => { q.castShadow = q.receiveShadow = true; });
+  const more = extras(film, GATE, betas.map((b) => b.angle));
+  group.add(more.group);
 
   const m4 = new THREE.Matrix4(), p = V(0, 0, 0), one = V(1, 1, 1), none = new THREE.Quaternion();
   const ease = (x: number) => { const k = Math.max(0, Math.min(1, x)); return k * k * (3 - 2 * k); };
   const marks = {
     ring: mark(spin, V(0, -2, 0)), rotor: mark(spin, V(0, 5.6, 0)), head: mark(group, polar(4.6, 2.2, 13)), stalk: mark(group, polar(6.9, STALK, 10)),
     a: mark(group, polar(5.2, GATE + 0.1, 0.4)), way: mark(group, polar(3.3, GATE - 0.25, -3.6)), atp: mark(group, V(0, 0, 0)), center: mark(group, V(0, 7, 0)),
-    subunit: mark(spin, polar(2.6, 0.3, -0.4)),
+    subunit: mark(spin, polar(2.6, 0.3, -0.4)), ...more.marks,
   };
 
   const turn = (angle: number, t: number) => {
+    more.tick(angle, t);
+    // W pokazie kulki są większe i siedzą na wierzchu koła, żeby było je widać.
+    const shown = film.playing, grow = shown ? 1.45 : 1, rim = shown ? RIM : 2.95, wide = shown ? 0.58 : 0.42;
+    bright.value = shown ? 0.05 : 0.75;
     // Od strony macierzy (z góry) obrót w lewo: w osiach three.js to dodatni kąt wokół osi Y.
     spin.rotation.y = angle;
     for (const b of betas) {
       const phase = (((angle + b.angle) / TAU) % 1 + 1) % 1;
       // Otwarta przez jedną trzecią obrotu, potem zamyka się na substratach.
       const open = ease((phase - 0.02) / 0.12) * (1 - ease((phase - 0.34) / 0.14));
-      b.low.rotation.z = -0.42 * open;
+      b.low.rotation.z = -wide * open;
     }
     // Miejsca wiążące: ADP z fosforanem wchodzą, gdy β jest otwarta; łączą się, gdy jest zaciśnięta; ATP wychodzi przy następnym otwarciu.
     sites.forEach((s, i) => {
@@ -219,28 +230,29 @@ export function synthase(): Synthase {
       if (i < 8) {
         // Miejsce wiązania na podjednostce c. Pierścień wiezie proton prawie cały obrót; między kanałami miejsce jest puste.
         const gap = seat(i, angle) - GATE, near = Math.abs(Math.atan2(Math.sin(gap), Math.cos(gap)));
-        p.copy(polar(2.95, gap + GATE, 0));
+        p.copy(polar(rim, gap + GATE, 0));
         if (near < 0.2) size = 0;
       } else if (i === 8) {
         // Wsiada od strony wnętrza fałdu dokładnie wtedy, gdy podjeżdża wolne miejsce.
-        p.copy(polar(3.5, GATE - 0.32, -5.2)).lerp(polar(2.95, GATE - 0.2, 0), ease(beat(angle - 0.15)));
+        p.copy(polar(3.5, GATE - 0.32, -5.2)).lerp(polar(rim, GATE - 0.2, 0), ease(beat(angle - 0.15)));
       } else if (i < 12) {
         // Wysiada po stronie macierzy i odpływa.
         const k = beat(angle + 0.25) + i - 9;
-        p.copy(polar(2.95, GATE + 0.2, 0)).lerp(polar(3.6, GATE + 0.3, 4.4), Math.min(1, k * 1.6));
+        p.copy(polar(rim, GATE + 0.2, 0)).lerp(polar(3.6, GATE + 0.3, 4.4), Math.min(1, k * 1.6));
         if (k > 0.625) p.lerp(polar(9, GATE + 0.75, 8), ease((k - 0.625) / 2.4));
         size = 1 - ease((k - 2.2) / 0.8);
       } else {
-        // Tłok protonów wewnątrz fałdu: to on napędza turbinę.
+        // Tłok protonów wewnątrz fałdu: to on napędza turbinę. W pokazie zastępuje go gęstszy (`extras`).
         const w = paths[i];
+        if (shown) size = 0;
         p.copy(polar(1 + w.d * 2.6, w.a + Math.sin(t * 0.3 + w.w) * 0.35, -4.7 - w.d * 0.9 + Math.sin(t * 0.8 + w.w * 3) * 0.4));
       }
-      protons.setMatrixAt(i, m4.compose(p, none, one.setScalar(Math.max(0.001, size))));
+      protons.setMatrixAt(i, m4.compose(p, none, one.setScalar(Math.max(0.001, size * grow))));
     }
     protons.instanceMatrix.needsUpdate = true;
   };
   turn(0, 0);
-  return { group, turn, marks };
+  return { group, turn, marks, count: more.count };
 }
 
 /** Kawałek dwuwarstwy lipidowej wokół syntazy: główki i ogonki prawdziwej wielkości, z wycięciem od strony widza. */

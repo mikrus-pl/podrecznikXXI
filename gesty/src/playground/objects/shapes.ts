@@ -138,7 +138,22 @@ export interface Label {
   more?: string;
 }
 
-/** Krok pokazu. W trakcie pokazu użytkownik tylko patrzy, a model robi to, o czym mówi krok. */
+/** Dopisek pokazu: krótki napis z boku i kreska do miejsca, o którym mowa. */
+export interface Note {
+  /** Do 26 znaków. Funkcja, gdy napis się zmienia, np. licznik. */
+  text: string | (() => string);
+  at: THREE.Object3D;
+  /** Zwykle ciepły; zimny, gdy dwa dopiski mówią o przeciwieństwach, a spokojny, gdy to tylko nazwa. */
+  tone?: 'cold' | 'plain';
+  /** Strona, gdy sam wybrałby gorszą: -1 lewa, 1 prawa. */
+  side?: -1 | 1;
+  /** Tuż nad swoim miejscem (albo pod nim) zamiast z boku: gdy ono się przesuwa albo dookoła jest pusto. */
+  near?: boolean | 'below';
+  /** Widać go tylko w tej części ruchu, np. dopiero po zderzeniu. */
+  when?: () => boolean;
+}
+
+/** Krok pokazu. W trakcie pokazu użytkownik tylko patrzy, a model sam pokazuje to, o czym mówi krok. */
 export interface Step {
   level: number;
   /** Miejsce, w którym dzieje się krok, gdy model ma ich kilka (`Body.places`). */
@@ -158,20 +173,16 @@ export interface Step {
   note?: string;
   /** Tylko dla pokazu swojego poziomu: w całości odciągałoby od odpowiedzi na pytanie. */
   only?: boolean;
-  /** Rysunek: SVG jako tekst (ruch w `view.css`), więc model dalej działa bez przeglądarki. */
-  picture: string;
-  /** Najwyżej dwa krótkie dopiski wprost na modelu: strzałka stoi w miejscu, o którym mowa. */
-  tags?: { text: string; at: THREE.Object3D }[];
+  /** Najwyżej cztery krótkie dopiski. */
+  tags?: Note[];
   /** Zbliżenie na to, o czym mowa; bez tego kamera stoi jak na poziomie. */
-  focus?: { at: THREE.Object3D; radius: number; view?: THREE.Vector3; up?: THREE.Vector3 };
+  focus?: { at: THREE.Object3D; radius: number; view?: THREE.Vector3; up?: THREE.Vector3; wide?: number };
 }
 
 export interface Show {
   steps: Step[];
   /** Oddaje modelowi zwykły ruch. */
   end: () => void;
-  /** Plansza stoi pod modelem, a nie obok: gdy rzecz dzieje się na całej szerokości ekranu. */
-  wide?: boolean;
 }
 
 export interface Level {
@@ -181,6 +192,8 @@ export interface Level {
   /** Na co patrzymy i jak dużo ma się zmieścić w kadrze. */
   anchor: THREE.Object3D;
   radius: number;
+  /** Ile razy szersza niż wyższa jest oglądana rzecz (domyślnie 1). W pokazie na telefonie kamera staje wtedy dalej, żeby zmieściła się cała. */
+  wide?: number;
   /** Skąd patrzeć, w osiach obiektu; bez tego zostaje obecny kierunek. */
   view?: THREE.Vector3;
   /** Co ma być na ekranie u góry, w osiach obiektu; liczy się razem z `view`, tylko na stronie jednego tematu. */

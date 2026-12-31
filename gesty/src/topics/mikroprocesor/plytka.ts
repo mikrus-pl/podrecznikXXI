@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { between, fading, mark, rng, V } from '../../playground/objects/shapes';
 import { matter } from '../matter';
 import { bend, copies, type Copy, dye, noise, weld } from '../mesh';
+import { toward } from './lampki';
 import { around4, block, PATTERN, type Rect } from './miary';
 
 /**
@@ -141,12 +142,17 @@ const SURFACE = /* glsl */ `
     return s;
   }`;
 
-export interface Chip { group: THREE.Group; marks: Record<string, THREE.Object3D>; sky: Record<string, THREE.IUniform>; fronts: Rect[] }
+export interface Chip {
+  group: THREE.Group; marks: Record<string, THREE.Object3D>; sky: Record<string, THREE.IUniform>; fronts: Rect[];
+  /** Pokaz: pytanie biegnie po ścieżkach do kostki, a odpowiedź od niej, gdy kostka pracuje. */
+  work: { play: (act: 'pytanie' | 'odpowiedz' | null) => void; tick: (t: number, dt: number) => void };
+}
 
 /** `hole`: prostokąt (mm od tranzystora), w którym zamiast rysunku powierzchni stoją prawdziwe warstwy z poziomu 2. */
 export function chip(hole: Rect): Chip {
   const group = new THREE.Group(), r = rng(9);
   const sky = { uEye: { value: V(0, 1, 0) }, uSun: { value: V(0, 1, 0) }, uSun2: { value: V(0, 1, 0) } };
+  const work = { uClock: { value: 0 }, uCall: { value: 0 }, uBusy: { value: 0 } };
   const { patches, cores, l3, gpu, edge } = plan();
 
   // --- krzem ---
@@ -180,7 +186,7 @@ export function chip(hole: Rect): Chip {
   face.setIndex(idx);
   face.computeVertexNormals();
   const top = new THREE.Mesh(face, matter({
-    color: '#ffffff', vertexColors: true, roughness: 0.42, metalness: 0.85, wet: 0.35, uniforms: sky, head: SURFACE,
+    color: '#ffffff', vertexColors: true, roughness: 0.42, metalness: 0.85, wet: 0.35, uniforms: { ...sky, ...work }, head: SURFACE,
     tint: `vec3 tint(vec3 p, vec3 c, float px) {
       gBlock = c; gInk = ink(p, c, vec2(length(vec2(dFdx(p.x), dFdy(p.x))), length(vec2(dFdx(p.z), dFdy(p.z)))));
       vec3 base = c.g < 0.2 ? mix(vec3(0.2, 0.13, 0.095), vec3(0.11, 0.125, 0.16), fract(c.r * 5.3)) : c.g < 0.5 ? vec3(0.09, 0.1, 0.16) : vec3(0.3, 0.22, 0.12);
@@ -189,7 +195,11 @@ export function chip(hole: Rect): Chip {
     shine: `vec3 shine(vec3 p, vec3 c) {
       float mem = step(0.2, gBlock.g);
       float d = gBlock.g < 0.2 ? 1500.0 + 160.0 * gBlock.r : gBlock.g < 0.5 ? 1750.0 + 900.0 * gBlock.r : 1250.0;
-      return rainbow(p, d, gBlock.g < 0.2 ? 0.35 : 0.0, mem) * mix(0.3, 0.42, mem) * max(0.1, 1.0 + 1.6 * gInk) * gBlock.b;
+      vec3 still = rainbow(p, d, gBlock.g < 0.2 ? 0.35 : 0.0, mem) * mix(0.3, 0.42, mem) * max(0.1, 1.0 + 1.6 * gInk) * gBlock.b;
+      if (uBusy <= 0.0) return still;
+      // Praca układu: drobne pola zapalają się i gasną, każde w swoim rytmie.
+      vec2 cell = floor(p.xz / 0.16); float r = hash2(cell), beat = fract(uClock * (0.5 + 0.7 * r) + hash2(cell + 7.0));
+      return still * (1.0 - 0.45 * uBusy) + vec3(1.0, 0.5, 0.12) * uBusy * step(0.8, r) * exp(-beat * 5.0) * 1.7;
     }`,
   }));
   group.add(slab, top);
@@ -207,7 +217,9 @@ export function chip(hole: Rect): Chip {
   const W = 35, D = 25, T = 1.1, bev = 1.0;
   const shape = new THREE.Shape([[-W / 2 + bev, -D / 2], [W / 2 - bev, -D / 2], [W / 2, -D / 2 + bev], [W / 2, D / 2 - bev], [W / 2 - bev, D / 2], [-W / 2 + bev, D / 2], [-W / 2, D / 2 - bev], [-W / 2, -D / 2 + bev]].map(([x, y]) => new THREE.Vector2(x, y)));
   const board = new THREE.Mesh(new THREE.ExtrudeGeometry(shape, { depth: T, bevelEnabled: false }).rotateX(Math.PI / 2).translate(C.x, BASE, C.z), matter({
-    color: '#062218', roughness: 0.62, wet: 0.25, env: 0.4, head: `${PATTERN}
+    color: '#062218', roughness: 0.62, wet: 0.25, env: 0.4, uniforms: work, head: `${PATTERN}
+      /** Ścieżka pod tym punktem: jak bardzo na niej leży, jak daleko od krzemu i który to numer. */
+      vec3 gWay = vec3(0.0), gTrace = vec3(0.0);
       /** Odległość od wachlarza ścieżek: miedź pod zielonym lakierem, od krzemu ku brzegom. */
       vec2 trace(vec2 q, float px) {
         vec2 a = abs(q), h = vec2(7.6, 5.9);
@@ -226,6 +238,7 @@ export function chip(hole: Rect): Chip {
         float line = (1.0 - smoothstep(-soft, soft, f - 0.05)) * (1.0 - smoothstep(-soft, soft, along - end));
         float spot = length(vec2(f, along - end)), pad = 1.0 - smoothstep(-soft, soft, spot - 0.115);
         float hole = 1.0 - smoothstep(-soft, soft, spot - 0.045);
+        gTrace = vec3(on * line, along, hash2(vec2(id, side + 3.0 * step(0.0, side < 0.5 ? q.x : q.y))));
         return vec2(on * max(line, pad), on * hole);
       }`,
     relief: `float relief(vec3 p, float px) {
@@ -235,8 +248,15 @@ export function chip(hole: Rect): Chip {
       // Z boku widać warstwy: włókno szklane i cienkie linie miedzi.
       if (p.y < ${(BASE - 0.01).toFixed(3)}) { float s = stripes(p.y - ${BASE.toFixed(3)}, 0.157, 0.2, px); return mix(vec3(0.42, 0.4, 0.27), vec3(0.75, 0.36, 0.16), s) * (0.8 + 0.2 * noise3(p * 9.0)); }
       vec2 t = trace(p.xz - vec2(${C.x.toFixed(2)}, ${C.z.toFixed(2)}), px);
+      gWay = gTrace;
       vec3 under = mix(c, vec3(0.02, 0.062, 0.034), t.x);
       return mix(under * (0.92 + 0.12 * fbm(p * 3.0, 3, px * 3.0)), vec3(0.02, 0.05, 0.04), 0.7 * t.y);
+    }`,
+    // Sygnały w pokazie: krótkie błyski z gasnącym ogonem, każdy na swojej ścieżce.
+    shine: `vec3 shine(vec3 p, vec3 c) {
+      if (uCall == 0.0) return vec3(0.0);
+      float f = fract(gWay.y / 14.0 * sign(uCall) + uClock * (0.26 + 0.14 * gWay.z) + gWay.z * 5.0);
+      return vec3(1.0, 0.42, 0.06) * abs(uCall) * gWay.x * (0.012 + 4.0 * exp(-f * 11.0) * smoothstep(0.0, 0.02, f));
     }`,
   }));
   group.add(board);
@@ -279,10 +299,19 @@ export function chip(hole: Rect): Chip {
   top.receiveShadow = true;
   for (const o of [board, capacitors, pads, corner, solder, glue]) fading(o, between(0, 1.75));
 
+  let call = 0, busy = 0;
   const at = (x: number, z: number, y = TOP) => mark(group, V(C.x + x, y, C.z + z));
   const mid = (q: Rect) => at((q.x0 + q.x1) / 2, (q.z0 + q.z1) / 2);
   return {
     group, sky, fronts: cores.map((c) => ({ x0: c.x0 + C.x, x1: c.x1 + C.x, z0: c.z0 + C.z, z1: c.z1 + C.z })),
+    work: {
+      play(act) { call = act ? (act === 'pytanie' ? 1 : -1) : 0; busy = act === 'odpowiedz' ? 1 : 0; if (call) work.uCall.value = call * 0.01; },
+      tick(t, dt) {
+        work.uClock.value = t;
+        work.uCall.value = toward(work.uCall.value, call, dt);
+        work.uBusy.value = toward(work.uBusy.value, busy, dt);
+      },
+    },
     marks: {
       center: mark(group, V(C.x, -0.7, C.z)), core: mid(cores[5]), other: mid(cores[2]), l3: mid({ ...l3, x0: l3.x1 - 1.6 }), gpu: mid(gpu), edge: mid({ ...edge, x0: 3 }),
       caps: mark(group, put(-9.6, 1.2).add(V(0, 0.3, 0))), board: mark(group, put(-14.8, 8.5)), l2: at(cores[5].x0 + 1.6, cores[5].z0 + 0.3),

@@ -1,14 +1,16 @@
 import * as THREE from 'three';
 import { between, type Body, fading, type Label, type Level, type Look, mark, type Place, V } from '../../playground/objects/shapes';
-import { belt, ORBITS, place, type PlanetId, planets, spot, track } from './planety';
+import { belt, ORBITS, place, type PlanetId, planets, track } from './planety';
 import { swarm } from './roj';
 import { saturn, SUN } from './saturn';
 import { SITE, stars, sun } from './slonce';
 import { STAGE, storm } from './burza';
 import { auroraAt, placeOf, speckOf, worlds } from './swiaty';
 import { gravity, INNER_IDS, isInner } from './grawitacja';
+import { bus } from './rysunki';
 import { flash } from './petle';
-import { journey, ringShow } from './pokaz';
+import { guide } from './wyjasnienia';
+import { journey, planetShow, ringShow } from './pokaz';
 import { stormShow } from './pokaz-burza';
 import { gravityShow } from './pokaz-grawitacja';
 
@@ -83,7 +85,10 @@ export function solarSystem(): Body {
 
   // --- burza słoneczna: Słońce i Ziemia w jednym kadrze ---
   const blow = storm(star, near.ziemia, time, near.force);
-  root.add(fading(blow.group, (level) => (chosen === 'burza' || chosen === 'slonce' ? between(1.5, 9)(level) : 0)));
+  // To, co podróż pokazuje na planetach. W jej ostatnim kroku tarcza z burzy słonecznej stoi przy Ziemi oglądanej z bliska.
+  const tips = guide(near, planetOf('ziemia').holder, blow.stream, { plate: ringed.marks.b, boulder: inside.hero.group }, time, tour), shielded = () => chosen === 'ziemia' && tips.act === 'dom';
+  system.add(tips.disc);
+  root.add(fading(blow.group, (level) => (chosen === 'burza' || chosen === 'slonce' || shielded() ? between(1.5, 9)(level) : 0)));
   /** Obrót, przy którym południk `lon` patrzy na widza, także na planecie obróconej do góry nogami. */
   const facing = list.map((p) => { const e = near[p.id].pose.view.clone().normalize().applyQuaternion(p.holder.quaternion.clone().invert()); return Math.atan2(-e.z, e.x) - THREE.MathUtils.degToRad(near[p.id].pose.lon); });
 
@@ -106,6 +111,8 @@ export function solarSystem(): Body {
     if (!still) years.value += dt / YEAR;
     const close = THREE.MathUtils.smoothstep(level, 1, 1.7);
     if (chosen === 'grawitacja') pull.tick(t, dt);
+    if (!shielded()) { blow.group.position.copy(STAGE); blow.group.scale.setScalar(ORBITS.earth.size); }
+    tips.tick(t, dt, chosen, level);
     for (const [i, p] of list.entries()) {
       const own = shown(p.id), w = near[p.id], stage = own && chosen === 'burza', free = own && chosen === 'grawitacja';
       if (!own && level > 1.9) continue;
@@ -118,7 +125,7 @@ export function solarSystem(): Body {
         p.mesh.sun.copy(p.holder.position).negate().normalize();
       }
       // Nocna strona dostaje odrobinę światła od strony widza: bez tego planeta wygląda jak jajko, a Ziemi od strony nocy nie widać.
-      p.mesh.material.uniforms.uFill.value = free ? 0.34 * close : own && (p.id === 'merkury' || p.id === 'mars') ? 0.11 * close : 0;
+      p.mesh.material.uniforms.uFill.value = free ? 0.34 * close : own && (p.id === 'merkury' || p.id === 'mars' || (tour.on && (p.id === 'ziemia' || p.id === 'uran'))) ? (p.id === 'uran' ? 0.05 : 0.11) * close : 0;
       p.mesh.material.uniforms.uLamp.value = free ? 1 + (pull.lamp(p.id) - 1) * close : 1;
       if (stage) {
         p.holder.position.lerp(STAGE, close);
@@ -128,7 +135,7 @@ export function solarSystem(): Body {
       // żeby opisane miejsca nie uciekały na drugą stronę.
       const k = own && !free ? close : 0, full = Math.PI * 2;
       p.angle += dt * 0.35 * Math.sqrt(24 / p.orbit.day) * (1 - k);
-      p.spin.rotation.y = p.angle + (facing[i] + full * Math.round((p.angle - facing[i]) / full) - p.angle) * k;
+      p.spin.rotation.y = p.angle + (facing[i] - tips.lean(p.id) + full * Math.round((p.angle - facing[i]) / full) - p.angle) * k;
       p.mesh.material.uniforms.uNear.value = k;
       // Po zniknięciu Słońca zostaje słaby blask od strony widza; inaczej planet by nie było widać.
       if (free) p.mesh.sun.lerp(light.set(0.25, 0.7, 0.75), (1 - pull.lamp(p.id)) * close).normalize();
@@ -181,17 +188,29 @@ export function solarSystem(): Body {
     still = true;
     if (here === id) return;
     here = id;
-    near[id].light(planetOf(id).holder.position.x > 0 ? -1 : 1);
+    // W podróży światło pada zawsze z lewej, bo tak stoją groty światła i ciepła.
+    near[id].light(tour.on || planetOf(id).holder.position.x > 0 ? -1 : 1);
     near[id].since = time.value;
-  }, more, extra);
+  }, { ...planetShow(trip, id), ...more }, extra);
 
-  const ringPlay = ringShow({ gap: m.cassini, block: inside.hero.group }, 1.98 * ORBITS.saturn.size);
+  // Autobus stoi tuż przy bryle, w tej samej skali: jednostką jest tam metr.
+  const coach = bus(), face = V(-0.1, 0, 1).normalize(), right = V(0, 1, 0).cross(face), unsite = ringed.site.quaternion.clone().invert();
+  const by = (x: number, y: number, z: number) => V(0, y, 0).addScaledVector(right, x).addScaledVector(face, z).applyQuaternion(unsite), beside = mark(inside.group, by(3.7, 0, 0));
+  coach.position.copy(by(7.4, 0.2, 0.6));
+  coach.quaternion.copy(unsite).multiply(new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(right, V(0, 1, 0), face)));
+  let compare = false;
+  inside.group.add(fading(coach, (level) => (compare ? between(3.7, 9)(level) : 0)));
+  const trip = journey(tips, planetOf('ziemia').holder, {
+    ziemia: { at: planetOf('ziemia').holder, radius: 2.05 * ORBITS.earth.size }, jowisz: { at: planetOf('jowisz').holder, radius: 1.24 * ORBITS.jupiter.size },
+    uran: { at: planetOf('uran').holder, radius: 1.75 * ORBITS.uranus.size }, neptun: { at: planetOf('neptun').holder, radius: 1.42 * ORBITS.neptune.size },
+  });
+  const ringPlay = ringShow({ patch: m.patch, gap: m.cassini, moon: m.mimas, inner: s.inner, outer: s.outer, block: inside.hero.group, bus: mark(coach, V(0, 1.4, 1.1)) }, { at: beside, radius: 5.8 * meter }, (on) => { compare = !on; ringed.tug(on); });
   const spotOf = (x: number, y: number, z: number) => mark(root, V(x, y, z)), home = planetOf('ziemia').holder;
   // Punkt na pierścieniu zorzy, po nocnej stronie i od strony widza.
   const pole = mark(home, auroraAt(near.ziemia, V(1, 0, 0.25), 0.42).applyQuaternion(home.quaternion.clone().invert()));
   const tempest = {
     show: 'Co nas chroni przed wybuchami na Słońcu?',
-    play: stormShow(blow.play, { site: mark(star.group, SITE.clone().multiplyScalar(1.16)), earth: mark(home, V(0, 0.9, 0)), nose: blow.stream.nose, core: blow.core, pole, loss: blow.stream.loss }, {
+    play: stormShow(blow.play, { site: mark(star.group, SITE.clone().multiplyScalar(1.16)), tail: blow.stream.tail, earth: home, nose: blow.stream.nose, core: blow.core, pole, loss: blow.stream.loss, jet: blow.jet, magnet: blow.magnet, front: blow.front, side: mark(blow.group, V(-0.5, 4, 0)) }, {
       loops: { at: spotOf(0.112, 0.02, 0.03), radius: 0.062 }, planet: { at: spotOf(STAGE.x - 0.012, 0, 0), radius: 0.118 },
       inside: { at: spotOf(STAGE.x, 0, 0), radius: 0.043 }, north: { at: spotOf(STAGE.x + 0.006, 0.02, 0.004), radius: 0.038, view: V(0.62, 0.95, 1), up: V(0, 1, 0) },
     }),
@@ -249,7 +268,7 @@ export function solarSystem(): Body {
       ...tempest,
       name: 'Burza słoneczna', note: 'Słońce wyrzuca chmurę gazu, a Ziemia ma niewidzialną tarczę. Chmura opływa ją jak woda kamień w strumieniu.',
       model: 'Skala jest umowna: naprawdę chmura jest tysiące razy szersza od Ziemi, a tarcza większa. Linie są tylko narysowane.',
-      anchor: mark(root, V(0.292, 0, 0)), radius: 0.184, view: V(0.02, 0.1, 1), up: V(0, 1, 0), look: { ...LOOK, glow: 0.24 }, enter: () => { still = true; if (here !== 'burza') blow.settle(); here = 'burza'; },
+      anchor: mark(root, V(0.292, 0, 0)), radius: 0.184, wide: 1.75, view: V(0.02, 0.1, 1), up: V(0, 1, 0), look: { ...LOOK, glow: 0.24 }, enter: () => { still = true; if (here !== 'burza') blow.settle(); here = 'burza'; },
       labels: [
         { text: 'wybuch na Słońcu', more: 'Skręcone pętle magnetyczne pękają i wyrzucają miliardy ton gorącego gazu.', at: mark(star.group, SITE.clone().multiplyScalar(1.1)) },
         { text: 'chmura gazu', more: 'To naelektryzowane drobinki. Zwykle lecą do Ziemi od 2 do 4 dni, a najszybsze chmury, 3000 km na sekundę, docierają po ok. 15 godzinach.', at: blow.stream.cloud },
@@ -260,10 +279,10 @@ export function solarSystem(): Body {
     }] },
     // Otwiera je lekcja, a nie pasek: samo w sobie to doświadczenie z jednej lekcji, a nie opowieść o całym układzie.
     { id: 'grawitacja', name: 'grawitacja', hidden: true, levels: [{
-      show: 'Co by było, gdyby Słońce znikło?', play: gravityShow(pull.play, { earth: mark(home, V(0, 1, 0)), mars: mark(planetOf('mars').holder, V(0, 1, 0)), light: pull.front }, { at: pull.spot, radius: 0.125, view: V(0.05, 0.5, 1), up: V(0, 1, 0) }),
+      show: 'Co by było, gdyby Słońce znikło?', play: gravityShow(pull, { earth: mark(home, V(0, 0.9, 0)), mars: mark(planetOf('mars').holder, V(0, 0.9, 0)) }, { at: pull.spot, radius: 0.125, view: V(0.05, 0.5, 1), up: V(0, 1, 0) }),
       name: 'Dlaczego Ziemia krąży', note: 'Słońce ciągnie Ziemię do siebie, a ona pędzi w bok. Z tych dwóch rzeczy naraz wychodzi kółko.',
       model: 'Widać tylko cztery najbliższe planety. Rozmiary i odległości są umowne, a drogi narysowane jako okręgi.',
-      anchor: mark(root, V(0.03, 0, 0.07)), radius: 0.33, view: V(0, 0.8, 1), up: V(0, 1, 0), look: LOOK, enter: () => { still = true; if (here !== 'grawitacja') pull.play('strzalki'); here = 'grawitacja'; },
+      anchor: mark(root, V(0.03, 0, 0.07)), radius: 0.33, wide: 1.25, view: V(0, 0.8, 1), up: V(0, 1, 0), look: LOOK, enter: () => { still = true; if (here !== 'grawitacja') pull.play('strzalki'); here = 'grawitacja'; },
       labels: [
         { text: 'Ziemia pędzi w bok', more: 'Leci 30 km na sekundę. W kosmosie nic jej nie hamuje, więc nie potrzebuje silnika.', at: pull.rush },
         { text: 'Słońce ją ciągnie', more: 'Ta siła jest zawsze skierowana ku Słońcu. Nie zmienia szybkości Ziemi, tylko zakręca jej drogę.', at: pull.pull },
@@ -277,7 +296,7 @@ export function solarSystem(): Body {
     show: 'Podróż po planetach',
     name: 'Układ Słoneczny', note: 'Osiem planet krąży wokół Słońca. Wybierz jedną i obejrzyj ją z bliska.',
     model: 'Odległości i rozmiary są umowne, planetoidy powiększone. Rok na Ziemi trwa tu minutę.',
-    anchor: mark(root, V(0.05, 0, 0.02)), radius: 0.59, view: V(0.05, 0.55, 1).normalize(), look: LOOK, enter: () => { still = false; here = ''; },
+    anchor: mark(root, V(0.05, 0, 0.02)), radius: 0.59, wide: 1.5, view: V(0.05, 0.55, 1).normalize(), look: LOOK, enter: () => { still = false; here = ''; },
     labels: [
       go('slonce', 'Słońce', star.group), ...list.map((p) => go(p.id, p.orbit.name, p.holder)), go('saturn', 'Saturn', m.center),
       { text: 'pas planetoid', more: 'Miliony skał między Marsem a Jowiszem. Naprawdę są tak daleko od siebie, że sondy przelatują tędy bez przeszkód.', at: mark(system, V(-0.36, 0, 0.34)) },
@@ -285,6 +304,6 @@ export function solarSystem(): Body {
   };
   return {
     root, levels: [overview, ...places[0].levels], places, turn: (id) => { chosen = id; },
-    show: journey({ earth: home, speck, twin: near.jowisz.twin!, clouds: mark(planetOf('wenus').spin, spot(-8, -25)) }, (on) => { tour.on = on; }),
+    show: trip,
   };
 }

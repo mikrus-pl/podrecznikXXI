@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { fading, mark, V } from '../../playground/objects/shapes';
 import { veil } from '../matter';
+import { arrow, FORCE, SPEED } from '../znaki';
 import { crash } from './odlamki';
 import { ORBITS, type PlanetId } from './planety';
 
@@ -40,41 +41,20 @@ export function where(id: InnerId, t: number, out: THREE.Vector3, shift = 0): TH
 }
 const TMP = V(0, 0, 0);
 
-interface Act { /** Od której chwili doświadczenia i dokąd; potem powtórka po przerwie albo postój. */ from: number; to: number; again?: number; arrows?: boolean; trail?: boolean }
+interface Act { /** Od której chwili doświadczenia i dokąd; potem powtórka po przerwie albo postój. */ from: number; to: number; again?: number; trail?: boolean;
+  /** Strzałki prędkości i siły oraz droga, którą Ziemia poleciałaby bez Słońca (0–1). */
+  rush?: number; pull?: number; bare?: number }
 const ACTS = {
   krazy: { from: -900, to: 900 },
-  strzalki: { from: -900, to: 900, arrows: true },
-  znika: { from: -0.4, to: leave('ziemia') - 0.05, again: 1.4, arrows: true },
-  prosto: { from: leave('ziemia') - 1.6, to: MEET - 0.95, again: 1.6, arrows: true, trail: true },
+  sila: { from: -900, to: 900, pull: 1 },
+  strzalki: { from: -900, to: 900, rush: 1, pull: 1 },
+  zakret: { from: -900, to: 900, pull: 1, bare: 1 },
+  znika: { from: -0.4, to: leave('ziemia') - 0.05, again: 1.4, rush: 1, pull: 1 },
+  prosto: { from: leave('ziemia') - 1.6, to: MEET - 0.95, again: 1.6, rush: 1, pull: 1, trail: true },
   zderzenie: { from: MEET - 2, to: MEET + 5, again: 0.8, trail: true },
   sklejanie: { from: MEET + 2.4, to: MEET + 60 },
 } satisfies Record<string, Act>;
 export type GravityAct = keyof typeof ACTS;
-
-/** Strzałka jak na rysunku w zeszycie: jednolita barwa, bez cieniowania. */
-function pointer(color: string) {
-  const fade = { value: 1 }, group = fading(new THREE.Group(), () => (fade.value > 0.01 ? 1 : 0)), paint = { uColor: { value: new THREE.Color(color) }, uOn: fade };
-  const part = (g: THREE.BufferGeometry) => {
-    const m = veil(g, { uniforms: paint, fragment: 'uniform vec3 uColor; uniform float uFade, uOn; void main() { gl_FragColor = vec4(uColor, uFade * uOn); }' });
-    m.renderOrder = 6;
-    group.add(m);
-    return m;
-  };
-  const shaft = part(new THREE.CylinderGeometry(0.0034, 0.0034, 1, 12).translate(0, 0.5, 0)), head = part(new THREE.ConeGeometry(0.0115, 0.03, 20).translate(0, 0.015, 0)), tip = mark(group, V(0, 0, 0));
-  const up = V(0, 1, 0);
-  return {
-    group, tip,
-    set(from: THREE.Vector3, dir: THREE.Vector3, long: number, on: number) {
-      fade.value = long > 0.004 ? on : 0;
-      group.position.copy(from);
-      group.quaternion.setFromUnitVectors(up, dir);
-      const body = Math.max(0.001, long - 0.03);
-      shaft.scale.y = body;
-      head.position.y = body;
-      tip.position.y = long;
-    },
-  };
-}
 
 export function gravity(time: { value: number }, map: THREE.IUniform) {
   const group = new THREE.Group();
@@ -86,7 +66,9 @@ export function gravity(time: { value: number }, map: THREE.IUniform) {
   // Zderzenie oglądamy trochę z góry, więc krążek odłamków pochyla się ku widzowi.
   boom.group.rotation.set(0.3, 0, -0.12);
   // Te same barwy co w scenie z działem Newtona w tej lekcji: prędkość niebieska, siła fioletowa.
-  const rush = pointer('#5fb0ff'), pull = pointer('#a78fff');
+  const rush = arrow(SPEED, 0.0032), pull = arrow(FORCE, 0.0032);
+  // Kreskowana droga na wprost i trzy małe strzałki, które ściągają z niej Ziemię na okrąg.
+  const bare = dashes(), drops = [0.13, 0.215, 0.3].map((s) => ({ s, a: arrow(FORCE, 0.0025) })), ahead = mark(group, V(0, 0, 0));
 
   // Wieść o zniknięciu: rosnący okrąg w płaszczyźnie orbit.
   const radius = { value: 0 };
@@ -104,17 +86,14 @@ export function gravity(time: { value: number }, map: THREE.IUniform) {
 
   // Przerywana linia prostej drogi Ziemi od miejsca, w którym przestała skręcać.
   const start = where('ziemia', leave('ziemia'), V(0, 0, 0)).clone(), long = { value: 0 };
-  const trail = veil(new THREE.CylinderGeometry(0.0016, 0.0016, 1, 8, 1, true).translate(0, 0.5, 0), {
-    uniforms: { uLong: long },
-    vertex: 'varying float vY; uniform float uLong; void main() { vY = position.y * uLong; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
-    fragment: 'varying float vY; uniform float uFade; void main() { gl_FragColor = vec4(vec3(0.62, 0.76, 0.96), 0.85 * step(0.45, fract(vY * 46.0)) * uFade); }',
-  });
+  const trail = dashes(long);
   trail.position.copy(start);
   trail.quaternion.setFromUnitVectors(V(0, 1, 0), along);
-  trail.renderOrder = 4;
   let act: GravityAct = 'krazy', began = 0, now = -900, seen = 1;
   /** Punkt na froncie ostatniego światła, od strony widza. */
   const front = mark(group, V(0, 0, 0));
+  let share = { rush: 0, pull: 1, bare: 0 };
+  group.add(fading(bare, () => (share.bare > 0.01 ? 1 : 0)), ...drops.map((d) => d.a.group));
   group.add(boom.group, rush.group, pull.group, fading(wave, () => (now > GONE && now < MEET ? 1 : 0)), fading(trail, () => ((ACTS[act] as Act).trail && long.value > 0.01 && now < MEET + 0.2 ? 1 : 0)));
 
   /** O ile planety są przesunięte na orbitach względem doświadczenia: po zmianie kroku dojeżdżają na miejsce, zamiast skakać. */
@@ -123,6 +102,10 @@ export function gravity(time: { value: number }, map: THREE.IUniform) {
   const turnAt = (id: InnerId, t: number) => PHASE[id] + Math.min(0, t - leave(id)) * (speed(id) / INNER[id].a);
   return {
     group, front, spot: mark(group, spot), rush: rush.tip, pull: pull.tip,
+    /** Koniec drogi, którą Ziemia poleciałaby bez Słońca, i miejsce na jej dawnej orbicie. */
+    ahead, old: mark(group, V(Math.cos(-0.35) * INNER.ziemia.a, 0, -Math.sin(-0.35) * INNER.ziemia.a)),
+    /** Ile minut leci już ostatnie światło; do Ziemi ma ich 8 z kawałkiem. */
+    get minutes() { return Math.min(8, Math.max(0, Math.floor(((now - GONE) / (leave('ziemia') - GONE)) * 8.32))); },
     /** Jak mocno widać planety; gaśnie na chwilę, gdy doświadczenie zaczyna się od nowa. */
     presence(id: string) { return isInner(id) ? seen * ((id === 'ziemia' || id === 'mars') && now >= MEET ? 0 : 1) : 1; },
     get sun() { return now < GONE ? 1 : Math.max(0, 1 - (now - GONE) / 0.4); },
@@ -151,20 +134,46 @@ export function gravity(time: { value: number }, map: THREE.IUniform) {
       radius.value = Math.max(0, now - GONE) * LIGHT;
       front.position.set(Math.cos(0.5) * radius.value, 0, Math.sin(0.5) * radius.value);
       where('ziemia', now, v, drift.ziemia);
-      const free = now > leave('ziemia'), turn = turnAt('ziemia', now) + drift.ziemia, size = ORBITS.earth.size, show = a.arrows ? seen : 0;
+      const free = now > leave('ziemia'), turn = turnAt('ziemia', now) + drift.ziemia, size = ORBITS.earth.size, ease = 1 - Math.exp(-dt * 3.5);
+      for (const k of ['rush', 'pull', 'bare'] as const) share[k] += ((a[k] ?? 0) - share[k]) * ease;
       dir.set(-Math.sin(turn), 0, -Math.cos(turn));
-      rush.set(TMP2.copy(v).addScaledVector(dir, size * 1.15), dir, 0.13, now < MEET ? show : 0);
+      rush.set(TMP2.copy(v).addScaledVector(dir, size * 1.15), dir, 0.13 * share.rush, now < MEET ? seen * share.rush : 0);
+      bare.position.copy(v);
+      bare.quaternion.setFromUnitVectors(UP, dir);
+      bare.scale.y = LONG;
+      ahead.position.copy(v).addScaledVector(dir, LONG);
+      for (const { s, a: drop } of drops) {
+        // Z miejsca na prostej do miejsca, w którym Ziemia naprawdę będzie.
+        const on = turn + s / INNER.ziemia.a;
+        TMP2.copy(v).addScaledVector(dir, s);
+        TMP.set(Math.cos(on) * INNER.ziemia.a, 0, -Math.sin(on) * INNER.ziemia.a).sub(TMP2);
+        const far = TMP.length();
+        drop.set(TMP2, TMP.normalize(), far, seen * share.bare);
+      }
       // Siła Słońca znika dokładnie wtedy, gdy dociera wieść.
       const force = 1 - step(now, leave('ziemia') - 0.05, leave('ziemia') + 0.3);
       dir.copy(v).normalize().negate();
-      pull.set(TMP2.copy(v).addScaledVector(dir, size * 1.15), dir, 0.1 * force, show * force);
+      pull.set(TMP2.copy(v).addScaledVector(dir, size * 1.15), dir, 0.1 * force * share.pull, seen * share.pull * force);
       long.value = free ? Math.min(MEET - leave('ziemia'), now - leave('ziemia')) * speed('ziemia') : 0;
       trail.scale.y = Math.max(0.001, long.value);
       boom.set(now - MEET);
     },
   };
 }
-const TMP2 = V(0, 0, 0);
+const TMP2 = V(0, 0, 0), UP = V(0, 1, 0);
+/** Jak długi kawałek prostej drogi rysujemy przed Ziemią. */
+const LONG = 0.34;
+
+/** Kreskowana linia o długości 1 wzdłuż osi y; `long`: jej prawdziwa długość, żeby kreski miały stały rozmiar. */
+function dashes(long: { value: number } = { value: LONG }) {
+  const m = veil(new THREE.CylinderGeometry(0.0016, 0.0016, 1, 8, 1, true).translate(0, 0.5, 0), {
+    uniforms: { uLong: long },
+    vertex: 'varying float vY; uniform float uLong; void main() { vY = position.y * uLong; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+    fragment: 'varying float vY; uniform float uFade; void main() { gl_FragColor = vec4(vec3(0.62, 0.76, 0.96), 0.85 * step(0.45, fract(vY * 46.0)) * uFade); }',
+  });
+  m.renderOrder = 4;
+  return m;
+}
 export type Gravity = ReturnType<typeof gravity>;
 /** Które planety widać w doświadczeniu. */
 export const INNER_IDS = Object.keys(INNER) as Extract<PlanetId, InnerId>[];

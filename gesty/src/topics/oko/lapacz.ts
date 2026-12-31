@@ -1,8 +1,10 @@
 import * as THREE from 'three';
-import { mark, rng, V } from '../../playground/objects/shapes';
+import { fading, mark, rng, V } from '../../playground/objects/shapes';
 import { matter, veil } from '../matter';
-import { copies, type Copy, shuffle, sparse } from '../mesh';
+import { along, copies, type Copy, shuffle, sparse, weld } from '../mesh';
 import { type Bead, helix, molecule } from '../molecule';
+import { COLD, ghost, ring, stream, WARM } from '../znaki';
+import type { Act } from './pokaz';
 
 /**
  * Łapacz światła, czyli rodopsyna, w błonie krążka. Długości w nanometrach, światło biegnie w stronę +X, cięcie w z = 0.
@@ -12,6 +14,8 @@ type Vec = THREE.Vector3;
 const { min, max, PI, cos, sin } = Math;
 const ease = (x: number) => { const t = min(1, max(0, x)); return t * t * (3 - 2 * t); };
 const THICK = 2.05;
+/** Co ile sekund światło trafia w haczyk. */
+const CYCLE = 9.5;
 
 /** Siedem helis wokół kieszeni na haczyk i pętle, które je łączą. */
 function protein(seed: number): Bead[] {
@@ -29,7 +33,7 @@ function protein(seed: number): Bead[] {
   return out;
 }
 
-export function catcher() {
+export function catcher(act: Act) {
   const group = new THREE.Group(), r = rng(9);
   const on = { value: 0 }, time = { value: 0 };
 
@@ -103,6 +107,21 @@ export function catcher() {
     bendAt.position.copy(pts[5]).setZ(0.1);
   };
 
+  // --- pokaz: zarys zgiętego haczyka zostaje, żeby było widać, co się zmieniło; potem rusza wiadomość ---
+  let clock = 0;
+  const { czeka, trafienie } = act.beats, seen = () => trafienie.on * ease((trafienie.clock % CYCLE - 2.2) / 0.3) * (1 - ease((trafienie.clock % CYCLE - 7.3) / 0.4));
+  hook(0);
+  const shape = pts.flatMap((p, i) => {
+    const to = i < LINKS ? pts[i + 1] : i === LINKS ? pts[LINKS + 1] : pts[i === ATOMS - 1 ? LINKS + 1 : i + 1], v = to.clone().sub(p);
+    return [new THREE.SphereGeometry(0.2, 16, 12).translate(p.x, p.y, p.z), new THREE.CylinderGeometry(0.11, 0.11, v.length(), 10, 1, true).applyQuaternion(along(v)).translate(p.x + v.x / 2, p.y + v.y / 2, p.z)];
+  });
+  const before = mark(group, pts[LINKS + 3].clone().setZ(0.1)), after = mark(group, V(0, 0, 0));
+  group.add(fading(ghost(weld(shape), COLD, 0.9), seen));
+  const news = fading(stream([V(-2.9, -1.9, 0.6), V(-5.5, -2.5, 0.8), V(-9.5, -2.7, 0.8)], { color: WARM, width: 0.17, time, speed: 1.1 }), seen);
+  const wait = fading(ring(1.5, WARM, time), () => czeka.on), bang = fading(ring(2.1, WARM, time, { pulse: 1.2, over: true }), () => (trafienie.clock % CYCLE > 2 && trafienie.clock % CYCLE < 3.6 ? trafienie.on : 0));
+  wait.position.set(-0.42, 0.92, 0.4);
+  group.add(news, wait, bang);
+
   // --- porcja światła: smuga z falą w środku ---
   const beam = veil(new THREE.PlaneGeometry(9, 2.4), { add: true, side: THREE.DoubleSide, fragment: `
     varying vec3 vAt, vN, vV; uniform float uFade, uTime;
@@ -121,17 +140,16 @@ export function catcher() {
   pop.renderOrder = 10;
   group.add(pop);
 
-  let mode: 'dark' | 'hit' | null = null, clock = 0;
   const says = { hook: 'haczyk zgięty: czeka' };
   return {
     group, says,
-    put(m: 'dark' | 'hit' | null) { if (m !== mode) clock = 0; mode = m; },
-    marks: { center: mark(group, V(-0.6, 0, 0)), hook: bendAt, top: mark(group, V(0.42, 2.05, 0.05)), body: mark(group, V(0.6, 1.95, 0.05)), membrane: mark(group, V(2.05, -7.2, 0.35)), out: mark(group, V(-3.0, -1.75, 0.1)), other: mark(group, V(7.6, 5.5, -1)), light: mark(group, V(-8, 0.3, 0.9)) },
+    is: { struck: () => seen() > 0.5 },
+    marks: { center: mark(group, V(-0.6, 0, 0)), hook: bendAt, body: mark(group, V(0.6, 1.95, 0.05)), membrane: mark(group, V(2.05, -7.2, 0.35)), out: mark(group, V(-3.0, -1.75, 0.1)), other: mark(group, V(7.6, 5.5, -1)), light: mark(group, V(-8, 0.3, 0.9)), before, after, wall: mark(group, V(2.05, -4.1, 0.35)), shell: mark(group, V(2.35, -0.15, 0.1)) },
     tick(t: number, level: number, dt: number) {
       if (level < 3.3) return;
-      clock += dt;
+      clock = act.scene ? act.beats[act.scene].clock : clock + dt;
       time.value = t;
-      const T = 9.5, f = mode === 'dark' ? -1 : clock % T, k = f < 0 ? 0 : ease((f - 2.05) / 0.45) * (1 - ease((f - 7.6) / 1.3));
+      const f = act.scene === 'czeka' ? -1 : clock % CYCLE, k = f < 0 ? 0 : ease((f - 2.05) / 0.45) * (1 - ease((f - 7.6) / 1.3));
       // Tuż po trafieniu haczyk przeskakuje i jeszcze chwilę drży.
       const shake = f > 2.4 && f < 7.4 ? 0.05 * Math.exp(-(f - 2.4) * 1.6) * sin((f - 2.4) * 16) : 0;
       on.value += (k - on.value) * min(1, dt * 14);
@@ -147,6 +165,8 @@ export function catcher() {
       pop.material.uniforms.uPop.value = b;
       pop.position.copy(pts[5]).setZ(0.2);
       pop.scale.setScalar(0.5 + 1.6 * ease((f - 1.98) / 0.6));
+      after.position.copy(pts[LINKS + 4]).setZ(0.1);
+      bang.position.copy(pts[5]).setZ(0.4);
     },
   };
 }

@@ -45,19 +45,24 @@ export interface Gate {
   says: { a: string; b: string; y: string; n: string; p: string };
   /** Pokaz ustawia wejścia sam; `null` oddaje bramkę zwykłemu rytmowi. */
   put: (inputs: [number, number] | null) => void;
+  /** Pokaz: `hush` przygasza sąsiadów, `clear` zdejmuje przód razem z naszą komórką, żeby w jej miejscu stanęły krany rozcięte jak na poziomie 4. */
+  mood: { hush: number; clear: number };
 }
 
 export function nand(): Gate {
-  const group = new THREE.Group(), r = rng(8);
-  const stay = new THREE.Group(), front = fading(new THREE.Group(), between(0, 3.4));
-  group.add(stay, front);
+  const group = new THREE.Group(), r = rng(8), mood = { hush: 0, clear: 0 };
+  /** Część widoczna na poziomach od–do, którą pokaz może zdjąć. */
+  const shed = (from: number, to: number) => { const f = between(from, to); return fading(new THREE.Group(), (level) => f(level) * (1 - mood.clear)); };
+  const stay = new THREE.Group(), front = shed(0, 3.4), beside = shed(0, 9);
+  group.add(stay, front, beside);
   const volt = { A: { value: 0 }, B: { value: 0 }, Y: { value: 1 }, M: { value: 0 }, hi: { value: 1 }, lo: { value: 0 } };
   type Net = keyof typeof volt;
 
   // --- materiały ---
   const NANO = `${PATTERN}${GRAINS}`;
-  /** Sąsiednie komórki są przygaszone, żeby wzrok trafiał na naszą bramkę. */
-  const dim = (m: THREE.MeshStandardMaterial, k = 0.34) => { m.color.multiplyScalar(k); m.envMapIntensity = 0.6; return m; };
+  /** Sąsiednie komórki są przygaszone, żeby wzrok trafiał na naszą bramkę; w pokazie jeszcze bardziej. */
+  const quiet: { m: THREE.MeshStandardMaterial; c: THREE.Color; wet: number }[] = [];
+  const dim = (m: THREE.MeshStandardMaterial, k = 0.34) => { m.color.multiplyScalar(k); m.envMapIntensity = 0.6; quiet.push({ m, c: m.color.clone(), wet: m instanceof THREE.MeshPhysicalMaterial ? m.clearcoat : 0 }); return m; };
   const live = (net?: Net, k = 0.5) => (net ? { uniforms: { uV: volt[net] }, shine: `vec3 shine(vec3 p, vec3 c) { return ${amber} * uV * ${(k * 0.42).toFixed(3)}; }` } : {});
   const warm = (net?: Net) => (net ? 'mix(c * 0.32, vec3(1.0, 0.4, 0.06), 0.65 * uV)' : 'c');
   const copper = (net?: Net) => matter({ color: COPPER, metalness: 1, roughness: 0.5, head: NANO, tint: `vec3 tint(vec3 p, vec3 c, float px) { return metal(p, ${warm(net)}, 26.0, px); }`, relief: 'float relief(vec3 p, float px) { return 0.5 * fbm(p * 0.07, 3, px * 0.07); }', ...live(net, 0.3) });
@@ -89,20 +94,23 @@ export function nand(): Gate {
 
   // --- podłoga: izolacja między żeberkami ---
   const lay = (q: Rect) => block(q.x0, q.x1, -500, 0, q.z0, q.z1);
-  stay.add(new THREE.Mesh(weld([lay({ x0: FLOOR.x0 - 200, x1: FLOOR.x1 + 200, z0: FLOOR.z0 - 200, z1: -60 }), lay({ x0: FLOOR.x0 - 200, x1: -70, z0: -60, z1: 20 })]), oxide()));
+  stay.add(new THREE.Mesh(weld([lay({ x0: FLOOR.x0 - 200, x1: FLOOR.x1 + 200, z0: FLOOR.z0 - 200, z1: -60 })]), dim(oxide(), 1)));
+  beside.add(new THREE.Mesh(lay({ x0: FLOOR.x0 - 200, x1: -70, z0: -60, z1: 20 }), oxide()));
   front.add(new THREE.Mesh(weld([lay({ x0: -70, x1: FLOOR.x1 + 200, z0: -60, z1: 20 }), lay({ x0: FLOOR.x0 - 200, x1: FLOOR.x1 + 200, z0: 20, z1: FLOOR.z1 + 200 })]), oxide()));
 
   // --- zwykłe komórki dookoła ---
   const S = { gates: [] as Copy[], spacers: [] as Copy[], n: [] as Copy[], p: [] as Copy[], finN: [] as Copy[], finP: [] as Copy[], md: [] as Copy[], wire: [] as Copy[], pin: [] as Copy[] };
   const F: typeof S = { gates: [], spacers: [], n: [], p: [], finN: [], finP: [], md: [], wire: [], pin: [] };
-  const to = (x: number, z: number) => (dropped(x, z) ? F : S);
+  /** To, co w naszym rzędzie stoi po bokach komórki i zasłaniałoby scenę pokazu; razem z nim znika miedź w tle. */
+  const H: typeof S = { gates: [], spacers: [], n: [], p: [], finN: [], finP: [], md: [], wire: [], pin: [] };
+  const to = (x: number, z: number, near = Math.abs(x) < 900) => (dropped(x, z) ? F : near && z > -190 && z < 20 ? H : S);
   const inOpen = (x: number, z: number) => x > -640 && x < 740 && z > -640 && z < 570;
   for (let k = Math.ceil((FLOOR.z0 - VSS) / ROW); VSS + (k + 1) * ROW < FLOOR.z1; k++) {
     // Rząd między szynami z0 i z0 + 240; co drugi jest odbity, więc szyny są wspólne.
     const z0 = VSS + k * ROW, even = ((k % 2) + 2) % 2 === 0, mid = z0 + ROW / 2, hero = k === -1;
     const n = even ? [z0 + 45, z0 + 75] : [z0 + 195, z0 + 165], p = even ? [z0 + 195, z0 + 165] : [z0 + 45, z0 + 75];
-    for (const z of n) for (const [a, b] of hero ? [[FLOOR.x0, -70], [114, FLOOR.x1]] : [[FLOOR.x0, FLOOR.x1]]) to((a + b) / 2, z).finN.push(rod('x', a, b, z, 0, FIN.w, FIN.h));
-    for (const z of p) for (const [a, b] of hero ? [[FLOOR.x0, -60], [114, FLOOR.x1]] : [[FLOOR.x0, FLOOR.x1]]) to((a + b) / 2, z).finP.push(rod('x', a, b, z, 0, FIN.w, FIN.h));
+    for (const z of n) for (const [a, b] of hero ? [[FLOOR.x0, -70], [114, FLOOR.x1]] : [[FLOOR.x0, FLOOR.x1]]) to((a + b) / 2, z, hero).finN.push(rod('x', a, b, z, 0, FIN.w, FIN.h));
+    for (const z of p) for (const [a, b] of hero ? [[FLOOR.x0, -60], [114, FLOOR.x1]] : [[FLOOR.x0, FLOOR.x1]]) to((a + b) / 2, z, hero).finP.push(rod('x', a, b, z, 0, FIN.w, FIN.h));
     const nz = (n[0] + n[1]) / 2, pz = (p[0] + p[1]) / 2;
     let left = 0;
     for (let i = Math.ceil(FLOOR.x0 / CPP); i * CPP < FLOOR.x1; i++) {
@@ -138,17 +146,16 @@ export function nand(): Gate {
   }
   const shape = bar(0.1, 0.02), gem = gems(), finShape = bar(0.05, -0.16), post = new THREE.BoxGeometry(1, 1, 1).translate(0, 0.5, 0);
   const all: THREE.Object3D[] = [];
-  for (const [list, home] of [[S, stay], [F, front]] as const) {
-    const add = (g: THREE.BufferGeometry, m: THREE.Material, l: Copy[]) => { if (l.length) { const o = copies(g, m, l); home.add(o); all.push(o); } };
+  for (const [list, home] of [[S, stay], [F, front], [H, beside]] as const) {
+    const add = (g: THREE.BufferGeometry, m: THREE.Material, l: Copy[]) => { if (l.length) { const o = copies(g, m, l); (l === S.wire ? beside : home).add(o); all.push(o); } };
     add(shape, dim(plain(TINT.gate, 0.85, true)), list.gates); add(shape, dim(plain(TINT.spacer, 0)), list.spacers); add(gem, dim(silicon('n')), list.n); add(gem, dim(silicon('p')), list.p);
     add(finShape, dim(silicon('n')), list.finN); add(finShape, dim(silicon('p')), list.finP); add(shape, dim(plain(TINT.cobalt, 0.9)), list.md); add(shape, dim(plain(COPPER, 1), 0.62), list.wire); add(post, dim(plain(TINT.cobalt, 0.9)), list.pin);
   }
 
   // --- nasza komórka NAND ---
-  const cellBack = new THREE.Group(), cellFront = fading(new THREE.Group(), between(2, 3.4));
+  const cellBack = shed(2, 3.4), cellFront = shed(2, 3.4);
   /** Tylna część bramek i żeberek zostaje w tle poziomu 4; przewody i styki znikają. */
-  const cellWall = fading(new THREE.Group(), between(2, 4));
-  fading(cellBack, between(2, 3.4));
+  const cellWall = shed(2, 4);
   group.add(cellBack, cellFront, cellWall);
   const piece = (home: THREE.Group, m: THREE.Material, ...g: THREE.BufferGeometry[]) => { const o = new THREE.Mesh(weld(g), m); home.add(o); all.push(o); return o; };
   const long = (axis: 'x' | 'z', a: number, b: number, across: number, y: number, w: number, h: number, s = shape) => {
@@ -199,8 +206,9 @@ export function nand(): Gate {
         gl_FragColor = vec4(vec3(0.55, 0.78, 1.0) * (0.5 + edge), (0.025 + 0.1 * rim + 0.16 * edge) * uFade);
       }`,
   });
-  fading(pane, between(2.7, 3.3));
-  group.add(pane);
+  const glazing = shed(2.7, 3.3);
+  glazing.add(pane);
+  group.add(glazing);
 
   // --- kanały: świecące grzbiety żeberek pod włączoną bramką ---
   const glow = (kind: 'n' | 'p', net: 'A' | 'B', x: number) => {
@@ -220,21 +228,28 @@ export function nand(): Gate {
   const electrons = new THREE.InstancedMesh(new THREE.SphereGeometry(2, 12, 9), matter({ color: '#ffffff', roughness: 0.4, shine: 'vec3 shine(vec3 p, vec3 c) { return vec3(0.6, 0.9, 1.0) * 1.6; }' }), COUNT);
   electrons.frustumCulled = false;
   electrons.userData.untouchable = true;
-  fading(electrons, between(2.7, 3.3));
-  group.add(electrons);
+  glazing.add(electrons);
 
   // --- tablica prawdy w czasie ---
   const STATE: [number, number][] = [[0, 0], [1, 0], [1, 1], [0, 1]], HOLD = 3.4;
   const says = { a: '', b: '', y: '', n: '', p: '' };
   const m4 = new THREE.Matrix4(), pt = V(0, 0, 0), size = V(1, 1, 1), none = new THREE.Quaternion();
   let last = STATE[0], fixed: { was: [number, number]; now: [number, number]; at: number } | null = null;
+  let hushed = 0;
   const tick = (t: number, level: number) => {
     if (fixed && Number.isNaN(fixed.at)) fixed.at = t;
+    if (hushed !== mood.hush) {
+      hushed = mood.hush;
+      for (const { m, c, wet } of quiet) {
+        m.color.copy(c).multiplyScalar(1 - 0.8 * hushed);
+        // Połysk też gaśnie, ale nie do zera, bo wtedy karta układałaby materiał od nowa.
+        if (m instanceof THREE.MeshPhysicalMaterial) { m.clearcoat = wet * (1 - 0.96 * hushed); m.specularIntensity = 1 - 0.9 * hushed; }
+      }
+    }
     if (level < 2.2) return;
     const k = Math.floor(t / HOLD);
     let f = t - k * HOLD, now = STATE[((k % 4) + 4) % 4], was = STATE[(((k - 1) % 4) + 4) % 4];
-    // W pokazie zmiana czeka chwilę, aż wzrok wróci z planszy.
-    if (fixed) { f = Math.max(0, t - fixed.at - 0.6); now = fixed.now; was = fixed.was; }
+    if (fixed) { f = Math.max(0, t - fixed.at); now = fixed.now; was = fixed.was; }
     last = now;
     const ease = slow(Math.min(1, f / 0.35)), a = was[0] + (now[0] - was[0]) * ease, b = was[1] + (now[1] - was[1]) * ease;
     const out = (s: [number, number]) => (s[0] && s[1] ? 0 : 1), y0 = out(was), y1 = out(now), late = slow(Math.max(0, Math.min(1, (f - 0.4) / 1.1)));
@@ -265,11 +280,11 @@ export function nand(): Gate {
   tick(1, 3);
 
   return {
-    group, tick, says,
+    group, tick, says, mood,
     put: (inputs) => { fixed = inputs && { was: last, now: inputs, at: NaN }; },
     marks: {
       center: mark(group, V(28, 70, -78)), a: mark(group, V(-4, 143, -75)), b: mark(group, V(52, 143, -67)), y: mark(group, V(D[2], 205, -60)),
-      n: mark(group, V(0, 50, 0)), n2: mark(group, V(CPP, 50, 0)), p: mark(group, V(3, 54, -120)), hi: mark(group, V(-50, 143, VDD)), lo: mark(group, V(-40, 143, VSS)),
+      n: mark(group, V(0, 50, 0)), p: mark(group, V(3, 54, -120)), hi: mark(group, V(-50, 143, VDD)), lo: mark(group, V(-40, 143, VSS)),
     },
   };
 }

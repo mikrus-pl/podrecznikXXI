@@ -1,9 +1,13 @@
 import * as THREE from 'three';
-import { type Body, type Label, type Look, mark, V } from '../../playground/objects/shapes';
+import { type Body, fading, type Label, type Look, mark, V } from '../../playground/objects/shapes';
 import { nand } from './bramka';
+import { crews } from './grupka';
+import { toward } from './lampki';
+import { equation, numbers } from './liczby';
 import { MM, NM, UM } from './miary';
-import { lesson } from './pokaz';
+import { lesson, type Scene } from './pokaz';
 import { chip } from './plytka';
+import { adder } from './sumator';
 import { finfet } from './tranzystor';
 import { city, REACH } from './warstwy';
 
@@ -23,7 +27,40 @@ export function processor(): Body {
   fet.group.scale.setScalar(NM);
   root.add(plate.group, stack.group, gate.group, fet.group);
   // Z daleka wykop w rdzeniu jest mniejszy od piksela.
-  stack.group.userData.fade = (level: number) => (level > 1.12 && level < 3.7 ? 1 : 0);
+  stack.group.userData.fade = (level: number) => (level > 1.12 && level < 3.7 ? 1 - (level > 2.4 ? gate.mood.clear : 0) : 0);
+
+  // --- pokaz: na każdym poziomie stoi własna scena, a krok mówi, co ma robić ---
+  const time = { value: 0 }, asked = equation(), rows = numbers(time), pair = crews(time), five = adder(time);
+  plate.group.add(asked.group);
+  stack.group.add(rows.group);
+  gate.group.add(pair.group, five.group);
+  /** Poziom, na którym dzieje się krok pokazu; 0 poza pokazem. */
+  let staged = 0;
+  /** Sceny innych poziomów zostają, jak były, bo podczas przelotu jeszcze je widać. */
+  const play = (level: number, s: Scene) => {
+    staged = level;
+    asked.play(level === 1 ? s.ask ?? null : null);
+    plate.work.play(level === 1 ? s.ask ?? null : null);
+    if (level === 2) rows.play(s.rows ?? null);
+    if (level === 3) { pair.play(s.pair ?? null); five.play(!!s.five); gate.put(s.inputs ?? null); }
+    if (level === 4) fet.put(s.tap ?? null);
+  };
+  const end = () => {
+    staged = 0;
+    asked.play(null); plate.work.play(null); rows.play(null); pair.play(null); five.play(false); gate.put(null); fet.put(null);
+  };
+  // Nad i pod zdjętym przodem poziomu 3 nie mają prześwitywać wyższe poziomy.
+  fading(plate.group, (level) => (level > 2.4 ? 1 - gate.mood.clear : 1));
+  /**
+   * W głębi pokazu otoczenie gaśnie, a przed sceną robi się pusto. Progi mają zapas, bo po locie przez kilka poziomów widok zatrzymuje się
+   * tam, gdzie wypada z odległości: przy lampkach na poziomie 2,4, przy kranie na 3,7.
+   */
+  const calm = (level: number, dt: number) => {
+    const deep = (staged === 3 && level > 2.6) || (staged === 4 && level > 3.2) ? 1 : 0, dark = deep || (staged === 2 && rows.on) ? 1 : 0;
+    gate.mood.clear = toward(gate.mood.clear, deep, dt * 2);
+    gate.mood.hush = toward(gate.mood.hush, dark, dt * 2);
+    stack.mood.hush = toward(stack.mood.hush, dark, dt * 1.6);
+  };
 
   const a = plate.marks, s = stack.marks, g = gate.marks, f = fet.marks;
   const L = {
@@ -53,6 +90,13 @@ export function processor(): Body {
       sun.set(-0.55 + 0.1 * Math.sin(t * 0.35), 0.8, 0.75).normalize().applyQuaternion(turn);
       sun2.set(0.75, 0.55 + 0.08 * Math.sin(t * 0.27 + 1), -0.35).normalize().applyQuaternion(turn);
     }
+    time.value = t;
+    calm(level, dt);
+    asked.tick(dt);
+    plate.work.tick(t, dt);
+    rows.tick(dt);
+    pair.tick(dt);
+    five.tick(dt);
     if (level < 3.6) stack.tick(t, level);
     gate.tick(t, level);
     fet.tick(t, level, dt);
@@ -61,7 +105,7 @@ export function processor(): Body {
 
   return {
     root,
-    show: lesson({ transistor: fet.put, gate: gate.put, at: { way: f.channel, lid: f.gate, first: g.n, second: g.n2, cell: g.center, wire: s.pulse } }),
+    show: lesson({ play, end, asked, rows, pair, five, tap: fet, floor: s.floor }),
     levels: [
       {
         show: 'Jak komputer liczy 2 + 2?',

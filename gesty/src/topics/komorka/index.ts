@@ -2,8 +2,11 @@ import * as THREE from 'three';
 import { between, type Body, fading, type Level, type Look, mark, rng, V } from '../../playground/objects/shapes';
 import { matter } from '../matter';
 import { bend, copies, type Copy, noise, shuffle, sparse, weld } from '../mesh';
+import { human } from './czlowiek';
+import { film } from './film';
 import { mitochondrion } from './mitochondrium';
 import { lesson } from './pokaz';
+import { traffic } from './rozwozka';
 
 /**
  * Komórka zwierzęca w przekroju, 1 jednostka = 10 µm. Cztery poziomy w prawdziwej skali względem siebie:
@@ -53,7 +56,7 @@ export function cell(): Body {
   const r = rng(2024);
   const out = fading(new THREE.Group(), between(0, 2.35));
   root.add(out);
-  const time = { value: 0 };
+  const time = { value: 0 }, show = film();
 
   // --- błona komórkowa ---
   const skin = new THREE.Mesh(ball(hull, V(0, 0, 0), 220, 140), matter({
@@ -126,7 +129,7 @@ export function cell(): Body {
   out.add(chromatin, nucleolus);
 
   // --- mitochondrium, do którego wejdziemy: z przodu, rozcięte ---
-  const mito = mitochondrion();
+  const mito = mitochondrion(show);
   const TARGET = V(0.53, -0.16, 0.12);
   mito.group.position.copy(TARGET);
   mito.group.scale.setScalar(0.1);
@@ -246,7 +249,7 @@ export function cell(): Body {
   out.add(smooth);
 
   // --- pozostałe mitochondria ---
-  const others: THREE.BufferGeometry[] = [];
+  const others: THREE.BufferGeometry[] = [], plants = [TARGET];
   for (let i = 0; i < 9000 && others.length < 38; i++) {
     const p = V(r() * 2 - 1, r() * 2 - 1, r() * 2 - 1), h = height(p);
     const length = 0.17 + r() * 0.15, size = 0.036 + r() * 0.01;
@@ -257,9 +260,13 @@ export function cell(): Body {
     if (!parts.every((q) => free(q, size + 0.012) && height(q) < -0.01)) continue;
     parts.forEach((q) => claim(q, size + 0.012));
     others.push(sausage(p, dir, length, size, i * 0.37));
+    if (h > -0.34) plants.push(p.clone());
   }
+  const glow = { value: 0 }, reach = { value: 9 };
   const rest = new THREE.Mesh(weld(others), matter({
-    color: PAINT.mito, roughness: 0.45, wet: 0.5, rim: '#5a1c08', head: HEAD, relief: BUMPS,
+    color: PAINT.mito, roughness: 0.45, wet: 0.5, rim: '#5a1c08', head: HEAD, relief: BUMPS, uniforms: { uGlow: glow, uReach: reach },
+    // W pokazie zapalają się po kolei, zaczynając od tej, do której wejdziemy.
+    shine: `vec3 shine(vec3 p, vec3 c) { return vec3(1.0, 0.2, 0.02) * uGlow * smoothstep(0.0, 0.3, uReach - distance(p, ${G(TARGET)})); }`,
     tint: 'vec3 tint(vec3 p, vec3 c, float px) { return deep(p, c * (1.0 + 0.3 * fbm(p * 24.0, 3, px * 24.0))); }',
   }));
   out.add(rest);
@@ -336,9 +343,25 @@ export function cell(): Body {
 
   for (const o of out.children) { o.receiveShadow = true; o.castShadow = o !== free_ && o !== ribosomes; }
 
+  // --- dodatki pokazu: człowiek z drobin, bateryjki i przygaszenie wszystkiego poza elektrowniami ---
+  const man = human(show, time);
+  root.add(man.group);
+  /** Dokąd lecą bateryjki: tuż pod przekrojem, z dala od błony i jądra. Jedna, większa, przelatuje przed jądrem na drugi koniec komórki. */
+  const roomy = (p: THREE.Vector3) => { const h = height(p); return h > -0.14 && h < 0 && p.length() < hull(p.clone().normalize()) - 0.07 && p.distanceTo(NUCLEUS.at) > NUCLEUS.r + 0.03; };
+  const fleet = traffic(show, plants, roomy, FACE, [V(0.42, 0.4, 0.02), V(0.2, 0.26, 0.2), V(-0.2, -0.08, 0.27), V(-0.5, -0.36, 0.26), V(-0.6, -0.5, 0.2)]);
+  const calm = show.soft(() => (show.is('elektrownie', 'dostawa', 'falda', 'roznosza', 'sila') ? 0.26 : 1), 3), light = show.soft(() => (show.act === 'elektrownie' ? 0.42 : show.is('roznosza', 'sila') ? 0.2 : 0), 3);
+  const paints: { to: THREE.Color; from: THREE.Color }[] = [];
+  out.traverse((o) => {
+    const m = (o as THREE.Mesh).material as THREE.MeshStandardMaterial | undefined;
+    if (m && o !== rest) for (const to of [m.color, m.userData.uniforms.uRim.value, m.userData.uniforms.uInside.value] as THREE.Color[]) paints.push({ to, from: to.clone() });
+  });
+  let dim = 1;
+  out.add(fleet.group);
+
   const m4 = new THREE.Matrix4(), p = V(0, 0, 0), size = V(1, 1, 1), none = new THREE.Quaternion();
   root.userData.tick = (t: number, level: number, dt: number) => {
     time.value = t;
+    show.tick(t, dt);
     if (level < 2.2) {
       loads.forEach((l, i) => {
         // Rzeczywista prędkość kinezyny to ok. 1 µm/s, czyli 0,1 jednostki na sekundę; z krótkimi postojami.
@@ -348,11 +371,22 @@ export function cell(): Body {
       });
       cargo.instanceMatrix.needsUpdate = true;
     }
+    if (dim !== calm()) { dim = calm(); for (const c of paints) c.to.copy(c.from).multiplyScalar(dim); }
+    glow.value = light();
+    mito.glow.value = 0.8 * glow.value;
+    reach.value = show.act === 'elektrownie' ? show.t * 0.5 : 9;
+    man.tick();
+    fleet.tick(t);
     mito.tick(t, level, dt);
   };
   root.userData.tick(0, 1, 0);
 
-  const m = mito.marks, turn = mito.group.quaternion;
+  // Elektrownia do pokazania obok tej, do której wejdziemy: najwyższa z prawej.
+  const plant = plants.slice(1).reduce((a, b) => (b.x + b.y > a.x + a.y && height(b) > -0.12 ? b : a));
+  const m: Record<string, THREE.Object3D> = { ...mito.marks, c_whole: mark(root, V(0, 0, 0)), c_plant: mark(root, plant.clone().addScaledVector(FACE, 0.03)) }, turn = mito.group.quaternion;
+  // Kierunki patrzenia mitochondrium podaje we własnych osiach.
+  const { views } = mito;
+  for (const v of Object.values(views)) v.applyQuaternion(turn);
   const on = (d: THREE.Vector3, rad: number) => mark(root, d.normalize().multiplyScalar(rad).add(NUCLEUS.at));
   const S = { ...LOOK };
   const levels: Level[] = [
@@ -371,7 +405,9 @@ export function cell(): Body {
         pace: 0.6, show: 'Co tu się dzieje?',
         name: 'Elektrownia, czyli mitochondrium', note: 'Elektrownia komórki w przekroju. Pofałdowana ściana w środku mieści tysiące maszynek robiących energię.',
         model: 'Żółte kropki to bateryjki (ATP). Naprawdę są ok. 10 razy mniejsze.',
-        anchor: m.center, radius: 0.122, view: V(-0.62, -0.3, 1).normalize().applyQuaternion(turn), up: V(0.42, 1, 0).applyQuaternion(turn), look: { ...S, top: '#2a1a26', bottom: '#0a0609', blur: 0.8, exposure: 1.2, from: [0.75, 0.45, 0.9], shadow: 0.75, ambient: 0.95 },
+        anchor: m.center, radius: 0.122, view: views.inside, up: views.insideUp,
+        // W pokazie dalsza część komórki tonie w mroku, żeby było widać tylko elektrownię.
+        look: { ...S, top: '#2a1a26', bottom: '#0a0609', blur: 0.8, get fog(): [number, number] { return show.is('dostawa', 'falda') ? [1.04, 1.5] : [0, 0]; }, exposure: 1.2, from: [0.75, 0.45, 0.9], shadow: 0.75, ambient: 0.95 },
         labels: [
           { text: 'fałda z maszynkami', at: m.fold, enter: true }, { text: 'ściana z zewnątrz', more: 'Przepuszcza drobne rzeczy, np. okruchy jedzenia. Ta w środku jest dużo szczelniejsza.', at: m.outer }, { text: 'własna instrukcja (DNA)', more: 'Elektrownia ma swoją małą instrukcję. To pamiątka: dawno temu była prawdopodobnie osobną bakterią.', at: m.dna },
           { text: 'wnętrze', more: 'Tu jedzenie zmienia się w energię, powoli i bez ognia. Ta energia napędza pompy w ścianie.', at: m.matrix }, { text: 'naładowane bateryjki', more: 'Rozwożą energię po całej komórce. Korzystają z nich mięśnie, mózg i wszystko inne. Nazwa ze szkoły: ATP.', at: m.atp },
@@ -381,7 +417,12 @@ export function cell(): Body {
         pace: 0.7, show: 'Co tu się dzieje?',
         name: 'Pompy i turbiny', note: 'Fioletowe pompy przepychają kulki na drugą stronę ściany. Wrócić mogą tylko przez żółte turbiny, więc je kręcą.',
         model: 'Kulki narysowano dużo większe niż naprawdę, a ruch jest zwolniony.',
-        anchor: m.f_center, radius: 0.0068, view: mito.views.fold.applyQuaternion(turn), up: mito.views.foldUp.applyQuaternion(turn), look: { ...S, top: '#2c1a14', bottom: '#0b0605', blur: 1, fog: [1.2, 3], exposure: 1.1, shadow: 0.7 },
+        anchor: m.f_center, radius: 0.0068, view: views.fold, up: views.foldUp,
+        // Na przekrój w pokazie patrzymy trochę od dołu, więc potrzebuje światła z tamtej strony i ostrego tła.
+        look: {
+          ...S, top: '#2c1a14', bottom: '#0b0605', fog: [1.2, 3], shadow: 0.7,
+          get blur() { return show.playing ? 0.1 : 1; }, get exposure() { return show.playing ? 1.3 : 1.1; }, get ambient() { return show.playing ? 1.5 : S.ambient; }, get ground() { return show.playing ? '#b9b4d6' : S.ground; },
+        },
         labels: [
           { text: 'turbina', at: m.f_head, enter: true }, { text: 'pompa', more: 'Używa energii z jedzenia, żeby przepchnąć kulki na drugą stronę. Nazwa ze szkoły: pompa protonowa.', at: m.f_pump }, { text: 'stłoczone kulki', more: 'Jest ich tu tak dużo, że napierają na ścianę jak woda na tamę. Nazwa ze szkoły: protony.', at: m.f_lumen }, { text: 'ściana', more: 'Kulki same przez nią nie przejdą. Zostaje im droga przez turbinę.', at: m.f_membrane },
         ],
@@ -390,12 +431,12 @@ export function cell(): Body {
         pace: 0.6, show: 'Co tu się dzieje?',
         name: 'Jedna turbina', note: 'Kulki kręcą kołem na dole, a góra ładuje bateryjki. Osiem kulek to jeden obrót, a jeden obrót to trzy bateryjki.',
         model: 'Naprawdę kręci się ok. tysiąc razy szybciej. Kształty uproszczono, a przód jest przezroczysty.',
-        anchor: m.s_center, radius: 0.00133, view: mito.views.synthase.applyQuaternion(turn), up: mito.views.synthaseUp.applyQuaternion(turn), look: { ...S, top: '#17263a', bottom: '#05080e', blur: 0.7, fog: [1.3, 2.4], exposure: 1.05 },
+        anchor: m.s_center, radius: 0.00133, view: views.synthase, up: views.synthaseUp, look: { ...S, top: '#17263a', bottom: '#05080e', get blur() { return show.playing ? 0.1 : 0.7; }, fog: [1.3, 2.4], exposure: 1.05 },
         labels: [
           { text: 'koło, które kręcą kulki', more: 'Każda kulka przesuwa je o jedną ósmą obrotu.', at: m.s_subunit }, { text: 'oś', more: 'Przenosi obrót z dołu na górę, jak wał w młynie.', at: m.s_rotor }, { text: 'tu ładują się bateryjki', more: 'Kręcąca się oś ściska te części po kolei. W ściśniętej składa się nowa bateryjka.', at: m.s_head },
           { text: 'podpora', more: 'Trzyma górę w miejscu. Bez niej wszystko kręciłoby się razem i nic by nie powstało.', at: m.s_stalk }, { text: 'wejście dla kulek', more: 'Tędy kulka wsiada na koło. Jedzie prawie cały obrót i wysiada po drugiej stronie.', at: m.s_way }, { text: 'bateryjka', more: 'Pusta bateryjka i brakujący kawałek łączą się tu w pełną. Nazwa ze szkoły: ATP.', at: m.s_atp },
         ],
       },
     ];
-  return { root, levels, show: lesson(m) };
+  return { root, levels, show: lesson(show, { ...m, ...man.marks, courier: fleet.courier }, views, mito.count, fleet) };
 }

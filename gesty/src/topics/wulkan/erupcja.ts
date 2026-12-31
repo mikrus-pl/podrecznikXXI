@@ -1,27 +1,25 @@
 import * as THREE from 'three';
 import { rng, V } from '../../playground/objects/shapes';
 import { matter, veil } from '../matter';
-import { f, FLOOR, G, HEAT, noiseTexture, RIM, SHAPES, TEXNOISE, way } from './wspolne';
+import { BEAT, type Dials, f, FLOOR, G, HEAT, noiseTexture, RIM, SHAPES, soften, TEXNOISE, way } from './wspolne';
 
 /** Komin z magmą, wybuchy i słup popiołu. */
 
-/** Co ile sekund duży pęcherz gazu dochodzi do krateru i pęka. */
-export const BEAT = 5.2;
 /** Kierunek światła zachodzącego słońca. */
 export const SUN = way(-1.28).multiplyScalar(Math.cos(0.27)).setY(Math.sin(0.27)).normalize();
 const WIND = way(1.9);
 const START = V(0, FLOOR + 0.012, 0), TALL = 0.9, R0 = 0.026, SPREAD = 0.33;
 
 /** Słup magmy od stropu komory do dna krateru, w całości: przecięto tylko skały wokół niego. */
-export function conduit(time: THREE.IUniform<number>, pulse: THREE.IUniform<number>): THREE.Mesh {
+export function conduit(time: THREE.IUniform<number>, pulse: THREE.IUniform<number>, dials: Dials): THREE.Mesh {
   const line: THREE.Vector2[] = [], from = -0.48, steps = 150;
   const wide = (y: number) => 0.0155 + 0.005 * Math.exp(-(y - from) / 0.022) + 0.0125 * Math.exp((y - FLOOR) / 0.028) + 0.0014 * Math.sin(y * 31) + 0.001 * Math.sin(y * 74 + 1);
   for (let i = 0; i <= steps; i++) { const y = from + (FLOOR + 0.004 - from) * (i / steps); line.push(new THREE.Vector2(wide(y), y)); }
   const top = wide(FLOOR + 0.004);
   for (let i = 1; i <= 8; i++) line.push(new THREE.Vector2(Math.max(0.0001, top * (1 - i / 8)), FLOOR + 0.004 + 0.003 * Math.sin((i / 8) * Math.PI * 0.5)));
   const m = new THREE.Mesh(new THREE.LatheGeometry(line, 72), matter({
-    color: '#3a1208', roughness: 0.42, keep: 'float keep(vec3 p) { return 1.0; }', env: 0.5, uniforms: { uT: time, uN: { value: noiseTexture() }, uPulse: pulse },
-    head: `${TEXNOISE}${HEAT}
+    color: '#3a1208', roughness: 0.42, keep: 'float keep(vec3 p) { return once(0.02, uAge) - p.y; }', env: 0.5, uniforms: { uT: time, uN: { value: noiseTexture() }, uPulse: pulse, uAge: dials.uAge },
+    head: `${TEXNOISE}${HEAT}${SHAPES}
       float gB, gS;
       /** Pęcherze: komórki jadące w górę, tym większe, im bliżej krateru. x = kopuła pęcherza, y = jego brzeg. */
       vec2 foam(vec3 p) {
@@ -56,17 +54,12 @@ export function conduit(time: THREE.IUniform<number>, pulse: THREE.IUniform<numb
     }`,
   }));
   m.name = 'komin';
-  // U dołu słup rozpływa się w komorze, zamiast kończyć się krawędzią.
-  const mat = m.material as THREE.Material, before = mat.onBeforeCompile;
-  mat.onBeforeCompile = (s, renderer) => {
-    before(s, renderer);
-    s.fragmentShader = s.fragmentShader.replace('#include <alphatest_fragment>', '#include <alphatest_fragment>\ndiffuseColor.a *= smoothstep(-0.478, -0.448, vAt.y);');
-  };
+  soften(m.material as THREE.Material, -0.478, -0.448);
   return m;
 }
 
 /** Iskry i bomby: tory rzutu ukośnego liczone w shaderze, smuga wzdłuż prędkości. */
-export function sparks(time: THREE.IUniform<number>): THREE.Mesh {
+export function sparks(time: THREE.IUniform<number>, dials: Dials): THREE.Mesh {
   const n = 760, r = rng(404), corner: number[] = [], seed: number[] = [], idx: number[] = [];
   for (let i = 0; i < n; i++) {
     const s = [r(), r(), r()];
@@ -79,10 +72,10 @@ export function sparks(time: THREE.IUniform<number>): THREE.Mesh {
   g.setIndex(idx);
   g.boundingSphere = new THREE.Sphere(V(0, 0.4, 0), 0.5);
   const m = veil(g, {
-    add: true, side: THREE.DoubleSide, uniforms: { uT: time },
+    add: true, side: THREE.DoubleSide, uniforms: { uT: time, uFrom: dials.uFrom, uEvery: dials.uEvery, uKick: dials.uKick, uJet: dials.uJet },
     vertex: /* glsl */ `
       attribute vec3 seed;
-      uniform float uT;
+      uniform float uT, uFrom, uEvery, uKick, uJet;
       varying vec3 vHot;
       varying vec2 vQ;
       ${SHAPES.slice(SHAPES.indexOf('float cone'))}
@@ -93,15 +86,15 @@ export function sparks(time: THREE.IUniform<number>): THREE.Mesh {
         float i = position.z;
         // Większość wylatuje w wybuchu, reszta tryska bez przerwy.
         bool jet = i > 0.86;
-        float beat = jet ? 1.7 : ${f(BEAT)}, shift = jet ? seed.x * 1.7 : seed.x * seed.x * 1.7;
-        float clock = uT - shift, k = floor(clock / beat), age = clock - k * beat;
+        float beat = jet ? 1.7 : uEvery, shift = jet ? seed.x * 1.7 : seed.x * seed.x * 1.7;
+        float clock = uT - uFrom - shift, k = floor(clock / beat), age = clock - k * beat;
         float a = 6.2831853 * h1(k * 7.31 + seed.y * 311.0), tilt = h1(k * 3.7 + seed.z * 173.0), force = h1(k * 11.9 + seed.x * 97.0 + seed.y * 13.0);
         float up = (jet ? 0.075 : 0.105 + 0.125 * force) * (0.85 + 0.3 * h1(k * 5.1));
         float side = (jet ? 0.014 : 0.068) * sqrt(tilt);
-        vec3 v = vec3(sin(a) * side, up, cos(a) * side);
+        vec3 v = vec3(sin(a) * side, up, cos(a) * side) * uKick;
         vec3 p = way(v, age), q = way(v, max(0.0, age - 0.055));
         float r = length(p.xz), low = r < ${f(RIM)} ? ${f(FLOOR)} : cone(r), under = low - p.y;
-        float live = (1.0 - smoothstep(-0.002, 0.012, under)) * smoothstep(0.0, 0.05, age);
+        float live = (1.0 - smoothstep(-0.002, 0.012, under)) * smoothstep(0.0, 0.05, age) * (jet ? uJet : 1.0);
         vec4 A = modelViewMatrix * vec4(p, 1.0), B = modelViewMatrix * vec4(q, 1.0);
         vec2 d = A.xy - B.xy;
         d = dot(d, d) > 0.0 ? normalize(d) : vec2(0.0, 1.0);
@@ -130,7 +123,7 @@ export function sparks(time: THREE.IUniform<number>): THREE.Mesh {
 const axis = (h: number, out: THREE.Vector3) => out.copy(WIND).multiplyScalar(0.44 * h ** 1.55).add(START).setY(START.y + h);
 
 /** Słup popiołu: chmura liczona wzdłuż promienia. Kłęby rosną razem z szerokością słupa, bo szum jest rozpięty w skali logarytmicznej. */
-export function plume(time: THREE.IUniform<number>, pulse: THREE.IUniform<number>, eye: THREE.IUniform<THREE.Vector3>): THREE.Mesh {
+export function plume(time: THREE.IUniform<number>, pulse: THREE.IUniform<number>, eye: THREE.IUniform<THREE.Vector3>, dials: Dials): THREE.Mesh {
   const rows = 40, round = 22, pos: number[] = [], idx: number[] = [], c = V(0, 0, 0);
   for (let j = 0; j <= rows; j++) {
     const h = (TALL * 1.04 * j) / rows;
@@ -147,10 +140,10 @@ export function plume(time: THREE.IUniform<number>, pulse: THREE.IUniform<number
   g.setIndex(idx);
   g.computeVertexNormals();
   const m = veil(g, {
-    uniforms: { uT: time, uN: { value: noiseTexture() }, uPulse: pulse, uEye: eye },
+    uniforms: { uT: time, uN: { value: noiseTexture() }, uPulse: pulse, uEye: eye, uFront: dials.uFront, uLift: dials.uLift, uAsh: dials.uAsh },
     fragment: /* glsl */ `
       varying vec3 vAt;
-      uniform float uT, uFade, uPulse;
+      uniform float uT, uFade, uPulse, uFront, uLift, uAsh;
       uniform vec3 uEye;
       uniform mediump sampler3D uN;
       const vec3 SUN = ${G(SUN)}, WIND = ${G(WIND)};
@@ -159,12 +152,13 @@ export function plume(time: THREE.IUniform<number>, pulse: THREE.IUniform<number
       vec3 off(vec3 p, float h) { return p - vec3(0.0, p.y, 0.0) - WIND * 0.44 * pow(max(h, 0.0), 1.55); }
       float dens(vec3 p, int detail) {
         float h = p.y - ${f(START.y)};
-        if (h < 0.0 || h > ${f(TALL * 1.03)}) return 0.0;
+        if (h < 0.0 || h > ${f(TALL * 1.03)} || h > uFront) return 0.0;
         float R = wide(h);
         vec3 o = off(p, h) / R;
-        float rr = length(o);
+        // Czoło wznoszącej się chmury jest zaokrąglone.
+        float rr = length(o) / (uFront > 2.0 ? 1.0 : sqrt(clamp((uFront - h) / (0.85 * wide(uFront)), 1e-4, 1.0)));
         if (rr > 1.32) return 0.0;
-        vec3 q = vec3(o.x, log(R) / ${f(SPREAD)} - uT * 0.42, o.z);
+        vec3 q = vec3(o.x, log(R) / ${f(SPREAD)} - uLift, o.z);
         // Kłęby wywijają się na zewnątrz: środek unosi się szybciej niż brzeg.
         q.y += 0.3 * rr * rr;
         vec2 a = tex(q * 1.45, 0.0);
@@ -177,7 +171,7 @@ export function plume(time: THREE.IUniform<number>, pulse: THREE.IUniform<number
         }
         // U góry słup rozwiewa się i rzednie.
         float thin = smoothstep(${f(TALL)}, ${f(TALL * 0.45)}, h + 0.16 * (a.r - 0.5));
-        return max(0.0, d - 0.42 - 0.5 * (1.0 - thin)) * (0.35 + 0.65 * thin);
+        return max(0.0, d - 0.42 - 0.5 * (1.0 - thin)) * (0.35 + 0.65 * thin) * uAsh;
       }
       void main() {
         vec3 dir = normalize(vAt - uEye);
@@ -200,7 +194,7 @@ export function plume(time: THREE.IUniform<number>, pulse: THREE.IUniform<number
             float open = 1.0 - clamp(1.2 * dens(p + vec3(0.0, R * 0.22, 0.0), 0), 0.0, 1.0);
             float sun = exp(-shade * 4.2), thick = 1.0 - exp(-d * 9.0);
             // Popiół jest ciemny, para jaśniejsza; więcej popiołu tuż po wybuchu, nisko w słupie.
-            vec3 body = mix(vec3(0.13, 0.12, 0.118), vec3(0.31, 0.29, 0.285), smoothstep(0.03, 0.7, h));
+            vec3 body = mix(vec3(0.13, 0.12, 0.118), vec3(0.31, 0.29, 0.285), smoothstep(0.03, 0.7, h)) / max(1.0, uAsh);
             vec3 light = vec3(3.3, 1.72, 0.92) * sun * (0.45 + 0.85 * thick) + vec3(0.26, 0.33, 0.52) * (0.2 + 0.8 * open) + vec3(0.07, 0.05, 0.055);
             // Od dołu chmurę oświetla lawa.
             light += vec3(6.0, 1.5, 0.22) * (0.6 + 1.2 * uPulse) * exp(-h * 15.0) * (0.35 + 0.65 * (1.0 - thick));

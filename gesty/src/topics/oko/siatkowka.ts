@@ -2,6 +2,10 @@ import * as THREE from 'three';
 import { between, fading, mark, rng, V } from '../../playground/objects/shapes';
 import { matter, veil } from '../matter';
 import { copies, type Copy, noise, pipe, weld } from '../mesh';
+import { ring, stream, WARM } from '../znaki';
+import { seen } from './drzewo';
+import { dusk } from './okolica';
+import type { Act } from './pokaz';
 
 /**
  * Dno oka z bliska i jeden pręcik. 1 jednostka = ok. 15 µm, światło biegnie w stronę +X, cięcie leży w z = 0.
@@ -11,6 +15,8 @@ type Vec = THREE.Vector3;
 const PAINT = { rod: '#b05fae', rodBody: '#e2b4d2', core: '#7d5aa8', fibre: '#d9b9cf', middle: '#3fa7a0', send: '#e0a545', dark: '#33180f' };
 export const HERO = { from: 17.8, to: 23.2, r: 0.4 };
 const DISCS = 46;
+/** Który pośrednik i który nadawca leżą na drodze z pokazu. */
+const MIDWAY = -2, SENDER = -1;
 const { min, max } = Math;
 const ease = (x: number) => { const t = min(1, max(0, x)); return t * t * (3 - 2 * t); };
 
@@ -47,12 +53,19 @@ const SIGNAL = /* glsl */ `
     float dx = (p.x - e.x) / 0.75, dy = (p.y - e.y) / 1.15, w = (p.y - e.w) / 1.5, far = p.x < 1.7 ? 1.0 : 0.0;
     return e.z * (exp(-dx * dx - dy * dy) * smoothstep(-6.0, -3.5, p.z) + 1.2 * far * exp(-w * w));
   }
-  vec3 shine(vec3 p, vec3 c) { return vec3(1.0, 0.7, 0.24) * 0.95 * (one(p, uOne) + one(p, uTwo) + one(p, uThree)); }`;
+  vec3 shine(vec3 p, vec3 c) {
+    // W pokazie: komórki na drodze wiadomości wychodzą z cienia, a czujniki świecą, gdy pracują.
+    float wide = p.x > 10.2 ? 1.9 : 1.35, way = uWay.x * smoothstep(wide, wide - 0.2, abs(p.y - uWay.y)) * smoothstep(-1.5, -1.2, p.z) * smoothstep(1.3, 1.8, p.x);
+    return vec3(1.0, 0.7, 0.24) * 0.95 * (one(p, uOne) + one(p, uTwo) + one(p, uThree)) + c * (6.5 * way + uWork * smoothstep(17.2, 18.0, p.x));
+  }`;
+/** Nocą barwy znikają. */
+const GREY = 'vec3 tint(vec3 p, vec3 c, float px) { return mix(c, vec3(dot(c, vec3(0.3, 0.59, 0.11))) * 0.9, uNight); }';
 
-export function retina() {
+export function retina(act: Act) {
   const group = new THREE.Group(), r = rng(41);
   const events = [new THREE.Vector4(0, 0, 0, 99), new THREE.Vector4(0, 0, 0, 99), new THREE.Vector4(0, 0, 0, 99)];
-  const uniforms = { uOne: { value: events[0] }, uTwo: { value: events[1] }, uThree: { value: events[2] } };
+  const way = { value: new THREE.Vector2(0, 0) }, dark = { value: 0 }, still = { value: 0 }, coneWork = { value: 0 }, rodWork = { value: 0 }, time = { value: 0 };
+  const uniforms = { uOne: { value: events[0] }, uTwo: { value: events[1] }, uThree: { value: events[2] }, uWay: way, uNight: dark, uWork: still };
   const layers = fading(new THREE.Group(), between(1.6, 3.3));
   group.add(layers);
 
@@ -68,18 +81,39 @@ export function retina() {
     if (cone) cones.push({ at, color: new THREE.Color(tones[cones.length % 7 === 3 ? 2 : cones.length % 2]) });
     else rods[(i + row * 2 + 60) % 3].push({ at, color });
   }
-  const skin = (o: Partial<Parameters<typeof matter>[0]> = {}) => matter({ vertexColors: true, roughness: 0.42, wet: 0.5, rim: '#3a1a40', uniforms, shine: SIGNAL, relief: 'float relief(vec3 p, float px) { return 0.016 * noise3(p * 6.0) * (1.0 - smoothstep(0.3, 0.8, px * 6.0)); }', ...o });
+  const skin = (work: { value: number }, o: Partial<Parameters<typeof matter>[0]> = {}) => matter({ vertexColors: true, roughness: 0.42, wet: 0.5, rim: '#3a1a40', uniforms: { ...uniforms, uWork: work }, shine: SIGNAL, tint: GREY, relief: 'float relief(vec3 p, float px) { return 0.016 * noise3(p * 6.0) * (1.0 - smoothstep(0.3, 0.8, px * 6.0)); }', ...o });
   // Z bliska widać tylko dwa pierwsze rzędy; dalsze mogą mieć prostszy kształt.
-  const many = [12.7, 13.5, 14.25].flatMap((n, i) => [true, false].map((close) => copies(rodShape(n, close ? 26 : 12), skin(), rods[i].filter((c) => c.at.z > -1 === close))));
-  layers.add(...many, copies(coneShape(22), skin(), cones));
-  /** Dalsze warstwy: na poziomie pręcika są poza kadrem. */
-  const rest = fading(new THREE.Group(), between(1.6, 2.44));
+  const many = [12.7, 13.5, 14.25].flatMap((n, i) => [true, false].map((close) => copies(rodShape(n, close ? 26 : 12), skin(rodWork), rods[i].filter((c) => c.at.z > -1 === close))));
+  layers.add(...many, copies(coneShape(22), skin(coneWork), cones));
+  let screen = 0;
+  /** Dalsze warstwy: na poziomie pręcika są poza kadrem, a w pokazie odsłaniają czujniki od przodu. */
+  const here = between(1.6, 2.44), rest = fading(new THREE.Group(), (level) => here(level) * (1 - screen));
   group.add(rest);
   // Ten, do którego wejdziemy, znika dopiero, gdy pojawia się jego przekrój.
-  const plain = fading(new THREE.Mesh(rodShape(13.5, 28), skin()), between(1.6, 2.2));
+  const plain = fading(new THREE.Mesh(rodShape(13.5, 28), skin(rodWork)), between(1.6, 2.2));
   group.add(plain);
 
+  // --- pokaz: dalsze rzędy czujników i odwrócone drzewo, które na nich leży; każdy czujnik ma jedną barwę ---
+  const board = fading(new THREE.Group(), (level) => here(level) * screen), more: Copy[] = [], caps: Copy[] = [], shade = rng(5), ROWS = 34, MIDDLE = -14.5, PICTURE = 0.047, LEVEL = 0.53;
+  group.add(board);
+  for (let row = 0; row < ROWS; row++) for (let i = -23; i <= 23; i++) {
+    const at = V(0, i * 0.98 + (row % 2) * 0.49, -row * 0.86 - 0.02);
+    if (row > 5) more.push({ at, color: new THREE.Color().setHSL(0, 0, 0.86 + shade() * 0.2) });
+    // Koniec grubego czujnika jest większy, więc i kropka na nim.
+    const big = row < 6 && cones.some((c) => c.at.y === at.y && c.at.z === at.z);
+    caps.push({ at: at.clone().setX(big ? 10.7 : 10.78), size: big ? V(0.5, 0.52, 0.52) : V(0.34, 0.45, 0.45), color: seen((at.z - MIDDLE) * -PICTURE, LEVEL - at.y * PICTURE, new THREE.Color()) });
+  }
+  const seenAll = { value: 0 }, simple = spun([[10.7, 0.02, PAINT.fibre], [11, 0.3, PAINT.fibre], [11.6, 0.1, PAINT.fibre], [12.8, 0.12, PAINT.fibre], [13.5, 0.45, PAINT.core], [14.3, 0.13, PAINT.fibre], [15.3, 0.36, PAINT.rodBody], [17.2, 0.36, PAINT.rodBody], [17.8, 0.36, PAINT.rod], [23, 0.36, PAINT.rod], [23.2, 0.02, PAINT.rod]], 8, 1);
+  board.add(copies(simple, skin(rodWork), more), copies(new THREE.SphereGeometry(1, 14, 9), matter({
+    roughness: 0.4, wet: 0.4, uniforms: { uSeen: seenAll, uNight: dark, uTime: time },
+    head: 'float lit(vec3 p) { float row = floor(-p.z / 0.86 + 0.5), h = hash3(vec3(floor((p.y - mod(row, 2.0) * 0.49) / 0.98 + 0.5), row, 3.0)); return smoothstep(h, h + 0.12, uSeen) * (0.86 + 0.14 * sin(uTime * 2.4 + h * 40.0)); }',
+    tint: 'vec3 tint(vec3 p, vec3 c, float px) { c = mix(c, vec3(dot(c, vec3(0.3, 0.59, 0.11))) * vec3(0.8, 0.9, 1.05), uNight); return mix(vec3(0.05, 0.03, 0.07), c * 0.6, lit(p)); }',
+    shine: 'vec3 shine(vec3 p, vec3 c) { return c * lit(p) * 1.1; }',
+  }), caps));
+
   // --- komórki pośrednie: łączą po kilka czujników ---
+  /** Jedna droga wiadomości, zapamiętana dla pokazu: końce czujników, potem pośrednik i nadawca z przewodem. */
+  const route: Vec[][] = [];
   const wires: THREE.BufferGeometry[] = [], bodies: Copy[] = [], bow = (a: Vec, b: Vec, k: number, size: number) => pipe([a, a.clone().lerp(b, 0.35).add(V(0, (r() - 0.5) * k, (r() - 0.5) * k)), a.clone().lerp(b, 0.7).add(V(0, (r() - 0.5) * k, (r() - 0.5) * k)), b], size, 12, 7);
   for (let row = 0; row < 3; row++) for (let i = -10; i <= 10; i++) {
     const y = i * 2 + (row % 2) * 0.9 + (r() - 0.5) * 0.3, z = -0.35 - row * 1.55, at = V(7.9 + r() * 1.1, y, z);
@@ -90,6 +124,7 @@ export function retina() {
     for (const s of near) wires.push(bow(fork, V(10.62, s.y, s.z), 0.25, 0.055));
     const foot = V(5.6, y + (r() - 0.5) * 0.5, z);
     wires.push(bow(at, foot, 0.4, 0.09));
+    if (row === 0 && i === MIDWAY) route.push(near.map((s) => V(10.7, s.y, s.z)), [fork, at, foot]);
     for (let k = 0; k < 3; k++) wires.push(bow(foot, foot.clone().add(V(-0.5 - r() * 0.4, (r() - 0.5) * 1.1, (r() - 0.5) * 0.8)), 0.2, 0.05));
   }
   const middle = { color: PAINT.middle, roughness: 0.42, wet: 0.5, rim: '#0c3a3a', uniforms, shine: SIGNAL };
@@ -106,6 +141,7 @@ export function retina() {
       for (let q = 0; q < 2; q++) trees.push(bow(knee, V(4.75 + r() * 0.5, y + (r() - 0.5) * 0.9, knee.z + (r() - 0.5) * 0.7), 0.2, 0.055));
     }
     const x = 0.45 + r() * 0.7, z = at.z + (r() - 0.5) * 0.6;
+    if (row === 0 && i === SENDER) route.push([V(4.1, at.y + 0.3, at.z + 0.3), at, V(1.5, at.y - 0.5, at.z), V(x, at.y - 1.9, z), V(x, at.y - 5, z), V(x + 0.05, -15, z)]);
     trees.push(pipe([at, V(1.5, at.y - 0.5, at.z), V(x, at.y - 1.9, z), V(x, at.y - 5, z), V(x + 0.1, -21, z), V(x, -23, z)], 0.15, 60, 9));
   }
   for (let i = 0; i < 34; i++) { const x = 0.25 + r() * 1.0, z = -0.1 - r() * 4.6; trees.push(pipe([22, 11, 0, -11, -23].map((y, k) => V(x + 0.14 * noise(i, k, 1), y, z + 0.3 * noise(i, k, 7))), 0.11 + r() * 0.05, 44, 7)); }
@@ -134,6 +170,32 @@ export function retina() {
   for (const g of [layers, rest]) g.traverse((o) => { o.castShadow = o.receiveShadow = true; });
   plain.castShadow = plain.receiveShadow = true;
 
+  // --- pokaz: jedna droga wiadomości wychodzi z cienia ---
+  const { czujniki, rodzaje, krazki, droga } = act.beats, [ends, middleRun, sendRun] = route;
+  group.add(dusk('#667088', (level) => here(level) * dark.value), dusk('#4a5060', (level) => here(level) * droga.on));
+  const line = (points: Vec[], from: number, long: number, gap = 1.5) => {
+    const o = stream(points.map((q) => q.clone().add(V(0, 0, 0.45))), { color: WARM, width: 0.17, gap, time, speed: 0.9, over: true });
+    group.add(fading(o, (level) => (droga.clock > from ? droga.on * here(level) : 0)));
+    // Po przyciemnieniu, żeby droga świeciła.
+    o.renderOrder = 7;
+    o.userData.tick = () => { o.reach.value = ease((droga.clock - from) / long); };
+  };
+  for (const q of ends) line([V(21.5, q.y, q.z), V(14, q.y, q.z), q, middleRun[0]], 0.5, 1);
+  line([...middleRun, sendRun[0], sendRun[1]], 1.3, 0.8);
+  line(sendRun.slice(1), 2, 0.8);
+
+  // Każdy czujnik dostaje światło z innego miejsca drzewa, więc w innej barwie.
+  for (const [u, v] of [[0.02, 0.82], [0.28, 0.72], [0, 0.4], [0.5, 0.45], [0.42, 1.08]]) {
+    const row = Math.round((-MIDDLE + u / PICTURE) / 0.86), y = (Math.round(((LEVEL - v) / PICTURE - (row % 2) * 0.49) / 0.98) + (row % 2) / 2) * 0.98, z = -row * 0.86 - 0.02, tone = seen(u, v, new THREE.Color()).multiplyScalar(2.6);
+    const o = stream([V(-9, y, z), V(10.4, y, z)], { color: '#ffffff', width: 0.26, gap: 2.4, time, speed: 1 });
+    (o.material.uniforms.uColor.value as THREE.Color).copy(tone);
+    group.add(fading(o, (level) => here(level) * czujniki.on * ease((czujniki.clock - 0.3) / 0.6)));
+  }
+
+  const single = fading(ring(0.85, WARM, time, { over: true }), (level) => here(level) * czujniki.on * ease(czujniki.clock - 1.5));
+  single.position.set(10.4, -2.94, 0.1);
+  group.add(single);
+
   // --- światło na poziomie 2: krótkie smugi ---
   const FLASH = 9, streaks = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 14, 10), veil(new THREE.SphereGeometry(1, 4, 4), { add: true, fragment: `
     varying vec3 vAt, vN, vV; uniform float uFade;
@@ -154,10 +216,12 @@ export function retina() {
   }));
   const gap = (HERO.to - HERO.from - 0.5) / DISCS, disc = new THREE.LatheGeometry([[0.0001, -0.022], [0.3, -0.022], [0.332, -0.014], [0.342, 0], [0.332, 0.014], [0.3, 0.022], [0.0001, 0.022]].map(([x, y]) => new THREE.Vector2(x, y)), 56);
   const lie = new THREE.Quaternion().setFromUnitVectors(V(0, 1, 0), V(1, 0, 0)), pile = Array.from({ length: DISCS }, (_, i) => ({ at: V(HERO.from + 0.22 + i * gap, 0, 0), turn: lie, size: V(1, 1, 1), color: new THREE.Color(PAINT.rod).offsetHSL((r() - 0.5) * 0.015, 0, (r() - 0.5) * 0.05) }));
+  /** Dokąd doszło światło i jak mocno je widać. */
+  const passed = { value: new THREE.Vector2(0, 0) };
   const discs = copies(disc, matter({
-    roughness: 0.36, wet: 0.6, rim: '#4a1a52', uniforms: { uFlash: flash },
+    roughness: 0.36, wet: 0.6, rim: '#4a1a52', uniforms: { uFlash: flash, uPassed: passed },
     relief: 'float relief(vec3 p, float px) { return 0.004 * fbm(p * 34.0, 3, px * 34.0); }',
-    shine: `vec3 shine(vec3 p, vec3 c) { return p.x > uFlash.x - ${(gap / 2).toFixed(4)} && p.x < uFlash.x + ${(gap / 2).toFixed(4)} ? vec3(1.0, 0.85, 0.5) * (0.35 + 1.3 * exp(-dot(p.yz, p.yz) * 14.0)) * step(0.001, uFlash.x) * smoothstep(0.0, 1.0, uFlash.y) : vec3(0.0); }`,
+    shine: `vec3 shine(vec3 p, vec3 c) { return p.x > uFlash.x - ${(gap / 2).toFixed(4)} && p.x < uFlash.x + ${(gap / 2).toFixed(4)} ? vec3(1.0, 0.85, 0.5) * (0.35 + 1.3 * exp(-dot(p.yz, p.yz) * 14.0)) * step(0.001, uFlash.x) * smoothstep(0.0, 1.0, uFlash.y) : c * 0.7 * uPassed.y * step(p.x, uPassed.x); }`,
   }), pile);
   const plants: Copy[] = [];
   for (let i = 0; i < 22; i++) { const a = r() * Math.PI * 2, q = 0.06 + r() * 0.17; plants.push({ at: V(15.9 + r() * 1.15, Math.cos(a) * q, -Math.abs(Math.sin(a)) * q - 0.02), size: V(0.26 + r() * 0.12, 0.052, 0.052) }); }
@@ -165,6 +229,11 @@ export function retina() {
   const stalk = new THREE.Mesh(weld(Array.from({ length: 9 }, (_, i) => { const a = (i / 9) * Math.PI * 2; return pipe([V(16.95, Math.cos(a) * 0.05, Math.sin(a) * 0.05 - 0.02), V(17.55, Math.cos(a) * 0.06, Math.sin(a) * 0.06 - 0.02), V(18.0, Math.cos(a) * 0.07 + 0.24, Math.sin(a) * 0.07 - 0.14)], 0.013, 16, 6); })), matter({ color: '#f6e0b0', roughness: 0.4 }));
   rod.add(membrane, discs, power, stalk);
   rod.traverse((o) => { o.castShadow = o.receiveShadow = true; });
+  // W pokazie światło widać na całej drodze: mija krążki, aż jeden je złapie.
+  const LOOP = 7, ENTRY = 14.9, CAUGHT = pile[27].at.x, light = fading(stream([V(ENTRY, 0.03, 0.4), V(CAUGHT, 0.03, 0.4)], { color: WARM, width: 0.05, gap: 0.34, time, speed: 1.4 }), () => passed.value.y), hitRing = fading(ring(0.62, WARM, time, { pulse: 1.3, over: true }), () => krazki.on * (caught() ? 1 : 0));
+  hitRing.position.set(CAUGHT, 0.03, 0.4);
+  const caught = () => act.scene === 'krazki' && krazki.clock % LOOP > 1.9 && krazki.clock % LOOP < 6.3;
+  rod.add(light, hitRing);
   const BOLTS = 3, bolts = new THREE.InstancedMesh(streaks.geometry, (streaks.material as THREE.ShaderMaterial).clone(), BOLTS);
   bolts.frustumCulled = false; bolts.userData.untouchable = true;
   rod.add(bolts);
@@ -173,14 +242,30 @@ export function retina() {
   /** Powtarzalny los dla kolejnych zdarzeń. */
   const luck = (a: number, b: number) => { const x = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return x - Math.floor(x); };
   const target = pile[20].at, signal = mark(group, V(16, 0, 0));
+  const at = (x: number, y: number, z: number) => mark(group, V(x, y, z)), over = (v: Vec, z: number) => at(v.x, v.y, z);
   return {
     group, target,
     marks: {
-      center: mark(group, V(12.6, 0, -0.5)), rods: mark(group, V(20.3, 0, 0.3)), slim: mark(group, V(20.5, -1.96, 0.35)), thick: mark(group, V(16.2, 1.96, 0.55)), sensors: mark(group, V(18.2, 0.4, 0)), start: mark(group, V(20.4, 3.92, 0.35)), cone: mark(group, V(16.4, 1.96, 0.5)), middle: mark(group, bodies[8].at.clone().setZ(0.1)), send: mark(group, big[3].at.clone().setZ(0.3)), wires: mark(group, V(0.7, -9, 0.1)), dark: mark(group, V(24.2, -7, 0.4)), signal,
-      rod: mark(group, V(19.2, 0, 0)), discs: mark(group, V(target.x, 0.1, 0.33)), stack: mark(group, V(21.6, 0.2, 0.25)), wall: mark(group, V(19.2, 0.39, -0.04)), neck: mark(group, V(17.56, 0.02, 0.02)), power: mark(group, V(16.75, -0.14, 0)), end: mark(group, V(15.0, 0.1, 0.05)),
+      center: at(12.6, 0, -0.5), rods: at(20.3, 0, 0.3), cone: at(16.4, 1.96, 0.5), middle: over(bodies[8].at, 0.1), send: over(big[3].at, 0.3), wires: at(0.7, -9, 0.1), dark: at(24.2, -7, 0.4), signal,
+      rod: at(19.2, 0, 0), discs: at(target.x, 0.1, 0.33), wall: at(19.2, 0.39, -0.04), neck: at(17.56, 0.02, 0.02), power: at(16.75, -0.14, 0), end: at(15, 0.1, 0.05),
+      // Do pokazu: ekran z czujników, dwa rodzaje, stos krążków i droga wiadomości.
+      board: at(11, -0.5, MIDDLE + 3), trunk: at(10.4, 5.5, MIDDLE), one: at(10.5, -2.94, 0.2), pair: at(15.2, 6.6, -1), fat: at(19, 6.86, 0.25), thin: at(20.6, 3.92, 0.35),
+      pile: at(20, 0, 0), light: at(18.5, 0.03, 0.4), caught: at(CAUGHT, 0.36, 0.05),
+      road: at(11.4, -4.8, -0.4), sensor: at(19.5, ends[0].y, 0.4), between: over(middleRun[1], 0.2), sender: over(sendRun[1], 0.4), wire: at(sendRun[4].x, sendRun[4].y - 4, sendRun[4].z + 0.3),
     },
-    /** `rain`: ile światła pada (0–1). */
-    tick(t: number, level: number, rain: number) {
+    is: { night: () => dark.value > 0.5, caught },
+    tick(t: number, level: number, dt: number) {
+      time.value = t;
+      const show = act.scene, on = show === 'czujniki' || show === 'rodzaje' ? 1 : 0, go = (now: number, aim: number, speed = 3) => now + (aim - now) * min(1, dt * speed);
+      // Najpierw dzień, potem noc: grube czujniki przestają pracować, a z obrazu znikają barwy.
+      const hour = rodzaje.clock % 11, night = show === 'rodzaje' ? ease((hour - 5) / 1.2) * (1 - ease((hour - 9.8) / 1.2)) : 0, rain = show === 'droga' || show === 'czujniki' ? 0 : 1 - 0.7 * night;
+      screen = go(screen, on);
+      dark.value = show === 'rodzaje' ? night : go(dark.value, 0);
+      seenAll.value = show === 'czujniki' ? 1.2 * ease((czujniki.clock + 0.3) / 2) : go(seenAll.value, on * 1.2, 5);
+      coneWork.value = go(coneWork.value, show === 'rodzaje' ? 1 - night : 0);
+      // Blask rośnie razem z ciemnością nad nim, więc w połowie przejścia nic się nie prześwietla.
+      rodWork.value = show === 'rodzaje' ? (0.75 * night) / (1 - 0.85 * night) : go(rodWork.value, 0);
+      way.value.set((0.075 * droga.on) / (1 - 0.925 * droga.on), middleRun[1].y - 0.1);
       if (level > 1.4 && level < 3.4) {
         for (let i = 0; i < FLASH; i++) {
           const s = t * 0.42 + i / FLASH * 1, n = Math.floor(s), f = s - n, y = (luck(n, i) - 0.5) * 34, end = 18.4 + luck(i, n) * 3.4, x = -16 + (end + 16) * min(1, f / 0.62);
@@ -198,13 +283,18 @@ export function retina() {
       }
       if (level > 2.4) {
         // Światło mija krążek za krążkiem, aż któryś je złapie.
-        const s = t / 4.2, n = Math.floor(s), f = (s - n) * 4.2, hit = pile[[20, 33, 12, 27, 40, 8][((n % 6) + 6) % 6]].at.x, x = 12.5 + (hit - 12.5) * min(1, f / 1.5), on = rain * ease((f - 1.5) / 0.15) * (1 - ease((f - 2.4) / 1.2));
+        const s = t / 4.2, n = Math.floor(s), f = (s - n) * 4.2, hit = pile[[20, 33, 12, 27, 40, 8][((n % 6) + 6) % 6]].at.x, x = 12.5 + (hit - 12.5) * min(1, f / 1.5), free = show === 'krazki' ? 0 : rain;
         for (let i = 0; i < BOLTS; i++) {
-          const k = i ? 0 : rain * ease(f * 6) * (1 - ease((f - 1.45) / 0.1));
+          const k = i ? 0 : free * ease(f * 6) * (1 - ease((f - 1.45) / 0.1));
           bolts.setMatrixAt(i, m4.compose(p.set(x, 0.05, 0.36), none, size.set(0.42 * k + 1e-4, 0.028 * k + 1e-4, 0.028 * k + 1e-4)));
         }
         bolts.instanceMatrix.needsUpdate = true;
-        flash.value.set(hit, on, hit - max(0, f - 1.7) * 3.4);
+        flash.value.set(hit, free * ease((f - 1.5) / 0.15) * (1 - ease((f - 2.4) / 1.2)), hit - max(0, f - 1.7) * 3.4);
+        // W pokazie zawsze ten sam krążek i cała droga światła naraz.
+        const c = krazki.clock % LOOP, far = min(1, max(0, c - 0.4) / 1.5);
+        light.reach.value = far;
+        passed.value.set(ENTRY + (CAUGHT - ENTRY) * far - 0.1, krazki.on * (1 - ease((c - 6.3) / 0.5)));
+        if (krazki.on > 0.02) flash.value.set(CAUGHT, krazki.on * ease((c - 1.9) / 0.15) * (1 - ease((c - 6.2) / 0.3)), -99);
       }
     },
   };

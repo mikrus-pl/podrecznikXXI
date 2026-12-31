@@ -12,7 +12,9 @@ import { f, forms, HEAT, noiseTexture, OLIVINE, OLIVINE_CELL, Polyhedron, TEXNOI
 const PLANES = 28, INCLUSIONS = 7, SPINELS = 7;
 const GROW = 46;
 
-export interface Olivine { crystal: THREE.Group; around: THREE.Group; shell: THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial>; tick: (t: number, level: number, camera?: THREE.Camera) => void; marks: Record<'crystal' | 'inclusion' | 'spinel' | 'rim' | 'steps' | 'lath' | 'bubble', THREE.Object3D> }
+/** Co pokaz robi z kryształem: jego wielkość (0 = zwykły rytm), czy skała dookoła już ostygła (0–1) i czy widać kroplę, zanim ją zamknie. */
+export interface GemShow { size: number; cold: number; drop: boolean }
+export interface Olivine { crystal: THREE.Group; show: GemShow; around: THREE.Group; shell: THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial>; tick: (t: number, level: number, camera?: THREE.Camera) => void; marks: Record<'crystal' | 'inclusion' | 'drop' | 'spinel' | 'rim' | 'steps' | 'lath' | 'bubble', THREE.Object3D> }
 
 export function olivine(): Olivine {
   const group = new THREE.Group(), gem = new THREE.Group(), r = rng(58);
@@ -28,17 +30,17 @@ export function olivine(): Olivine {
   // Wrostki siedzą w tym, co urosło najwcześniej: kryształ zamknął je w sobie.
   const melts = Array.from({ length: INCLUSIONS }, (_, i) => { const p = i === 0 ? V(-0.14, 0.2, 0.2) : inside(0.62); return new THREE.Vector4(p.x, p.y, p.z, i === 0 ? 0.105 : 0.035 + 0.045 * r()); });
   const spinels = Array.from({ length: SPINELS }, (_, i) => { const p = i === 0 ? V(0.13, -0.3, 0.2) : inside(0.7); return new THREE.Vector4(p.x, p.y, p.z, i === 0 ? 0.082 : 0.022 + 0.035 * r()); });
-  const uEye = { value: V(0, 0, 5) }, uT = { value: 0 }, uTurn = { value: new THREE.Matrix3() }, uHot = { value: 0 }, uGain = { value: 1 }, uN = { value: noiseTexture() };
+  const uEye = { value: V(0, 0, 5) }, uT = { value: 0 }, uTurn = { value: new THREE.Matrix3() }, uHot = { value: 0 }, uGain = { value: 1 }, uCold = { value: 0 }, uN = { value: noiseTexture() };
 
   const crystal = new THREE.Mesh(body.geometry, new THREE.ShaderMaterial({
     transparent: true, depthWrite: true,
-    uniforms: { uFade: { value: 1 }, uT, uEye, uTurn, uHot, uGain, uN, uP, uM: { value: melts }, uS: { value: spinels } },
+    uniforms: { uFade: { value: 1 }, uT, uEye, uTurn, uHot, uGain, uCold, uN, uP, uM: { value: melts }, uS: { value: spinels } },
     vertexShader: /* glsl */ `
       varying vec3 vAt, vN;
       void main() { vAt = position; vN = normal; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
     fragmentShader: /* glsl */ `
       varying vec3 vAt, vN;
-      uniform float uFade, uT, uHot, uGain;
+      uniform float uFade, uT, uHot, uGain, uCold;
       uniform vec3 uEye;
       uniform mat3 uTurn;
       uniform mediump sampler3D uN;
@@ -51,6 +53,8 @@ export function olivine(): Olivine {
         float n = tfbm(d * 2.3 + vec3(0.0, -uT * 0.05, 0.0), 3);
         float g = smoothstep(-0.55, 0.75, n * 1.3 - d.y * 0.35);
         vec3 c = mix(vec3(0.075, 0.022, 0.012), heat(1010.0 + 60.0 * uHot) * 0.85, g);
+        // W zastygłej skale nic się już nie żarzy: zostaje światło dnia.
+        c = mix(c, mix(vec3(0.045, 0.042, 0.04), vec3(0.42, 0.45, 0.48), smoothstep(-0.2, 0.9, d.y + 0.5 * n)), uCold);
         vec3 key = normalize(vec3(-0.55, 0.72, 0.42)), back = normalize(vec3(0.72, 0.30, -0.62)), low = normalize(vec3(-0.3, -0.5, -0.8));
         float a = smoothstep(0.80, 0.90, dot(d, key)), b = smoothstep(0.86, 0.95, dot(d, back)), e = smoothstep(0.78, 0.96, dot(d, low));
         vec3 lamp = vec3(4.4, 4.3, 4.0) * a + vec3(3.4, 3.5, 3.6) * b + vec3(1.5, 1.35, 1.0) * e;
@@ -185,10 +189,16 @@ export function olivine(): Olivine {
 
   // --- stop dookoła: listewki plagioklazu, drobne oliwiny i augity, spinel, pęcherzyki ---
   // Opływają kryształ, bo opada wolniej lub szybciej niż one; daleko przed nim nic nie zasłania widoku.
-  const glowing = (color: string, rough: number, power: number, extra = {}) => matter({
-    color, roughness: rough, env: 0.75, uniforms: { uHot }, own: true, ...extra,
-    shine: `vec3 shine(vec3 p, vec3 c) { return c * vec3(1.0, 0.36, 0.11) * ${f(power)} * (1.0 + 0.4 * uHot); }`,
-  });
+  const glowing = (color: string, rough: number, power: number, extra = {}) => {
+    const m = matter({
+      color, roughness: rough, env: 0.75, uniforms: { uHot, uCold }, own: true, ...extra,
+      shine: `vec3 shine(vec3 p, vec3 c) { return c * vec3(1.0, 0.36, 0.11) * ${f(power)} * (1.0 + 0.4 * uHot) * (1.0 - uCold); }`,
+    }), before = m.onBeforeCompile, key = m.customProgramCacheKey();
+    // W zastygłej skale także mgła głębi jest szara, a nie żarząca się.
+    m.onBeforeCompile = (s, renderer) => { before(s, renderer); s.fragmentShader = s.fragmentShader.replace('#include <fog_fragment>', THREE.ShaderChunk.fog_fragment.replace('fogColor', 'mix(fogColor, vec3(0.035), uCold)')); };
+    m.customProgramCacheKey = () => `${key}|szara mgła`;
+    return m;
+  };
   interface Drift { x: number; y: number; z: number; s: THREE.Vector3; axis: THREE.Vector3; off: number; turn: number; v: number }
   const BOX = V(6.6, 4.6, 5.4);
   const swarm = (g: THREE.BufferGeometry, m: THREE.Material, n: number, size: () => THREE.Vector3, v: number) => {
@@ -207,15 +217,17 @@ export function olivine(): Olivine {
   const dots = swarm(new THREE.OctahedronGeometry(1), glowing('#17120f', 0.22, 0.6, { metalness: 0.5 }), 130, () => s3(0.012 + 0.02 * r()), -0.02);
   // Pęcherzyk w stopie: pusty w środku, z ciemnym brzegiem, na którym światło w całości się odbija.
   const film = veil(new THREE.SphereGeometry(1, 40, 28), {
+    uniforms: { uCold },
     fragment: /* glsl */ `
       varying vec3 vAt, vN, vV;
-      uniform float uFade;
+      uniform float uFade, uCold;
       void main() {
         vec3 n = normalize(vN), v = normalize(vV);
         float e = 1.0 - abs(dot(n, v));
         float dark = smoothstep(0.45, 0.72, e) * smoothstep(1.0, 0.86, e), ring = smoothstep(0.84, 0.95, e);
         float dot1 = smoothstep(0.955, 0.985, dot(n, normalize(vec3(-0.45, 0.62, 0.64)))), low = smoothstep(0.55, 1.0, dot(n, normalize(vec3(0.35, -0.75, 0.45)))) * (1.0 - dark);
         vec3 c = mix(vec3(1.0, 0.42, 0.11), vec3(0.10, 0.018, 0.006), dark) + ring * vec3(1.0, 0.55, 0.22) + dot1 * vec3(2.4, 2.3, 2.1) + low * vec3(0.8, 0.36, 0.10);
+        c = mix(c, vec3(dot(c, vec3(0.2, 0.25, 0.1))), uCold);
         gl_FragColor = vec4(c, clamp(0.10 + 0.5 * dark + 0.75 * ring + dot1 + 0.35 * low, 0.0, 1.0) * smoothstep(1.0, 0.94, e) * uFade);
       }`,
   });
@@ -227,10 +239,10 @@ export function olivine(): Olivine {
 
   // --- tło: żarzący się stop w smugach, zawsze za kryształem ---
   const shell = veil(new THREE.SphereGeometry(1, 40, 24), {
-    side: THREE.BackSide, uniforms: { uN, uT, uHot, uZoom: { value: 0 } },
+    side: THREE.BackSide, uniforms: { uN, uT, uHot, uCold, uZoom: { value: 0 } },
     fragment: /* glsl */ `
       varying vec3 vAt;
-      uniform float uT, uFade, uHot, uZoom;
+      uniform float uT, uFade, uHot, uCold, uZoom;
       uniform mediump sampler3D uN;
       ${TEXNOISE}${HEAT}
       void main() {
@@ -244,7 +256,8 @@ export function olivine(): Olivine {
           n += k * (0.62 * tn(q * vec3(1.0, 1.9, 1.0)) + 0.26 * tn(q * vec3(2.3, 5.1, 2.3)) + 0.12 * tn(q * 9.0));
         }
         float t = 935.0 + 92.0 * n - 85.0 * d.y + 45.0 * uHot;
-        gl_FragColor = vec4(heat(t) * 0.92 + vec3(0.012, 0.004, 0.004), uFade);
+        vec3 rock = vec3(0.040, 0.037, 0.036) * (1.0 + 0.8 * n + 1.1 * rough(d * 21.0, 5)) * (1.0 + 0.5 * d.y);
+        gl_FragColor = vec4(mix(heat(t - 330.0 * uCold) * 0.92 + vec3(0.012, 0.004, 0.004), rock, uCold * uCold), uFade);
       }`,
   });
   shell.renderOrder = -5;
@@ -254,18 +267,29 @@ export function olivine(): Olivine {
   const mark = (p: THREE.Vector3, parent: THREE.Object3D) => { const o = new THREE.Object3D(); o.position.copy(p); parent.add(o); return o; };
   const marks = {
     crystal: mark(V(0, 0, 0), turning), // Przesunięte tam, gdzie wrostki widać po załamaniu światła.
-    inclusion: mark(V(melts[0].x + 0.1, melts[0].y, melts[0].z), turning), spinel: mark(V(spinels[0].x + 0.07, spinels[0].y - 0.05, spinels[0].z), turning),
+    inclusion: mark(V(melts[0].x + 0.1, melts[0].y, melts[0].z), turning), drop: mark(V(melts[0].x + 0.04, melts[0].y - 0.06, melts[0].z), turning), spinel: mark(V(spinels[0].x + 0.07, spinels[0].y - 0.05, spinels[0].z), turning),
     rim: mark(V(0, 0, 0), turning), steps: mark(V(0, 0, 0), turning), lath: mark(V(0, 0, 0), group), bubble: mark(V(0, 0, 0), group),
   };
 
-  const tick = (t: number, level: number, camera?: THREE.Camera) => {
+  const show: GemShow = { size: 0, cold: 0, drop: false };
+  let before = 0, late = 0;
+  // Kropla, zanim zamknie ją kryształ. Gdy ją obrośnie, zasłania ją ściana i widać już tylko tę liczoną w jego wnętrzu.
+  const drop = new THREE.Mesh(new THREE.SphereGeometry(melts[0].w, 40, 28), matter({ color: '#c8701e', roughness: 0.12, wet: 1, env: 0.8, rim: '#ffb257', rimPower: 2.4, shine: 'vec3 shine(vec3 p, vec3 c) { return c * 0.55; }' }));
+  drop.position.set(melts[0].x, melts[0].y, melts[0].z);
+  turning.add(fading(drop, () => (show.drop ? 1 : 0)));
+  const tick = (now: number, level: number, camera?: THREE.Camera) => {
+    // W zastygłej skale czas stoi: nic już w niej nie płynie.
+    late += Math.max(0, now - before) * show.cold;
+    before = now;
+    const t = now - late;
+    uCold.value = show.cold;
     uT.value = t;
     // Z daleka, w pełnym blasku stopu, drobny kryształ byłby prawie czarny.
     uGain.value = 1 + 1.2 * Math.max(0, Math.min(1, 3 - level));
     // Rośnie, a gdy dopłynie gorętsza magma, na chwilę lekko się rozpuszcza. Tempo umowne.
     const k = (t / GROW) % 1, up = Math.min(1, k / 0.8), down = Math.max(0, (k - 0.86) / 0.14);
-    const size = down > 0 ? 1 - 0.13 * down * down * (3 - 2 * down) : 0.87 + 0.13 * (1 - (1 - up) ** 2);
-    uHot.value = Math.sin(Math.PI * Math.min(1, Math.max(0, (k - 0.78) / 0.22)));
+    const size = show.size || (down > 0 ? 1 - 0.13 * down * down * (3 - 2 * down) : 0.87 + 0.13 * (1 - (1 - up) ** 2));
+    uHot.value = show.size ? 0 : Math.sin(Math.PI * Math.min(1, Math.max(0, (k - 0.78) / 0.22)));
     planes.forEach((p, i) => { p.d = full[i] * size; uP.value[i].w = p.d; });
     body.update();
     turning.rotation.set(0.12 + 0.05 * Math.sin(t * 0.11), 0.42 + 0.16 * Math.sin(t * 0.07), 0.2 + 0.04 * Math.sin(t * 0.09));
@@ -284,9 +308,9 @@ export function olivine(): Olivine {
         const l = at.length(), least = 1.22;
         if (l < 2.6) at.multiplyScalar(((l ** 3 + least ** 3) ** (1 / 3)) / Math.max(l, 1e-3));
         // Między okiem a kryształem zostaje wolne miejsce.
-        const show = Math.min(1, Math.min(y, 1 - y) * 12) * (at.z > 0.4 && Math.hypot(at.x, at.y) < 1.25 ? 0 : 1);
+        const near = Math.min(1, Math.min(y, 1 - y) * 12) * (at.z > 0.4 && Math.hypot(at.x, at.y) < 1.25 ? 0 : 1);
         q4.setFromAxisAngle(c.axis, c.off + c.turn * t);
-        m4.compose(at, q4, SIZE.copy(c.s).multiplyScalar(Math.max(show, 1e-4)));
+        m4.compose(at, q4, SIZE.copy(c.s).multiplyScalar(Math.max(near, 1e-4)));
         mesh.setMatrixAt(i, m4);
         if (i === 0 && mesh === laths.mesh) marks.lath.position.copy(at);
         if (i === 0 && mesh === gas.mesh) marks.bubble.position.copy(at);
@@ -295,7 +319,7 @@ export function olivine(): Olivine {
     }
   };
   tick(0, 3);
-  return { crystal: gem, around: group, shell, tick, marks };
+  return { crystal: gem, show, around: group, shell, tick, marks };
 }
 const SIZE = V(1, 1, 1);
 

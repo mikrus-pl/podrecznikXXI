@@ -46,11 +46,11 @@ export const GRAINS = /* glsl */ `
   }`;
 
 /** Kolor kopii niesie: r = droga wzdłuż ścieżki, g = opóźnienie, b = 1 (biegnie impuls). */
-export interface City { group: THREE.Group; marks: Record<string, THREE.Object3D>; tick: (t: number, level: number) => void }
+export interface City { group: THREE.Group; marks: Record<string, THREE.Object3D>; tick: (t: number, level: number) => void; /** Pokaz: jak bardzo przygasić druty, 0–1. */ mood: { hush: number } }
 
 export function city(): City {
   const group = new THREE.Group(), r = rng(41);
-  const time = { value: 0 }, eye = { uT: time };
+  const time = { value: 0 }, calm = { value: 1 }, eye = { uT: time, uCalm: calm }, mood = { hush: 0 };
 
   // --- izolacja: każda warstwa drutów stoi zatopiona do jednej trzeciej w szklistej tlenkowej płycie ---
   const plates: THREE.BufferGeometry[] = [];
@@ -186,22 +186,29 @@ export function city(): City {
         float back = head - s;
         if (back > 0.0) glow += exp(-back * 0.75) * smoothstep(0.0, 0.12, back);
       }
-      return vec3(1.0, 0.5, 0.1) * (0.05 + 2.3 * min(glow, 1.2));
+      return vec3(1.0, 0.5, 0.1) * (0.05 + 2.3 * min(glow, 1.2)) * uCalm;
     }`,
   }), steps);
   pulses.userData.untouchable = true;
   group.add(pulses);
 
   for (const o of [glass, ...wires, ...plugs]) { o.receiveShadow = true; o.castShadow = true; }
+  const quiet = [glass, ...wires, ...plugs, pulses].map((o) => { const m = o.material as THREE.MeshStandardMaterial; return { m, c: m.color.clone() }; });
+  let hushed = 0;
 
   return {
-    group,
+    group, mood,
     marks: {
       view: mark(group, V(0.9, 1.0, -0.6)), top: mark(group, V(5.76, 4.5, -10.8)), step: mark(group, V(3.9, 0.9, -1.2)),
       floor: mark(group, V(0.0, 0.08, 0.0)), pulse: mark(group, V(on(11, 4.2 * 0.62), 1.73, -7.4)),
     },
     tick(t, level) {
       time.value = t;
+      if (hushed !== mood.hush) {
+        hushed = mood.hush;
+        calm.value = 1 - 0.7 * hushed;
+        for (const { m, c } of quiet) m.color.copy(c).multiplyScalar(1 - 0.74 * hushed);
+      }
       // Na poziomie 3 wykop jest poza zasięgiem cieni.
       const near = level < 2.9;
       if (glass.castShadow !== near) for (const o of [glass, ...wires, ...plugs]) o.castShadow = near;

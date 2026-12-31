@@ -308,5 +308,13 @@ export function flow(site: THREE.Vector3, time: { value: number }): Flow {
   const point = (x: number, y: number, z: number) => { const o = new THREE.Object3D(); o.position.set(x, y, z); group.add(o); return o; };
   return { group, clock, guard, show, press, strip, dim, faint, open, nose: point(-NOSE, 0, 0), tail: point(4.6, 1.5, 0), cloud: point(-5.2, 0.5, 0), loss: point(2.6, 0.75, 0) };
 }
+/** Droga jednej drobinki w płaszczyźnie ekranu: `start` to odległość od osi przed Ziemią. Wycinek między `from` a `to` na osi x. */
+export function course(start: number, from: number, to: number): THREE.Vector3[] {
+  const at = lanes(NOSE), i = Math.round(((Math.abs(start) - 0.02) / WIDE) ** (1 / 1.25) * (LANES - 1)), out: THREE.Vector3[] = [];
+  for (let t = 0; t < TICKS; t += 4) { const k = (t * LANES + i) * 4, x = at[k]; if (x >= from && x <= to) out.push(V(x, at[k + 1] * Math.sign(start), 0)); }
+  return out;
+}
+/** Gdzie na osi jest czoło chmury po `t` sekundach od wybuchu. */
+export const ahead = (t: number) => (t <= 0 ? START : START + 1.95 * (t - 0.9 * (1 - Math.exp(-t / 0.9))));
 /** Kiedy czoło chmury dochodzi do tarczy, w sekundach od wybuchu. */
 export const ARRIVAL = 4.4;

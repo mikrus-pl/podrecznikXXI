@@ -47,13 +47,29 @@ if (!topic) {
           if (to > from) view.deeper(); else view.higher();
           for (let i = 0; i < part * 90 && view.stage.flying; i++) view.frame(1 / 45);
         },
-        /** Pokaz: przechodzi do kroku i-tego i przesuwa czas. */
+        /** Pokaz obecnego poziomu: staje na kroku i-tym i przesuwa czas o tyle sekund. Zwraca liczbę kroków i zdanie. */
         async lesson(i: number, seconds: number) {
           view.running = false;
           view.startShow();
-          for (let k = 1; k < i; k++) (document.querySelector('.topic-show .topic-main') as HTMLElement).click();
-          view.stage.arrive();
-          for (let t = 0; t < seconds; t += 1 / 30) view.frame(1 / 30);
+          const at = () => document.querySelector('.topic-steps')!.textContent!.split(' z ').map(Number), press = (s: string) => (document.querySelector(`.topic-show ${s}`) as HTMLElement).click();
+          while (at()[0] < Math.min(i, at()[1])) press('.topic-main');
+          while (at()[0] > i) press('button');
+          // Dwie klatki, żeby okno zdążyło podać nowy rozmiar płótna.
+          for (let k = 0; k < 2; k++) { await new Promise((r) => requestAnimationFrame(r)); view.frame(1 / 30); view.stage.arrive(); }
+          // Model ma już tempo tego poziomu, więc `seconds` to prawdziwe sekundy, a nie przyspieszony początek.
+          view.stage.flow = view.levels[view.level - 1].pace ?? 1;
+          view.skip(seconds);
+          for (let k = 0; k < 12; k++) view.frame(1 / 30);
+          return { steps: at()[1], say: document.querySelector('.topic-show h3')!.textContent };
+        },
+        /** Kadr w drodze do kroku i-tego; `part` to część przelotu. Kolejne części tego samego przelotu idą dalej od miejsca, w którym jest. */
+        async pass(i: number, part: number, first: boolean) {
+          if (first) {
+            await this.lesson(i - 1, 1);
+            (document.querySelector('.topic-show .topic-main') as HTMLElement).click();
+          }
+          while (view.stage.way < part) view.frame(1 / 30);
+          return { steps: 0, say: `do kroku ${i}` };
         },
         faults: () => view.stage.faults(), bench: (n?: number) => view.stage.bench(n),
       } });

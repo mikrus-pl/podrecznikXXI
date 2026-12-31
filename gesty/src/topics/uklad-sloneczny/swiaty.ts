@@ -41,6 +41,8 @@ export interface World {
   twin?: THREE.Object3D;
   /** Kąt wokół osi planety, który patrzy na widza. */
   front: number;
+  /** Punkty po dziennej i po nocnej stronie; powietrze Marsa. */
+  day: THREE.Object3D; night: THREE.Object3D; sky?: THREE.Mesh;
   /** Ustawia światło po tej stronie, po której naprawdę jest Słońce (−1 z lewej, 1 z prawej). */
   light: (side: number) => void;
 }
@@ -65,18 +67,16 @@ export function worlds(list: Planet[], time: { value: number }, fade: (id: strin
     around.scale.copy(holder.scale);
     holder.parent!.add(around);
     holder.add(near);
-    out[id] = { planet, pose, around, near, lit, lean, moons: [], since: 0, labels: [], front, light };
-    Object.assign(out[id], { day: day.mark, night: night.mark });
+    out[id] = { planet, pose, around, near, lit, lean, moons: [], since: 0, labels: [], front, light, day: day.mark, night: night.mark };
   }
   const at = (id: PlanetId, lon: number, lat: number, r = 1) => mark(out[id].planet.spin, spot(lon, lat, r));
   const add = (id: PlanetId, ...labels: [string, THREE.Object3D, string][]) => { for (const [text, where, more] of labels) out[id].labels.push({ text, at: where, more }); };
-  const side = (id: PlanetId, which: 'day' | 'night') => (out[id] as unknown as Record<string, THREE.Object3D>)[which];
   const orbiter = (id: PlanetId, m: Moon, tilted = true) => { out[id].moons.push(m); (tilted ? out[id].near : out[id].around).add(m.orbit); fading(m.line, aside); return m.holder; };
 
   // --- Merkury ---
   add('merkury',
-    ['dzień: 430°C', side('merkury', 'day'), 'Od wschodu do wschodu Słońca mija tu 176 naszych dni, więc grunt ma czas porządnie się nagrzać.'],
-    ['noc: −180°C', side('merkury', 'night'), 'Nie ma powietrza, które jak kołdra zatrzymałoby ciepło. Po zachodzie Słońca całe ucieka w kosmos.'],
+    ['dzień: 430°C', out.merkury.day, 'Od wschodu do wschodu Słońca mija tu 176 naszych dni, więc grunt ma czas porządnie się nagrzać.'],
+    ['noc: −180°C', out.merkury.night, 'Nie ma powietrza, które jak kołdra zatrzymałoby ciepło. Po zachodzie Słońca całe ucieka w kosmos.'],
     ['ślad wielkiego uderzenia', at('merkury', 170, 30.5), 'Uderzyła tu ogromna skała. Krater ma 1550 km szerokości: tyle co dwie Polski obok siebie. Nazwa: basen Caloris.'],
     ['kratery', at('merkury', 138, 2), 'Nie ma tu wiatru ani deszczu, które by je zatarły. Dlatego niektóre mają miliardy lat.'],
     ['urwisko', at('merkury', 118.6, -13), 'Merkury stygnie i się kurczy, a jego skorupa marszczy się jak skórka wysychającego jabłka.'],
@@ -114,11 +114,11 @@ export function worlds(list: Planet[], time: { value: number }, fade: (id: strin
     ['Księżyc', luna, 'Okrąża Ziemię w 27 dni. Naprawdę jest dużo dalej: po drodze zmieściłoby się 30 takich kul jak Ziemia.'],
     ['zorza', glow, 'Cząstki ze Słońca wpadają przy biegunie w powietrze, a ono świeci, jak gaz w kolorowym neonie.'],
     ['ocean', sea, 'Woda zakrywa 71% Ziemi. Bez niej nie byłoby żadnego znanego nam życia.'],
-    ['światła miast', side('ziemia', 'night'), 'Po nocnej stronie widać, gdzie mieszkają ludzie: najjaśniej świecą wielkie miasta.'],
+    ['światła miast', out.ziemia.night, 'Po nocnej stronie widać, gdzie mieszkają ludzie: najjaśniej świecą wielkie miasta.'],
   );
 
   // --- Mars ---
-  out.mars.around.add(air('#e8a878', 0.008, 0.4, out.mars.lit));
+  out.mars.around.add(out.mars.sky = air('#e8a878', 0.008, 0.4, out.mars.lit));
   const phobos = orbiter('mars', moon('rock', { at: 1.5, size: 0.055, days: 0.319, start: 205, seconds: 170, shape: [1.2, 0.82, 1] }, time)), deimos = orbiter('mars', moon('rock', { at: 2.05, size: 0.036, days: 1.263, start: 318, seconds: 170, shape: [1.15, 0.8, 0.95] }, time));
   add('mars',
     ['najwyższy wulkan', at('mars', -133.8, 18.6), 'Olympus Mons ma ok. 22 km, czyli dwa i pół Mount Everestu. Jest tak szeroki, że zakryłby prawie całą Polskę.'],
@@ -152,7 +152,7 @@ export function worlds(list: Planet[], time: { value: number }, fade: (id: strin
   );
 
   // --- Uran ---
-  out.uran.near.add(axle(1.5), turning(1.13, out.uran.front - 1.1, out.uran.front + 0.75));
+  out.uran.near.add(axle(1.5), fading(turning(1.13, out.uran.front - 1.1, out.uran.front + 0.75), aside));
   out.uran.near.add(rings([[1.637, 0.004, 0.3], [1.652, 0.004, 0.3], [1.666, 0.004, 0.32], [1.75, 0.005, 0.42], [1.786, 0.005, 0.42], [1.846, 0.004, 0.32], [1.863, 0.004, 0.34], [1.89, 0.005, 0.42], [1.957, 0.003, 0.22], [2.006, 0.012, 0.75]], '#9aa7b4', out.uran.lean, 0.98));
   const miranda = orbiter('uran', moon('miranda', { at: 2.45, size: 0.1, days: 1.413, start: 205, seconds: 45 }, time)), titania = orbiter('uran', moon('titania', { at: 3, size: 0.13, days: 8.706, start: 12, seconds: 14 }, time));
   add('uran',

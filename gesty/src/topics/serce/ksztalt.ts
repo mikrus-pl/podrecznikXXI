@@ -13,8 +13,8 @@ type Num = (x: number, y: number, z: number) => number;
 // --- miejsca, z których korzystają też zastawki i krew ---
 export const PLACE = {
   mitral: V(0.365, 0.15, -0.01), tricuspid: V(-0.275, 0.05, 0.0), aortic: V(0.155, 0.145, -0.03), pulmonary: V(0.0, 0.34, 0.2),
-  /** Miejsce, które samo wysyła sygnał do bicia. */
-  spark: V(-0.42, 0.5, 0.06),
+  /** Miejsce, które samo wysyła sygnał do bicia, i czubek serca: stąd prąd wraca w górę po ścianach komór. */
+  spark: V(-0.42, 0.5, 0.06), tip: V(0.47, -0.87, 0.05),
 };
 export const AORTA = [V(0.18, 0.07, -0.01), V(0.12, 0.25, -0.06), V(0.02, 0.46, -0.09), V(-0.035, 0.66, -0.05), V(0.03, 0.84, -0.07), V(0.17, 0.93, -0.15), V(0.33, 0.9, -0.29), V(0.43, 0.76, -0.41), V(0.47, 0.5, -0.47), V(0.47, 0.22, -0.48)];
 export const LUNG = [V(-0.03, 0.2, 0.17), V(0.0, 0.34, 0.2), V(0.07, 0.5, 0.17), V(0.17, 0.63, 0.05), V(0.24, 0.68, -0.06)];
@@ -82,9 +82,10 @@ function build() {
   const arch = [[V(0.0, 0.88, -0.07), V(-0.06, 1.0, -0.06), V(-0.14, 1.1, -0.05)], [V(0.14, 0.94, -0.13), V(0.13, 1.03, -0.13), V(0.11, 1.13, -0.13)], [V(0.29, 0.92, -0.25), V(0.31, 1.02, -0.25), V(0.37, 1.12, -0.25)]].map((v, i) => ({ ...vessel(v, 0.06, [false, true], 3), r: i ? 0.042 : 0.055 }));
 
   /** Odległości poszczególnych części, wspólne dla bryły i dla barw. */
-  const at = { muscle: 0, atria: 0, red: 0, blue: 0, veinRed: 0, veinBlue: 0, inside: 0, right: 0, left: 0, pipe: 0 };
+  const at = { muscle: 0, atria: 0, red: 0, blue: 0, veinRed: 0, veinBlue: 0, inside: 0, right: 0, left: 0, pipe: 0, strong: 0 };
   const measure = (x: number, y: number, z: number, fine = true) => {
     const lo = lvOut(x, y, z), s = above(x, y);
+    at.strong = lo;
     at.muscle = blend(blend(lo, rvOut(x, y, z), 0.1), wayOut(x, y, z), 0.09);
     at.atria = min(blend(raOut(x, y, z), earR(x, y, z), 0.05), blend(laOut(x, y, z), earL(x, y, z), 0.05));
     const a = aorta.d(x, y, z), l = lung.d(x, y, z), lr = min(lungR.d(x, y, z), lungL.d(x, y, z)), c = cava.d(x, y, z), w = low.d(x, y, z);
@@ -128,6 +129,8 @@ const PAINT = {
 const PULL = { la: V(0.32, 0.1, 0), lb: V(0.49, -0.66, 0.02), lc: 0.034, le: 0.038, ra: V(-0.14, 0.02, 0.05), rb: V(0.24, -0.52, 0.055), rc: 0.021, re: 0.027 };
 const G = (v: Vec) => `vec3(${v.x.toFixed(4)}, ${v.y.toFixed(4)}, ${v.z.toFixed(4)})`;
 const LA = V(0.42, 0.41, -0.1), RA = V(-0.45, 0.27, -0.03);
+/** `uSqueeze`: ściśnięcie komór i przedsionków. `uSpark`: dokąd dobiegł prąd w przedsionkach i od czubka komór, jego siła, przygaszenie reszty. */
+export interface Drive extends Record<string, THREE.IUniform> { uSqueeze: { value: THREE.Vector2 }; uSpark: { value: THREE.Vector4 } }
 export const BEAT = /* glsl */ `
   vec3 pull(vec3 p, vec3 a, vec3 b, float c, float e) {
     vec3 ab = b - a, d = p - a;
@@ -136,8 +139,10 @@ export const BEAT = /* glsl */ `
   }
   vec3 beat(vec3 p) {
     float s = (p.y - 0.095) * 0.989 - (p.x - 0.045) * 0.148, w = 1.0 - smoothstep(-0.1, 0.1, s);
-    vec3 q = p + (pull(p, ${G(PULL.la)}, ${G(PULL.lb)}, ${PULL.lc}, ${PULL.le}) + pull(p, ${G(PULL.ra)}, ${G(PULL.rb)}, ${PULL.rc}, ${PULL.re})) * w * uSqueeze.x;
-    q += vec3(0.013, -0.052, 0.0) * exp(-s * s * 9.0) * uSqueeze.x;
+    // W kroku o prądzie komory ściskają się dopiero za jego czołem, od czubka w górę.
+    float v = uSqueeze.x * mix(1.0, smoothstep(0.0, 0.45, uSpark.y - distance(p, ${G(PLACE.tip)})), uSpark.z);
+    vec3 q = p + (pull(p, ${G(PULL.la)}, ${G(PULL.lb)}, ${PULL.lc}, ${PULL.le}) + pull(p, ${G(PULL.ra)}, ${G(PULL.rb)}, ${PULL.rc}, ${PULL.re})) * w * v;
+    q += vec3(0.013, -0.052, 0.0) * exp(-s * s * 9.0) * v;
     vec3 l = p - ${G(LA)}, r = p - ${G(RA)};
     q -= (l * exp(-dot(l, l) * 14.0) + r * exp(-dot(r, r) * 11.0)) * 0.24 * uSqueeze.y * (1.0 - w);
     return q;
@@ -203,21 +208,23 @@ function trim(g: THREE.BufferGeometry, out: Test, deep: Test | null): number[] {
   return list;
 }
 
-/** Sam przekrój, odrobinę szerszy niż ściana, żeby nie było szpary przy brzegu: obszar, w którym f < 0, na powierzchni cięcia. Brzeg wypada dokładnie tam, gdzie f = 0. */
-function slice(f: (x: number, y: number) => number, lo: Vec, hi: Vec, h: number): THREE.BufferGeometry {
-  const nx = Math.ceil((hi.x - lo.x) / h), ny = Math.ceil((hi.y - lo.y) / h), row = nx + 1, v = new Float32Array(row * (ny + 1));
-  for (let j = 0; j <= ny; j++) for (let i = 0; i <= nx; i++) v[i + row * j] = f(lo.x + i * h, lo.y + j * h);
-  const pos: number[] = [], index: number[] = [], known = new Map<number, number>();
+/**
+ * Obszar, w którym v < 0, na powierzchni cięcia; brzeg wypada dokładnie tam, gdzie v = 0. `v` to siatka o oczku `h` od punktu `lo`,
+ * `row` punktów w rzędzie; `step` bierze co drugi. Atrybut `deep` mówi, jak daleko do brzegu.
+ */
+function slice(v: Float32Array, row: number, lo: Vec, h: number, step = 1): THREE.BufferGeometry {
+  const nx = row - 1, ny = v.length / row - 1, pos: number[] = [], deep: number[] = [], index: number[] = [], known = new Map<number, number>();
   const node = (a: number, b: number): number => {
     const key = a === b ? a : min(a, b) * row * (ny + 1) + max(a, b) + row * (ny + 1), was = known.get(key);
     if (was !== undefined) return was;
     const t = a === b ? 0 : v[a] / (v[a] - v[b]), ax = a % row, ay = (a - ax) / row, bx = b % row, by = (b - bx) / row, x = lo.x + (ax + (bx - ax) * t) * h, y = lo.y + (ay + (by - ay) * t) * h;
     pos.push(x, y, cut(x, y));
+    deep.push(a === b ? -v[a] : 0);
     known.set(key, pos.length / 3 - 1);
     return pos.length / 3 - 1;
   };
-  for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
-    const c = [i + row * j, i + 1 + row * j, i + 1 + row * (j + 1), i + row * (j + 1)], ring: number[] = [];
+  for (let j = 0; j + step <= ny; j += step) for (let i = 0; i + step <= nx; i += step) {
+    const c = [i + row * j, i + step + row * j, i + step + row * (j + step), i + row * (j + step)], ring: number[] = [];
     for (let k = 0; k < 4; k++) {
       const a = c[k], b = c[(k + 1) % 4];
       if (v[a] < 0) ring.push(node(a, a));
@@ -227,16 +234,18 @@ function slice(f: (x: number, y: number) => number, lo: Vec, hi: Vec, h: number)
   }
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('deep', new THREE.Float32BufferAttribute(deep, 1));
   g.setIndex(index);
   g.computeVertexNormals();
   return g;
 }
 
-export interface Shape { whole: THREE.Group; half: THREE.Group }
+/** Części przekroju, które pokaz potrafi podświetlić: prawa i lewa połowa jam, cienka i gruba ściana komór oraz całe komory. */
+export type Part = 'right' | 'left' | 'thin' | 'thick' | 'pumps';
+export interface Shape { whole: THREE.Group; half: THREE.Group; parts: Record<Part, THREE.BufferGeometry> }
 
-export function shape(squeeze: { value: THREE.Vector2 }, spark: { value: THREE.Vector2 }): Shape {
+export function shape(uniforms: Drive): Shape {
   const { measure, outer } = build();
-  const uniforms = { uSqueeze: squeeze, uSpark: spark };
   const MIN = V(-0.86, -0.96, -0.66), MAX = V(0.96, 1.16, 0.46);
 
   // Naczynia wieńcowe: każdy punkt schodzi po promieniu do powierzchni serca.
@@ -309,7 +318,20 @@ export function shape(squeeze: { value: THREE.Vector2 }, spark: { value: THREE.V
   const rim = halfShape.clone();
   rim.setIndex(trim(halfShape, (x, y, z) => z > cut(x, y) + 0.002, (x, y, z) => z < cut(x, y) - 0.03));
   halfShape.setIndex(trim(halfShape, (x, y, z) => z > cut(x, y) - 0.03, null));
-  const face = paint(slice((x, y) => { const z = cut(x, y), q = measure(x, y, z); return max(outer(), -q.inside) - 0.002; }, MIN, MAX, 0.0062), true);
+  // Przekrój, odrobinę szerszy niż ściana, żeby nie było szpary przy brzegu. Z tych samych pomiarów są części do podświetlania.
+  const h = 0.0062, nx = Math.ceil(size.x / h), ny = Math.ceil(size.y / h), row = nx + 1, field = () => new Float32Array(row * (ny + 1));
+  const walls = field(), flat: Record<Part, Float32Array> = { right: field(), left: field(), thin: field(), thick: field(), pumps: field() };
+  for (let j = 0, k = 0; j <= ny; j++) for (let i = 0; i <= nx; i++, k++) {
+    const x = MIN.x + i * h, y = MIN.y + j * h, q = measure(x, y, cut(x, y)), o = outer(), wall = max(o, -q.inside), low = max(wall, above(x, y) + 0.05);
+    walls[k] = wall - 0.002;
+    flat.right[k] = max(q.right, o);
+    flat.left[k] = max(q.left, o);
+    flat.thin[k] = max(low, 0.004 - q.strong);
+    flat.thick[k] = max(low, q.strong);
+    flat.pumps[k] = max(o, above(x, y));
+  }
+  const face = paint(slice(walls, row, MIN, h), true), part = (k: Part) => slice(flat[k], row, MIN, h, 2);
+  const parts = { right: part('right'), left: part('left'), thin: part('thin'), thick: part('thick'), pumps: part('pumps') };
   const wholeShape = paint(surface((x, y, z) => { const q = measure(x, y, z, false); return max(outer() - 0.003, -q.pipe, y > 0.94 || Math.abs(x) > 0.7 || y < -0.34 ? -q.inside : -9); }, MIN, MAX, cells(0.0152), 0.04), false);
 
   const relief = /* glsl */ `float relief(vec3 p, float px) {
@@ -317,17 +339,22 @@ export function shape(squeeze: { value: THREE.Vector2 }, spark: { value: THREE.V
     vec3 q = vec3(p.x * 0.8 + p.y * 0.6, p.y * 0.8 - p.x * 0.6, p.z);
     return 0.004 * fbm(vec3(q.x * 16.0, q.y * 62.0, q.z * 30.0), 2, px * 62.0);
   }`;
-  const shine = /* glsl */ `vec3 shine(vec3 p, vec3 c) {
-    float d = distance(p, ${G(PLACE.spark)}), k = (d - uSpark.x) / 0.085, w = exp(-k * k);
+  const shine = /* glsl */ `
+  // Jasne czoło prądu i gasnący za nim ślad; x mówi, jak daleko już dobiegł.
+  float wave(float d, float x) { float e = x - d; return smoothstep(-0.05, 0.0, e) * exp(-max(0.0, e) * 5.0); }
+  vec3 shine(vec3 p, vec3 c) {
+    if (uSpark.z < 0.004) return vec3(0.0);
+    float s = (p.y - 0.095) * 0.989 - (p.x - 0.045) * 0.148, d = distance(p, ${G(PLACE.spark)}), up = smoothstep(-0.03, 0.05, s);
+    float w = mix(wave(distance(p, ${G(PLACE.tip)}), uSpark.y), wave(d, uSpark.x), up);
     // Prąd biegnie tylko po mięśniu: naczynia (niebieskie i te nad sercem) go nie przewodzą.
-    float only = smoothstep(0.62, 0.5, p.y) * smoothstep(0.0, 0.12, c.r - c.b);
-    return vec3(1.0, 0.78, 0.35) * uSpark.y * only * (w * 0.75 + 1.6 * exp(-d * d * 900.0));
+    w *= smoothstep(0.62, 0.5, p.y) * smoothstep(0.0, 0.06, c.r - c.b) * (1.0 - up * (smoothstep(0.64, 0.7, p.x) + smoothstep(-0.71, -0.77, p.x)));
+    return uSpark.z * (mix(vec3(0.9, 0.3, 0.05), vec3(1.5, 1.05, 0.5), w) * w + vec3(1.5, 1.05, 0.5) * exp(-d * d * 700.0) * exp(-uSpark.x * 2.5));
   }`;
   const look = (sliced: boolean) => matter({
     vertexColors: true, keep: sliced ? KEEP : undefined, roughness: 0.42, wet: 0.55, rim: '#3c0d0c', rimPower: 2.6, head: `${BEAT}`, move: MOVE, moveStep: 0.006, uniforms, relief, shine,
     tint: `vec3 tint(vec3 p, vec3 c, float px) {
       vec3 q = vec3(p.x * 0.8 + p.y * 0.6, p.y * 0.8 - p.x * 0.6, p.z);
-      return c * (1.0 + 0.24 * fbm(vec3(q.x * 9.0, q.y * 44.0, q.z * 20.0), 2, px * 44.0));
+      return c * (1.0 + 0.24 * fbm(vec3(q.x * 9.0, q.y * 44.0, q.z * 20.0), 2, px * 44.0)) * (1.0 - uSpark.w);
     }`,
   });
   const depth = shadowOf({ head: BEAT, move: MOVE, uniforms }), depthCut = shadowOf({ head: BEAT, move: MOVE, uniforms, keep: KEEP });
@@ -337,16 +364,16 @@ export function shape(squeeze: { value: THREE.Vector2 }, spark: { value: THREE.V
     tint: `vec3 tint(vec3 p, vec3 c, float px) {
       // Mięsień jest zbudowany z pęczków włókien.
       vec3 q = vec3(p.x * 0.8 + p.y * 0.6, p.y * 0.8 - p.x * 0.6, p.z);
-      return c * (1.0 + 0.4 * fbm(vec3(q.x * 12.0, q.y * 62.0, q.z * 20.0), 3, px * 62.0));
+      return c * (1.0 + 0.4 * fbm(vec3(q.x * 12.0, q.y * 62.0, q.z * 20.0), 3, px * 62.0)) * (1.0 - uSpark.w);
     }`,
   });
   const back = new THREE.Mesh(halfShape, look(false)), edge = new THREE.Mesh(rim, look(true)), slab = new THREE.Mesh(face, flesh), half = new THREE.Group(), front = new THREE.Mesh(wholeShape, look(false));
   half.add(back, edge, slab);
-  const thread = (g: THREE.BufferGeometry[], color: string) => new THREE.Mesh(weld(g), matter({ color, roughness: 0.36, wet: 0.7, rim: '#3c0d0c', head: BEAT, move: MOVE, moveStep: 0.004, uniforms, shine }));
+  const thread = (g: THREE.BufferGeometry[], color: string) => new THREE.Mesh(weld(g), matter({ color, roughness: 0.36, wet: 0.7, rim: '#3c0d0c', head: BEAT, move: MOVE, moveStep: 0.004, uniforms, shine, tint: 'vec3 tint(vec3 p, vec3 c, float px) { return c * (1.0 - uSpark.w); }' }));
   const whole = new THREE.Group();
   whole.add(front, thread(tubes.red, '#c5362c'), thread(tubes.blue, '#5a5f96'));
   for (const m of [back, edge, slab, ...whole.children] as THREE.Mesh[]) { m.castShadow = m.receiveShadow = true; m.customDepthMaterial = m === edge ? depthCut : depth; m.frustumCulled = false; }
-  return { whole, half };
+  return { whole, half, parts };
 }
 const TMP = new THREE.Color();
 

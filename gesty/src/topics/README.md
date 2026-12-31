@@ -51,23 +51,45 @@ bez Reacta, bez DOM i bez plików z sieci: ten sam model działa w podglądzie, 
   Zamyka ją też „×”, Esc i odciągnięcie myszką albo dłonią (`pull.ts`).
 - Palec trafia w to, co zwróci `TopicView.aim`: podpis, opisane miejsce, przycisk. Dopiero gdy nic tam nie ma, schodzi poziom głębiej.
 - `Body.show`: pokaz dla kogoś, kto widzi to pierwszy raz. Użytkownik tylko patrzy, a kamera sama podchodzi do rzeczy, o której mowa.
-  Krok (`Step`) ma zdanie, krótkie wyjaśnienie, obrazek, stan modelu (`set`), zbliżenie (`focus`) i najwyżej dwa dopiski na modelu (`tags`).
+  Krok (`Step`) ma zdanie, krótkie wyjaśnienie, stan modelu (`set`), zbliżenie (`focus`) i najwyżej cztery dopiski (`tags`).
   Kroki zmieniają się same (`player.ts`), można je zatrzymać i cofnąć, a ostatni czeka. Na poziomie 1 leci całość, głębiej tylko ten poziom,
   więc każdy krok musi być zrozumiały także bez poprzednich poziomów.
-- `Level.play`: własny pokaz poziomu zamiast kroków wspólnego. `Show.wide`: plansza stoi pod modelem, gdy rzecz dzieje się na całej
-  szerokości ekranu (burza słoneczna). `Step.place`: miejsce, w którym dzieje się krok; kamera sama tam przeleci.
+- `Level.play`: własny pokaz poziomu zamiast kroków wspólnego. `Step.place`: miejsce, w którym dzieje się krok; kamera sama tam przeleci.
 - Coś, co trwa chwilę (wybuch, zderzenie), powtarzaj w kółko tak długo, jak trwa krok, i zaczynaj zawsze od tej samej chwili
   (`burza.ts`, `grawitacja.ts`). Widoczność części ustawiaj przez `fading`, bo własne `visible` widok nadpisuje w każdej klatce.
 - W pokazie dłonie są wyłączone (`Hands.rest`), bo łatwo coś trącić i go przerwać. Wracają po nim, a pokaz kończy się wtedy sam.
 
+### Wyjaśnia model, a nie karta (autor, 31 grudnia 2026)
+
+- Pokaz to film: model ma cały ekran, a pod nim stoją słowa. Nie ma rysunków obok. Jeśli coś trzeba narysować, narysuj to na modelu.
+- Próba dla każdego kroku: zatrzymany kadr bez słów ma pokazywać to, o czym mówi zdanie. Jeśli widać na nim „jakiś ładny model”, krok jest do poprawy.
+- Co się dzieje, ma się dziać na modelu: kulki się tłoczą, pęcherzyki rosną, temperatura barwi powierzchnię, siła jest strzałką.
+  Liczbę, o której mówi zdanie, daj dopiskiem przy rzeczy, której dotyczy (`430°C` po dziennej stronie, `−180°C` po nocnej).
+- Porównanie do czegoś z domu zostaje w zdaniu („jak piłka na sznurku”). Na modelu może stanąć jako zarys, gdy naprawdę pomaga.
+- Znaki są w `znaki.ts`: `stream` (płynące groty: światło, krew, ciepło), `arrow` (siła, prędkość), `sign` (litera albo cyfra jadąca z modelem),
+  `ring` (kółko „patrz tu” albo rozchodzący się dźwięk), `ghost` (prześwitujący zarys: człowiek z `person()`, płuca). Barwy znaczą zawsze to samo.
+  Mało: jedna, dwie rzeczy naraz. Znak ma pomagać patrzeć na model, a nie go zasłaniać.
+- Dopisek (`tags`) stoi z boku, a kreska prowadzi do miejsca. `side` wybiera stronę, `near` stawia go tuż nad ruchomą rzeczą (`'below'` pod nią),
+  `tone: 'cold'` pokazuje przeciwieństwo, `text` może być funkcją (licznik), a `when` pokazuje go tylko w części ruchu.
+- Kadr: rzecz, o której mowa, jest duża, cała widoczna i nie leży pod słowami. Ekran jest teraz szeroki, więc dwie rzeczy, które od siebie zależą,
+  pokaż obok siebie (drzewo i oko, Słońce i Ziemia). `focus` na poziomie 1 może się też oddalić, do 5 promieni poziomu.
+- `radius` w `focus` dobieraj do wysokości ekranu komputera, a `wide` mówi, ile razy szersza niż wyższa jest scena: na telefonie kamera
+  sama stanie dalej, a dopiski na komputerze odsuną się na boki. Bez `wide` szeroka scena jest na komputerze za mała albo ucięta na telefonie.
+- `look` poziomu może mieć gettery: scena czyta go przy każdym wejściu na poziom głębszy niż 1, więc pokaz może mieć inne światło, mgłę
+  i ostrość niż zwykły widok (`komorka/index.ts`).
+- Gdy dwa kroki mają ten sam kadr i nic się na nim nie zmienia, połącz je albo pokaż różnicę.
+- To, co pokaz dorysowuje, trzymaj w osobnym pliku z jednym `play(nazwa kroku)` i czasem liczonym od chwili, gdy kamera doleci na miejsce.
+  Wzorzec: `uklad-sloneczny/wyjasnienia.ts`. Poza pokazem nic z tego nie widać.
+- Sprawdzanie: `npm run zrzuty -- serce --pokaz=wszystkie --arkusz=3 --rozmiar=1440x900`, potem to samo z `--rozmiar=375x812`,
+  a na końcu `--sprawdz` (czy słowa i dopiski się mieszczą). Drogę kamery między krokami pokazuje `--pokaz=2,3 --wlocie=0.35,0.5,0.65`.
+
 ### Jak pisać pokaz (uwagi autora z 30 grudnia 2026)
 
 - Najpierw pytanie, na końcu odpowiedź na nie. Po drodze jedna myśl na krok i zawsze „dlaczego”, a nie wykaz części.
-- Bez fachowych słów w zdaniach, dopiskach i na obrazkach; pilnuje tego test. Nazwa ze szkoły stoi małym drukiem w `term`, gdy już wiadomo, co to jest. Nazwa, której w szkole się nie używa, dostaje jeszcze `rare: true` (wtedy pisze się „Nazwa naukowa”).
-- Porównanie do czegoś z domu (kran, lampka, butelka napoju, piłka na sznurku), a model obok robi dokładnie to samo.
+- Bez fachowych słów w zdaniach i dopiskach; pilnuje tego test. Nazwa ze szkoły stoi małym drukiem w `term`, gdy już wiadomo, co to jest.
+  Nazwa, której w szkole się nie używa, dostaje jeszcze `rare: true` (wtedy pisze się „Nazwa naukowa”).
 - Jedno słowo znaczy jedno: jeśli „kulka” to proton, elektron nazywa się inaczej.
-- Plansza i jej części stoją zawsze w tych samych miejscach, a dopisek tuż przy swojej rzeczy. Nic nie skacze po ekranie.
-- Klocki obrazków: `plansza.ts` (pole 560 × 420, napisy od 26), ruch w `view.css`. Wzorzec: `mikroprocesor/pokaz.ts`.
+- Słowa stoją zawsze w tym samym miejscu, a dopisek przez cały krok po tej samej stronie. Nic nie skacze po ekranie.
 - Podpisy i opisy poziomów też prosto: „elektrownia (mitochondrium)”, a nie sama nazwa.
 
 ## Narzędzia
@@ -115,17 +137,19 @@ bez Reacta, bez DOM i bez plików z sieci: ten sam model działa w podglądzie, 
 - Wycinanie w shaderze (`keep`) wyłącza szybkie odrzucanie zasłoniętych punktów. Dużą bryłę podziel: tnij tylko pas przy cięciu
   (`trim` w `serce/ksztalt.ts`), a płaski przekrój zbuduj osobno (`slice`), wtedy jego krawędź jest ostra z każdej odległości.
 - `between(od, do)` gaśnie dopiero 0,56 poziomu dalej: przy `od` = 1,55 rzecz ma na poziomie 1 jeszcze 1% krycia i kosztuje jak cała.
-- Ruchome miejsce nie może być `anchor` poziomu ani `focus`: kadr kołysze się razem z nim. W pokazie stan modelu musi się zgadzać
-  z dopiskiem przez cały krok (serce: `open` i `closed` zatrzymują zastawkę, a krew płynie dalej).
-
+- Ruchome miejsce nie może być `anchor` poziomu ani `focus`: kadr kołysze się razem z nim. Wyjątek to pokaz, w którym kamera celowo jedzie
+  za jedną rzeczą (bąbel w kominie wulkanu).
+- W pokazie stan modelu musi się zgadzać z dopiskiem przez cały krok (serce: `otwarte` i `zamkniete` w `rytm.ts` zatrzymują zastawkę,
+  a krew płynie dalej).
+- Dodatki pokazu muszą mieć własne `rng(ziarno)`: wspólny los przesunąłby ułożenie reszty modelu.
 - Kratery i inna drobnica na dużej planecie: licz nachylenie wprost (`slope`, `craterSlope` w `skora.ts`), a nie z trzech pomiarów
   wysokości. Merkury kosztował 26 ms, teraz 8.
-- `pow(1.0 - abs(szum), n)` też potrafi wyjść poza dziedzinę o ułamek: zawsze `max(0.0, …)`.
+- `pow(1.0 - abs(szum), n)` też potrafi wyjść poza dziedzinę o ułamek: zawsze `max(0.0, …)`. Tak samo wartość z wierzchołków w `exp(-x)`:
+  na krawędzi trójkąta bywa ujemna i robi się z niej świecąca plamka.
 - Najgłębszy poziom kładź możliwie blisko początku układu `root` i nie rób go mniejszego niż promień ok. 2e-5: bliska płaszczyzna
   kamery kończy się na 1e-6, a cienie liczą się w pojedynczej precyzji. Jeśli skala musi być przez to umowna, napisz to w `model`.
 - `veil()` nie zapisuje głębi: przy `blur` większym od zera daleka mgła przed bryłą rozmyje się razem z tłem.
 - Normalna z różnic pikseli (`cross(dFdx(p), dFdy(p))`) bywa zerowa; sprawdź długość przed `normalize`.
-- Zapisany w trakcie pomiaru plik przeładowuje stronę i skrypt pada z „__temat is not defined”: wystarczy powtórzyć.
 
 ## Zasady
 

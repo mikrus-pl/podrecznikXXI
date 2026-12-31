@@ -1,7 +1,7 @@
 import type { Step } from '../playground/objects/shapes';
 import { closeButton, el, reading } from './card';
 
-/** Ile sekund trwa krok: oprócz czytania trzeba jeszcze popatrzeć na model i na rysunek. */
+/** Ile sekund trwa krok: oprócz czytania trzeba jeszcze popatrzeć na model. */
 const lasting = (s: Step) => reading(s.say + s.more) + 3;
 /** Czas całego pokazu, zaokrąglony, do napisu na przycisku. */
 export const length = (steps: Step[]) => {
@@ -10,17 +10,29 @@ export const length = (steps: Step[]) => {
   return s < 50 ? 'pół minuty' : s < 80 ? '1 min' : `${Math.round(s / 60)} min`;
 };
 
+/** Słowa kroku: zdanie, wyjaśnienie i mały druk. */
+function words() {
+  const root = el('div', 'topic-say'), say = el('h3'), more = el('p'), term = el('p', 'topic-term'), parts = [say, more, term];
+  root.append(...parts);
+  return {
+    root, parts,
+    set(s: Step) {
+      say.textContent = s.say;
+      more.textContent = s.more;
+      term.textContent = [s.term && `${s.rare ? 'Nazwa naukowa' : 'Nazwa ze szkoły'}: ${s.term}.`, s.note].filter(Boolean).join(' ');
+    },
+  };
+}
+
 /**
- * Plansza pokazu, jak slajd: rysunek, duże zdanie, wyjaśnienie, pasek czasu i przyciski, zawsze w tych samych miejscach.
+ * Pokaz jak film przyrodniczy: model ma cały ekran, a pod nim stoją słowa, pasek czasu i przyciski, zawsze w tych samych miejscach.
  * Kroki zmieniają się same, ale można je zatrzymać i cofnąć. Ostatni czeka na użytkownika; gdy ktoś steruje dłońmi,
  * pokaz kończy się sam, bo dłonie są wtedy wyłączone i nie byłoby czym go zamknąć.
  */
 export class Player {
   readonly el = el('section', 'topic-show');
-  private picture = el('div', 'topic-board');
-  private say = el('h3');
-  private more = el('p');
-  private term = el('p', 'topic-term');
+  readonly close = closeButton('Zakończ pokaz', () => this.done());
+  private words = words();
   private count = el('span', 'topic-steps');
   private rest = el('p', 'topic-rest', 'Dłonie odpoczywają. Zadziałają znowu po pokazie.');
   private bar = el('i');
@@ -35,16 +47,14 @@ export class Player {
   private alone = false;
 
   constructor(private go: (step: Step) => void, private done: () => void) {
-    this.el.hidden = true;
+    this.el.hidden = this.close.hidden = true;
     this.el.tabIndex = -1;
     this.el.setAttribute('aria-label', 'Pokaz');
-    this.picture.setAttribute('aria-hidden', 'true');
-    const text = el('div', 'topic-say'), row = el('div', 'topic-row');
-    text.setAttribute('aria-live', 'polite');
-    text.append(this.say, this.more, this.term);
+    const row = el('div', 'topic-row');
+    this.words.root.setAttribute('aria-live', 'polite');
     for (const b of [this.back, this.wait, this.next]) b.type = 'button';
-    row.append(this.back, this.wait, this.next, this.count);
-    this.el.append(this.picture, text, this.bar, row, this.rest, closeButton('Zakończ pokaz', () => this.done()));
+    row.append(this.count, this.back, this.wait, this.next);
+    this.el.append(this.words.root, row, this.rest, this.bar);
     this.back.addEventListener('click', () => this.move(-1));
     this.next.addEventListener('click', () => this.move(1));
     this.wait.addEventListener('click', () => (this.last && !this.alone ? this.step(0) : this.hold(!this.paused)));
@@ -59,12 +69,28 @@ export class Player {
     this.steps = steps;
     this.alone = alone;
     this.rest.hidden = !alone;
-    this.el.hidden = false;
+    // Pokaz z jednym krokiem nie ma dokąd się cofać.
+    this.back.hidden = this.count.hidden = steps.length === 1;
+    this.el.hidden = this.close.hidden = false;
+    this.fit();
     this.step(0);
     this.el.focus({ preventScroll: true });
   }
 
-  stop() { this.el.hidden = true; }
+  stop() { this.el.hidden = this.close.hidden = true; }
+
+  /** Miejsce na słowa ma od razu wysokość najdłuższego kroku, więc między krokami nic się nie przesuwa. */
+  fit() {
+    const probe = words(), { root } = this.words;
+    probe.root.classList.add('topic-probe');
+    probe.root.setAttribute('aria-hidden', 'true');
+    probe.root.style.width = `${root.clientWidth}px`;
+    this.el.append(probe.root);
+    let most = 0;
+    for (const s of this.steps) { probe.set(s); most = Math.max(most, probe.root.offsetHeight); }
+    probe.root.remove();
+    root.style.minHeight = `${most}px`;
+  }
 
   hold(on = !this.paused) {
     this.paused = on;
@@ -81,16 +107,13 @@ export class Player {
     const s = this.steps[i];
     this.time = 0;
     this.long = lasting(s);
-    this.say.textContent = s.say;
-    this.more.textContent = s.more;
-    this.term.textContent = [s.term && `${s.rare ? 'Nazwa naukowa' : 'Nazwa ze szkoły'}: ${s.term}.`, s.note].filter(Boolean).join(' ');
-    // Rysunki są wpisane na stałe w kodzie modeli, bez niczego od użytkownika.
-    this.picture.innerHTML = s.picture;
+    this.words.set(s);
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      for (const e of [this.say, this.more, this.term, this.picture]) e.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 500, easing: 'ease-out' });
+      for (const e of this.words.parts) e.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 500, easing: 'ease-out' });
     }
     this.count.textContent = `${i + 1} z ${this.steps.length}`;
     this.back.disabled = i === 0;
+    this.el.toggleAttribute('data-last', this.last);
     this.next.textContent = this.last ? 'Zakończ' : 'Dalej';
     this.hold(false);
     this.go(s);

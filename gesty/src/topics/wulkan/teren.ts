@@ -1,8 +1,8 @@
 import * as THREE from 'three';
-import { rng } from '../../playground/objects/shapes';
+import { fading, rng } from '../../playground/objects/shapes';
 import { matter } from '../matter';
 import { noise } from '../mesh';
-import { BOTTOM, f, FLOOR, G, fbm, HALF, HEAT, noiseTexture, profile, RIM, SHAPES, TEXNOISE, way } from './wspolne';
+import { BOTTOM, type Dials, f, FLOOR, G, fbm, HALF, HEAT, noiseTexture, profile, RIM, SHAPES, TEXNOISE, way } from './wspolne';
 
 /** Zbocza, przekrój przez skały i potoki lawy. */
 const N = 512, SIDE = 1.08, STEP = (SIDE * 2) / (N - 1);
@@ -149,15 +149,16 @@ export function ground(): Ground {
 
 /** Brzeg wyciętej bryły ziemi: lekko nierówny. */
 const border = (a: number) => 1 + 0.02 * noise(Math.sin(a) * 5, 2, Math.cos(a) * 5);
-const RINGS = 330, TURNS = 620;
+const RINGS = 330, TURNS = 620, SLICE = 240;
 const ringAt = (j: number) => { const t = j / RINGS; return 0.12 * t + 0.88 * t * t * (0.55 + 0.45 * t); };
 
-/** Powierzchnia góry poza wyciętym klinem. W kolorach wierzchołków są dane potoków: czy tu jest, droga (zastygłe: +2) i miejsce w poprzek. */
-function slopes(g: Ground): THREE.BufferGeometry {
-  const pos = new Float32Array((TURNS + 1) * (RINGS + 1) * 3), col = new Float32Array(pos.length), idx: number[] = [];
+/** Powierzchnia góry między dwoma kierunkami. W kolorach wierzchołków są dane potoków: czy tu jest, droga (zastygłe: +2) i miejsce w poprzek. */
+function slopes(g: Ground, from: number, to: number, turns: number): THREE.BufferGeometry {
+  const pos = new Float32Array((turns + 1) * (RINGS + 1) * 3), col = new Float32Array(pos.length), idx: number[] = [];
+  const rays = Array.from({ length: turns + 1 }, (_, i) => { const a = from + (i / turns) * (to - from), b = border(a); return [Math.sin(a) * b, Math.cos(a) * b]; });
   let o = 0;
-  for (let j = 0; j <= RINGS; j++) for (let i = 0; i <= TURNS; i++) {
-    const a = HALF + (i / TURNS) * (TAU - 2 * HALF), r = ringAt(j) * border(a), x = Math.sin(a) * r, z = Math.cos(a) * r;
+  for (let j = 0; j <= RINGS; j++) for (let i = 0; i <= turns; i++) {
+    const r = ringAt(j), x = rays[i][0] * r, z = rays[i][1] * r;
     pos[o] = x; pos[o + 1] = g.height(x, z); pos[o + 2] = z;
     // Przebieg potoku bierze się z najbliższego oczka, żeby na brzegu nie mieszał się z sąsiednim.
     const n = Math.round((x + SIDE) / STEP) + N * Math.round((z + SIDE) / STEP);
@@ -167,7 +168,7 @@ function slopes(g: Ground): THREE.BufferGeometry {
       col[o + 2] = Math.max(0, Math.min(1, 0.5 + 0.22 * (inner ? bilinear(g.w, x, z) : g.w[n])));
     }
     o += 3;
-    if (j < RINGS && i < TURNS) { const a0 = j * (TURNS + 1) + i, b = a0 + TURNS + 1; idx.push(a0, b, a0 + 1, a0 + 1, b, b + 1); }
+    if (j < RINGS && i < turns) { const a0 = j * (turns + 1) + i, b = a0 + turns + 1; idx.push(a0, b, a0 + 1, a0 + 1, b, b + 1); }
   }
   const geo = new THREE.BufferGeometry();
   geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
@@ -177,8 +178,8 @@ function slopes(g: Ground): THREE.BufferGeometry {
   return geo;
 }
 
-/** Dwie ściany klina, bok i spód bryły: górna krawędź dokładnie na powierzchni góry. */
-function walls(g: Ground): THREE.BufferGeometry {
+/** Dwie ściany klina, bok i spód bryły: górna krawędź dokładnie na powierzchni góry. `slice`: sam bok kawałka, który stąd wyjęto. */
+function walls(g: Ground, slice = false): THREE.BufferGeometry {
   const pos: number[] = [], nrm: number[] = [], idx: number[] = [];
   const rows = 10;
   const sheet = (cols: number, at: (i: number) => [number, number, number, THREE.Vector3], flip: boolean) => {
@@ -192,14 +193,15 @@ function walls(g: Ground): THREE.BufferGeometry {
       if (flip) idx.push(a, b, a + 1, a + 1, b, b + 1); else idx.push(a, a + 1, b, b, a + 1, b + 1);
     }
   };
-  for (const s of [1, -1]) {
+  for (const s of slice ? [] : [1, -1]) {
     const a = s * HALF, n = way(s * (HALF - Math.PI / 2));
     sheet(RINGS, (i) => { const r = ringAt(i) * border(s > 0 ? HALF : TAU - HALF), x = Math.sin(a) * r, z = Math.cos(a) * r; return [x, g.height(x, z), z, n]; }, s < 0);
   }
-  sheet(TURNS, (i) => { const a = HALF + (i / TURNS) * (TAU - 2 * HALF), r = border(a), x = Math.sin(a) * r, z = Math.cos(a) * r; return [x, g.height(x, z), z, way(a)]; }, false);
+  const first = slice ? -HALF : HALF, all = slice ? 2 * HALF : TAU - 2 * HALF, turns = slice ? SLICE : TURNS;
+  sheet(turns, (i) => { const a = first + (i / turns) * all, r = border(a), x = Math.sin(a) * r, z = Math.cos(a) * r; return [x, g.height(x, z), z, way(a)]; }, false);
   const mid = pos.length / 3;
   pos.push(0, BOTTOM, 0); nrm.push(0, -1, 0);
-  for (let i = 0; i <= 120; i++) { const a = HALF + (i / 120) * (TAU - 2 * HALF), r = border(a); pos.push(Math.sin(a) * r, BOTTOM, Math.cos(a) * r); nrm.push(0, -1, 0); if (i) idx.push(mid, mid + i + 1, mid + i); }
+  for (let i = 0; i <= 120; i++) { const a = first + (i / 120) * all, r = border(a); pos.push(Math.sin(a) * r, BOTTOM, Math.cos(a) * r); nrm.push(0, -1, 0); if (i) idx.push(mid, mid + i + 1, mid + i); }
   const geo = new THREE.BufferGeometry();
   geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
   geo.setAttribute('normal', new THREE.Float32BufferAttribute(nrm, 3));
@@ -322,7 +324,7 @@ const GEOLOGY = /* glsl */ `
       c = mix(c, c * vec3(0.72, 0.5, 0.42), smoothstep(3.2, 1.0, d.x) * 0.8);
       c = mix(c, solid, rim);
       gHard = mix(gHard, 0.75 + 0.2 * fine, rim);
-      if (d.y > 0.0) gHeat = d.y * (rim + 0.16 * smoothstep(4.0, 1.0, d.x));
+      if (d.y > 0.0) gHeat = d.y * (rim + 0.16 * smoothstep(4.0, 1.0, d.x)) * (1.0 - uWide);
     }
     return c;
   }`;
@@ -359,16 +361,27 @@ const LAVA = /* glsl */ `
     return vec2(clamp(glow, 0.0, 1.0) * hot, high);
   }`;
 
-export interface Land { group: THREE.Group; ground: Ground }
+export interface Land {
+  group: THREE.Group;
+  ground: Ground;
+  /** Wyjęty kawałek góry: 0 = na swoim miejscu, 1 = odsunięty i niewidoczny. */
+  take: (out: number) => void;
+}
 
-export function land(time: THREE.IUniform<number>, pulse: THREE.IUniform<number>): Land {
+export function land(time: THREE.IUniform<number>, pulse: THREE.IUniform<number>, { uAge, uFresh, uPour, uWide, uReach, uRunny }: Dials): Land {
   const g = ground(), group = new THREE.Group();
-  const uniforms = { uT: time, uN: { value: noiseTexture() }, uPulse: pulse };
+  const uniforms = { uT: time, uN: { value: noiseTexture() }, uPulse: pulse, uAge, uFresh, uPour, uWide, uReach, uRunny };
   const vent = `vec3(0.0, ${f(FLOOR + 0.01)}, 0.0)`;
-  const slopesMesh = new THREE.Mesh(slopes(g), matter({
+  const skin = () => matter({
     vertexColors: true, roughness: 0.93, env: 0.35, uniforms,
     head: `${TEXNOISE}${HEAT}${SHAPES}${LAVA}
       float gFlow, gGlow, gCrust, gS, gW, gHot;`,
+    // Młodsza góra jest niższa. Żleby słabną przy przekroju i na brzegu, żeby powierzchnia trafiała w krawędzie ścian.
+    move: `vec3 move(vec3 p) {
+      if (uAge > 3.0) return vec3(0.0);
+      float r = length(p.xz), bumps = smoothstep(0.0, 0.22, abs(atan(p.x, p.z)) - ${f(HALF)}) * smoothstep(1.0, 0.8, r);
+      return vec3(0.0, min(0.0, once(r, uAge) + 0.7 * bumps * (p.y - cone(r)) - p.y), 0.0);
+    }`,
     tint: /* glsl */ `vec3 tint(vec3 p, vec3 c, float px) {
       float r = length(p.xz);
       gW = (c.b - 0.5) / 0.22; gS = c.g; gHot = c.r > 0.995 ? (gS > 1.5 ? 0.2 : 1.0) : 0.0;
@@ -399,7 +412,7 @@ export function land(time: THREE.IUniform<number>, pulse: THREE.IUniform<number>
         vec3 rockCol = (gHot > 0.5 ? vec3(0.052, 0.047, 0.05) : vec3(0.088, 0.078, 0.078)) * (1.0 + 1.3 * fine);
         if (gHot > 0.5) {
           vec2 l = lava(gS, gW, 1.0, p);
-          gGlow = l.x * smoothstep(1.0, 0.72, abs(gW)) * gFlow; gCrust = l.y;
+          gGlow = mix(l.x, 1.0, uRunny * (0.62 + 0.3 * tn(vec3(gS * 60.0 - uT * 0.9, gW * 2.0, 5.0)))) * smoothstep(1.0, 0.72, abs(gW)) * gFlow * smoothstep(uReach, uReach - 0.03, gS); gCrust = l.y;
         } else gCrust = 0.5 + 0.5 * tn(p * vec3(150.0, 150.0, 150.0));
         col = mix(col, rockCol, gFlow);
       }
@@ -418,16 +431,24 @@ export function land(time: THREE.IUniform<number>, pulse: THREE.IUniform<number>
       vec3 d = p - ${vent};
       float l = length(d), r = length(p.xz);
       e += c * vec3(8.0, 2.2, 0.4) * exp(-l * 34.0) * (0.8 + 1.6 * uPulse) * smoothstep(${f(RIM * 1.35)}, ${f(RIM * 0.8)}, r);
+      // Świeża lawa zbiega jęzorami od wierzchołka i stygnie: od żółtego przez czerwony do ciemnej skały.
+      if (uFresh > 0.0) {
+        float run = uPour * (0.8 + 0.55 * tn(vec3(normalize(p.xz + 1e-5) * 6.0, 1.5)) + 0.25 * tn(vec3(normalize(p.xz + 1e-5) * 19.0, 6.5)));
+        e += heat(690.0 + 400.0 * uFresh * (0.72 + 0.45 * smoothstep(-0.3, 0.5, tfbm(vec3(p.x * 30.0, r * 16.0, p.z * 30.0), 3)))) * smoothstep(0.0, 0.25, uFresh) * smoothstep(run, run - 0.05, r);
+      }
       // Odblask żywego potoku na jego brzegach.
-      if (gHot > 0.5 && gFlow < 0.9 && gS < 1.0) e += c * vec3(5.0, 1.3, 0.25) * smoothstep(2.0, 0.9, abs(gW)) * exp(-gS * 3.0) * 0.8;
+      if (gHot > 0.5 && gFlow < 0.9 && gS < min(1.0, uReach)) e += c * vec3(5.0, 1.3, 0.25) * smoothstep(2.0, 0.9, abs(gW)) * exp(-max(0.0, gS) * 3.0) * 0.8;
       return e;
     }`,
-  }));
-  slopesMesh.name = 'zbocza';
-  const cut = new THREE.Mesh(walls(g), matter({
+  });
+  const inside = () => matter({
     roughness: 0.88, env: 0.3, uniforms, head: `${TEXNOISE}${HEAT}${SHAPES}${GEOLOGY}
       float gMush, gOut, gGrain;`,
-    keep: 'float keep(vec3 p) { return chamber(p); }',
+    // Komin w powiększeniu przecina skały, a nad młodszą górą nic jeszcze nie ma. Bez pokazu żaden z tych warunków niczego nie ucina.
+    keep: `float keep(vec3 p) {
+      float r = length(p.xz), hole = uWide > 0.0 && p.y > -0.5 ? r - pipe(p.y, uWide) : 1.0;
+      return min(min(chamber(p), hole), once(r, uAge) - p.y);
+    }`,
     tint: /* glsl */ `vec3 tint(vec3 p, vec3 c, float px) {
       gOut = chamber(p);
       gMush = 0.0;
@@ -469,15 +490,24 @@ export function land(time: THREE.IUniform<number>, pulse: THREE.IUniform<number>
         float move = tn(vec3(p.x * 60.0, p.y * 60.0 - uT * 0.9, p.z * 60.0));
         e = heat(760.0 + 390.0 * clamp(gHeat, 0.0, 1.0) + 70.0 * move * gHeat) * smoothstep(0.0, 0.4, gHeat);
       }
+      float r0 = length(p.xz), side = r0 - (uWide > 0.0 ? pipe(p.y, uWide) : 0.018), up = uFresh > 0.0 ? once(r0, uAge) - p.y : 1.0;
+      // Najmłodsza warstwa, ta sama co na zboczach.
+      if (up < 0.03) e += heat(690.0 + 420.0 * uFresh) * smoothstep(0.03, 0.015, up) * smoothstep(0.0, 0.25, uFresh) * smoothstep(uPour, 0.8 * uPour, r0);
       // Ciepły blask komory i komina na skałach tuż obok.
-      e += c * vec3(2.6, 0.62, 0.1) * (0.9 * exp(-max(0.0, gOut) * 30.0) + 0.55 * exp(-max(0.0, length(p.xz) - 0.018) * 46.0) * smoothstep(-0.5, -0.4, p.y) * smoothstep(0.42, 0.30, p.y));
+      e += c * vec3(2.6, 0.62, 0.1) * (0.9 * exp(-max(0.0, gOut) * 30.0) + 0.55 * exp(-max(0.0, side) * 46.0) * smoothstep(-0.5, -0.4, p.y) * smoothstep(0.42, 0.30, p.y));
       return e;
     }`,
-  }));
+  });
+  const slopesMesh = new THREE.Mesh(slopes(g, HALF, TAU - HALF, TURNS), skin()), cut = new THREE.Mesh(walls(g), inside());
+  slopesMesh.name = 'zbocza';
   cut.name = 'przekrój';
   for (const m of [slopesMesh, cut]) m.castShadow = m.receiveShadow = true;
-  group.add(slopesMesh, cut);
-  return { group, ground: g };
+  // Kawałek, który stąd wyjęto: w pokazie wraca na chwilę na swoje miejsce.
+  let gone = 1;
+  const slice = fading(new THREE.Group(), () => 1 - THREE.MathUtils.smoothstep(gone, 0.35, 1));
+  slice.add(new THREE.Mesh(slopes(g, -HALF, HALF, SLICE), skin()), new THREE.Mesh(walls(g, true), inside()));
+  group.add(slopesMesh, cut, slice);
+  return { group, ground: g, take: (out) => { gone = out; slice.position.set(-0.1 * out, 0, 0.42 * out); } };
 }
 
 const v2 = (p: THREE.Vector3) => `vec2(${f(p.x)}, ${f(p.z)})`;
