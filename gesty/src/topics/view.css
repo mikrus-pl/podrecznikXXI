@@ -51,6 +51,17 @@
 .topic-tools button:active:not(:disabled) { transform: translateY(1px); }
 .topic-tools :is(button, select):focus-visible, :is(.topic-enter, .topic-tell):focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 .topic-tools button:disabled { opacity: .45; cursor: default; }
+/* Suwak przyciemnienia kamery stoi z przyciskami i wygląda jak one. Razem to dwa rzędy, żeby nie wchodziły na opis po lewej. */
+.topic[data-hands] .topic-tools { max-width: 54%; }
+.topic-shade {
+  display: flex; align-items: center; gap: 9px; min-height: 34px; padding: 0 12px; box-sizing: border-box; border-radius: 8px; font-size: 14px; line-height: 1.2; white-space: nowrap; cursor: pointer;
+  color: var(--topic-ink); background: rgb(10 13 18 / .78); border: 1px solid var(--topic-line);
+}
+.topic-shade[hidden] { display: none; }
+.topic-shade input { width: 118px; height: 24px; margin: 0; accent-color: var(--topic-accent); cursor: pointer; }
+.topic-shade input:focus-visible { outline: 3px solid #fff; outline-offset: 2px; border-radius: 4px; }
+/* Stała szerokość, żeby suwak nie uciekał spod kursora, gdy liczba zmienia się w słowa. */
+.topic-shade output { min-width: 5.9em; color: var(--topic-accent); font-variant-numeric: tabular-nums; }
 /* Lista jakości wygląda jak przyciski obok; strzałka jest własna, żeby wszędzie była ta sama. */
 .topic-tools select {
   appearance: none; padding-right: 28px;

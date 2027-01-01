@@ -8,7 +8,7 @@ import type { Topic } from './index';
 import { best, columns, hides, type Try } from './miejsce';
 import { length, Player } from './player';
 import { Pull } from './pull';
-import { type Quality, QUALITIES, TopicStage } from './stage';
+import { DIM, type Quality, QUALITIES, TopicStage } from './stage';
 
 interface Tag {
   el: HTMLElement; line: SVGPolylineElement; dot: SVGCircleElement; level: Label; w: number; h: number; text: string;
@@ -41,11 +41,16 @@ export interface TopicViewOptions {
 }
 
 const QUALITY_NAMES: Record<Quality, string> = { low: 'niska', medium: 'średnia', high: 'wysoka' };
-const QUALITY_KEY = 'swiat-3d.jakosc';
+const QUALITY_KEY = 'swiat-3d.jakosc', DIM_KEY = 'swiat-3d.przyciemnienie';
 /** Dobrana jakość zostaje na czas wizyty, żeby następny temat nie zaczynał od zacinania. */
 let found: Quality | null = null;
 function savedQuality(): Quality | null {
   try { return QUALITIES.find((q) => q === localStorage.getItem(QUALITY_KEY)) ?? null; } catch { return null; }
+}
+
+/** Przyciemnienie kamery wybrane poprzednio (0–1). */
+function savedDim(): number {
+  try { const v = Number(localStorage.getItem(DIM_KEY) ?? NaN); return v >= 0 && v <= 1 ? v : DIM; } catch { return DIM; }
 }
 
 /** Najważniejsze gesty: tyle wystarczy, żeby obejrzeć cały temat. */
@@ -73,6 +78,8 @@ export class TopicView {
   private up = el('button', '', 'Wyżej');
   private hold = el('button', '', 'Zatrzymaj ruch');
   private hand = el('button', 'topic-hand', 'Steruj dłońmi');
+  /** Suwak: od widocznego obrazu z kamery do samych dłoni. Widać go tylko przy włączonej kamerze. */
+  private shade = el('label', 'topic-shade');
   private full = el('button', '', 'Cały ekran');
   private quality = el('select');
   private play = el('button', 'topic-play');
@@ -132,7 +139,7 @@ export class TopicView {
     const tools = el('div', 'topic-tools');
     for (const b of [this.up, this.down, this.hold, this.hand, this.full]) b.type = 'button';
     tools.append(this.up, this.down, this.hold);
-    if (navigator.mediaDevices && options.hands !== false) tools.append(this.hand);
+    if (navigator.mediaDevices && options.hands !== false) tools.append(this.hand, this.shade);
     if (document.fullscreenEnabled) tools.append(this.full);
     this.quality.setAttribute('aria-label', 'Jakość obrazu');
     for (const q of [...QUALITIES].reverse()) this.quality.append(new Option(`Jakość: ${QUALITY_NAMES[q]}`, q));
@@ -147,6 +154,7 @@ export class TopicView {
     }
     this.question();
     this.choices();
+    this.shading();
     const view = el('div', 'topic-view');
     this.play.type = 'button';
     this.play.hidden = true;
@@ -161,6 +169,7 @@ export class TopicView {
     this.root.dataset.busy = '';
 
     this.stage = new TopicStage(this.canvas);
+    this.stage.dim = savedDim();
     this.stage.calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (this.stage.calm) { this.pause(true); this.stage.flow = 0; }
     this.stage.onLevel = () => this.describe();
@@ -318,6 +327,8 @@ export class TopicView {
   private corner = { bottom: 0, right: 0 };
   /** Dół przycisku pokazu w prawym górnym rogu. */
   private ceiling = 14;
+  /** Skąd zaczyna się lewa kolumna podpisów: pod rogiem, paskiem miejsc i ściągą gestów. */
+  private roof = 14;
   /** Podpis zawinięty do dwóch linii miałby z boku pustkę, bo przeglądarka zostawia mu pełną szerokość. */
   private tighten(e: HTMLElement) {
     e.style.width = '';
@@ -345,11 +356,17 @@ export class TopicView {
       this.ceiling = 14;
       return;
     }
-    if (this.strip.hidden || this.stage.width < 720) return;
-    // Podpisy zaczynają się pod paskiem miejsc.
-    const strip = this.strip.getBoundingClientRect().bottom - top + 12;
-    this.ceiling = Math.max(this.ceiling, strip);
-    this.corner.bottom = Math.max(this.corner.bottom, strip);
+    if (this.stage.width >= 720) {
+      if (!this.strip.hidden) {
+        // Podpisy zaczynają się pod paskiem miejsc.
+        const strip = this.strip.getBoundingClientRect(), help = this.help.getBoundingClientRect(), under = strip.bottom - top + 12;
+        this.ceiling = Math.max(this.ceiling, under);
+        this.corner.bottom = Math.max(this.corner.bottom, under);
+        // Ściąga gestów też schodzi pod pasek, jeśli by na niego nachodziła.
+        if (help.right > strip.left && help.top < strip.bottom) this.root.style.setProperty('--topic-corner', `${under - 12}px`);
+      }
+      this.roof = Math.max(14, this.corner.bottom, this.help.hidden ? 0 : this.help.getBoundingClientRect().bottom - top - 8);
+    }
   }
 
   /** Podpisy stoją w kolumnach po bokach, jak w atlasie; na wąskim ekranie na modelu są same numery, a opisy pod nim. */
@@ -410,7 +427,7 @@ export class TopicView {
     for (const t of spots) if (!t.side || (t.px - center.x) * t.side < -Math.min(90, s.width * 0.07)) t.side = t.px < center.x ? -1 : 1;
     const glide = 1 - Math.exp(-dt * 7), gap = s.height < 560 ? 5 : 10;
     // Kolumna, która się nie mieści, oddaje drugiej stronie podpis rzeczy najbliższej środka, o ile tam jest miejsce.
-    const tall = (side: number) => spots.reduce((n, t) => n + (t.side === side ? t.h + gap : 0), -gap), room = (side: number) => (side < 0 ? this.floors.left - Math.max(14, this.corner.bottom) : this.floors.right - this.ceiling);
+    const tall = (side: number) => spots.reduce((n, t) => n + (t.side === side ? t.h + gap : 0), -gap), room = (side: number) => (side < 0 ? this.floors.left - this.roof : this.floors.right - this.ceiling);
     for (const side of [-1, 1]) while (tall(side) > room(side)) {
       const next = spots.filter((t) => t.side === side).sort((a, b) => Math.abs(a.px - center.x) - Math.abs(b.px - center.x))[0];
       if (!next || tall(-side) + gap + next.h > room(-side)) break;
@@ -420,7 +437,7 @@ export class TopicView {
       const column = spots.filter((t) => t.side === side).sort((a, b) => a.py - b.py);
       const all = column.reduce((h, t) => h + t.h + gap, 0);
       let last = -Infinity;
-      const top = side < 0 ? Math.max(14, this.corner.bottom) : this.ceiling, bottom = Math.max(top + 60, side < 0 ? this.floors.left : this.floors.right);
+      const top = side < 0 ? this.roof : this.ceiling, bottom = Math.max(top + 60, side < 0 ? this.floors.left : this.floors.right);
       const place = (w: number) => (side > 0 ? lim(center.x + r + 40, 12, s.width - w - 14) : lim(center.x - r - 40 - w, 14, s.width - w - 12));
       column.forEach((t, i) => {
         const rest = column.slice(i).reduce((h, q) => h + q.h + gap, 0) - gap;
@@ -443,7 +460,7 @@ export class TopicView {
     const t = this.opened;
     if (!t) return;
     const w = this.card.el.offsetWidth, h = this.card.el.offsetHeight, column = (side: number) => {
-      const top = side < 0 ? Math.max(14, this.corner.bottom) : this.ceiling;
+      const top = side < 0 ? this.roof : this.ceiling;
       return { x: side > 0 ? lim(center.x + r + 40, 12, s.width - w - 14) : lim(center.x - r - 40 - w, 14, s.width - w - 12), top, bottom: Math.max(top, (side < 0 ? this.floors.left : this.floors.right) - h) };
     };
     const { x, y } = this.sit(t, w, h, columns(column(t.side), column(-t.side), t.py - h / 2, s.height), dt);
@@ -656,6 +673,28 @@ export class TopicView {
     this.choice.addEventListener('close', () => { if (this.choice.returnValue !== 'hands') this.options.onControl?.('pointer'); });
   }
 
+  private shading() {
+    const input = el('input'), value = el('output');
+    input.type = 'range';
+    input.max = '100';
+    input.step = '5';
+    input.setAttribute('aria-label', 'Przyciemnienie obrazu z kamery');
+    this.shade.append(el('span', '', 'Przyciemnienie kamery'), input, value);
+    this.shade.hidden = true;
+    const show = (dim: number) => {
+      value.textContent = dim === 1 ? 'tylko dłonie' : `${Math.round(dim * 100)}%`;
+      input.setAttribute('aria-valuetext', dim === 1 ? 'widać tylko dłonie' : `${Math.round(dim * 100)} procent`);
+    };
+    input.value = String(Math.round(savedDim() * 100));
+    show(savedDim());
+    input.addEventListener('input', () => {
+      const dim = Number(input.value) / 100;
+      this.stage.dim = dim;
+      show(dim);
+      try { localStorage.setItem(DIM_KEY, String(dim)); } catch { /* prywatne okno: wybór działa do zamknięcia strony */ }
+    });
+  }
+
   private async startHands() {
     this.hand.disabled = true;
     try {
@@ -666,8 +705,9 @@ export class TopicView {
       if (this.player.open) hands.rest(true);
       this.status.textContent = '';
       this.hand.textContent = 'Wyłącz kamerę';
-      this.help.hidden = false;
+      this.help.hidden = this.shade.hidden = false;
       this.root.dataset.hands = '';
+      this.measure();
       this.options.onControl?.('hands');
     } catch (e) {
       const text = e instanceof Error ? e.message : 'Nie udało się włączyć kamery.';
@@ -683,9 +723,12 @@ export class TopicView {
     this.hands?.stop();
     this.hands = null;
     this.hand.textContent = 'Steruj dłońmi';
-    this.help.hidden = true;
+    this.help.hidden = this.shade.hidden = true;
     this.since.point = this.since.sheet = 9;
     delete this.root.dataset.hands;
+    if (this.dead) return;
+    this.measure();
+    this.stale = true;
   }
 
   // --- sterowanie ---

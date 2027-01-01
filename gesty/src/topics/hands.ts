@@ -41,6 +41,8 @@ function run(view: TopicView, video: HTMLVideoElement, tracker: HandTracker, tun
   const painter = new HandPainter(canvas), gestures = new SpaceGestures<Item>(stage);
   gestures.tuning = tuning;
   stage.setVideo(video);
+  // Obraz wyłania się z ciemności, zamiast błysnąć na cały ekran.
+  stage.backdrop.uOn.value = 0;
   let seen = 0;
   const rect = (): Rect => {
     // Obraz z kamery wypełnia cały widok, przycięty tak, żeby zachować proporcje.
@@ -56,7 +58,7 @@ function run(view: TopicView, video: HTMLVideoElement, tracker: HandTracker, tun
     if (hands.length) seen = now;
     const fb: Feedback<Item> = gestures.update(hands, now, dt);
     painter.begin();
-    for (const h of hands) painter.cutout(h, video, r);
+    for (const h of hands) painter.cutout(h, video, r, stage.dim);
     for (const h of hands) painter.skeleton(h, fb.hands.get(h.id));
     view.root.toggleAttribute('data-nohands', now - seen > 2500);
   };

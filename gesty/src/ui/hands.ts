@@ -37,7 +37,11 @@ export class HandPainter {
     this.ctx.clearRect(0, 0, this.w, this.h);
   }
 
-  cutout(h: { pts: P3[] }, video: HTMLVideoElement, rect: Rect) {
+  /**
+   * Dłoń wycięta z obrazu kamery. `tight` (0–1): jak ciasno. Na widocznym tle brzeg jest szeroki i miękki, a na ciemnym zostawiałby
+   * wokół palców kawałki pokoju, więc tam kończy się tuż przy skórze, a dłoń ma pełną nasadę zamiast szpica w nadgarstku.
+   */
+  cutout(h: { pts: P3[] }, video: HTMLVideoElement, rect: Rect, tight = 0) {
     const size = Math.hypot(h.pts[0].x - h.pts[9].x, h.pts[0].y - h.pts[9].y, h.pts[0].z - h.pts[9].z);
     const pad = size * 0.4;
     const xs = h.pts.map((p) => p.x), ys = h.pts.map((p) => p.y);
@@ -50,18 +54,22 @@ export class HandPainter {
     // Rysujemy poza płótnem, a zostaje sam rozmyty cień: miękka maska także w Safari.
     const far = 10000;
     m.shadowColor = '#fff';
-    m.shadowBlur = size * 0.1;
+    m.shadowBlur = size * (0.1 - 0.06 * tight);
     m.shadowOffsetX = far;
     m.translate(-x0 - far, -y0);
     m.lineCap = m.lineJoin = 'round';
     m.fillStyle = m.strokeStyle = '#fff';
-    m.lineWidth = size * 0.2;
+    m.lineWidth = size * (0.2 - 0.06 * tight);
+    // Nasada dłoni: nadgarstek ma szerokość, a model podaje tylko jego środek. Szerokość bierzemy z kostek, więc maleje, gdy dłoń stoi bokiem.
+    const [wrist, , , , , index, , , , middle, , , , , , , , pinky] = h.pts, wx = (index.x - pinky.x) * 0.3 * tight, wy = (index.y - pinky.y) * 0.3 * tight;
+    const ux = (middle.x - wrist.x) * 0.16 * tight, uy = (middle.y - wrist.y) * 0.16 * tight;
+    const palm = [{ x: wrist.x + wx, y: wrist.y + wy }, ...PALM.slice(1).map((i) => h.pts[i]), { x: wrist.x - wx * 1.15 + ux, y: wrist.y - wy * 1.15 + uy }, { x: wrist.x - wx, y: wrist.y - wy }];
     m.beginPath();
-    PALM.forEach((i, k) => (k ? m.lineTo(h.pts[i].x, h.pts[i].y) : m.moveTo(h.pts[i].x, h.pts[i].y)));
+    palm.forEach((p, k) => (k ? m.lineTo(p.x, p.y) : m.moveTo(p.x, p.y)));
     m.closePath();
     m.fill();
     m.stroke();
-    m.lineWidth = size * 0.17;
+    m.lineWidth = size * (0.17 - 0.01 * tight);
     for (const f of FINGERS) {
       m.beginPath();
       f.forEach((i, k) => (k ? m.lineTo(h.pts[i].x, h.pts[i].y) : m.moveTo(h.pts[i].x, h.pts[i].y)));

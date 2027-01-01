@@ -14,6 +14,9 @@ bez Reacta, bez DOM i bez plików z sieci: ten sam model działa w podglądzie, 
   oglądanego miejsca, a po puszczeniu nic nie kręci się z rozpędu. Pilnują tego testy w `tests/topics.test.ts`.
 - Telefony nie mają kamery ani gestów dłoni (decyzja autora, 30 grudnia 2026): portal otwiera widok z `hands: false`, a zamiast
   przycisku jest informacja, że to działa na komputerze, laptopie i tablecie. Rozstrzyga `isPhone()` w `apps/web/src/world3d/phone.ts`.
+- Obraz z kamery jest na start mocno przyciemniony (`DIM` w `stage.ts`), a suwak „Przyciemnienie kamery” zmienia to od widocznego pokoju
+  do samych wykrytych dłoni (autor, 1 stycznia 2027). Wybór zostaje na urządzeniu. Dłonie rysuje osobno `HandPainter.cutout`: im ciemniejsze
+  tło, tym ciaśniejsze wycięcie, żeby wokół palców nie zostawały kawałki pokoju.
 
 ## Budowa modelu
 

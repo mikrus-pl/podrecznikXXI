@@ -9,6 +9,8 @@ import { LensPass } from './lens';
 /** Progi jakości: ile punktów obrazu, ile próbek na krawędziach, jak duża mapa cieni i które efekty. */
 export type Quality = 'low' | 'medium' | 'high';
 export const QUALITIES: Quality[] = ['low', 'medium', 'high'];
+/** Przyciemnienie kamery na start: pokój ledwo widać, więc nie odciąga uwagi od modelu. */
+export const DIM = 0.75;
 const PRESETS: Record<Quality, { pixels: number; samples: number; shadow: number; hollow: boolean; blur: boolean; crowd: number }> = {
   high: { pixels: 5e6, samples: 4, shadow: 2048, hollow: true, blur: true, crowd: 1 },
   medium: { pixels: 2.3e6, samples: 4, shadow: 1024, hollow: true, blur: false, crowd: 1 },
@@ -78,6 +80,8 @@ export class TopicStage extends Stage {
   busy = false;
   /** Jak mocno widać obraz z kamery (0–1); w pokazie znika. */
   mirror = 1;
+  /** Jak bardzo jest przyciemniony: 0 to najjaśniej, a przy 1 nie widać go wcale i zostają tylko wycięte dłonie. */
+  dim = DIM;
   /** O jaką część ekranu unieść model, żeby zrobić pod nim miejsce na słowa pokazu: połowa ich wysokości. */
   lift = 0;
   private liftNow = 0;
@@ -423,7 +427,11 @@ export class TopicStage extends Stage {
       this.shift();
     }
     super.step(now, dt);
-    if (this.backdrop.uMap.value) this.backdrop.uOn.value += (this.mirror - this.backdrop.uOn.value) * (1 - Math.exp(-4 * dt));
+    if (this.backdrop.uMap.value) {
+      const on = this.backdrop.uOn, to = this.mirror * (1 - this.dim);
+      on.value += (to - on.value) * (1 - Math.exp(-5 * dt));
+      if (Math.abs(on.value - to) < 0.002) on.value = to;
+    }
     if (this.item) this.light();
   }
 
