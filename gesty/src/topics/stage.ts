@@ -308,6 +308,8 @@ export class TopicStage extends Stage {
   }
 
   get flying() { return this.flight !== null; }
+  /** Na stronie tematu jest jeden model, więc dwie dłonie powiększają go z każdego miejsca kadru. */
+  get only(): Item | null { return this.item ?? null; }
 
   /** Promień na ekranie, w pikselach, tego, na co wskazuje podpis. Bryła (np. księżyc) ma swój, a sam punkt ma 0. */
   extent(o: THREE.Object3D): number {

@@ -12,6 +12,8 @@ bez Reacta, bez DOM i bez plików z sieci: ten sam model działa w podglądzie, 
   (`control: 'ask'`); telefon i tablet nie dostają tego pytania.
 - Żaden gest nie może zgubić modelu (`TopicStage`: `distance`, `around`, `keep`): zbliżenie i przesunięcie mają granice, obrót idzie wokół
   oglądanego miejsca, a po puszczeniu nic nie kręci się z rozpędu. Pilnują tego testy w `tests/topics.test.ts`.
+- Dwa szczypnięcia powiększają i zmniejszają model z każdego miejsca kadru, także tam, gdzie obok modelu jest pusto (`TopicStage.only`).
+  Jedna dłoń dalej łapie tylko to, co ma pod palcami, żeby przypadkowy ruch niczego nie przesunął.
 - Telefony nie mają kamery ani gestów dłoni (decyzja autora, 30 grudnia 2026): portal otwiera widok z `hands: false`, a zamiast
   przycisku jest informacja, że to działa na komputerze, laptopie i tablecie. Rozstrzyga `isPhone()` w `apps/web/src/world3d/phone.ts`.
 - Obraz z kamery jest na start mocno przyciemniony (`DIM` w `stage.ts`), a suwak „Przyciemnienie kamery” zmienia to od widocznego pokoju

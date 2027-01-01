@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import * as THREE from 'three';
 import { SpaceGestures } from '../src/adapters/space';
+import type { Hand } from '../src/core/tracker';
 import { FOV, Item, World } from '../src/playground/world';
 import { TopicStage } from '../src/topics/stage';
 import { TOPICS } from '../src/topics';
@@ -84,10 +85,6 @@ for (const topic of TOPICS) test(`temat „${topic.title}”: poziomy, podpisy i
   assert.equal(w.pick(640, 360), w.item);
 });
 
-/**
- * Zachowanie prawdziwej sceny tematu bez karty graficznej: metody `TopicStage` na świecie, który nie rysuje.
- * Sprawdza to, co widzi uczeń: oglądane miejsce ma zostać w kadrze, cokolwiek zrobią dłonie.
- */
 /** Uczeń czyta jedną tabliczkę i nie zna reszty („wybuch CZEGO?”). Jedno słowo wystarcza tylko nazwie własnej, np. Mars. */
 function alone(text: string) {
   assert.ok(/\s/.test(text.trim()) || /^[A-ZŁŚŻŹĆ][a-ząćęłńóśżź]+$/.test(text), `„${text}”: czego? Samo to słowo nic nie mówi komuś bez kontekstu`);
@@ -98,9 +95,13 @@ function begins(text: string) {
   assert.equal(loose, null, `„${text}” zaczyna się od środka („${loose?.[0]}”)`);
 }
 
+/**
+ * Zachowanie prawdziwej sceny tematu bez karty graficznej: metody `TopicStage` na świecie, który nie rysuje.
+ * Sprawdza to, co widzi uczeń: oglądane miejsce ma zostać w kadrze, cokolwiek zrobią dłonie.
+ */
 function stageOf(name: string, body: ConstructorParameters<typeof Item>[2]) {
   const w = new TopicWorld(name, body);
-  for (const k of ['zoom', 'reach', 'distance', 'spot', 'around', 'rotate', 'rotateAxis', 'keep', 'room']) {
+  for (const k of ['zoom', 'reach', 'distance', 'spot', 'around', 'rotate', 'rotateAxis', 'keep', 'room', 'only']) {
     const d = Object.getOwnPropertyDescriptor(TopicStage.prototype, k);
     assert.ok(d, `TopicStage.${k}`);
     Object.defineProperty(w, k, d);
@@ -117,9 +118,39 @@ function stageOf(name: string, body: ConstructorParameters<typeof Item>[2]) {
   return { s, run, seen };
 }
 
+/** Dłoń z palcami złączonymi w tym miejscu ekranu. */
+const pinching = (id: number, x: number, y: number, now: number): Hand => ({
+  id, pose: 'pinch', poseSince: 1, pts: Array.from({ length: 21 }, () => ({ x, y, z: 0 })), size: 0.2, seenAt: now, bornAt: -1e4,
+  shape: { gaps: [0.05, 1, 1], spread: [0.3, 0.3, 0.3], bends: Array(15).fill(0.4), facing: [0, 0, 1] },
+  raw: { side: '', score: 1, img: [], world: Array.from({ length: 21 }, () => [0, 0, 0]) },
+});
+
 for (const topic of TOPICS) test(`temat „${topic.title}”: gesty nie gubią modelu i nic nie rusza się po puszczeniu`, async () => {
   const { s, run, seen } = stageOf(topic.title, (await topic.load())());
   assert.equal(FOV, 42);
+  // Dwie dłonie powiększają model z każdego miejsca, także tam, gdzie obok niego jest pusto.
+  for (const [ax, ay, bx, by] of [[90, 80, 1190, 640], [60, 300, 200, 420], [1080, 70, 1230, 190], [300, 690, 980, 700]]) {
+    const g = new SpaceGestures<Item>(s), mx = (ax + bx) / 2, my = (ay + by) / 2, name = `dłonie ${ax},${ay} i ${bx},${by}`;
+    let t = 1e5;
+    run(2);
+    const was = { scale: s.item.scale, pos: s.item.pos.clone() };
+    // Jedna dłoń w pustym miejscu niczego nie rusza.
+    const empty = !s.pick(ax, ay);
+    for (let i = 0; i < 20; i++) { g.update([pinching(1, ax + i * 3, ay, t)], (t += 33), 1 / 30); run(1 / 30); }
+    if (empty) assert.ok(s.item.pos.distanceTo(was.pos) < 1e-9, `${name}: jedna dłoń obok modelu go przesuwa`);
+    g.update([], (t += 33), 1 / 30);
+    // Dwie dłonie powoli schodzą się do 80% odstępu, więc model maleje w tym samym stosunku.
+    for (let i = 0; i <= 60; i++) {
+      const k = 1 - (0.2 * i) / 60;
+      g.update([pinching(2, mx + (ax - mx) * k, my + (ay - my) * k, t), pinching(3, mx + (bx - mx) * k, my + (by - my) * k, t)], (t += 33), 1 / 30);
+      run(1 / 30);
+    }
+    assert.ok(Math.abs(s.item.scale / was.scale - 0.8) < 0.03, `${name}: rozmiar ×${(s.item.scale / was.scale).toFixed(2)} zamiast ×0.80`);
+    assert.ok(seen().off < 0.95, `${name}: model wychodzi z kadru`);
+    g.update([], (t += 33), 1 / 30);
+    s.item.scale = 1;
+    s.item.pos.copy(was.pos);
+  }
   for (const [k, route] of routes(s).entries()) for (let level = 1; level <= (k ? s.item.levels.length : 4); level++) {
     if (level === 1) route.start();
     if (level > s.item.levels.length) break;

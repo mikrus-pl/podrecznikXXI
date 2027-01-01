@@ -31,6 +31,8 @@ export interface SpaceWorld<I extends SpaceItem> {
   readonly at: { item: I; level: number } | null;
   /** Odległość kamery od tego, na co patrzy. */
   distance: number;
+  /** Jedyna rzecz na scenie, jeśli tak jest. Nie ma jej z czym pomylić, więc dwie dłonie powiększają ją z każdego miejsca, także obok. */
+  readonly only?: I | null;
   /** Miejsce wskazującego palca na ekranie, −1..1. */
   finger: THREE.Vector2 | null;
   pick(x: number, y: number, tolerance?: number): I | null;
@@ -77,7 +79,8 @@ export const SPACE_GESTURES: { id: GestureId; how: string; does: string }[] = [
  * Logika gestów. Chwyt zaczyna się tylko w chwili zaciśnięcia palców i tylko tam, gdzie są palce.
  * Ręka może przejść ze szczypnięcia w dziubek i z powrotem, nie puszczając obiektu.
  * Druga ręka rozwija gest pierwszej, a po jej puszczeniu pierwsza wraca do tego, co robiła:
- *   szczypnięcie -> + szczypnięcie przy obiekcie = obiekt przypięty w dwóch punktach (rozmiar i kąt),
+ *   szczypnięcie -> + szczypnięcie przy obiekcie = obiekt przypięty w dwóch punktach (rozmiar i kąt); gdy jest na scenie
+ *                   sam, obie dłonie mogą być gdziekolwiek,
  *                   + „stop” = głębia, + dziubek = obrót wokół palców, + „butelka” = obrót na osi dłoni
  *   dziubek na obiekcie -> + drugi dziubek = obrót układu
  */
@@ -290,17 +293,16 @@ export class SpaceGestures<I extends SpaceItem> {
     }
     const p = pinchPoint(h);
     const other = hands.find((o) => o !== h && this.holds.get(o.id)?.mode === 'drag');
-    const held = other && this.holds.get(other.id)!.item;
-    if (held && this.on('scale') && this.world.isNear(held, p.x, p.y)) { this.holdDrag(h, held); return; }
-    const item = this.on('drag') ? this.world.pick(p.x, p.y) : null;
+    const held = other && this.holds.get(other.id)!.item, only = (this.on('scale') && this.world.only) || null;
+    const joins = (item: I, at: { x: number; y: number }) => this.on('scale') && (item === only || this.world.isNear(item, at.x, at.y));
+    if (held && joins(held, p)) { this.holdDrag(h, held); return; }
+    // Druga dłoń już trzyma palce złączone, choć w nic nie trafiła.
+    const waiting = hands.find((o) => o !== h && o.pose === 'pinch' && this.seen.has(o.id) && !this.holds.has(o.id) && !this.grips.has(o.id));
+    const item = (this.on('drag') ? this.world.pick(p.x, p.y) : null) ?? (waiting ? only : null);
     if (!item || item === held) return;
     this.holdDrag(h, item);
     // Pierwsza ręka zacisnęła się tuż obok obiektu, druga w niego trafiła: trzymają go obie.
-    const waiting = hands.find((o) => o !== h && o.pose === 'pinch' && this.seen.has(o.id) && !this.holds.has(o.id));
-    if (waiting && this.on('scale')) {
-      const q = pinchPoint(waiting);
-      if (this.world.isNear(item, q.x, q.y)) this.holdDrag(waiting, item);
-    }
+    if (waiting && joins(item, pinchPoint(waiting))) this.holdDrag(waiting, item);
   }
 
   /** Tabliczka idzie za palcami, dopóki są złączone. Położenie bierzemy z kciuka: nie skacze przy zmianie szczypnięcia w dziubek. */
